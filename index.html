@@ -1418,18 +1418,19 @@ function doSab(iso,k){const o=SABOPS.find(x=>x[0]===k),c=CD[iso];if(S.coins<o[3]
 const _ie=innerEvents;innerEvents=function(){_ie();(S.retal||[]).filter(r=>r.day<=S.day).forEach(r=>{S.bo={left:5,loss:.1};popup('Retaliation','<p class="pt">'+CD[r.iso].name+' answered your sabotage by hitting your grid: -10% power for 5 days.</p>')});S.retal=(S.retal||[]).filter(r=>r.day>S.day)};
 
 /* ---------- labels: every country gets its flag and name, collision managed ---------- */
+const SHORTN={ARE:'UAE',ATF:'French Lands',BIH:'Bosnia',CAF:'C. African Rep.',COD:'DR Congo',COG:'Congo',DOM:'Dominican Rep.',FLK:'Falklands',GNQ:'Eq. Guinea',PNG:'Papua N. Guinea',SRB:'Serbia',TTO:'Trinidad',TZA:'Tanzania',USA:'USA',GBR:'UK',CIV:'Ivory Coast',MKD:'N. Macedonia',SAU:'Saudi Arabia',PRK:'North Korea',KOR:'South Korea',SSD:'South Sudan',ZAF:'South Africa',VCT:'St Vincent',KNA:'St Kitts',ATG:'Antigua',STP:'Sao Tome'};
 function labels6(k){const fp=11,out=[],rects=[];const hit=r=>rects.some(q=>r[0]<q[0]+q[2]&&r[0]+r[2]>q[0]&&r[1]<q[1]+q[3]&&r[1]+r[3]>q[1]);
  const vis=MAP.filter(m=>m.c&&CD[m.id]).map(m=>({m,x:V.x+m.cx*k,y:V.y+m.cy*k})).filter(p=>p.x>-30&&p.x<MW+30&&p.y>-10&&p.y<MH+10);
  vis.sort((p,q)=>(q.m.id===MY)-(p.m.id===MY)||(q.m.id===S.sel)-(p.m.id===S.sel)||q.m.a-p.m.a);
  const pending=[];
  try{const mr=document.getElementById('map').getBoundingClientRect();document.querySelectorAll('#hudl>*,#hudr>*,#stat>*,#stat,#avatarw,#flagbtn,#rlegend,#hint.on,#xchg').forEach(e=>{const r=e.getBoundingClientRect();if(r.width>0&&r.height>0)rects.push([r.left-mr.left-3,r.top-mr.top-3,r.width+6,r.height+6])})}catch(e){}
- vis.forEach(p=>{const id=p.m.id,c=CD[id],mine=id===MY,fw=mine?24:17,fh=Math.round(fw*.64),nm=c.name.toUpperCase();const tw=nm.length*fp*.76+4,gap=4;const bw=fw+gap+tw,bh=Math.max(fh,fp)+2;
+ vis.forEach(p=>{const id=p.m.id,c=CD[id],mine=id===MY,fw=mine?24:17,fh=Math.round(fw*.64),nm=(SHORTN[id]||c.name).toUpperCase();const tw=nm.length*fp*.8+nm.length*.4+4,gap=4;const bw=fw+gap+tw,bh=Math.max(fh,fp)+2;if(!mine&&id!==S.sel&&k<.55&&p.m.w*k<bw*(k<.3?.55:.3)){pending.push({p,id,c,mine,fw,fh,nm});return}
   const spots=[[0,0],[0,-1],[0,1],[-.5,-1.1],[.5,1.1],[-.6,0],[.6,0],[-.5,1.1],[.5,-1.1],[0,-2],[0,2],[-1,-1],[1,1],[-1,1],[1,-1]];
   for(const d of spots){const cx=p.x+d[0]*bw*.55,cy=p.y+d[1]*(bh+2);const r=[cx-bw/2,cy-bh/2,bw,bh];if(r[0]<2||r[1]<36||r[0]+bw>MW-2||r[1]+bh>MH-2)continue;if(hit(r))continue;rects.push(r);out.push({id,cx,cy,fw,fh,tw,bw,name:nm,full:1,mine});return}
   pending.push({p,id,c,mine,fw,fh,nm})});
  pending.forEach(q=>{const fw=Math.min(q.fw,15),fh=Math.round(fw*.64),p=q.p;const spots=[[0,0]];for(let rr=1;rr<=3;rr++)[[0,-1],[0,1],[-1,0],[1,0],[-1,-1],[1,-1],[-1,1],[1,1]].forEach(d=>spots.push([d[0]*rr,d[1]*rr]));let done=false;
   for(const d of spots){const cx=p.x+d[0]*(fw+3),cy=p.y+d[1]*(fh+3);const r=[cx-fw/2-1,cy-fh/2-1,fw+2,fh+2];if(r[0]<2||r[1]<36||r[0]+r[2]>MW-2||r[1]+r[3]>MH-2)continue;if(hit(r))continue;rects.push(r);out.push({id:q.id,cx,cy,fw,fh,tw:0,bw:fw,name:q.nm,full:0,mine:q.mine});done=true;break}
-  if(!done&&p.x>8&&p.x<MW-8&&p.y>38&&p.y<MH-8){const r=[p.x-fw/2-1,p.y-fh/2-1,fw+2,fh+2];rects.push(r);out.push({id:q.id,cx:p.x,cy:p.y,fw,fh,tw:0,bw:fw,name:q.nm,full:0,mine:q.mine,tiny:1})}});
+  if(!done&&!(k<.3&&p.m.w*k<7&&!q.mine&&q.id!==S.sel)&&p.x>8&&p.x<MW-8&&p.y>38&&p.y<MH-8){const r=[p.x-fw/2-1,p.y-fh/2-1,fw+2,fh+2];rects.push(r);out.push({id:q.id,cx:p.x,cy:p.y,fw,fh,tw:0,bw:fw,name:q.nm,full:0,mine:q.mine,tiny:1})}});
  let o='';out.forEach(l=>{const c=CD[l.id],cap=S.cap[l.id],fx=l.cx-l.bw/2,fy=l.cy-l.fh/2;
   o+='<g data-i="'+l.id+'" style="cursor:pointer"><svg x="'+fx.toFixed(1)+'" y="'+fy.toFixed(1)+'" width="'+l.fw+'" height="'+l.fh+'" viewBox="0 0 90 60" preserveAspectRatio="none">'+(cap?flagInner(CD[MY].flag):flagInner(c.flag))+'</svg><rect x="'+(fx-.5).toFixed(1)+'" y="'+(fy-.5).toFixed(1)+'" width="'+(l.fw+1)+'" height="'+(l.fh+1)+'" fill="none" stroke="'+(l.mine?'#1f5fe0':'#1d2a1c')+'" stroke-width="'+(l.mine?2:1)+'"/>';
   if(l.full)o+='<text x="'+(fx+l.fw+4).toFixed(1)+'" y="'+(l.cy+fp*.36).toFixed(1)+'" font-size="'+fp+'" fill="#fff" stroke="#1d2a1c" stroke-width="'+(fp*.2).toFixed(1)+'" paint-order="stroke" stroke-linejoin="round" font-family="Georgia,serif" font-weight="700" letter-spacing=".4" pointer-events="none">'+l.name+'</text>';
@@ -2132,7 +2133,7 @@ function stage(n){const s=$('#start');
  if(n==='start'){s.style.display='flex';s.classList.remove('gone')}
  else if(n==='name'){s.style.display='flex';s.classList.remove('gone');startGame();$('#nm').value='Ahmed'}
  else{startGame();$('#nm').value='Ahmed';nameDone();
-  if(n==='pick'){selectStart('EGY');centerOn('EGY',.5)}
+  if(n==='pick0'){}else if(n==='pick'){selectStart('EGY');centerOn('EGY',.5)}
   else{beginGame('EGY');setSpeed(0);
    if(n==='power'){S.bcnt.iron+=Math.ceil(surplus()/(BYID.iron.use||1))+8;for(let i=0;i<8;i++)tickDay();updHUD();setTimeout(econModal,100)}
    if(n==='missions')setTimeout(()=>{closeModal();openQuests()},100)
