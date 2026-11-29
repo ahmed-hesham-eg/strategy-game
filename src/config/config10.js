@@ -12,3 +12,4 @@ const CFG10={
 const CFG11={depositLimit:true, finHistory:12, finEveryDays:30};
 const CFG12={capMult:20,capDays:240,warehouse:.25,unempFree:.08,unempMood:25,consLow:.6};
 const CFG13={dealDiscount:.1,dealDays:30,dealMax:6,dealMissCancel:3};
+const CFG14={xpPerLevel:15,maxLevel:10,fireCost:3,lawSwitchDays:20,loyDrift:.6,plotBelow:25,quitBelow:8,factionLow:25};
