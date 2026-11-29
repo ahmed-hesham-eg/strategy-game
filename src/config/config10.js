@@ -1,0 +1,12 @@
+/* config/balance.js : every pacing and cost number for the event engine lives here. */
+const CFG10={
+ eventEveryDays:7,      // the director looks for an event once a week
+ expireDays:21,         // an unanswered event lapses after this many days
+ minCost:1000,          // smallest money amount used in costs and gains
+ lowResFrac:.35,        // a resource counts as short below this share of its peak stock
+ repeatGap:21,          // the same event can not fire again within this many days (unless it sets its own cooldown)
+ maxInbox:60,
+ reportEveryDays:28     // treasurer report into the inbox
+};
+/* config/economy: Phase 2 numbers */
+const CFG11={depositLimit:true, finHistory:12, finEveryDays:30};

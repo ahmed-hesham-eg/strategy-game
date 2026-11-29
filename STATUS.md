@@ -1,0 +1,24 @@
+# STATUS (recovery point: read this first)
+Working folder (workspace): /downloads/pg (source, build.py, shot.sh). Repo clone: /downloads/repo (branch autonomous-build). Sync source into repo with /downloads/sync_src.sh. Backups: /downloads/backups/*.zip.
+Git creds: run `tools vault write-file` for "GitHub Pages deploy token" (password+username) in the tools box, then `. /downloads/gitenv.sh` in the workspace. Never print the token.
+Build: cd /downloads/pg && python3 dedupe.py && python3 build.py ; PWA: python3 mkpwa.py (writes /downloads/pwa, then copy assets).
+Tests: headless chrome hashes flow, sim, audit, t7, svt:EGY must print AUDIT {"err":[]}.
+
+## Done
+- Live main at 72b498b: Phase 1 + Phase 1.5 (assets, building art, 4 fixes). VERSION 20261130011133.
+- Phase 2 code (core12.js, data_econ.js, config10.js CFG11) built, tested, NOT yet merged.
+
+## Now
+- Step 1: repo docs + autonomous-build branch.
+
+## Next
+- First tasks A (wire all images), C (remaining Phase 1 fixes), D (art direction), then phases 2..10.
+
+## Known bugs
+(none logged yet)
+
+## 01:22 Task A/D
+- A: events, diplomacy actions, units, victory image, start screen wired (ui_images.js). Unwired: see MISSING_ASSETS.md.
+- C: relations lines verified (red dashed enemies, green allies). Deposit zoom grouping: NOT done yet.
+- D: gauge icons replace smileys, Priority labels, vignette, serif headings, tabular numbers.
+- Tests flow/sim/audit/t7/svt:EGY: all err:[].
