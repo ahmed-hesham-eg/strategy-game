@@ -10,3 +10,4 @@ const CFG10={
 };
 /* config/economy: Phase 2 numbers */
 const CFG11={depositLimit:true, finHistory:12, finEveryDays:30};
+const CFG12={capMult:20,capDays:240,warehouse:.25,unempFree:.08,unempMood:25,consLow:.6};
