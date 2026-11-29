@@ -2185,6 +2185,7 @@ const CFG10={
 };
 /* config/economy: Phase 2 numbers */
 const CFG11={depositLimit:true, finHistory:12, finEveryDays:30};
+const CFG12={capMult:20,capDays:240,warehouse:.25,unempFree:.08,unempMood:25,consLow:.6};
 /* data/events.js : ADD YOUR OWN EVENTS HERE. No engine code needed.
  Each event is one object in EVENTS. Fields:
   id        unique name
@@ -2850,6 +2851,16 @@ const _se13=showEnd;showEnd=function(k){_se13(k);try{const b=document.querySelec
 // start screen and menu banner pictures, loaded if present
 (function(){function bg(sel,p,css){const e=document.querySelector(sel);if(!e)return;const im=new Image();im.onload=function(){e.style.backgroundImage='linear-gradient(#0008,#0008),url('+im.src+')';e.style.backgroundSize='cover';e.style.backgroundPosition='center'};im.src=img13url(p)}
  window.addEventListener('load',()=>{bg('#start','ui/start_screen');bg('.stban','ui/menu_banner')})})();
+/* Phase 2 additions: storage caps, unemployment, consumer goods. Balance numbers live in CFG12 (config10.js). */
+function cap14(r){const pd=perDay(),b=(S.res0||(S.res0=Object.assign({},S.res)))[r]||0;return Math.max(1e5,b*CFG12.capMult)+Math.max(0,pd[r]||0)*CFG12.capDays*(1+CFG12.warehouse*(S.bcnt&&S.bcnt.warehouse||0))}
+function unemp14(){const h=laborHave();return h<=0?0:Math.max(0,1-laborNeed()/h)}
+function cons14(){const jobs=laborNeed(),h=Math.max(1,laborHave());const ind=Math.min(1,(S.bcnt.engine||0)+(S.bcnt.armor||0)+(S.bcnt.barrel||0)+(S.bcnt.sawmill||0)>0?1:.5);return Math.max(0,Math.min(1,(.55+.4*Math.min(1,jobs/h))*ind*(powerF()>.8?1:.85)))}
+(function(){const _t=tickDay;tickDay=function(){_t();if(S.over||!MY)return;try{S.res0=S.res0||Object.assign({},S.res);for(const r in S.res){if(r==='food'||r==='water'||typeof S.res[r]!=='number')continue;const c=cap14(r);if(S.res[r]>c){S.res[r]=c;S.capHit14=S.day}}
+ const u=unemp14();S.unemp14=u;S.cons14=cons14();}catch(e){console.log('c14',e)}}})();
+(function(){const _on=openNation;openNation=function(tab){_on.apply(this,arguments);tab=tab||S.ntab||'bud';if(tab!=='bud')return;try{const body=document.querySelector('.sbody');if(!body)return;const u=unemp14(),c=cons14();const rw=(a,b,col)=>'<div style="display:flex;justify-content:space-between;font-size:12px;padding:2px 6px;border-bottom:1px solid rgba(120,90,30,.25)"><span>'+a+'</span><b style="color:'+col+'">'+b+'</b></div>';
+ const d=document.createElement('div');d.innerHTML='<div class="sub">Labour and goods</div>'+rw('Unemployment',(u*100).toFixed(1)+'%',u>CFG12.unempFree?'#a81818':'#17701f')+rw('Consumer goods supply',Math.round(c*100)+'%',c<CFG12.consLow?'#a81818':'#17701f')+'<p class="pt" style="font-size:11px;margin:4px 6px">Unemployment above '+Math.round(CFG12.unempFree*100)+'% lowers public mood. Low consumer goods supply also lowers it. Stock above the storage limit is lost.</p>';body.appendChild(d)}catch(e){console.log('n14',e)}}})();
+(function(){const _or=openRes;openRes=function(){_or.apply(this,arguments);try{const b=document.querySelector('.sbody');if(b)b.insertAdjacentHTML('beforeend','<div class="sub">Storage limits</div>'+RES.filter(r=>r[0]!=='food'&&r[0]!=='water').map(r=>'<div class="rfl"><span style="flex:none">'+ic(r[0],16)+'</span><span style="flex:1">'+r[1]+'</span><b>'+fmt(Math.round(S.res[r[0]]||0))+' / '+fmt(Math.round(cap14(r[0])))+'</b></div>').join(''))}catch(e){}}})();
+(function(){const _a=apprTarget;apprTarget=function(){let t=_a.apply(this,arguments);try{const u=unemp14(),c=cons14();if(u>CFG12.unempFree)t-=Math.min(12,(u-CFG12.unempFree)*CFG12.unempMood);if(c<CFG12.consLow)t-=Math.min(8,(CFG12.consLow-c)*20)}catch(e){}return Math.max(0,Math.min(100,t))}})();
 function flowTest(){const out={err:[]};window.addEventListener('error',e=>out.err.push(String(e.message)));
  try{const s=$('#start');s.style.display='flex';s.classList.remove('gone');startGame();out.step2=s.classList.contains('s2');
   $('#nm').value='Ahmed';$('#nmgo').click();out.name=S.name;out.picking=S.pick;
