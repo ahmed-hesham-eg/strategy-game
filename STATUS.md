@@ -26,3 +26,5 @@ Tests: headless chrome hashes flow, sim, audit, t7, svt:EGY must print AUDIT {"e
 ## 01:23 MERGED phase1x to main (eef173b), tags stable-before-phase1x, stable-phase1x, live VERSION 20261130012200. Backup backup_phase1x_0123.zip. Next: Phase 2 remaining items (storage caps, unemployment, consumer goods, data-driven BLD).
 
 ## 01:38 Phase 2 additions (core14.js, CFG12): storage caps (cap14, shown in Resources), unemployment and consumer goods (State affairs > budget; both lower mood target). Tests all err:[]. NOT built in Phase 2: data-driven BLD (kept as is, logged in DECISIONS), new buildings (bakery, port etc.) -> see MISSING_ASSETS.
+
+## 01:42 Phase 3 trade (core15.js, CFG13): standing buy/sell deals every 30 days, trade report (imports, exports, balance), blockade check (war, embargo, sanctions stop trade and end deals), dotted routes on the map for deals and shipments. Already existed: price by relations/distance, delivery days, escort, raid risk, embargoes, UN sanctions, black market. Tests all err:[].
