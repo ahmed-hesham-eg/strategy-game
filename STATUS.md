@@ -22,3 +22,5 @@ Tests: headless chrome hashes flow, sim, audit, t7, svt:EGY must print AUDIT {"e
 - C: relations lines verified (red dashed enemies, green allies). Deposit zoom grouping: NOT done yet.
 - D: gauge icons replace smileys, Priority labels, vignette, serif headings, tabular numbers.
 - Tests flow/sim/audit/t7/svt:EGY: all err:[].
+
+## 01:23 MERGED phase1x to main (eef173b), tags stable-before-phase1x, stable-phase1x, live VERSION 20261130012200. Backup backup_phase1x_0123.zip. Next: Phase 2 remaining items (storage caps, unemployment, consumer goods, data-driven BLD).
