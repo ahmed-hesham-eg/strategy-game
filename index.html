@@ -534,7 +534,7 @@ capt:'<path d="M10 62c4-24 18-34 34-30 10 4 20-4 32 0 10 4 14 20 8 34-4 10-24 14
 GL.sanctions=GL.sanction;window.GLY=GL;
 const BG={embassy:['#3a78b8','#a8d0ea'],pact:['#2f8a8a','#a8dcd0'],alliance:['#2a4a8a','#7a9ad0'],trade:['#b8883a','#f0d890'],research:['#2a4a6a','#5a9ab8'],troops:['#5a6a3a','#b8c488'],arms:['#6a5a3a','#b8a070'],sanction:['#8a2a2a','#e08a6a'],attack:['#7a1a1a','#d86a4a'],spy:['#1a1a28','#4a4a68'],sabotage:['#3a2a2a','#a85a2a'],nuke:['#6a2a1a','#f4a43a'],coup:['#4a2a5a','#a86aa8'],annex:['#3a6a4a','#a8d098'],askattack:['#5a3a3a','#c8887a'],insult:['#8a6a1a','#e8c868'],giftarmy:['#4a5a3a','#a8b888'],gift:['#8a2a4a','#e08aa8'],improve:['#a83a5a','#f0a8b8'],sov:['#3a5a8a','#a8c8e8'],aid:['#a8782a','#f0d088'],donate:['#3a6a4a','#b8d8a0'],ideology:['#8a1a1a','#d86a4a'],mission:['#a8882a','#f4e0a0'],eco:['#4a4a52','#cfd6dc'],war:['#2a2e32','#6a7078'],dip:['#2a5a8a','#8ac0e0'],space:['#1a2a4a','#4a6a9a'],capt:['#3a6a4a','#a8d098']};
 const bg=(k,id,w,h)=>{const c=BG[k]||BG.embassy;return '<defs><linearGradient id="sy'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient><radialGradient id="sr'+id+'"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="'+w+'" height="'+h+'" fill="url(#sy'+id+')"/><circle cx="'+w/2+'" cy="'+h/2+'" r="'+Math.min(w,h)*.5+'" fill="url(#sr'+id+')"/>'};
-Object.keys(GL).forEach(k=>{ACT_ART[k]=g=>bg(k,g,184,92)+'<g transform="translate(46 4) scale(.84)">'+GL[k]+'</g>'});
+window.SYMBG=bg;window.SYMGL=GL;window.SYMBGC=BG;Object.keys(GL).forEach(k=>{ACT_ART[k]=g=>bg(k,g,184,92)+'<g transform="translate(46 4) scale(.84)">'+GL[k]+'</g>'});
 ['capt'].forEach(k=>{});
 actThumb=function(k,i){const f=ACT_ART[k]||ACT_ART.embassy;return '<svg viewBox="0 0 184 92" preserveAspectRatio="xMidYMid slice">'+f('g'+i+k)+'</svg>'};
 poster=function(k,i){const id='p'+i+k;return '<svg viewBox="0 0 210 370" preserveAspectRatio="xMidYMid slice">'+bg(k,id,210,370)+'<g transform="translate(15 100) scale(1.8)">'+(GL[k]||GL.attack)+'</g></svg>'};
@@ -867,7 +867,7 @@ function sheetPage(p){SH.pg=p;renderSheet()}
 function actClick(k){const a=ACTS.find(x=>x.k===k),c=CD[SH.iso];if(a.special==='attack'){openAttack(SH.iso);return}
   const dead=a.flag&&fl(SH.iso)[a.flag];const err=dead?null:a.need(c);if(err){toast(err);return}openActModal(a,c,!!dead)}
 function runAct(k,off,inst){const a=ACTS.find(x=>x.k===k),c=CD[SH.iso];const cost=off?{}:actCost(a,c);const dd=actDays(a,c),gm=Math.max(1,Math.ceil(dd*.7));
-  if(!canPay(cost)){toast('Not enough coins');return}if(inst&&S.gems<gm){toast('Not enough gems');return}
+  if(!canPay(cost)){toast('Not enough coins');return}if(inst&&S.gems<gm){toast('Not enough prestige');return}
   pay(cost);const it={t:'act',k,iso:SH.iso,off:!!off,left:dd};closeModal();
   if(inst){S.gems-=gm;finish(it)}else{S.q.push(it);toast(a.n+' under way: '+dd+' days')}updHUD();renderSheet()}
 /* ================= PICKERS ================= */
@@ -882,7 +882,7 @@ function openBuildModal(id){BM={id,q:1};renderBM()}
 function bmCost(){const b=BYID[BM.id],c={};for(const r in b.cost)c[r]=b.cost[r]*BM.q;return c}
 function bmUpd(){renderBM();const e=$('#bmq');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}}
 function bmMax(){const b=BYID[BM.id];let n=999;for(const r in b.cost)n=Math.min(n,Math.floor(S.res[r]/b.cost[r]));BM.q=Math.max(1,n);renderBM()}
-function doBuild(inst){const b=BYID[BM.id],cost=bmCost(),gm=bgems(b,BM.q);if(!canPay(cost)){toast('Not enough resources. Tap + to buy more.');return}if(inst&&S.gems<gm){toast('Not enough gems');return}
+function doBuild(inst){const b=BYID[BM.id],cost=bmCost(),gm=bgems(b,BM.q);if(!canPay(cost)){toast('Not enough resources. Tap + to buy more.');return}if(inst&&S.gems<gm){toast('Not enough prestige');return}
   pay(cost);if(inst){S.gems-=gm;S.bcnt[b.id]+=BM.q;toast(b.n+' x'+BM.q+' built')}else{S.q.push({t:'build',id:b.id,qty:BM.q,left:b.days});S.bq[b.id]=(S.bq[b.id]||0)+BM.q;toast(b.n+' started: '+b.days+' days')}
   closeModal();updHUD();refreshOpen()}
 /* ================= TRADE ================= */
@@ -893,7 +893,7 @@ function trDays(){return Math.max(2,Math.round(dist(TR.iso)/45))}
 function trUpd(){renderTrade();const e=$('#trq');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}}
 function trMax(){TR.q=Math.max(1,Math.floor(S.coins/(trPrice()/TR.q)));renderTrade()}
 function pickTrade(){pickCountry('Trade partner',i=>{TR.iso=i;renderTrade()},c=>fl(c.iso).embassy||true)}
-function doTrade(inst){const p=trPrice(),dd=trDays(),gm=Math.round(dd*.55);if(S.coins<p){toast('Not enough coins');return}if(inst&&S.gems<gm){toast('Not enough gems');return}S.coins-=p;
+function doTrade(inst){const p=trPrice(),dd=trDays(),gm=Math.round(dd*.55);if(S.coins<p){toast('Not enough coins');return}if(inst&&S.gems<gm){toast('Not enough prestige');return}S.coins-=p;
   if(inst){S.gems-=gm;S.res[TR.res]+=TR.q;toast(fc(TR.q)+' '+RNAME[TR.res]+' bought')}else{S.q.push({t:'trade',res:TR.res,qty:TR.q,left:dd,iso:TR.iso});toast('Contract signed: delivery in '+dd+' days')}closeModal();updHUD();refreshOpen()}
 /* ================= INFO MODAL ================= */
 function popRules(){infoModal('Population','<p class="pt">If the population declines by more than ten times, the game ends with a revolt.</p><p class="pt">To increase the birth rate: keep taxes low, keep a food surplus, and raise funding for healthcare, law enforcement and environmental safety.</p><p class="pt">Annexing territory is the fastest way to grow your population.</p><p class="pt">Now: '+fc(S.pop)+' people, '+(S.popDelta>=0?'+':'')+fc(S.popDelta)+' a day. Food surplus: '+fc(foodSurplus())+' a day.</p>','man',['Resources','openRes(0)'])}
@@ -905,7 +905,7 @@ function nlocked(b,r,c){return c>0&&nlv(b,r,c-1)<1}
 function openBranch(k){RB=k;renderBranch()}
 let RB='war';
 function doRes(r,c,inst){const cs=rcost(RB,r,c),gm=Math.max(1,Math.ceil(cs*.5));if(S.rcur){toast('The lab is busy');return}
-  if(inst){if(S.gems<gm){toast('Not enough gems');return}S.gems-=gm;S.rs[RB][r][c]++;S.rdone++;toast('Researched '+RTREE[RB].rows[r][c])}
+  if(inst){if(S.gems<gm){toast('Not enough prestige');return}S.gems-=gm;S.rs[RB][r][c]++;S.rdone++;toast('Researched '+RTREE[RB].rows[r][c])}
   else{const dur=Math.max(1,Math.round(cs*(1-.0*rbonus(RB))));S.rcur={b:RB,r,c,left:dur,total:dur};toast('Research started: '+dur+' days')}closeModal();updHUD();renderBranch()}
 function openChain(){RB='eco';renderBranch()}
 /* ================= ARMY ================= */
@@ -918,7 +918,7 @@ function tuCost(){const u=UBYID[TU.id],c={coins:u.coin*TU.q};for(const e in u.eq
 function tuDays(){const u=UBYID[TU.id];return u.d+Math.floor(Math.log10(TU.q+1)*2)}
 function tuUpd(){renderTrain();const e=$('#tuq');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}}
 function tuMax(){const u=UBYID[TU.id];let n=Math.floor(S.coins/u.coin);for(const e in u.eq)n=Math.min(n,Math.floor(S.res[e]/u.eq[e]));TU.q=Math.max(1,n);renderTrain()}
-function doTrain(inst){const cost=tuCost(),dd=tuDays(),gm=Math.max(1,Math.ceil(dd*.9));if(!canPay(cost)){toast('Not enough coins or equipment');return}if(inst&&S.gems<gm){toast('Not enough gems');return}pay(cost);const u=UBYID[TU.id];
+function doTrain(inst){const cost=tuCost(),dd=tuDays(),gm=Math.max(1,Math.ceil(dd*.9));if(!canPay(cost)){toast('Not enough coins or equipment');return}if(inst&&S.gems<gm){toast('Not enough prestige');return}pay(cost);const u=UBYID[TU.id];
   if(inst){S.gems-=gm;S.units[u.id]+=TU.q;if(u.id==='tank')S.trained.tank+=TU.q;toast(TU.q+' '+u.n+' trained')}else{S.q.push({t:'train',id:u.id,qty:TU.q,left:dd});S.bq['u'+u.id]=(S.bq['u'+u.id]||0)+TU.q;toast('Training: '+dd+' days')}closeModal();updHUD();refreshOpen()}
 /* ================= ATTACK ================= */
 let AT={iso:'CAN',u:{}};
@@ -946,7 +946,7 @@ function startQ(id){const d=qdef(id);S.qs[id]={base:d.base?d.base():0};if(id==='
 function claimQ(id){const d=qdef(id);give(d.rw);S.qs[id].done=true;toast('Reward claimed');updHUD();openQuests()}
 /* ================= SIDE BUTTONS ================= */
 function openMenu(){infoModal('Menu','<div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><div class="btn green" onclick="openQuests()">Quests</div><div class="btn green" onclick="popRules()">Population rules</div><div class="btn green" onclick="openRes(0)">Resources</div><div class="btn teal" onclick="newGame()">New Game</div></div>','man')}
-function openTreasury(){const pd=perDay();infoModal('Treasury','<div class="row"><span>Coins</span><span>'+fc(S.coins)+'</span></div><div class="row"><span>Income per day</span><span class="grn">+'+fc(pd.coins)+'</span></div><div class="row"><span>Gems</span><span>'+S.gems+'</span></div><div class="row"><span>Stars</span><span>'+S.stars+'</span></div><p class="pt">Exchange coins for gems: 100k coins buy 10 gems.</p>','doc',['Exchange 100k','exGem()'])}
+function openTreasury(){const pd=perDay();infoModal('Treasury','<div class="row"><span>Coins</span><span>'+fc(S.coins)+'</span></div><div class="row"><span>Income per day</span><span class="grn">+'+fc(pd.coins)+'</span></div><div class="row"><span>Prestige</span><span>'+S.gems+'</span></div><div class="row"><span>Stars</span><span>'+S.stars+'</span></div><p class="pt">Prestige is earned by playing: missions, good decisions, a stable mood and power. It cannot be bought.</p>','doc')}
 function exGem(){if(S.coins<1e5){toast('You need 100k coins');return}S.coins-=1e5;S.gems+=10;toast('+10 gems');updHUD();openTreasury()}
 function openChat(){infoModal('Advisors','<p class="pt"><b>Chief of Staff:</b> Our army is '+fmt(armyPower())+' strong. Egypt, '+CD.EGY.name+', sits at '+Math.round(S.rel.EGY)+' relations.</p><p class="pt"><b>Treasurer:</b> Income is '+fc(perDay().coins)+' coins a day. Food surplus: '+fc(foodSurplus())+' a day.</p><p class="pt"><b>Engineer:</b> Electricity surplus is '+surplus()+'. Every new factory eats power. Keep it above zero or output halves.</p>','man')}
 function openMail(){infoModal('Mail','<p class="pt"><b>Welcome, President.</b> Tap a country on the map to open its sheet. Build in Buildings, research in the lab, train in the Army, and send armies from the Military menu.</p><p class="pt">Play, pause and fast-forward at the bottom right move the calendar. Each day runs production, builds, research and treaties.</p>','man')}
@@ -1471,7 +1471,7 @@ function labels6(k){const fp=11,out=[],rects=[];const hit=r=>rects.some(q=>r[0]<
  const vis=MAP.filter(m=>m.c&&CD[m.id]).map(m=>({m,x:V.x+m.cx*k,y:V.y+m.cy*k})).filter(p=>p.x>-30&&p.x<MW+30&&p.y>-10&&p.y<MH+10);
  vis.sort((p,q)=>(q.m.id===MY)-(p.m.id===MY)||(q.m.id===S.sel)-(p.m.id===S.sel)||q.m.a-p.m.a);
  const pending=[];
- try{const mr=document.getElementById('map').getBoundingClientRect();document.querySelectorAll('#hudl>*,#hudr>*,#stat>*,#stat,#avatarw,#flagbtn,#rlegend,#hint.on,#xchg').forEach(e=>{const r=e.getBoundingClientRect();if(r.width>0&&r.height>0)rects.push([r.left-mr.left-3,r.top-mr.top-3,r.width+6,r.height+6])})}catch(e){}
+ try{const mr=document.getElementById('map').getBoundingClientRect();document.querySelectorAll('#hudl>*,#hudr>*,#stat>*,#stat,#avatarw,#flagbtn,#rlegend,#alert10,#hint.on,#xchg').forEach(e=>{const r=e.getBoundingClientRect();if(r.width>0&&r.height>0)rects.push([r.left-mr.left-3,r.top-mr.top-3,r.width+6,r.height+6])})}catch(e){}
  if(!window.P2D)window.P2D={};const cvx=window.CVX||(window.CVX=document.createElement('canvas').getContext('2d'));
  const inside=(m,sx,sy)=>{let P=window.P2D[m.id];if(!P)P=window.P2D[m.id]=new Path2D(m.d);return cvx.isPointInPath(P,(sx-V.x)/k,(sy-V.y)/k,'evenodd')};
  const boxIn=(m,r)=>{const e=2,x0=r[0]-e,y0=r[1]-e,x1=r[0]+r[2]+e,y1=r[1]+r[3]+e;for(let i=0;i<=6;i++){const x=x0+(x1-x0)*i/6;if(!inside(m,x,y0)||!inside(m,x,y1))return false}for(let i=1;i<6;i++){const y=y0+(y1-y0)*i/5;if(!inside(m,x0,y)||!inside(m,x1,y)||!inside(m,(x0+x1)/2,y))return false}return true};
@@ -2170,6 +2170,244 @@ const _ng8=newGame;newGame=function(){if(S&&!S.pick&&S.missions&&S.day>0){infoMo
 if(!ISTEST||/svt/.test(location.hash)){setInterval(()=>{svSave()},15000);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)svSave()});window.addEventListener('pagehide',()=>{svSave()})}
 setTimeout(svInit,50);
+/* config/balance.js : every pacing and cost number for the event engine lives here. */
+const CFG10={
+ eventEveryDays:7,      // the director looks for an event once a week
+ expireDays:21,         // an unanswered event lapses after this many days
+ minCost:1000,          // smallest money amount used in costs and gains
+ lowResFrac:.35,        // a resource counts as short below this share of its peak stock
+ repeatGap:21,          // the same event can not fire again within this many days (unless it sets its own cooldown)
+ maxInbox:60,
+ reportEveryDays:28     // treasurer report into the inbox
+};
+/* data/events.js : ADD YOUR OWN EVENTS HERE. No engine code needed.
+ Each event is one object in EVENTS. Fields:
+  id        unique name
+  cat       economy | military | politics | energy | disaster | health | diplomacy | media | crisis
+  title     text. Tokens: {me} {rival} {patron} {nb} {nb2} {res} {give}
+  text      text. Same tokens.
+  when      conditions that must ALL be true (see COND10 in core10.js for the list):
+            appr:{lt,gt}  coins:{lt,gt} (money in treasury)  coinsDays:{lt,gt} (treasury as days of income)
+            day:{gt,lt}   armyRatio:{who,gt,lt} (their army / yours; who = rival|nb|nb2|patron)
+            rel:{who,gt,lt}  elec:'deficit'|'tight'  short:'any'|resource  need:true  give:true
+            war:'near'|'none'   flag:'name' (a memory set by an earlier choice)  noflag:'name'
+            tax:{gt,lt}  min:{key:'hea',lt,gt}  pop:{gt,lt}  custom:(c)=>boolean
+  weight    higher = drawn more often among events that are true now (default 1)
+  cooldown  days before it may fire again (default CFG10.repeatGap)
+  chainOnly true = never drawn by itself, only fires as a follow-up (see next)
+  adv       one line for each adviser: war, fin, for, spy, ppl
+  opts      2 or 3 choices. Each choice:
+            t       button text
+            cost    {coins:0.05}  share of the treasury (min CFG10.minCost). The choice is blocked if it can not be paid.
+            fx      effects: prestige:+2 (points)  coins:+0.04 (share of treasury)  appr:+3  army:+0.03 (share)  taxr:+2
+                    rel:{rival:-4,patron:+8,nb:+5,region:+2}   min:{hea:+1}   res:{food:+0.2} (share of peak stock)
+                    flag:'name'  (sets a memory)   clearflag:'name'
+            next    {id:'other_event',days:20}   queues a follow-up event
+            log     one line for the Chronicle
+            go      'trade'  opens the trade screen for the missing resource
+ The preview line under each button is built from cost and fx, so it is always true.
+*/
+const EVENTS=[
+/* ---------------- ECONOMY ---------------- */
+{id:'treasury_low',cat:'economy',title:'The treasury is running low',text:'Income no longer covers spending. Ministries ask for payments that cannot be made on time.',
+ when:{coinsDays:{lt:25},day:{gt:20}},weight:3,cooldown:45,
+ adv:{fin:'Raise taxes a little or borrow. Waiting makes both options worse.',ppl:'People already feel prices. Another tax will be noticed.',for:'{patron} would lend, but a loan buys influence over us.'},
+ opts:[{t:'Raise taxes',fx:{taxr:+2,appr:-3},log:'You raised taxes to fill the treasury.'},
+       {t:'Borrow from {patron}',fx:{coins:+0.25,rel:{patron:-2},flag:'debt'},next:{id:'loan_due',days:40},log:'You borrowed from {patron}.'},
+       {t:'Cut spending',fx:{coins:+0.08,appr:-2},log:'You cut public spending.'}]},
+{id:'loan_due',cat:'economy',chainOnly:1,title:'The loan from {patron} falls due',text:'{patron} reminds you that the loan is due. The first payment is expected this month.',
+ adv:{fin:'Paying on time keeps credit open for later.',for:'A delay costs trust, not only money.',ppl:'The people do not follow these deals.'},
+ opts:[{t:'Repay now',cost:{coins:.12},fx:{rel:{patron:+3},clearflag:'debt'},log:'You repaid {patron} on time.'},
+       {t:'Ask for more time',fx:{rel:{patron:-5},appr:0,clearflag:'debt'},log:'You asked {patron} for more time.'}]},
+{id:'treasury_surplus',cat:'economy',title:'A budget surplus',text:'Revenue has run ahead of spending for some time. The treasurer asks what to do with the extra funds.',
+ when:{coinsDays:{gt:150},appr:{gt:40}},weight:2,cooldown:60,
+ adv:{fin:'Keep a reserve. Hard years always come.',ppl:'Cut taxes. People should feel the good times.',war:'A part belongs to the armed forces.'},
+ opts:[{t:'Hold a reserve',fx:{appr:+1},log:'You kept the surplus as a reserve.'},
+       {t:'Cut taxes',fx:{taxr:-2,appr:+4},log:'You cut taxes after a surplus.'},
+       {t:'Fund the army',cost:{coins:.06},fx:{army:+0.03},log:'You spent a surplus on the army.'}]},
+{id:'resource_shortage',cat:'economy',title:'Shortage of {res}',text:'Stocks of {res} are falling fast. Factories and builders wait for deliveries.',
+ when:{short:'any'},weight:3,cooldown:30,
+ adv:{fin:'Buying on the open market gets dearer each week.',for:'{patron} may help if asked.',ppl:'Shortages mean lost jobs.'},
+ opts:[{t:'Open a trade deal',go:'trade',log:'You looked for {res} on the world market.'},
+       {t:'Ask {patron} for help',fx:{coins:+0.1,rel:{patron:-2}},log:'You asked {patron} for help with {res}.'},
+       {t:'Ration use',fx:{appr:-2},log:'You rationed {res}.'}]},
+{id:'buyer_for_goods',cat:'economy',title:'A buyer wants your {give}',text:'A trading house offers a good price for your {give}. Selling fills the treasury, but the stock also feeds your factories.',
+ when:{give:true,day:{gt:25}},weight:1,cooldown:40,
+ adv:{fin:'The offer is worth a solid sum today.',war:'Our own needs come first.',ppl:'Exports mean jobs at the ports.'},
+ opts:[{t:'Accept the offer',fx:{coins:+0.1,appr:-1},log:'You sold {give} abroad.'},{t:'Keep the stock',fx:{appr:+1},log:'You kept your {give} at home.'}]},
+{id:'tax_grumble',cat:'economy',title:'Complaints about taxes',text:'Shopkeepers and small firms say the tax rate is too high. Several have stopped paying on time.',
+ when:{tax:{gt:22},appr:{lt:60}},weight:2,cooldown:40,
+ adv:{fin:'Revenue falls if too many stop paying.',ppl:'People feel squeezed.',spy:'The opposition uses it.'},
+ opts:[{t:'Lower the tax rate',fx:{taxr:-2,appr:+3},log:'You lowered taxes after complaints.'},{t:'Hold firm',fx:{appr:-3},log:'You held the tax rate.'},{t:'Targeted relief',cost:{coins:.04},fx:{appr:+2},log:'You gave relief to small firms.'}]},
+{id:'harvest_bad',cat:'economy',title:'A poor harvest',text:'Farms report low yields. Food stocks are thin and prices in the markets are rising.',
+ when:{short:'food'},weight:3,cooldown:40,
+ adv:{fin:'Importing food costs more each week.',ppl:'People remember hunger for years.',for:'Several neighbours have food to sell.'},
+ opts:[{t:'Import food',cost:{coins:.06},fx:{res:{food:+0.25}},log:'You imported food after a poor harvest.'},{t:'Subsidize farms',cost:{coins:.04},fx:{res:{food:+0.1},appr:+1},log:'You subsidized farmers.'},{t:'Ration food',fx:{appr:-3},log:'You rationed food.'}]},
+{id:'strike_threat',cat:'economy',title:'Workers threaten a strike',text:'Unions in heavy industry demand higher pay and safer work. A strike would stop output for weeks.',
+ when:{appr:{lt:52},day:{gt:30}},weight:2,cooldown:50,
+ adv:{fin:'A pay rise costs money. A strike costs more.',ppl:'The demands are fair.',war:'Strikes in the arms plants are dangerous.'},
+ opts:[{t:'Meet the demands',cost:{coins:.05},fx:{appr:+4},log:'You met the demands of the unions.'},{t:'Negotiate',cost:{coins:.02},fx:{appr:+1},log:'You negotiated with the unions.'},{t:'Refuse',fx:{appr:-4},next:{id:'strike_follow',days:14},log:'You refused the demands of the unions.'}]},
+{id:'strike_follow',cat:'economy',chainOnly:1,title:'The strike begins',text:'Talks failed and workers have left the plants. Output has dropped and the mood in the cities is sour.',
+ adv:{fin:'Every week of strike costs us dearly.',ppl:'Settle it before it spreads.',spy:'Agitators support the strikers.'},
+ opts:[{t:'Settle now',cost:{coins:.08},fx:{appr:+3},log:'You settled the strike.'},{t:'Wait it out',fx:{appr:-3,coins:-0.04},log:'You waited out the strike.'}]},
+{id:'export_orders',cat:'economy',title:'Foreign orders arrive',text:'Buyers abroad want more of what your factories make. Filling the orders needs credit for materials.',
+ when:{appr:{gt:55},coinsDays:{gt:40},day:{gt:50}},weight:1,cooldown:60,
+ adv:{fin:'The margin is good if we deliver on time.',ppl:'More orders mean more jobs.',for:'It also builds ties with the buyers.'},
+ opts:[{t:'Take the orders',cost:{coins:.04},fx:{coins:+0.12,appr:+1},log:'You took foreign orders.'},{t:'Decline',log:'You declined foreign orders.'}]},
+/* ---------------- ENERGY ---------------- */
+{id:'blackout',cat:'energy',title:'Rolling blackouts',text:'Demand for power has passed supply. Mines and factories run at reduced speed and districts lose power in turns.',
+ when:{elec:'deficit'},weight:5,cooldown:30,
+ adv:{fin:'Emergency fuel imports are costly but quick.',ppl:'Cities without light turn angry fast.',war:'Hospitals and bases must stay on the grid.'},
+ opts:[{t:'Buy emergency fuel',cost:{coins:.06},fx:{appr:+2},log:'You bought emergency fuel for the grid.'},{t:'Ration industry',fx:{appr:-1},log:'You rationed power for industry.'},{t:'Do nothing',fx:{appr:-4},next:{id:'blackout_anger',days:10},log:'You let the blackouts continue.'}]},
+{id:'blackout_anger',cat:'energy',chainOnly:1,title:'Anger over the blackouts',text:'Night after night without power has brought crowds into the streets. They ask for a plan and a date.',
+ adv:{ppl:'Give them a plan, even a small one.',fin:'A plan means building plants. That takes money.',spy:'The opposition leads the crowds.'},
+ opts:[{t:'Announce a power plan',cost:{coins:.05},fx:{appr:+4},log:'You announced a power plan.'},{t:'Blame the past government',fx:{appr:-2},log:'You blamed earlier governments for the blackouts.'}]},
+{id:'grid_tight',cat:'energy',title:'The grid is at its limit',text:'Power use is close to supply. One accident or a hot summer could cause blackouts.',
+ when:{elec:'tight'},weight:2,cooldown:45,
+ adv:{fin:'Building a plant now is cheaper than a crisis later.',war:'The army wants a reserve for the bases.'},
+ opts:[{t:'Fund a new plant',cost:{coins:.07},fx:{appr:+1},log:'You funded more power capacity.'},{t:'Wait',fx:{},log:'You waited on the power grid.'}]},
+{id:'oil_spike',cat:'energy',title:'Oil prices jump',text:'Prices for oil have jumped on the world market. Your country has little of its own.',
+ when:{need:true,short:'oil'},weight:2,cooldown:40,
+ adv:{fin:'Buy now, or prices go higher.',for:'{patron} could sell at a fair price.',ppl:'Transport costs hit every family.'},
+ opts:[{t:'Buy now',cost:{coins:.06},fx:{res:{oil:+0.25}},log:'You bought oil during a price jump.'},{t:'Ask {patron}',fx:{res:{oil:+0.15},rel:{patron:-2}},log:'You asked {patron} for oil.'},{t:'Wait',fx:{appr:-2},log:'You waited out the oil price spike.'}]},
+{id:'plant_accident',cat:'disaster',title:'Accident at an overloaded plant',text:'A turbine failed at a plant that ran above its safe load. Repairs are needed before it can restart.',
+ when:{elec:'tight',day:{gt:40}},weight:1,cooldown:90,
+ adv:{fin:'Repairs now cost less than a long outage.',war:'Check the plants for sabotage.',ppl:'Workers were hurt. People expect action.'},
+ opts:[{t:'Repair at once',cost:{coins:.05},fx:{appr:+1},log:'You repaired the failed turbine.'},{t:'Repair slowly',cost:{coins:.02},fx:{appr:-2},log:'You repaired the plant slowly.'}]},
+/* ---------------- MILITARY ---------------- */
+{id:'rival_buildup',cat:'military',title:'{rival} builds up its army',text:'{rival} now fields a much larger army than yours. Its neighbours are watching, and so are you.',
+ when:{armyRatio:{who:'rival',gt:1.15}},weight:4,cooldown:35,
+ adv:{war:'Their army outgrows ours. We should answer before the gap grows.',fin:'Matching them drains the treasury.',for:'Talk first. Neighbours who talk rarely march.'},
+ opts:[{t:'Raise the defense budget',cost:{coins:.05},fx:{army:+0.04,rel:{rival:-4}},log:'You raised the defense budget as {rival} built up.'},{t:'Open talks',cost:{coins:.02},fx:{rel:{rival:+6}},log:'You sent envoys to {rival}.'},{t:'Wait and watch',fx:{rel:{rival:-2}},log:'You watched {rival} and waited.'}]},
+{id:'border_incident',cat:'military',title:'Incident on the {rival} border',text:'Patrols met in disputed ground and shots were fired. Both sides call it a provocation.',
+ when:{rel:{who:'rival',lt:45},armyRatio:{who:'rival',gt:.5}},weight:3,cooldown:50,
+ adv:{war:'Show strength now, or they test us again.',for:'Contact them quietly. Both sides want to step back.',ppl:'The public follows the news with anger.'},
+ opts:[{t:'Move troops to the border',cost:{coins:.04},fx:{army:+0.01,rel:{rival:-4},appr:+2},next:{id:'border_follow',days:12},log:'You moved troops to the {rival} border.'},{t:'Call a hotline',fx:{rel:{rival:+4}},log:'You phoned the leaders of {rival}.'},{t:'Protest in public',fx:{rel:{rival:-2},appr:+1},log:'You protested the incident with {rival}.'}]},
+{id:'border_follow',cat:'military',chainOnly:1,title:'{rival} answers with its own deployment',text:'{rival} has moved units close to the line. Both capitals now watch every convoy.',
+ adv:{war:'We hold. Backing down costs more than staying.',for:'A joint pullback saves face for both.',fin:'This standoff is expensive.'},
+ opts:[{t:'Propose a pullback',cost:{coins:.02},fx:{rel:{rival:+5},army:-0.005},log:'You proposed a joint pullback with {rival}.'},{t:'Hold the line',fx:{rel:{rival:-3},appr:+1},log:'You held the line against {rival}.'}]},
+{id:'arms_offer',cat:'military',title:'{patron} offers weapons',text:'{patron} offers to sell arms at a friendly price. Your neighbours will notice who your supplier is.',
+ when:{rel:{who:'patron',gt:60},armyRatio:{who:'rival',gt:.8}},weight:2,cooldown:50,
+ adv:{war:'New weapons would close the gap.',fin:'Spare parts will cost more later.',spy:'A supplier can also cut you off.'},
+ opts:[{t:'Buy the weapons',cost:{coins:.05},fx:{army:+0.03,rel:{patron:+3,rival:-3}},log:'You bought arms from {patron}.'},{t:'Decline',log:'You declined the arms offer of {patron}.'}]},
+{id:'army_behind',cat:'military',title:'The army falls behind',text:'Officers report old equipment and thin ranks compared to {rival}. They ask for a larger budget.',
+ when:{armyRatio:{who:'rival',gt:1.6},appr:{gt:45}},weight:2,cooldown:60,
+ adv:{war:'Without funds we cannot hold the border.',fin:'The money has to come from somewhere.',ppl:'Few want higher taxes for guns.'},
+ opts:[{t:'Fund the army',cost:{coins:.07},fx:{army:+0.05},log:'You gave the army a larger budget.'},{t:'Ask for allies',fx:{rel:{patron:+3}},log:'You asked {patron} for security ties.'},{t:'Refuse',fx:{appr:+1,rel:{rival:-1}},log:'You refused the army budget.'}]},
+{id:'conscription',cat:'military',title:'Conscription debate',text:'The general staff wants longer service for recruits. Families are against it.',
+ when:{day:{gt:45},appr:{gt:45}},weight:1,cooldown:90,
+ adv:{war:'Longer service gives a stronger reserve.',ppl:'Families do not want it.',fin:'Conscripts are cheaper than volunteers.'},
+ opts:[{t:'Extend service',fx:{army:+0.04,appr:-3},log:'You extended military service.'},{t:'Keep volunteers',cost:{coins:.03},fx:{army:+0.01,appr:+1},log:'You kept a volunteer army.'}]},
+{id:'war_next_door',cat:'military',title:'War in the neighbourhood',text:'Fighting has broken out between countries close to your border. Refugees and arms dealers will follow.',
+ when:{war:'near'},weight:3,cooldown:45,
+ adv:{war:'Raise readiness along the border.',for:'Stay neutral and offer to mediate.',fin:'War nearby hurts trade.'},
+ opts:[{t:'Raise readiness',cost:{coins:.03},fx:{army:+0.02,appr:+1},log:'You raised readiness because of the war nearby.'},{t:'Offer to mediate',fx:{rel:{region:+2}},log:'You offered to mediate in the war nearby.'},{t:'Stay out',fx:{},log:'You stayed out of the war nearby.'}]},
+{id:'spy_scare',cat:'military',title:'Foreign agents caught',text:'Counter-intelligence arrested people photographing bases. Papers point to {rival}.',
+ when:{rel:{who:'rival',lt:50}},weight:2,cooldown:60,
+ adv:{spy:'There are more of them. We should look wider.',for:'A public protest ends the quiet.',war:'Move sensitive units.'},
+ opts:[{t:'Expand counter-intelligence',cost:{coins:.03},fx:{rel:{rival:-1}},log:'You expanded counter-intelligence.'},{t:'Expel quietly',fx:{rel:{rival:-2}},log:'You expelled agents of {rival} quietly.'},{t:'Make it public',fx:{rel:{rival:-5},appr:+2},log:'You made the spy case public.'}]},
+{id:'ally_support',cat:'military',title:'{patron} asks for public support',text:'{patron} is in a dispute with {rival} and asks you to back it in a public statement.',
+ when:{rel:{who:'patron',gt:55},rel2:{who:'rival',lt:60}},weight:2,cooldown:60,
+ adv:{for:'Supporting a friend is how friendships last.',spy:'{rival} will remember this.',fin:'It costs nothing today.'},
+ opts:[{t:'Back {patron}',fx:{rel:{patron:+5,rival:-4}},log:'You backed {patron} in public.'},{t:'Stay neutral',fx:{rel:{patron:-2}},log:'You stayed neutral in the {patron} dispute.'}]},
+/* ---------------- DIPLOMACY ---------------- */
+{id:'aid_request',cat:'diplomacy',title:'{nb} asks for help',text:'{nb} faces a hard year and asks you for a loan. A friend in need remembers who answered.',
+ when:{rel:{who:'nb',gt:45}},weight:2,cooldown:60,
+ adv:{fin:'Part of it may never come back.',for:'Helping a neighbour builds trust that lasts.',ppl:'Some at home ask why we help abroad first.'},
+ opts:[{t:'Lend the money',cost:{coins:.05},fx:{prestige:+1,rel:{nb:+8}},log:'You lent money to {nb}.'},{t:'Refuse',fx:{rel:{nb:-3},appr:+1},log:'You turned down {nb}.'}]},
+{id:'patron_favour',cat:'diplomacy',title:'{patron} offers a favour',text:'{patron} offers cheap credit and support. In return it wants you to stand beside it in the region.',
+ when:{rel:{who:'patron',gt:65}},weight:2,cooldown:60,
+ adv:{for:'A strong patron is worth a lot. It also expects loyalty.',fin:'The credit is real money.',spy:'Some neighbours will not like it.'},
+ opts:[{t:'Accept',fx:{coins:+0.1,rel:{patron:+8,rival:-3}},log:'You stood with {patron} and took its credit.'},{t:'Decline politely',fx:{rel:{patron:-2},appr:+1},log:'You declined the offer of {patron}.'}]},
+{id:'trade_dispute',cat:'diplomacy',title:'A trade dispute with {nb}',text:'{nb} raised duties on your goods. Traders in both countries complain.',
+ when:{rel:{who:'nb',lt:50,gt:25}},weight:2,cooldown:45,
+ adv:{fin:'Duties hurt us more than them.',for:'Quiet talks usually fix this.',war:'Answer in kind, so they respect us.'},
+ opts:[{t:'Negotiate',cost:{coins:.02},fx:{rel:{nb:+5}},log:'You negotiated with {nb} over duties.'},{t:'Answer in kind',fx:{rel:{nb:-4},appr:+1},log:'You raised duties on {nb}.'}]},
+{id:'summit_offer',cat:'diplomacy',title:'{rival} proposes a summit',text:'{rival} invites you to talk about the border and trade. The meeting could warm relations or expose weakness.',
+ when:{rel:{who:'rival',gt:35,lt:55}},weight:2,cooldown:50,
+ adv:{for:'Meet them. Rivals who talk fight less.',spy:'They may use the meeting to read us.',war:'Go with a strong hand.'},
+ opts:[{t:'Attend',cost:{coins:.02},fx:{prestige:+2,rel:{rival:+7}},log:'You met {rival} at a summit.'},{t:'Decline',fx:{rel:{rival:-3}},log:'You declined the summit with {rival}.'}]},
+{id:'trade_mission',cat:'diplomacy',title:'{nb} proposes a trade mission',text:'{nb} wants to send a delegation of merchants and officials to open new trade lines.',
+ when:{rel:{who:'nb',gt:40,lt:75}},weight:1.5,cooldown:50,
+ adv:{fin:'More trade lines mean more income.',for:'It also builds a habit of cooperation.',spy:'Delegations can carry more than goods.'},
+ opts:[{t:'Welcome the mission',cost:{coins:.02},fx:{prestige:+1,rel:{nb:+6},coins:+0.06},log:'You welcomed a trade mission from {nb}.'},{t:'Postpone',fx:{rel:{nb:-1}},log:'You postponed the trade mission of {nb}.'}]},
+{id:'sanction_pressure',cat:'crisis',title:'{rival} lobbies to isolate you',text:'{rival} is urging other capitals to restrict trade with you. Some have started to listen.',
+ when:{rel:{who:'rival',lt:30},armyRatio:{who:'rival',gt:.8}},weight:2,cooldown:60,
+ adv:{for:'Counter with quiet visits to the fence-sitters.',fin:'Lost markets hurt exports.',spy:'The campaign is organised.'},
+ opts:[{t:'Send envoys',cost:{coins:.04},fx:{rel:{region:+3}},log:'You sent envoys to counter the campaign of {rival}.'},{t:'Ask {patron} to step in',fx:{rel:{patron:-2,rival:+1}},log:'You asked {patron} to step in.'},{t:'Ignore it',fx:{appr:-1,coins:-0.03},log:'You ignored the campaign of {rival}.'}]},
+{id:'un_vote',cat:'diplomacy',title:'International vote on {nb}',text:'An international body votes on a resolution against {nb}. Your vote is asked for by both sides.',
+ when:{day:{gt:50}},weight:1,cooldown:90,
+ adv:{for:'A vote is a signal. Think who reads it.',spy:'{patron} watches how you vote.',fin:'The resolution carries trade penalties.'},
+ opts:[{t:'Vote for the resolution',fx:{prestige:+1,rel:{nb:-6,patron:+3}},log:'You voted against {nb}.'},{t:'Abstain',fx:{},log:'You abstained on the vote about {nb}.'},{t:'Vote against',fx:{rel:{nb:+5,patron:-3}},log:'You voted for {nb}.'}]},
+{id:'refugees',cat:'crisis',title:'Refugees at the border',text:'A war in the region sends families toward your border. Some towns are ready to help, others are afraid.',
+ when:{war:'near',day:{gt:30}},weight:2,cooldown:60,
+ adv:{ppl:'Our towns are split on this.',for:'Taking them in earns respect abroad.',fin:'Care costs money this season.'},
+ opts:[{t:'Open the border',cost:{coins:.04},fx:{rel:{region:+2},appr:-1},log:'You opened the border to refugees.'},{t:'Close the border',fx:{rel:{region:-2},appr:+1},log:'You closed the border to refugees.'}]},
+{id:'great_powers',cat:'crisis',title:'Two powers court you',text:'{patron} and {rival} each ask where you stand in their rivalry. Both promise something.',
+ when:{rel:{who:'patron',gt:50},rel2:{who:'rival',gt:30,lt:60},day:{gt:60}},weight:1,cooldown:90,
+ adv:{for:'Neutrality keeps both doors open.',fin:'Each offers credit.',war:'Pick the stronger side.'},
+ opts:[{t:'Lean toward {patron}',fx:{coins:+0.08,rel:{patron:+5,rival:-5}},log:'You leaned toward {patron}.'},{t:'Stay neutral',fx:{appr:+1,rel:{patron:-1,rival:-1}},log:'You stayed neutral between the powers.'},{t:'Court {rival}',fx:{coins:+0.05,rel:{rival:+5,patron:-5}},log:'You courted {rival}.'}]},
+{id:'region_peace',cat:'diplomacy',title:'A peace conference in the region',text:'Neighbouring states meet to end a war and invite you to join as a guarantor.',
+ when:{war:'near',rel:{who:'nb',gt:35},day:{gt:70}},weight:1,cooldown:90,
+ adv:{for:'Guarantors gain voice and trust.',war:'It also binds our forces.',fin:'Peace brings trade back.'},
+ opts:[{t:'Join as guarantor',cost:{coins:.03},fx:{prestige:+2,rel:{region:+4}},log:'You joined a regional peace conference.'},{t:'Send an observer',fx:{rel:{region:+1}},log:'You sent an observer to the peace talks.'}]},
+/* ---------------- INTERNAL POLITICS ---------------- */
+{id:'unrest',cat:'politics',title:'The people are restless',text:'Prices are high and patience is short. Crowds gather in the main squares, calm so far.',
+ when:{appr:{lt:50}},weight:4,cooldown:30,
+ adv:{ppl:'They want bread and jobs, not speeches.',fin:'A relief payment is affordable.',spy:'A few agitators are stirring the crowds.'},
+ opts:[{t:'Pay a relief grant',cost:{coins:.05},fx:{appr:+6},log:'You paid a relief grant to calm the people.'},{t:'Give a speech',fx:{appr:+2},log:'You spoke to the nation.'},{t:'Do nothing',fx:{appr:-2},next:{id:'protest_march',days:12},log:'You let the unrest run its course.'}]},
+{id:'protest_march',cat:'politics',chainOnly:1,title:'Large protest march',text:'Thousands marched through the capital demanding change. Shops closed along the route.',
+ adv:{spy:'Opposition leaders organised it.',ppl:'Talk to them. Marchers want to be heard.',war:'The police are ready if needed.'},
+ opts:[{t:'Meet the organisers',cost:{coins:.02},fx:{appr:+3},log:'You met the protest organisers.'},{t:'Send police',fx:{appr:-4},log:'You sent police against the march.'},{t:'Wait',fx:{appr:-2},log:'You waited out the march.'}]},
+{id:'good_year',cat:'politics',title:'A good year',text:'The harvest is strong and the mood is high. The treasurer asks what to do with the gains.',
+ when:{appr:{gt:75}},weight:2,cooldown:60,
+ adv:{fin:'Save it. Bad years come.',ppl:'Share it. People earned it.',war:'Spend some on defense.'},
+ opts:[{t:'Save it',fx:{prestige:+1,coins:+0.05},log:'You saved the gains of a good year.'},{t:'Share it',fx:{appr:+4},log:'You shared the gains with the people.'},{t:'Strengthen the army',fx:{army:+0.02},log:'You spent the gains on the army.'}]},
+{id:'opposition_rally',cat:'politics',title:'Opposition calls a rally',text:'Opposition parties announced a rally in the capital. They say the government has lost touch.',
+ when:{appr:{lt:58},day:{gt:25}},weight:2,cooldown:50,
+ adv:{spy:'It is organised and growing.',ppl:'People will come if they are angry.',for:'Foreign press will watch how we respond.'},
+ opts:[{t:'Allow the rally',fx:{appr:+1},log:'You allowed the opposition rally.'},{t:'Ban it',fx:{appr:-3,flag:'repress'},next:{id:'trust_loss',days:25},log:'You banned the opposition rally.'},{t:'Meet their leaders',cost:{coins:.01},fx:{appr:+2},log:'You met the opposition leaders.'}]},
+{id:'trust_loss',cat:'media',chainOnly:1,title:'Trust in the government falls',text:'Earlier restrictions are now remembered. Foreign papers and local critics repeat the story.',
+ adv:{ppl:'People feel they cannot speak.',for:'Our image abroad has dropped.',spy:'Critics find new ways to be heard.'},
+ opts:[{t:'Ease the restrictions',fx:{appr:+3,clearflag:'repress'},log:'You eased restrictions after criticism.'},{t:'Hold the line',fx:{appr:-3,rel:{region:-1}},log:'You held your restrictions.'}]},
+{id:'minister_scandal',cat:'politics',title:'Scandal in a ministry',text:'A paper reports that contracts in one ministry went to friends of the minister at inflated prices.',
+ when:{appr:{gt:35,lt:72},day:{gt:30}},weight:1.5,cooldown:70,
+ adv:{fin:'Contracts must be reviewed.',ppl:'People want someone removed.',spy:'The file is thicker than the paper shows.'},
+ opts:[{t:'Dismiss the minister',fx:{appr:+3},log:'You dismissed a minister after a scandal.'},{t:'Order an inquiry',cost:{coins:.01},fx:{appr:+1},log:'You ordered an inquiry into the ministry.'},{t:'Defend the minister',fx:{appr:-3},next:{id:'cover_up',days:20},log:'You defended the minister.'}]},
+{id:'cover_up',cat:'media',chainOnly:1,title:'The cover-up is exposed',text:'Leaked documents show the ministry knew about the problems and said nothing.',
+ adv:{ppl:'This is worse than the first story.',fin:'We must repair our credit with the public.',for:'Allies read the same reports.'},
+ opts:[{t:'Apologise and reform',cost:{coins:.02},fx:{appr:+2},log:'You apologised and reformed the ministry.'},{t:'Blame the press',fx:{appr:-5},log:'You blamed the press for the leak.'}]},
+{id:'press_criticism',cat:'media',title:'The press attacks the government',text:'Several papers publish sharp criticism of the budget and the handling of prices.',
+ when:{appr:{lt:62},day:{gt:20}},weight:1.5,cooldown:50,
+ adv:{ppl:'Answer with facts, not silence.',spy:'Some editors take foreign money.',for:'Press freedom shapes our standing abroad.'},
+ opts:[{t:'Publish the figures',cost:{coins:.01},fx:{appr:+2},log:'You published the budget figures.'},{t:'Tolerate it',fx:{appr:-1},log:'You tolerated press criticism.'},{t:'Restrict the papers',fx:{appr:+2,flag:'repress'},next:{id:'trust_loss',days:25},log:'You restricted critical papers.'}]},
+/* ---------------- HEALTH AND EDUCATION ---------------- */
+{id:'schools_or_soldiers',cat:'health',title:'Schools or barracks?',text:'The budget is set for the year. The education ministry wants new schools. The general wants new barracks.',
+ when:{coinsDays:{gt:30},day:{gt:40}},weight:1,cooldown:90,
+ adv:{ppl:'Schools give every child a future.',war:'Barracks keep the border quiet.',fin:'Both cost the same.'},
+ opts:[{t:'Build schools',cost:{coins:.05},fx:{appr:+3,min:{edu:+1}},log:'You built new schools.'},{t:'Build barracks',cost:{coins:.05},fx:{army:+0.03},log:'You built new barracks.'}]},
+{id:'hospitals_strain',cat:'health',title:'Hospitals are overcrowded',text:'Doctors report full wards and long waits. Health spending has not kept up with the population.',
+ when:{min:{key:'hea',lt:2},day:{gt:45}},weight:2,cooldown:70,
+ adv:{ppl:'People remember how they were treated.',fin:'A health ministry boost costs real money.',war:'A sick army is a weak army.'},
+ opts:[{t:'Raise the health budget',cost:{coins:.05},fx:{appr:+3,min:{hea:+1}},log:'You raised the health budget.'},{t:'Later',fx:{appr:-2},log:'You put off health spending.'}]},
+{id:'epidemic',cat:'health',title:'Disease spreads in the cities',text:'A flu variant spreads through crowded districts. Clinics fill and some factories send workers home.',
+ when:{pop:{gt:5e6},day:{gt:50},min:{key:'hea',lt:3}},weight:1,cooldown:120,
+ adv:{ppl:'Fear spreads faster than the disease.',fin:'Closing factories costs output.',for:'Neighbours may close borders.'},
+ opts:[{t:'Fund clinics and vaccines',cost:{coins:.06},fx:{appr:+1},log:'You funded clinics and vaccines.'},{t:'Local quarantines',fx:{appr:-2,coins:-0.02},log:'You imposed local quarantines.'},{t:'Wait and watch',fx:{appr:-4},log:'You waited on the outbreak.'}]},
+{id:'universities',cat:'health',title:'Universities ask for funding',text:'University heads say good graduates leave for jobs abroad. They ask for labs and better pay.',
+ when:{coinsDays:{gt:50},day:{gt:60}},weight:1,cooldown:100,
+ adv:{fin:'Skilled people pay back in time.',ppl:'Parents want their children to stay.',spy:'Foreign firms recruit our best.'},
+ opts:[{t:'Fund the labs',cost:{coins:.04},fx:{prestige:+2,appr:+2,min:{eco:+1}},log:'You funded university labs.'},{t:'Decline',log:'You declined university funding.'}]},
+/* ---------------- DISASTER (state-linked) ---------------- */
+{id:'drought',cat:'disaster',title:'Drought hits the farms',text:'Rain stayed away and rivers run low. Farmers lose crops and food stocks are already thin.',
+ when:{short:'food',appr:{lt:70}},weight:2,cooldown:90,
+ adv:{fin:'Aid for farmers is cheaper than buying food later.',ppl:'Villages are asking for water and seed.',for:'Neighbours can sell grain.'},
+ opts:[{t:'Aid the farmers',cost:{coins:.05},fx:{res:{food:+0.15},appr:+2},log:'You aided farmers hit by drought.'},{t:'Buy grain abroad',cost:{coins:.06},fx:{res:{food:+0.25}},log:'You bought grain abroad.'},{t:'Wait for rain',fx:{appr:-3},log:'You waited for the drought to end.'}]},
+{id:'oil_shock_war',cat:'crisis',title:'War cuts oil supply',text:'War in an oil region pushes up prices worldwide. Your fuel bills are rising.',
+ when:{war:'near',short:'oil'},weight:2,cooldown:80,
+ adv:{fin:'Lock in supply now.',for:'{patron} can help with deliveries.',ppl:'Fuel prices hit everyone.'},
+ opts:[{t:'Buy reserves',cost:{coins:.06},fx:{res:{oil:+0.3}},log:'You bought oil reserves.'},{t:'Ask {patron}',fx:{res:{oil:+0.15},rel:{patron:-2}},log:'You asked {patron} for fuel.'},{t:'Cut fuel use',fx:{appr:-2},log:'You cut fuel use.'}]}
+];
 /* Step A: country identity, Story Director (scene cards), symbolic advisers, chronicle */
 const RESN9={oil:'oil',iron:'iron',wood:'wood',concrete:'concrete',rubber:'rubber',gold:'gold',rare:'rare earths',uranium:'uranium'};
 function ident9(){const me=CD[MY];if(!me)return null;
@@ -2196,51 +2434,278 @@ const _wn9=wnews;wnews=function(t){_wn9(t);try{const I=ident9();if(!I||!S.chron&
 function adv9(kind,s){const g=window.GLY||{},col={fin:['#9a7a22','trade'],war:['#7a2a2a','war'],for:['#2a5a8a','dip'],spy:['#2a2a38','spy'],ppl:['#a83a5a','improve']}[kind]||['#444','dip'];
  return '<div style="display:flex;gap:8px;align-items:flex-start;margin:0 0 7px"><svg viewBox="0 0 100 100" width="38" height="38" style="flex:none"><circle cx="50" cy="50" r="48" fill="'+col[0]+'" stroke="#e8c870" stroke-width="4"/><g transform="translate(15 15) scale(.7)">'+(g[col[1]]||'')+'</g></svg><div style="flex:1;min-width:0;font-size:12px;line-height:1.3;background:rgba(255,255,255,.55);border-radius:8px;padding:5px 8px"><b style="font-size:11px;opacity:.75">'+({fin:'Treasurer',war:'General',for:'Foreign adviser',spy:'Spymaster',ppl:'Voice of the people'}[kind])+'</b><br>'+s+'</div></div>'}
 function pay9(f){return Math.max(1000,Math.round(S.coins*(f||.05)/500)*500)}
-function mkScene9(){const I=agenda9();if(!I)return null;const me=CD[MY],rel=I.rel,fx=fl,P=pay9();const c=[];
- const R=I.rival,Pt=I.patron;
- if(R&&R.army>me.army*1.15&&S.day-(S.lastRB||-99)>=28)c.push({w:3,key:'rb',art:'troops',title:R.name+' builds up its army',text:R.name+' now fields '+fmt(R.army)+' soldiers against your '+fmt(me.army)+'. Its neighbours are watching, and so are you.',
-  adv:[['war','Their army outgrows ours. We should answer before the gap grows.'],['fin','Matching them costs '+fmt(P)+' now and drains the treasury.'],['for','Talk first. Neighbours who talk rarely march.']],
-  opts:[{t:'Raise the defense budget',d:'Cost '+fmt(P)+'. Your army grows 4%. Relations with '+R.name+' fall.',f:()=>{if(S.coins<P)return toast('Not enough money');S.coins-=P;me.army=Math.round(me.army*1.04);S.rel[R.iso]=Math.max(0,rel(R.iso)-4);S.lastRB=S.day;chron9('You raised the defense budget as '+R.name+' built up.')}},
-   {t:'Open talks',d:'Cost '+fmt(Math.round(P/3))+'. Relations with '+R.name+' rise by 6.',f:()=>{const q=Math.round(P/3);if(S.coins<q)return toast('Not enough money');S.coins-=q;S.rel[R.iso]=Math.min(100,rel(R.iso)+6);S.lastRB=S.day;chron9('You sent envoys to '+R.name+' to ease the arms race.')}},
-   {t:'Wait and watch',d:'No cost. Tension may grow.',f:()=>{S.rel[R.iso]=Math.max(0,rel(R.iso)-2);S.lastRB=S.day;chron9('You chose to watch '+R.name+' and wait.')}}]});
- if(I.need&&S.day-(S.lastND||-99)>=35){const rn=RESN9[I.need];c.push({w:2,key:'nd',art:'trade',title:'We are running short of '+rn,text:'Your industry needs '+rn+' and the country has none of its own. Prices abroad are rising.',
-  adv:[['fin','Buying on the open market gets dearer each week.'],['for',Pt?Pt.name+' could help if you ask.':'A trade partner could help.'],['ppl','Factories wait for supplies. People worry about jobs.']],
-  opts:[{t:'Open a trade deal',d:'Go to the trade screen for '+rn+'.',f:()=>{S.lastND=S.day;setTimeout(()=>openTrade(I.need),50);chron9('You looked for '+rn+' on the world market.')}},
-   {t:'Ask '+(Pt?Pt.name:'a friend')+' for help',d:'Works if relations are 50 or more. Grants '+fmt(P*2)+'.',f:()=>{S.lastND=S.day;if(Pt&&rel(Pt.iso)>=50){S.coins+=P*2;S.rel[Pt.iso]=Math.max(0,rel(Pt.iso)-2);chron9(Pt.name+' helped with '+rn+'.');toast('+'+fmt(P*2))}else{toast('They refused');chron9('Your plea for '+rn+' was refused.')}}},
-   {t:'Do without',d:'People mood falls by 2.',f:()=>{S.lastND=S.day;S.appr=Math.max(0,S.appr-2);chron9('You went without '+rn+'.')}}]})}
- if(Pt&&rel(Pt.iso)>=65&&S.day-(S.lastPO||-99)>=42)c.push({w:2,key:'po',art:'pact',title:Pt.name+' offers a favour',text:Pt.name+' offers cheap credit and support. In return it wants you to stand beside it in the region.',
-  adv:[['for','A strong patron is worth a lot. It also expects loyalty.'],['fin','The credit is worth '+fmt(P*2)+' now.'],['spy','Some neighbours will not like it.']],
-  opts:[{t:'Accept',d:'+'+fmt(P*2)+'. Relations with '+Pt.name+' +8, with '+(R?R.name:'rivals')+' -3.',f:()=>{S.coins+=P*2;S.rel[Pt.iso]=Math.min(100,rel(Pt.iso)+8);if(R)S.rel[R.iso]=Math.max(0,rel(R.iso)-3);S.lastPO=S.day;chron9('You stood with '+Pt.name+' and took its credit.')}},
-   {t:'Decline politely',d:'Relations with '+Pt.name+' -2. People like the independence (+1).',f:()=>{S.rel[Pt.iso]=Math.max(0,rel(Pt.iso)-2);S.appr=Math.min(100,S.appr+1);S.lastPO=S.day;chron9('You declined the offer of '+Pt.name+'.')}}]});
- const nb=I.near.slice(0,3).find(x=>rel(x.iso)<35&&(!R||x.iso!==R.iso));
- if(nb&&S.day-(S.lastNT||-99)>=28)c.push({w:1,key:'nt',art:'attack',title:'Tension with '+nb.name,text:'Border patrols from '+nb.name+' have grown bolder. Relations are at '+Math.round(rel(nb.iso))+'.',
-  adv:[['war','A show of strength would calm the border.'],['for','An envoy costs less than a patrol.'],['ppl','People want peace, but not at any price.']],
-  opts:[{t:'Send an envoy',d:'Cost '+fmt(Math.round(P/3))+'. Relations +6.',f:()=>{const q=Math.round(P/3);if(S.coins<q)return toast('Not enough money');S.coins-=q;S.rel[nb.iso]=Math.min(100,rel(nb.iso)+6);S.lastNT=S.day;chron9('You sent an envoy to '+nb.name+'.')}},
-   {t:'Show strength',d:'Relations -3. People mood +2.',f:()=>{S.rel[nb.iso]=Math.max(0,rel(nb.iso)-3);S.appr=Math.min(100,S.appr+2);S.lastNT=S.day;chron9('You showed strength on the '+nb.name+' border.')}},
-   {t:'Ignore it',d:'No cost.',f:()=>{S.lastNT=S.day;chron9('You ignored the tension with '+nb.name+'.')}}]});
- if(!c.length)return null;c.sort((a,b)=>b.w-a.w);return c[0]}
-function openScene9(){const sc=S.scene9;if(!sc){openChron9();return}
- const sk=window.SCN9;let h='<div class="bn"><span>'+sc.title+'</span></div><div class="ibody" style="flex-direction:column;gap:6px;overflow:auto;max-height:calc(100% - 90px)"><div style="height:78px;border-radius:8px;overflow:hidden;border:2px solid #b8912f;flex:none;display:flex;justify-content:center;background:#2a3a4a"><div style="width:156px;height:78px">'+actThumb(sc.art,77).replace('slice','meet')+'</div></div><div class="itext" style="max-height:none;overflow:visible"><p class="pt" style="font-size:12px">'+sc.text+'</p>';
- sc.adv.forEach(a=>h+=adv9(a[0],a[1]));h+='</div></div><div class="mfoot" style="flex-wrap:wrap;gap:6px">';
- sc.opts.forEach((o,i)=>h+='<div class="btn '+(i?'green':'gold')+'" style="flex:1;min-width:150px;flex-direction:column;line-height:1.2;padding:4px 8px;height:auto" onclick="pick9('+i+')"><b style="font-size:12px">'+o.t+'</b><span style="font-size:11px;opacity:.9">'+o.d+'</span></div>');
- h+='</div>';fmodal(mdl(h,'min(640px,calc(100% - 16px))'))}
-function pick9(i){const sc=S.scene9,pre=S.coins;const o=SCN9.opts[i];if(!o)return;const r=o.f();
- if(S.coins===pre&&S.chron&&S.chron[0]&&S.chron[0].d===S.day&&0){}
- S.scene9=null;SCN9=null;closeModal();S.agenda9=null;agenda9();setNB9();updHUD()}
-let SCN9=null;
-function setNB9(){const nb=document.getElementById('newsbar');if(!nb)return;const sp=nb.querySelector('span');if(S.scene9&&sp){sp.textContent='Scene: '+S.scene9.title+'. Tap to answer.';sp.classList.add('on')}}
 function openChron9(){const b=brief9(),I=ident9(),ch=(S.chron||[]).slice(0,14);let h='<div class="bn"><span>Chronicle of '+CD[MY].name+'</span></div><div class="ibody" style="flex-direction:column;overflow:auto;max-height:calc(100% - 90px)"><div class="itext" style="max-height:none;overflow:visible">';
  h+='<p class="pt" style="font-size:12px"><b>Agenda:</b> '+(S.agenda9||'Grow the economy')+'</p>';b.forEach(x=>h+='<p class="pt" style="font-size:12px;margin-bottom:4px">'+x+'</p>');
  h+='<div class="sub" style="margin-top:8px">The story so far</div>';if(!ch.length)h+='<p class="pt" style="font-size:12px">Nothing yet. Press play. The world will move around you.</p>';ch.forEach(x=>h+='<p class="pt" style="font-size:12px;margin-bottom:4px">Day '+x.d+': '+x.t+'</p>');
  h+='</div></div><div class="mfoot"><div class="btn green" onclick="closeModal()">Close</div></div>';fmodal(mdl(h,'min(560px,calc(100% - 16px))'))}
-const _td9=tickDay;tickDay=function(){_td9();if(S.over||!MY)return;try{
- if(S.scene9&&S.day-S.scene9.d0>=21){chron9('You let the matter of "'+S.scene9.title+'" pass.');S.scene9=null;SCN9=null}
- if(S.day>0&&S.day%7===0&&!S.scene9&&S.day>=7&&S.lastWk9!==S.day){S.lastWk9=S.day;const I=agenda9();
-  if(S.day%14===0||S.day===7)chron9('Week '+Math.round(S.day/7)+': '+(S.appr>=60?'the mood at home is calm':'the mood at home is tense')+', treasury '+fmt(S.coins)+(I&&I.rival?', eyes on '+I.rival.name:'')+'.');
-  const sc=mkScene9();if(sc){sc.d0=S.day;S.scene9={title:sc.title,d0:sc.d0,key:sc.key};SCN9=sc;S.scene9.art=sc.art;S.scene9.text=sc.text;S.scene9.adv=sc.adv;S.scene9.opts=sc.opts.map(o=>({t:o.t,d:o.d}));wnews('Scene: '+sc.title+'. Tap this bar to answer.')}}
- if(S.scene9)setNB9()}catch(e){console.log('step9',e)}};
-(function(){const nb=document.getElementById('newsbar');if(nb){nb.style.pointerEvents='auto';nb.style.cursor='pointer';nb.addEventListener('click',()=>{if(S.pick||S.over)return;S.scene9&&!SCN9?(S.scene9=null,openChron9()):openScene9()})}})();
-const _on9=openNews;openNews=function(){const l=S.log.slice(0,12).map(x=>'<p class="pt">Day '+x.d+': '+x.t+'</p>').join('')||'<p class="pt">No news yet. Press play.</p>';infoModal('News',l,'doc',['Chronicle','openChron9()'])};
+function dd10(d){const x=new Date(Date.UTC(2025,10,24+(d||0)));return String(x.getUTCMonth()+1).padStart(2,'0')+'-'+String(x.getUTCDate()).padStart(2,'0')+'-'+x.getUTCFullYear()}
+/* systems/events.js : data-driven event director, inbox, news feed, tooltips, change arrows. */
+/* ---- category icons (symbolic, no people) ---- */
+(function(){const D='#2a2a30',s=c=>'fill="'+c+'" stroke="'+D+'" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"',n='fill="none" stroke="'+D+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"';
+ const X={
+ bolt:'<path d="M56 6L22 54h24l-6 40 38-52H52z" '+s('#f3c23a')+'/>',
+ cross:'<path d="M38 10h24v28h28v24H62v28H38V62H10V38h28z" '+s('#f6efd8')+'/><path d="M44 30h12v14h14v12H56v14H44V56H30V44h14z" fill="#c8102e"/>',
+ flame:'<path d="M50 6c4 18 26 28 26 52a26 26 0 0 1-52 0c0-14 8-20 12-30 6 8 8 12 14 14 0-14-6-22 0-36z" '+s('#e8751a')+'/><path d="M50 50c8 8 12 14 12 24a12 12 0 0 1-24 0c0-8 8-14 12-24z" '+s('#f6c43a')+'/>',
+ book:'<path d="M10 20c14-6 28-6 40 4 12-10 26-10 40-4v62c-14-6-28-6-40 4-12-10-26-10-40-4z" '+s('#f6efd8')+'/><path d="M50 24v62" '+n+'/><path d="M20 38h22M20 50h22M58 38h22M58 50h22" '+n+'/>',
+ scale:'<path d="M50 12v66M22 82h56M18 30h64" '+n+'/><path d="M10 54l12-24 12 24a12 8 0 0 1-24 0zM66 54l12-24 12 24a12 8 0 0 1-24 0z" '+s('#d8b880')+'/>',
+ wheat:'<path d="M50 90V30" '+n+'/><g '+s('#e8c860')+'><ellipse cx="38" cy="34" rx="7" ry="13" transform="rotate(-25 38 34)"/><ellipse cx="62" cy="34" rx="7" ry="13" transform="rotate(25 62 34)"/><ellipse cx="36" cy="54" rx="7" ry="13" transform="rotate(-25 36 54)"/><ellipse cx="64" cy="54" rx="7" ry="13" transform="rotate(25 64 54)"/><ellipse cx="50" cy="16" rx="7" ry="13"/></g>',
+ news:'<rect x="12" y="16" width="76" height="68" rx="4" '+s('#f6efd8')+'/><path d="M22 30h56M22 44h26M22 56h26M22 68h56M56 44h22v18H56z" '+n+'/>',
+ gears:'<circle cx="50" cy="50" r="24" '+s('#9aa4ac')+'/><circle cx="50" cy="50" r="9" fill="#2a2a30"/><path d="M50 12v14M50 74v14M12 50h14M74 50h14M23 23l10 10M67 67l10 10M77 23L67 33M33 67L23 77" '+n+'/>'};
+ const CATG={economy:'trade',military:'war',politics:'sov',energy:'bolt',disaster:'flame',health:'cross',diplomacy:'dip',media:'news',crisis:'attack'};
+ const CATBG={economy:['#b8883a','#f0d890'],military:['#5a3a2a','#c8886a'],politics:['#3a5a8a','#a8c8e8'],energy:['#2a3a5a','#d8c060'],disaster:['#4a2a1a','#d88a3a'],health:['#2a6a6a','#a8dcd0'],diplomacy:['#2f6a9a','#a8d0ea'],media:['#4a4a52','#cfd6dc'],crisis:['#6a1a1a','#d86a4a']};
+ Object.keys(X).forEach(k=>{window.GLY[k]=X[k]});window.CATG10=CATG;
+ Object.keys(CATBG).forEach(c=>{const k='cat_'+c;window.GLY[k]=window.GLY[CATG[c]];window.SYMBGC[k]=CATBG[c];ACT_ART[k]=g=>window.SYMBG(k,g,184,92)+'<g transform="translate(46 4) scale(.84)">'+window.GLY[k]+'</g>'});
+ ['bolt','cross','flame','book','scale','wheat','news','gears'].forEach(k=>{ICONS['x_'+k]='<g transform="scale(.32)">'+X[k]+'</g>'});
+ Object.keys(CATG).forEach(c=>{ICONS['c_'+c]='<g transform="scale(.32)">'+window.GLY[CATG[c]]+'</g>'});
+})();
+const CATNAME10={economy:'Economy',military:'Military',politics:'Politics',energy:'Energy',disaster:'Disaster',health:'Health and education',diplomacy:'Diplomacy',media:'Media',crisis:'International crisis'};
+/* ---- world-state readings ---- */
+function ctx10(){const I=agenda9();if(!I)return null;const me=CD[MY],rel=I.rel;const N=I.near;
+ const c={I,me,rel,day:S.day,coins:S.coins,appr:S.appr,tok:{me:me.name,rival:I.rival&&I.rival.iso,patron:I.patron&&I.patron.iso,nb:N[(S.day>>3)%Math.max(1,N.length)]&&N[(S.day>>3)%N.length].iso,nb2:N[(S.day>>3)+1<N.length?(S.day>>3)+1:0]&&N[((S.day>>3)+1)%N.length].iso}};
+ c.who={rival:I.rival,patron:I.patron,nb:CD[c.tok.nb],nb2:CD[c.tok.nb2]};
+ const pk=S.peak10||(S.peak10={});Object.keys(S.res).forEach(r=>{if(S.res[r]>(pk[r]||0))pk[r]=S.res[r]});
+ c.short=[];Object.keys(pk).forEach(r=>{if(['coins','gems'].includes(r))return;if(pk[r]>0&&S.res[r]<pk[r]*CFG10.lowResFrac&&(r==='food'||r==='oil'||r==='wood'||r==='iron'||r==='concrete'))c.short.push(r)});
+ c.needRes=I.need&&c.short.includes(I.need)?I.need:(c.short[0]||I.need);
+ const wars=(S.world&&S.world.r||[]).filter(x=>x.kind==='war'),ns=new Set(N.map(q=>q.iso));c.warNear=wars.some(x=>ns.has(x.a)||ns.has(x.b));
+ c.income=Math.max(1,perDay().coins);c.coinsDays=S.coins/c.income;
+ return c}
+const COND10={
+ appr:(v,c)=>rng10(c.appr,v),coins:(v,c)=>rng10(S.coins,v),coinsDays:(v,c)=>rng10(c.coinsDays,v),day:(v,c)=>rng10(S.day,v),tax:(v)=>rng10(S.taxr||20,v),pop:(v)=>rng10(S.pop,v),
+ armyRatio:(v,c)=>{const w=c.who[v.who];if(!w)return false;return rng10(w.army/Math.max(1,c.me.army),v)},
+ rel:(v,c)=>{const w=c.who[v.who];if(!w)return false;return rng10(c.rel(w.iso),v)},
+ rel2:(v,c)=>COND10.rel(v,c),
+ elec:(v)=>{const g=elecGen(),u=elecUse();return v==='deficit'?u>g:v==='tight'?(u<=g&&u>g*.88):false},
+ short:(v,c)=>v==='any'?c.short.length>0:c.short.includes(v),
+ need:(v,c)=>!!c.I.need===!!v,give:(v,c)=>!!c.I.give===!!v,
+ war:(v,c)=>v==='near'?c.warNear:!c.warNear,
+ flag:(v)=>!!(S.fl10&&S.fl10[v]),noflag:(v)=>!(S.fl10&&S.fl10[v]),
+ min:(v)=>rng10(S.min&&S.min[v.key]!==undefined?S.min[v.key]:1,v),
+ custom:(v,c)=>!!v(c)};
+function rng10(x,v){return (v.lt===undefined||x<v.lt)&&(v.gt===undefined||x>v.gt)}
+function ok10(ev,c){if(!ev.when)return true;for(const k in ev.when){const f=COND10[k];if(!f)continue;let r=false;try{r=f(ev.when[k],c)}catch(e){r=false}if(!r)return false}return true}
+function tok10(t,tk){return String(t||'').replace(/\{(\w+)\}/g,(m,k)=>{if(k==='res')return RESN9[tk.res]||tk.res||'supplies';if(k==='give')return RESN9[tk.give]||'goods';const v=tk[k];return CD[v]?CD[v].name:(v||k)})}
+/* ---- pick one event from the real state ---- */
+function pickEvent10(){const c=ctx10();if(!c)return null;const last=S.last10||(S.last10={}),q=S.chain10||(S.chain10=[]);
+ let due=q.findIndex(x=>x.due<=S.day);let ev=null,tk=null;
+ if(due>=0){const x=q.splice(due,1)[0];ev=EVENTS.find(e=>e.id===x.id);tk=x.tok}
+ if(!ev){const L=EVENTS.filter(e=>!e.chainOnly&&S.day-(last[e.id]===undefined?-999:last[e.id])>=(e.cooldown||CFG10.repeatGap)&&ok10(e,c));if(!L.length)return null;
+  let tot=0;L.forEach(e=>tot+=e.weight||1);let r=Math.random()*tot;for(const e of L){r-=e.weight||1;if(r<=0){ev=e;break}}ev=ev||L[0];
+  tk={me:MY,rival:c.tok.rival,patron:c.tok.patron,nb:c.tok.nb,nb2:c.tok.nb2,res:c.needRes,give:c.I.give}}
+ if(!ev)return null;last[ev.id]=S.day;return{id:ev.id,tk,d0:S.day}}
+/* ---- build a card from an id plus bound names (survives save and load) ---- */
+function card10(it){const ev=EVENTS.find(e=>e.id===it.id);if(!ev)return null;const tk=it.tk||{};
+ return{ev,tk,title:tok10(ev.title,tk),text:tok10(ev.text,tk),cat:ev.cat}}
+function amt10(f){return Math.max(CFG10.minCost,Math.round(Math.abs(f)*S.coins/100)*100)}
+function pv10(o,tk){const P=[],g=(t,c)=>P.push('<span style="color:'+c+'">'+t+'</span>'),G='#17701f',R='#a81818',A='#7a4e00';
+ if(o.cost&&o.cost.coins)g('Cost '+fmt(amt10(o.cost.coins)),R);const f=o.fx||{};
+ if(f.coins)g((f.coins>0?'+':'-')+fmt(amt10(f.coins)),f.coins>0?G:R);
+ if(f.prestige)g('Prestige +'+f.prestige,G);
+ if(f.appr)g('Mood '+(f.appr>0?'+':'')+f.appr,f.appr>0?G:R);
+ if(f.army)g('Army '+(f.army>0?'+':'')+(Math.round(f.army*1000)/10)+'%',f.army>0?G:R);
+ if(f.taxr)g('Tax rate '+(f.taxr>0?'+':'')+f.taxr,A);
+ if(f.rel)for(const k in f.rel){const v=f.rel[k];if(!v)continue;const nm=k==='region'?'neighbours':(CD[tk[k]]?CD[tk[k]].name:k);g('Relations with '+nm+' '+(v>0?'+':'')+v,v>0?G:R)}
+ if(f.min)for(const k in f.min)g(({hea:'Health',edu:'Education',eco:'Economy',def:'Defense',for:'Foreign',sec:'Security'}[k]||k)+' ministry '+(f.min[k]>0?'+':'')+f.min[k],G);
+ if(f.res)for(const k in f.res)g((RESN9[k]||k)+' stock '+(f.res[k]>0?'+':'')+Math.round(f.res[k]*100)+'%',f.res[k]>0?G:R);
+ if(o.go)g('Opens the trade screen',A);
+ return P.join(' &middot; ')||'<span style="opacity:.7">No direct effect</span>'}
+function fx10(o,it){const f=o.fx||{},tk=it.tk||{};
+ if(f.coins)S.coins+=(f.coins>0?1:-1)*amt10(f.coins);if(S.coins<0)S.coins=0;
+ if(f.prestige)S.gems+=f.prestige;
+ if(f.appr)S.appr=Math.max(0,Math.min(100,S.appr+f.appr));
+ if(f.army){const me=CD[MY];me.army=Math.max(1000,Math.round(me.army*(1+f.army)))}
+ if(f.taxr)S.taxr=Math.max(5,Math.min(40,(S.taxr||20)+f.taxr));
+ if(f.rel)for(const k in f.rel){const v=f.rel[k];if(k==='region'){(ident9().near||[]).forEach(c=>S.rel[c.iso]=Math.max(0,Math.min(100,(S.rel[c.iso]!==undefined?S.rel[c.iso]:relBase(MY,c.iso))+v)))}else if(CD[tk[k]]){const i=tk[k];S.rel[i]=Math.max(0,Math.min(100,(S.rel[i]!==undefined?S.rel[i]:relBase(MY,i))+v))}}
+ if(f.min&&S.min)for(const k in f.min)S.min[k]=Math.max(0,Math.min(10,(S.min[k]||0)+f.min[k]));
+ if(f.res){const pk=S.peak10||{};for(const k in f.res)S.res[k]=Math.max(0,S.res[k]+Math.round((pk[k]||1000)*f.res[k]))}
+ if(f.flag){(S.fl10||(S.fl10={}))[f.flag]=S.day}if(f.clearflag&&S.fl10)delete S.fl10[f.clearflag];
+ if(o.next){(S.chain10||(S.chain10=[])).push({id:o.next.id,due:S.day+o.next.days,tok:tk})}}
+/* ---- inbox ---- */
+function inbox10(m){const b=S.inbox10||(S.inbox10=[]);m.d=m.d===undefined?S.day:m.d;m.read=0;b.unshift(m);if(b.length>CFG10.maxInbox)b.pop();badge10()}
+function badge10(){const el=document.querySelector('#hudl .fb');if(!el)return;let n=(S.inbox10||[]).filter(m=>!m.read).length;let b=el.querySelector('.bdg');if(!b){b=document.createElement('i');b.className='bdg';el.appendChild(b)}b.textContent=n>99?'99+':n;b.style.display=n?'block':'none'}
+function openMail(){const b=S.inbox10||[];let h='<div class="bn"><span>Inbox</span></div><div class="ibody" style="flex-direction:column;overflow:auto;max-height:calc(100% - 90px);padding:6px 10px"><div class="itext" style="max-height:none;overflow:visible">';
+ if(!b.length)h+='<p class="pt" style="font-size:12px">No messages yet. Advisers, neighbours and offers will write here.</p>';
+ b.slice(0,30).forEach((m,i)=>{const open=m.ev&&S.scene9&&S.scene9.id===m.ev;h+='<div onclick="mailOpen10('+i+')" style="display:flex;gap:8px;align-items:center;padding:6px;margin:0 0 5px;border-radius:8px;background:'+(m.read?'rgba(255,255,255,.35)':'rgba(255,255,255,.7)')+';cursor:pointer;border:1px solid rgba(120,90,30,.35)"><span style="flex:none">'+ic('c_'+m.cat,34)+'</span><div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:'+(m.read?'400':'700')+'">'+m.title+'</div><div style="font-size:11px;opacity:.75">'+m.from+' &middot; '+dd10(m.d)+(open?' &middot; <b style="color:#9a5a00">needs an answer</b>':'')+'</div></div>'+(m.read?'':'<i style="width:9px;height:9px;border-radius:50%;background:#c8102e;flex:none"></i>')+'</div>'});
+ h+='</div></div><div class="mfoot"><div class="btn green" onclick="closeModal()">Close</div></div>';fmodal(mdl(h,'min(560px,calc(100% - 16px))'))}
+function mailOpen10(i){const m=(S.inbox10||[])[i];if(!m)return;m.read=1;badge10();if(m.ev&&S.scene9&&S.scene9.id===m.ev){openScene9();return}
+ if(m.body){let h='<div class="bn"><span>'+m.title+'</span></div><div class="ibody" style="flex-direction:column;overflow:auto;max-height:calc(100% - 90px)"><div class="itext" style="max-height:none;overflow:visible">'+m.body+'</div></div><div class="mfoot"><div class="btn green" onclick="openMail()">Back</div></div>';fmodal(mdl(h,'min(560px,calc(100% - 16px))'))}else openMail()}
+/* ---- scene card ---- */
+function setNB9(){const nb=document.getElementById('newsbar');if(!nb)return;const sp=nb.querySelector('span');if(S.scene9&&sp){const c=card10(S.scene9);if(c){sp.textContent=c.title+'. Tap here or open the Inbox.';sp.classList.add('on')}}}
+function openScene9(){const it=S.scene9;if(!it){openChron9();return}const c=card10(it);if(!c){S.scene9=null;return}const bk='cat_'+c.cat;
+ let h='<div class="bn"><span style="display:flex;align-items:center;gap:6px">'+ic('c_'+c.cat,22)+c.title+'</span></div><div class="ibody" style="flex-direction:column;gap:6px;overflow:auto;max-height:calc(100% - 90px)"><div style="height:78px;border-radius:8px;overflow:hidden;border:2px solid #b8912f;flex:none;display:flex;justify-content:center;background:#2a3a4a;position:relative"><div style="width:156px;height:78px">'+actThumb(c.ev.art||bk,77).replace('slice','meet')+'</div><span style="position:absolute;left:6px;bottom:4px;font-size:11px;color:#fff;text-shadow:0 1px 2px #000">'+CATNAME10[c.cat]+'</span></div><div class="itext" style="max-height:none;overflow:visible"><p class="pt" style="font-size:12px">'+c.text+'</p>';
+ for(const k of ['war','fin','for','spy','ppl'])if(c.ev.adv&&c.ev.adv[k])h+=adv9(k,tok10(c.ev.adv[k],c.tk));
+ h+='</div></div><div class="mfoot" style="flex-wrap:wrap;gap:6px">';
+ c.ev.opts.forEach((o,i)=>h+='<div class="btn '+(i?'green':'gold')+'" style="flex:1;min-width:150px;flex-direction:column;line-height:1.25;padding:4px 8px;height:auto" onclick="pick9('+i+')"><b style="font-size:12px">'+tok10(o.t,c.tk)+'</b><span style="font-size:11px;font-weight:700;background:rgba(255,248,224,.95);border-radius:6px;padding:2px 6px;margin-top:3px;text-shadow:none">'+pv10(o,c.tk)+'</span></div>');
+ h+='</div>';fmodal(mdl(h,'min(640px,calc(100% - 16px))'))}
+function pick9(i){const it=S.scene9;if(!it)return;const c=card10(it);const o=c&&c.ev.opts[i];if(!o)return;
+ if(o.cost&&o.cost.coins&&S.coins<amt10(o.cost.coins)){toast('Not enough money');return}
+ if(o.cost&&o.cost.coins)S.coins-=amt10(o.cost.coins);fx10(o,it);if(o.log)chron9(tok10(o.log,it.tk));
+ const ib=(S.inbox10||[]).find(m=>m.ev===it.id);if(ib){ib.read=1;ib.body='<p class="pt">You chose: <b>'+tok10(o.t,it.tk)+'</b>.</p><p class="pt" style="font-size:12px">'+pv10(o,it.tk)+'</p>';ib.ev=null}
+ wnews(tok10(o.log||c.title,it.tk));S.scene9=null;closeModal();S.agenda9=null;agenda9();badge10();if(o.go&&S.res)setTimeout(()=>openTrade(it.tk.res||(ident9()||{}).need),60);updHUD()}
+/* ---- weekly director + treasurer report ---- */
+const _td10=tickDay;tickDay=function(){snap10();_td10();if(S.over||!MY)return;try{
+ if(S.scene9&&S.day-S.scene9.d0>=CFG10.expireDays){const c=card10(S.scene9);if(c)chron9('You let the matter of "'+c.title+'" pass.');const ib=(S.inbox10||[]).find(m=>m.ev===S.scene9.id);if(ib){ib.ev=null;ib.body='<p class="pt">No answer was given. The matter passed.</p>'}S.scene9=null}
+ if(S.day>=7&&S.day%CFG10.eventEveryDays===0&&!S.scene9&&S.lastWk9!==S.day){S.lastWk9=S.day;const it=pickEvent10();if(it){const c=card10(it);S.scene9=it;inbox10({cat:c.cat,title:c.title,from:CATNAME10[c.cat],ev:it.id});wnews(c.title+'. Tap this bar or open the Inbox.')}}
+ if(S.day>=CFG10.reportEveryDays&&S.day%CFG10.reportEveryDays===0&&S.lastRp10!==S.day){S.lastRp10=S.day;const pd=perDay(),g=Math.round(elecGen()),u=Math.round(elecUse());
+  inbox10({cat:'economy',title:'Treasurer: monthly report',from:'Treasurer',body:'<p class="pt" style="font-size:12px">Treasury: <b>'+fmt(S.coins)+'</b>. Income per day: <b>'+fmt(Math.round(pd.coins))+'</b>.</p><p class="pt" style="font-size:12px">Power: '+g+' made, '+u+' used'+(u>g?' (<b style="color:#b02020">short</b>)':'')+'. Mood: '+Math.round(S.appr)+'%. Tax rate: '+(S.taxr||20)+'.</p>'+((ctx10()||{short:[]}).short.length?'<p class="pt" style="font-size:12px;color:#b02020">Short of: '+ctx10().short.map(r=>RESN9[r]||r).join(', ')+'.</p>':'')})}
+ if(S.scene9)setNB9();badge10();arrows10()}catch(e){console.log('ev10',e)}};
+/* ---- change arrows and tooltips ---- */
+function snap10(){S.snap10x={coins:S.coins,pop:S.pop,iron:S.res.iron,wood:S.res.wood,gems:S.gems,appr:S.appr,pw:elecGen()-elecUse()}}
+function arrows10(){const a=S.snap10x;if(!a)return;S.chg10={coins:Math.sign(Math.round(S.coins-a.coins)),pop:Math.sign(Math.round(S.pop-a.pop)),iron:Math.sign(Math.round(S.res.iron-a.iron)),wood:Math.sign(Math.round(S.res.wood-a.wood)),gems:Math.sign(Math.round(S.gems-a.gems)),appr:Math.sign(Math.round(S.appr-a.appr)),pw:Math.sign(Math.round((elecGen()-elecUse())-a.pw))};decor10()}
+const TIPS10=()=>{const pd=perDay(),I=ident9()||{};return[
+ ['gem','Prestige','Standing of your government. Earned by playing: missions, good decisions, a stable mood and power. Can speed up building and research. Cannot be bought.'],
+ ['iron','Iron','Raw metal for factories and arms. Made by mines, spent by industry and the army. Stock now '+fmt(S.res.iron)+'.'],
+ ['wood','Wood','Used in building. Made by lumber camps. Stock now '+fmt(S.res.wood)+'.'],
+ ['head','Population','People of your country: '+fmt(S.pop)+'. Grows with food, health and good mood. Supplies workers and soldiers.'],
+ ['coin','Treasury','Money: '+fmt(S.coins)+'. Income '+fmt(Math.round(pd.coins))+' per day. Taxes, trade and exports add. Buildings, army and aid spend it.']]};
+function decor10(){try{const cs=document.querySelectorAll('#topin .cnt'),T=TIPS10(),ch=S.chg10||{};const keys=['gems','iron','wood','pop','coins'];
+ cs.forEach((e,i)=>{if(!T[i])return;e.setAttribute('data-tip',i);e.querySelectorAll('.chg').forEach(x=>x.remove());const v=ch[keys[i]];if(v){const m=document.createElement('em');m.className='chg '+(v>0?'up':'dn');m.textContent=v>0?'\u25B2':'\u25BC';e.appendChild(m)}});
+ const sc=document.querySelectorAll('#stat .sc'),ST=[['bolt','Electricity','Power made / power used. If use is higher, mines and factories slow down and people get angry.','pw'],['head','Workers','Share of jobs that have workers. Falls when population or health spending is too low.',null],['smile','Mood','Approval among the people. Food, power, jobs, taxes and your decisions move it. Below 40% expect protests.','appr']];
+ sc.forEach((e,i)=>{if(!ST[i])return;e.setAttribute('data-stip',i);e.querySelectorAll('.chg').forEach(x=>x.remove());const v=ST[i][3]?ch[ST[i][3]]:0;if(v){const m=document.createElement('em');m.className='chg '+(v>0?'up':'dn');m.textContent=v>0?'\u25B2':'\u25BC';e.appendChild(m)}})}catch(e){}}
+const _uh10=updHUD;updHUD=function(){_uh10();decor10();badge10()};
+(function(){const tip=document.createElement('div');tip.id='tip10';tip.style.cssText='position:fixed;z-index:99998;display:none;max-width:240px;background:#fff8e0;color:#2a2418;border:2px solid #b8912f;border-radius:8px;padding:7px 9px;font:12px/1.3 Georgia,serif;box-shadow:0 4px 12px rgba(0,0,0,.45);pointer-events:none';document.body.appendChild(tip);
+ let tm=null,shown=0;
+ const show=(el,x,y)=>{let d=null;if(el.dataset.tip!==undefined){const t=TIPS10()[+el.dataset.tip];d=t}else if(el.dataset.stip!==undefined){const t=[['bolt','Electricity','Power made / used: '+Math.round(elecGen())+' / '+Math.round(elecUse())+'. If use is higher, mines and factories slow down and people get angry.'],['head','Workers','Share of jobs that have workers: '+Math.round(laborF()*100)+'%. Falls when population or health spending is too low.'],['smile','Mood','Approval: '+Math.round(S.appr)+'%. Food, power, jobs, taxes and your decisions move it. Below 40% expect protests.']][+el.dataset.stip];d=t}
+  if(!d)return;tip.innerHTML='<div style="display:flex;gap:6px;align-items:center;margin-bottom:3px"><span>'+ic(d[0],18)+'</span><b>'+d[1]+'</b></div>'+d[2];tip.style.display='block';const r=el.getBoundingClientRect();let lx=Math.max(4,Math.min(innerWidth-250,r.left)),ly=r.bottom+6;if(ly+90>innerHeight)ly=Math.max(4,r.top-100);tip.style.left=lx+'px';tip.style.top=ly+'px';shown=Date.now()};
+ const hide=()=>{tip.style.display='none'};
+ document.addEventListener('mouseover',e=>{const el=e.target.closest&&e.target.closest('[data-tip],[data-stip]');if(el)show(el)});document.addEventListener('mouseout',e=>{if(e.target.closest&&e.target.closest('[data-tip],[data-stip]'))hide()});
+ document.addEventListener('touchstart',e=>{const el=e.target.closest&&e.target.closest('[data-tip],[data-stip]');if(!el)return;tm=setTimeout(()=>{show(el);setTimeout(hide,3200)},380)},{passive:true});
+ document.addEventListener('touchend',()=>{clearTimeout(tm)},{passive:true});document.addEventListener('touchmove',()=>{clearTimeout(tm)},{passive:true});
+ document.addEventListener('click',e=>{if(Date.now()-shown<700&&e.target.closest&&e.target.closest('[data-tip],[data-stip]')){e.stopPropagation();e.preventDefault();return}},true)})();
+(function(){const st=document.createElement('style');st.textContent='.chg{font-style:normal;font-size:10px;margin-left:2px;font-weight:bold}.chg.up{color:#4ade50}.chg.dn{color:#ff6a5a}#stat .sc .chg.up{color:#2e9a3a}#stat .sc .chg.dn{color:#d03020}#hudl .fb{position:relative}.bdg{position:absolute;right:-2px;top:-2px;min-width:16px;height:16px;border-radius:8px;background:#c8102e;color:#fff;font:bold 11px/16px sans-serif;text-align:center;border:1.5px solid #fff;font-style:normal;display:none}.ncat{display:flex;gap:7px;align-items:center;margin:0 0 5px}';document.head.appendChild(st)})();
+/* ---- news feed with category icons, newsbar tap, chronicle button ---- */
+function newsCat10(t){return/war|army|troops|border|military|weapons|arms|spy|agents/i.test(t)?'military':/alliance|embassy|summit|vote|envoy|mediat|refugee|relations/i.test(t)?'diplomacy':/oil|power|grid|blackout|fuel/i.test(t)?'energy':/tax|trade|sold|bought|loan|deal|embargo|boycott|budget|treasury|orders/i.test(t)?'economy':/press|paper|media/i.test(t)?'media':/protest|rally|minister|strike|people/i.test(t)?'politics':'crisis'}
+function openNews(){const L=S.log.slice(0,18);let h='<div class="bn"><span>News</span></div><div class="ibody" style="flex-direction:column;overflow:auto;max-height:calc(100% - 90px);padding:6px 10px"><div class="itext" style="max-height:none;overflow:visible">';
+ if(!L.length)h+='<p class="pt" style="font-size:12px">No news yet. Press play.</p>';L.forEach(x=>{const c=newsCat10(x.t);h+='<div class="ncat"><span style="flex:none">'+ic('c_'+c,26)+'</span><div style="font-size:12px;line-height:1.3"><span style="opacity:.6;font-size:11px">'+dd10(x.d)+'</span><br>'+x.t+'</div></div>'});
+ h+='</div></div><div class="mfoot"><div class="btn green" onclick="closeModal()">Close</div><div class="btn gold" onclick="openMail()">Inbox</div><div class="btn gold" onclick="openChron9()">Chronicle</div></div>';fmodal(mdl(h,'min(560px,calc(100% - 16px))'))}
+(function(){const nb=document.getElementById('newsbar');if(nb){nb.style.pointerEvents='auto';nb.style.cursor='pointer';nb.addEventListener('click',()=>{if(S.pick||S.over)return;S.scene9?openScene9():openChron9()})}})();
+/* systems/relations.js + ui/mapmodes.js + inbox v2 + alert banner + prestige */
+/* ---------- prestige replaces gems: earned by playing ---------- */
+RNAME.gems='Prestige';
+ICONS.gem='<g transform="translate(16 16)"><circle r="12" fill="#e8c24a" stroke="#6a4a10" stroke-width="2"/><path d="M0-8l2.4 5 5.4.7-4 3.8 1 5.4L0 4.2-4.8 6.9l1-5.4-4-3.8 5.4-.7z" fill="#fff4c0" stroke="#6a4a10" stroke-width="1" stroke-linejoin="round"/></g>';
+exGem=function(){toast('Prestige is earned by playing, not bought')};
+(function(){const _g=claimGift;claimGift=function(){if(S.gift<1){toast('The daily gift is not ready yet');return}S.gift--;S.gems+=5;toast('+5 prestige from the gift');updHUD()}})();
+/* ---------- relations: itemized from real state ---------- */
+const LVL11=[[20,'Hostility','#8a1a14'],[40,'Tension','#e8892f'],[60,'Neutral','#cfc86a'],[80,'Friendship','#7ccf6a'],[101,'Alliance','#117a2e']];
+function lvl11(v){return LVL11.find(x=>v<x[0]+(x[0]===20?1:x[0]===40?1:x[0]===60?1:x[0]===80?1:0)-0)||LVL11[4]}
+function lvlOf11(v){return v<=20?LVL11[0]:v<=40?LVL11[1]:v<=60?LVL11[2]:v<=80?LVL11[3]:LVL11[4]}
+function wars11(i){return (W().r||[]).filter(x=>x.kind==='war'&&(x.a===i||x.b===i))}
+function enemiesOf11(i){const s=new Set();wars11(i).forEach(x=>s.add(x.a===i?x.b:x.a));return s}
+function allies11(i){const s=new Set();(W().r||[]).forEach(x=>{if(x.kind==='alliance'&&(x.a===i||x.b===i))s.add(x.a===i?x.b:x.a)});if(i===MY)Object.keys(S.fl).forEach(k=>{if(S.fl[k].alliance&&!S.cap[k])s.add(k)});else if(S.fl[i]&&S.fl[i].alliance)s.add(MY);return s}
+function relWhy11(i){const c=CD[i],me=CD[MY],R=[],f=S.fl[i]||{},add=(v,t)=>{if(v)R.push([v,t])};
+ add(f.alliance?25:0,'Defensive alliance');add(f.pact?10:0,'Non-aggression pact');add(f.trade?8:0,'Trade agreement');add(f.embassy?4:0,'Embassy open');add(f.research?3:0,'Research contract');
+ add(c.ide===me.ide?8:-6,c.ide===me.ide?'Same ideology ('+c.ide+')':'Different ideology');add(c.rel===me.rel?6:-4,c.rel===me.rel?'Same religion':'Different religion');
+ const w=W().r;if(w.some(x=>x.kind==='embargo'&&((x.a===MY&&x.b===i)||(x.b===MY&&x.a===i))))add(-12,'Sanctions between you');
+ if(wars11(i).some(x=>x.a===MY||x.b===MY))add(-30,'At war with you');
+ const en=enemiesOf11(MY),he=enemiesOf11(i);let sh=0;en.forEach(e=>{if(he.has(e))sh++});if(sh)add(5*sh,'Shared enemy');
+ const ar=allies11(MY),al=allies11(i);let sa=0;ar.forEach(e=>{if(al.has(e))sa++});if(sa)add(3*sa,'Shared allies');
+ const ne=[...enemiesOf11(i)].filter(e=>allies11(MY).has(e));if(ne.length)add(-6,'At war with your ally '+CD[ne[0]].name);
+ if(S.cap[i])add(0,'');
+ const sum=R.reduce((a,x)=>a+x[0],0),base=40,score=Math.round(S.rel[i]!==undefined?S.rel[i]:40),rest=score-base-sum;
+ R.unshift([base,'Starting point between states']);if(Math.abs(rest)>=1)R.push([Math.round(rest),rest>0?'Past actions, gifts and good history':'Past actions and incidents']);
+ return{score,lvl:lvlOf11(score),R}}
+function relBadge11(i){return i===MY?100:Math.round(S.rel[i]!==undefined?S.rel[i]:40)}
+(function(){const _t=tickDay;tickDay=function(){const p=S.rp11||{};if(S.day%14===0){S.rp11=S.rrec11||null;S.rrec11={};Object.keys(CD).forEach(i=>S.rrec11[i]=relBadge11(i))}_t()}})();
+function relDelta11(i){const p=S.rp11;if(!p||p[i]===undefined)return 0;const d=relBadge11(i)-p[i];return d>=2?1:d<=-2?-1:0}
+/* ---------- map modes ---------- */
+const MM11=[['pol','Political','flag'],['rel','Relations','shake'],['eco','Economy','coin'],['res','Resources','iron'],['war','War','swords'],['bloc','Blocs','embassy']];
+function setMode11(m){S.rmode=false;S.cmode=false;S.mm10=m==='pol'?null:m;['rmbtn','cmbtn'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('on')});const b=document.getElementById('rmbtn');if(b)b.classList.toggle('on',!!S.mm10);
+ const fl=document.getElementById('mm11');if(fl)fl.style.display='none';legend11();drawMap()}
+function legend11(){const lg=$('#rlegend');if(!S.mm10){lg.style.display='none';return}lg.style.display='flex';lg.style.cssText+=';flex-wrap:wrap;max-width:300px;justify-content:flex-end;font-size:11px';let h='';const sw=(c,t)=>h+='<i style="background:'+c+';width:11px;height:11px;border-radius:2px;display:inline-block"></i>'+t+' ';
+ if(S.mm10==='rel')LVL11.forEach(l=>sw(l[2],l[1]));
+ if(S.mm10==='eco'){['#d8e8c0','#a8cf8a','#6fae5a','#3f8a46','#1f5f34'].forEach((c,i)=>sw(c,['small','','medium','','large'][i]));h='Economy size '+h}
+ if(S.mm10==='res'){h='Deposits: ';['wood','iron','oil','concrete','rubber','rare','uranium','gold'].forEach(r=>h+='<svg viewBox="0 0 32 32" width="14" height="14">'+(ICONS[r]||ICONS.coin)+'</svg>'+(RNAME[r]||r)+' ')}
+ if(S.mm10==='war'){sw('#c8281e','Enemy');sw('#2f9e44','Ally');sw('#f09a3a','Fighting others');sw('#8a8f96','Peace')}
+ if(S.mm10==='bloc'){const B=blocs11();B.slice(0,3).forEach(b=>sw(b.col,b.name));Object.keys(IDC11).forEach(k=>sw(IDC11[k],k))}
+ lg.innerHTML=h}
+function blocs11(){const par={};const f=x=>par[x]===undefined||par[x]===x?(par[x]=x):(par[x]=f(par[x]));const u=(a,b)=>{par[f(a)]=f(b)};
+ Object.keys(CD).forEach(i=>par[i]=i);(W().r||[]).forEach(x=>{if(x.kind==='alliance'&&CD[x.a]&&CD[x.b])u(x.a,x.b)});Object.keys(S.fl).forEach(k=>{if(S.fl[k].alliance&&!S.cap[k])u(MY,k)});
+ const g={};Object.keys(CD).forEach(i=>{const r=f(i);(g[r]=g[r]||[]).push(i)});const pal=['#3a8bff','#e8892f','#9a5fc8','#2fae9a','#d8c030','#c8506a','#6a9a2a'];
+ const L=Object.values(g).filter(a=>a.length>1).sort((a,b)=>(b.includes(MY)-a.includes(MY))||b.length-a.length);
+ return L.map((a,n)=>({m:a,col:a.includes(MY)?'#3a8bff':pal[1+(n%6)],name:a.includes(MY)?'Your bloc':'Bloc of '+CD[a.slice().sort((p,q)=>CD[q].pop-CD[p].pop)[0]].name}))}
+const IDC11={Democracy:'#8fc0e8',Authoritarian:'#b89a7a',Conservatism:'#c8b0d8',Socialism:'#e89a9a',Monarchy:'#e8d890'};
+function ecoQ11(i){const v=CD[i].coins||CD[i].pop*.01;return v>3e7?4:v>1.2e7?3:v>4e6?2:v>1.2e6?1:0}
+function colOf11(i){const m=S.mm10;if(i===MY)return'#3a8bff';
+ if(m==='rel')return lvlOf11(relBadge11(i))[2];
+ if(m==='eco')return['#d8e8c0','#a8cf8a','#6fae5a','#3f8a46','#1f5f34'][ecoQ11(i)];
+ if(m==='res')return'#d9cfa6';
+ if(m==='war'){const mine=wars11(MY).some(x=>x.a===i||x.b===i);if(mine)return'#c8281e';if(allies11(MY).has(i))return'#2f9e44';if(wars11(i).length)return'#f09a3a';return'#8a8f96'}
+ if(m==='bloc'){const b=blocs11().find(b=>b.m.includes(i));return b?b.col:IDC11[CD[i].ide]||'#8a8f96'}return'#888'}
+const _pm11=paintMap;paintMap=function(){_pm11();if(!S.mm10||S.pick)return;try{const bl=S.mm10==='bloc'?blocs11():null;document.querySelectorAll('.cp').forEach(p=>{const i=p.dataset.i,me=i===MY;p.setAttribute('fill',colOf11(i));p.setAttribute('fill-opacity',me?'.4':S.mm10==='res'?'.5':'.68');p.setAttribute('stroke',me?'#1f5fe0':'#4a3826');p.setAttribute('stroke-width',me?3:1.8)});
+ const k=V.k,ov=$('#ov');let ex='';const P=i=>[V.x+CD[i].m.cx*k,V.y+CD[i].m.cy*k];
+ if(S.mm10==='rel'||S.mm10==='war'){const A=allies11(MY),E=new Set([...enemiesOf11(MY)]);if(S.mm10==='rel')Object.keys(CD).forEach(i=>{if(i!==MY&&!S.cap[i]&&relBadge11(i)<=20)E.add(i)});
+  const me=P(MY),ln=(i,col,dash)=>{const q=P(i);if(q[0]<-50||q[0]>MW+50||q[1]<-50||q[1]>MH+50)return;const mx=(me[0]+q[0])/2,my=(me[1]+q[1])/2-Math.hypot(q[0]-me[0],q[1]-me[1])*.12;ex+='<path d="M'+me[0].toFixed(1)+' '+me[1].toFixed(1)+' Q'+mx.toFixed(1)+' '+my.toFixed(1)+' '+q[0].toFixed(1)+' '+q[1].toFixed(1)+'" fill="none" stroke="'+col+'" stroke-width="'+(dash?2:1.6)+'"'+(dash?' stroke-dasharray="7 5"':'')+' opacity=".9" pointer-events="none"/>'};
+  A.forEach(i=>CD[i]&&ln(i,'#1f8f3a',0));E.forEach(i=>CD[i]&&ln(i,'#c01c1c',1))}
+ ov.insertAdjacentHTML('afterbegin',ex)}catch(e){console.log('pm11',e)}};
+const _l611=labels6;labels6=function(k){let o=_l611(k);if(!S.mm10||S.pick)return o;let b='';const RP=[];const re=/<g data-i="(\w+)"[^>]*><svg x="([\d.-]+)" y="([\d.-]+)" width="(\d+)" height="(\d+)"/g;let m;
+ while((m=re.exec(o))){const i=m[1],x=+m[2],y=+m[3],w=+m[4],h=+m[5],cx=x+w/2;if(y<42)continue;
+  if(S.mm10==='rel'){const v=relBadge11(i),d=i===MY?0:relDelta11(i);const t=(i===MY?'YOU':v)+(d?(d>0?' \u25B2':' \u25BC'):'');const bw=t.length*7+10;b+='<g pointer-events="none"><rect x="'+(cx-bw/2).toFixed(1)+'" y="'+(y-16).toFixed(1)+'" width="'+bw+'" height="14" rx="7" fill="#1d2a1c" fill-opacity=".85" stroke="'+(i===MY?'#3a8bff':lvlOf11(v)[2])+'" stroke-width="1.5"/><text x="'+cx.toFixed(1)+'" y="'+(y-5.5).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="700" font-family="sans-serif" fill="'+(d>0?'#7cf08a':d<0?'#ff8a7a':'#fff')+'">'+t+'</text></g>'}
+  if(S.mm10==='res'&&CD[i]){const D=(CD[i].dep||[]).slice(0,5),n=D.length;if(!n)continue;const kk=V.k;const full=kk>=.75&&n*16;const w=full||20,rc=[cx-w/2,y-18,w,16];
+   const clash=RP.some(q=>rc[0]<q[0]+q[2]&&rc[0]+rc[2]>q[0]&&rc[1]<q[1]+q[3]&&rc[1]+rc[3]>q[1]);
+   if(!clash&&full){RP.push(rc);D.forEach((r,j)=>{const ix=cx-n*8+j*16;b+='<g pointer-events="none"><circle cx="'+(ix+8).toFixed(1)+'" cy="'+(y-10).toFixed(1)+'" r="8" fill="#1d2a1c" fill-opacity=".85"/><svg x="'+(ix+2).toFixed(1)+'" y="'+(y-16).toFixed(1)+'" width="12" height="12" viewBox="0 0 32 32">'+(ICONS[r]||ICONS.coin)+'</svg></g>'})}
+   else{const rc2=[cx-9,y-18,18,16];if(RP.some(q=>rc2[0]<q[0]+q[2]&&rc2[0]+rc2[2]>q[0]&&rc2[1]<q[1]+q[3]&&rc2[1]+rc2[3]>q[1]))continue;RP.push(rc2);b+='<g pointer-events="none"><circle cx="'+cx.toFixed(1)+'" cy="'+(y-10).toFixed(1)+'" r="8" fill="#1d2a1c" fill-opacity=".9" stroke="#d9b24f"/><text x="'+cx.toFixed(1)+'" y="'+(y-6).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="700" font-family="sans-serif" fill="#fff">'+n+'</text></g>'}}
+  if(S.mm10==='eco'){const q=ecoQ11(i);let bars='';for(let j=0;j<5;j++)bars+='<rect x="'+(cx-14+j*6).toFixed(1)+'" y="'+(y-6-(j+1)*2).toFixed(1)+'" width="4" height="'+((j+1)*2)+'" fill="'+(j<=q?'#ffe48a':'#555')+'" stroke="#1d2a1c" stroke-width=".6"/>';b+='<g pointer-events="none">'+bars+'</g>'}
+  if(S.mm10==='war'&&i!==MY){const mine=wars11(MY).some(x=>x.a===i||x.b===i);const oth=wars11(i).length;if(mine||oth||allies11(MY).has(i)){const ch=mine?'WAR':oth?'WAR':'ALLY';const col=mine?'#c8281e':oth?'#f09a3a':'#2f9e44',bw=ch.length*7+10;b+='<g pointer-events="none"><rect x="'+(cx-bw/2).toFixed(1)+'" y="'+(y-16).toFixed(1)+'" width="'+bw+'" height="14" rx="7" fill="'+col+'" stroke="#1d2a1c"/><text x="'+cx.toFixed(1)+'" y="'+(y-5.5).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="700" font-family="sans-serif" fill="#fff">'+ch+'</text></g>'}}}
+ return o+b};
+/* mode picker flyout on the globe button; tap a country in a mode = why/info card */
+(function(){const hr=document.getElementById('hudr');const fl=document.createElement('div');fl.id='mm11';fl.style.cssText='position:fixed;z-index:60;right:46px;top:40px;display:none;background:#e8d7b0;border:2px solid #b8912f;border-radius:8px;padding:4px;box-shadow:0 4px 12px #0008';
+ fl.innerHTML=MM11.map(m=>'<div class="mmi" data-m="'+m[0]+'" style="display:flex;align-items:center;gap:7px;padding:3px 8px;font:12px/1.2 Georgia,serif;color:#2a2418;cursor:pointer;border-radius:5px;min-height:28px"><svg viewBox="0 0 32 32" width="22" height="22">'+(m[0]==='pol'?'<rect x="4" y="8" width="24" height="16" fill="#e8c24a" stroke="#2a2a30" stroke-width="2"/>':(ICONS[m[2]]||ICONS.coin))+'</svg>'+m[1]+'</div>').join('');document.body.appendChild(fl);
+ fl.addEventListener('click',e=>{const t=e.target.closest('.mmi');if(t)setMode11(t.dataset.m)});
+ const rb=document.getElementById('rmbtn');if(rb){rb.setAttribute('onclick','');rb.onclick=()=>{const o=fl.style.display==='block';fl.style.display=o?'none':'block';legend11();if(!o)$('#rlegend').style.display='none'}}})();
+toggleRel=function(){document.getElementById('rmbtn').onclick()};
+(function(){const _o=onCountry;onCountry=function(i){if(S.mm10&&!S.pick&&i!==MY&&CD[i]){modeCard11(i);return}_o(i)}})();
+function modeCard11(i){const c=CD[i];let b='';const fg='<svg viewBox="0 0 90 60" width="44" height="29" style="border:1px solid #2a2418;flex:none">'+flagInner(c.flag)+'</svg>';
+ if(S.mm10==='rel'||S.mm10==='war'||S.mm10==='bloc'){const r=relWhy11(i);b='<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">'+fg+'<div><b style="font-size:14px">'+c.name+'</b><br><span style="font-size:12px">Relations with you: <b style="color:'+(r.score>60?'#17701f':r.score<=40?'#a81818':'#7a6a00')+'">'+r.score+' / 100, '+r.lvl[1]+'</b></span></div></div>';
+  b+='<div style="font-size:12px;font-weight:700;margin:2px 0">Why</div>';r.R.forEach(x=>b+='<div style="display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:3px 0;border-bottom:1px solid rgba(120,90,30,.25)"><span>'+x[1]+'</span><span style="font-weight:700;color:'+(x[0]>0?'#17701f':'#a81818')+'">'+(x[0]>0?'+':'')+x[0]+'</span></div>');
+  const w=wars11(i);if(w.length)b+='<p class="pt" style="font-size:12px;margin-top:5px">At war with '+w.map(x=>CD[x.a===i?x.b:x.a].name).join(', ')+'.</p>'}
+ else if(S.mm10==='eco'){b='<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">'+fg+'<b style="font-size:14px">'+c.name+'</b></div><div style="display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:3px 0;border-bottom:1px solid rgba(120,90,30,.25)"><span>Population</span><span>'+fmt(c.pop)+'</span></div><div style="display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:3px 0;border-bottom:1px solid rgba(120,90,30,.25)"><span>Treasury</span><span>'+fmt(c.coins||0)+'</span></div><div style="display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:3px 0;border-bottom:1px solid rgba(120,90,30,.25)"><span>Army</span><span>'+fmt(c.army)+'</span></div><div style="display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:3px 0;border-bottom:1px solid rgba(120,90,30,.25)"><span>Trade agreement with you</span><span>'+((S.fl[i]||{}).trade?'Yes':'No')+'</span></div>'}
+ else{b='<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">'+fg+'<b style="font-size:14px">'+c.name+'</b></div><div style="font-size:12px;margin-bottom:4px">Deposits:</div><div style="display:flex;flex-wrap:wrap;gap:8px;font-size:12px">'+((c.dep||[]).map(r=>'<span style="display:flex;align-items:center;gap:3px"><svg viewBox="0 0 32 32" width="18" height="18">'+(ICONS[r]||ICONS.coin)+'</svg>'+(RNAME[r]||r)+'</span>').join('')||'None known')+'</div>'}
+ fmodal(mdl('<div class="bn"><span>'+({rel:'Relations',eco:'Economy',res:'Resources',war:'War',bloc:'Blocs'}[S.mm10])+'</span></div><div class="ibody" style="flex-direction:column;overflow:auto;max-height:calc(100% - 90px)"><div class="itext" style="max-height:none;overflow:visible">'+b+'</div></div><div class="mfoot"><div class="btn green" onclick="closeModal()">Close</div><div class="btn gold" onclick="closeModal();_oc11(\''+i+'\')">Country sheet</div></div>','min(420px,calc(100% - 16px))'))}
+const _oc11src=onCountry;function _oc11(i){const m=S.mm10;S.mm10=null;try{_oc11src(i)}finally{S.mm10=m}}
+/* ---------- inbox v2: two panes, tabs, deadlines, delete all ---------- */
+const TABS11=[['all','All'],['dip','Diplomacy'],['mil','Military'],['int','Intelligence'],['res','Research'],['home','Home']];
+function tabOf11(m){if(m.tab)return m.tab;const c=m.cat,id=m.ev||m.id||'';if(/spy|agent|cover|intel/.test(id+m.title))return'int';if(c==='diplomacy')return'dip';if(c==='military'||c==='crisis')return'mil';if(/research|univers|lab/i.test(id+m.title))return'res';return'home'}
+function mailItem11(m,flagIso){return m}
+function senderIcon11(m){if(m.iso&&CD[m.iso])return'<svg viewBox="0 0 90 60" width="36" height="24" style="border:1px solid #2a2418;flex:none">'+flagInner(CD[m.iso].flag)+'</svg>';return ic('c_'+m.cat,30)}
+S.mtab11=S.mtab11||'all';
+openMail=function(sel){const b=S.inbox10||[];const tab=S.mtab11||'all';const L=b.map((m,i)=>[m,i]).filter(x=>tab==='all'||tabOf11(x[0])===tab);
+ if(sel===undefined||typeof sel!=='number')sel=S.msel11;const cur=L.find(x=>x[1]===sel)||L[0];S.msel11=cur?cur[1]:undefined;if(cur&&!cur[0].read){cur[0].read=1}badge10();
+ let t='';TABS11.forEach(x=>{const n=b.filter(m=>(x[0]==='all'||tabOf11(m)===x[0])&&!m.read).length;t+='<div onclick="S.mtab11=\''+x[0]+'\';S.msel11=undefined;openMail()" style="padding:3px 8px;font:700 12px Georgia,serif;border-radius:6px 6px 0 0;cursor:pointer;white-space:nowrap;background:'+(x[0]===tab?'#f6efd8':'rgba(255,255,255,.3)')+';border:1px solid #9a7a2a;border-bottom:0">'+x[1]+(n?' <span style="background:#c8102e;color:#fff;border-radius:7px;padding:0 4px;font-size:11px">'+n+'</span>':'')+'</div>'});
+ let l='';if(!L.length)l='<p style="font-size:12px;padding:8px;margin:0">Nothing here.</p>';
+ L.forEach(x=>{const m=x[0],i=x[1];const pend=m.ev&&S.scene9&&S.scene9.id===m.ev;l+='<div onclick="mailPick11('+i+')" style="display:flex;gap:7px;align-items:center;padding:5px;border-bottom:1px solid rgba(120,90,30,.3);cursor:pointer;background:'+(cur&&cur[1]===i?'rgba(255,224,130,.75)':m.read?'transparent':'rgba(255,255,255,.55)')+'">'+senderIcon11(m)+'<div style="flex:1;min-width:0"><div style="font-size:12px;line-height:1.2;font-weight:'+(m.read?'400':'700')+'">'+m.title+'</div><div style="font-size:11px;opacity:.75">'+dd10(m.d)+'</div>'+(pend?'<div style="font-size:11px;font-weight:700;color:#a81818">Reply needed by '+dd10(S.scene9.d0+CFG10.expireDays)+'</div>':'')+'<div style="display:none">'+'</div></div>'+(m.read?'':'<i style="width:8px;height:8px;border-radius:50%;background:#c8102e;flex:none"></i>')+'</div>'});
+ let r='<p style="font-size:12px;padding:10px;margin:0">Select a message.</p>';
+ if(cur){const m=cur[0];const pend=m.ev&&S.scene9&&S.scene9.id===m.ev,c=pend?card10(S.scene9):null;
+  r='<div style="display:flex;gap:8px;align-items:center;margin-bottom:5px">'+senderIcon11(m)+'<div><b style="font-size:13px;line-height:1.2">'+m.title+'</b><div style="font-size:11px;opacity:.75">'+(m.from||'')+' &middot; '+dd10(m.d)+'</div></div></div>';
+  if(pend){const left=Math.max(0,CFG10.expireDays-(S.day-S.scene9.d0));r+='<div style="font-size:11px;font-weight:700;color:'+(left<=7?'#a81818':'#7a4e00')+';margin-bottom:4px">Reply by day '+(S.scene9.d0+CFG10.expireDays)+' ('+left+' days left)</div>'}
+  r+='<div style="height:104px;border-radius:6px;overflow:hidden;border:1.5px solid #b8912f;display:flex;justify-content:center;background:#2a3a4a;margin-bottom:6px"><div style="width:208px;height:104px">'+actThumb('cat_'+m.cat,104).replace('slice','meet')+'</div></div>';
+  if(c){r+='<p class="pt" style="font-size:12px;margin:0 0 4px">'+c.text+'</p>';for(const k of ['war','fin','for','spy','ppl'])if(c.ev.adv&&c.ev.adv[k])r+=adv9(k,tok10(c.ev.adv[k],c.tk));
+   c.ev.opts.forEach((o,j)=>r+='<div class="btn '+(j?'green':'gold')+'" style="margin:4px 0 0;flex-direction:column;line-height:1.25;padding:3px 8px;height:auto" onclick="pickMail11('+j+')"><b style="font-size:12px">'+tok10(o.t,c.tk)+'</b><span style="font-size:11px;font-weight:700;background:rgba(255,248,224,.95);border-radius:6px;padding:2px 6px;margin-top:2px">'+pv10(o,c.tk)+'</span></div>')}
+  else r+=(m.body||'<p class="pt" style="font-size:12px">'+(m.text||'')+'</p>')}
+ fmodal('<div class="dlg mdl" style="width:min(720px,calc(100% - 12px));height:calc(100% - 10px)"><div class="bn"><span>Inbox</span></div><div style="display:flex;gap:3px;padding:4px 8px 0;overflow-x:auto;flex:none">'+t+'</div><div style="display:flex;flex:1;min-height:0;margin:0 8px;border:1px solid #9a7a2a;background:#f6efd8"><div style="width:42%;overflow:auto;border-right:1px solid #9a7a2a">'+l+'</div><div style="flex:1;overflow:auto;padding:7px">'+r+'</div></div><div class="mfoot" style="flex:none"><div class="btn green" onclick="closeModal()">Close</div><div class="btn gold" onclick="delMail11()">Delete all messages</div></div><div class="xb" onclick="closeModal()">'+ic('x',16)+'</div></div>')};
+function mailPick11(i){const m=(S.inbox10||[])[i];if(!m)return;m.read=1;S.msel11=i;badge10();openMail(i)}
+function pickMail11(j){pick9(j);openMail()}
+function delMail11(){S.inbox10=[];S.msel11=undefined;badge10();openMail()}
+mailOpen10=function(i){mailPick11(i)};
+const _sc11=openScene9;openScene9=function(){const it=S.scene9;if(!it){openChron9();return}const ix=(S.inbox10||[]).findIndex(m=>m.ev===it.id);if(ix>=0){S.mtab11='all';mailPick11(ix);return}_sc11()};
+/* ---------- messages from real events: treaties, wars, research, construction ---------- */
+function snapS11(){return{fl:JSON.stringify(S.fl),war:(W().r||[]).filter(x=>x.kind==='war'&&(x.a===MY||x.b===MY)).map(x=>x.a+x.b).join(','),rd:S.rdone,bc:Object.values(S.bcnt||{}).reduce((a,b)=>a+b,0),nuke:0}}
+const TREATY11={alliance:['Defensive alliance signed','Allies send troops if you are attacked. Relations with them rise.'],trade:['Trade agreement signed','Buy their goods at a 15% discount.'],pact:['Non-aggression pact signed','Neither side will attack the other.'],embassy:['Embassy opened','Better relations and new options with this country.'],research:['Research contract signed','Adds 1% to every research branch.']};
+(function(){const _t=tickDay;tickDay=function(){const a=S.s11||snapS11();_t();if(S.over||!MY)return;try{const b=snapS11();
+ const o=JSON.parse(a.fl),n=JSON.parse(b.fl);Object.keys(n).forEach(i=>{if(!CD[i])return;Object.keys(TREATY11).forEach(k=>{if(n[i][k]&&!(o[i]&&o[i][k])){const T=TREATY11[k];inbox10({cat:'diplomacy',tab:'dip',iso:i,title:T[0]+': '+CD[i].name,from:CD[i].name,body:'<p class="pt" style="font-size:12px"><b>'+T[0]+'</b> with '+CD[i].name+'.</p><p class="pt" style="font-size:12px">Bonus: '+T[1]+'</p>'})}})});
+ if(b.war!==a.war){const nw=b.war.split(',').filter(x=>x&&!a.war.split(',').includes(x));nw.forEach(x=>{const iso=x.replace(MY,'');inbox10({cat:'military',tab:'mil',iso:CD[iso]?iso:undefined,title:'War: '+(CD[iso]?CD[iso].name:'a state')+' is at war with you',from:'Foreign ministry',body:'<p class="pt" style="font-size:12px">A state of war now exists between you and '+(CD[iso]?CD[iso].name:'another country')+'. Allies may be asked to help. Trade with them has stopped.</p>'});alert11('War declared against you','swords',4)})}
+ if(b.rd>a.rd){inbox10({cat:'economy',tab:'res',title:'Research complete',from:'Ministry of Science',body:'<p class="pt" style="font-size:12px">A research level has been completed. New options may be open in the Research screen.</p>'});alert11('Research complete','flask',3)}
+ if(b.bc>a.bc){alert11('Construction complete','hammer',3)}
+ S.s11=b;
+ if(S.day%30===0&&S.day>0){const pd=perDay();let g=0;const why=[];if(S.appr>=60){g++;why.push('mood above 60%')}if(elecGen()>=elecUse()){g++;why.push('power covers demand')}if(S.coins>pd.coins*30){g++;why.push('a healthy treasury')}if(g){S.gems+=g;inbox10({cat:'politics',tab:'home',title:'Prestige +'+g,from:'Your office',body:'<p class="pt" style="font-size:12px">Your government earned <b>'+g+' prestige</b> this month for '+why.join(', ')+'.</p>'})}}
+ }catch(e){console.log('ev11',e)}}})();
+/* ---------- top alert banner ---------- */
+function alert11(t,icn,days){S.al11={t,ic:icn,until:S.day+days}}
+(function(){const el=document.createElement('div');el.id='alert10';el.style.cssText='position:fixed;z-index:12;top:37px;left:50%;transform:translateX(-50%);display:none;align-items:center;gap:6px;max-width:60%;padding:3px 12px;border-radius:12px;font:700 12px Georgia,serif;color:#fff;cursor:pointer;box-shadow:0 2px 6px #0008;border:1.5px solid #1d2a1c;white-space:nowrap;overflow:hidden';document.body.appendChild(el);
+ el.onclick=()=>{if(el.dataset.k==='short')openRes(0);else{el.style.display='none';S.al11=null}}})();
+function alertUpd11(){const el=document.getElementById('alert10');if(!el||!MY||S.pick){return}if(document.querySelector('.dlg')){el.style.display='none';return}let t='',icn='',col='';
+ if(S.al11&&S.al11.until>=S.day){t=S.al11.t;icn=S.al11.ic;col='#2e7d4a';el.dataset.k='msg'}
+ else{const c=ctx10();const lst=[];if(c&&c.short.length)lst.push('Shortage: '+c.short.map(r=>RNAME[r]||r).join(', '));if(elecUse()>elecGen())lst.push('Power deficit');if(lst.length){t=lst.join('. ');icn='bolt';col='#b0341f';el.dataset.k='short'}}
+ if(!t){el.style.display='none';return}el.style.background=col;el.innerHTML='<svg viewBox="0 0 32 32" width="16" height="16" style="flex:none">'+(ICONS[icn]||ICONS.info)+'</svg><span style="overflow:hidden;text-overflow:ellipsis">'+t+'</span>';el.style.display='flex'}
+(function(){const _u=updHUD;updHUD=function(){_u();try{alertUpd11()}catch(e){}}})();
 function flowTest(){const out={err:[]};window.addEventListener('error',e=>out.err.push(String(e.message)));
  try{const s=$('#start');s.style.display='flex';s.classList.remove('gone');startGame();out.step2=s.classList.contains('s2');
   $('#nm').value='Ahmed';$('#nmgo').click();out.name=S.name;out.picking=S.pick;
@@ -2356,8 +2821,8 @@ if(location.hash.startsWith('#svt'))setTimeout(svTest,500);
 if(location.hash==='#icons'){setTimeout(()=>{const names=Object.keys(ICONS);let h='<div style="position:fixed;inset:0;z-index:9999;background:#e9ddb8;overflow:auto;display:flex;flex-wrap:wrap;gap:4px;padding:4px;font:10px sans-serif">';names.forEach(n=>{h+='<div style="width:62px;text-align:center">'+ic(n,40)+'<br>'+n+'</div>'});document.body.insertAdjacentHTML('beforeend',h+'</div>')},200)}
 if(location.hash==='#bsheet'){setTimeout(()=>{let h='<div style="position:fixed;inset:0;z-index:9999;background:#e9ddb8;overflow:auto;display:flex;flex-wrap:wrap;gap:4px;padding:4px;font:10px sans-serif">';BLD.forEach(b=>{h+='<div style="width:120px;text-align:center">'+bArt(b.id,110,92)+'<br>'+b.id+'</div>'});UNITS.forEach(u=>{h+='<div style="width:120px;text-align:center">'+unitArt(u.art,110,64)+'<br>'+u.id+'</div>'});document.body.insertAdjacentHTML('beforeend',h+'</div>')},200)}
 if(location.hash==='#acts'){setTimeout(()=>{let h='<div style="position:fixed;inset:0;z-index:9999;background:#e9ddb8;overflow:auto;display:flex;flex-wrap:wrap;gap:4px;padding:4px;font:10px sans-serif">';Object.keys(ACT_ART).forEach((k,i)=>{h+='<div style="width:90px;text-align:center"><div style="width:90px;height:45px">'+actThumb(k,i)+'</div>'+k+'</div>'});['attack','spy','sabotage','capt','nuke'].forEach((k,i)=>{h+='<div style="width:50px;height:88px">'+poster(k,i)+'</div>'});['eco','war','dip','space'].forEach((k,i)=>{h+='<div style="width:80px;height:76px">'+researchPhoto(k,i)+'</div>'});h+='<div style="width:60px;height:60px">'+avatarSVG()+'</div><div style="width:50px;height:75px">'+charSVG('doc')+'</div><div style="width:50px;height:75px">'+charSVG('x')+'</div>';document.body.insertAdjacentHTML('beforeend',h+'</div>')},200)}
-function sc9run(iso,n,mode){const out={err:[]};window.addEventListener('error',e=>out.err.push(String(e.message)));try{S.name='T';S.pick=false;beginGame(iso);closeModal();S.hoff=1;S.coins=5e6;for(let i=0;i<n;i++){tickDay();if(S.scene9&&SCN9&&mode==='auto'){const k=i%3;try{SCN9.opts[k].f()}catch(e){out.err.push('opt '+e)};S.scene9=null;SCN9=null}}
- out.iso=iso;out.day=S.day;out.scene=S.scene9&&S.scene9.title;out.chron=(S.chron||[]).length;out.agenda=S.agenda9;out.brief=brief9().join(' | ');if(mode==='open'){S.speed=0;if(S.scene9)openScene9();else openChron9()}if(mode==='chron')openChron9()}catch(e){out.err.push(String(e)+' '+(e.stack||'').slice(0,200))}
+function sc9run(iso,n,mode){const out={err:[]};window.addEventListener('error',e=>out.err.push(String(e.message)));try{S.name='T';S.pick=false;beginGame(iso);closeModal();S.hoff=1;S.coins=5e6;for(let i=0;i<n;i++){tickDay();if(S.scene9&&mode==='auto'){const c=card10(S.scene9);const k=i%c.ev.opts.length;(window.KEYS9=window.KEYS9||[]).push(S.scene9.id+'#'+k);try{pick9(k)}catch(e){out.err.push('opt '+e)};if(S.scene9){S.scene9=null}}}
+ out.keys=(window.KEYS9||[]).join(",");out.iso=iso;out.day=S.day;out.scene=S.scene9&&S.scene9.id;out.chron=(S.chron||[]).length;out.agenda=S.agenda9;out.brief=brief9().join(' | ');if(mode==='open'){S.speed=0;if(S.scene9)openScene9();else openChron9()}if(mode==='chron')openChron9();if(['rel','eco','res','war','bloc','relcard','mail','flyout','res2'].includes(mode))closeModal();if(['rel','eco','res','war','bloc'].includes(mode)){S.speed=0;setMode11(mode);centerOn(MY,.62)}if(mode==='relcard'){S.speed=0;setMode11('rel');centerOn(MY,.62);const r=agenda9().rival;modeCard11(r?r.iso:'ISR')}if(mode==='flyout'){S.speed=0;setMode11('rel');toggleRel()}if(mode==='res2'){S.speed=0;setMode11('res');centerOn(MY,1.1)}if(mode==='mail'){S.speed=0;openMail()}if(mode==='news'){S.speed=0;openNews()}if(mode==='tip'){S.speed=0;S.snap10x=null;const e=document.querySelector('#topin .cnt');if(e){e.dispatchEvent(new MouseEvent('mouseover',{bubbles:true}))}}}catch(e){out.err.push(String(e)+' '+(e.stack||'').slice(0,200))}
  const pre=document.createElement('pre');pre.id='auditout';pre.textContent='AUDIT '+JSON.stringify(out);document.body.appendChild(pre)}
 if(location.hash.startsWith('#sc9:')){const [,iso,n,mode]=location.hash.split(':');setTimeout(()=>sc9run(iso,+n,mode),400)}
 function auditAll(){const rep={err:[],noop:[],clicked:0};const errs=[];window.onerror=(m,s,l)=>{errs.push(m+'@'+l)};
