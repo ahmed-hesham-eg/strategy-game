@@ -67,7 +67,7 @@ function openCouncil(){const cn=council(),r=S.unr;let h='<div class="bn"><span>U
  if((S.unHist||[]).length)h+='<div class="sub">Past votes</div>'+S.unHist.map(x=>'<div class="row"><span>Day '+x.day+': '+x.t+'</span><span class="rv" style="max-width:60%;text-align:right">'+x.res+'</span></div>').join('');
  fmodal(mdl(h+'</div>','min(600px,calc(100% - 16px))'))}
 /* ---------- chosen missions ---------- */
-const TIERS=[['Easy','#2e7d32'],['Medium','#c98a12'],['Hard','#c0392b'],['Very hard','#6a1f7a']];
+const TIERS=[['Priority: Low','#2e7d32'],['Priority: Medium','#c98a12'],['Priority: High','#c0392b'],['Priority: Critical','#6a1f7a']];
 function mrw(t){const s=S.s||1,b=Math.round((3000+8000*s)*[1,2.2,4.5,9][t-1]);const r={coins:b,gems:[3,6,12,25][t-1],xp:[1,2,4,8][t-1]*3};if(t===3)r.rare=15;if(t===4){r.rare=40;r.uranium=15;r.gold=60}return r}
 function MCAT(){const k=S.s>.5?4:2,inf=Math.max(500,Math.round(CD[MY].army*.03)),emb=Object.keys(S.fl).filter(i=>S.fl[i].embassy&&!S.cap[i]).length,tr=Object.keys(S.fl).filter(i=>S.fl[i].trade&&!S.cap[i]).length,al=Object.keys(S.fl).filter(i=>S.fl[i].alliance&&!S.cap[i]).length;
  const gv=Object.values(S.min).reduce((x,y)=>x+y,0),L=[];const A=(id,t,ic,tier,m,why,when)=>L.push(Object.assign({id,t,ic,tier,why,when:when||(()=>true)},m));

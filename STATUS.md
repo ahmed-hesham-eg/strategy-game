@@ -16,3 +16,9 @@ Tests: headless chrome hashes flow, sim, audit, t7, svt:EGY must print AUDIT {"e
 
 ## Known bugs
 (none logged yet)
+
+## 01:22 Task A/D
+- A: events, diplomacy actions, units, victory image, start screen wired (ui_images.js). Unwired: see MISSING_ASSETS.md.
+- C: relations lines verified (red dashed enemies, green allies). Deposit zoom grouping: NOT done yet.
+- D: gauge icons replace smileys, Priority labels, vignette, serif headings, tabular numbers.
+- Tests flow/sim/audit/t7/svt:EGY: all err:[].
