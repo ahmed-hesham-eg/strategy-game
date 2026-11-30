@@ -41,9 +41,26 @@ var LRM='\u200E';
 var ROLE={'Treasurer':'أمين الخزانة','General':'الجنرال','Foreign adviser':'مستشار الخارجية','Spymaster':'رئيس المخابرات','Voice of the people':'صوت الشعب'};
 var MIN={Health:'الصحة',Education:'التعليم',Economy:'الاقتصاد',Defense:'الدفاع',Foreign:'الخارجية',Security:'الأمن'};
 var EXTRA={'rare earths':'المعادن النادرة','neighbours':'الجيران','No direct effect':'لا تأثير مباشر','Opens the trade screen':'يفتح شاشة التجارة'};
-function nm(x){var l=String(x).toLowerCase();return EXTRA[l]||nameAr(x)}
+function nm(x){var l=String(x).toLowerCase();return EXTRA[l]||(G.AR4&&AR4.s&&AR4.s[x])||nameAr(x)}
 function sg(x){return '\u2066'+x.replace('-','\u2212')+'\u2069'}
 var RULES=[
+ [/^(\d+) days?$/,function(m){return m[1]+' يوم'}],
+ [/^Cost:$/,function(){return 'التكلفة:'}],[/^Speed:$/,function(){return 'السرعة:'}],
+ [/^(.+?) \((\d+) days\) at your current speed\.$/,function(m){return dur(m[1])+' ('+m[2]+' يوم) بسرعتك الحالية.'}],
+ [/^needs a Research Lab\.$/,function(){return 'يحتاج مختبر أبحاث.'}],
+ [/^([\d.,kKM]+) coins\.$/,function(m){return m[1]+' عملة.'}],
+ [/^x([\d.]+) \(labs x([\d.]+), scientists x([\d.]+), power x([\d.]+), funding x([\d.]+)\)\.$/,function(m){return '\u2066x'+m[1]+'\u2069 (المختبرات x'+m[2]+'، العلماء x'+m[3]+'، الكهرباء x'+m[4]+'، التمويل x'+m[5]+').'}],
+ [/^0, build a lab\.$/,function(){return '0، ابنِ مختبراً.'}],
+ [/^(.+)\.$/,function(m){var a=G.AR4&&AR4.s&&AR4.s[m[1]];return a?a+'.':null}],
+ [/^Tier (\w+)\. Level (\d)\/5\.$/,function(m){return 'الفئة '+m[1]+'. المستوى '+m[2]+'/5.'}],
+ [/^Effect:$/,function(){return 'الأثر:'}],[/^Opens:$/,function(){return 'يفتح:'}],[/^Needs:$/,function(){return 'يتطلب:'}],[/^Time:$/,function(){return 'الوقت:'}],
+ [/^(.+)\. Now: \+(\d+)%\.$/,function(m){var e=effT(m[1].replace(/^\+/,'+'));return e?e+'. الآن: +'+m[2]+'%.':null}],
+ [/^nothing, a starting card\.$/,function(){return 'لا شيء، بطاقة بداية.'}],
+ [/^nothing, last tier\.$/,function(){return 'لا شيء، آخر فئة.'}],
+ [/^(.+ \(\d\/5\))\.$/,function(m){return nl(m[1])+'.'}],
+ [/^(\d+) days\. Research contracts with other countries make it shorter\.$/,function(m){return m[1]+' يوم. عقود البحث مع الدول الأخرى تجعله أقصر.'}],
+ [/^(\d+) days \((\d+)% shorter from (\d+) research contracts\)\.$/,function(m){return m[1]+' يوم ('+m[2]+'% أقصر بفضل '+m[3]+' عقود بحث).'}],
+ [/^Labs are busy\.$/,function(){return 'المختبرات مشغولة.'}],
  [/^(\d+) d\.$/,function(m){return m[1]+' يوم'}],
  [/^(\d+)\/(\d+) cards$/,function(m){return m[1]+'/'+m[2]+' بطاقة'}],
  [/^Cost (.+)$/,function(m){return 'التكلفة '+LRM+m[1]}],
@@ -67,12 +84,32 @@ var SEG=[
 ];
 function tseg(t){if(t.indexOf(' | ')<0||!/^Lab \d/.test(t))return null;var ch=0;
  var out=t.split(' | ').map(function(p){for(var i=0;i<SEG.length;i++){var m=SEG[i][0].exec(p);if(m){ch=1;return SEG[i][1](m)}}return p});return ch?out.join(' | '):null}
+
+function nl(x){return x.split(', ').map(function(y){var m=/^(.+?)( \((\d+)\/5\))?$/.exec(y),n=m[1],a=(G.AR4&&AR4.s&&AR4.s[n])||nm(n);return a+(m[3]!==undefined?' ('+m[3]+'/5)':'')}).join('، ')}
+function effT(e){var m;
+ if((m=/^\+(\d+)% (.+) output per level$/.exec(e)))return '+'+m[1]+'% إنتاج '+nm(m[2])+' لكل مستوى';
+ if((m=/^\+(\d+)% tax income per level$/.exec(e)))return '+'+m[1]+'% دخل الضرائب لكل مستوى';
+ if((m=/^\+(\d+)% production on all buildings per level$/.exec(e)))return '+'+m[1]+'% إنتاج كل المباني لكل مستوى';
+ if((m=/^\+(\d+)% power for (.+) per level$/.exec(e)))return '+'+m[1]+'% قوة '+nm(m[2])+' لكل مستوى';
+ if((m=/^\+(\d+)% attack power per level$/.exec(e)))return '+'+m[1]+'% قوة الهجوم لكل مستوى';
+ if((m=/^\+(\d+)% relation gains per level$/.exec(e)))return '+'+m[1]+'% مكاسب العلاقات لكل مستوى';
+ if((m=/^Moves your space program forward \((\d+) step per level\)$/.exec(e)))return 'يدفع برنامج الفضاء خطوة إلى الأمام ('+m[1]+' لكل مستوى)';
+ return null}
+
+function dur(x){var m=/^([\d.]+) (day|days|week|weeks|month|months|year|years)$/.exec(x);if(!m)return x;var u={day:'يوم',days:'يوم',week:'أسبوع',weeks:'أسبوع',month:'شهر',months:'شهر',year:'سنة',years:'سنة'}[m[2]];return m[1]+' '+u}
 var NUM=/[+-]?\d[\d,]*(?:\.\d+)?[kKMB]?/g;
 function ttpl(t){var nums=t.match(NUM);if(!nums)return null;var k=t.replace(NUM,'{n}');var a=G.AR4&&AR4.s&&AR4.s[k];if(!a)return null;var i=0;
  return a.replace(/\{n\}/g,function(){var v=nums[i++];return v===undefined?'':'\u2066'+v.replace('-','\u2212')+'\u2069'})}
+
+function thead(t){if(!/^Bonus /.test(t)||t.indexOf(' \u00b7 ')<0)return null;
+ return t.split(' \u00b7 ').map(function(p){var m;
+  if((m=/^Bonus \+(\d+)%$/.exec(p)))return 'المكافأة +'+m[1]+'%';
+  if((m=/^Labs (\d)\/(\d)( \(2nd lab after 8 researches\))?$/.exec(p)))return 'المختبرات '+m[1]+'/'+m[2]+(m[3]?' (المختبر الثاني بعد 8 أبحاث)':'');
+  if((m=/^Contracts (\d+) \(-(\d+)% time\)$/.exec(p)))return 'العقود '+m[1]+' (\u2212'+m[2]+'% من الوقت)';
+  return p}).join(' \u00b7 ')}
 function tu(s){var t=s.trim();if(!t)return null;
- if(t.charAt(0)==='\u2022'){var q=tu(t.slice(1).trim());return q?s.replace(t,'\u2022 '+q.trim()):null}var r=ROLE[t]||EXTRA[t]||(G.AR4&&AR4.s&&AR4.s[t])||tseg(t)||ttpl(t);
- if(!r)for(var i=0;i<RULES.length;i++){var m=RULES[i][0].exec(t);if(m){r=RULES[i][1](m);break}}
+ if(t.charAt(0)==='\u2022'){var q=tu(t.slice(1).trim());return q?s.replace(t,'\u2022 '+q.trim()):null}var r=ROLE[t]||EXTRA[t]||(G.AR4&&AR4.s&&AR4.s[t])||tseg(t)||thead(t)||ttpl(t);
+ if(!r)for(var i=0;i<RULES.length;i++){var m=RULES[i][0].exec(t);if(m){var q=RULES[i][1](m);if(q){r=q;break}}}
  return r?s.replace(t,r):null}
 var uo=new WeakMap(),uobs=null;
 function uwalk(n){var w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT),x,L=[];while((x=w.nextNode()))L.push(x);
