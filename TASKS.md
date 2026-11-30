@@ -224,3 +224,5 @@ QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unv
 QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unverified after 100s and 113s timeouts.
 - FIX53f DONE: Spies tab '0 / 5' order and 'ترقية الشبكة 2k' bidi. Proof tests/spy53.py spy53.png.
 - FIX53g DONE: Settings default selection mark for Text size, Digits, Color-blind. Proof tests/set53.py set53.png.
+
+QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unverified after 100s and 113s timeouts.
