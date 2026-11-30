@@ -37,6 +37,7 @@ window.PDATA.end={
  revolt:{title:'The Government Has Fallen',sub:'The people rose against you. The game is over.',img:'defeat'}};
 /* Arabic for every premium string (optional language). T60(s) returns the Arabic text only when the game language is Arabic. */
 window.PDATA.ar={
+'Paused. Press <b>Play</b> to start.':'متوقفة. اضغط <b>تشغيل</b> للبدء.','Paused. Press <b>Play</b> to continue.':'متوقفة. اضغط <b>تشغيل</b> للمتابعة.',
 'The Grand Game of Nations':'لعبة الأمم الكبرى','WORLD STRATEGY':'استراتيجية العالم','Lead a nation. Write its history.':'قُد أمة. واكتب تاريخها.',
 'New Game':'لعبة جديدة','Continue':'متابعة','Settings':'الإعدادات','Your name':'اسمك','Begin':'ابدأ','Back':'رجوع','Skip':'تخطي','Loading':'جارٍ التحميل','Build':'الإصدار','Commander':'القائد',
 'The world is waiting for a new leader.':'العالم ينتظر قائدًا جديدًا.','Every decision has a price, and every ally has a limit.':'لكل قرار ثمن، ولكل حليف حدود.','Build. Trade. Negotiate. Endure.':'ابنِ. تاجر. فاوض. اصمد.','Choose your country. Write its story.':'اختر بلدك. واكتب قصته.',
