@@ -37,7 +37,7 @@ function profile(iso){const c=CD[iso],t=relTable(iso);let title,text;
   const cls=c.pop>2e8&&c.army>=1e6?'Superpower':c.pop>6e7?'Major power':c.pop>1.5e7?'Regional power':c.pop>3e6?'Small state':'Micro state';
   if(STORY[iso]){title=STORY[iso][0];text=STORY[iso][1]}
   else{title=cls;const dep=(c.dep||[]);const arm=c.army/c.pop>.012?'a large army for its size':c.army/c.pop<.003?'a small army':'a modest army';
-    text='Population '+fmt(c.pop)+', '+arm+(dep.length?', resources: '+dep.slice(0,3).map(d=>RNAME[d]||d).join(', '):'')+'. Little industry to start. Build power, lumber and factories first.'}
+    text='Population '+fmt(c.pop)+', '+arm+(dep.length?', resources: '+dep.map(d=>RNAME[d]||d).join(', '):'')+'. Little industry to start. Build power, lumber and factories first.'}
   return{title,text,t}}
 function relNames(L){return L.map(x=>x.name).join(', ')||'none'}
 /* ---------- start flow: name, pick a country ---------- */

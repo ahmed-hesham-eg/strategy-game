@@ -917,7 +917,7 @@ function pickTrade(){pickCountry('Trade partner',i=>{TR.iso=i;renderTrade()},c=>
 function doTrade(inst){const p=trPrice(),dd=trDays(),gm=Math.round(dd*.55);if(S.coins<p){toast('Not enough coins');return}if(inst&&S.gems<gm){toast('Not enough prestige');return}S.coins-=p;
   if(inst){S.gems-=gm;S.res[TR.res]+=TR.q;toast(fc(TR.q)+' '+RNAME[TR.res]+' bought')}else{S.q.push({t:'trade',res:TR.res,qty:TR.q,left:dd,iso:TR.iso});toast('Contract signed: delivery in '+dd+' days')}closeModal();updHUD();refreshOpen()}
 /* ================= INFO MODAL ================= */
-function popRules(){infoModal('Population','<p class="pt">If the population declines by more than ten times, the game ends with a revolt.</p><p class="pt">To increase the birth rate: keep taxes low, keep a food surplus, and raise funding for healthcare, law enforcement and environmental safety.</p><p class="pt">Annexing territory is the fastest way to grow your population.</p><p class="pt">Now: '+fc(S.pop)+' people, '+(S.popDelta>=0?'+':'')+fc(S.popDelta)+' a day. Food surplus: '+fc(foodSurplus())+' a day.</p>','man',['Resources','openRes(0)'])}
+function popRules(){infoModal('Population','<p class="pt">If the population declines by more than ten times, the game ends with a revolt.</p><p class="pt">To increase the birth rate: keep taxes low, keep a food surplus, and raise funding for healthcare, law enforcement and environmental safety.</p><p class="pt">Annexing territory is the fastest way to grow your population.</p><p class="pt">Now: '+fc(S.pop)+' people, '+(S.popDelta>=0?'+':'')+fc(S.popDelta)+' a day. '+(foodSurplus()>=0?'Food surplus: ':'Food deficit: ')+fc(Math.abs(foodSurplus()))+' a day.</p>','man',['Resources','openRes(0)'])}
 /* relief detail tiles: finer terrain loads as you zoom in */
 (function(){const T={2:{c:4,r:3,w:1800,h:1545,u:1},3:{c:6,r:4,w:1200,h:1158.667,u:1.5},4:{c:8,r:6,w:900,h:900,u:2.5}},Y0=-501.94,H=4633.37;
  function lvl(){const e=V.k*(window.devicePixelRatio||1);return e>1.7?4:e>.9?3:e>.42?2:1}
@@ -979,7 +979,7 @@ function claimQ(id){const d=qdef(id);give(d.rw);S.qs[id].done=true;toast('Reward
 function openMenu(){infoModal('Menu','<div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><div class="btn green" onclick="openQuests()">Quests</div><div class="btn green" onclick="popRules()">Population rules</div><div class="btn green" onclick="openRes(0)">Resources</div><div class="btn teal" onclick="newGame()">New Game</div></div>','man')}
 function openTreasury(){const pd=perDay();infoModal('Treasury','<div class="row"><span>Coins</span><span>'+fc(S.coins)+'</span></div><div class="row"><span>Income per day</span><span>'+sgn(pd.coins,fc)+'</span></div><div class="row"><span>Prestige</span><span>'+S.gems+'</span></div><div class="row"><span>Stars</span><span>'+S.stars+'</span></div><p class="pt">Prestige pays for Instantly actions. It is earned by playing: missions, good decisions, a stable mood and power. It cannot be bought.</p><p class="pt">Stars grow by 3 for every country you hold.</p>','doc')}
 function exGem(){if(S.coins<1e5){toast('You need 100k coins');return}S.coins-=1e5;S.gems+=10;toast('+10 gems');updHUD();openTreasury()}
-function openChat(){infoModal('Advisors','<p class="pt"><b>Chief of Staff:</b> Our army is '+fmt(armyPower())+' strong. Egypt, '+CD.EGY.name+', sits at '+Math.round(S.rel.EGY)+' relations.</p><p class="pt"><b>Treasurer:</b> Income is '+fc(perDay().coins)+' coins a day. Food surplus: '+fc(foodSurplus())+' a day.</p><p class="pt"><b>Engineer:</b> Electricity surplus is '+surplus()+'. Every new factory eats power. Keep it above zero or output halves.</p>','man')}
+function openChat(){infoModal('Advisors','<p class="pt"><b>Chief of Staff:</b> Our army is '+fmt(armyPower())+' strong. '+CD.EGY.name+', sits at '+Math.round(S.rel.EGY)+' relations.</p><p class="pt"><b>Treasurer:</b> Income is '+fc(perDay().coins)+' coins a day. '+(foodSurplus()>=0?'Food surplus: ':'Food deficit: ')+fc(Math.abs(foodSurplus()))+' a day.</p><p class="pt"><b>Engineer:</b> Electricity surplus is '+surplus()+'. Every new factory eats power. Keep it above zero or output halves.</p>','man')}
 function openMail(){infoModal('Mail','<p class="pt"><b>Welcome, President.</b> Tap a country on the map to open its sheet. Build in Buildings, research in the lab, train in the Army, and send armies from the Military menu.</p><p class="pt">Play, pause and fast-forward at the bottom right move the calendar. Each day runs production, builds, research and treaties.</p>','man')}
 function openNews(){const l=S.log.slice(0,12).map(x=>'<p class="pt">Day '+x.d+': '+x.t+'</p>').join('')||'<p class="pt">No news yet. Press play.</p>';infoModal('News',l,'doc')}
 function claimGift(){if(S.gift<1){toast('The daily gift is not ready yet');return}S.gift--;S.gems+=5;toast('+5 gems from the gift');updHUD()}
@@ -1285,7 +1285,7 @@ function profile(iso){const c=CD[iso],t=relTable(iso);let title,text;
   const cls=c.pop>2e8&&c.army>=1e6?'Superpower':c.pop>6e7?'Major power':c.pop>1.5e7?'Regional power':c.pop>3e6?'Small state':'Micro state';
   if(STORY[iso]){title=STORY[iso][0];text=STORY[iso][1]}
   else{title=cls;const dep=(c.dep||[]);const arm=c.army/c.pop>.012?'a large army for its size':c.army/c.pop<.003?'a small army':'a modest army';
-    text='Population '+fmt(c.pop)+', '+arm+(dep.length?', resources: '+dep.slice(0,3).map(d=>RNAME[d]||d).join(', '):'')+'. Little industry to start. Build power, lumber and factories first.'}
+    text='Population '+fmt(c.pop)+', '+arm+(dep.length?', resources: '+dep.map(d=>RNAME[d]||d).join(', '):'')+'. Little industry to start. Build power, lumber and factories first.'}
   return{title,text,t}}
 function relNames(L){return L.map(x=>x.name).join(', ')||'none'}
 /* ---------- start flow: name, pick a country ---------- */
@@ -4029,7 +4029,7 @@ function advisor31(k){
      +'<div class="mfoot"><div class="btn gold adv31go" onclick="closeModal();'+a.go+'">'+a.btn+'</div><div class="btn green" onclick="closeModal()">Close</div></div>';
     fmodal(mdl(h,'min(500px,calc(100% - 16px))'));return 1}catch(e){console.log('adv31',e);return 0}}
 window.advisor31=advisor31;
-const _us=updStat;updStat=function(){_us.apply(this,arguments);try{const e=document.getElementById('stat');if(e&&S.min&&!e.querySelector('.army31')){const d=document.createElement('div');d.className='sc ok army31';d.innerHTML=ic('helmet',14)+fmt(Math.round(CD[MY].army||0));e.appendChild(d)}}catch(x){}};
+const _us=updStat;updStat=function(){_us.apply(this,arguments);try{const e=document.getElementById('stat');if(e&&S.min){let d=e.querySelector('.army31');if(!d){d=document.createElement('div');d.className='sc ok army31';e.appendChild(d)}d.innerHTML=ic('helmet',14)+fmt(Math.round(armyPower()))}}catch(x){}};
 const KEYS=['gems','iron','iron','pop','coins'];
 document.addEventListener('click',function(e){
   try{if(S.pick||S.over)return;const t=e.target&&e.target.closest&&e.target.closest('#topin .cnt,#stat .sc');if(!t)return;
@@ -5385,7 +5385,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;try{if(F2&&F2
 /* a paused game must not tick: some code sets S.speed=0 without stopping the timer */
 setInterval(()=>{try{if(S&&S.speed===0&&window._tm){clearInterval(window._tm);window._tm=null}}catch(e){}},200);
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130144052';
+window.BUILD50='20261130144358';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -5930,6 +5930,7 @@ if(location.hash==='#l4t')setTimeout(function(){
 })();
 </script><!--L4-END-->
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><!--/map3-->
+
 
 
 
