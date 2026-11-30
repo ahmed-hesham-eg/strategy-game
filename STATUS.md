@@ -123,3 +123,6 @@ Plain-English pass: 12 long lines shortened, no jargon words left in the game te
 
 ## 09:56 final-2-4
 2.4 decision rhythm: one state-triggered decision every 1-2 real minutes, never two at once
+
+## 10:01 final-2-5
+2.5 visible growth: building badges with pulse and smoke on my country, waving flag pins
