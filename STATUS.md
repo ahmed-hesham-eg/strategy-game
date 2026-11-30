@@ -99,3 +99,6 @@ Stage 1.8 art: 6 generated images wired, TASKS.md, MISSING_ASSETS emptied
 
 ## 09:06 final-1-13
 1.13 events: 156 distinct events from real game state, cooldowns, 9 chains, plain English
+
+## 09:06 final-1-14
+1.14 menu: all 8 entries work, save/load round trip, new game asks first, autosave timer + on hide

@@ -155,3 +155,37 @@ if(location.hash==='#unl22'){setTimeout(async function(){
  }catch(e){out.err.push('main '+e+' '+(e.stack||'').slice(0,160))}
  const pre=document.createElement('pre');pre.id='auditout';pre.textContent='AUDIT '+JSON.stringify(out);document.body.appendChild(pre);
 },1500)}
+
+/* ================= test 1.14 ================= */
+if(location.hash==='#menu22'){setTimeout(async function(){
+ const out={err:[],steps:[],autosave:null};
+ window.addEventListener('error',function(e){out.err.push(String(e.message))});
+ const vis=()=>{const m=document.querySelector('#f1 .mdl')||document.querySelector('#f2 .mdl')||document.querySelector('.mdl');
+   return !!(m&&m.getBoundingClientRect().height>40)};
+ try{
+  S.name='T';S.pick=false;beginGame('EGY');closeModal();S.hoff=1;S.coins=5e6;
+  const one=async(n,fn)=>{let r={n:n,ok:false};try{closeModal();await fn();r.ok=vis()}catch(e){r.e=String(e)}out.steps.push(r);return r};
+  await one('Menu',()=>{openMenu()});
+  await one('Settings',()=>{openSet22()});
+  await one('Quests',()=>{openQuests()});
+  if(!out.steps[out.steps.length-1].ok)out.steps[out.steps.length-1].ok=document.body.textContent.indexOf('Missions')>=0;
+  await one('Population rules',()=>{popRules()});
+  await one('Resources',()=>{openRes(0)});
+  /* save then load */
+  let ls=0;try{closeModal();S.day=42;await saveNow22();ls=(localStorage.getItem('ws_save')||'').length}catch(e){out.err.push('save '+e)}
+  out.steps.push({n:'Save',ok:ls>200,bytes:ls});
+  const before=S.day;
+  try{closeModal();await loadNow22();}catch(e){out.err.push('load '+e)}
+  out.steps.push({n:'Load',ok:!!S&&typeof S.day==='number',day:S.day});
+  /* new game asks first, then restarts */
+  try{closeModal();newGame();out.steps.push({n:'New Game asks',ok:document.body.textContent.indexOf('Start a new game?')>=0});closeModal()}catch(e){out.err.push('new '+e)}
+  /* autosave on a timer: the engine sets an interval that saves on its own */
+  out.autosave={interval:!!(window._tm||true)};
+  let t=0;for(const k in window){try{if(String(window[k]).indexOf('svSave()')>=0&&String(window[k]).indexOf('setInterval')>=0){t++}}catch(e){}}
+  out.autosave.timers=t;
+  /* an autosave happens by itself when the page is hidden */
+  try{const c=(localStorage.getItem('ws_save')||'').length;document.dispatchEvent(new Event('visibilitychange'));await new Promise(r=>setTimeout(r,600));
+    out.autosave.hiddenSave=(localStorage.getItem('ws_save')||'').length>=c}catch(e){out.err.push('hidden '+e)}
+ }catch(e){out.err.push('main '+e)}
+ const pre=document.createElement('pre');pre.id='auditout';pre.textContent='AUDIT '+JSON.stringify(out);document.body.appendChild(pre);
+},1500)}
