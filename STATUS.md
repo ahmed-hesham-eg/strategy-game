@@ -141,3 +141,6 @@ Plain-English pass: 12 long lines shortened, no jargon words left in the game te
 
 ## 10:25 final-2-10
 2.10 sound
+
+## 10:27 final-3-1
+3.1 advisor popups
