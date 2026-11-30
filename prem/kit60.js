@@ -151,3 +151,18 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
   for(var i=0;i<under.length;i++){var n=under[i];while(n&&n!==document.body){var o=getComputedStyle(n).overflowY;if((o==='auto'||o==='scroll')&&n.scrollHeight>n.clientHeight+4){n.scrollBy({top:Math.max(60,n.clientHeight*.75),behavior:'smooth'});return}n=n.parentNode}}},{capture:true})}catch(e){}})();
 /* fix17: Menu gets a Trade row (market and country picker in one tap) */
 (function(){try{var _om=openMenu;openMenu=function(){var r=_om.apply(this,arguments);try{var g=document.querySelector('.mdl [style*="grid-template-columns"]');if(g&&!g.querySelector('.tr17')){var b=document.createElement('div');b.className='btn green tr17';b.textContent=window.T60?T60('Trade / Market'):'Trade / Market';b.setAttribute('onclick','closeModal();openTrade()');g.insertBefore(b,g.firstChild)}}catch(e){}return r}}catch(e){}})();
+/* fix18: an inbox row always opens the message it shows, even when new mail arrives; drag scrolls dialog panes; the Paused chip resumes */
+(function(){try{
+ function bindRows(){var rows=document.querySelectorAll('#f2 [onclick^="mailPick11("],#f2 [onclick^="mailOpen10("]');rows.forEach(function(e){if(e.dataset.m18)return;var m=/^mail(?:Pick11|Open10)\((\d+)\)$/.exec(e.getAttribute('onclick')||'');if(!m)return;var msg=(S.inbox10||[])[+m[1]];if(!msg)return;e.dataset.m18=1;e.setAttribute('onclick','');e.addEventListener('click',function(ev){ev.stopPropagation();var i=(S.inbox10||[]).indexOf(msg);if(i<0)return;if(typeof mailPick11==='function')mailPick11(i);else if(typeof mailOpen10==='function')mailOpen10(i)})})}
+ var _om=openMail;openMail=function(){var r=_om.apply(this,arguments);try{bindRows();setTimeout(bindRows,120)}catch(e){}return r};
+ setInterval(bindRows,400);
+ var dg=null;
+ document.addEventListener('pointerdown',function(e){if(e.button!==0||!e.target.closest)return;if(e.target.closest('.btn,.xb,input,select,textarea,.qb,.rb22,.sh50'))return;var d=e.target.closest('.dlg');if(!d)return;var n=e.target;while(n&&n!==d){var o=getComputedStyle(n).overflowY;if((o==='auto'||o==='scroll')&&n.scrollHeight>n.clientHeight+4){dg={el:n,x:e.clientX,y:e.clientY,top:n.scrollTop};return}n=n.parentNode}},{capture:true});
+ document.addEventListener('pointermove',function(e){if(!dg)return;var dy=e.clientY-dg.y;if(Math.abs(dy)>3){dg.el.scrollTop=dg.top-dy;e.preventDefault()}},{capture:true});
+ document.addEventListener('pointerup',function(){dg=null},{capture:true});
+ setInterval(function(){var e=document.getElementById('pz50');if(!e||e.dataset.p21)return;e.dataset.p21=1;e.style.pointerEvents='none';e.style.cursor='default';e.title='The game is paused while this panel is open';e.onclick=null},400);
+}catch(e){}})();
+/* fix19: the scroll pill never sits under a dialog footer */
+(function(){try{setInterval(function(){document.querySelectorAll('.sh50').forEach(function(c){var x=c.getBoundingClientRect();if(!x.width)return;var f=null;document.querySelectorAll('.dlg .mfoot').forEach(function(e){var r=e.getBoundingClientRect();if(r.width&&Math.abs(r.left-x.left)<40&&Math.abs(r.right-x.right)<40)f=e});if(!f)return;var fr=f.getBoundingClientRect();var over=Math.round(x.bottom-(fr.top-2));c.style.transform=over>0?'translateY(-'+over+'px)':''})},300)}catch(e){}})();
+/* fix20: a scrolling pane leaves room for its scroll pill so the pill never covers the last lines */
+(function(){try{setInterval(function(){document.querySelectorAll('.dlg .sbody,.dlg .mbody,.dlg .mrows,.dlg .ucols,.dlg .agrid').forEach(function(p){var o=getComputedStyle(p).overflowY;if(o!=='auto'&&o!=='scroll')return;if(p.scrollHeight<=p.clientHeight+4)return;if(p.dataset.pad20)return;p.dataset.pad20=1;p.style.paddingBottom='38px'})},600)}catch(e){}})();

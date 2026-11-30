@@ -238,8 +238,9 @@ html body #toast{bottom:154px!important}
 .acard[style*="opacity"]{opacity:1!important}
 .acard>.cap+div{font-size:13px!important;line-height:1.25!important;font-weight:700!important;color:#6b1710!important;background:#fff4d3;padding:4px 5px;border-radius:4px;margin:2px 0;white-space:normal!important}
 /* fix15: dialog footer never covers the last rows on narrow screens */
-@media (max-width:560px){
 .dlg.mdl>.mfoot{position:sticky!important;bottom:0;z-index:7;background:linear-gradient(#d9c49a,#cbb389)!important;box-shadow:0 -4px 8px #0002}
+@media (min-width:760px){
+.dlg.mdl{max-height:min(86vh,700px)!important}
 }
 /* fix16: mission cards stack cleanly on phones; the priority badge gets its own line */
 @media (max-width:560px){
@@ -254,3 +255,18 @@ html body #toast{bottom:154px!important}
 /* fix17: the six square shortcuts fill their row for a bigger tap target (six at 44px would not fit a 390px phone) */
 #bl{display:flex!important;gap:2px!important}
 #bl .qb{flex:1 1 0!important;width:auto!important;min-width:0!important;height:37px!important}
+/* fix20: short-viewport dialogs keep header, tabs and body apart, and leave room for the scroll pill */
+@media (max-height:520px){
+.dlg>.bn{position:static!important}
+.dlg>.ntabs{min-height:26px!important}
+.dlg .sbody,.dlg .mbody,.dlg .mrows{padding-bottom:42px!important}
+}
+/* fix21: category tab strips keep their icons and labels fully visible */
+.dlg .ntabs{height:auto!important;min-height:40px!important;flex:none!important;overflow:visible!important}
+.dlg .ntabs .nt{height:auto!important;min-height:36px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px;padding:2px 4px!important;overflow:visible!important}
+.dlg .ntabs .nt svg{font-size:20px!important;flex:none}
+.dlg .ntabs .nt span{font-size:10px!important;line-height:1.1!important;display:block!important;white-space:nowrap}
+@media (max-height:520px){
+.dlg .ntabs{min-height:44px!important}
+.dlg .ntabs .nt{min-height:40px!important}
+}
