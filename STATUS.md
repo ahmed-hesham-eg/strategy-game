@@ -120,3 +120,6 @@ Plain-English pass: 12 long lines shortened, no jargon words left in the game te
 
 ## 09:39 final-2-3
 2.3 next step strip: one live goal from the country weaknesses, tap opens its screen
+
+## 09:56 final-2-4
+2.4 decision rhythm: one state-triggered decision every 1-2 real minutes, never two at once
