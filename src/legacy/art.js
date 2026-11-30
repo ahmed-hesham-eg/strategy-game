@@ -84,11 +84,11 @@ function stP(x,y,r){let d='';for(let j=0;j<10;j++){const a=-Math.PI/2+j*Math.PI/
 function flagInner(spec){ // 90x60
   if(spec==='KR'){return '<rect width="90" height="60" fill="#fff"/><path d="M32 30a13 13 0 0 1 26 0z" fill="#cd2e3a"/><path d="M32 30a13 13 0 0 0 26 0z" fill="#0047a0"/>'}
   if(spec==='AU'){let s='<rect width="90" height="60" fill="#00247d"/><g transform="scale(0.5)">'+flagInner('GB')+'</g>';
-    s+='<path d="'+stP(22.5,46,7)+'" fill="#fff"/>';
-    [[70,12,3.4],[70,44,3.4],[61,25,3.4],[79,28,3.4],[74,34,2.2]].forEach(function(q){s+='<path d="'+stP(q[0],q[1],q[2])+'" fill="#fff"/>'});
+    s+='<path d="'+stP(22.5,46,9.5)+'" fill="#fff"/>';
+    [[70,12,5],[70,44,5],[61,25,5],[79,28,5],[74,34,3.2]].forEach(function(q){s+='<path d="'+stP(q[0],q[1],q[2])+'" fill="#fff"/>'});
     return s}
   if(spec==='NZ'){let s='<rect width="90" height="60" fill="#00247d"/><g transform="scale(0.5)">'+flagInner('GB')+'</g>';
-    [[70,12],[70,44],[61,25],[79,28]].forEach(function(q){s+='<path d="'+stP(q[0],q[1],3.4)+'" fill="#cc142b" stroke="#fff" stroke-width="0.8"/>'});
+    [[70,12],[70,44],[61,25],[79,28]].forEach(function(q){s+='<path d="'+stP(q[0],q[1],4.8)+'" fill="#cc142b" stroke="#fff" stroke-width="0.8"/>'});
     return s}
   if(spec==='FJ'){return '<rect width="90" height="60" fill="#68bfe8"/><g transform="scale(0.5)">'+flagInner('GB')+'</g>'}
   if(spec==='US'){let s='<rect width="90" height="60" fill="#fff"/>';for(let i=0;i<7;i++)s+='<rect y="'+(i*60/7*2*1)+'" width="90" height="'+(60/13*1)+'" fill="#b22234"/>';

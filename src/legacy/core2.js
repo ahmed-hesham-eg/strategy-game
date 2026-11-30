@@ -52,7 +52,7 @@ function enterPick(){clearInterval(window._tm);const nm=S.name;S=newState();S.na
   $('#app').classList.add('picking');const pb=$('#pickbar');pb.style.display='flex';pb.innerHTML='<div class="pkhint">Tap any country on the map to choose it. Drag to move and pinch to zoom.</div>';
   V.k=.2;V.x=MW/2-mproj(10,20)[0]*V.k;V.y=MH/2-mproj(10,20)[1]*V.k;clampV();measure();drawMap()}
 function selectStart(i){const c=CD[i];if(!c)return;S.sel=i;const p=profile(i),t=p.t;const pb=$('#pickbar');
-  pb.innerHTML='<div class="pkflag">'+flag(i,54,36)+'</div><div class="pkmid"><div class="pkname">'+c.name+' <span>'+p.title+'</span></div><div class="pkstat">'+ic('head',14)+fmt(c.pop)+'<span style="width:12px;display:inline-block"></span>'+ic('arm',14)+fmt(c.army)+'<span style="width:12px;display:inline-block"></span>'+ic('coin',14)+fmt(c.coins)+'</div><div class="pktxt">'+p.text+'</div><div class="pkrel"><b>Allies:</b> '+relNames(t.allies.slice(0,4))+'. <b>Rivals:</b> '+relNames(t.rivals.slice(0,3))+'. <b>Tense:</b> '+relNames(t.tense.slice(0,3))+'</div></div><div class="btn gold pkgo" onclick="beginGame(\''+i+'\')">Play as<br>'+c.name+'</div>';
+  pb.innerHTML='<div class="pkflag">'+flag(i,54,36)+'</div><div class="pkmid"><div class="pkname">'+c.name+' <span>'+p.title+'</span></div><div class="pkstat">'+ic('head',14)+fmt(c.pop)+'<span style="width:12px;display:inline-block"></span>'+ic('arm',14)+fmt(c.army)+'<span style="width:12px;display:inline-block"></span>'+ic('coin',14)+fmt(c.coins)+'</div><div class="pktxt">'+p.text+'</div><div class="pkrel"><b>Allies:</b> '+relNames(t.allies)+'. <b>Rivals:</b> '+relNames(t.rivals)+'. <b>Tense:</b> '+relNames(t.tense)+'</div></div><div class="btn gold pkgo" onclick="beginGame(\''+i+'\')">Play as<br>'+c.name+'</div>';
   drawMap()}
 function seedAlliances(){const c=CD[MY],L=Object.values(CD).filter(x=>x.iso!==MY).map(x=>({iso:x.iso,v:S.rel[x.iso],pop:x.pop,d:Math.hypot(x.m.cx-c.m.cx,x.m.cy-c.m.cy)}));
   L.filter(x=>x.v>=78).sort((a,b)=>b.v-a.v).slice(0,4).forEach(x=>{fl(x.iso).alliance=true;fl(x.iso).embassy=true});
@@ -265,7 +265,7 @@ function labels6(k){const rects=[];const hit=r=>rects.some(q=>r[0]<q[0]+q[2]&&r[
   for(let fs=Math.floor(fsT);fs>=11;fs--){const sp=fs*.22,tw=nm.length*(fs*.7+sp);const r=vert?[p.x-fh-3,p.y-tw/2,fh+fs+6,tw]:[p.x-tw/2,p.y-fh-3,tw,fh+fs+6];
    if(ok(r)&&boxIn(m,r)){rects.push(r);out.push({id,cx:p.x,cy:p.y,fw,fh,tw,name:nm,fs,sp,mine,vert,full:1});return}}
   const fr=[p.x-fw/2-1,p.y-fh/2-1,fw+2,fh+2];
-  if((mine||sel||Math.max(pw,ph)>=7)&&ok(fr)&&(mine||sel||boxIn(m,fr))){rects.push(fr);out.push({id,cx:p.x,cy:p.y,fw,fh,tw:0,name:nm,mine,full:0})}
+  if((mine||sel||S.pick||Math.max(pw,ph)>=7)&&ok(fr)&&(mine||sel||S.pick||boxIn(m,fr))){rects.push(fr);out.push({id,cx:p.x,cy:p.y,fw,fh,tw:0,name:nm,mine,full:0})}
  });
  let o='';out.forEach(l=>{const c=CD[l.id],cap=S.cap[l.id];const fx=l.cx-l.fw/2,fy=l.full?l.cy-l.fh-3:l.cy-l.fh/2;
   o+='<g data-i="'+l.id+'" style="cursor:pointer"><svg x="'+fx.toFixed(1)+'" y="'+fy.toFixed(1)+'" width="'+l.fw+'" height="'+l.fh+'" viewBox="0 0 90 60" preserveAspectRatio="none" style="filter:drop-shadow(0 1.2px 1.6px rgba(20,12,0,.55))">'+(cap?flagInner(CD[MY].flag):flagInner(c.flag))+'</svg><rect x="'+(fx-.5).toFixed(1)+'" y="'+(fy-.5).toFixed(1)+'" width="'+(l.fw+1)+'" height="'+(l.fh+1)+'" rx="1.5" fill="none" stroke="'+(l.mine?'#d9b45a':'#ffffffcc')+'" stroke-width="'+(l.mine?1.8:1)+'"/>';

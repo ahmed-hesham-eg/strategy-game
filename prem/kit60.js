@@ -99,7 +99,7 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
 /* fix12: "Choose a country" list with search, Neighbours / Rivals / Allies chips and relations */
 (function(){try{
   var NEAR_D=900;
-  function relWord(v){return v>=72?['Ally','#17701f']:v>=55?['Friendly','#3a7a1f']:v>=42?['Neutral','#7a5a00']:v>=25?['Tense','#a8541a']:['Hostile','#a81818']}
+  function relWord(v){return v>=75?['Allied','#17701f']:v>=60?['Friendly','#3a7a1f']:v>=42?['Neutral','#7a5a00']:v>=25?['Tense','#a8541a']:['Hostile','#a81818']}
   function sets(){var s={near:{},riv:{},ally:{}};try{var L=Object.values(CD),m=CD[MY].m;L.forEach(function(c){if(c.iso===MY||!c.m)return;var d=Math.hypot(c.m.cx-m.cx,c.m.cy-m.cy);if(d<NEAR_D)s.near[c.iso]=d;
      var v=S.rel[c.iso];if(v!==undefined&&v<=30)s.riv[c.iso]=1;var f=(S.fl||{})[c.iso]||{};if(f.alliance||v>=72)s.ally[c.iso]=1});
      var t=relTable(MY);t.rivals.forEach(function(x){s.riv[x.iso]=1});t.allies.forEach(function(x){s.ally[x.iso]=1})}catch(e){}return s}

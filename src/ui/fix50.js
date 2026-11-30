@@ -228,6 +228,14 @@ const _ra=renderArmy;renderArmy=function(){try{const o=depList50();if(o.length&&
 }catch(e){window.ERRDEP50=''+e}})();
 /* fix50: war unit screen: Cancel returns to the country sheet, says nothing was declared, and clears the reputation OK flag */
 (function(){try{const _ra=renderAttack;renderAttack=function(){const r=_ra.apply(this,arguments);try{const iso=AT.iso;document.querySelectorAll('.afoot .btn').forEach(b=>{if(b.textContent.trim()==='Cancel'){b.setAttribute('onclick',"S.cbok47=0;S._atpass47=0;closeMain();openSheet('"+iso+"',0);toast('War not declared. No reputation or relations penalty applied.')")}})}catch(e){}return r}}catch(e){window.ERRATK50=''+e}})();
+/* fix50: country-select map fits every playable country (Japan, New Zealand) on wide screens */
+(function(){try{const _ep=enterPick;enterPick=function(){const r=_ep.apply(this,arguments);try{measure();if(MW>=800){const ys=mproj(0,-42)[1]-mproj(0,64)[1];const k=Math.max(.1,Math.min(.2,(MW-50)/6060,(MH-80)/ys));V.k=k;V.x=MW/2-mproj(26,20)[0]*k;V.y=(MH-70)/2-((mproj(0,-42)[1]+mproj(0,64)[1])/2)*k;clampV();drawMap()}}catch(e){}return r}}catch(e){window.ERRPK50=''+e}})();
+/* fix50: the flag badge shows the whole flag (stars, canton) instead of cropping its sides */
+setInterval(function(){try{const s=document.querySelector('#flagw svg');if(s&&s.getAttribute('preserveAspectRatio')!=='xMidYMid meet'){s.setAttribute('preserveAspectRatio','xMidYMid meet');s.style.transform='scale(.92)'}}catch(e){}},500);
+/* fix50: on the country-select map a tap on a flag marker picks that country (tiny islands like Japan have almost no area to hit) */
+(function(){try{let d0=null;const m=document.getElementById('map');if(!m)return;
+m.addEventListener('pointerdown',function(e){d0=[e.clientX,e.clientY]},true);
+m.addEventListener('pointerup',function(e){try{if(!S||!S.pick||!d0||Math.hypot(e.clientX-d0[0],e.clientY-d0[1])>6)return;const g=document.elementsFromPoint(e.clientX,e.clientY).map(x=>x.closest&&x.closest('g[data-i]')).find(x=>x);if(!g)return;const i=g.getAttribute('data-i');if(CD[i]&&S.sel!==i){e.stopPropagation();selectStart(i)}}catch(x){}},true)}catch(e){window.ERRFT50=''+e}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
 window.BUILD50=window.BUILD50||'dev';
 (function(){
