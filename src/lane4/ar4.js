@@ -66,6 +66,20 @@ function l4name(full){
  return ws.map(l4trw).join(' ')}
 var _cnre=null;function cnames(s){try{if(!_cnre){var N=names(),ks=Object.keys(N).filter(function(k){return k.length>3&&/^[a-z .'-]+$/.test(k)}).sort(function(a,b){return b.length-a.length});_cnre=[new RegExp('\\b('+ks.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('|')+')\\b','gi'),N]}return s.replace(_cnre[0],function(x){return _cnre[1][x.toLowerCase()]||x})}catch(e){return s}}
 var RULES=[
+[/^(.+) won the war against (.+)\. A peace deal was signed$/,function(m){return nm(m[1])+' انتصرت في الحرب على '+nm(m[2])+'. وُقّع اتفاق سلام'}],
+[/^Warning: (.+) gathers troops\. (\d+) days?$/,function(m){return 'تحذير: '+nm(m[1])+' تحشد قوات. '+m[2]+' '+(+m[2]===1?'يوم':+m[2]===2?'يومان':+m[2]<=10?'أيام':'يومًا')}],
+[/^(Final warning|Warning) from (.+)$/,function(m){return (m[1]==='Warning'?'تحذير':'تحذير أخير')+' من '+nm(m[2])}],
+[/^(.+): (.+) is at war and searches ships\. Shipping costs rise$/,function(m){return nm(m[1])+': '+nm(m[2])+' في حالة حرب وتفتش السفن. ترتفع تكاليف الشحن'}],
+[/^DAY ([\d\u0660-\u0669]+) \u2022 (.+)$/,function(m){return 'اليوم \u2066'+m[1]+'\u2069 \u2022 '+nm(m[2])}],
+[/^Day ([\d\u0660-\u0669]+) \u2014 (.+)$/,function(m){var q=tu(m[2]);return 'اليوم \u2066'+m[1]+'\u2069 \u2014 '+(q?q.trim():m[2])}],
+[/^Quiet days in (.+)\. Markets wait\.$/,function(m){return 'أيام هادئة في '+nm(m[1])+'. الأسواق تنتظر.'}],
+[/^Reason: (.+)$/,function(m){var q=tu(m[1]);return 'السبب: '+(q?q.trim():cnames(m[1]))}],
+[/^(.+) refused your (.+)\. (.+)$/,function(m){var q=tu(m[3]);return nm(m[1])+' رفضت '+(tu(m[2])||m[2]).trim()+' الذي طلبته. '+(q?q.trim():cnames(m[3]))}],
+[/^(.+) does not trust you yet\.$/,function(m){return nm(m[1])+' لا تثق بك بعد.'}],
+[/^(.+) is wary of your politics\.?$/,function(m){return nm(m[1])+' متوجسة من سياستك.'}],
+[/^(.+) is not ready\. Improve relations and ask again\.$/,function(m){return nm(m[1])+' غير مستعدة. حسّن العلاقات واطلب مجددًا.'}],
+[/^(.+?)(?:'s| Is\.'s|'s) economy is (booming|shrinking): (.+?)\.?$/,function(m){var w={'trade deals':'صفقات تجارية','at war':'في حالة حرب'}[m[3]]||(tu(m[3])||m[3]).trim();return 'اقتصاد '+nm(m[1])+' '+(m[2]==='booming'?'مزدهر':'يتقلص')+': '+w}],
+[/^Paused while open$/,function(){return 'متوقفة أثناء الفتح'}],[/^Paused$/,function(){return 'متوقفة'}],
 [/^(.+), day (\d+)(?: \((.+)\))?$/,function(m){var n=nm(m[1]);if(n===m[1]&&/^[A-Za-z]/.test(n)&&!/^[A-Z]/.test(n))return null;return n+'، يوم \u2066'+m[2]+'\u2069'+(m[3]?' ('+m[3]+')':'')}],
 [/^Build in (.+) \(rel (\d+)%\)$/,function(m){return 'ابنِ في '+nm(m[1])+' (العلاقات \u2066'+m[2]+'%\u2069)'}],
 [/^Build \((\S+)\)$/,function(m){return 'ابنِ (\u2066'+m[1]+'\u2069)'}],
@@ -104,7 +118,7 @@ var RULES=[
 [/^Relations must be at least (\d+) \(now (\d+)\)\. Open the Gifts tab on this sheet for Send Gift or Improve Relations, or do a Send Troops visit\.$/,function(m){return 'يجب أن تبلغ العلاقات '+m[1]+' على الأقل (الآن '+m[2]+'). افتح تبويب الهدايا في هذه الصفحة لإرسال هدية أو تحسين العلاقات، أو أرسل قوات في زيارة.'}],
 [/^Break Non-Aggression Pact$/,function(){return 'إنهاء معاهدة عدم الاعتداء'}],
 [/^(.+): (final warning|warning), (\d+) days?$/,function(m){return nm(m[1])+': '+(m[2]==='warning'?'تحذير':'تحذير أخير')+'، '+m[3]+' '+(+m[3]===1?'يوم':+m[3]===2?'يومان':+m[3]<=10?'أيام':'يومًا')}],
-[/^Day (\d+): ([\s\S]+)$/,function(m){var r=m[2],q=tu(r);if(q)r=q.trim();else r=cnames(r);return 'يوم '+m[1]+': '+r}],
+[/^Day ([\d\u0660-\u0669]+): ([\s\S]+)$/,function(m){var r=m[2],q=tu(r);if(q)r=q.trim();else r=cnames(r);return 'يوم '+m[1]+': '+r}],
 [/^(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)$/,function(m){var MA={Jan:'يناير',Feb:'فبراير',Mar:'مارس',Apr:'أبريل',May:'مايو',Jun:'يونيو',Jul:'يوليو',Aug:'أغسطس',Sep:'سبتمبر',Oct:'أكتوبر',Nov:'نوفمبر',Dec:'ديسمبر'};return m[1]+' '+MA[m[2]]}],
  [/^UN vote on (.+): Vetoed by (.+)\. (.+) protects its partner\.$/,function(m){return 'تصويت الأمم المتحدة بشأن '+nameAr(m[1])+': نقض '+nameAr(m[2])+'. '+nameAr(m[3])+' تحمي شريكها.'}],
  [/^(.+) is massing troops near (.+)\.$/,function(m){return nameAr(m[1])+' تحشد قواتها قرب '+nameAr(m[2])+'.'}],
@@ -307,7 +321,10 @@ function tu(s){var t=s.trim();if(!t)return null;
  if(!r){var RA=RULES.concat(SEG);for(var i=0;i<RA.length;i++){var m=RA[i][0].exec(t);if(m){var q=RA[i][1](m);if(q){r=q;break}}}}
  if(!r&&/[\d\u0660-\u0669\u06f0-\u06f9]{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) [\d\u0660-\u0669]{4}/.test(t)){var MA={Jan:'يناير',Feb:'فبراير',Mar:'مارس',Apr:'أبريل',May:'مايو',Jun:'يونيو',Jul:'يوليو',Aug:'أغسطس',Sep:'سبتمبر',Oct:'أكتوبر',Nov:'نوفمبر',Dec:'ديسمبر'};r=t.replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/,function(x){return MA[x]});var pi=r.indexOf(' \u00b7 ');if(pi>0){var pq=tu(r.slice(0,pi));if(pq)r=pq.trim()+r.slice(pi)}}
  if((!r||r===t)&&G.NX51)r=G.NX51(t)||r;
+ if(!r&&!/[.!?:]$/.test(t)&&t.length>12){var qq=tu(t+'.');if(qq)r=qq.trim().replace(/\.$/,'')}
+ if(r&&/^Day [\d\u0660-\u0669]/.test(r))r=r.replace(/^Day /,'يوم ');
  if(r&&/[\u0600-\u06ff]/.test(r)&&/[A-Za-z]{4}/.test(r))r=cnames(r);
+ if(r&&G.CAP51&&/ \u00b7 /.test(r)&&/[\u0600-\u06ff]/.test(r)){r=r.replace(/ \u00b7 ([A-Za-z' ]+)$/,function(x,c){return G.CAP51[c]?' \u00b7 '+G.CAP51[c]:x})}
  if(!r&&/^[\u0600-\u06ff]/.test(t)&&/\b(concrete|rubber|water|salt|rare earths?)\b/.test(t)){var RW={concrete:'الخرسانة',rubber:'المطاط',water:'المياه',salt:'الملح','rare earth':'المعادن النادرة','rare earths':'المعادن النادرة'};r=t.replace(/\b(concrete|rubber|water|salt|rare earths?)\b/g,function(x){return RW[x]})}
  return r?s.replace(t,r):null}
 var uo=new WeakMap(),uobs=null;
