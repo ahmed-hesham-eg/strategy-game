@@ -238,8 +238,9 @@ html body #toast{bottom:154px!important}
 .acard[style*="opacity"]{opacity:1!important}
 .acard>.cap+div{font-size:13px!important;line-height:1.25!important;font-weight:700!important;color:#6b1710!important;background:#fff4d3;padding:4px 5px;border-radius:4px;margin:2px 0;white-space:normal!important}
 /* fix15: dialog footer never covers the last rows on narrow screens */
-@media (max-width:560px){
 .dlg.mdl>.mfoot{position:sticky!important;bottom:0;z-index:7;background:linear-gradient(#d9c49a,#cbb389)!important;box-shadow:0 -4px 8px #0002}
+@media (min-width:760px){
+.dlg.mdl{max-height:min(86vh,700px)!important}
 }
 /* fix16: mission cards stack cleanly on phones; the priority badge gets its own line */
 @media (max-width:560px){
