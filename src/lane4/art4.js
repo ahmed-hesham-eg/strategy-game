@@ -7,7 +7,7 @@
 var G=window;
 function V(n){try{return (0,eval)(n)}catch(e){return undefined}}
 function safe(f){return function(){try{return f.apply(this,arguments)}catch(e){try{console.log('l4',e)}catch(_){}}}}
-function reduced(){return !!(G.PREF22&&(G.PREF22.reduce||G.PREF22.fx==='low'||G.PREF22.reduced))}
+function reduced(){try{if(typeof G.reduced60==='function')return !!G.reduced60()}catch(e){}if(document.documentElement.classList.contains('reduce60'))return true;return !!(G.PREF22&&(G.PREF22.reduce||G.PREF22.fx==='low'||G.PREF22.reduced))}
 function au(p){return 'assets/'+p+'.webp'}
 function H(s){var h=0;s=String(s);for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;h^=h>>>16;h=Math.imul(h,0x85ebca6b)>>>0;h^=h>>>13;h=Math.imul(h,0xc2b2ae35)>>>0;h^=h>>>16;return h>>>0}
 
