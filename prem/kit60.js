@@ -169,3 +169,19 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
 /* fix22: Menu always opens at the top, with its first row clear of the header */
 (function(){try{var _om=openMenu;openMenu=function(){var r=_om.apply(this,arguments);try{var d=document.querySelector('.dlg');if(d){var n=d;while(n){var o=getComputedStyle(n).overflowY;if((o==='auto'||o==='scroll')&&n.scrollHeight>n.clientHeight+2){n.scrollTop=0;break}n=n.parentNode===document.body?null:n.parentNode}
   var g=d.querySelector('[style*="grid-template-columns"]');if(g)g.style.paddingTop='4px'}}catch(e){}return r}}catch(e){}})();
+/* fix23: save-slot caption, one date format, no negative zero, pill never over text */
+(function(){try{
+ function fixCap(){var box=document.querySelector('#sv50');if(!box)return;var c=box.querySelector('.sv50cap');if(!c){c=document.createElement('div');c.className='sv50cap';c.style.cssText='font-size:11px;line-height:1.25;text-align:center;color:#5a4a30;margin:0 0 4px';box.insertBefore(c,box.firstChild)}
+  var man=0;for(var n=1;n<=3;n++){try{if(meta50(n))man++}catch(e){}}
+  var autos=[];try{autoKeysAll50().forEach(function(k){var m=metaK50(k);if(m)autos.push(m)})}catch(e){}
+  var t=(man?man+' of 3 manual slots used':'No manual saves yet')+'  |  '+(autos.length?('Autosaves: '+autos.length+' (latest day '+Math.max.apply(null,autos.map(function(m){return m.day||0}))+')'):'No autosave yet');
+  if(c.textContent.trim()!==t)c.textContent=t}
+ function fixDates(){document.querySelectorAll('#sv50>div>div').forEach(function(e){if(e.dataset.d23)return;e.dataset.d23=1;
+  var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT,null);
+  while(w.nextNode()){var tn=w.currentNode;if(!tn.nodeValue)continue;
+   tn.nodeValue=tn.nodeValue.replace(/\b(\d{2})-(\d{2})-(\d{4})\b/g,function(_,a,b,c){var mo=+b;if(mo<1||mo>12)return _;return (+a)+' '+M[mo-1]+' '+c})}})}
+ function fixNegZero(){document.querySelectorAll('.dlg').forEach(function(e){var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT,null);while(w.nextNode()){var tn=w.currentNode;if(tn.nodeValue&&tn.nodeValue.indexOf('-0%')>=0)tn.nodeValue=tn.nodeValue.replace(/-0%/g,'0%')}})}
+ setInterval(function(){try{fixCap();fixDates();fixNegZero();
+  document.querySelectorAll('.dlg *').forEach(function(p){if(p.dataset.pad23)return;var o=getComputedStyle(p).overflowY;if(o!=='auto'&&o!=='scroll')return;if(p.scrollHeight<=p.clientHeight+4)return;p.dataset.pad23=1;p.style.paddingBottom='38px'})}catch(e){}},700);
+}catch(e){}})();
