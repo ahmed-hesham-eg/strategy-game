@@ -1,0 +1,4 @@
+# Phase 3 plan (ideas 21-32), builder 2. Branch p3-war. NOT merged: owner paused merges until the fix list is done.
+Method: new files src/p3/p3_NN_*.js, injected into index.html by `python3 src/p3/inject.py` (run after the normal build; idempotent). State in S.p3. Tests: `src/p3/run.sh p3tNN`, screenshots `src/p3/shot.py`.
+Done on branch (unmerged): core + hub (Menu > Grand strategy), 21 war forecast / doctrine / tier ladder / war reports (test p3t21 err:[]).
+Next, in order, each with test hash and screenshot: 22 campaign (objectives, supply line, reserves, occupation resistance), 23 convoy raids, 24 cold war tools, 25 research queue and compare, 26 world markets, 27 succession, 28 diplomacy that changes the world, 29 negotiation with counteroffers, 30 focus tree, 31 five-year plan, 32 mid-term goals and endings.

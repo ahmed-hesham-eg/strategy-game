@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+"""Inject the phase-3 builder-2 modules (src/p3/*.js, in name order) into index.html as one extra <script id="p3">.
+Idempotent. Run after every normal build: python3 src/p3/inject.py [path/to/index.html]"""
+import re,sys,glob,os
+here=os.path.dirname(os.path.abspath(__file__))
+path=sys.argv[1] if len(sys.argv)>1 else os.path.join(here,'..','..','index.html')
+h=open(path,encoding='utf-8').read()
+h=re.sub(r'<script id="p3">.*?</script>\n?','',h,flags=re.S)
+if '#(p3t|' not in h:
+    h=h.replace('const ISTEST=/^#(','const ISTEST=/^#(p3t|',1) if 'const ISTEST=/^#(' in h else h
+js=''.join(open(f,encoding='utf-8').read()+'\n' for f in sorted(glob.glob(os.path.join(here,'p3_*.js'))))
+assert '</script>' not in js
+i=h.rindex('</body>')
+h=h[:i]+'<script id="p3">\n'+js+'</script>\n'+h[i:]
+open(path,'w',encoding='utf-8').write(h)
+print('p3 injected',len(js),'bytes into',path)
