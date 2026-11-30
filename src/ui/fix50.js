@@ -302,10 +302,17 @@ const _ag=atGo;atGo=function(){const iso=AT&&AT.iso;const r=_ag.apply(this,argum
 (function(){try{
  let busy=0;const RX=/([+\-\u2212]\d[\d.,]*%?|\d[\d.,]*%)/g;
  function iso(){if(busy)return;try{if(!(window.PREF22&&PREF22.lang==='ar'))return;busy=1;
-  document.querySelectorAll('.dlg,#f1,#f2').forEach(root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const L=[];while(n=w.nextNode()){let v=n.nodeValue;const tm=/^Tax rate (\d+)% \(tax income x([\d.]+)\)$/.exec(v||'');if(tm){n.nodeValue=v='معدل الضريبة '+tm[1]+'% (دخل الضرائب ×'+tm[2]+')'}if(v&&v.indexOf('\u2066')<0&&RX.test(v))L.push(n);RX.lastIndex=0}
+  document.querySelectorAll('.dlg,#f1,#f2,#hint50,.hint50,[id*=hint]').forEach(root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const L=[];while(n=w.nextNode()){let v=n.nodeValue;const hm=(v||'').match(/^Next, people need food\. Build (\d+) Farms the same way\./);if(hm)n.nodeValue=v='بعد ذلك، يحتاج الناس إلى الغذاء. ابنوا '+hm[1]+' مزارع بالطريقة نفسها.'+(v.slice(hm[0].length));const pm=(v||'').match(/^Start with power\. Open Build \(factory icon, bottom bar\) and build (\d+) Thermal Power Plants\./);if(pm)n.nodeValue=v='ابدأ بالطاقة. افتح البناء (أيقونة المصنع في الشريط السفلي) وابنِ '+pm[1]+' محطات طاقة حرارية.'+(v.slice(pm[0].length));const tm=/^Tax rate (\d+)% \(tax income x([\d.]+)\)$/.exec(v||'');if(tm){n.nodeValue=v='معدل الضريبة '+tm[1]+'% (دخل الضرائب ×'+tm[2]+')'}if(v&&v.indexOf('معدل الضريبة')===0&&n.parentNode&&n.parentNode.parentNode){n.parentNode.parentNode.style.flexDirection='row-reverse'}if(v&&v.indexOf('\u2066')<0&&RX.test(v))L.push(n);RX.lastIndex=0}
    L.forEach(n=>{const p=n.parentNode;if(p&&/^(SCRIPT|STYLE|INPUT|TEXTAREA)$/.test(p.tagName))return;n.nodeValue=n.nodeValue.replace(RX,'\u2066$1\u2069')})})}catch(e){}busy=0}
  new MutationObserver(()=>{clearTimeout(iso.t);iso.t=setTimeout(iso,120)}).observe(document.body,{childList:true,subtree:true,characterData:true});
 }catch(e){window.ERRBIDI50=''+e}})();
+/* fix50 (lane 6): the Govt panel is hidden while the War room is open on top of it, and comes back when it closes */
+(function(){try{
+ const un=()=>{try{if(F1._h50){F1.style.visibility='';F1._h50=0}}catch(e){}};
+ const _ow=openWar47;openWar47=function(){const r=_ow.apply(this,arguments);try{if(F1&&F1.style.display!=='none'&&F1.innerHTML){F1.style.visibility='hidden';F1._h50=1}}catch(e){}return r};
+ const _cm=closeModal;closeModal=function(){un();return _cm.apply(this,arguments)};
+ const _fs=fshow;fshow=function(){un();return _fs.apply(this,arguments)};
+}catch(e){window.ERRWR50=''+e}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
 window.BUILD50=window.BUILD50||'dev';
 (function(){
