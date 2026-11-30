@@ -5731,7 +5731,7 @@ const _ra=runAct;runAct=function(k,off,inst){const a=ACTS.find(x=>x.k===k);let c
 const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arguments);try{const k=typeof a==='string'?a:(a&&a.k);if(!off&&['embassy','pact','alliance','trade','research'].includes(k)){const iso=(typeof c==='string'?c:(c&&c.iso))||SH.iso;const p=Math.round(acceptChance(k,iso)*100);const m=document.querySelector('.dlg .mpad,.mdl .mpad');if(m&&!m.querySelector('.odd51'))m.insertAdjacentHTML('beforeend','<div class="odd51" style="margin-top:4px;font-weight:700">Chance they accept: about '+p+'%. If they refuse, your coins are returned.</div>')}}catch(e){}return r};
 }catch(e){console.log('ra51',e)}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130223210';
+window.BUILD50='20261130224637';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6049,6 +6049,12 @@ window.addEventListener('load',function(){
 
 
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
+
+
+
+
+
 
 
 
