@@ -59,3 +59,30 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
       if(i===4&&!e.getAttribute('onclick'))e.addEventListener('click',function(){try{toast(T(n[1]))}catch(x){}})})}
   new MutationObserver(tag).observe(document.body,{childList:true,subtree:true});tag();
 }catch(e){}})();
+
+/* fix6b: short labels for the ribbon buttons (shown on narrow screens by CSS, always kept as data) */
+(function(){try{var L=['Leader','Economy','Govt','Build','Army','World'];
+  function lab(){document.querySelectorAll('#nav .rb22').forEach(function(e,i){if(L[i]&&e.dataset.l60!==(window.T60?T60(L[i]):L[i]))e.dataset.l60=window.T60?T60(L[i]):L[i]})}
+  new MutationObserver(lab).observe(document.getElementById('nav')||document.body,{childList:true,subtree:true});lab()}catch(e){}})();
+
+/* fix6b: toasts show as a readable banner above the bottom bar, not in the tiny news line */
+(function(){try{var T=null;
+  window.toast=toast=function(t){var e=document.getElementById('toast');if(!e)return;e.textContent=t;e.classList.add('on');clearTimeout(T);T=setTimeout(function(){e.classList.remove('on')},3200)}}catch(e){}})();
+
+/* fix6c: when the screen size changes (rotate, resize), re-measure the map and keep the player's country in view */
+(function(){try{var t=null,mw=document.getElementById('mapw');if(!mw||!window.ResizeObserver)return;
+  new ResizeObserver(function(){clearTimeout(t);t=setTimeout(function(){try{
+    var r=mw.getBoundingClientRect();if(r.width<10)return;
+    measure();if(typeof MY!=='undefined'&&MY&&CD[MY]&&!S.pick)centerOn(MY,V.k)}catch(e){}},150)}).observe(mw)}catch(e){}})();
+
+/* fix6c: only one "Scroll for more" chip at a time (the one inside the list) */
+(function(){try{setInterval(function(){document.querySelectorAll('.sh50[data-h60]').forEach(function(e){e.removeAttribute('data-h60')});
+  var l=[].slice.call(document.querySelectorAll('.sh50')).filter(function(e){return e.getClientRects().length>0&&getComputedStyle(e).opacity>0.05});
+  if(l.length<2)return;l.sort(function(a,b){return a.getBoundingClientRect().bottom-b.getBoundingClientRect().bottom});
+  for(var i=1;i<l.length;i++)l[i].setAttribute("data-h60",1)},120)}catch(e){}})();
+/* fix7: the "Scroll for more" pill is tappable and scrolls the pane under it */
+(function(){try{document.addEventListener('click',function(ev){var sp=ev.target&&ev.target.closest&&ev.target.closest('.sh50 span');if(!sp)return;
+  var chip=sp.parentNode,r=chip.getBoundingClientRect(),prev=chip.style.display;chip.style.display='none';
+  var el=document.elementFromPoint(r.left+r.width/2,r.top-10);chip.style.display=prev;
+  while(el&&el!==document.body){var o=getComputedStyle(el).overflowY;if((o==='auto'||o==='scroll')&&el.scrollHeight>el.clientHeight+4)break;el=el.parentNode}
+  if(el&&el!==document.body)el.scrollBy({top:Math.max(60,el.clientHeight*.7),behavior:'smooth'});ev.stopPropagation()},true)}catch(e){}})();

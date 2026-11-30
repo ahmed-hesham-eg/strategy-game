@@ -130,3 +130,59 @@ nav .rb22:nth-child(6){box-shadow:0 0 0 2px #4f95d6,0 2px 3px #0008!important}
 /* "Scroll for more" pill: smaller, see-through, no heavy fade over content */
 .sh50{background:linear-gradient(transparent,#3a2a0c66)!important}
 .sh50 span{font-size:10px!important;padding:0 8px!important;opacity:.85;margin-bottom:2px!important}
+
+/* fix6: narrow portrait phones (<=480px wide): top bar fits, bottom bar uses two rows. Landscape unchanged. */
+@media (max-width:480px){
+#topin{overflow:hidden;justify-content:center;gap:0}
+#top .cnt{font-size:12.5px;gap:2px}#top .cnt small{font-size:10px}
+#top .cnt svg,#top .cnt img{width:15px!important;height:15px!important}
+#topin .sep{margin:0 4px}
+#topin>.cnt:first-child,#topin>.cnt:first-child+.sep{display:none}
+#bot{flex-wrap:wrap;height:auto!important;padding:3px 6px 4px;row-gap:3px}
+#nav{position:static!important;transform:none!important;order:-1;width:100%;justify-content:center;gap:12px!important;bottom:auto!important}
+}
+@media (max-width:380px){
+#top .cnt{font-size:11px}#topin .sep{margin:0 2px}
+#top .cnt svg,#top .cnt img{width:13px!important;height:13px!important}
+}
+
+/* fix6b: toast is a readable banner; short ribbon labels on narrow screens; counters fit */
+#toast{max-width:min(86%,520px)!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:15px!important;font-weight:700;line-height:1.25;padding:8px 16px!important;border:2px solid #f2d27a!important;border-radius:10px!important;background:#1d1824!important;color:#fff7e0;box-shadow:0 4px 14px #000b;bottom:58px!important;z-index:99990!important}
+@media (max-width:480px){
+#toast{bottom:128px!important}
+#stat{bottom:128px!important}
+#topin>.cnt:nth-child(3),#topin>.cnt:nth-child(3)+.sep{display:none}
+#topin>.cnt:nth-child(7) small{display:none}
+#nav .rb22{margin-bottom:12px}
+#nav .rb22::after{content:attr(data-l60);position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;font:700 9.5px system-ui,sans-serif;color:#f1dc8c;text-shadow:0 1px 1px #000;white-space:nowrap}
+}
+html body #toast{display:block!important}
+#toast.on{opacity:1}
+.sh50[data-h60]{display:none!important}
+/* fix7: portrait title screen */
+@media (max-width:600px){
+#menu60 .col{width:calc(100% - 48px)!important}
+#menu60 .l1{letter-spacing:4px;font-size:10px}
+#menu60 .l2{font-size:min(46px,12vw)!important;letter-spacing:2px!important}
+#menu60 .orn{width:min(230px,70%)}
+#menu60 .shade{background:linear-gradient(90deg,#05070bf2 0%,#05070bcc 45%,#05070b66 80%,#05070b33 100%),radial-gradient(ellipse at 70% 60%,#0000 40%,#000a 100%)}
+}
+.sh50 span{pointer-events:auto!important;cursor:pointer;padding:3px 12px!important}
+/* fix7: country card header wraps on phones */
+@media (max-width:520px){
+.dlg.sheet .stats{flex-wrap:wrap!important;height:auto!important;gap:4px 6px!important;justify-content:flex-start!important;padding:2px 2px 4px;font-size:13px}
+.dlg.sheet .stats>*{flex:0 0 auto!important;margin:0!important;max-width:100%}
+.dlg.sheet .stats .rl{white-space:normal}
+}
+@media (max-width:520px){
+.dlg.sheet .bn{font-size:13px!important;justify-content:flex-start!important;padding-left:8px!important;padding-right:112px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dlg.sheet .bn .d3btn{right:44px!important;padding:0 8px!important;font-size:11px!important}
+.dlg.sheet .bn svg.fl{flex:none}
+}
+/* fix7: inbox tabs, footer buttons and long panel headers on phones */
+@media (max-width:520px){
+.dlg.mdl>div[style*="overflow-x:auto"]{flex-wrap:wrap!important;overflow-x:visible!important;gap:3px!important}
+.dlg .mfoot .btn{white-space:nowrap;font-size:13px!important;padding-left:10px!important;padding-right:10px!important}
+.dlg .bn:not(.sheet *){height:auto!important;min-height:30px;line-height:1.15}
+.dlg .bn>span{font-size:13px;line-height:1.15;padding:3px 0}
+}
