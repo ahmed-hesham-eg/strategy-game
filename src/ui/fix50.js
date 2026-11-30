@@ -364,6 +364,8 @@ const pts=[];[8,14,20].forEach(function(r){for(let a=0;a<8;a++)pts.push([e.clien
 for(const p of pts){const els=document.elementsFromPoint(p[0],p[1]);if(els[0]&&els[0].id!=='map'&&!m.contains(els[0]))continue;const t=els.map(function(x){return x.closest&&x.closest('[data-i]')}).find(Boolean);if(t){e.stopImmediatePropagation();e.preventDefault();onCountry(t.dataset.i);return}}}catch(x){}},true)}catch(e){}})();
 /* fix50 (Arabic): the date reads day, month, year from the right */
 (function(){try{if(document.getElementById('date50css'))return;const st=document.createElement('style');st.id='date50css';st.textContent='html.arfont #date{direction:rtl;unicode-bidi:isolate}';document.head.appendChild(st)}catch(e){}})();
+/* fix50: on a tall screen the welcome dialog covers the map centre, so the country sits in the upper part of the map after start */
+(function(){try{const _bg7=beginGame;beginGame=function(){const r=_bg7.apply(this,arguments);const up=function(){try{if(window.innerHeight>window.innerWidth*1.2&&typeof MY!=='undefined'&&CD[MY]&&CD[MY].m&&!S.pick&&document.querySelector('.dlg,.mdl')){const m=CD[MY].m;V.y=MH*.2-m.cy*V.k;clampV();drawMap()}}catch(e){}};[100,700,1500].forEach(function(t){setTimeout(up,t)});return r}}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
 window.BUILD50=window.BUILD50||'dev';
 (function(){
