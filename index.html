@@ -5714,7 +5714,7 @@ if(typeof openWar18==='function'){const _o=openWar18;openWar18=function(){_o.app
 /* fix50: long names in the trade dropdowns wrap instead of clipping */
 (function(){const s=document.createElement('style');s.textContent='.mdl .sel{height:auto!important;min-height:30px;padding-top:3px!important;padding-bottom:3px!important;line-height:1.15!important;overflow:visible!important}';document.head.appendChild(s)})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130222823';
+window.BUILD50='20261130223210';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6032,9 +6032,6 @@ window.addEventListener('load',function(){
 
 
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
-
-
-
 
 
 
@@ -6788,7 +6785,7 @@ var l1=G.lang22;
 G.lang22=function(){try{ustart()}catch(e){}return l1&&l1.apply(this,arguments)};
 G.AR4tu=tu;
 G.AR4apply=apply;
-if(isAr())setTimeout(apply,0);
+if(isAr()){setTimeout(apply,0);setTimeout(function(){try{ustart()}catch(e){}},0);document.addEventListener('DOMContentLoaded',function(){try{if(isAr())ustart()}catch(e){}});window.addEventListener('load',function(){try{if(isAr())ustart()}catch(e){}})}
 G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0=e._en||{title:e.title,text:e.text,opts:e.opts,adv:e.adv||{}};var L=[o0.title,o0.text];(o0.opts||[]).forEach(function(o){L.push(o.t);if(o.log)L.push(o.log)});Object.keys(o0.adv||{}).forEach(function(k){L.push(o0.adv[k])});L.forEach(function(s){n++;if(!(G.AR4&&AR4.s&&AR4.s[s]))m++})});return{total:n,missing:m}};
 })();
 
