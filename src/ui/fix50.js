@@ -388,6 +388,8 @@ const _ra=runAct;runAct=function(k,off,inst){const a=ACTS.find(x=>x.k===k);let c
  window._ra51={cost:cost,gm:gm};const n=S.q.length;try{return _ra.apply(this,arguments)}finally{if(S.q.length>n)S.q[S.q.length-1].cost=cost;window._ra51=null}};
 const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arguments);try{const k=typeof a==='string'?a:(a&&a.k);if(!off&&['embassy','pact','alliance','trade','research'].includes(k)){const iso=(typeof c==='string'?c:(c&&c.iso))||SH.iso;const p=Math.round(acceptChance(k,iso)*100);const m=document.querySelector('.dlg .mpad,.mdl .mpad');if(m&&!m.querySelector('.odd51'))m.insertAdjacentHTML('beforeend','<div class="odd51" style="margin-top:4px;font-weight:700">Chance they accept: about '+p+'%. If they refuse, your coins are returned.</div>')}}catch(e){}return r};
 }catch(e){console.log('ra51',e)}})();
+/* Arabic paused pill (lane1) */
+(function(){try{const fix=()=>{const e=document.getElementById('pz33');if(e&&window.PREF22&&PREF22.lang==='ar'){const s=e.querySelector('span');if(s&&!/متوقف/.test(s.textContent)){s.innerHTML='متوقف. اضغط <b>تشغيل</b> للبدء.';e.dir='rtl'}}};new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
 window.BUILD50=window.BUILD50||'dev';
 (function(){
