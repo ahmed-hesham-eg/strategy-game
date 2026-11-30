@@ -210,6 +210,11 @@ window.gateRun50=function(){try{if(document.querySelector('.un50'))return;const 
 (function(){const _b=beginGame;beginGame=function(){const r=_b.apply(this,arguments);try{if(S&&!S._st50&&(S.day||0)<=1){S._st50=1;const need={};['thermal','farm'].forEach(id=>{const n=hn(id),c=BYID[id].cost;for(const x in c)need[x]=(need[x]||0)+c[x]*n});for(const x in need)if(x!=='coins'&&(S.res[x]||0)<need[x])S.res[x]=need[x]}}catch(e){}return r}})();
 /* fix50: resuming after a panel closes must not tick an extra day (setSpeed ticks once) */
 window.resume50=function(n){S.speed=n;clearInterval(window._tm);if(n)window._tm=setInterval(tickDay,n===1?2600:900);updHUD()};
+/* fix50: relation checks use the rounded number the header shows, and the reason says how to raise relations */
+(function(){ACTS.forEach(a=>{const o=a.need;if(typeof o!=='function'||a._n50)return;a._n50=1;a.need=function(c){const v=S.rel[c.iso];let r;S.rel[c.iso]=Math.round(v);try{r=o.apply(this,arguments)}finally{S.rel[c.iso]=v}
+  const m=r&&/^Relations must be at least (\d+)/.exec(r);if(m)return 'Relations must be at least '+m[1]+' (now '+Math.round(v)+'). Try Send Gift or Improve Relations, or a Send Troops visit.';return r}})})();
+/* fix50: tapping the red border-crisis chip explains the warning */
+document.addEventListener('click',function(e){const t=e.target&&e.target.closest&&e.target.closest('#ten27');if(!t||!t._x||t._x.k!=='ten')return;e.stopImmediatePropagation();e.preventDefault();try{const y=t._x,c=CD[y.iso];infoModal('Border crisis: '+c.name,'<p class="pt">'+c.name+' has moved troops near your border and is warning you. Relations are '+Math.round(S.rel[y.iso])+'. Raise them to 45 or more within '+y.l+' days (gifts, Improve Relations, a pact or an embassy) and the crisis ends.</p><p class="pt">If the days run out with relations still low, relations fall by 10 and a later crisis can lead to war.</p><div class="btn green" style="margin:6px auto;width:60%;text-align:center" onclick="closeModal();openLeader26(\''+y.iso+'\')">Talk to their leader</div>','doc')}catch(x){}},true);
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
 window.BUILD50=window.BUILD50||'dev';
 (function(){
