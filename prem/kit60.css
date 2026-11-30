@@ -276,3 +276,6 @@ html body #toast{bottom:154px!important}
 .dlg .ntabs .nt{flex:0 0 auto!important}
 /* fix27: long research tier titles wrap between words, not mid-word */
 .branch .n22 .node2,.branch .n22 .nm2,.ngrid .node2{word-break:normal!important;overflow-wrap:break-word!important;hyphens:none!important;font-size:11px!important;line-height:1.12!important;white-space:normal!important}
+/* fix28: the news ticker and toast never cover a modal's action row */
+body.dlgopen28 #newsbar{display:none!important}
+body.dlgopen28 #toast{display:none!important}

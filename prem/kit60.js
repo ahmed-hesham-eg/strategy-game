@@ -181,7 +181,7 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
   var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT,null);
   while(w.nextNode()){var tn=w.currentNode;if(!tn.nodeValue)continue;
    tn.nodeValue=tn.nodeValue.replace(/\b(\d{2})-(\d{2})-(\d{4})\b/g,function(_,a,b,c){var mo=+b;if(mo<1||mo>12)return _;return (+a)+' '+M[mo-1]+' '+c})}})}
- function fixNegZero(){document.querySelectorAll('.dlg').forEach(function(e){var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT,null);while(w.nextNode()){var tn=w.currentNode;if(tn.nodeValue&&tn.nodeValue.indexOf('-0%')>=0)tn.nodeValue=tn.nodeValue.replace(/-0%/g,'0%')}})}
+ function fixNegZero(){document.querySelectorAll('.dlg,#fl,#f1,.branch').forEach(function(e){var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT,null);while(w.nextNode()){var tn=w.currentNode;if(tn.nodeValue&&tn.nodeValue.indexOf('-0%')>=0)tn.nodeValue=tn.nodeValue.replace(/-0%/g,'0%')}})}
  setInterval(function(){try{fixCap();fixDates();fixNegZero();
   document.querySelectorAll('.dlg *').forEach(function(p){if(p.dataset.pad23)return;var o=getComputedStyle(p).overflowY;if(o!=='auto'&&o!=='scroll')return;if(p.scrollHeight<=p.clientHeight+4)return;p.dataset.pad23=1;p.style.paddingBottom='38px'})}catch(e){}},700);
 }catch(e){}})();
@@ -208,3 +208,8 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
   var d=p.closest('.dlg');var f=d?footOf(d):null;var cr=c.getBoundingClientRect();
   var overFoot=f&&cr.bottom>f.top-2&&cr.top<f.bottom+2;
   c.style.visibility=(real>10&&!overFoot)?'visible':'hidden'})},260)}catch(e){}})();
+/* fix28: hide the ticker while a dialog is open, and give Treasury a coin icon */
+(function(){try{
+ setInterval(function(){var open=!!document.querySelector('#f2 .dlg,#fl .dlg,#f1 .dlg');document.body.classList.toggle('dlgopen28',open)},300);
+ setInterval(function(){var bs=document.querySelectorAll('#nav .rb22');if(bs.length<2)return;var b=bs[1];if(b.dataset.coin28)return;b.dataset.coin28=1;var sv=b.querySelector('svg');var ico=null;try{ico=(typeof ICONS!=='undefined'&&ICONS.coin)||null}catch(e){}if(sv&&ico)sv.innerHTML=ico;b.title='Treasury';b.setAttribute('aria-label','Treasury')},500);
+}catch(e){}})();
