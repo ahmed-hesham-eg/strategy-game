@@ -1,7 +1,7 @@
 /* ===== FIX ROUND 50: layout and look fixes ===== */
 (function(){const st=document.createElement('style');st.id='fix50css';st.textContent=
 /* 4. news strip floats over the map instead of taking a black row */
-'#newsbar{position:absolute!important;left:0;right:0;bottom:42px;height:22px!important;background:transparent!important;border-top:0!important;pointer-events:none!important;z-index:19;padding:0 10px!important;align-items:center!important}'+
+'#newsbar{position:absolute!important;left:0;right:0;bottom:42px;height:22px!important;background:transparent!important;border-top:0!important;pointer-events:none!important;z-index:95;padding:0 10px!important;align-items:center!important}'+
 '#newsbar:has(span.on){background:linear-gradient(transparent,#0b1620b0 40%)!important;pointer-events:auto!important}'+
 '#newsbar span{text-shadow:0 1px 2px #000}'+
 '';document.head.appendChild(st)})();
@@ -64,7 +64,7 @@ svSave=async function(force,slot){slot=slot||'auto';
     const back=ls50(SLOT50[slot][0]);if(back!==e){SV.err='save did not stick';return {ok:false,err:SV.err}}
     if(slot==='auto')SV.last=j;SV.saves++;SV.err='';return {ok:true,meta}}
   catch(er){SV.err=String(er&&er.message||er);return {ok:false,err:SV.err}}finally{SV.busy=false}};
-async function load50(slot){const t=ls50(SLOT50[slot][0]);if(!t)return null;const d=JSON.parse(await svDec(t));if(!d||d.v!==SV.ver||!CD[d.my])return null;return d}
+async function load50(slot){const t=ls50(SLOT50[slot][0]);if(!t)return null;let d=JSON.parse(await svDec(t));if(d&&d.v===1){d.S=d.S||{};d.S.free=1;d.v=2}if(!d||d.v!==SV.ver||!CD[d.my])return null;return d}
 svLoad=async function(){let a=null,m=null;try{a=await load50('auto')}catch(e){}try{m=await load50('man')}catch(e){}
   let r=(a&&m)?(m.S.day>=a.S.day?m:a):(m||a);if(r)r.__slot50=(r===m)?'manual save':'autosave';return r};
 function meta50(slot){try{return JSON.parse(ls50(SLOT50[slot][1])||'null')}catch(e){return null}}
@@ -73,7 +73,7 @@ saveNow22=async function(){const r=await svSave(true,'man');if(r&&r.ok)toast('Sa
   try{if(document.getElementById('sv50'))openLoad50()}catch(e){}};
 async function doLoad50(slot){try{const d=await load50(slot);if(!d){toast('That slot is empty.');return}SV.pending=d;closeModal();svContinue();try{S.away27=null}catch(e){}}catch(e){toast('Could not load: '+(e&&e.message||e))}}
 window.doLoad50=doLoad50;
-function openLoad50(){const row=(slot,t)=>{const m=meta50(slot);return '<div style="margin:6px 0;padding:6px 8px;border:1px solid #b8912f;border-radius:8px;background:#fff8e0"><b>'+t+'</b><div style="font-size:12px;color:#5a4a30">'+when50(m)+(m?', '+fmt(m.coins)+' coins':'')+'</div>'+(m?'<div class="btn green" style="margin-top:4px" onclick="doLoad50(\''+slot+'\')">Load this</div>':'')+'</div>'};
+function openLoad50(){const row=(slot,t)=>{const m=meta50(slot);return '<div style="margin:6px 0;padding:6px 8px;border:1px solid #b8912f;border-radius:8px;background:#fff8e0"><b>'+t+'</b><div style="font-size:12px;color:#5a4a30">'+when50(m)+(m?', treasury '+fmt(m.coins)+' '+ic('coin',14):'')+'</div>'+(m?'<div class="btn green" style="margin-top:4px" onclick="doLoad50(\''+slot+'\')">Load this</div>':'')+'</div>'};
   infoModal('Load game','<div id="sv50">'+row('man','Manual save')+row('auto','Autosave (every 15 seconds)')+'<p class="pt" style="font-size:11px">Loading replaces your current game. Save first if you want to keep it.</p></div>','man')}
 loadNow22=function(){openLoad50()};
 (function(){const _om=openMenu;openMenu=function(){const r=_om.apply(this,arguments);try{const mm=meta50('man'),aa=meta50('auto');const g=document.querySelector('.dlg [style*="grid-template-columns"]');if(g&&!g.querySelector('.sv50cap')){const c=document.createElement('div');c.className='sv50cap';c.style.cssText='grid-column:1/-1;font-size:11px;line-height:1.2;text-align:center;color:#5a4a30;margin:-2px 0 2px';c.textContent=(mm?'Manual save: day '+mm.day:'No manual save yet')+'  |  '+(aa?'Autosave: day '+aa.day:'No autosave yet');g.insertBefore(c,g.firstChild);[...g.children].forEach(b=>{if((b.getAttribute('onclick')||'')==='newGame()')b.setAttribute('onclick','confirmNew50()')})}}catch(e){}return r}})();

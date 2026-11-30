@@ -1857,7 +1857,7 @@ mega:'<path d="M4 12h6l10-6v20l-10-6H4z" fill="#f2b230" stroke="#7a5410" stroke-
 document.head.appendChild(st)})();
 /* toast: wait for the last one, stay longer, never stack */
 (function(){const nb=document.createElement('div');nb.id='newsbar';nb.innerHTML='<span></span>';const bot=document.getElementById('bot');bot.parentNode.insertBefore(nb,bot);
- const st=document.createElement('style');st.textContent='#newsbar{flex:none;height:24px;display:flex;align-items:flex-start;padding-top:3px!important;box-sizing:border-box;justify-content:center;background:#1b1620;border-top:1px solid #c9a24a;z-index:19;position:relative;padding:0 10px}#newsbar span{color:#f1dc8c;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;opacity:.0;transition:opacity .4s}#newsbar span.on{opacity:1}#toast{display:none!important}#app.fullmode #newsbar,#app.picking #newsbar{display:none!important}';document.head.appendChild(st)})();
+ const st=document.createElement('style');st.textContent='#newsbar{flex:none;height:24px;display:flex;align-items:flex-start;padding-top:3px!important;box-sizing:border-box;justify-content:center;background:#1b1620;border-top:1px solid #c9a24a;z-index:95;position:relative;padding:0 10px}#newsbar span{color:#f1dc8c;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;opacity:.0;transition:opacity .4s}#newsbar span.on{opacity:1}#toast{display:none!important}#app.fullmode #newsbar,#app.picking #newsbar{display:none!important}';document.head.appendChild(st)})();
 toast=function(t){const e=document.querySelector('#newsbar span');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),4200)};
 /* popup limiter: none in the first 20 days, then at most one per 6 days */
 (function(){const p0=popup;popup=function(t,b,btn){const d=S.day||0;if(d<20||(S._lastPop!=null&&d-S._lastPop<6)){note(t+'.');return}if(IMP.test(t)&&!evOpen())S._lastPop=d;p0(t,b,btn)}})();
@@ -5274,7 +5274,7 @@ if(location.hash==='#play1y')setTimeout(async()=>{const out={err:[]},o={};window
 /* ===== FIX ROUND 50: layout and look fixes ===== */
 (function(){const st=document.createElement('style');st.id='fix50css';st.textContent=
 /* 4. news strip floats over the map instead of taking a black row */
-'#newsbar{position:absolute!important;left:0;right:0;bottom:42px;height:22px!important;background:transparent!important;border-top:0!important;pointer-events:none!important;z-index:19;padding:0 10px!important;align-items:center!important}'+
+'#newsbar{position:absolute!important;left:0;right:0;bottom:42px;height:22px!important;background:transparent!important;border-top:0!important;pointer-events:none!important;z-index:95;padding:0 10px!important;align-items:center!important}'+
 '#newsbar:has(span.on){background:linear-gradient(transparent,#0b1620b0 40%)!important;pointer-events:auto!important}'+
 '#newsbar span{text-shadow:0 1px 2px #000}'+
 '';document.head.appendChild(st)})();
@@ -5337,7 +5337,7 @@ svSave=async function(force,slot){slot=slot||'auto';
     const back=ls50(SLOT50[slot][0]);if(back!==e){SV.err='save did not stick';return {ok:false,err:SV.err}}
     if(slot==='auto')SV.last=j;SV.saves++;SV.err='';return {ok:true,meta}}
   catch(er){SV.err=String(er&&er.message||er);return {ok:false,err:SV.err}}finally{SV.busy=false}};
-async function load50(slot){const t=ls50(SLOT50[slot][0]);if(!t)return null;const d=JSON.parse(await svDec(t));if(!d||d.v!==SV.ver||!CD[d.my])return null;return d}
+async function load50(slot){const t=ls50(SLOT50[slot][0]);if(!t)return null;let d=JSON.parse(await svDec(t));if(d&&d.v===1){d.S=d.S||{};d.S.free=1;d.v=2}if(!d||d.v!==SV.ver||!CD[d.my])return null;return d}
 svLoad=async function(){let a=null,m=null;try{a=await load50('auto')}catch(e){}try{m=await load50('man')}catch(e){}
   let r=(a&&m)?(m.S.day>=a.S.day?m:a):(m||a);if(r)r.__slot50=(r===m)?'manual save':'autosave';return r};
 function meta50(slot){try{return JSON.parse(ls50(SLOT50[slot][1])||'null')}catch(e){return null}}
@@ -5346,7 +5346,7 @@ saveNow22=async function(){const r=await svSave(true,'man');if(r&&r.ok)toast('Sa
   try{if(document.getElementById('sv50'))openLoad50()}catch(e){}};
 async function doLoad50(slot){try{const d=await load50(slot);if(!d){toast('That slot is empty.');return}SV.pending=d;closeModal();svContinue();try{S.away27=null}catch(e){}}catch(e){toast('Could not load: '+(e&&e.message||e))}}
 window.doLoad50=doLoad50;
-function openLoad50(){const row=(slot,t)=>{const m=meta50(slot);return '<div style="margin:6px 0;padding:6px 8px;border:1px solid #b8912f;border-radius:8px;background:#fff8e0"><b>'+t+'</b><div style="font-size:12px;color:#5a4a30">'+when50(m)+(m?', '+fmt(m.coins)+' coins':'')+'</div>'+(m?'<div class="btn green" style="margin-top:4px" onclick="doLoad50(\''+slot+'\')">Load this</div>':'')+'</div>'};
+function openLoad50(){const row=(slot,t)=>{const m=meta50(slot);return '<div style="margin:6px 0;padding:6px 8px;border:1px solid #b8912f;border-radius:8px;background:#fff8e0"><b>'+t+'</b><div style="font-size:12px;color:#5a4a30">'+when50(m)+(m?', treasury '+fmt(m.coins)+' '+ic('coin',14):'')+'</div>'+(m?'<div class="btn green" style="margin-top:4px" onclick="doLoad50(\''+slot+'\')">Load this</div>':'')+'</div>'};
   infoModal('Load game','<div id="sv50">'+row('man','Manual save')+row('auto','Autosave (every 15 seconds)')+'<p class="pt" style="font-size:11px">Loading replaces your current game. Save first if you want to keep it.</p></div>','man')}
 loadNow22=function(){openLoad50()};
 (function(){const _om=openMenu;openMenu=function(){const r=_om.apply(this,arguments);try{const mm=meta50('man'),aa=meta50('auto');const g=document.querySelector('.dlg [style*="grid-template-columns"]');if(g&&!g.querySelector('.sv50cap')){const c=document.createElement('div');c.className='sv50cap';c.style.cssText='grid-column:1/-1;font-size:11px;line-height:1.2;text-align:center;color:#5a4a30;margin:-2px 0 2px';c.textContent=(mm?'Manual save: day '+mm.day:'No manual save yet')+'  |  '+(aa?'Autosave: day '+aa.day:'No autosave yet');g.insertBefore(c,g.firstChild);[...g.children].forEach(b=>{if((b.getAttribute('onclick')||'')==='newGame()')b.setAttribute('onclick','confirmNew50()')})}}catch(e){}return r}})();
@@ -5386,7 +5386,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;try{if(F2&&F2
 /* a paused game must not tick: some code sets S.speed=0 without stopping the timer */
 setInterval(()=>{try{if(S&&S.speed===0&&window._tm){clearInterval(window._tm);window._tm=null}}catch(e){}},200);
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130145518';
+window.BUILD50='20261130145957';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -5931,6 +5931,7 @@ if(location.hash==='#l4t')setTimeout(function(){
 })();
 </script><!--L4-END-->
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><!--/map3-->
+
 
 
 
