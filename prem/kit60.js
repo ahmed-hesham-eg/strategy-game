@@ -227,3 +227,15 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
  setInterval(function(){document.querySelectorAll('.sh50').forEach(function(c){if(!c.getClientRects().length)return;var p=paneUnder(c);if(!p||p.dataset.r31)return;if(!p.closest('.dlg'))return;p.dataset.r31=1;p.style.marginBottom='32px'})},200)}catch(e){}})();
 /* fix32: shrink the Start button text until it fits on one line */
 (function(){try{setInterval(function(){var b=document.getElementById('pbStart');if(!b||!b.getClientRects().length)return;var key=b.textContent+'|'+b.clientWidth;if(b.dataset.fit32===key)return;b.style.fontSize='';b.style.whiteSpace='nowrap';var fs=parseFloat(getComputedStyle(b).fontSize)||19;var n=0;while(b.scrollWidth>b.clientWidth+1&&fs>13&&n++<30){fs-=1;b.style.fontSize=fs+'px'}if(b.scrollWidth>b.clientWidth+1){b.style.whiteSpace='normal'}b.dataset.fit32=b.textContent+'|'+b.clientWidth},250)}catch(e){}})();
+/* fix33: clicking a bottom-bar or left-bar icon while a panel is open switches to that panel (the click used to only close the open one) */
+(function(){try{document.addEventListener('click',function(ev){var t=ev.target;if(!t||!t.classList||!t.classList.contains('ov'))return;
+  var els=document.elementsFromPoint(ev.clientX,ev.clientY),hit=null;for(var i=0;i<els.length;i++){var n=els[i].closest&&els[i].closest('#nav .rb22,#bl .qb,#hudl .fb,#hudr .fb');if(n){hit=n;break}}
+  if(!hit)return;ev.stopPropagation();ev.preventDefault();try{closeModal()}catch(e){}setTimeout(function(){hit.click()},30)},true)}catch(e){}})();
+/* fix33: a new game starts paused, so show "Paused, press Play" on the map until the first Play press */
+(function(){try{var played=false;
+ setInterval(function(){var e=document.getElementById('pz33');
+  var ok=false;try{ok=!!(S&&!S.pick&&!S.over&&S.missions&&document.getElementById('bplay')&&document.getElementById('top').getClientRects().length&&!document.getElementById('app').classList.contains('picking')&&!document.getElementById('app').classList.contains('pick60'))}catch(x){}
+  if(ok&&S.speed>0)played=true;
+  var show=ok&&!played&&S.speed===0;
+  if(show&&!e){e=document.createElement('div');e.id='pz33';e.innerHTML='<i></i><span>Paused. Press <b>Play</b> to start.</span>';e.onclick=function(){var p=document.getElementById('bplay');if(p)p.click()};document.body.appendChild(e)}
+  else if(!show&&e)e.remove()},300)}catch(e){}})();
