@@ -309,3 +309,22 @@ body.dlgopen28 #toast{display:none!important}
 @media (max-height:520px) and (min-width:481px){
 html body #toast{top:92px!important;bottom:auto!important}
 }
+/* fix32: on short landscape screens the country card is narrower so more of the map stays tappable; the Start button text stays on one line */
+@media (max-height:520px) and (min-width:481px){
+#dos60{width:min(270px,34vw)!important}
+}
+#dos60 .go .pb60{padding-left:8px!important;padding-right:8px!important}
+
+/* fix32: landscape bottom bar: the Leader label and the round icons sit fully inside the screen */
+@media (min-width:481px) and (max-height:520px){
+#nav{bottom:5px!important;z-index:100}
+html body #newsbar{bottom:50px!important}
+#nav .rb22:first-child:after{line-height:11px!important;margin-top:2px!important}
+}
+/* fix32: Build dialog category tabs fit the short panel, and scroll if the screen is even shorter */
+@media (max-height:520px){
+.btabs{gap:3px!important;max-height:calc(100vh - 138px)!important;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:none}
+.btabs::-webkit-scrollbar{display:none}
+.btab{height:34px!important;min-height:34px!important;flex:none!important}
+.btab svg{font-size:20px!important}
+}
