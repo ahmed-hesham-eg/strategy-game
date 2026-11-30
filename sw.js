@@ -1,4 +1,4 @@
-const VERSION="20261130223210";
+const VERSION="20261130224247";
 const CACHE="ws-"+VERSION;
 const FILES=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","prem/prem_data.js","prem/prem60.js","prem/prem60.css","prem/kit60.js","prem/kit60.css","prem/end60.js","map3/map3.js","map3/dossier3.js","map3/fix3.js"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:"reload"})))))});
