@@ -1,7 +1,7 @@
 // Phase 1.5: illustration assets loaded by id from assets/<folder>/<id>.webp. Missing files never break the game.
 window.ASSETS13={base:'assets/',
 // game building id -> asset id (add a row here when you add a building or a new image)
-bld:{thermal:'thermal_plant',hydro:'hydro_plant',nuclear:'nuclear_plant',alt:'solar_farm',sawmill:'sawmill',concrete:'concrete_plant',derrick:'oil_derrick',iron:'iron_mine',rare:'rare_earth_factory',rubber:'rubber_factory',uranium:'uranium_mine',gold:'gold_mine',farm:'farm',water:'water_factory',armor:'arms_factory',barrel:'arms_factory',engine:'vehicle_factory'},
+bld:{thermal:'thermal_plant',hydro:'hydro_plant',nuclear:'nuclear_plant',alt:'solar_farm',sawmill:'sawmill',concrete:'concrete_plant',derrick:'oil_derrick',iron:'iron_mine',rare:'rare_earth_factory',rubber:'rubber_factory',uranium:'uranium_mine',gold:'gold_mine',farm:'farm',water:'water_factory',armor:'arms_factory',barrel:'arms_factory',engine:'vehicle_factory',bakery:'bakery',foodproc:'food_processing',meat:'meat_plant',sugar:'sugar_mill',refinery:'refinery',bank:'bank',port:'port',shipyard:'shipyard',railhub:'rail_hub',lab:'research_lab',barracks:'barracks',airbase:'airbase',embassy:'embassy'},
 // type badge shown on catalog cards: symbol key per building id, ring colour per category
 badge:{thermal:'flame',hydro:'drop',nuclear:'atom',alt:'sun',sawmill:'saw',concrete:'cube',derrick:'derrick',iron:'pick',rare:'gem',rubber:'ring',uranium:'rad',gold:'coin',premium:'star',farm:'wheat',fish:'fish',salt:'crystal',water:'drop',armor:'shield',barrel:'barrel',engine:'gear'},
 ring:{p:'#2f7fb8',m:'#8a5a22',f:'#3f8f3a',w:'#9a3a2a'}};
