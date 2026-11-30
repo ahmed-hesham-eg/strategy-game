@@ -90,3 +90,9 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
 (function(){try{setInterval(function(){document.querySelectorAll('.mdl .char>svg[viewBox="0 0 200 300"]').forEach(function(s){
   if(s.getAttribute('data-f10')||!s.querySelector('svg.fl'))return;s.setAttribute('data-f10',1);
   s.setAttribute('viewBox','0 75 200 170');s.setAttribute('preserveAspectRatio','xMidYMid slice')})},250)}catch(e){}})();
+/* fix11: wheel anywhere on an open dialog (header, footer, scroll pill, padding) scrolls its main pane */
+(function(){try{function can(e,dy){var o=getComputedStyle(e).overflowY;if(o!=='auto'&&o!=='scroll')return false;if(e.scrollHeight<=e.clientHeight+4)return false;return dy>0?e.scrollTop+e.clientHeight<e.scrollHeight-1:e.scrollTop>0}
+  document.addEventListener('wheel',function(ev){var t=ev.target;if(!t||!t.closest)return;var d=t.closest('.dlg,.mdl,.sh50');if(!d||ev.ctrlKey)return;
+   for(var e=t;e&&e!==document.body;e=e.parentNode){if(e.nodeType===1&&can(e,ev.deltaY))return}
+   var best=null,bh=0;document.querySelectorAll('.dlg *,.mdl *').forEach(function(e){if(can(e,ev.deltaY)&&e.clientHeight>bh){best=e;bh=e.clientHeight}});
+   if(best){best.scrollTop+=ev.deltaY;ev.preventDefault()}},{passive:false,capture:true})}catch(e){}})();
