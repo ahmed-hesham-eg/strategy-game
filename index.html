@@ -2827,7 +2827,7 @@ const _l611=labels6;labels6=function(k){let o=_l611(k);if(!S.mm10||S.pick)return
 /* mode picker flyout on the globe button; tap a country in a mode = why/info card */
 (function(){const hr=document.getElementById('hudr');const fl=document.createElement('div');fl.id='mm11';fl.style.cssText='position:fixed;z-index:60;right:46px;top:40px;display:none;background:#e8d7b0;border:2px solid #b8912f;border-radius:8px;padding:4px;box-shadow:0 4px 12px #0008';
  fl.innerHTML=MM11.map(m=>'<div class="mmi" title="'+m[1]+'" data-m="'+m[0]+'" style="display:flex;align-items:center;justify-content:center;gap:7px;padding:3px 8px;font:12px/1.2 Georgia,serif;color:#2a2418;cursor:pointer;border-radius:5px;min-height:28px"><svg viewBox="0 0 32 32" width="26" height="26">'+(m[0]==='pol'?'<rect x="4" y="8" width="24" height="16" fill="#e8c24a" stroke="#2a2a30" stroke-width="2"/>':(ICONS[m[2]]||ICONS.coin))+'</svg></div>').join('');document.body.appendChild(fl);
- fl.addEventListener('click',e=>{const t=e.target.closest('.mmi');if(t)setMode11(t.dataset.m)});
+ fl.addEventListener('click',e=>{const t=e.target.closest('.mmi');if(t){setMode11(t.dataset.m);fl.style.display='none'}});
  const rb=document.getElementById('rmbtn');if(rb){rb.setAttribute('onclick','');rb.onclick=()=>{const o=fl.style.display==='block';fl.style.display=o?'none':'block';legend11();if(!o)$('#rlegend').style.display='none'}}})();
 toggleRel=function(){document.getElementById('rmbtn').onclick()};
 (function(){const _o=onCountry;onCountry=function(i){if(S.mm10&&!S.pick&&i!==MY&&CD[i]){modeCard11(i);return}_o(i)}})();
