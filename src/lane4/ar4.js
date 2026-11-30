@@ -70,6 +70,13 @@ function ru(x){x=String(x).trim();if(x==='coins')return 'عملة';var R={concre
 function mx(x){x=String(x).replace(/[\u2066-\u2069]/g,'');if(/^[\d.,%\-+ kKM]+$/.test(x))return x;var q=nm(x);if(q===x&&/[A-Za-z]/.test(x)){var t2=tu(x);if(t2)return t2.trim()}return q}
 var RULES=[
 /* hand ui rules (lane1) */
+[/^(.+) (iron|food|oil)(?: \(have (.+)\))?$/,function(m){return sg(m[1])+' '+ru(m[2])+(m[3]?' (المتوفر '+sg(m[3])+')':'')}],
+[/^Occupied (\d+)%$/,function(m){return 'المحتل '+sg(m[1]+'%')}],
+[/^Deadline passed\. Relations with (.+) fell\.?$/,function(m){return 'انتهت المهلة. تراجعت العلاقات مع '+nameAr(m[1])+'.'}],
+[/^Reply needed by (.+)$/,function(m){return 'يلزم الرد بحلول '+(tu(m[1])||m[1])}],
+[/^Reply by (.+) \((?:days left (\d+)|(\d+) days left)\)$/,function(m){return 'الرد بحلول '+(tu(m[1])||m[1])+' (متبقي '+sg(m[2]||m[3])+' يوم)'}],
+[/^days left (\d+)$/,function(m){return 'متبقي '+sg(m[1])+' يوم'}],
+
 [/^(.+) under way: (\d+) days?$/,function(m){return (tu(m[1])||m[1])+' قيد التنفيذ: '+sg(m[2])+' يوم'}],
 
 [/^Learn the true size of their army\.$/,function(){return 'اعرف الحجم الحقيقي لجيشهم.'}],
@@ -643,7 +650,7 @@ var RULES=[
 [/^(.+) declared war on (.+) after an ultimatum\.$/,function(m){return nm(m[1])+' أعلنت الحرب على '+nm(m[2])+' بعد إنذار.'}],
 [/^(.+) and (.+) formed a defensive alliance(?: because of tension with (.+))?\.$/,function(m){return nm(m[1])+' و'+nm(m[2])+' شكّلتا حلفًا دفاعيًا'+(m[3]?' بسبب التوتر مع '+(m[3]==='you'?'بلدك':nm(m[3])):'')+'.'}],
 [/^(.+) raises defense spending because of (?:tension with (.+)|its goal: (.+))\.$/,function(m){var w=m[2]?'التوتر مع '+(m[2]==='you'?'بلدك':nm(m[2])):('هدفها: '+(tu(m[3])||m[3]).trim());return nm(m[1])+' ترفع الإنفاق الدفاعي بسبب '+w+'.'}],
-[/^(.+) buys (.+) from (.+) to cover a shortage\.$/,function(m){var r=tu(m[2]);return nm(m[1])+' تشتري '+(r?r.trim():m[2])+' من '+nm(m[3])+' لتغطية النقص.'}],
+[/^(.+) buys (.+) from (.+) to cover a shortage\.$/,function(m){var r=ru(m[2]);return nm(m[1])+' تشتري '+r+' من '+nm(m[3])+' لتغطية النقص.'}],
 [/^The alliance between (.+) and (.+) expired\.$/,function(m){return 'انتهى التحالف بين '+nm(m[1])+' و'+nm(m[2])+'.'}],
 [/^(.+) fell out of the superpower group\.$/,function(m){return nm(m[1])+' خرجت من مجموعة القوى العظمى.'}],
 [/^You have no reason for war against (.+)\. If you attack anyway:$/,function(m){return 'ليس لديك سبب للحرب على '+nm(m[1])+'. إذا هاجمت رغم ذلك:'}],
@@ -680,7 +687,7 @@ var RULES=[
  [/^(.+): (\d+) days? left!?$/,function(m){var r=tu(m[1]);return (r?r.trim():m[1])+': متبقي \u2066'+m[2]+'\u2069 يوم!'}],
  [/^(.+) now protects (.+)\.$/,function(m){return nameAr(m[1])+' تحمي الآن '+nameAr(m[2])+'.'}],
  [/^(.+) backed down from (.+)\.$/,function(m){return nameAr(m[1])+' تراجعت أمام '+nameAr(m[2])+'.'}],
- [/^(.+) buys (Food|Wood|Iron|Oil|Gold|Concrete|Steel|Uranium|Coal|Copper|Gas|Rubber|Rare Earth Metals|Aluminium|Aluminum) from (.+) to cover a shortage\.$/,function(m){return nameAr(m[1])+' تشتري '+nm(m[2])+' من '+nameAr(m[3])+' لسد النقص.'}],
+ [/^(.+) buys (Food|Wood|Iron|Oil|Gold|Concrete|Steel|Uranium|Coal|Copper|Gas|Rubber|Rare Earth Metals|Aluminium|Aluminum) from (.+) to cover a shortage\.$/,function(m){return nameAr(m[1])+' تشتري '+ru(m[2])+' من '+nameAr(m[3])+' لسد النقص.'}],
  [/^The embargo between (.+) and (.+) ended on schedule\.$/,function(m){return 'انتهى الحظر بين '+nameAr(m[1])+' و'+nameAr(m[2])+' في موعده.'}],
  [/^The ([A-Za-z ]+) deal between (.+) and (.+) ended on schedule\.$/,function(m){return 'انتهت صفقة '+nm(m[1])+' بين '+nameAr(m[2])+' و'+nameAr(m[3])+' في موعدها.'}],
  [/^(.+) raises defense spending because of tension with (.+)\.$/,function(m){return nameAr(m[1])+' ترفع الإنفاق الدفاعي بسبب التوتر مع '+(m[2]==='you'?'بلدك':nameAr(m[2]))+'.'}],
@@ -869,6 +876,8 @@ function tlabs(t){if(!/^Lab [12]/.test(t)||t.indexOf(' | ')<0)return null;
   if((m=/^Contracts: (\d+) \(-(\d+)% time\)$/.exec(p)))return 'العقود: '+m[1]+' (\u2212'+m[2]+'% من الوقت)';
   return p}).join(' | ')}
 function tu(s){var t=s.trim();if(!t)return null;
+ if(/[\u0600-\u06ff]/.test(t)&&/Occupied \d+%/.test(t))return s.replace(/Occupied (\d+)%/g,function(_,n){return 'المحتل '+sg(n+'%')});
+
  if(t.charAt(0)==='\u2022'){var q=tu(t.slice(1).trim());return q?s.replace(t,'\u2022 '+q.trim()):null}var dl=/^(\d+) d left \S (\d+)%$/.exec(t);if(dl)return s.replace(t,'متبقي '+dl[1]+' يوم · '+dl[2]+'%');var r=ROLE[t]||EXTRA[t]||(G.AR4&&AR4.s&&AR4.s[t])||tseg(t)||thead(t)||tlabs(t)||ttpl(t);
  if(!r){var RA=RULES.concat(SEG);for(var i=0;i<RA.length;i++){var m=RA[i][0].exec(t);if(m){var q=RA[i][1](m);if(q){r=q;break}}}}
  if(!r&&/[\d\u0660-\u0669\u06f0-\u06f9]{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) [\d\u0660-\u0669]{4}/.test(t)){var MA={Jan:'يناير',Feb:'فبراير',Mar:'مارس',Apr:'أبريل',May:'مايو',Jun:'يونيو',Jul:'يوليو',Aug:'أغسطس',Sep:'سبتمبر',Oct:'أكتوبر',Nov:'نوفمبر',Dec:'ديسمبر'};r=t.replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/,function(x){return MA[x]});var pi=r.indexOf(' \u00b7 ');if(pi>0){var pq=tu(r.slice(0,pi));if(pq)r=pq.trim()+r.slice(pi)}}
