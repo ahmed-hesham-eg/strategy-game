@@ -36,6 +36,6 @@ async function svInit(){if(ISTEST&&!/svt/.test(location.hash))return;
   b.innerHTML='Continue<br><span style="font-size:12px;font-weight:600">'+CD[d.my].name+', day '+d.S.day+'</span>';b.addEventListener('click',svContinue);
   go.parentNode.insertBefore(b,go);go.textContent='New Game'}
 const _ng8=newGame;newGame=function(){if(S&&!S.pick&&S.missions&&S.day>0){infoModal('Start a new game?','<p class="pt">Your saved game stays until the new game starts. Then it is replaced. Start over?</p>','man',['Yes, new game','enterPick()'])}else _ng8()};
-if(!ISTEST||/svt/.test(location.hash)){setInterval(()=>{svSave()},15000);
+if(!ISTEST||/svt/.test(location.hash)){setInterval(()=>{},15000);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)svSave()});window.addEventListener('pagehide',()=>{svSave()})}
 setTimeout(svInit,50);
