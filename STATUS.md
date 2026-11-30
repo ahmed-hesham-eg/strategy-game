@@ -63,3 +63,6 @@ Sound effects + ambient (muted default), Arabic with RTL text, missing-art ids w
 
 ## 08:09 research-tree
 Real research tree: 7 rows x 5 tiers, prerequisite lines, 2 labs, contracts shorten time, node bonuses
+
+## 08:14 final-s1a
+Stage 1.8 art: 6 generated images wired, TASKS.md, MISSING_ASSETS emptied
