@@ -14,7 +14,7 @@ Object.assign(ICONS,{
  globe:'<circle cx="16" cy="16" r="13" fill="#3b86c8" stroke="#1d3f66" stroke-width="2"/><path d="M8 9c4-2 7 0 6 3s-5 3-4 6-3 3-4 0 0-7 2-9zM19 8c4 0 7 3 6 6s-3 2-4 5-4-1-3-4 0-7 1-7z" fill="#5cb85c" stroke="#2c6a2c" stroke-width="1"/><path d="M16 21c-3-3-5-5-5-7a3 3 0 015-1 3 3 0 015 1c0 2-2 4-5 7z" fill="#e8483a" stroke="#fff" stroke-width="1.4" transform="translate(0 2) scale(.9) translate(1.6 0)"/>'});
 /* ---------- story ---------- */
 const STORY={
- USA:['Superpower','The strongest army on Earth, but industry and power lag. Rebuild lumber, power plants and factories, hold NATO together, and watch Russia, China and Iran.'],
+ USA:['Superpower','The strongest army on Earth, but industry and power lag. Rebuild wood, power and factories. Hold NATO together. Watch Russia, China and Iran.'],
  CHN:['Rising giant','A huge economy and a growing navy. Tensions with Taiwan, India, Japan and the Philippines. Russia and Pakistan stand with you.'],
  RUS:['Sanctioned power','Big army and big oil, under sanctions and at war with Ukraine. China and Iran trade with you. NATO is your rival.'],
  EGY:['Regional power','The Arab world\'s largest army. The Nile dispute with Ethiopia, the Libya border and Gaza keep you busy. The Gulf, Greece and France are partners, and the US is a key ally.'],

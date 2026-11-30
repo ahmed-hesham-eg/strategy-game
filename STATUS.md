@@ -105,3 +105,6 @@ Stage 1.8 art: 6 generated images wired, TASKS.md, MISSING_ASSETS emptied
 
 ## 09:08 final-1-8a
 1.8 sweep: victory banner and mission pictures wired, three missing building pictures listed as BLOCKED-ART
+
+## 09:21 final-en1
+Plain-English pass: 12 long lines shortened, no jargon words left in the game text

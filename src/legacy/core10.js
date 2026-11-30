@@ -112,7 +112,7 @@ const _td10=tickDay;tickDay=function(){snap10();_td10();if(S.over||!MY)return;tr
 function snap10(){S.snap10x={coins:S.coins,pop:S.pop,iron:S.res.iron,wood:S.res.wood,gems:S.gems,appr:S.appr,pw:elecGen()-elecUse()}}
 function arrows10(){const a=S.snap10x;if(!a)return;S.chg10={coins:Math.sign(Math.round(S.coins-a.coins)),pop:Math.sign(Math.round(S.pop-a.pop)),iron:Math.sign(Math.round(S.res.iron-a.iron)),wood:Math.sign(Math.round(S.res.wood-a.wood)),gems:Math.sign(Math.round(S.gems-a.gems)),appr:Math.sign(Math.round(S.appr-a.appr)),pw:Math.sign(Math.round((elecGen()-elecUse())-a.pw))};decor10()}
 const TIPS10=()=>{const pd=perDay(),I=ident9()||{};return[
- ['gem','Prestige','Standing of your government. Earned by playing: missions, good decisions, a stable mood and power. Can speed up building and research. Cannot be bought.'],
+ ['gem','Prestige','Standing of your government. Earned by playing: missions, good choices, a calm country and power. Speeds up building and research. Cannot be bought.'],
  ['iron','Iron','Raw metal for factories and arms. Made by mines, spent by industry and the army. Stock now '+fmt(S.res.iron)+'.'],
  ['wood','Wood','Used in building. Made by lumber camps. Stock now '+fmt(S.res.wood)+'.'],
  ['head','Population','People of your country: '+fmt(S.pop)+' ('+fc(S.pop)+'). Grows with food, health and good mood. Supplies workers and soldiers.'],
