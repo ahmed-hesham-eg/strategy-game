@@ -1527,9 +1527,9 @@ function labels6(k){const rects=[];const hit=r=>rects.some(q=>r[0]<q[0]+q[2]&&r[
   const fr=[p.x-fw/2-1,p.y-fh/2-1,fw+2,fh+2];
   if((mine||sel||S.pick||Math.max(pw,ph)>=7)&&ok(fr)&&(mine||sel||S.pick||boxIn(m,fr))){rects.push(fr);out.push({id,cx:p.x,cy:p.y,fw,fh,tw:0,name:nm,mine,full:0})}
  });
- let o='';out.forEach(l=>{const c=CD[l.id],cap=S.cap[l.id];const fx=l.cx-l.fw/2,fy=l.full?l.cy-l.fh-3:l.cy-l.fh/2;
+ let o='';out.forEach(l=>{const c=CD[l.id],cap=S.cap[l.id];const fx=l.cx-l.fw/2,fy=(l.full&&l.vert)?l.cy-l.fh-3:l.cy-l.fh/2;
   o+='<g data-i="'+l.id+'" style="cursor:pointer"><svg x="'+fx.toFixed(1)+'" y="'+fy.toFixed(1)+'" width="'+l.fw+'" height="'+l.fh+'" viewBox="0 0 90 60" preserveAspectRatio="none" style="filter:drop-shadow(0 1.2px 1.6px rgba(20,12,0,.55))">'+(cap?flagInner(CD[MY].flag):flagInner(c.flag))+'</svg><rect x="'+(fx-.5).toFixed(1)+'" y="'+(fy-.5).toFixed(1)+'" width="'+(l.fw+1)+'" height="'+(l.fh+1)+'" rx="1.5" fill="none" stroke="'+(l.mine?'#d9b45a':'#ffffffcc')+'" stroke-width="'+(l.mine?1.8:1)+'"/>';
-  if(l.full)o+='<text '+(l.vert?'transform="rotate(-90 '+l.cx.toFixed(1)+' '+l.cy.toFixed(1)+')" ':'')+'x="'+(l.cx+l.sp/2).toFixed(1)+'" y="'+(l.cy+l.fs*.8).toFixed(1)+'" text-anchor="middle" font-size="'+l.fs+'" fill="'+(l.mine?'#fff0b8':'#fff')+'" fill-opacity=".95" stroke="#2a1c0e" stroke-opacity=".55" stroke-width="'+(l.fs*.16).toFixed(1)+'" paint-order="stroke" stroke-linejoin="round" font-family="Georgia,serif" font-weight="600" letter-spacing="'+l.sp.toFixed(1)+'" pointer-events="none">'+l.name+'</text>';
+  if(l.full)o+='<text '+(l.vert?'transform="rotate(-90 '+l.cx.toFixed(1)+' '+l.cy.toFixed(1)+')" ':'')+'x="'+(l.cx+l.sp/2).toFixed(1)+'" y="'+(l.cy+(l.vert?0:l.fh/2+1)+l.fs*.8).toFixed(1)+'" text-anchor="middle" font-size="'+l.fs+'" fill="'+(l.mine?'#fff0b8':'#fff')+'" fill-opacity=".95" stroke="#2a1c0e" stroke-opacity=".55" stroke-width="'+(l.fs*.16).toFixed(1)+'" paint-order="stroke" stroke-linejoin="round" font-family="Georgia,serif" font-weight="600" letter-spacing="'+l.sp.toFixed(1)+'" pointer-events="none">'+l.name+'</text>';
   o+='</g>';if(S.cmode&&k>=.46&&l.full)o+=cmIcons({iso:l.id},l.cx,l.cy+l.fs+6)});
  return o}
 /* ================= EXTRAS: budget, central bank, elections, spies, refugees, UN, disasters, black market ================= */
@@ -5688,7 +5688,7 @@ const _ag=atGo;atGo=function(){const iso=AT&&AT.iso;const r=_ag.apply(this,argum
 /* lane1: no new pact or alliance while at war with that country */
 (function(){try{ACTS.forEach(function(a){if((a.k!=='pact'&&a.k!=='alliance')||typeof a.need!=='function'||a._w50)return;a._w50=1;var o=a.need;a.need=function(c){try{if(typeof war47of==='function'&&war47of(c.iso)&&!(fl(c.iso)||{})[a.flag])return 'Not while at war'}catch(e){}return o.apply(this,arguments)}})}catch(e){}})();
 /* fix50: attack screen warns when the sent force is under about half of the defence */
-(function(){try{const _au9=atUpd;atUpd=function(){const r=_au9.apply(this,arguments);try{const c=CD[AT.iso],p=atPower()*(1+rbonus('war')+S.callBonus),d=c.army*1.25,e=document.getElementById('atodds');if(e&&p>0&&p<d*.5){e.style.color='#ff6a5a'}else if(e)e.style.color=''}catch(x){}return r}}catch(e){}})();
+(function(){try{const _au9=atUpd;atUpd=function(){const r=_au9.apply(this,arguments);try{const c=CD[AT.iso],p=atPower()*(1+rbonus('war')+S.callBonus),d=c.army*1.25,e=document.getElementById('atodds');if(e&&p>0&&p<d*.5){e.style.color='#8a1208';e.style.fontWeight='700'}else if(e){e.style.color='';e.style.fontWeight=''}}catch(x){}return r}}catch(e){}})();
 /* fix50: attack screen, force vs defence next to the Attack button (red under half), arrow adds 10% of stock */
 (function(){try{const _au8=atUpd;atUpd=function(){const r=_au8.apply(this,arguments);try{const od=document.getElementById('atodds'),ft=document.querySelector('.afoot'),go=document.getElementById('atgo');if(od&&ft&&go){let e=document.getElementById('atf50');if(!e){e=document.createElement('div');e.id='atf50';e.style.cssText='flex:1;font:700 13px system-ui,sans-serif;text-align:center;padding:0 6px;line-height:1.25';ft.insertBefore(e,ft.querySelector('.btn.teal')||go)}
 const m=/Sent force (\S+) vs defending force (\S+)/.exec(od.textContent);const p=atPower();if(!p||!m){e.textContent='Pick units to send';e.style.color=''}else{const c=CD[AT.iso],pw=p*(1+rbonus('war')+S.callBonus),d=c.army*1.25,low=pw<d*.5;e.textContent='Your force: '+m[1]+' vs their defence: '+m[2]+(low?'. Likely to lose.':'');e.style.color=low?'#c0291a':'#1f5a2a'}}}catch(x){}return r};
@@ -5697,8 +5697,13 @@ document.addEventListener('click',function(ev){try{const u=ev.target.closest&&ev
 (function(){try{const _rs9=renderSheet;renderSheet=function(){const r=_rs9.apply(this,arguments);try{const st=document.querySelector('.sheet .stats,.mdl .stats');if(st&&st.querySelector('.emb33')){st.style.flexWrap='nowrap';st.style.gap='6px';st.style.justifyContent='center';[...st.children].forEach(function(x){x.style.marginRight='0';x.style.flex='0 1 auto';x.style.whiteSpace='nowrap'});const el=st.querySelector('.emb33');if(el)el.style.padding='0 6px'}}catch(e){}return r}}catch(e){}})();
 /* fix50: Hostile tab tile reads "Attack" while already at war with that country */
 (function(){try{const _rs8=renderSheet;renderSheet=function(){try{const a=ACTS.find(x=>x.k==='attack');if(a&&SH&&SH.iso){if(!a.n0)a.n0=a.n;a.n=(typeof war47of==='function'&&war47of(SH.iso))?'Attack':a.n0}}catch(e){}return _rs8.apply(this,arguments)}}catch(e){}})();
+/* fix50: a tap that hits nothing opens the nearest country within about 20px (small countries and moving flags) */
+(function(){try{const m=document.getElementById('map');if(!m||m.n50)return;m.n50=1;let dx=0,dy=0;m.addEventListener('pointerdown',function(e){dx=e.clientX;dy=e.clientY},true);
+m.addEventListener('click',function(e){try{if(Math.abs(e.clientX-dx)>6||Math.abs(e.clientY-dy)>6)return;if(e.target.closest&&e.target.closest('[data-i],[data-rt]'))return;
+const pts=[];[8,14,20].forEach(function(r){for(let a=0;a<8;a++)pts.push([e.clientX+r*Math.cos(a*Math.PI/4),e.clientY+r*Math.sin(a*Math.PI/4)])});
+for(const p of pts){const els=document.elementsFromPoint(p[0],p[1]);if(els[0]&&els[0].id!=='map'&&!m.contains(els[0]))continue;const t=els.map(function(x){return x.closest&&x.closest('[data-i]')}).find(Boolean);if(t){e.stopImmediatePropagation();e.preventDefault();onCountry(t.dataset.i);return}}}catch(x){}},true)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130213121';
+window.BUILD50='20261130213926';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6697,6 +6702,7 @@ G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0
 })();
 
 </script><!--L4-END-->
+
 
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
 </body></html>

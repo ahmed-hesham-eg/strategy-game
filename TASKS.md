@@ -156,3 +156,4 @@ Status values: TODO / DONE. DONE needs: implemented + tested in running game + o
 - Proof: peace ends war pulse (log reads 'Peace with Laos (truce)', label Diplomacy), ceasefire refusal 'Try after 14 Dec' renders, attack screen force line + red 'Likely to lose' + arrow adds 10% (30000 of 300000), shots CF_peace AT_lose.
 - Proof: country card header keeps relations chip on the same row with an embassy (CARD1 shot, Tense (26) beside 332.6M).
 - Proof: at war the Hostile tile reads Attack (HOST_war shot); standing_deal.py err:[] at head.
+- Proof: flags fixed at their anchor (same x,y after redraw and selection change, 13 flags checked), name below flag; tap 12px off a country opens its sheet (shots FLAGS).
