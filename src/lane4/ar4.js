@@ -44,9 +44,12 @@ var EXTRA={'rare earths':'المعادن النادرة','neighbours':'الجي�
 function nm(x){var l=String(x).toLowerCase();return EXTRA[l]||(G.AR4&&AR4.s&&AR4.s[x])||nameAr(x)}
 function sg(x){return '\u2066'+x.replace('-','\u2212')+'\u2069'}
 var RULES=[
+ [/^First 30 days (\d)\/5: (.+)$/,function(m){var q=tu(m[2]);return q?'أول 30 يوماً '+m[1]+'/5: '+q:null}],
+ [/^Decision waiting: (.+)$/,function(m){var q=tu(m[1]);return q?'قرار ينتظر: '+q:null}],
  [/^Unlocks per level: (.+)$/,function(m){var q=tu(m[1]);return q?'يفتح لكل مستوى: '+q:null}],
  [/^(\d+)d$/,function(m){return m[1]+'ي'}],[/^(\d+) ?wk$/,function(m){return m[1]+'أس'}],[/^(\d+) ?mo$/,function(m){return m[1]+'شه'}],[/^([\d.]+)y$/,function(m){return m[1]+'س'}],
- [/^(.+) \u00b7 (\d\d-\d\d-\d{4})$/,function(m){var a=G.AR4&&AR4.s&&AR4.s[m[1]];return a?a+' \u00b7 '+m[2]:null}],
+ [/^(.+) \u00b7 (\d\d-\d\d-\d{4})$/,function(m){var a=G.AR4&&AR4.s&&AR4.s[m[1]];return a?a+' \u00b7 \u2066'+m[2]+'\u2069':null}],
+ [/^(\d\d-\d\d-\d{4})$/,function(m){return '\u2066'+m[1]+'\u2069'}],
  [/^Army marching on (.+): arrives in (\d+) days$/,function(m){return 'الجيش يزحف نحو '+nm(m[1])+': يصل خلال '+m[2]+' يوم'}],
  [/^First research: (.+)$/,function(m){return 'ابحث أولاً في: '+nl(m[1])}],
  [/^Researched (.+)$/,function(m){return 'تم البحث في '+nm(m[1])}],
@@ -112,7 +115,7 @@ function effT(e){var m;
  return null}
 
 function dur(x){var m=/^([\d.]+) (day|days|week|weeks|month|months|year|years)$/.exec(x);if(!m)return x;var u={day:'يوم',days:'يوم',week:'أسبوع',weeks:'أسبوع',month:'شهر',months:'شهر',year:'سنة',years:'سنة'}[m[2]];return m[1]+' '+u}
-var NUM=/[+-]?\d[\d,]*(?:\.\d+)?[kKMB]?/g;
+var NUM=/[+-]?\d+(?:,\d{3})*(?:\.\d+)?[kKMB]?/g;
 var CRE=null;
 function cre(){if(CRE!==null)return CRE;try{var cd=V('CD'),a=[];for(var i in cd){var n=cd[i].name;if(n&&n.length>3)a.push(n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'))}a.sort(function(x,y){return y.length-x.length});CRE=new RegExp('\\b('+a.join('|')+')\\b','g')}catch(e){CRE=false}return CRE}
 function ttpl(t){var cs=[],k=t,r=cre();

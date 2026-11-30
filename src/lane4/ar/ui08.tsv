@@ -1,0 +1,94 @@
+Nothing running here	لا شيء قيد التنفيذ هنا
+Coins	العملات
+Income per day	الدخل اليومي
+Prestige	الهيبة
+Stars	النجوم
+Prestige is earned by playing: missions, good decisions, a stable mood and power. It cannot be bought.	تُكتسب الهيبة باللعب: المهام والقرارات الجيدة واستقرار المزاج والقوة. ولا يمكن شراؤها.
+Prestige is earned by playing: missions, good decisions, a stable mood and power	تُكتسب الهيبة باللعب: المهام والقرارات الجيدة واستقرار المزاج والقوة
+Troop deployment point:	نقطة انتشار القوات:
+Cairo	القاهرة
+Change	تغيير
+Missions · Experience {n}	المهام · الخبرة {n}
+Your missions ({n} of {n})	مهامك ({n} من {n})
+Pick a mission below. They match how your country is doing now.	اختر مهمة أدناه. وهي تناسب حال بلدك الآن.
+Available now	متاحة الآن
+Build {n} Thermal Power Plants	ابنِ {n} محطات طاقة حرارية
+Priority: Low	الأولوية: منخفضة
+Priority: Medium	الأولوية: متوسطة
+Priority: High	الأولوية: عالية
+Power runs every factory. Reward:	الكهرباء تشغّل كل مصنع. المكافأة:
+Build {n} Farms	ابنِ {n} مزارع
+More food means a calmer people. Reward:	غذاء أكثر يعني شعباً أهدأ. المكافأة:
+Build {n} Sawmills	ابنِ {n} مناشر
+Wood is needed for most buildings. Reward:	الخشب مطلوب لمعظم المباني. المكافأة:
+Build {n} Concrete Plants	ابنِ {n} مصانع خرسانة
+Concrete is needed for almost everything. Reward:	الخرسانة مطلوبة لكل شيء تقريباً. المكافأة:
+Train {n} infantry	درّب {n} من المشاة
+A small army keeps borders safe. Reward:	جيش صغير يحمي الحدود. المكافأة:
+Raise government funding by {n} levels	ارفع التمويل الحكومي {n} مستويات
+Better services lift approval. Reward:	الخدمات الأفضل ترفع الرضا. المكافأة:
+Build {n} Iron Mines	ابنِ {n} مناجم حديد
+Iron builds tanks and factories. Reward:	الحديد يبني الدبابات والمصانع. المكافأة:
+Have {n} embassies	امتلك {n} سفارات
+Friends abroad help in crises. Reward:	الأصدقاء في الخارج يساعدون وقت الأزمات. المكافأة:
+Sign a non-aggression pact	وقّع معاهدة عدم اعتداء
+Quiet borders. Reward:	حدود هادئة. المكافأة:
+Finish a research level	أنهِ مستوى بحث
+Research opens better tools. Reward:	البحث يفتح أدوات أفضل. المكافأة:
+Stockpile {n} oil	خزّن {n} من النفط
+Oil keeps armies and cities moving. Reward:	النفط يحرّك الجيوش والمدن. المكافأة:
+Chronicle	السجل
+Space Program	برنامج الفضاء
+Space research level: {n} of {n}. Reach Venus at level {n}, Mars at {n}, Mercury at {n} and Jupiter at {n}. At {n} you win the space race.	مستوى بحث الفضاء: {n} من {n}. الزهرة عند المستوى {n}، المريخ عند {n}، عطارد عند {n} والمشتري عند {n}. عند {n} تفوز في سباق الفضاء.
+Open lab	افتح المختبر
+Product:	المنتج:
+State:	الدولة:
+Panama	بنما
+Quantity:	الكمية:
+Escort convoy (+{n}% cost)	مرافقة القافلة (+{n}% تكلفة)
+Raid risk on this route: {n}%. Strong armies are rarely raided.	خطر الغارات على هذا الطريق: {n}%. الجيوش القوية نادراً ما تُغار عليها.
+Contract price:	سعر العقد:
+Standing buy	شراء دائم
+Standing sell	بيع دائم
+Report	تقرير
+People now	السكان الآن
+Change per day	التغيّر اليومي
+Birth rate	معدل المواليد
+What moves the birth rate (live)	ما الذي يحرّك معدل المواليد (مباشر)
+Taxes {n}%	الضرائب {n}%
+· Lower taxes help families. Default is {n}%.	· خفض الضرائب يساعد الأسر. الافتراضي {n}%.
+Food surplus	فائض الغذاء
+· A food surplus is needed for any growth. A shortage makes people leave.	· يلزم فائض غذاء لأي نمو. والنقص يجعل الناس يرحلون.
+Health funding {n}/{n}	تمويل الصحة {n}/{n}
+· More health funding means more babies survive.	· تمويل صحي أكبر يعني نجاة مواليد أكثر.
+Law enforcement {n}/{n}	إنفاذ القانون {n}/{n}
+· Safe streets make people want children.	· الشوارع الآمنة تجعل الناس يريدون أطفالاً.
+Environment {n}/{n}	البيئة {n}/{n}
+· Clean air and water help health. Pollution lowers growth.	· الهواء والماء النظيفان يفيدان الصحة. والتلوث يقلل النمو.
+Mood {n}%	المزاج {n}%
+· Happy people have more children.	· الناس السعداء ينجبون أكثر.
+How you lose (the game ends in a revolt)	كيف تخسر (تنتهي اللعبة بثورة)
+{n}. Mood under {n}% for {n} days in a row. Now: {n} of {n} days.	{n}. المزاج أقل من {n}% لمدة {n} يوماً متتالية. الآن: {n} من {n} يوماً.
+{n}. Population falling for {n} days in a row while under half of the start ({n}). Now: {n} of {n} days.	{n}. تراجع السكان {n} يوماً متتالية وهم أقل من نصف البداية ({n}). الآن: {n} من {n} يوماً.
+{n}. Population under a tenth of the start ({n}).	{n}. السكان أقل من عُشر البداية ({n}).
+You get warnings in the inbox before any revolt.	تصلك تحذيرات في الوارد قبل أي ثورة.
+Taxes and funding	الضرائب والتمويل
+Food and resources	الغذاء والموارد
+Made {n} / mo · Used {n} / mo	المنتَج {n} / شهر · المستهلَك {n} / شهر
+Equipment	المعدات
+Armor	الدروع
+Barrel	السبطانة
+Engine	المحرك
+Red factory icon: you produce none. Tap it to build one.	أيقونة المصنع الحمراء: لا تنتج شيئاً. اضغط عليها لبناء واحد.
+Storage limits	حدود التخزين
+No embassy	لا توجد سفارة
+friendship ({n})	صداقة ({n})
+Dossier	الملف
+Embassy	السفارة
+Non-Aggression Pact	معاهدة عدم اعتداء
+Defensive Alliance	تحالف دفاعي
+Trade Agreement	اتفاقية تجارية
+Send Troops	إرسال قوات
+Call to Arms	استدعاء للحرب
+Only allies answer the call	الحلفاء فقط يلبّون النداء
+Impose Sanctions	فرض عقوبات

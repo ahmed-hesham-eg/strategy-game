@@ -1,0 +1,63 @@
+Tutorial {n}/{n}: Welcome	الشرح {n}/{n}: أهلاً بك
+Tutorial {n}/{n}: Your economy	الشرح {n}/{n}: اقتصادك
+Tutorial {n}/{n}: Research	الشرح {n}/{n}: البحث
+Tutorial {n}/{n}: The world	الشرح {n}/{n}: العالم
+Tutorial {n}/{n}: Keep calm	الشرح {n}/{n}: حافظ على الهدوء
+Open the Missions list (menu, Quests). The first missions teach the basics. Do them in order.	افتح قائمة المهام (القائمة ثم المهام). أول المهام تعلّم الأساسيات. نفّذها بالترتيب.
+Look at the top bar: coins, army, people. Build farms, houses and power first. Keep the mood above {n}%.	انظر إلى الشريط العلوي: العملات والجيش والسكان. ابنِ المزارع والمنازل والكهرباء أولاً. أبقِ المزاج فوق {n}%.
+Build a lab, then open Research. Each idea costs coins and time. Start with food and economy.	ابنِ مختبراً ثم افتح الأبحاث. كل فكرة تكلّف عملات ووقتاً. ابدأ بالغذاء والاقتصاد.
+Open Diplomacy. Make one friend, then trade. Never start a war without a reason.	افتح الدبلوماسية. اكسب صديقاً واحداً ثم تاجر. لا تبدأ حرباً دون سبب.
+Check the Politics screen from time to time. Fix unrest early.	تفقّد شاشة السياسة من حين لآخر. عالج الاضطراب مبكراً.
+Short tutorial	شرح مختصر
+Your mission now:	مهمتك الآن:
+Goal reached: Economy	تحقق الهدف: الاقتصاد
+Goal reached: Army	تحقق الهدف: الجيش
+Goal reached: Prestige	تحقق الهدف: الهيبة
+Goal reached: Friends	تحقق الهدف: الأصدقاء
+Goal reached: Survive 5 years	تحقق الهدف: البقاء 5 سنوات
+Economy: reach the top {n}. Well done. Prestige +{n}.	الاقتصاد: بلوغ أفضل {n}. أحسنت. الهيبة +{n}.
+Army: reach the top {n}. Well done. Prestige +{n}.	الجيش: بلوغ أفضل {n}. أحسنت. الهيبة +{n}.
+Prestige: reach {n}. Well done. Prestige +{n}.	الهيبة: بلوغ {n}. أحسنت. الهيبة +{n}.
+Friends: have {n} allies. Well done. Prestige +{n}.	الأصدقاء: امتلاك {n} حلفاء. أحسنت. الهيبة +{n}.
+Survive {n} years. Well done. Prestige +{n}.	البقاء {n} سنوات. أحسنت. الهيبة +{n}.
+Economy: reach the top 30	الاقتصاد: بلوغ أفضل 30
+Army: reach the top 30	الجيش: بلوغ أفضل 30
+Prestige: reach 500	الهيبة: بلوغ 500
+Friends: have 5 allies	الأصدقاء: امتلاك 5 حلفاء
+Survive 5 years	البقاء 5 سنوات
+Rank {n} of {n}	المرتبة {n} من {n}
+Day {n} of {n}	اليوم {n} من {n}
+{n} of {n}	{n} من {n}
+Scenarios	السيناريوهات
+Start a new game with a special setup. Your saved game stays until you save over it.	ابدأ لعبة جديدة بإعداد خاص. تبقى لعبتك المحفوظة حتى تحفظ فوقها.
+Random world	عالم عشوائي
+Poor start	بداية فقيرة
+Rich start	بداية غنية
+Start at war	البدء في حرب
+Random world picks a random country and mixes the power of every state. Other scenarios use your current country.	العالم العشوائي يختار دولة عشوائية ويخلط قوة كل الدول. السيناريوهات الأخرى تستخدم بلدك الحالي.
+{n}. Welcome.	{n}. أهلاً بك.
+{n}. Your economy.	{n}. اقتصادك.
+{n}. Research.	{n}. البحث.
+{n}. The world.	{n}. العالم.
+{n}. Keep calm.	{n}. حافظ على الهدوء.
+Build {n} Farms so nobody goes hungry	ابنِ {n} مزارع حتى لا يجوع أحد
+Build {n} Armor Factories	ابنِ {n} مصانع دروع
+Build {n} Premium Products Factories	ابنِ {n} مصانع منتجات فاخرة
+Build {n} Premium Products Factories (they need spare power)	ابنِ {n} مصانع منتجات فاخرة (تحتاج كهرباء فائضة)
+Add {n} more power units	أضف {n} وحدات كهرباء أخرى
+Add {n} power units. Build thermal plants.	أضف {n} وحدات كهرباء. ابنِ محطات حرارية.
+Open an embassy in {c}	افتح سفارة في {c}
+Raise relations with {c} to {n}	ارفع العلاقات مع {c} إلى {n}
+Improve relations with {c} to {n}	حسّن العلاقات مع {c} إلى {n}
+Reach {n}% approval	بلوغ رضا شعبي {n}%
+Sign a defensive alliance	وقّع تحالفاً دفاعياً
+Sign your first trade agreement	وقّع أول اتفاقية تجارية
+Sign a trade agreement	وقّع اتفاقية تجارية
+Capture a country	احتل دولة
+Border crisis: {c}	أزمة حدودية: {c}
+Train {n} tanks	درّب {n} دبابة
+Train {n} Tanks	درّب {n} دبابة
+First 30 days done: well started	انتهت أول 30 يوماً: بداية جيدة
+First 30 days are over	انتهت أول 30 يوماً
+You finished the starter plan. Bonus: +{n} prestige.	أنهيت خطة البداية. مكافأة: +{n} هيبة.
+The starter plan is over. Keep following your missions at your own pace.	انتهت خطة البداية. واصل مهامك بالسرعة التي تناسبك.
