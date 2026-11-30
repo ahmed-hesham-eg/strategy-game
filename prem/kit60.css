@@ -445,3 +445,5 @@ body:has(.atk) #pz50,body:has(.atk) #pz33{display:none!important}
 #setsc{max-height:none!important;overflow:visible!important}
 .ibody:has(>#setsc){max-height:min(620px,calc(100vh - 215px))!important;overflow-y:auto!important;flex-direction:column;flex-wrap:nowrap;padding-bottom:36px;box-sizing:border-box}.ibody:has(>#setsc)>*{flex:none}
 #setsc b[style*="opacity: 0.5"],#setsc b[style*="opacity:0.5"]{opacity:1!important;color:#3b2a10}
+/* fix50: the Latin numerals choice always shows 123 (drawn by CSS so the digit converter leaves it alone) */
+.dg47en{font-size:0!important}.dg47en::before{font-size:14px}.dg47en::after{content:"123";font-size:14px}
