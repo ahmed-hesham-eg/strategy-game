@@ -407,3 +407,18 @@ body.dlgopen28 #pz33{display:none}
 #topin>.cnt small{font-size:9px!important}
 #topin .sep{margin:0 1px!important}
 }
+/* fix45: send-units (attack) screen fits portrait phones: one column of units, header and footer wrap, Attack button visible */
+@media (max-width:480px){
+.atk .ahd{height:auto!important;flex-wrap:wrap;gap:4px 6px;padding:6px 8px 4px!important}
+.atk .ahd .side{min-width:0!important;flex:1 1 0;padding:0 6px!important;font-size:13px!important;overflow:hidden}
+.atk .ahd .side span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.atk .ahd .odds{flex:1 1 100%!important;height:auto!important;min-height:32px;padding:3px 8px!important}
+.atk .ucols{display:block!important;overflow-y:auto;overflow-x:hidden;padding:2px 8px!important}
+.atk .ucol{display:block!important}
+.atk .urow{height:60px!important;min-height:60px!important;flex:none!important;margin:3px 0}
+.atk .afoot{height:auto!important;flex-wrap:wrap;gap:6px!important;padding:6px 8px!important}
+.atk .afoot .cost{flex:1 1 100%!important;height:auto!important;min-height:28px;flex-wrap:wrap;gap:4px 10px!important;font-size:12px!important;padding:3px 8px!important}
+.atk .afoot .btn{flex:1 1 0!important;min-width:0}
+}
+/* fix45: locked build cards: the chip can grow to two lines instead of spilling over the art */
+.bchip{height:auto!important;min-height:19px;line-height:1.1!important;padding:2px 3px!important;box-sizing:border-box}
