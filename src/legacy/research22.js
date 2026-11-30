@@ -67,9 +67,9 @@ openResearch=function(){ens();let h='<div class="bn"><span>Research</span></div>
  fshow('research',dlg(h,{cls:'res',w:'min(640px,calc(100% - 16px))'}),{re:openResearch});setNavMain(4)};
 const st=document.createElement('style');st.textContent='.branch .n22{position:relative;overflow:auto;display:grid;grid-template-rows:repeat(8,62px);grid-auto-rows:62px;align-content:start}.n22 .ncell{z-index:1}.n22 .ncell:after,.n22 .ncell:before{display:none!important}.n22 .node2{min-height:54px}.branch .n22{column-gap:22px;padding:6px 12px 10px}.bhd em{font-size:11px}';document.head.appendChild(st);
 })();
-if(location.hash==='#res22')setTimeout(()=>{try{S.name='T';S.pick=false;beginGame('EGY');closeModal();S.hoff=1;S.coins=5e7;S.gems=999;const o={};RB='eco';
+if(location.hash==='#res22')setTimeout(()=>{try{S.name='T';S.pick=false;beginGame('EGY');closeModal();S.hoff=1;S.bcnt.lab=2;S.coins=5e7;S.gems=999;const o={};RB='eco';
  o.lockedBefore=nlocked('eco',0,2);o.p0=perDay().wood;o.p0b=perDay().wood;S.rs.eco[4][4]=1;o.pz=perDay().wood;S.rs.eco[4][4]=0;S.rs.eco[0][0]=1;o.pa=perDay().wood;o.pr=[sum((e,l)=>e.t==='res'?e.pct*l:0),prodF(),S.rs.eco.map(r=>r.join('')).join(','),S.appr,powerF(),laborF()];S.rs.eco[0][0]=0;o.p00=perDay().wood;S.rs.eco[0][0]=1;S.rs.eco[0][1]=1;o.p1=perDay().wood;
- doRes(0,0,0);o.lab1=!!S.rcur;doRes(1,0,0);o.lab2blocked=!S.rcur2;S.rdone=9;doRes(1,0,0);o.lab2=!!S.rcur2;
+ doRes(0,0,0);o.lab1=!!S.rcur;doRes(1,0,0);o.lab2blocked=!S.rcur2;for(let c=0;c<5;c++){S.rs.dip[0][c]=1;S.rs.war[0][c]=1}doRes(1,0,0);o.lab2=!!S.rcur2;
  S.rcur.left=1;S.rcur2.left=1;tickDay();o.done=[S.rcur,S.rcur2,S.rdone,S.rs.eco[0][0],S.rs.eco[1][0]];
  const a0=UNITS.find(u=>u.id==='can').pw;RB='war';S.rs.war[1][0]=5;tech22();o.can=[a0,UNITS.find(u=>u.id==='can').pw];
  S.fl.SAU=S.fl.SAU||{};S.fl.SAU.research=1;S.fl.SAU.embassy=1;RB='eco';doRes(2,0,0);o.dur=S.rcur&&S.rcur.total;o.base=rcost('eco',2,0);
