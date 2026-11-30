@@ -5781,7 +5781,7 @@ window.NX51=function(t){const u=t.replace(/[\u2066-\u2069]/g,'').trim();const nu
 }catch(e){console.log('nx51',e)}})();
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261201012123';
+window.BUILD50='20261201012500';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6099,6 +6099,8 @@ window.addEventListener('load',function(){
 
 
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
+
 
 
 
@@ -6717,6 +6719,14 @@ var RULES=[
 [/^(Embassy opened|Trade agreement signed|Non-aggression pact signed|Defensive alliance signed|Research contract signed) with (.+)\.$/,function(m){return ({'Embassy opened':'افتُتحت السفارة','Trade agreement signed':'تم توقيع اتفاقية تجارة','Non-aggression pact signed':'تم توقيع معاهدة عدم اعتداء','Defensive alliance signed':'تم توقيع تحالف دفاعي','Research contract signed':'تم توقيع عقد بحث'})[m[1]]+' مع '+nameAr(m[2])+'.'}],
 [/^Bonus: (.+)$/,function(m){var B={'Better relations and new options with this country.':'علاقات أفضل وخيارات جديدة مع هذا البلد.','Buy their goods at a 15% discount.':'اشترِ بضائعهم بخصم \u206615%\u2069.','Neither side will attack the other.':'لن يهاجم أي طرف الآخر.','Allies send troops if you are attacked. Relations with them rise.':'يرسل الحلفاء قوات إذا تعرضت للهجوم. وترتفع العلاقات معهم.','Adds 1% to every research branch.':'يضيف \u20661%\u2069 إلى كل فرع بحثي.'};return 'المكافأة: '+(B[m[1]]||m[1])}],
 [/^Your government earned (\d+) prestige this month for (.+)\.$/,function(m){var R={'mood above 60%':'مزاج الشعب فوق \u206660%\u2069','power covers demand':'الطاقة تغطي الطلب','a healthy treasury':'خزينة سليمة'};return 'حصلت حكومتك على \u2066'+m[1]+'\u2069 مكانة هذا الشهر بسبب: '+m[2].split(', ').map(function(x){return R[x]||x}).join('، ')+'.'}],
+[/^Cannot build: your country has no (.+) deposit\. Buy (.+) from other countries instead\.$/,function(m){var r=ru(m[1].toLowerCase());return 'لا يمكن البناء: لا توجد في بلدك رواسب '+r+'. اشترِ '+r+' من دول أخرى بدلًا من ذلك.'}],
+[/^You chose:$/,function(){return 'اخترت:'}],
+[/^\.? ?Income per day:$/,function(){return '. الدخل اليومي:'}],
+[/^Power: (\d+) made, (\d+) used\. Mood: (\d+)%\. Tax rate: (\d+)\.$/,function(m){return 'الطاقة: المنتَج \u2066'+m[1]+'\u2069، المستخدَم \u2066'+m[2]+'\u2069. المزاج: \u2066'+m[3]+'%\u2069. الضريبة: \u2066'+m[4]+'\u2069.'}],
+[/^Power: (\d+) made, (\d+) used$/,function(m){return 'الطاقة: المنتَج \u2066'+m[1]+'\u2069، المستخدَم \u2066'+m[2]+'\u2069'}],
+[/^\. Mood: (\d+)%\. Tax rate: (\d+)\.$/,function(m){return '. المزاج: \u2066'+m[1]+'%\u2069. الضريبة: \u2066'+m[2]+'\u2069.'}],
+[/^The power station is repaired\.$/,function(){return 'تم إصلاح محطة الطاقة.'}],
+[/^short$/,function(){return 'نقص'}],
 /* hand ui rules (lane1) */
 [/^(.+) (iron|food|oil)(?: \(have (.+)\))?$/,function(m){return sg(m[1])+' '+ru(m[2])+(m[3]?' (المتوفر '+sg(m[3])+')':'')}],
 [/^Occupied (\d+)%$/,function(m){return 'المحتل '+sg(m[1]+'%')}],
@@ -7524,6 +7534,7 @@ function tlabs(t){if(!/^Lab [12]/.test(t)||t.indexOf(' | ')<0)return null;
   if((m=/^Contracts: (\d+) \(-(\d+)% time\)$/.exec(p)))return 'العقود: '+m[1]+' (\u2212'+m[2]+'% من الوقت)';
   return p}).join(' | ')}
 function tu(s){var t=s.trim();if(!t)return null;
+ var sf=/^Sent force (\S+) vs defending force (\S+) \(each swings (\d+)% by luck\)$/.exec(t);if(sf)return s.replace(t,'القوة المرسلة \u2066'+sf[1]+'\u2069 مقابل القوة المدافعة \u2066'+sf[2]+'\u2069 (يتأرجح كل جانب \u2066'+sf[3]+'%\u2069 بالحظ)');
  if(/[\u0600-\u06ff]/.test(t)&&/Occupied \d+%/.test(t))return s.replace(/Occupied (\d+)%/g,function(_,n){return 'المحتل '+sg(n+'%')});
 
  if(t.charAt(0)==='\u2022'){var q=tu(t.slice(1).trim());return q?s.replace(t,'\u2022 '+q.trim()):null}var dl=/^(\d+) d left \S (\d+)%$/.exec(t);if(dl)return s.replace(t,'متبقي '+dl[1]+' يوم · '+dl[2]+'%');var r=ROLE[t]||EXTRA[t]||(G.AR4&&AR4.s&&AR4.s[t])||tseg(t)||thead(t)||tlabs(t)||ttpl(t);
@@ -7532,6 +7543,7 @@ function tu(s){var t=s.trim();if(!t)return null;
  if((!r||r===t)&&G.NX51)r=G.NX51(t)||r;
  if(!r&&t.length>30&&/[.!?] [A-Z]/.test(t)){var pr=t.split(/([.!?]) (?=[A-Z])/),ps=[];for(var pz=0;pz<pr.length;pz+=2)ps.push(pr[pz]+(pr[pz+1]||''));var outp=[],okp=true;for(var pi=0;pi<ps.length&&okp;pi++){var q2=tu(ps[pi]);if(q2)outp.push(q2.trim());else okp=false}if(okp&&outp.length>1)r=outp.join(' ')}
  if(!r&&!/[.!?:]$/.test(t)&&t.length>12){var qq=tu(t+'.');if(qq)r=qq.trim().replace(/\.$/,'')}
+ if(!r&&G.CAP51&&Object.prototype.hasOwnProperty.call(G.CAP51,t))r=G.CAP51[t];
  if(r&&/^Day [\d\u0660-\u0669]/.test(r))r=r.replace(/^Day /,'يوم ');
  if(r&&/[\u0600-\u06ff]/.test(r)&&/[A-Za-z]{4}/.test(r))r=cnames(r);
  if(r&&G.CAP51&&/ \u00b7 /.test(r)&&/[\u0600-\u06ff]/.test(r)){r=r.replace(/ \u00b7 ([A-Za-z' ]+)$/,function(x,c){return G.CAP51[c]?' \u00b7 '+G.CAP51[c]:x})}
