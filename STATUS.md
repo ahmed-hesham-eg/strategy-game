@@ -81,3 +81,6 @@ Stage 1.8 art: 6 generated images wired, TASKS.md, MISSING_ASSETS emptied
 
 ## 08:42 final-1-1
 1.1 relief tiles, 1.2 dry region grading, assets sync fix
+
+## 08:45 final-1-7a
+1.7 part: Arabic digits, font, bidi, coverage scan
