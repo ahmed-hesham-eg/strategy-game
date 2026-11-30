@@ -14,3 +14,4 @@
    openSheet('ISR',0)}catch(e){out.err.push('x '+e.message)}
   P3.report('P3T65',out)},4000)}
 })();
+if(/^#p3t66/.test(location.hash)){setTimeout(function(){const out={err:[]};try{const m={},d=[];Object.keys(CD).forEach(function(i){const n=LEAD26.leader(i).name,f=n.split(' ')[0];if(m[f])d.push(f+':'+m[f]+'/'+i);else m[f]=i});out.n=Object.keys(m).length;out.dups=d.length;if(d.length)out.err.push('dup first names '+d.slice(0,5));out.sample=['USA','EGY','DEU','ISR'].map(function(i){return LEAD26.leader(i).name}).join(', ');S.name='T';S.pick=false;beginGame('EGY');closeModal();openSheet('ISR',0)}catch(e){out.err.push('x '+e.message)}P3.report('P3T66',out)},4000)}
