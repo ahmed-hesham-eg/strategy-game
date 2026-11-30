@@ -78,3 +78,6 @@ Stage 1.8 art: 6 generated images wired, TASKS.md, MISSING_ASSETS emptied
 
 ## 08:38 final-1-3
 1.3 relations tint
+
+## 08:42 final-1-1
+1.1 relief tiles, 1.2 dry region grading, assets sync fix

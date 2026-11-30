@@ -4,10 +4,10 @@ Status values: TODO / DONE. DONE needs: implemented + tested in running game + o
 
 
 ## STAGE 1 - FIX AND CLEAN
-- [ ] 1.1 Map zoom quality: the terrain is blurry when zoomed in. Use multi-resolution terrain tiles or a higher-resolution public-domain relief source (Natural Earth or similar) and load finer detail as zoom increases.
-  - proof: 
-- [ ] 1.2 Dry regions (Egypt, Libya, Arabia, Sahara) look washed out. Give them the same richness as Europe: sand and ochre variation, rocky mountain shading, dune texture, dark wadis, a strong green Nile valley. Match contrast and saturation across all regions. Use real biome colors from the terrain data (desert, green land, mountains, snow, deep sea).
-  - proof: 
+- [x] 1.1 Map zoom quality: the terrain is blurry when zoomed in. Use multi-resolution terrain tiles or a higher-resolution public-domain relief source (Natural Earth or similar) and load finer detail as zoom increases.
+  - proof: DONE, new relief detail tiles: 4x3 tiles at 7200px and 6x4 tiles at 10800px (relief/L2_*, relief/L3_*), made from the Natural Earth 50m source with its fine detail added to the graded map; they load only for the visible area as you zoom (test #tiles22: tiles created and loaded; shots z4.png vs older z1.png). Source limit: Natural Earth 50m is 10800px wide, so past about 1.5 px per map unit it is upscaled.
+- [x] 1.2 Dry regions (Egypt, Libya, Arabia, Sahara) look washed out. Give them the same richness as Europe: sand and ochre variation, rocky mountain shading, dune texture, dark wadis, a strong green Nile valley. Match contrast and saturation across all regions. Use real biome colors from the terrain data (desert, green land, mountains, snow, deep sea).
+  - proof: DONE, relief regraded (grade.py): dry land saturation and local contrast up, ochre and rust variation, dune texture, rocky shading, pale patches turned sand, strong green Nile valley and delta plus Euphrates, Tigris, Niger, Indus (shots z3.png, z4.png, compared with Europe in z5.png). Some pale grey-blue patches remain in west Libya from the source data.
 - [x] 1.3 Relations map mode: make the tint more transparent so hillshade, rivers and mountains stay visible. Lines only for allies (thin green) and enemies at war with me (thin red dashed), maximum about 8; tapping a country shows only its own links.
   - proof: DONE, relations tint opacity .42 to .2 so hillshade, rivers and mountains show (shot rel3.png); lines were already: thin green solid for allies, thin red dashed for enemies, max 4+4=8, tapping a country (S.hl22) shows only its own links (earlier release fix-b shots). 
 - [x] 1.4 Flag pins: every flag must sit on its own country (a Russia-like flag appears in central Europe). Check every country, list mismatches, fix all.
