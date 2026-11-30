@@ -102,3 +102,6 @@ Stage 1.8 art: 6 generated images wired, TASKS.md, MISSING_ASSETS emptied
 
 ## 09:06 final-1-14
 1.14 menu: all 8 entries work, save/load round trip, new game asks first, autosave timer + on hide
+
+## 09:08 final-1-8a
+1.8 sweep: victory banner and mission pictures wired, three missing building pictures listed as BLOCKED-ART
