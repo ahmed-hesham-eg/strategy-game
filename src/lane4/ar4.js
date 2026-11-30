@@ -69,6 +69,8 @@ function ru(x){x=String(x).trim();if(x==='coins')return 'عملة';var R={concre
 function mx(x){x=String(x).replace(/[\u2066-\u2069]/g,'');if(/^[\d.,%\-+ kKM]+$/.test(x))return x;var q=nm(x);if(q===x&&/[A-Za-z]/.test(x)){var t2=tu(x);if(t2)return t2.trim()}return q}
 var RULES=[
 /* hand ui rules (lane1) */
+[/^Their army (?:vs|مقابل) yours:$/,function(){return 'جيشهم مقابل جيشك:'}],
+
 [/^Overwrite slot (\d+) \(Day (\d+), (.+)\)\?$/,function(m){return 'هل تستبدل الخانة '+m[1]+' (اليوم '+m[2]+'، '+nameAr(m[3])+')؟'}],
 [/^Slot (\d+) holds (.+), day (\d+)\. Overwrite it with (.+), day (\d+)\?$/,function(m){return 'تحتوي الخانة '+m[1]+' على '+nameAr(m[2])+'، اليوم '+m[3]+'. هل تستبدلها بـ '+nameAr(m[4])+'، اليوم '+m[5]+'؟'}],
 [/^Overwrite$/,function(){return 'استبدال'}],
