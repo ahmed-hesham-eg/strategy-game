@@ -136,7 +136,7 @@ const _on3=openNation;openNation=function(tab){if(tab!=='vice')return _on3(tab);
   }else h+='<p class="pt">A deputy follows your standing orders: keep power spare, keep food coming, repair damage, and keep stock of key goods. He spends only from his weekly budget, never declares war or sanctions, and you can undo his purchases within a day.</p>';
   fshow('nation',dlg(h+'</div>',{cls:'natdlg',w:'min(700px,calc(100% - 16px))'}),{group:'quest',tab:1,re:()=>openNation('vice')})};
 /* ---- conquest map mode ---- */
-function knows(i){return i===MY||(fl(i)&&fl(i).spied)||ex().spy>=2}
+function knows(i){return i===MY||(fl(i)&&fl(i).spied!=null)||ex().spy>=2}
 function cmColor(i){if(i===MY)return'#3a8bff';const c=CD[i];if(!knows(i))return'#8a8e96';const r=c.army/(armyPower()+1);return r<.5?'#2f9e44':r<.9?'#9acb52':r<1.3?'#e8c93a':r<2?'#f08a2a':'#d03626'}
 function cmIcons(l,x,y){const c=CD[l.iso];if(!c||l.iso===MY)return'';const L=(c.dep||[]).filter(r=>ICONS[r]).slice(0,4);if(!L.length)return'';let o='<g pointer-events="none" transform="translate('+(x-L.length*7).toFixed(1)+' '+y.toFixed(1)+')">';L.forEach((r,i)=>{o+='<circle cx="'+(i*14+7)+'" cy="6" r="6.500" fill="#fff8e0" stroke="#4a3a1a" stroke-width="1"/><svg x="'+(i*14+2)+'" y="1" width="10" height="10" viewBox="0 0 32 32">'+ICONS[r]+'</svg>'});return o+'</g>'}
 function cmInfo(i){const c=CD[i],kn=knows(i),r=c.army/(armyPower()+1);let st=!kn?'Send spies or raise your spy network to level 2 to see it.':(r<.5?'Much weaker than you':r<.9?'Weaker than you':r<1.3?'About equal':r<2?'Stronger than you':'Far stronger than you');

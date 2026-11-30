@@ -13,14 +13,16 @@ function waits27(){
     if(!(S.q||[]).length)w.push({t:'Nothing is being built',s:'Open Build',go:'openBuild()'});
   }catch(e){}
   return w.slice(0,3)}
-function ago27(ms){const m=Math.round(ms/60000);if(m<2)return 'a moment';if(m<60)return m+' minutes';const h=Math.round(m/60);if(h<48)return h+' hour'+(h>1?'s':'');return Math.round(h/24)+' days'}
+function arp27(n,a,b,c,d){return n===1?a:n===2?b:(n>=3&&n<=10)?c:d}
+function isar27(){try{return window.PREF22&&PREF22.lang==='ar'}catch(e){return false}}
+function ago27(ms){const m=Math.round(ms/60000);if(isar27()){if(m<2)return 'لحظة';if(m<60)return arp27(m,'دقيقة','دقيقتان','%d دقائق','%d دقيقة').replace('%d',m);const h=Math.round(m/60);if(h<48)return arp27(h,'ساعة','ساعتان','%d ساعات','%d ساعة').replace('%d',h);const d=Math.round(h/24);return arp27(d,'يوم','يومان','%d أيام','%d يومًا').replace('%d',d)}if(m<2)return 'a moment';if(m<60)return m+' minutes';const h=Math.round(m/60);if(h<48)return h+' hour'+(h>1?'s':'');return Math.round(h/24)+' days'}
 function showAway27(){
   try{
     const a=S.away27,now=snap27();if(!a||!now||S.pick||evOpen())return 0;
     const w=waits27();const dd=now.day-(a.d0!=null?a.d0:now.day);
     const dc=Math.round(a.coins-a.c0),dp=Math.round(a.pop-a.p0);if(!w.length&&dd<=0&&!dc&&!dp)return 0;
-    let h='<div class="bn"><span>While you were away</span></div><div class="mpad" style="padding:8px 12px"><div class="pt" style="font-size:13px">You were away for <b>'+ago27(now.at-a.at)+'</b>. Your country waited for you, on day '+now.day+'.</div>';
-    if(a.c0!=null&&(dd>0||dc||dp)){const parts=[];if(dc)parts.push('treasury '+(dc>0?'up ':'down ')+fmt(Math.abs(dc))+' '+ic('coin',14));if(dp)parts.push('population '+(dp>0?'up ':'down ')+fmt(Math.abs(dp))+' people');h+='<div class="pt" style="font-size:12px;margin-top:3px">Last session: '+(dd>0?dd+' days played'+(parts.length?'. ':'.'):'')+parts.join(', ')+(parts.length?'.':'')+'</div>'}
+    let h='<div class="bn"><span>While you were away</span></div><div class="mpad" style="padding:8px 12px"><div class="pt" style="font-size:13px">'+(isar27()?'غبت لمدة <b>'+ago27(now.at-a.at)+'</b>. بلدك كان بانتظارك، في اليوم '+now.day+'.':'You were away for <b>'+ago27(now.at-a.at)+'</b>. Your country waited for you, on day '+now.day+'.')+'</div>';
+    if(a.c0!=null&&(dd>0||dc||dp)){const parts=[];if(dc)parts.push('treasury '+(dc>0?'up ':'down ')+fmt(Math.abs(dc))+' '+ic('coin',14));if(dp)parts.push('population '+(dp>0?'up ':'down ')+fmt(Math.abs(dp))+' people');if(isar27()){const pa=[];if(dc)pa.push('الخزينة '+(dc>0?'ارتفعت ':'انخفضت ')+fmt(Math.abs(dc))+' '+ic('coin',14));if(dp)pa.push('عدد السكان '+(dp>0?'ارتفع ':'انخفض ')+fmt(Math.abs(dp))+' نسمة');h+='<div class="pt" style="font-size:12px;margin-top:3px">الجلسة الأخيرة: '+(dd>0?'لُعب '+dd+' '+arp27(dd,'يوم','يومان','أيام','يومًا')+(pa.length?'. ':'.'):'')+pa.join('، ')+(pa.length?'.':'')+'</div>'}else h+='<div class="pt" style="font-size:12px;margin-top:3px">Last session: '+(dd>0?dd+' days played'+(parts.length?'. ':'.'):'')+parts.join(', ')+(parts.length?'.':'')+'</div>'}
     h+='<div style="margin-top:6px;font-size:12px;font-weight:700">'+(w.length?'Waiting for you:':'Nothing urgent. All is calm.')+'</div>';
     w.forEach(function(x){h+='<div class="btn gold aw27" style="margin:4px 0;text-align:left;font-size:12px" onclick="closeModal();'+x.go+'">'+x.t+' <span style="opacity:.8">&middot; '+x.s+'</span></div>'});
     h+='</div><div class="mfoot"><div class="btn green" onclick="closeModal()">Continue</div></div>';

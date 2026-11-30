@@ -64,7 +64,10 @@ function l4name(full){
  var ws=full.split(' ');
  for(var i=0;i<ws.length;i++)if(!L4WORDS[ws[i]])return null;
  return ws.map(l4trw).join(' ')}
+var _cnre=null;function cnames(s){try{if(!_cnre){var N=names(),ks=Object.keys(N).filter(function(k){return k.length>3&&/^[a-z .'-]+$/.test(k)}).sort(function(a,b){return b.length-a.length});_cnre=[new RegExp('\\b('+ks.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('|')+')\\b','gi'),N]}return s.replace(_cnre[0],function(x){return _cnre[1][x.toLowerCase()]||x})}catch(e){return s}}
 var RULES=[
+[/^Day (\d+): ([\s\S]+)$/,function(m){var r=m[2],q=tu(r);if(q)r=q.trim();else r=cnames(r);return 'يوم '+m[1]+': '+r}],
+[/^(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)$/,function(m){var MA={Jan:'يناير',Feb:'فبراير',Mar:'مارس',Apr:'أبريل',May:'مايو',Jun:'يونيو',Jul:'يوليو',Aug:'أغسطس',Sep:'سبتمبر',Oct:'أكتوبر',Nov:'نوفمبر',Dec:'ديسمبر'};return m[1]+' '+MA[m[2]]}],
  [/^UN vote on (.+): Vetoed by (.+)\. (.+) protects its partner\.$/,function(m){return 'تصويت الأمم المتحدة بشأن '+nameAr(m[1])+': نقض '+nameAr(m[2])+'. '+nameAr(m[3])+' تحمي شريكها.'}],
  [/^(.+) is massing troops near (.+)\.$/,function(m){return nameAr(m[1])+' تحشد قواتها قرب '+nameAr(m[2])+'.'}],
  [/^(.+?)'s economy is (booming|shrinking): (trade deals|high oil prices|strong local demand|sanctions and boycotts)\.$/,function(m){var R={'trade deals':'صفقات التجارة','high oil prices':'ارتفاع أسعار النفط','strong local demand':'طلب محلي قوي','sanctions and boycotts':'العقوبات والمقاطعات'};return 'اقتصاد '+nameAr(m[1])+' '+(m[2]==='booming'?'ينتعش':'يتراجع')+': '+R[m[3]]+'.'}],
@@ -264,6 +267,7 @@ function tu(s){var t=s.trim();if(!t)return null;
  if(t.charAt(0)==='\u2022'){var q=tu(t.slice(1).trim());return q?s.replace(t,'\u2022 '+q.trim()):null}var dl=/^(\d+) d left \S (\d+)%$/.exec(t);if(dl)return s.replace(t,'متبقي '+dl[1]+' يوم · '+dl[2]+'%');var r=ROLE[t]||EXTRA[t]||(G.AR4&&AR4.s&&AR4.s[t])||tseg(t)||thead(t)||tlabs(t)||ttpl(t);
  if(!r){var RA=RULES.concat(SEG);for(var i=0;i<RA.length;i++){var m=RA[i][0].exec(t);if(m){var q=RA[i][1](m);if(q){r=q;break}}}}
  if(!r&&/[\d\u0660-\u0669\u06f0-\u06f9]{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) [\d\u0660-\u0669]{4}/.test(t)){var MA={Jan:'يناير',Feb:'فبراير',Mar:'مارس',Apr:'أبريل',May:'مايو',Jun:'يونيو',Jul:'يوليو',Aug:'أغسطس',Sep:'سبتمبر',Oct:'أكتوبر',Nov:'نوفمبر',Dec:'ديسمبر'};r=t.replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/,function(x){return MA[x]});var pi=r.indexOf(' \u00b7 ');if(pi>0){var pq=tu(r.slice(0,pi));if(pq)r=pq.trim()+r.slice(pi)}}
+ if(r&&/[\u0600-\u06ff]/.test(r)&&/[A-Za-z]{4}/.test(r))r=cnames(r);
  return r?s.replace(t,r):null}
 var uo=new WeakMap(),uobs=null;
 function uwalk(n){var w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT),x,L=[];while((x=w.nextNode()))L.push(x);
