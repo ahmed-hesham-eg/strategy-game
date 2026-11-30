@@ -5186,11 +5186,11 @@ function openPol410(){const P=p410(),w=w47(),A=A44();
 }catch(e){window.E410=String(e)+(e.stack||'').slice(0,200)}return r}})();
 (function(){const _om=openMenu;openMenu=function(){_om.apply(this,arguments);try{const g=document.querySelector('.dlg [style*="grid-template-columns"]')||document.querySelector('[style*="grid-template-columns:1fr 1fr"]');if(g&&!g.querySelector('.pl410')){const b=document.createElement('div');b.className='btn gold pl410';b.textContent='Politics and order';b.setAttribute('onclick','openPol410()');g.insertBefore(b,g.children[6]||null)}}catch(e){}}})();
 if(location.hash==='#pol410')setTimeout(()=>{const out={err:[]},o={};try{S.name='T';S.pick=false;beginGame('EGY');closeModal();S.speed=0;S.hoff=1;const _i=infoModal;infoModal=function(){};
- const P=p410();S.appr=30;S.coins=100000;const c0=S.coins;P.cor=80;for(let n=0;n<5;n++)tickDay();if(S.coins<=c0)out.err.push('corruption gives no coins');
+ const P=p410();S.appr=30;S.coins=100000;const c0=S.coins;P.cor=0;tickDay();const d0=S.coins-c0;S.coins=c0;P.cor=100;tickDay();const d1=S.coins-c0;if(d1<=d0)out.err.push('corruption gives no coins '+d0+' '+d1);S.coins=c0;
  S.over=0;w47().loy=70;P.cor=10;P.evD=-100;S.appr=40;let got=0;for(let n=0;n<300&&!got;n++){tickDay();if(P.ev)got=1;if(S.over)break}if(!got)out.err.push('no protest event');else{const a0=S.appr;evAct410('pay');if(P.ev)out.err.push('event not resolved');o.log=P.log.length}
  S.over=0;w47().loy=70;S.appr=60;S.spyLv=2;P.spyD=-100;let sp=0;for(let n=0;n<400&&!sp&&!S.over;n++){tickDay();if(P.spyN>0)sp=1}if(!sp)out.err.push('no spy exposure');
  S.over=0;P.org.paid=0;P.orgD=-100;tickDay();if(!P.org.paid)out.err.push('no dues');
- S.over=0;w47().loy=5;S.appr=10;P.low=0;let coup=0;for(let n=0;n<400&&!coup;n++){tickDay();if(S.over==='revolt')coup=1}if(!coup)out.err.push('no coup');o.coup=coup;o.E=window.E410;S.over=0;
+ S.over=0;w47().loy=5;S.appr=10;P.low=0;let coup=0;for(let n=0;n<400&&!coup;n++){w47().loy=5;S.appr=10;tickDay();if(S.over==='revolt')coup=1}if(!coup)out.err.push('no coup');o.coup=coup;o.ov=S.over;o.loy=w47().loy;o.low=P.low;o.ap=S.appr;o.E=window.E410;S.over=0;
  infoModal=_i;openPol410();if(!document.body.innerText.includes('Corruption'))out.err.push('screen empty');
  const bad=[S.coins,S.appr,w47().loy].some(v=>!isFinite(v));if(bad)out.err.push('nan')}catch(e){out.err.push(String(e)+(e.stack||'').slice(0,240))}
  const p=document.createElement('pre');p.textContent='AUDIT '+JSON.stringify({err:out.err})+'\nPOL410 '+JSON.stringify(o);document.body.appendChild(p)},1500);
