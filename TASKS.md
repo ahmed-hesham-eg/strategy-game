@@ -229,3 +229,4 @@ QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unv
 - FIX53h: war-confirm title uses Arabic alias (البوسنة والهرسك؟), attack Need label, battle mail force line + loss basis unified. Proof tests/war53.py, tests/loss53.py, shots war53.png pick53c.png mail53.png
 
 QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unverified after 100s and 113s timeouts.
+- FIX53i: own-country rename input prefills localized name (كرواتيا) until custom rename; custom shown as-is; unchanged save is no-op. Proof tests/ren53.py, ren53.png
