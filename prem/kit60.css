@@ -422,3 +422,5 @@ body.dlgopen28 #pz33{display:none}
 }
 /* fix45: locked build cards: the chip can grow to two lines instead of spilling over the art */
 .bchip{height:auto!important;min-height:19px;line-height:1.1!important;padding:2px 3px!important;box-sizing:border-box}
+/* fix46: the "Paused while open" pill is hidden on the attack screen so it never covers the cost footer or a unit card */
+body:has(.atk) #pz50,body:has(.atk) #pz33{display:none!important}
