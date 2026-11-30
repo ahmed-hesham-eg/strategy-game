@@ -8,7 +8,7 @@ function cb47(i){if(war47of(i)||wars11(MY).some(x=>x.a===i||x.b===i))return'You 
  if((W().r||[]).some(x=>x.kind==='embargo'&&x.a===i&&x.b===MY))return'They put sanctions on you.';
  if((S.rel[i]!==undefined?S.rel[i]:50)<=12)return'Relations are broken (12 or less).';
  const foe=[...allies11(MY)].find(a=>a!==MY&&wars11(a).some(x=>x.a===i||x.b===i));if(foe)return'They are at war with your ally '+CD[foe].name+'.';return null}
-function newWar47(i,role,why){const w=w47();let r=war47of(i);if(r)return r;const eb=allies44(i).filter(a=>a!==MY&&CD[a]&&!S.cap[a]);
+function newWar47(i,role,why){const w=w47();let r=war47of(i);if(r)return r;try{const em=ACTS.find(x=>x.k==='embassy'),lost=S.q.filter(x=>x.t==='act'&&x.k==='embassy'&&x.iso===i&&!x.off);if(lost.length&&em){const rf=(actCost(em,CD[i]).coins||0)*lost.length;S.q=S.q.filter(x=>lost.indexOf(x)<0);S.coins+=rf;toast('Embassy plan cancelled by war, '+fmt(rf)+' coins refunded');updHUD()}}catch(e){}const eb=allies44(i).filter(a=>a!==MY&&CD[a]&&!S.cap[a]);
  r={e:i,role,d0:S.day,front:0,occ:0,why:why||'',al:[...allies11(MY)].filter(a=>a!==MY&&CD[a]&&!S.cap[a]&&a!==i).slice(0,4),eb:eb.slice(0,5),last:S.day};w.wars.push(r);const W_=W();if(wrel(W_,MY,i,'war')<0)W_.r.push({a:role==='att'?MY:i,b:role==='att'?i:MY,kind:'war',since:S.day,left:9999,why:why||''});return r}
 function end47(i,how){const w=w47(),k=w.wars.findIndex(x=>x.e===i);if(k<0)return;w.wars.splice(k,1);const W_=W();for(let n=W_.r.length-1;n>=0;n--){const x=W_.r[n];if(x.kind==='war'&&((x.a===MY&&x.b===i)||(x.b===MY&&x.a===i)))W_.r.splice(n,1)}w.exh=Math.max(0,w.exh-18);w.hist++;S._wd=S._wd||{};S._wd[i]=S.day;wnews('War with '+CD[i].name+' ended: '+how+'.')}
 /* ---- attack flow: reasons, penalties, supply, mobilization ---- */
