@@ -80,7 +80,7 @@ var RULES=[
 [/^(.+) is not ready\. Improve relations and ask again\.$/,function(m){return nm(m[1])+' غير مستعدة. حسّن العلاقات واطلب مجددًا.'}],
 [/^(.+?)(?:'s| Is\.'s|'s) economy is (booming|shrinking): (.+?)\.?$/,function(m){var w={'trade deals':'صفقات تجارية','at war':'في حالة حرب'}[m[3]]||(tu(m[3])||m[3]).trim();return 'اقتصاد '+nm(m[1])+' '+(m[2]==='booming'?'مزدهر':'يتقلص')+': '+w}],
 [/^Paused while open$/,function(){return 'متوقفة أثناء الفتح'}],[/^Paused$/,function(){return 'متوقفة'}],
-[/^(.+), day (\d+)(?: \((.+)\))?$/,function(m){var n=nm(m[1]);if(n===m[1]&&/^[A-Za-z]/.test(n)&&!/^[A-Z]/.test(n))return null;return n+'، يوم \u2066'+m[2]+'\u2069'+(m[3]?' ('+m[3]+')':'')}],
+[/^(.+), day (\d+)(?: \((.+)\))?$/,function(m){var n=nm(m[1]);if(n===m[1]&&/^[A-Za-z]/.test(n)&&!/^[A-Z]/.test(n))return null;return nameAr(m[1])+'، اليوم \u2066'+m[2]+'\u2069'+(m[3]?' ('+m[3].replace(/autosave/,'حفظ تلقائي').replace(/manual slot (\d+)/,'حفظ يدوي في الخانة $1')+')':'')}],
 [/^Build in (.+) \(rel (\d+)%\)$/,function(m){return 'ابنِ في '+nm(m[1])+' (العلاقات \u2066'+m[2]+'%\u2069)'}],
 [/^Build \((\S+)\)$/,function(m){return 'ابنِ (\u2066'+m[1]+'\u2069)'}],
 [/^Hostile$/,function(){return 'عدائية'}],[/^Gifts$/,function(){return 'الهدايا'}],
