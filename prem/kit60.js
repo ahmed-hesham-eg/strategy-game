@@ -164,3 +164,5 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
 }catch(e){}})();
 /* fix19: the scroll pill never sits under a dialog footer */
 (function(){try{setInterval(function(){document.querySelectorAll('.sh50').forEach(function(c){var x=c.getBoundingClientRect();if(!x.width)return;var f=null;document.querySelectorAll('.dlg .mfoot').forEach(function(e){var r=e.getBoundingClientRect();if(r.width&&Math.abs(r.left-x.left)<40&&Math.abs(r.right-x.right)<40)f=e});if(!f)return;var fr=f.getBoundingClientRect();var over=Math.round(x.bottom-(fr.top-2));c.style.transform=over>0?'translateY(-'+over+'px)':''})},300)}catch(e){}})();
+/* fix20: a scrolling pane leaves room for its scroll pill so the pill never covers the last lines */
+(function(){try{setInterval(function(){document.querySelectorAll('.dlg .sbody,.dlg .mbody,.dlg .mrows,.dlg .ucols,.dlg .agrid').forEach(function(p){var o=getComputedStyle(p).overflowY;if(o!=='auto'&&o!=='scroll')return;if(p.scrollHeight<=p.clientHeight+4)return;if(p.dataset.pad20)return;p.dataset.pad20=1;p.style.paddingBottom='38px'})},600)}catch(e){}})();
