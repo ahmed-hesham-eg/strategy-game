@@ -1622,7 +1622,7 @@ function extraTick(){const X=ex(),d=S.day;if(S.over)return;
   if(!X.un&&d>=X.unNext){const hs=Object.values(CD).filter(c=>c.iso!==MY&&!S.cap[c.iso]&&c.army>1e6&&S.rel[c.iso]<35);const t=hs.length?hs[Math.floor(Math.random()*hs.length)]:null;if(t){X.un={iso:t.iso,t:'Sanctions on '+t.name+' for aggression'};popup('UN Security Council','<p class="pt">A vote is open: <b>'+X.un.t+'</b>. Decide in State affairs.</p>')}X.unNext=d+90}
   if(S.cap&&Object.keys(S.cap).length>(X.caps||0)){X.caps=Object.keys(S.cap).length;if(Math.random()<.6){X.sanc=40;popup('UN sanctions','<p class="pt">The world condemns your conquest. Trade costs rise 25% and income falls 15% for 40 days.</p>')}}
   // elections
-  if(d>=X.nextElec){X.elecs++;X.nextElec=d+120;const sc=S.appr+X.camp;X.camp=0;if(sc>=50){X.wins++;S.appr=Math.min(100,S.appr+4);popup('Election won','<p class="pt">You won with a score of '+Math.round(sc)+'. Opposition: '+Math.max(5,100-Math.round(sc))+'% of seats.</p>')}else{Object.keys(S.min).forEach(k=>S.min[k]=Math.max(0,S.min[k]-1));S.appr=45;popup('Election lost','<p class="pt">Your coalition fell. Every ministry loses one level and approval resets to 45. Rebuild trust.</p>')}}
+  if(d>=X.nextElec){X.elecs++;X.nextElec=d+120;const sc=S.appr+X.camp;X.camp=0;if(sc>=50){X.wins++;S.appr=Math.min(100,S.appr+4);S.opp=Math.max(5,100-Math.round(sc));popup('Election won','<p class="pt">You won with a score of '+Math.round(sc)+'. Opposition: '+Math.max(5,100-Math.round(sc))+'% of seats.</p>')}else{Object.keys(S.min).forEach(k=>S.min[k]=Math.max(0,S.min[k]-1));S.appr=45;popup('Election lost','<p class="pt">Your coalition fell. Every ministry loses one level and approval resets to 45. Rebuild trust.</p>')}}
   }
 /* ---- econ modal extras and HUD button ---- */
 const _em0=econModal;econModal=function(){_em0();const X=ex();const el=document.querySelector('#f2 .sbody');if(el){const add='<div class="sub">Macro</div>'+nrow('Inflation',X.infl.toFixed(1)+'%')+nrow('Debt',fmt(X.debt))+nrow('Refugees',fmt(X.ref*1000))+(X.pan&&X.pan.left>0?nrow('Pandemic','labor -'+Math.round(X.pan.sev*100)+'%','#c0392b'):'')+(X.dis&&X.dis.left>0?nrow('Disaster',X.dis.n,'#c0392b'):'')+(X.sanc>0?nrow('UN sanctions',X.sanc+' d.','#c0392b'):'');el.insertAdjacentHTML('beforeend',add)}};
@@ -5708,8 +5708,11 @@ for(const p of pts){const els=document.elementsFromPoint(p[0],p[1]);if(els[0]&&e
 (function(){try{const _bg7=beginGame;beginGame=function(){const r=_bg7.apply(this,arguments);const up=function(){try{if(window.innerHeight>window.innerWidth*1.2&&typeof MY!=='undefined'&&CD[MY]&&CD[MY].m&&!S.pick&&document.querySelector('.dlg,.mdl')){const m=CD[MY].m;V.y=MH*.2-m.cy*V.k;clampV();drawMap()}}catch(e){}};[100,700,1500].forEach(function(t){setTimeout(up,t)});return r}}catch(e){}})();
 /* fix50: Next chip wraps to two lines on portrait instead of ellipsis */
 (function(){const s=document.createElement('style');s.textContent='@media (max-width:600px) and (orientation:portrait){#next23{width:max-content;max-width:74vw;height:auto;min-height:21px;padding:3px 9px 3px 5px;white-space:normal;border-radius:12px}#next23 span{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2;display:block}}';document.head.appendChild(s)})();
+/* fix50: every war end leaves an inbox mail (cause + consequence) and a result line in the war room */
+(function(){try{const _e=end47;end47=function(i,how){const had=w47().wars.some(x=>x.e===i);_e.apply(this,arguments);if(!had)return;try{const h=String(how),n=CD[i].name;S.lastWarEnd={iso:i,d:S.day,how:h};if(!/^you lost|^they asked/.test(h)){const why=/faded/.test(h)?'There was no fighting for 70 days, so the war faded out. No treaty was signed.':/truce|ceasefire/.test(h)?'A ceasefire was agreed.':'Terms: '+h+'.';inbox10({cat:'military',title:'The war with '+n+' is over',from:'General staff',iso:i,body:'<p class="pt" style="font-size:12px">'+why+' Trade and diplomacy with '+n+' are open again, and war exhaustion will fade.</p>'})}}catch(e){}};
+if(typeof openWar18==='function'){const _o=openWar18;openWar18=function(){_o.apply(this,arguments);try{const L=S.lastWarEnd;if(!L)return;const el=[...document.querySelectorAll('.sub')].find(x=>x.textContent==='Last battle');if(el)el.insertAdjacentHTML('beforebegin','<div class="sub">Last war</div><div class="rfl"><span style="flex:1">'+CD[L.iso].name+' (day '+L.d+')</span><b style="color:#2a2418;text-align:right">'+String(L.how).replace(/^./,function(c){return c.toUpperCase()})+'</b></div>')}catch(e){}}}}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130220548';
+window.BUILD50='20261130220729';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6731,6 +6734,7 @@ G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0
 })();
 
 </script><!--L4-END-->
+
 
 
 
