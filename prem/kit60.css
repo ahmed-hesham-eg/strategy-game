@@ -432,3 +432,12 @@ body:has(.atk) #pz50,body:has(.atk) #pz33{display:none!important}
 .rfl[style*="opacity:0.55"]>span:first-child>span:last-of-type{opacity:.85!important}
 .rfl[style*="opacity:0.55"] .btn{opacity:.8;filter:saturate(.7) brightness(.95)}
 .law47fx{display:block;font-size:11px;font-weight:700;color:#7a2a10;margin-top:1px}
+/* fix48: achievements list: unearned rows are full-contrast dark text, earned rows are highlighted green with a gold edge */
+.rfl[style*="opacity:0.6"]{opacity:1!important}
+.rfl[style*="opacity:0.6"] b{color:#3b2a10}
+.rfl[style*="opacity:0.6"]>span:first-child>span{color:#4a3618;opacity:1!important}
+.rfl[style*="opacity:0.6"]>b[style*="#555"]{color:#7a3f10!important;font-weight:700}
+.rfl:has(>b[style*="17701f"]){background:linear-gradient(90deg,#9ccf7c66,#9ccf7c22)!important;box-shadow:inset 4px 0 0 #c9a24a}
+.rfl:has(>b[style*="17701f"])>span:first-child>b::before{content:"\2713  ";color:#17701f}
+.rfl:has(>b[style*="17701f"])>span:first-child>span{color:#3b2a10;opacity:1!important}
+.mdl .sbody>.sub{color:#3b2a10}
