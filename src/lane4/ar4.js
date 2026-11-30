@@ -66,6 +66,9 @@ function l4name(full){
  return ws.map(l4trw).join(' ')}
 var _cnre=null;function cnames(s){try{if(!_cnre){var N=names(),ks=Object.keys(N).filter(function(k){return k.length>3&&/^[a-z .'-]+$/.test(k)}).sort(function(a,b){return b.length-a.length});_cnre=[new RegExp('\\b('+ks.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('|')+')\\b','gi'),N]}return s.replace(_cnre[0],function(x){return _cnre[1][x.toLowerCase()]||x})}catch(e){return s}}
 var RULES=[
+[/^Relations must be at least (\d+) \(now (\d+)\)\. Open the Gifts tab on this sheet for Send Gift or Improve Relations, or do a Send Troops visit\.$/,function(m){return 'يجب أن تبلغ العلاقات '+m[1]+' على الأقل (الآن '+m[2]+'). افتح تبويب الهدايا في هذه الصفحة لإرسال هدية أو تحسين العلاقات، أو أرسل قوات في زيارة.'}],
+[/^Break Non-Aggression Pact$/,function(){return 'إنهاء معاهدة عدم الاعتداء'}],
+[/^(.+): (final warning|warning), (\d+) days?$/,function(m){return nm(m[1])+': '+(m[2]==='warning'?'تحذير':'تحذير أخير')+'، '+m[3]+' '+(+m[3]===1?'يوم':+m[3]===2?'يومان':+m[3]<=10?'أيام':'يومًا')}],
 [/^Day (\d+): ([\s\S]+)$/,function(m){var r=m[2],q=tu(r);if(q)r=q.trim();else r=cnames(r);return 'يوم '+m[1]+': '+r}],
 [/^(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)$/,function(m){var MA={Jan:'يناير',Feb:'فبراير',Mar:'مارس',Apr:'أبريل',May:'مايو',Jun:'يونيو',Jul:'يوليو',Aug:'أغسطس',Sep:'سبتمبر',Oct:'أكتوبر',Nov:'نوفمبر',Dec:'ديسمبر'};return m[1]+' '+MA[m[2]]}],
  [/^UN vote on (.+): Vetoed by (.+)\. (.+) protects its partner\.$/,function(m){return 'تصويت الأمم المتحدة بشأن '+nameAr(m[1])+': نقض '+nameAr(m[2])+'. '+nameAr(m[3])+' تحمي شريكها.'}],
