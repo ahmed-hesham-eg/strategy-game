@@ -8,8 +8,8 @@ Status values: TODO / DONE. DONE needs: implemented + tested in running game + o
   - proof: 
 - [ ] 1.2 Dry regions (Egypt, Libya, Arabia, Sahara) look washed out. Give them the same richness as Europe: sand and ochre variation, rocky mountain shading, dune texture, dark wadis, a strong green Nile valley. Match contrast and saturation across all regions. Use real biome colors from the terrain data (desert, green land, mountains, snow, deep sea).
   - proof: 
-- [ ] 1.3 Relations map mode: make the tint more transparent so hillshade, rivers and mountains stay visible. Lines only for allies (thin green) and enemies at war with me (thin red dashed), maximum about 8; tapping a country shows only its own links.
-  - proof: 
+- [x] 1.3 Relations map mode: make the tint more transparent so hillshade, rivers and mountains stay visible. Lines only for allies (thin green) and enemies at war with me (thin red dashed), maximum about 8; tapping a country shows only its own links.
+  - proof: DONE, relations tint opacity .42 to .2 so hillshade, rivers and mountains show (shot rel3.png); lines were already: thin green solid for allies, thin red dashed for enemies, max 4+4=8, tapping a country (S.hl22) shows only its own links (earlier release fix-b shots). 
 - [x] 1.4 Flag pins: every flag must sit on its own country (a Russia-like flag appears in central Europe). Check every country, list mismatches, fix all.
   - proof: DONE, test hash #pins22 checks all 240 map countries: pin inside own shape (3 tiny islands MAF, BLM, MAC were outside, fixed), flag exists for all, lookalike flags SVK, SVN, MDA, TCD, HRV, PRY, ECU, MLI, JOR, PSE, NIC, SLV now distinct; result bad=[] nof=[]; only true twins remain (FRA/GUF, MCO/ALD, CS-KM/HMD). 
 - [x] 1.5 Start economy: income is negative (about -650 to -750 per day) and happiness slowly drops with no player action. Fix the starting balance so a new player can survive and grow, and add a tooltip showing where money comes from and goes.

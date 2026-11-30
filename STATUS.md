@@ -75,3 +75,6 @@ Stage 1.8 art: 6 generated images wired, TASKS.md, MISSING_ASSETS emptied
 
 ## 08:37 final-1-6
 1.6 settings v2 and color-blind patterns
+
+## 08:38 final-1-3
+1.3 relations tint

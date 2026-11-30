@@ -50,7 +50,7 @@ function colOf11(i){const m=S.mm10;if(i===MY)return'#3a8bff';
  if(m==='res')return'#d9cfa6';
  if(m==='war'){const mine=wars11(MY).some(x=>x.a===i||x.b===i);if(mine)return'#c8281e';if(allies11(MY).has(i))return'#2f9e44';if(wars11(i).length)return'#f09a3a';return'#8a8f96'}
  if(m==='bloc'){const b=blocs11().find(b=>b.m.includes(i));return b?b.col:IDC11[CD[i].ide]||'#8a8f96'}return'#888'}
-const _pm11=paintMap;paintMap=function(){_pm11();if(!S.mm10||S.pick)return;try{const bl=S.mm10==='bloc'?blocs11():null;document.querySelectorAll('.cp').forEach(p=>{const i=p.dataset.i,me=i===MY;p.setAttribute('fill',colOf11(i));p.setAttribute('fill-opacity',me?'.4':S.mm10==='res'?'.4':'.42');p.setAttribute('stroke',me?'#d9b45a':'#fff');p.setAttribute('stroke-opacity',me?1:.8);p.setAttribute('stroke-width',me?2.6:1)});
+const _pm11=paintMap;paintMap=function(){_pm11();if(!S.mm10||S.pick)return;try{const bl=S.mm10==='bloc'?blocs11():null;document.querySelectorAll('.cp').forEach(p=>{const i=p.dataset.i,me=i===MY;p.setAttribute('fill',colOf11(i));p.setAttribute('fill-opacity',me?'.3':S.mm10==='rel'?'.2':S.mm10==='res'?'.4':'.42');p.setAttribute('stroke',me?'#d9b45a':'#fff');p.setAttribute('stroke-opacity',me?1:.8);p.setAttribute('stroke-width',me?2.6:1)});
  const k=V.k,ov=$('#ov');let ex='';const P=i=>[V.x+CD[i].m.cx*k,V.y+CD[i].m.cy*k];
  if(S.mm10==='rel'||S.mm10==='war'){const O=(S.hl22&&CD[S.hl22]&&!S.cap[S.hl22])?S.hl22:MY;const A=allies11(O),E=new Set([...enemiesOf11(O)]);
   const fade=k>1.4?Math.max(.2,1.4/k*.5):.6,me=P(O),cnt={a:0,e:0};

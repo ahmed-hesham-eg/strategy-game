@@ -2668,7 +2668,7 @@ function colOf11(i){const m=S.mm10;if(i===MY)return'#3a8bff';
  if(m==='res')return'#d9cfa6';
  if(m==='war'){const mine=wars11(MY).some(x=>x.a===i||x.b===i);if(mine)return'#c8281e';if(allies11(MY).has(i))return'#2f9e44';if(wars11(i).length)return'#f09a3a';return'#8a8f96'}
  if(m==='bloc'){const b=blocs11().find(b=>b.m.includes(i));return b?b.col:IDC11[CD[i].ide]||'#8a8f96'}return'#888'}
-const _pm11=paintMap;paintMap=function(){_pm11();if(!S.mm10||S.pick)return;try{const bl=S.mm10==='bloc'?blocs11():null;document.querySelectorAll('.cp').forEach(p=>{const i=p.dataset.i,me=i===MY;p.setAttribute('fill',colOf11(i));p.setAttribute('fill-opacity',me?'.4':S.mm10==='res'?'.4':'.42');p.setAttribute('stroke',me?'#d9b45a':'#fff');p.setAttribute('stroke-opacity',me?1:.8);p.setAttribute('stroke-width',me?2.6:1)});
+const _pm11=paintMap;paintMap=function(){_pm11();if(!S.mm10||S.pick)return;try{const bl=S.mm10==='bloc'?blocs11():null;document.querySelectorAll('.cp').forEach(p=>{const i=p.dataset.i,me=i===MY;p.setAttribute('fill',colOf11(i));p.setAttribute('fill-opacity',me?'.3':S.mm10==='rel'?'.2':S.mm10==='res'?'.4':'.42');p.setAttribute('stroke',me?'#d9b45a':'#fff');p.setAttribute('stroke-opacity',me?1:.8);p.setAttribute('stroke-width',me?2.6:1)});
  const k=V.k,ov=$('#ov');let ex='';const P=i=>[V.x+CD[i].m.cx*k,V.y+CD[i].m.cy*k];
  if(S.mm10==='rel'||S.mm10==='war'){const O=(S.hl22&&CD[S.hl22]&&!S.cap[S.hl22])?S.hl22:MY;const A=allies11(O),E=new Set([...enemiesOf11(O)]);
   const fade=k>1.4?Math.max(.2,1.4/k*.5):.6,me=P(O),cnt={a:0,e:0};
@@ -3142,7 +3142,7 @@ window.openSet22=function(){const o=(k,v,t)=>'<div class="btn '+((PREF22[k]||'')
  function lv(i){const v=relBadge11(i);for(let n=0;n<LVL11.length;n++)if(v<LVL11[n][0])return n;return LVL11.length-1}
  window.cb22apply=function(){LVL11.forEach((l,n)=>l[2]=PREF22.cb?CBC[n]:ORIG[n]);try{drawMap();if(S.mm10)legend11()}catch(e){}};
  const _c=colOf11;colOf11=function(i){if(!PREF22.cb)return _c(i);if(i===MY)return'#1d1d1d';if(S.mm10==='war'){const r=_c(i);return r==='#c8281e'?'#d95f02':r==='#2f9e44'?'#2a4a9a':r}return _c(i)};
- const _p=paintMap;paintMap=function(){_p();if(!PREF22.cb||S.pick||S.mm10!=='rel')return;try{defs();document.querySelectorAll('.cp').forEach(p=>{const i=p.dataset.i;if(i===MY||!CD[i])return;p.setAttribute('fill','url(#cbp'+lv(i)+')');p.setAttribute('fill-opacity','.7')})}catch(e){}};
+ const _p=paintMap;paintMap=function(){_p();if(!PREF22.cb||S.pick||S.mm10!=='rel')return;try{defs();document.querySelectorAll('.cp').forEach(p=>{const i=p.dataset.i;if(i===MY||!CD[i])return;p.setAttribute('fill','url(#cbp'+lv(i)+')');p.setAttribute('fill-opacity','.45')})}catch(e){}};
  const _pr=pref22;pref22=function(k,v){_pr(k,v);if(k==='cb')cb22apply()};
  if(PREF22.cb)setTimeout(cb22apply,800)})();
 /* research22.js: real research tree. 7 rows x 5 tiers per branch, prerequisite lines,
