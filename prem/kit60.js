@@ -149,3 +149,5 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
 (function(){try{document.addEventListener('pointerdown',function(e){var c=e.target&&e.target.closest&&e.target.closest('.sh50');if(!c)return;e.preventDefault();e.stopPropagation();
   var r=c.getBoundingClientRect(),under=document.elementsFromPoint(r.left+r.width/2,r.top-6);
   for(var i=0;i<under.length;i++){var n=under[i];while(n&&n!==document.body){var o=getComputedStyle(n).overflowY;if((o==='auto'||o==='scroll')&&n.scrollHeight>n.clientHeight+4){n.scrollBy({top:Math.max(60,n.clientHeight*.75),behavior:'smooth'});return}n=n.parentNode}}},{capture:true})}catch(e){}})();
+/* fix17: Menu gets a Trade row (market and country picker in one tap) */
+(function(){try{var _om=openMenu;openMenu=function(){var r=_om.apply(this,arguments);try{var g=document.querySelector('.mdl [style*="grid-template-columns"]');if(g&&!g.querySelector('.tr17')){var b=document.createElement('div');b.className='btn green tr17';b.textContent=window.T60?T60('Trade / Market'):'Trade / Market';b.setAttribute('onclick','closeModal();openTrade()');g.insertBefore(b,g.firstChild)}}catch(e){}return r}}catch(e){}})();

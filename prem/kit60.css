@@ -251,3 +251,6 @@ html body #toast{bottom:154px!important}
 .qcard .qt>span{display:block!important;width:max-content;margin:3px 0 0!important}
 .qcard .qrw{white-space:normal!important;line-height:1.35!important}
 }
+/* fix17: the six square shortcuts fill their row for a bigger tap target (six at 44px would not fit a 390px phone) */
+#bl{display:flex!important;gap:2px!important}
+#bl .qb{flex:1 1 0!important;width:auto!important;min-width:0!important;height:37px!important}
