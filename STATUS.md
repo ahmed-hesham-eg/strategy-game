@@ -129,3 +129,6 @@ Plain-English pass: 12 long lines shortened, no jargon words left in the game te
 
 ## 10:13 final-2-6
 2.6 rival leaders
+
+## 10:16 final-2-7
+2.7 crisis tension
