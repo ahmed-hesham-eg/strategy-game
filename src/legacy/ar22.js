@@ -54,6 +54,6 @@ window.openSet22=function(){const o=(k,v,t)=>'<div class="btn '+((PREF22[k]||'')
  function lv(i){const v=relBadge11(i);for(let n=0;n<LVL11.length;n++)if(v<LVL11[n][0])return n;return LVL11.length-1}
  window.cb22apply=function(){LVL11.forEach((l,n)=>l[2]=PREF22.cb?CBC[n]:ORIG[n]);try{drawMap();if(S.mm10)legend11()}catch(e){}};
  const _c=colOf11;colOf11=function(i){if(!PREF22.cb)return _c(i);if(i===MY)return'#1d1d1d';if(S.mm10==='war'){const r=_c(i);return r==='#c8281e'?'#d95f02':r==='#2f9e44'?'#2a4a9a':r}return _c(i)};
- const _p=paintMap;paintMap=function(){_p();if(!PREF22.cb||S.pick||S.mm10!=='rel')return;try{defs();document.querySelectorAll('.cp').forEach(p=>{const i=p.dataset.i;if(i===MY||!CD[i])return;p.setAttribute('fill','url(#cbp'+lv(i)+')');p.setAttribute('fill-opacity','.7')})}catch(e){}};
+ const _p=paintMap;paintMap=function(){_p();if(!PREF22.cb||S.pick||S.mm10!=='rel')return;try{defs();document.querySelectorAll('.cp').forEach(p=>{const i=p.dataset.i;if(i===MY||!CD[i])return;p.setAttribute('fill','url(#cbp'+lv(i)+')');p.setAttribute('fill-opacity','.45')})}catch(e){}};
  const _pr=pref22;pref22=function(k,v){_pr(k,v);if(k==='cb')cb22apply()};
  if(PREF22.cb)setTimeout(cb22apply,800)})();
