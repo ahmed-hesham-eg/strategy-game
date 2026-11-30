@@ -3884,7 +3884,7 @@ function showAway27(){
     const a=S.away27,now=snap27();if(!a||!now||S.pick||evOpen())return 0;
     const w=waits27();const dd=now.day-(a.d0!=null?a.d0:now.day);
     let h='<div class="bn"><span>While you were away</span></div><div class="mpad" style="padding:8px 12px"><div class="pt" style="font-size:13px">You were away for <b>'+ago27(now.at-a.at)+'</b>. Your country waited for you, on day '+now.day+'.</div>';
-    if(a.c0!=null)h+='<div class="pt" style="font-size:12px;margin-top:3px">Last session: '+(dd>0?dd+' days played. ':'')+'Treasury '+(a.coins>=a.c0?'up ':'down ')+fmt(Math.abs(Math.round(a.coins-a.c0)))+', population '+(a.pop>=a.p0?'up ':'down ')+fmt(Math.abs(Math.round(a.pop-a.p0)))+'.</div>';
+    if(a.c0!=null)h+='<div class="pt" style="font-size:12px;margin-top:3px">Last session: '+(dd>0?dd+' days played. ':'')+'Treasury '+(a.coins>=a.c0?'up ':'down ')+fmt(Math.abs(Math.round(a.coins-a.c0)))+' '+ic('coin',14)+', population '+(a.pop>=a.p0?'up ':'down ')+fmt(Math.abs(Math.round(a.pop-a.p0)))+' people.</div>';
     h+='<div style="margin-top:6px;font-size:12px;font-weight:700">'+(w.length?'Waiting for you:':'Nothing urgent. All is calm.')+'</div>';
     w.forEach(function(x){h+='<div class="btn gold aw27" style="margin:4px 0;text-align:left;font-size:12px" onclick="closeModal();'+x.go+'">'+x.t+' <span style="opacity:.8">&middot; '+x.s+'</span></div>'});
     h+='</div><div class="mfoot"><div class="btn green" onclick="closeModal()">Continue</div></div>';
@@ -5357,7 +5357,7 @@ svLoad=async function(){let best=null,lab='';
   if(best)best.__slot50=lab;return best};
 function metaK50(keys){try{return JSON.parse(ls50(keys[1])||'null')}catch(e){return null}}
 function meta50(slot){const keys=keys50(slot);return keys?metaK50(keys):null}
-function when50(m){if(!m)return 'empty';const d=new Date(m.at);return 'Day '+m.day+(m.date?' ('+m.date+')':'')+', saved '+d.toLocaleDateString(undefined,{day:'numeric',month:'short'})+' '+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
+function when50(m){if(!m)return 'empty';const d=new Date(m.at);let dt=m.date;try{dt=dd10(m.day)}catch(e){}return 'Day '+m.day+(dt?' ('+dt+')':'')+', saved '+d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+' '+d.getFullYear()+', '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 window.svSaveSlot=function(n){const m=meta50(n);
   if(m&&m.my!==MY){infoModal('Overwrite slot '+n+'?','<p class="pt">Slot '+n+' holds '+esc50(m.name||m.my)+', day '+m.day+'. Overwrite it with '+esc50(CD[MY].name)+', day '+S.day+'?</p>','man',['Overwrite','svSaveSlot2('+n+')']);return}
   svSaveSlot2(n)};
@@ -5435,7 +5435,7 @@ setInterval(()=>{try{if(S&&S.speed===0&&window._tm){clearInterval(window._tm);wi
 /* mails that need the player's attention also show a toast, so a timed decision or border warning never passes silently */
 (function(){const _i=inbox10;inbox10=function(m){const r=_i.apply(this,arguments);try{if(m&&(m.ev||/^(Deadline passed|Tension eased|FINAL warning|Warning:|Decision expired)/.test(m.title||'')))toast('New mail: '+m.title)}catch(e){}return r}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130153245';
+window.BUILD50='20261130153637';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6152,6 +6152,7 @@ G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0
 
 </script><!--L4-END-->
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
 
 
 

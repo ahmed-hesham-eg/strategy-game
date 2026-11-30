@@ -84,7 +84,7 @@ svLoad=async function(){let best=null,lab='';
   if(best)best.__slot50=lab;return best};
 function metaK50(keys){try{return JSON.parse(ls50(keys[1])||'null')}catch(e){return null}}
 function meta50(slot){const keys=keys50(slot);return keys?metaK50(keys):null}
-function when50(m){if(!m)return 'empty';const d=new Date(m.at);return 'Day '+m.day+(m.date?' ('+m.date+')':'')+', saved '+d.toLocaleDateString(undefined,{day:'numeric',month:'short'})+' '+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
+function when50(m){if(!m)return 'empty';const d=new Date(m.at);let dt=m.date;try{dt=dd10(m.day)}catch(e){}return 'Day '+m.day+(dt?' ('+dt+')':'')+', saved '+d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+' '+d.getFullYear()+', '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 window.svSaveSlot=function(n){const m=meta50(n);
   if(m&&m.my!==MY){infoModal('Overwrite slot '+n+'?','<p class="pt">Slot '+n+' holds '+esc50(m.name||m.my)+', day '+m.day+'. Overwrite it with '+esc50(CD[MY].name)+', day '+S.day+'?</p>','man',['Overwrite','svSaveSlot2('+n+')']);return}
   svSaveSlot2(n)};
