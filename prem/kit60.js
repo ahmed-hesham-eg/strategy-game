@@ -264,3 +264,5 @@ renderBuild=function(){var r=_rb.apply(this,arguments);try{document.querySelecto
  var _a=openResearch;openResearch=function(){var r=_a.apply(this,arguments);fix();return r};
  var _b=renderBranch;renderBranch=function(){var r=_b.apply(this,arguments);fix();return r};
 }catch(e){}})();
+/* fix40: short lock reason on narrow screens so the Embassy/action tiles stay small */
+(function(){try{ACTS.forEach(function(a){var o=a.need;if(typeof o!=='function'||a._n40)return;a._n40=1;a.need=function(){var r=o.apply(this,arguments);try{if(r&&window.innerWidth<=480&&!(window.PREF22&&PREF22.lang==='ar')){var m=/^Relations must be at least (\d+) \(now (\d+)\)/.exec(r);if(m)return 'Needs relations '+m[1]+' (now '+m[2]+')'}}catch(e){}return r}})}catch(e){}})();
