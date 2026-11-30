@@ -139,3 +139,6 @@ Status values: TODO / DONE. DONE needs: implemented + tested in running game + o
 - [x] Save/load: ROOT CAUSE found. The save was capped at 44,000 characters and anything larger was dropped silently while the toast still said Saved, so after about day 100 every save failed and Load returned the old autosave (day 106). Cap is now 3,000,000, manual save and autosave are separate slots, save is read back to verify, errors are shown, and Load lists both slots with day, date and time. Old saves missing new fields are filled from a fresh state. Round trip test: day, coins and all state restored, no NaN.
 - [x] Research deadlock: new games start with one Research Lab, so the first research works (test t12: started, days count down).
 - [ ] Still open from playtesters: Arabic completion, auto-pause on dialogs, war header name, army number single definition, tutorial steps, modal stacking and Escape, copy bugs, update banner, balance and the rest of the list in the playtester messages.
+
+- AUTO-PAUSE (fix round): DONE. Any dialog pauses the game and resumes the prior speed on close; a "Paused while open" chip shows. Tested in the running game: speed 1 -> 0 on open, day frozen 4s, speed back to 1 on close, day advances. Proof: shots/F_autopause.png.
+- AUTO-UPDATE: service worker skipWaiting on install (commit 68fcc94).
