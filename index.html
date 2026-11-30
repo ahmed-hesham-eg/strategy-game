@@ -5747,7 +5747,7 @@ window.NX51=function(t){const u=t.replace(/[\u2066-\u2069]/g,'').trim();const nu
 }catch(e){console.log('nx51',e)}})();
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261201004929';
+window.BUILD50='20261201005257';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6260,6 +6260,8 @@ window.addEventListener('load',function(){
 
 
 
+
+
 <!--L4-BEGIN--><script>/* lane4/art4.js  (Lane 4: art and sound). One self-contained file, injected after the normal build by inject.py.
    Adds: event picture variety, minister portraits, building category pictures, big full-screen moments,
    a newspaper front page, layered synthesized sound (calm and tense music, new effects), and a haptics switch.
@@ -6325,7 +6327,7 @@ new MutationObserver(safe(function(ms){ms.forEach(function(m){m.addedNodes.forEa
 
 /* ---------- 3. building category pictures in the build panel ---------- */
 var BCAT={f:'food',m:'mining',p:'energy',w:'industry',x:'services'},BMIL={airbase:1,barracks:1,shipyard:1,armor:1,barrel:1};
-var BSPR={sawmill:'sawmill',concrete:'concrete_plant',rubber:'rubber_factory',premium:'premium',rare:'rare_earth_factory'};
+var BSPR={concrete:'concrete_plant',rubber:'rubber_factory',premium:'premium',rare:'rare_earth_factory'},BL4={sawmill:'cat_wood'};
 safe(function(){
  var o=G.renderBM;if(typeof o!=='function')return;
  G.renderBM=function(){
@@ -6336,7 +6338,7 @@ safe(function(){
    var m=document.querySelector('.mdl .mbody');if(!m||m.parentNode.querySelector('.l4cat'))return;
    var d=document.createElement('div');d.className='l4cat';
    d.style.cssText='height:84px;margin:0 8px 6px;border:2px solid #b8912f;border-radius:6px;overflow:hidden;background:#1b2630;box-shadow:inset 0 0 18px #0009';
-   var im=new Image();im.alt='';im.style.cssText='width:100%;height:100%;object-fit:cover;display:block';im.onerror=function(){d.remove()};var sp=BSPR[b.id];if(sp){d.style.background='radial-gradient(ellipse at 50% 60%,#6b5230,#2a1f12)';im.style.cssText='width:100%;height:100%;object-fit:cover;object-position:50% 62%;transform:scale(1.5);display:block';im.src=au('buildings/'+sp)}else im.src=au('l4/cat_'+c);d.appendChild(im);
+   var im=new Image();im.alt='';im.style.cssText='width:100%;height:100%;object-fit:cover;display:block';im.onerror=function(){d.remove()};var l4b=BL4[b.id];if(l4b){im.src=au('l4/'+l4b)}else{var sp=BSPR[b.id];if(sp){d.style.background='radial-gradient(ellipse at 50% 60%,#6b5230,#2a1f12)';im.style.cssText='width:100%;height:100%;object-fit:cover;object-position:50% 62%;transform:scale(1.5);display:block';im.src=au('buildings/'+sp)}else im.src=au('l4/cat_'+c)}d.appendChild(im);
    m.parentNode.insertBefore(d,m);
   }catch(e){}
  };
