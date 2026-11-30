@@ -5449,7 +5449,7 @@ function openLoad50(mode){mode=mode||'load';
   infoModal(mode==='save'?'Save game':'Load game',h,'man')}
 loadNow22=function(){openLoad50('load')};
 (function(){const _om=openMenu;openMenu=function(){const r=_om.apply(this,arguments);try{let nMan=0;for(const n of [1,2,3])if(meta50(n))nMan++;const aa=meta50('auto');const g=document.querySelector('.dlg [style*="grid-template-columns"]');if(g&&!g.querySelector('.sv50cap')){const c=document.createElement('div');c.className='sv50cap';c.style.cssText='grid-column:1/-1;font-size:11px;line-height:1.2;text-align:center;color:#5a4a30;margin:-2px 0 2px';c.textContent=(nMan?nMan+' of 3 manual slots used':'No manual saves yet')+'  |  '+autoSum50();g.insertBefore(c,g.firstChild);[...g.children].forEach(b=>{if((b.getAttribute('onclick')||'')==='newGame()')b.setAttribute('onclick','confirmNew50()')})}}catch(e){}return r}})();
-window.confirmNew50=function(){infoModal('Start a new game?','<p class="pt">This ends the current game. Your saved slots stay untouched. Start a new game anyway?</p>','man',['Yes, new game','newGame()'])};
+window.confirmNew50=function(){infoModal('Start a new game?','<p class="pt">This ends the current game. Your saved slots stay untouched. Start a new game anyway?</p>','man',['Yes, new game','enterPick()'])};
 setInterval(()=>{try{if(ISTEST&&!/svt/.test(location.hash))return;if(!S||S.pick||!S.missions||S.over)return;svSave(false,'auto');if(S.day>0&&!document.querySelector('.dlg'))toast('Autosaved, day '+S.day)}catch(e){}},15000);
 /* save migration: fill any field that an older save lacks from a fresh state, and clean non-finite numbers */
 (function(){const _r=svRestore;svRestore=function(d){
@@ -5746,7 +5746,7 @@ window.NX51=function(t){const u=t.replace(/[\u2066-\u2069]/g,'').trim();const nu
 }catch(e){console.log('nx51',e)}})();
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261201000655';
+window.BUILD50='20261201000821';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6064,9 +6064,6 @@ window.addEventListener('load',function(){
 
 
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
-
-
-
 
 
 
@@ -6646,6 +6643,11 @@ function ru(x){x=String(x).trim();if(x==='coins')return 'عملة';var R={concre
 function mx(x){x=String(x).replace(/[\u2066-\u2069]/g,'');if(/^[\d.,%\-+ kKM]+$/.test(x))return x;var q=nm(x);if(q===x&&/[A-Za-z]/.test(x)){var t2=tu(x);if(t2)return t2.trim()}return q}
 var RULES=[
 /* hand ui rules (lane1) */
+[/^Reason: (.+) lacks it\.?$/,function(m){return 'السبب: '+nameAr(m[1])+' تفتقر إليه.'}],
+
+[/^(.+) sends you (a request|an offer)\. See the War room\.?$/,function(m){return nameAr(m[1])+' ترسل إليك '+(m[2]==='a request'?'طلباً':'عرضاً')+'. راجع غرفة الحرب.'}],
+[/^Power shortage: grid at (\d+)%, factories run at that rate\.?$/,function(m){return 'نقص الكهرباء: الشبكة تعمل بنسبة '+m[1]+'%، وتعمل المصانع بهذه النسبة.'}],
+
 [/^Friendly$/,function(){return 'ودود'}],
 [/^Sent: (.+)\.$/,function(m){var U={inf:'مشاة',can:'مدافع',apc:'ناقلات جنود',tank:'دبابات',heli:'مروحيات',bomb:'قاذفات',sub:'غواصات',ship:'سفن',carr:'حاملات طائرات'};return 'المُرسَل: '+m[1].replace(/\b(inf|can|apc|tank|heli|bomb|sub|ship|carr)\b/g,function(k){return U[k]})+'.'}],
 [/^(.+) refused\. They are winning and not tired of war yet\. Try after (\d+) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) or when the front moves\.$/,function(m){var M={Jan:'يناير',Feb:'فبراير',Mar:'مارس',Apr:'أبريل',May:'مايو',Jun:'يونيو',Jul:'يوليو',Aug:'أغسطس',Sep:'سبتمبر',Oct:'أكتوبر',Nov:'نوفمبر',Dec:'ديسمبر'};return nameAr(m[1])+' رفضت. إنها تتقدم ولم ترهقها الحرب بعد. حاول بعد '+m[2]+' '+M[m[3]]+' أو عندما تتحرك الجبهة.'}],
