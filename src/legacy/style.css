@@ -279,3 +279,7 @@ body,.sc,#top,#date,.panel{font-variant-numeric:tabular-nums}
 .btn.sm{display:inline-flex;align-items:center;justify-content:center;min-width:44px}
 .row .btn.sm{min-height:0}
 .row .btn.sm,.rfl .btn.sm{min-width:44px}
+/* Fix round: safe area only at real notches, sticky dialog footers */
+#root{padding-top:0!important;padding-bottom:min(env(safe-area-inset-bottom,0px),6px)!important}
+.dlg.mdl{overflow-y:auto}
+.dlg.mdl>.mfoot{position:sticky;bottom:0;z-index:6;background:linear-gradient(#e0cf9f,#d6c096);border-top:1px solid #8a6a2a55;margin-top:0;padding-top:6px}

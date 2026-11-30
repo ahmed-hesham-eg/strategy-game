@@ -128,6 +128,7 @@ function rbonus(k){return (branchLv(k)+S.rbonus)*0.01}
 function note(t){S.log.unshift({d:S.day,t});if(S.log.length>40)S.log.pop();toast(t)}
 /* ================= FORMAT ================= */
 function fmt(n){const a=Math.abs(n),s=n<0?'-':'';if(a>=1e9)return s+(a/1e9).toFixed(1).replace(/\.0$/,'')+'B';if(a>=1e6)return s+(a/1e6).toFixed(1).replace(/\.0$/,'')+'M';if(a>=1e3)return s+(a/1e3).toFixed(1).replace(/\.0$/,'')+'k';return s+(Math.round(a*100)/100).toString()}
+function sgn(n,f){f=f||fmt;const v=Math.round(n);if(!v)return '<span style="color:#8a8a8a">0</span>';return v>0?'<span style="color:#2e9a3a">+'+f(v)+'</span>':'<span style="color:#d04a4a">-'+f(-v)+'</span>'}
 function fc(n){return Math.round(n).toLocaleString('en-US')}
 function dstr(){const d=new Date(Date.UTC(2025,10,24+S.day));return String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0')+'-'+d.getUTCFullYear()}
 function armyPower(){let p=0;UNITS.forEach(u=>p+=S.units[u.id]*u.pw);return p}
