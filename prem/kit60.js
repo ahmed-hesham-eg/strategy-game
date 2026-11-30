@@ -252,3 +252,5 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
 /* fix35: Build tab captions + tooltips */
 (function(){try{var _rb=renderBuild;var L=['Power','Industry','Food','Military','Trade','Chains'];
 renderBuild=function(){var r=_rb.apply(this,arguments);try{document.querySelectorAll('.bdlg .btab').forEach(function(t,i){if(t.dataset.cap35||!L[i])return;t.dataset.cap35=1;t.title=L[i];t.setAttribute('aria-label',L[i]);var s=document.createElement('span');s.className='cap35';s.textContent=L[i];t.appendChild(s)})}catch(e){}return r}}catch(e){}})();
+/* fix35b: label the Max button in the quantity row */
+(function(){try{var _r=renderBM;renderBM=function(){var x=_r.apply(this,arguments);try{document.querySelectorAll('#f2 .mdl [onclick*="bmMax"]').forEach(function(b){b.title='Max: build as many as you can afford';b.setAttribute('aria-label','Max');b.classList.add('max35');b.innerHTML='Max'})}catch(e){}return x}}catch(e){}})();

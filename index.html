@@ -5559,7 +5559,7 @@ chDep=function(){const o=depList50();if(o.length<2){toast('Your capital is the o
 const _ra=renderArmy;renderArmy=function(){try{const o=depList50();if(o.length&&o.indexOf(S.dep)<0)S.dep=o[0]}catch(e){}const r=_ra.apply(this,arguments);try{const d=document.querySelector('.dep');if(d){const b=d.querySelectorAll('.btn');if(b[1])b[1].remove();if(depList50().length<2&&b[0])b[0].style.display='none'}}catch(e){}return r};
 }catch(e){window.ERRDEP50=''+e}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130180912';
+window.BUILD50='20261130180922';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6405,6 +6405,7 @@ G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0
 
 </script><!--L4-END-->
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
 
 
 
