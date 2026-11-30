@@ -1,12 +1,9 @@
 /* research22.js: real research tree. 7 rows x 5 tiers per branch, prerequisite lines,
    two parallel labs (2nd opens after 8 researches), contracts shorten time, nodes give real bonuses. */
 (function(){
-const XR={eco:[['Solar Farms','Desalination Plant','Fertilizer Industry','Rail Network','Port Expansion'],['Smart Grid','Recycling Plants','Steel Mills','Trade Hubs','Free Economic Zone']],
- war:[['Drone Reconnaissance','Mobile Artillery','Armored Bridge Layers','Stealth Coating','Rapid Deployment'],['Cyber Defence Unit','Satellite Targeting','Veteran Training Camps','Joint Command','Total Mobilisation']],
- dip:[['Cultural Exchange','Student Programs','Trade Missions','Peace Envoys','Summit Hosting'],['Treaty Experts','Global Broadcasts','Honorary Allies','Mediation Office','World Stage']],
- space:[['Reusable Boosters','Orbital Telescope','Moon Base Study','Cargo Shuttles','Saturn Probe'],['Quantum Comms','Space Farming','Fuel Depots','Deep Space Navigation','Interstellar Study']]};
-for(const b in XR)XR[b].forEach(r=>RTREE[b].rows.push(r));
-const NR=7;
+/* the 12 extra cards per branch live in data_research.js */
+if(window.XRCARDS)for(const b in XRCARDS){const L=XRCARDS[b];for(let i=0;i<L.length;i+=5)RTREE[b].rows.push(L.slice(i,i+5))}
+const NR=Math.max.apply(null,Object.keys(RTREE).map(k=>RTREE[k].rows.length));
 function ens(s){s=s||S;if(!s||!s.rs)return;for(const b in RTREE){if(!s.rs[b])s.rs[b]=[];while(s.rs[b].length<NR)s.rs[b].push([0,0,0,0,0])}}
 const _ns=newState;newState=function(){const s=_ns.apply(this,arguments);ens(s);return s};
 nlv=function(b,r,c){ens();return(S.rs[b][r]||[])[c]||0};
@@ -21,13 +18,19 @@ function eff22(b,r,c){const n=RTREE[b].rows[r][c].toLowerCase();
  if(b==='war'){for(const k of UNK)if(n.includes(k[0])){const u=UBYID[k[1]];return{t:'unit',k:k[1],pct:4,txt:'+4% power for '+u.n+' per level'}}return{t:'army',pct:1,txt:'+1% attack power per level'}}
  if(b==='dip')return{t:'dip',pct:2,txt:'+2% relation gains per level'};
  return{t:'space',pct:1,txt:'Moves your space program forward ('+(1)+' step per level)'}}
+window.eff22=eff22;window.nlocked=nlocked;
 function sum(f){let s=0;for(const b in RTREE)for(let r=0;r<NR;r++)for(let c=0;c<5;c++){const l=nlv(b,r,c);if(l){const e=eff22(b,r,c);s+=f(e,l,b)||0}}return s}
 const _pd=perDay;perDay=function(){const o=_pd.apply(this,arguments);try{ens();const m={};sum((e,l)=>{if(e.t==='res')m[e.k]=(m[e.k]||0)+e.pct*l/100;return 0});for(const k in m)if(o[k]>0)o[k]*=1+m[k];const pr=sum((e,l)=>e.t==='prod'?e.pct*l/100:0);if(pr){for(const k in o)if(k!=='coins'&&k!=='food'&&o[k]>0)o[k]*=1+pr}const cn=sum((e,l)=>e.t==='coin'?e.pct*l/100:0);if(cn)o.coins*=1+cn}catch(e){}return o};
 function tech22(){try{ens();UNITS.forEach(u=>{if(u.pw0===undefined)u.pw0=u.pw;const x=sum((e,l)=>e.t==='unit'&&e.k===u.id?e.pct*l/100:0);u.pw=u.pw0*(1+x)})}catch(e){}}
 window.tech22=tech22;window.sum=sum;const _ap=armyPower;armyPower=function(){tech22();return _ap.apply(this,arguments)};
 const _rl=rel;rel=function(i,d){if(d>0){const x=sum((e,l)=>e.t==='dip'?e.pct*l/100:0);d*=1+x}return _rl(i,d)};
 /* two labs */
-function open2(){return S.rdone>=8}
+/* the text says "8 researches": count 8 different cards, not 8 levels */
+function rcards(){let n=0;for(const b in RTREE)for(let r=0;r<RTREE[b].rows.length;r++)for(let c=0;c<5;c++)if(RTREE[b].rows[r][c]&&nlv(b,r,c)>=1)n++;return n}
+function syncDone(){if(S&&typeof S.rdone==='number')S.rdone=rcards();return rcards()}
+window.rcards22=rcards;
+function open2(){syncDone();return rcards()>=8}
+window.open2=open2;window.rcards22=rcards;
 function contracts(){let n=0;for(const k in S.fl)if(S.fl[k]&&S.fl[k].research&&!S.cap[k])n++;return n}
 function cut(){return Math.min(.4,.08*contracts())}
 const _td=tickDay;tickDay=function(){_td.apply(this,arguments);try{if(S.rcur2){S.rcur2.left--;if(S.rcur2.left<=0){const r=S.rcur2;S.rs[r.b][r.r][r.c]++;S.rdone++;toast(RTREE[r.b].rows[r.r][r.c]+' level '+S.rs[r.b][r.r][r.c]);S.rcur2=null}}}catch(e){}};
@@ -53,7 +56,7 @@ function lines(){const g=document.querySelector('.ngrid');if(!g)return;let sv=g.
  g.insertAdjacentHTML('afterbegin','<svg class="pl22" width="'+w+'" height="'+h+'" style="position:absolute;left:0;top:0;pointer-events:none;z-index:0">'+d+'</svg>')}
 renderBranch=function(){ens();const t=RTREE[RB];
  let h='<div class="bhd"><div class="back" onclick="openResearch()">'+ic('back',18)+'</div><span>'+t.n+'</span><em>Bonus +'+Math.round(rbonus(RB)*100)+'% &middot; Labs '+((S.rcur?1:0)+(S.rcur2?1:0))+'/'+(open2()?2:1)+(open2()?'':' (2nd lab after 8 researches)')+' &middot; Contracts '+contracts()+' (-'+Math.round(cut()*100)+'% time)</em></div><div class="ngrid n22">';
- for(let r=0;r<NR;r++)for(let c=0;c<5;c++){const lv=nlv(RB,r,c),lk=nlocked(RB,r,c),run=busyAt(RB,r,c);const nm=t.rows[r][c];const cs=Math.max(1,Math.round(rcost(RB,r,c)*(1-cut())));const rc=run?(S.rcur&&S.rcur.b===RB&&S.rcur.r===r&&S.rcur.c===c?S.rcur:S.rcur2):null;
+ for(let r=0;r<NR;r++)for(let c=0;c<5;c++){const lv=nlv(RB,r,c),lk=nlocked(RB,r,c),run=busyAt(RB,r,c);const nm=t.rows[r][c];if(!nm)continue;const cs=Math.max(1,Math.round(rcost(RB,r,c)*(1-cut())));const rc=run?(S.rcur&&S.rcur.b===RB&&S.rcur.r===r&&S.rcur.c===c?S.rcur:S.rcur2):null;
   h+='<div class="ncell" data-n="'+r+'-'+c+'"><div class="node2'+(lk?' lock':'')+(lv>=5?' max':'')+(run?' run':'')+'" onclick="nodeClick('+r+','+c+')"><div class="ni2">'+ic(nodeIcon(RB,nm),22)+'</div><div class="nm2">'+nm+'</div><div class="tr2" style="background:'+TCOL[c]+'">'+ROM[c]+'</div><div class="nb">'+ic('clock',12)+(run?rc.left+'d':cs)+'<div class="pb2"><i style="width:'+(run?Math.round((1-rc.left/rc.total)*100):lv*20)+'%"></i></div>'+lv+'/5</div></div></div>'}
  h+='</div>';fshow('branch','<div class="branch">'+h+'</div>',{full:1,re:renderBranch});setNav(null);setTimeout(lines,30)};
 openResearch=function(){ens();let h='<div class="bn"><span>Research</span></div><div class="sbody">@@ST@@<div class="rgrid">';
@@ -62,7 +65,7 @@ openResearch=function(){ens();let h='<div class="bn"><span>Research</span></div>
  const run=x=>RTREE[x.b].rows[x.r][x.c]+' ('+x.left+' d.)';
  const stt='<div class="rstat" style="font-size:11px;line-height:1.25;white-space:normal;padding:2px 6px 6px">'+(S.rcur?'Lab 1: '+run(S.rcur):'Lab 1 idle')+(open2()?(S.rcur2?' | Lab 2: '+run(S.rcur2):' | Lab 2 idle'):' | Lab 2 opens at 8 researches ('+S.rdone+'/8)')+' | Contracts: '+contracts()+' (-'+Math.round(cut()*100)+'% time)</div>';h=h.replace('@@ST@@',stt)+'</div></div>';
  fshow('research',dlg(h,{cls:'res',w:'min(640px,calc(100% - 16px))'}),{re:openResearch});setNavMain(4)};
-const st=document.createElement('style');st.textContent='.branch .n22{position:relative;overflow:auto;display:grid;grid-template-rows:repeat(7,62px);grid-auto-rows:62px;align-content:start}.n22 .ncell{z-index:1}.n22 .ncell:after,.n22 .ncell:before{display:none!important}.n22 .node2{min-height:54px}.branch .n22{column-gap:22px;padding:6px 12px 10px}.bhd em{font-size:11px}';document.head.appendChild(st);
+const st=document.createElement('style');st.textContent='.branch .n22{position:relative;overflow:auto;display:grid;grid-template-rows:repeat(8,62px);grid-auto-rows:62px;align-content:start}.n22 .ncell{z-index:1}.n22 .ncell:after,.n22 .ncell:before{display:none!important}.n22 .node2{min-height:54px}.branch .n22{column-gap:22px;padding:6px 12px 10px}.bhd em{font-size:11px}';document.head.appendChild(st);
 })();
 if(location.hash==='#res22')setTimeout(()=>{try{S.name='T';S.pick=false;beginGame('EGY');closeModal();S.hoff=1;S.coins=5e7;S.gems=999;const o={};RB='eco';
  o.lockedBefore=nlocked('eco',0,2);o.p0=perDay().wood;o.p0b=perDay().wood;S.rs.eco[4][4]=1;o.pz=perDay().wood;S.rs.eco[4][4]=0;S.rs.eco[0][0]=1;o.pa=perDay().wood;o.pr=[sum((e,l)=>e.t==='res'?e.pct*l:0),prodF(),S.rs.eco.map(r=>r.join('')).join(','),S.appr,powerF(),laborF()];S.rs.eco[0][0]=0;o.p00=perDay().wood;S.rs.eco[0][0]=1;S.rs.eco[0][1]=1;o.p1=perDay().wood;
