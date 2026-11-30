@@ -1,7 +1,7 @@
 /* Phase 6 war: readiness, morale, upkeep, war exhaustion, battle report with art, war room. Numbers in CFG15. */
 function w18(){return S.w18||(S.w18={ready:100,morale:70,exh:0,hist:[]})}
 function mod18(){const w=w18();return Math.max(CFG15.modMin,Math.min(CFG15.modMax,(w.ready/100)*(.6+w.morale/250)*(1-w.exh/250)+.0))}
-function upkeep18(){return Math.round(armyPower()*CFG15.upkeep)}
+function upkeep18(){const raw=armyPower()*CFG15.upkeep,cap=Math.max(20,(S.taxes||0)*.55);return Math.round(raw<=cap?raw:cap+(raw-cap)*.2)}
 (function(){const _p=perDay;perDay=function(){const o=_p.apply(this,arguments);try{o.coins-=upkeep18()}catch(e){}return o}})();
 (function(){const _t=tickDay;tickDay=function(){_t();if(S.over||!MY)return;try{const w=w18();w.ready+=S.res.oil>=CFG15.readyOil&&S.coins>0?CFG15.readyUp:-CFG15.readyDown;w.ready=Math.max(20,Math.min(100,w.ready));w.exh=Math.max(0,w.exh-CFG15.exhDecay);const mt=CFG15.moraleBase+(S.appr-50)*.5-w.exh*.4;w.morale+=(mt-w.morale)*.05;w.morale=Math.max(0,Math.min(100,w.morale))}catch(e){console.log('w18',e)}}})();
 (function(){const _r=resolveAttack;resolveAttack=function(it){const w=w18(),m=mod18();it.call=(it.call||0)+(m-1);const c0=S.coins;_r.call(this,it);try{const L=S.war.last;L.mod=Math.round(m*100);L.d=S.day;if(L.win){w.morale=Math.min(100,w.morale+8);w.exh+=CFG15.exhPerBattle*.6}else{w.morale=Math.max(0,w.morale-14);w.exh+=CFG15.exhPerBattle;const loss=Math.round(S.coins*CFG15.defeatCoinLoss);S.coins-=loss;L.dmg=loss;S.warw=(S.warw||0)+4}w.ready=Math.max(20,w.ready-12);w.hist.unshift({d:S.day,win:L.win,iso:it.iso});if(w.hist.length>8)w.hist.pop()}catch(e){console.log('ra18',e)}}})();

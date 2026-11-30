@@ -69,3 +69,6 @@ Stage 1.8 art: 6 generated images wired, TASKS.md, MISSING_ASSETS emptied
 
 ## 08:26 final-1-4
 1.4 flag pins audit and fixes
+
+## 08:35 final-1-5
+1.5 start economy fix and money tooltip

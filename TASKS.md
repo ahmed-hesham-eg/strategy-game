@@ -12,8 +12,8 @@ Status values: TODO / DONE. DONE needs: implemented + tested in running game + o
   - proof: 
 - [x] 1.4 Flag pins: every flag must sit on its own country (a Russia-like flag appears in central Europe). Check every country, list mismatches, fix all.
   - proof: DONE, test hash #pins22 checks all 240 map countries: pin inside own shape (3 tiny islands MAF, BLM, MAC were outside, fixed), flag exists for all, lookalike flags SVK, SVN, MDA, TCD, HRV, PRY, ECU, MLI, JOR, PSE, NIC, SLV now distinct; result bad=[] nof=[]; only true twins remain (FRA/GUF, MCO/ALD, CS-KM/HMD). 
-- [ ] 1.5 Start economy: income is negative (about -650 to -750 per day) and happiness slowly drops with no player action. Fix the starting balance so a new player can survive and grow, and add a tooltip showing where money comes from and goes.
-  - proof: 
+- [x] 1.5 Start economy: income is negative (about -650 to -750 per day) and happiness slowly drops with no player action. Fix the starting balance so a new player can survive and grow, and add a tooltip showing where money comes from and goes.
+  - proof: DONE, test #eco22 over 5 countries x 60 days: before EGY -774/day, USA -2286, DEU -539, BRA -69; after EGY +182, USA -69, DEU +245, BRA +684, KEN +268; happiness rises 62 to 66-72. Cause was army upkeep above tax. Tap the coin chip to see income and costs (shot tip.png). 
 - [ ] 1.6 Settings: the dialog must scroll (the color-blind option is cut off); remove or fill the empty shield panel; sound volume slider plus separate effects and music switches; sounds must not stack into noise; music loops smoothly; the color-blind mode must change the map and UI colors for real (patterns or icons per relation level).
   - proof: 
 - [ ] 1.7 English default and Arabic optional (see language rule). Arabic needs RTL, a good font (Amiri or Noto Naskh), no clipped labels near screen edges, and an option for Arabic-Indic digits.
