@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Idempotent: adds the lane-3 map files to index.html and sw.js. Run after any rebase that touched either file."""
 import re,sys
-FILES=['map3/map3.js','map3/dossier3.js']
+FILES=['map3/map3.js','map3/dossier3.js','map3/fix3.js']
 h=open('index.html').read()
 h=re.sub(r'\n?<!--map3-->.*?<!--/map3-->','',h,flags=re.S)
 tag='\n<!--map3-->'+''.join('<script src="%s"></script>'%f for f in FILES)+'<!--/map3-->'
