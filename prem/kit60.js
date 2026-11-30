@@ -139,7 +139,7 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
     var icon=ic(r==='coins'?'coin':r==='gems'?'gem':r,20);
     h+='<div class="crow"><span class="ci">'+icon+'</span><span class="cv">'
       +'<span class="cl60'+(short?' short':'')+'">Cost: '+fmt(c)+' '+(window.RNAME&&RNAME[r]||r)+'</span>'
-      +'<span class="cb60'+(short?' short':'')+'">'+'Balance: '+fmt(have)+' '+(window.RNAME&&RNAME[r]||r)+'</span>'
+      +'<span class="cb60'+(short?' short':'')+'">'+'<span class="bw60">Balance: </span><span class="hw60">Have </span>'+fmt(have)+'<span class="cn60"> '+(window.RNAME&&RNAME[r]||r)+'</span></span>'
       +'</span></div>'}
     return h}}catch(e){}})();
 
@@ -266,3 +266,13 @@ renderBuild=function(){var r=_rb.apply(this,arguments);try{document.querySelecto
 (function(){try{var _n=nodeClick;nodeClick=function(){var r=_n.apply(this,arguments);try{if(window.PREF22&&PREF22.lang==='ar')return r;var pt=document.querySelector('.mbody .pt');if(!pt)return r;var m=pt.innerHTML.match(/<b>Speed:<\/b> x([\d.]+) \(/);if(m){var v=+m[1],w=v<0.995?'slower than normal':(v>1.005?'faster than normal':'normal');pt.innerHTML=pt.innerHTML.replace(m[0],'<b>Speed:</b> x'+m[1]+', '+w+' (')}}catch(e){}return r}}catch(e){}})();
 /* fix38: Resources modal opened over Research added its "Storage limits" list to the Research pane. Move it into the modal. */
 (function(){try{var _o=openRes;openRes=function(){var sb=document.querySelectorAll('.sbody'),first=sb[0],n=first?first.children.length:0;var r=_o.apply(this,arguments);try{var all=document.querySelectorAll('.sbody'),last=all[all.length-1];if(first&&last&&first!==last&&document.body.contains(first)&&first.children.length>n){var add=[].slice.call(first.children,n);add.forEach(function(e){last.appendChild(e)})}}catch(e){}return r}}catch(e){}})();
+/* fix39: research panels are not on the bottom bar (no Army highlight); short header on narrow screens */
+(function(){try{
+ function fix(){try{setNav(null);if(window.innerWidth<=480&&!(window.PREF22&&PREF22.lang==='ar')){var em=document.querySelector('.bhd em');if(em&&!em.dataset.s39){em.dataset.s39=1;em.textContent=em.textContent.replace(/Labs busy: (\d) of (\d)/,'Labs $1/$2').replace(/Lab 2 opens after 8 different cards/,'Lab 2 after 8 cards')}}}catch(e){}}
+ var _a=openResearch;openResearch=function(){var r=_a.apply(this,arguments);fix();return r};
+ var _b=renderBranch;renderBranch=function(){var r=_b.apply(this,arguments);fix();return r};
+}catch(e){}})();
+/* fix40: short lock reason on narrow screens so the Embassy/action tiles stay small */
+(function(){try{ACTS.forEach(function(a){var o=a.need;if(typeof o!=='function'||a._n40)return;a._n40=1;a.need=function(){var r=o.apply(this,arguments);try{if(r&&window.innerWidth<=480&&!(window.PREF22&&PREF22.lang==='ar')){var m=/^Relations must be at least (\d+) \(now (\d+)\)/.exec(r);if(m)return 'Needs relations '+m[1]+' (now '+m[2]+')'}}catch(e){}return r}})}catch(e){}})();
+/* fix41: shorter "Open an embassy first" tile text on narrow screens (display only) */
+(function(){try{var _r=renderSheet;renderSheet=function(){var r=_r.apply(this,arguments);try{if(window.innerWidth<=480&&!(window.PREF22&&PREF22.lang==='ar')){var w=document.createTreeWalker(document.querySelector('.dlg')||document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(/Open an embassy first/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace('Open an embassy first','Embassy first')}}}catch(e){}return r}}catch(e){}})();
