@@ -6321,6 +6321,8 @@ window.addEventListener('load',function(){
 
 
 
+
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
 <!--L4-BEGIN--><script>/* lane4/art4.js  (Lane 4: art and sound). One self-contained file, injected after the normal build by inject.py.
    Adds: event picture variety, minister portraits, building category pictures, big full-screen moments,
    a newspaper front page, layered synthesized sound (calm and tense music, new effects), and a haptics switch.
@@ -6804,7 +6806,7 @@ var RULES=[
 [/^Power shortage: grid at (\d+)%, factories run at that rate\.?$/,function(m){return 'نقص الكهرباء: الشبكة تعمل بنسبة '+m[1]+'%، وتعمل المصانع بهذه النسبة.'}],
 
 [/^Friendly$/,function(){return 'ودود'}],
-[/^Sent: (.+)\.$/,function(m){var U={inf:'مشاة',can:'مدافع',apc:'ناقلات جنود',tank:'دبابات',heli:'مروحيات',bomb:'قاذفات',sub:'غواصات',ship:'سفن',carr:'حاملات طائرات'};return 'المرسل: '+m[1].replace(/\b(inf|can|apc|tank|heli|bomb|sub|ship|carr)\b/g,function(k){return U[k]})+'.'}],
+[/^Sent: (.+)\.$/,function(m){var U={inf:'مشاة',can:'مدافع',apc:'ناقلات جنود',tank:'دبابات',heli:'مروحيات',bomb:'قاذفات',sub:'غواصات',ship:'سفن',carr:'حاملات طائرات'};return 'القوة المرسلة: '+m[1].replace(/\b(inf|can|apc|tank|heli|bomb|sub|ship|carr)\b/g,function(k){return U[k]})+'.'}],
 [/^(.+) refused\. They are winning and not tired of war yet\. Try after (\d+) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) or when the front moves\.$/,function(m){var M={Jan:'يناير',Feb:'فبراير',Mar:'مارس',Apr:'أبريل',May:'مايو',Jun:'يونيو',Jul:'يوليو',Aug:'أغسطس',Sep:'سبتمبر',Oct:'أكتوبر',Nov:'نوفمبر',Dec:'ديسمبر'};return nameAr(m[1])+' رفضت. إنها تتقدم ولم ترهقها الحرب بعد. حاول بعد '+m[2]+' '+M[m[3]]+' أو عندما تتحرك الجبهة.'}],
 [/^\.?\s*Open their country to answer\.$/,function(){return '. افتح صفحة الدولة للرد.'}],
 [/^Attitude:\s*$/,function(){return 'الموقف: '}],
@@ -7152,7 +7154,7 @@ var RULES=[
 [/^Battle\ lost\ at\ ((?:(?!\. [A-Z]).)+?)$/,function(m){return "خسارة في معركة "+mx(m[1])}],
 [/^Your\ troops\ won\.$/,function(m){return "انتصرت قواتك."}],
 [/^Your\ attack\ was\ repelled\.$/,function(m){return "تم صد هجومك."}],
-[/^Sent:\ ((?:(?!\. [A-Z]).)+?)\.$/,function(m){return "المرسل: "+mx(m[1])+"."}],
+[/^Sent:\ ((?:(?!\. [A-Z]).)+?)\.$/,function(m){return "القوة المرسلة: "+mx(m[1])+"."}],
 [/^Front\ ((?:(?!\. [A-Z]).)+?)%\.$/,function(m){return "الجبهة "+mx(m[1])+"%."}],
 [/^Surviving\ troops\ return\ to\ your\ army\.$/,function(m){return "القوات الناجية تعود إلى جيشك."}],
 [/^Aid\ received\ from\ ((?:(?!\. [A-Z]).)+?)$/,function(m){return "مساعدات واردة من "+mx(m[1])}],
@@ -7492,7 +7494,7 @@ var SEG=[
  [/^We have heard good things about you\. Let us get to know each other\.$/,function(){return 'سمعنا عنكم كلاماً طيباً. دعونا نتعارف.'}],
  [/^Friendly states:$/,function(){return 'دول صديقة:'}],
  [/^We remember the war\. Do not expect warm words from us yet\.$/,function(){return 'نتذكر الحرب. لا تتوقعوا منا كلمات دافئة بعد.'}],
- [/^We have not dealt with you before\. Let us see what kind of partner you will be\.$/,function(){return 'لم نتعامل معكم من قبل. لنرَ أي نوع من الشركاء ستكونون.'}],
+ [/^We have not dealt with you before\. Let us see what kind of partner you will be\.$/,function(){return 'لم نتعامل معكم من قبل. لنر أي نوع من الشركاء ستكونون.'}],
  [/^Research: (.+)$/,function(m){return 'بحث: '+(tu(m[1])||m[1])}],
  [/^Aid received from (.+)$/,function(m){return 'وصلت مساعدة من '+m[1]}],
  [/^Other income and modifiers$/,function(){return 'دخل آخر وتعديلات'}],
@@ -7598,6 +7600,4 @@ if(isAr()){setTimeout(apply,0);setTimeout(function(){try{ustart()}catch(e){}},0)
 G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0=e._en||{title:e.title,text:e.text,opts:e.opts,adv:e.adv||{}};var L=[o0.title,o0.text];(o0.opts||[]).forEach(function(o){L.push(o.t);if(o.log)L.push(o.log)});Object.keys(o0.adv||{}).forEach(function(k){L.push(o0.adv[k])});L.forEach(function(s){n++;if(!(G.AR4&&AR4.s&&AR4.s[s]))m++})});return{total:n,missing:m}};
 })();
 
-</script><!--L4-END-->
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
-</body></html>
+</script><!--L4-END--></body></html>

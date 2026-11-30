@@ -230,3 +230,4 @@ QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unv
 
 QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unverified after 100s and 113s timeouts.
 - FIX53i: own-country rename input prefills localized name (كرواتيا) until custom rename; custom shown as-is; unchanged save is no-op. Proof tests/ren53.py, ren53.png
+- FIX53j: first-contact mail 'لنر ... الشركاء' (source was correct; dropped fatha), battle mail 'المرسل:' -> 'القوة المرسلة:'. Proof /tmp/q54.py AR4tu
