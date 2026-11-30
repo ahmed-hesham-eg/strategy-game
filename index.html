@@ -3055,6 +3055,19 @@ if(location.hash==='#rel22b')setTimeout(()=>{try{S.name='T';S.pick=false;beginGa
 (function(){const _b=buildRoutes;buildRoutes=function(){let L=_b();if(!S.mm10&&!S.rlayer){const sel=S.sel&&S.sel!==MY&&!S.pick?S.sel:null;L=L.filter(r=>r.kind==='trade'||r.kind==='army'||r.kind==='embargo'&&(r.a===MY||r.b===MY)&&false||(sel&&(r.a===sel||r.b===sel)))}
  return L};
  const m=document.getElementById('map');if(m)m.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-i]');const nh=t?t.dataset.i:null;if(S.hl22!==nh){S.hl22=nh;if(S.mm10)setTimeout(drawMap,0)}},true)})();
+/* item 8: war/diplomacy illustrations on the military cards */
+(function(){const M={attack:'war/battle_ground',spy:'diplomacy/espionage',sabotage:'diplomacy/sabotage',capt:'war/occupation',nuke:'war/missile_launch'};const _p=poster;poster=function(k,i){const b=_p(k,i);return M[k]?img13box(b,M[k]):b}})();
+/* item 9: Menu with Save, Load, Settings */
+window.PREF22=(function(){try{return JSON.parse(localStorage.getItem('ws_pref')||'{}')}catch(e){return{}}})();
+function pref22(k,v){PREF22[k]=v;try{localStorage.setItem('ws_pref',JSON.stringify(PREF22))}catch(e){}apPref22()}
+function apPref22(){const r=document.documentElement;r.style.fontSize='';let st=document.getElementById('pref22');if(!st){st=document.createElement('style');st.id='pref22';document.head.appendChild(st)}
+ const z=PREF22.size==='l'?1.12:PREF22.size==='xl'?1.25:1;st.textContent=(z!==1?'.mdl,.sbody,.row,.pt{zoom:'+z+'}':'')+(PREF22.cb?'#map .cp{filter:saturate(.85) contrast(1.1)}.grn{color:#0a7fd1!important}.red{color:#e07a00!important}':'')}
+apPref22();
+async function saveNow22(){try{await svSave(true);toast('Game saved.')}catch(e){toast('Could not save.')}}
+async function loadNow22(){try{const d=await svLoad();if(!d){toast('No saved game found.');return}SV.pending=d;closeModal();svContinue()}catch(e){toast('Could not load the save.')}}
+function openSet22(){const o=(k,v,t)=>'<div class="btn '+((PREF22[k]||'')===v?'green':'teal')+'" onclick="pref22(\''+k+'\',\''+v+'\');openSet22()">'+t+'</div>';
+ infoModal('Settings','<div style="display:flex;flex-direction:column;gap:10px"><b>Sound</b><div style="display:flex;gap:8px">'+o('snd','on','On')+o('snd','off','Off')+'</div><b>Language</b><div style="display:flex;gap:8px"><div class="btn green">English</div></div><p class="pt">More languages are not available yet.</p><b>Text size</b><div style="display:flex;gap:8px">'+o('size','','Normal')+o('size','l','Large')+o('size','xl','Extra large')+'</div><b>Color-blind mode</b><div style="display:flex;gap:8px">'+(PREF22.cb?'<div class="btn green" onclick="pref22(\'cb\',0);openSet22()">On</div>':'<div class="btn teal" onclick="pref22(\'cb\',1);openSet22()">Off</div>')+'</div></div>','man')}
+openMenu=function(){infoModal('Menu','<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="btn green" onclick="saveNow22()">Save game</div><div class="btn green" onclick="loadNow22()">Load game</div><div class="btn green" onclick="openSet22()">Settings</div><div class="btn green" onclick="openQuests()">Quests</div><div class="btn green" onclick="popRules()">Population rules</div><div class="btn green" onclick="openRes(0)">Resources</div><div class="btn teal" onclick="newGame()">New Game</div></div>','man')};
 function flowTest(){const out={err:[]};window.addEventListener('error',e=>out.err.push(String(e.message)));
  try{const s=$('#start');s.style.display='flex';s.classList.remove('gone');startGame();out.step2=s.classList.contains('s2');
   $('#nm').value='Ahmed';$('#nmgo').click();out.name=S.name;out.picking=S.pick;
