@@ -108,3 +108,6 @@ Stage 1.8 art: 6 generated images wired, TASKS.md, MISSING_ASSETS emptied
 
 ## 09:21 final-en1
 Plain-English pass: 12 long lines shortened, no jargon words left in the game text
+
+## 09:23 final-2-1a
+2.1 map look: sea vignette, soft shadows under flag pins, tall country names turned to follow the shape

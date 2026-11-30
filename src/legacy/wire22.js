@@ -23,3 +23,20 @@ openQuests=function(){const r=_oq.apply(this,arguments);try{
   if(q&&!q.querySelector('img')){const t=(document.querySelector('.qcard.cur .qt')||{}).textContent||'';q.innerHTML=im(missionImg(t),'46px')}
 }catch(e){}return r};
 })();
+
+/* 2.1: soft dark vignette over the sea and land, drawn inside the map itself so the HUD stays on top */
+(function(){
+ const _dm=drawMap;
+ drawMap=function(){const r=_dm.apply(this,arguments);try{
+  const sv=document.getElementById('map');
+  if(sv&&!sv.querySelector('#vig22')){
+   const ns='http://www.w3.org/2000/svg';
+   const df=document.createElementNS(ns,'defs');
+   df.innerHTML='<radialGradient id="vg22" cx="50%" cy="46%" r="74%"><stop offset="52%" stop-color="#000000" stop-opacity="0"/><stop offset="100%" stop-color="#03101f" stop-opacity=".40"/></radialGradient>';
+   const rc=document.createElementNS(ns,'rect');
+   rc.setAttribute('id','vig22');rc.setAttribute('x','0');rc.setAttribute('y','0');
+   rc.setAttribute('width','844');rc.setAttribute('height','316');
+   rc.setAttribute('fill','url(#vg22)');rc.setAttribute('pointer-events','none');
+   sv.appendChild(df);sv.appendChild(rc);
+  }}catch(e){}return r};
+})();
