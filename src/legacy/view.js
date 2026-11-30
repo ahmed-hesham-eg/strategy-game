@@ -39,7 +39,7 @@ const AIC={embassy:'embassy',pact:'book',alliance:'shake',trade:'tradeship',rese
 function renderSheet(){
   const c=CD[SH.iso],r=Math.round(S.rel[SH.iso]),f=relFace(r),fg=fl(SH.iso);let b='';
   b+='<div class="bn">'+flag(SH.iso,22,15)+'<span>'+c.name+' · '+c.cap+'</span></div>';
-  b+='<div class="stats">'+chip('coin',fmt(c.coins))+chip('arm',fmt(c.army))+chip('head',fmt(c.pop))+'<span class="rl">'+ic(f[0],18)+f[1]+' ('+r+')</span></div>';
+  b+='<div class="stats">'+chip('coin',fmt(c.coins))+chip('arm',knows(c.iso)?fmt(c.army):'Unknown')+chip('head',fmt(c.pop))+'<span class="rl">'+ic(f[0],18)+f[1]+' ('+r+')</span></div>';
   b+='<div style="padding:6px 10px 0"><div class="btn gold" style="text-align:center" onclick="TR.iso=SH.iso;openTrade()">Trade with '+c.name+'</div></div>';
   b+='<div class="sbody">';
   if(SH.pg<=2){b+='<div class="agrid">';ACTS.filter(a=>a.pg===SH.pg).forEach(a=>{const dead=a.flag&&fg[a.flag];
@@ -130,7 +130,7 @@ function renderBM(){const b=BYID[BM.id],cost=bmCost();const gm=bgems(b,BM.q);
 function bmProd(){const b=BYID[BM.id],m=1+rbonus('eco');if(b.out){const r=Object.keys(b.out)[0];return fmt(b.out[r]*BM.q*m)+' '+ic(r==='coins'?'coin':r,18)}return fmt(b.elec*BM.q)+' '+ic('bolts',18)}
 /* trade */
 function renderTrade(){if(!CD[TR.iso]){TR.iso='CAN'}const c=CD[TR.iso];const price=trPrice(),dd=trDays(),gm=Math.max(2,Math.round(price/250));
-  const h='<div class="bn"><span>Trade</span></div><div class="trsel"><div><label>Product:</label><div class="sel" onclick="openRes(1,1)">'+ic('tri',10)+ic(TR.res,20)+RNAME[TR.res]+'</div></div><div><label>State:</label><div class="sel" onclick="pickTrade()">'+ic('tri',10)+flag(TR.iso,24,16)+c.name+'</div></div></div>'
+  const h='<div class="bn"><span>Trade</span></div><div class="trsel"><div><label>Product:</label><div class="sel" onclick="event.stopPropagation();openRes(1,1)">'+ic('tri',10)+ic(TR.res,20)+RNAME[TR.res]+'</div></div><div><label>State:</label><div class="sel" onclick="pickTrade()">'+ic('tri',10)+flag(TR.iso,24,16)+c.name+'</div></div></div>'
    +bar2(0,TR.q,'trq','TR.q=Math.max(1,Math.floor(+this.value||1));trUpd()','trMax()','+1k','TR.q+=1000;renderTrade()')
    +'<div class="mrows"><div class="row"><span>Contract price:</span><span class="rv">'+fmt(price)+' '+ic('coin',20)+' <span style="font-size:11px;opacity:.7">('+fmt(Math.round(price/TR.q*100)/100)+' / unit)</span></span></div></div>'
    +twoBtn('<div class="btn gold two" onclick="doTrade(1)">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div>','<div class="btn green two" onclick="doTrade(0)">Buy<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
