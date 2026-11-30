@@ -75,7 +75,7 @@ if(/^#p3t21/.test(location.hash)){setTimeout(function(){const out={err:[]};windo
   UNITS.forEach(u=>S.units[u.id]=Math.max(S.units[u.id],1000));AT={iso:tgt,u:{inf:500000,tank:3000}};
   const f=forecast(tgt,AT.u);out.win=Math.round(f.win*100);out.lw=Math.round(f.lossWin*100);out.ll=Math.round(f.lossLose*100);out.days=f.days;if(!(f.win>=0&&f.win<=1))out.err.push('forecast range');
   const f2=forecast(tgt,{inf:5,tank:1});if(!(f2.win<f.win||f.win===1))out.err.push('weaker army not weaker odds');
-  renderAttack();atUpd();const el=document.getElementById('p3fc');out.fcShown=!!(el&&/win chance/.test(el.textContent));if(!out.fcShown)out.err.push('forecast not shown in attack screen');
+  renderAttack();atUpd();const el=document.getElementById('p3fc');out.fcShown=!!(el&&/win chance/i.test(el.textContent));if(!out.fcShown)out.err.push('forecast not shown in attack screen');
   /* doctrine and bonus */
   const b0=rbonus('war');S.coins=5e8;upgrade('tr');upgrade('te');upgrade('lg');out.bonus=Math.round((rbonus('war')-b0)*100);if(!(rbonus('war')>b0))out.err.push('doctrine no bonus');
   closeModal();openDoctrine();if(!/Army doctrine/.test(document.body.innerText))out.err.push('doctrine screen');
