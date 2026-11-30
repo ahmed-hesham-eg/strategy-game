@@ -218,7 +218,7 @@ window.resume50=function(n){S.speed=n;clearInterval(window._tm);if(n)window._tm=
 /* fix50: tapping the red border-crisis chip explains the warning */
 document.addEventListener('click',function(e){const t=e.target&&e.target.closest&&e.target.closest('#ten27');if(!t||!t._x||t._x.k!=='ten')return;e.stopImmediatePropagation();e.preventDefault();try{const y=t._x,c=CD[y.iso];infoModal('Border crisis: '+c.name,'<p class="pt">'+c.name+' has moved troops near your border and is warning you. Relations are '+Math.round(S.rel[y.iso])+'. Raise them to 45 or more within '+y.l+' days (gifts, Improve Relations, a pact or an embassy) and the crisis ends.</p><p class="pt">If the days run out with relations still low, relations fall by 10 and a later crisis can lead to war.</p><div class="btn green" style="margin:6px auto;width:60%;text-align:center" onclick="closeModal();openLeader26(\''+y.iso+'\')">Talk to their leader</div>','doc')}catch(x){}},true);
 /* fix50: Declare war is reachable from the first page of every country sheet, next to the Trade button */
-setInterval(function(){try{if(typeof SH==='undefined'||!SH||!SH.iso||SH.iso===MY||S.cap[SH.iso])return;const t=[...document.querySelectorAll('.btn.gold')].find(x=>/^Trade with /.test(x.textContent||''));if(!t||t.parentNode.querySelector('.war50'))return;const p=t.parentNode;p.style.display='flex';p.style.gap='6px';t.style.flex='1';
+setInterval(function(){try{if(typeof SH==='undefined'||!SH||!SH.iso||SH.iso===MY||S.cap[SH.iso])return;const t=[...document.querySelectorAll('.btn.gold')].find(x=>/tradeWith50/.test(x.getAttribute('onclick')||''));if(!t||t.parentNode.querySelector('.war50'))return;const p=t.parentNode;p.style.display='flex';p.style.gap='6px';t.style.flex='1';
  p.insertAdjacentHTML('beforeend','<div class="btn war50" style="flex:1;text-align:center;background:linear-gradient(#b02a2a,#7a1414);color:#fff" onclick="actClick(\'attack\')">Declare war on '+CD[SH.iso].name+'</div>')}catch(e){}},400);
 /* fix50: deployment point only offers the player's own capital and captured capitals; no US list, no stray hammer button */
 (function(){try{
@@ -253,7 +253,7 @@ try{if(window.AR4&&AR4.s){AR4.s['Country under threat']='\u062f\u0648\u0644\u062
 (function(){try{const st=document.createElement('style');st.textContent='.sbody>.ugrid{margin-top:10px}';document.head.appendChild(st)}catch(e){}})();
 /* fix50 (tester 8): at war the sheet offers peace, ceasefire has a price and can be refused, hint names real tiles, sheet pages reachable, camera stays on the target */
 (function(){try{
-setInterval(function(){try{if(typeof SH==='undefined'||!SH||!SH.iso||SH.iso===MY||S.pick)return;const t=[...document.querySelectorAll('.btn.gold')].find(x=>/^Trade with /.test(x.textContent||''));if(!t)return;const p=t.parentNode;
+setInterval(function(){try{if(typeof SH==='undefined'||!SH||!SH.iso||SH.iso===MY||S.pick)return;const t=[...document.querySelectorAll('.btn.gold')].find(x=>/tradeWith50/.test(x.getAttribute('onclick')||''));if(!t)return;const p=t.parentNode;
  if(!p.parentNode.querySelector('.pg50')){const nm=[['Diplomacy',0],['Hostile',1],['Gifts',2]];p.insertAdjacentHTML('afterend','<div class="pg50" style="display:flex;gap:6px;justify-content:center;margin:4px 0">'+nm.map(function(x){return '<span class="btn '+(SH.pg===x[1]?'gold':'green')+'" style="font-size:11px;height:22px;line-height:20px;min-height:0;padding:0 10px" onclick="sheetPage('+x[1]+')">'+x[0]+'</span>'}).join('')+'</div>')}
  const atw=typeof war47of==='function'&&war47of(SH.iso);const w=p.querySelector('.war50');
  if(atw&&!t._tw50){t._tw50=1;t.textContent='Trade is stopped while at war';t.style.opacity='.5';t.style.filter='grayscale(.8)';t.setAttribute('onclick',"toast('Trade is stopped while at war')")}
@@ -388,6 +388,10 @@ const _ra=runAct;runAct=function(k,off,inst){const a=ACTS.find(x=>x.k===k);let c
  window._ra51={cost:cost,gm:gm};const n=S.q.length;try{return _ra.apply(this,arguments)}finally{if(S.q.length>n)S.q[S.q.length-1].cost=cost;window._ra51=null}};
 const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arguments);try{const k=typeof a==='string'?a:(a&&a.k);if(!off&&['embassy','pact','alliance','trade','research'].includes(k)){const iso=(typeof c==='string'?c:(c&&c.iso))||SH.iso;const p=Math.round(acceptChance(k,iso)*100);const m=document.querySelector('.dlg .mpad,.mdl .mpad');if(m&&!m.querySelector('.odd51'))m.insertAdjacentHTML('beforeend','<div class="odd51" style="margin-top:4px;font-weight:700">Chance they accept: about '+p+'%. If they refuse, your coins are returned.</div>')}}catch(e){}return r};
 }catch(e){console.log('ra51',e)}})();
+/* Arabic paused pill (lane1) */
+(function(){try{const fix=()=>{const e=document.getElementById('pz33');if(e&&window.PREF22&&PREF22.lang==='ar'){const s=e.querySelector('span');if(s&&!/متوقف/.test(s.textContent)){s.innerHTML='متوقف. اضغط <b>تشغيل</b> للبدء.';e.dir='rtl'}}};new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});}catch(e){}})();
+/* hint banner clears the top HUD in portrait; Next chip hides while the banner shows (lane1) */
+(function(){try{const s=document.createElement('style');s.textContent='body:has(#hint.on) #next23{display:none!important}';document.head.appendChild(s)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
 window.BUILD50=window.BUILD50||'dev';
 (function(){

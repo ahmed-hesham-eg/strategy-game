@@ -163,3 +163,4 @@ Status values: TODO / DONE. DONE needs: implemented + tested in running game + o
 - DONE embassy/treaty refusal: coins refunded + refusal mail + odds line in dialog. Proof: tests/refund51.py PASS (refund after 14 ticks, mail present), shot ODDS51.png (Chance they accept: about 95%).
 - DONE espionage on day 0 left army Unknown (spied=0 falsy; knows() now !=null). Proof: tests/spy51.py before Unknown, after 700k. DONE away dialog Arabic sentences+plurals (shot AWAY_AR.png), ticker 'Day N:' + country names + inbox 'D Mon' in Arabic (AR4tu probe).
 - DONE war dialog Arabic rules + battle losses line + cinematic swallows taps (tests/momclick51.py: tap on overlay at map point opens no sheet). Battle-result render pixels not viewed.
+- DONE Arabic country sheet lost Declare war + Diplomacy/Hostile/Gifts tabs (fix50 found Trade button by English text; now by onclick). Proof: tests/sheet51.py PASS ar+en; Hostile/Gifts tab Arabic.

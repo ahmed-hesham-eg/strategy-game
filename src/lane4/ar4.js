@@ -66,6 +66,17 @@ function l4name(full){
  return ws.map(l4trw).join(' ')}
 var _cnre=null;function cnames(s){try{if(!_cnre){var N=names(),ks=Object.keys(N).filter(function(k){return k.length>3&&/^[a-z .'-]+$/.test(k)}).sort(function(a,b){return b.length-a.length});_cnre=[new RegExp('\\b('+ks.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('|')+')\\b','gi'),N]}return s.replace(_cnre[0],function(x){return _cnre[1][x.toLowerCase()]||x})}catch(e){return s}}
 var RULES=[
+[/^Hostile$/,function(){return 'عدائية'}],[/^Gifts$/,function(){return 'الهدايا'}],
+[/^Strait of Hormuz: (.+) is at war and searches ships\. Shipping costs rise\.$/,function(m){return 'مضيق هرمز: '+nm(m[1])+' في حالة حرب وتفتش السفن. ترتفع تكاليف الشحن.'}],
+[/^(.+) and (.+) formed a coalition against (.+)\.$/,function(m){return nm(m[1])+' و'+nm(m[2])+' شكّلتا تحالفًا ضد '+nm(m[3])+'.'}],
+[/^Resource cut-off: (\d+) trade deals? with (.+) (?:were|was) stopped\.$/,function(m){return 'قطع الموارد: أُوقفت '+m[1]+' اتفاقيات تجارية مع '+nm(m[2])+'.'}],
+[/^(.+) steps in to defend (.+)\.$/,function(m){return nm(m[1])+' تتدخل للدفاع عن '+nm(m[2])+'.'}],
+[/^(.+) declared war on (.+) after an ultimatum\.$/,function(m){return nm(m[1])+' أعلنت الحرب على '+nm(m[2])+' بعد إنذار.'}],
+[/^(.+) and (.+) formed a defensive alliance(?: because of tension with (.+))?\.$/,function(m){return nm(m[1])+' و'+nm(m[2])+' شكّلتا حلفًا دفاعيًا'+(m[3]?' بسبب التوتر مع '+(m[3]==='you'?'بلدك':nm(m[3])):'')+'.'}],
+[/^(.+) raises defense spending because of (?:tension with (.+)|its goal: (.+))\.$/,function(m){var w=m[2]?'التوتر مع '+(m[2]==='you'?'بلدك':nm(m[2])):('هدفها: '+(tu(m[3])||m[3]).trim());return nm(m[1])+' ترفع الإنفاق الدفاعي بسبب '+w+'.'}],
+[/^(.+) buys (.+) from (.+) to cover a shortage\.$/,function(m){var r=tu(m[2]);return nm(m[1])+' تشتري '+(r?r.trim():m[2])+' من '+nm(m[3])+' لتغطية النقص.'}],
+[/^The alliance between (.+) and (.+) expired\.$/,function(m){return 'انتهى التحالف بين '+nm(m[1])+' و'+nm(m[2])+'.'}],
+[/^(.+) fell out of the superpower group\.$/,function(m){return nm(m[1])+' خرجت من مجموعة القوى العظمى.'}],
 [/^You have no reason for war against (.+)\. If you attack anyway:$/,function(m){return 'ليس لديك سبب للحرب على '+nm(m[1])+'. إذا هاجمت رغم ذلك:'}],
 [/^Your reputation drops by (\d+)$/,function(m){return 'تنخفض سمعتك بمقدار \u2066'+m[1]+'\u2069'}],
 [/^Relations fall by (\d+) with every country$/,function(m){return 'تتراجع العلاقات بمقدار \u2066'+m[1]+'\u2069 مع كل دولة'}],
@@ -156,7 +167,8 @@ var RULES=[
  [/^"(.+)"$/,function(m){var q=tu(m[1]);return q?'«'+q+'»':null}],
  [/^\s*· (.+)$/,function(m){var q=tu(m[1]);return q?'· '+q:null}],
  [/^(President|Prime Minister|Chancellor|Premier|Sovereign) (.+)$/,function(m){var q=tu(m[1]);return q?q+' '+(l4name(m[2])||m[2]):null}],
- [/^Welcome, (.+)$/,function(m){return 'أهلاً، '+m[1]}],
+ [/^Welcome, (.+)$/,function(m){return 'أهلاً، '+(m[1]==='Commander'?'أيها القائد':m[1])}],
+[/^(أهلاً|مرحباً)[,،] Commander$/,function(m){return m[1]+'، أيها القائد'}],
  [/^\(([^()]+)\)\. (.+)$/,function(m){var a=tu(m[1]),b=tu(m[2]);return a&&b?'('+a+'). '+b:null}],
  [/^(?:\(([^)]+)\)\. )?Population ([\d.,kKMB]+), (a large army for its size|a small army|a modest army|an elite army|a strong army|a token army)(?:, resources: (.+))?\. Little industry to start\. Build power, lumber and factories first\.$/,function(m){var A={'a large army for its size':'جيش كبير بالنسبة لحجمها','a small army':'جيش صغير','a modest army':'جيش متواضع','an elite army':'جيش نخبة','a strong army':'جيش قوي','a token army':'جيش رمزي'}[m[3]];var rs=m[4]?'، الموارد: '+m[4].split(', ').map(nm).join('، '):'';var cl=m[1]?'('+(nm(m[1])||m[1])+'). ':'';return cl+'السكان \u2066'+m[2]+'\u2069، '+A+rs+'. صناعة قليلة في البداية. ابنِ الكهرباء والأخشاب والمصانع أولاً.'}],
  [/^(.+)$/,function(m){var cs=[],r=cre();if(!r)return null;var k=m[1].replace(r,function(x){cs.push(x);return '{c}'});if(!/^\{c\}(?:, \{c\})*\.?$/.test(k))return null;return cs.map(nm).join('، ')+(k.slice(-1)==='.'?'.':'')}],
@@ -292,6 +304,7 @@ function tu(s){var t=s.trim();if(!t)return null;
  if(!r){var RA=RULES.concat(SEG);for(var i=0;i<RA.length;i++){var m=RA[i][0].exec(t);if(m){var q=RA[i][1](m);if(q){r=q;break}}}}
  if(!r&&/[\d\u0660-\u0669\u06f0-\u06f9]{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) [\d\u0660-\u0669]{4}/.test(t)){var MA={Jan:'يناير',Feb:'فبراير',Mar:'مارس',Apr:'أبريل',May:'مايو',Jun:'يونيو',Jul:'يوليو',Aug:'أغسطس',Sep:'سبتمبر',Oct:'أكتوبر',Nov:'نوفمبر',Dec:'ديسمبر'};r=t.replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/,function(x){return MA[x]});var pi=r.indexOf(' \u00b7 ');if(pi>0){var pq=tu(r.slice(0,pi));if(pq)r=pq.trim()+r.slice(pi)}}
  if(r&&/[\u0600-\u06ff]/.test(r)&&/[A-Za-z]{4}/.test(r))r=cnames(r);
+ if(!r&&/^[\u0600-\u06ff]/.test(t)&&/\b(concrete|rubber|water|salt|rare earths?)\b/.test(t)){var RW={concrete:'الخرسانة',rubber:'المطاط',water:'المياه',salt:'الملح','rare earth':'المعادن النادرة','rare earths':'المعادن النادرة'};r=t.replace(/\b(concrete|rubber|water|salt|rare earths?)\b/g,function(x){return RW[x]})}
  return r?s.replace(t,r):null}
 var uo=new WeakMap(),uobs=null;
 function uwalk(n){var w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT),x,L=[];while((x=w.nextNode()))L.push(x);
