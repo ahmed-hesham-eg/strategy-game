@@ -70,6 +70,12 @@ function ru(x){x=String(x).trim();if(x==='coins')return 'عملة';var R={concre
 function mx(x){x=String(x).replace(/[\u2066-\u2069]/g,'');if(/^[\d.,%\-+ kKM]+$/.test(x))return x;var q=nm(x);if(q===x&&/[A-Za-z]/.test(x)){var t2=tu(x);if(t2)return t2.trim()}return q}
 var RULES=[
 /* hand ui rules (lane1) */
+[/^(.+) under way: (\d+) days?$/,function(m){return (tu(m[1])||m[1])+' قيد التنفيذ: '+sg(m[2])+' يوم'}],
+
+[/^Learn the true size of their army\.$/,function(){return 'اعرف الحجم الحقيقي لجيشهم.'}],
+[/^In progress, (\d+) d left$/,function(m){return 'قيد التنفيذ، متبقي '+sg(m[1])+' يوم'}],
+[/^(\d+) d left$/,function(m){return 'متبقي '+sg(m[1])+' يوم'}],
+
 [/^(Reason: )?Tension with (.+)\.?$/,function(m){return (m[1]?'السبب: ':'')+'التوتر مع '+nameAr(m[2].replace(/\.$/,''))}],
 
 [/^(Allied|Friendly|Neutral|Tense|Hostile|At war)\s+(-?\d+)$/,function(m){return ({Allied:'متحالف',Friendly:'ودي',Neutral:'محايد',Tense:'متوتر',Hostile:'عدائي','At war':'في حالة حرب'})[m[1]]+' '+sg(m[2])}],
