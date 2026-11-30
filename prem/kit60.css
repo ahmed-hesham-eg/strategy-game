@@ -102,3 +102,14 @@
 .itext,.mdl .sub{font-size:14px}
 .mdl .tip{min-width:20px;min-height:20px}
 }
+
+/* fix4: phones: dialogs leave part of the map visible; one painted plate style */
+@media (max-height:460px){
+.dlg.mdl,.dlg.bdlg{max-width:min(620px,72vw)!important}
+}
+@media (max-width:480px){.dlg.mdl,.dlg.bdlg{max-width:calc(100% - 12px)!important}}
+.mdl .ibody .char{
+  border:2px solid #b8912f!important;border-radius:9px!important;
+  background:radial-gradient(ellipse at 50% 35%,#6f5a38 0%,#3b2e1a 75%,#241a0d 100%)!important;
+  box-shadow:inset 0 0 0 1px #f6d98a66,inset 0 0 14px #000b,0 2px 4px #0006!important}
+.mdl .ibody .char svg{filter:drop-shadow(0 2px 3px #000a)}

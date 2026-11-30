@@ -48,3 +48,14 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
 
 /* fix2: Welcome dialog shows the leader portrait instead of the generic medal */
 (function(){try{var _i=window.infoModal||infoModal;if(!_i)return;var w=function(t){var r=_i.apply(this,arguments);try{if(/^Welcome/.test(t)&&window.portrait60){var ch=document.querySelector('#f2 .mdl .ibody .char');var p=window.portrait60(MY);if(ch&&p)ch.innerHTML='<div style="width:100%;height:100%;background:url(assets/prem/leader'+p.n+'.webp) center/cover"></div>'}}catch(e){}return r};infoModal=w}catch(e){}})();
+
+/* fix4: HUD counters get a name (tooltip, and a tap toast for the coin counter) so the HUD coin is not mistaken for the country budget */
+(function(){try{
+  var T=function(a,b){return window.T60?window.T60(a):a};
+  var names=[['Prestige','Prestige: your standing in the world'],null,null,['Population','Population: tap for the rules'],['Treasury','Treasury: coins you can spend now. The small number is coins per day.']];
+  function tag(){var all=document.querySelectorAll('#hudr .cnt,#hudl .cnt,#f1 .cnt');var top=document.querySelector('#hud, #topbar');
+    var l=[].slice.call(document.querySelectorAll('.cnt'));if(l.length<5)return;var f=l.slice(0,5);
+    f.forEach(function(e,i){var n=names[i];if(!n||e.dataset.n60)return;e.dataset.n60=1;e.title=T(n[1]);e.setAttribute('aria-label',T(n[1]));
+      if(i===4&&!e.getAttribute('onclick'))e.addEventListener('click',function(){try{toast(T(n[1]))}catch(x){}})})}
+  new MutationObserver(tag).observe(document.body,{childList:true,subtree:true});tag();
+}catch(e){}})();
