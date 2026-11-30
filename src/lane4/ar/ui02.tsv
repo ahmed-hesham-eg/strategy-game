@@ -1,0 +1,64 @@
+What affects it	ما الذي يؤثر فيه
+Interior Minister	وزير الداخلية
+People of your country. They work, pay taxes and join the army.	شعب بلدك. يعملون ويدفعون الضرائب وينضمون إلى الجيش.
+Population screen	شاشة السكان
+Population now: {n}, change	عدد السكان الآن: {n}، التغير
+per day	في اليوم
+Food: enough ({n} extra). Hunger makes people leave.	الغذاء: كافٍ ({n} فائض). الجوع يجعل الناس يغادرون.
+Mood {n}%. Happy people have more children.	المزاج {n}%. السعداء ينجبون أطفالاً أكثر.
+Taxes {n}%. Low taxes help growth.	الضرائب {n}%. الضرائب المنخفضة تساعد النمو.
+Treasurer	أمين الخزانة
+Your money. It pays for buildings, army and trade.	أموالك. تدفع تكاليف المباني والجيش والتجارة.
+Where money goes	أين يذهب المال
+Treasury: {n}	الخزينة: {n}
+Net per day: {n}	الصافي يومياً: {n}
+Army upkeep: {n} per day	تكلفة الجيش: {n} في اليوم
+Taxes {n}%. Higher taxes give more money but lower mood.	الضرائب {n}%. ضرائب أعلى تعطي مالاً أكثر لكنها تخفض المزاج.
+Chief of Protocol	رئيس المراسم
+Prestige shows how respected your country is.	المكانة تُظهر مدى احترام بلدك.
+World ranking	ترتيب العالم
+Prestige now: {n}	المكانة الآن: {n}
+Gained from goals, achievements and wise decisions.	تُكتسب من الأهداف والإنجازات والقرارات الحكيمة.
+It is not for sale. You earn it by playing well.	ليست للبيع. تكسبها باللعب الجيد.
+Industry Minister	وزير الصناعة
+Iron and other raw materials. Buildings and army need them.	الحديد وسائر المواد الخام. المباني والجيش يحتاجانها.
+Resources	الموارد
+Iron: {n} wood: {n}	الحديد: {n}، الخشب: {n}
+Mines and factories make more. Power cuts slow them.	المناجم والمصانع تنتج المزيد. وانقطاع الكهرباء يبطئها.
+You can also trade for what you lack.	يمكنك أيضاً التجارة لتحصل على ما ينقصك.
+Energy Minister	وزير الطاقة
+Power made against power used. Short power slows mines and factories.	الكهرباء المنتجة مقابل المستهلكة. نقصها يبطئ المناجم والمصانع.
+Open Build	فتح قائمة البناء
+Made: {n}, used: {n}	المنتَج: {n}، المستهلَك: {n}
+You have enough power.	لديك كهرباء كافية.
+Power is SHORT. Build more power plants.	الكهرباء ناقصة. ابنِ محطات طاقة أكثر.
+Each factory and mine uses power.	كل مصنع ومنجم يستهلك كهرباء.
+Labour Minister	وزير العمل
+Share of jobs that have workers.	نسبة الوظائف التي لها عمال.
+Workers ready: {n}%	العمال الجاهزون: {n}%
+Falls when population or health spending is low.	تنخفض عندما يقل السكان أو الإنفاق الصحي.
+Empty jobs make buildings produce less.	الوظائف الشاغرة تجعل المباني تنتج أقل.
+Chief of Staff	رئيس الديوان
+How happy your people are. Below {n}% expect protests.	مدى سعادة شعبك. تحت {n}% توقع احتجاجات.
+Taxes and rules	الضرائب والقواعد
+Mood now: {n}%	المزاج الآن: {n}%
+Food, power, jobs and low taxes raise it.	الغذاء والكهرباء والوظائف والضرائب المنخفضة ترفعه.
+Hard decisions and war can lower it.	القرارات الصعبة والحرب قد تخفضه.
+Very low mood for a long time ends in revolt.	المزاج المنخفض جداً لوقت طويل ينتهي بثورة.
+Defence Minister	وزير الدفاع
+The size of your army. It decides wars and keeps rivals careful.	حجم جيشك. يحسم الحروب ويجعل الخصوم حذرين.
+War room	غرفة الحرب
+Army: {n}	الجيش: {n}
+Upkeep: {n} coins per day	التكلفة: {n} عملة في اليوم
+Train more in the War room. A bigger army costs more every day.	درّب المزيد في غرفة الحرب. الجيش الأكبر يكلّف أكثر كل يوم.
+Standing of your government. Earned by playing: missions, good choices, a calm country and power. Speeds up building and research. Cannot be bought.	مكانة حكومتك. تُكتسب باللعب: المهام والخيارات الجيدة والبلد الهادئ والقوة. تسرّع البناء والبحث. لا يمكن شراؤها.
+Raw metal for factories and arms. Made by mines, spent by industry and the army. Stock now {n}.	معدن خام للمصانع والأسلحة. تنتجه المناجم وتستهلكه الصناعة والجيش. المخزون الآن {n}.
+Used in building. Made by lumber camps. Stock now {n}.	يُستخدم في البناء. تنتجه معسكرات قطع الأخشاب. المخزون الآن {n}.
+People of your country: {n} ({n}). Grows with food, health and good mood. Supplies workers and soldiers.	شعب بلدك: {n} ({n}). ينمو بالغذاء والصحة والمزاج الجيد. يوفر العمال والجنود.
+Money: {n} ({n}). Income {n} per day. Taxes, trade and exports add. Buildings, army and aid spend it.	المال: {n} ({n}). الدخل {n} في اليوم. الضرائب والتجارة والصادرات تزيده. المباني والجيش والمساعدات تنفقه.
+Power made / used: {n} / {n}. If use is higher, mines and factories slow down and people get angry.	الكهرباء المنتجة / المستهلكة: {n} / {n}. إن زاد الاستهلاك تتباطأ المناجم والمصانع ويغضب الناس.
+Share of jobs that have workers: {n}%. Falls when population or health spending is too low.	نسبة الوظائف التي لها عمال: {n}%. تنخفض عندما يقل السكان أو الإنفاق الصحي كثيراً.
+Approval: {n}%. Food, power, jobs, taxes and your decisions move it. Below {n}% expect protests.	الرضا: {n}%. الغذاء والكهرباء والوظائف والضرائب وقراراتك تحركه. تحت {n}% توقع احتجاجات.
+Electricity	الكهرباء
+Workers	العمال
+Mood	المزاج

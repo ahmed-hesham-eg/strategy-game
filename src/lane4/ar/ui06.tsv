@@ -1,0 +1,88 @@
+Start with power. Open Build (factory icon, bottom bar) and build {n} Thermal Power Plants.	ابدأ بالكهرباء. افتح البناء (أيقونة المصنع في الشريط السفلي) وابنِ {n} محطات طاقة حرارية.
+Good. People need food. Build {n} Farms the same way.	جيد. الناس تحتاج غذاءً. ابنِ {n} مزارع بالطريقة نفسها.
+Open Missions (checklist icon, bottom left). It lists your next step and its reward.	افتح المهام (أيقونة القائمة، أسفل اليسار). تعرض خطوتك التالية ومكافأتها.
+Press play (bottom right) to let time run. The slow speed is fine. Pause any time.	اضغط تشغيل (أسفل اليمين) ليمرّ الوقت. السرعة البطيئة مناسبة. يمكنك الإيقاف في أي وقت.
+Wait for buildings to finish. Embassies and deals come later, when your neighbours trust you.	انتظر انتهاء المباني. السفارات والاتفاقات تأتي لاحقاً عندما يثق بك جيرانك.
+{c} moves troops near your border	{c} تحرك قوات قرب حدودك
+{c} is gathering forces. Raise your army, improve relations or find allies before it becomes an ultimatum.	{c} تحشد قواتها. عزّز جيشك أو حسّن العلاقات أو ابحث عن حلفاء قبل أن يتحول الأمر إلى إنذار.
+Warning: {c} gathers troops	تحذير: {c} تحشد قوات
+Our scouts report troops moving to the border of {c}. You have {n} days. Raise relations above {n} with a gift, a pact or an embassy, or they will fall further.	كشافتنا تبلغ عن قوات تتحرك نحو حدود {c}. أمامك {n} يوماً. ارفع العلاقات فوق {n} بهدية أو معاهدة أو سفارة وإلا ستتراجع أكثر.
+FINAL warning: {c} ({n} days)	تحذير أخير: {c} ({n} يوم)
+{c} is moving forces. You have {n} days. Raise relations above {n} with a gift, a pact or an embassy.	{c} تحرك قواتها. أمامك {n} يوماً. ارفع العلاقات فوق {n} بهدية أو معاهدة أو سفارة.
+Deadline passed: {c}	انتهت المهلة: {c}
+You did not calm things down in time. Relations with {c} fell. Gifts, a pact or an embassy can still repair them.	لم تهدّئ الأمور في الوقت المناسب. تراجعت العلاقات مع {c}. الهدايا أو المعاهدة أو السفارة ما زالت قادرة على إصلاحها.
+Tension eased with {c}	هدأ التوتر مع {c}
+Talks worked. {c} pulled its troops back from the border.	نجحت المحادثات. {c} سحبت قواتها من الحدود.
+Ultimatum from {c}	إنذار من {c}
+{c} demands that you stop opposing it or face war. They will strike in about {n} days if nothing changes. You can raise relations, grow your army, or find allies.	{c} تطالبك بالتوقف عن معارضتها وإلا الحرب. ستضرب بعد نحو {n} يوماً إن لم يتغير شيء. يمكنك رفع العلاقات أو تكبير جيشك أو إيجاد حلفاء.
+{c} declares war on you	{c} تعلن الحرب عليك
+The warnings were ignored. Their army is moving. Open the War room.	تم تجاهل التحذيرات. جيشهم يتحرك. افتح غرفة الحرب.
+{c} backed down	{c} تراجعت
+They did not think the attack was worth it. Keep your guard up.	لم يروا أن الهجوم يستحق. ابقَ حذراً.
+{c} asks for a ceasefire	{c} تطلب وقف إطلاق النار
+You held the line. The war is over.	صمدت. انتهت الحرب.
+You lost the war with {c}	خسرت الحرب مع {c}
+A harsh peace: you paid {n}% of your coins and lost {n}% of your people.	سلام قاسٍ: دفعت {n}% من عملاتك وخسرت {n}% من شعبك.
+{c} pushed into your land	{c} توغلت في أرضك
+Their forces took ground. They now hold {n}% of what they need. Your army lost {n}%.	قواتهم احتلت أرضاً. يسيطرون الآن على {n}% مما يحتاجونه. جيشك خسر {n}%.
+UN condemns your attack on {c}	الأمم المتحدة تدين هجومك على {c}
+You attacked without a reason. Your reputation fell and {n} countries put sanctions on you.	هاجمت بلا سبب. تراجعت سمعتك و{n} دول فرضت عليك عقوبات.
+Spies exposed in {c}	كشف جواسيس في {c}
+Your spies were caught. {c} is angry and your reputation dropped.	قُبض على جواسيسك. {c} غاضبة وتراجعت سمعتك.
+War: {c} is at war with you	حرب: {c} في حرب معك
+A state of war now exists between you and {c}. Allies may be asked to help. Trade with them has stopped.	قامت حالة حرب بينك وبين {c}. قد يُطلب من الحلفاء المساعدة. توقفت التجارة معها.
+Research complete	اكتمل البحث
+A research level has been completed. New options may be open in the Research screen.	اكتمل مستوى من البحث. قد تتوفر خيارات جديدة في شاشة الأبحاث.
+Prestige {n}	المكانة {n}
+Your government earned {n} prestige this month for	حصلت حكومتك على {n} مكانة هذا الشهر مقابل
+Danger: officers plot against you	خطر: الضباط يتآمرون عليك
+Army loyalty is very low and the people are unhappy. A coup is near. Pay the army or lower corruption now.	ولاء الجيش منخفض جداً والناس غير راضين. الانقلاب قريب. ادفع للجيش أو خفّض الفساد الآن.
+Politics screen	شاشة السياسة
+Corruption scandal	فضيحة فساد
+The press exposed your corruption. Mood and reputation fell.	كشفت الصحافة فسادك. تراجع المزاج والسمعة.
+Danger: the people are furious	خطر: الشعب غاضب جداً
+Danger: the population keeps falling	خطر: عدد السكان يستمر في الانخفاض
+A coalition forms against you	يتشكل تحالف ضدك
+Other states fear your strength. Expect sanctions and pacts against you.	الدول الأخرى تخشى قوتك. توقع عقوبات ومعاهدات ضدك.
+Other states fear your strength. Three of them put sanctions on you for {n} days.	الدول الأخرى تخشى قوتك. ثلاث منها فرضت عليك عقوبات لمدة {n} يوماً.
+Warning about your nuclear program	تحذير بشأن برنامجك النووي
+Other states noticed your enrichment work. They warn you to stop. Relations fell by {n}.	لاحظت دول أخرى عمل التخصيب لديك. تحذرك من التوقف. تراجعت العلاقات بمقدار {n}.
+UN resolution on your nuclear program	قرار للأمم المتحدة بشأن برنامجك النووي
+Sabotage at a nuclear site	تخريب في موقع نووي
+An unknown service damaged your equipment. The stage was delayed {n} days.	جهة مجهولة أتلفت معداتك. تأخرت المرحلة {n} يوماً.
+Your nuclear test shook the world	تجربتك النووية هزّت العالم
+The UN condemned the test. Relations fell by {n} with every country. You are now a nuclear power.	أدانت الأمم المتحدة التجربة. تراجعت العلاقات بمقدار {n} مع كل دولة. أنت الآن قوة نووية.
+Nuclear strike on {c}	ضربة نووية على {c}
+The world is in shock. Sanctions come first. If tension does not fall, nuclear states may answer in stages.	العالم في صدمة. العقوبات أولاً. إن لم يهدأ التوتر قد ترد الدول النووية على مراحل.
+Allies of {c} threaten you	حلفاء {c} يهددونك
+States that trusted them cut all contact and mass troops. Step two is close.	الدول التي وثقت بهم قطعت كل اتصال وحشدت قواتها. الخطوة الثانية قريبة.
+{c} threatens a strike on your program	{c} تهدد بضرب برنامجك
+Riots in {c}	شغب في {c}
+Goal reached: Done	تم بلوغ الهدف
+Prestige +{n}	المكانة +{n}
+Well done. Prestige {n}.	أحسنت. المكانة {n}.
+First 30 days done: well started	انتهت أول 30 يوماً: بداية جيدة
+First 30 days are over	انتهت أول 30 يوماً
+You finished the starter plan. Bonus: {n} prestige.	أنهيت خطة البداية. مكافأة: {n} مكانة.
+The starter plan is over. Keep following your missions at your own pace.	انتهت خطة البداية. تابع مهامك بالسرعة التي تناسبك.
+AI countries are hit too, and many change plans for about {n} days.	الدول التي يقودها الذكاء الاصطناعي تتأثر أيضاً وكثير منها يغيّر خططه لنحو {n} يوماً.
+Treasury:	الخزينة:
+Income per day:	الدخل اليومي:
+Power: {n} made, {n} used	الكهرباء: {n} منتجة، {n} مستهلكة
+Mood: {n}%. Tax rate: {n}.	المزاج: {n}%. معدل الضريبة: {n}.
+Monthly report	التقرير الشهري
+Treasurer: monthly report	أمين الخزانة: التقرير الشهري
+Foreign office	وزارة الخارجية
+Intelligence	الاستخبارات
+Press	الصحافة
+Interior Minister	وزير الداخلية
+Ministry of Science	وزارة العلوم
+United Nations	الأمم المتحدة
+General staff	هيئة الأركان
+Your office	مكتبك
+Advisors	المستشارون
+Advisor	المستشار
+Prime minister	رئيس الوزراء
+Space agency	وكالة الفضاء
+Atomic agency	وكالة الطاقة الذرية
+Foreign ministry	وزارة الخارجية
