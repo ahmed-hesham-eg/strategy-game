@@ -214,3 +214,4 @@ QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unv
 - FIX53 DONE: Army footer capital names (Abuja, Tripoli...) and troop-select banner now Arabic. Proof tests/cap53.py, shot dep53.png pixel-checked (طرابلس), atk53 banner Arabic.
 
 QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unverified after 100s and 113s timeouts.
+- FIX53b DONE: no-deposit warning, You chose prefix, treasurer monthly body, power repaired toast Arabic. Proof tests/misc53.py (inbox53.png, toast53.png).
