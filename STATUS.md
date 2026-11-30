@@ -48,3 +48,6 @@ Items 1,2,3,5,6: number signs, safe area, trade dialog sticky buttons and picker
 
 ## 07:47 fix-b
 Fix round B: relations drift/cause log, map lines cleanup (no lines in Political, max 8 thin lines in Relations, tap to isolate)
+
+## 07:49 fix-c
+Fix round C: war cards use illustrations, Menu with Save/Load/Settings

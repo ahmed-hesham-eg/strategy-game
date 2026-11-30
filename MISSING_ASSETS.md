@@ -6,3 +6,4 @@ Assets generated but not wired to a screen (no matching screen or game object ye
 - ui/loading, non-event inbox mail images.
 - No art exists for: premium, fish, salt buildings.
 Missing files never break the game (SVG placeholder stays).
+- nuke card uses war/missile_launch, capt uses war/occupation (no dedicated nuclear/captured art)
