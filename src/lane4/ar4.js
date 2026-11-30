@@ -7,13 +7,14 @@ var G=window;
 function V(n){try{return (0,eval)(n)}catch(e){return undefined}}
 function isAr(){return !!(G.PREF22&&G.PREF22.lang==='ar')}
 var NM=null;
+var ALIAS51={'w. sahara':'الصحراء الغربية','s. sudan':'جنوب السودان'};
 function names(){
- if(NM)return NM;NM={};
+ if(NM)return NM;NM=Object.assign({},ALIAS51);
  try{var cd=V('CD'),dn=new Intl.DisplayNames(['ar'],{type:'region'});
   for(var i in cd){var a2=G.AR22&&G.AR22.I3&&G.AR22.I3[i];if(!a2)continue;try{var ar=dn.of(a2);if(ar&&ar!==a2)NM[cd[i].name.toLowerCase()]=ar}catch(e2){}}}catch(e){}
  return NM}
 function nameAr(v){
- var s=String(v==null?'':v),l=s.toLowerCase();
+ var s=String(v==null?'':v),l=s.toLowerCase();if(ALIAS51[l])return ALIAS51[l];
  var d=G.AR22&&G.AR22.D;if(d){for(var k in d)if(k.toLowerCase()===l)return d[k]}
  return names()[l]||(G.AR4&&AR4.n&&AR4.n[l])||s}
 function tr(s){return (G.AR4&&AR4.s&&AR4.s[s])||s}
@@ -69,6 +70,8 @@ function ru(x){x=String(x).trim();if(x==='coins')return 'عملة';var R={concre
 function mx(x){x=String(x).replace(/[\u2066-\u2069]/g,'');if(/^[\d.,%\-+ kKM]+$/.test(x))return x;var q=nm(x);if(q===x&&/[A-Za-z]/.test(x)){var t2=tu(x);if(t2)return t2.trim()}return q}
 var RULES=[
 /* hand ui rules (lane1) */
+[/^(Reason: )?Tension with (.+)\.?$/,function(m){return (m[1]?'السبب: ':'')+'التوتر مع '+nameAr(m[2].replace(/\.$/,''))}],
+
 [/^(Allied|Friendly|Neutral|Tense|Hostile|At war)\s+(-?\d+)$/,function(m){return ({Allied:'متحالف',Friendly:'ودي',Neutral:'محايد',Tense:'متوتر',Hostile:'عدائي','At war':'في حالة حرب'})[m[1]]+' '+sg(m[2])}],
 
 [/^Their army (?:vs|مقابل) yours:$/,function(){return 'جيشهم مقابل جيشك:'}],
