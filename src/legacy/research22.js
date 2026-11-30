@@ -38,7 +38,7 @@ doRes=function(r,c,inst){const b=RB,cs=rcost(b,r,c),gm=Math.max(1,Math.ceil(cs*.
  if(nlv(b,r,c)>=5){return}
  if(!inst&&S.rcur&&(!open2()||S.rcur2)){toast(open2()?'Both labs are busy':'The lab is busy');return}
  if(inst){if(S.gems<gm){toast('Not enough prestige');return}S.gems-=gm;S.rs[b][r][c]++;S.rdone++;toast('Researched '+RTREE[b].rows[r][c])}
- else{const dur=Math.max(1,Math.round(cs*(1-cut())));const o={b,r,c,left:dur,total:dur};if(!S.rcur)S.rcur=o;else S.rcur2=o;toast('Research started: '+dur+' days')}
+ else{const dur=Math.max(1,Math.round(cs*(1-cut())));const o={b,r,c,left:dur,total:dur};if(!S.rcur)S.rcur=o;else S.rcur2=o;void 0}
  closeModal();updHUD();renderBranch()};
 function busyAt(b,r,c){return[S.rcur,S.rcur2].some(x=>x&&x.b===b&&x.r===r&&x.c===c)}
 nodeClick=function(r,c){const b=RB,t=RTREE[b],nm=t.rows[r][c],lv=nlv(b,r,c),e=eff22(b,r,c);
@@ -57,12 +57,12 @@ function lines(){const g=document.querySelector('.ngrid');if(!g)return;let sv=g.
 renderBranch=function(){ens();const t=RTREE[RB];
  let h='<div class="bhd"><div class="back" onclick="openResearch()">'+ic('back',18)+'</div><span>'+t.n+'</span><em>Bonus +'+Math.round(rbonus(RB)*100)+'% &middot; Labs '+((S.rcur?1:0)+(S.rcur2?1:0))+'/'+(open2()?2:1)+(open2()?'':' (2nd lab after 8 researches)')+' &middot; Contracts '+contracts()+' (-'+Math.round(cut()*100)+'% time)</em></div><div class="ngrid n22">';
  for(let r=0;r<NR;r++)for(let c=0;c<5;c++){const lv=nlv(RB,r,c),lk=nlocked(RB,r,c),run=busyAt(RB,r,c);const nm=t.rows[r][c];if(!nm)continue;const cs=Math.max(1,Math.round(rcost(RB,r,c)*(1-cut())));const rc=run?(S.rcur&&S.rcur.b===RB&&S.rcur.r===r&&S.rcur.c===c?S.rcur:S.rcur2):null;
-  h+='<div class="ncell" data-n="'+r+'-'+c+'"><div class="node2'+(lk?' lock':'')+(lv>=5?' max':'')+(run?' run':'')+'" onclick="nodeClick('+r+','+c+')"><div class="ni2">'+ic(nodeIcon(RB,nm),22)+'</div><div class="nm2">'+nm+'</div><div class="tr2" style="background:'+TCOL[c]+'">'+ROM[c]+'</div><div class="nb">'+ic('clock',12)+(run?rc.left+'d':cs)+'<div class="pb2"><i style="width:'+(run?Math.round((1-rc.left/rc.total)*100):lv*20)+'%"></i></div>'+lv+'/5</div></div></div>'}
+  h+='<div class="ncell" data-n="'+r+'-'+c+'"><div class="node2'+(lk?' lock':'')+(lv>=5?' max':'')+(run?' run':'')+'" onclick="nodeClick('+r+','+c+')"><div class="ni2">'+ic(nodeIcon(RB,nm),22)+'</div><div class="nm2">'+nm+'</div><div class="tr2" style="background:'+TCOL[c]+'">'+ROM[c]+'</div><div class="nb">'+ic('clock',12)+(run?realLeft50(rc)+'d':cs)+'<div class="pb2"><i style="width:'+(run?Math.round((1-rc.left/rc.total)*100):lv*20)+'%"></i></div>'+lv+'/5</div></div></div>'}
  h+='</div>';fshow('branch','<div class="branch">'+h+'</div>',{full:1,re:renderBranch});setNav(null);setTimeout(lines,30)};
 openResearch=function(){ens();let h='<div class="bn"><span>Research</span></div><div class="sbody">@@ST@@<div class="rgrid">';
- Object.keys(RTREE).forEach(k=>{const t=RTREE[k];let done=0,nxt='',cost='';for(let r=0;r<NR;r++)for(let c=0;c<5;c++){if(nlv(k,r,c)>=1)done++;if(!nxt&&nlv(k,r,c)<5&&!nlocked(k,r,c)){nxt=t.rows[r][c];cost=Math.round(rcost(k,r,c)*(1-cut()))}}
+ Object.keys(RTREE).forEach(k=>{const t=RTREE[k];let done=0,nxt='',cost='';for(let r=0;r<NR;r++)for(let c=0;c<5;c++){if(nlv(k,r,c)>=1)done++;if(!nxt&&nlv(k,r,c)<5&&!nlocked(k,r,c)){nxt=t.rows[r][c];cost=realDays50(k,r,c)}}
   h+='<div class="rcard'+(k==='space'&&branchLv(k)===0?' gray':'')+'" onclick="openBranch(\''+k+'\')"><div class="rimg">'+researchPhoto(t.art,k)+'</div><div class="rstrip">'+nxt+'<b>'+cost+' d.</b></div><div class="rname">'+t.n+'</div><div class="rcost">'+done+'/'+NR*5+' cards</div><div class="pbar"><i style="width:'+Math.round(done/(NR*5)*100)+'%"></i></div></div>'});
- const run=x=>RTREE[x.b].rows[x.r][x.c]+' ('+x.left+' d.)';
+ const run=x=>RTREE[x.b].rows[x.r][x.c]+' ('+realLeft50(x)+' d.)';
  const stt='<div class="rstat" style="font-size:11px;line-height:1.25;white-space:normal;padding:2px 6px 6px">'+(S.rcur?'Lab 1: '+run(S.rcur):'Lab 1 idle')+(open2()?(S.rcur2?' | Lab 2: '+run(S.rcur2):' | Lab 2 idle'):' | Lab 2 opens at 8 researches ('+S.rdone+'/8)')+' | Contracts: '+contracts()+' (-'+Math.round(cut()*100)+'% time)</div>';h=h.replace('@@ST@@',stt)+'</div></div>';
  fshow('research',dlg(h,{cls:'res',w:'min(640px,calc(100% - 16px))'}),{re:openResearch});setNavMain(4)};
 const st=document.createElement('style');st.textContent='.branch .n22{position:relative;overflow:auto;display:grid;grid-template-rows:repeat(8,62px);grid-auto-rows:62px;align-content:start}.n22 .ncell{z-index:1}.n22 .ncell:after,.n22 .ncell:before{display:none!important}.n22 .node2{min-height:54px}.branch .n22{column-gap:22px;padding:6px 12px 10px}.bhd em{font-size:11px}';document.head.appendChild(st);

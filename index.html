@@ -937,7 +937,7 @@ function openBranch(k){RB=k;renderBranch()}
 let RB='war';
 function doRes(r,c,inst){const cs=rcost(RB,r,c),gm=Math.max(1,Math.ceil(cs*.5));if(S.rcur){toast('The lab is busy');return}
   if(inst){if(S.gems<gm){toast('Not enough prestige');return}S.gems-=gm;S.rs[RB][r][c]++;S.rdone++;toast('Researched '+RTREE[RB].rows[r][c])}
-  else{const dur=Math.max(1,Math.round(cs*(1-.0*rbonus(RB))));S.rcur={b:RB,r,c,left:dur,total:dur};toast('Research started: '+dur+' days')}closeModal();updHUD();renderBranch()}
+  else{const dur=Math.max(1,Math.round(cs*(1-.0*rbonus(RB))));S.rcur={b:RB,r,c,left:dur,total:dur};void 0}closeModal();updHUD();renderBranch()}
 function openChain(){RB='eco';renderBranch()}
 /* ================= ARMY ================= */
 function openArmy(){renderArmy()}
@@ -1138,7 +1138,7 @@ function infoBld(id){const b=BYID[id];fmodal(mdl('<div class="bn"><span>'+b.n+'<
 function renderBM(){const b=BYID[BM.id],cost=bmCost();const gm=bgems(b,BM.q);
   const h='<div class="bn"><span>'+b.n+'</span></div><div class="mbody"><div class="mth bart">'+bArt(b.id,160,120)+'</div><div class="mcol">'+costRows(cost)+'</div></div>'
    +bar2(0,BM.q,'bmq','BM.q=Math.max(1,Math.floor(+this.value||1));bmUpd()','bmMax()','+10','BM.q+=10;renderBM()')
-   +'<div class="mrows"><div class="row"><span>Production per day:</span><span class="rv">'+bmProd()+'</span></div><div class="row"><span>Electricity consumption:</span><span class="rv">'+(b.elec?'+':'')+(b.elec?b.elec*BM.q:Math.round(b.use*BM.q*100)/100)+' '+ic('bolts',16)+'</span></div></div>'
+   +'<div class="mrows"><div class="row"><span>Production per day:</span><span class="rv">'+bmProd()+'</span></div>'+(b.use?'<div class="row"><span>Electricity consumption:</span><span class="rv">'+Math.round(b.use*BM.q*100)/100+' '+ic('bolts',16)+'</span></div>':'')+'</div>'
    +twoBtn('<div class="btn gold two" onclick="doBuild(1)">Instantly<span class="sub">'+ic('gem',14)+gm+'</span></div>','<div class="btn green two" onclick="doBuild(0)">Build<span class="sub">'+ic('clock',14)+b.days+' d.</span></div>');
   fmodal(mdl(h,'min(540px,calc(100% - 16px))'))}
 function bmProd(){const b=BYID[BM.id],m=1+rbonus('eco');if(b.out){const r=Object.keys(b.out)[0];return fmt(b.out[r]*BM.q*m)+' '+ic(r==='coins'?'coin':r,18)}return fmt(b.elec*BM.q)+' '+ic('bolts',18)}
@@ -4455,7 +4455,7 @@ doRes=function(r,c,inst){const b=RB,cs=rcost(b,r,c),gm=Math.max(1,Math.ceil(cs*.
  if(nlv(b,r,c)>=5){return}
  if(!inst&&S.rcur&&(!open2()||S.rcur2)){toast(open2()?'Both labs are busy':'The lab is busy');return}
  if(inst){if(S.gems<gm){toast('Not enough prestige');return}S.gems-=gm;S.rs[b][r][c]++;S.rdone++;toast('Researched '+RTREE[b].rows[r][c])}
- else{const dur=Math.max(1,Math.round(cs*(1-cut())));const o={b,r,c,left:dur,total:dur};if(!S.rcur)S.rcur=o;else S.rcur2=o;toast('Research started: '+dur+' days')}
+ else{const dur=Math.max(1,Math.round(cs*(1-cut())));const o={b,r,c,left:dur,total:dur};if(!S.rcur)S.rcur=o;else S.rcur2=o;void 0}
  closeModal();updHUD();renderBranch()};
 function busyAt(b,r,c){return[S.rcur,S.rcur2].some(x=>x&&x.b===b&&x.r===r&&x.c===c)}
 nodeClick=function(r,c){const b=RB,t=RTREE[b],nm=t.rows[r][c],lv=nlv(b,r,c),e=eff22(b,r,c);
@@ -4474,12 +4474,12 @@ function lines(){const g=document.querySelector('.ngrid');if(!g)return;let sv=g.
 renderBranch=function(){ens();const t=RTREE[RB];
  let h='<div class="bhd"><div class="back" onclick="openResearch()">'+ic('back',18)+'</div><span>'+t.n+'</span><em>Bonus +'+Math.round(rbonus(RB)*100)+'% &middot; Labs '+((S.rcur?1:0)+(S.rcur2?1:0))+'/'+(open2()?2:1)+(open2()?'':' (2nd lab after 8 researches)')+' &middot; Contracts '+contracts()+' (-'+Math.round(cut()*100)+'% time)</em></div><div class="ngrid n22">';
  for(let r=0;r<NR;r++)for(let c=0;c<5;c++){const lv=nlv(RB,r,c),lk=nlocked(RB,r,c),run=busyAt(RB,r,c);const nm=t.rows[r][c];if(!nm)continue;const cs=Math.max(1,Math.round(rcost(RB,r,c)*(1-cut())));const rc=run?(S.rcur&&S.rcur.b===RB&&S.rcur.r===r&&S.rcur.c===c?S.rcur:S.rcur2):null;
-  h+='<div class="ncell" data-n="'+r+'-'+c+'"><div class="node2'+(lk?' lock':'')+(lv>=5?' max':'')+(run?' run':'')+'" onclick="nodeClick('+r+','+c+')"><div class="ni2">'+ic(nodeIcon(RB,nm),22)+'</div><div class="nm2">'+nm+'</div><div class="tr2" style="background:'+TCOL[c]+'">'+ROM[c]+'</div><div class="nb">'+ic('clock',12)+(run?rc.left+'d':cs)+'<div class="pb2"><i style="width:'+(run?Math.round((1-rc.left/rc.total)*100):lv*20)+'%"></i></div>'+lv+'/5</div></div></div>'}
+  h+='<div class="ncell" data-n="'+r+'-'+c+'"><div class="node2'+(lk?' lock':'')+(lv>=5?' max':'')+(run?' run':'')+'" onclick="nodeClick('+r+','+c+')"><div class="ni2">'+ic(nodeIcon(RB,nm),22)+'</div><div class="nm2">'+nm+'</div><div class="tr2" style="background:'+TCOL[c]+'">'+ROM[c]+'</div><div class="nb">'+ic('clock',12)+(run?realLeft50(rc)+'d':cs)+'<div class="pb2"><i style="width:'+(run?Math.round((1-rc.left/rc.total)*100):lv*20)+'%"></i></div>'+lv+'/5</div></div></div>'}
  h+='</div>';fshow('branch','<div class="branch">'+h+'</div>',{full:1,re:renderBranch});setNav(null);setTimeout(lines,30)};
 openResearch=function(){ens();let h='<div class="bn"><span>Research</span></div><div class="sbody">@@ST@@<div class="rgrid">';
- Object.keys(RTREE).forEach(k=>{const t=RTREE[k];let done=0,nxt='',cost='';for(let r=0;r<NR;r++)for(let c=0;c<5;c++){if(nlv(k,r,c)>=1)done++;if(!nxt&&nlv(k,r,c)<5&&!nlocked(k,r,c)){nxt=t.rows[r][c];cost=Math.round(rcost(k,r,c)*(1-cut()))}}
+ Object.keys(RTREE).forEach(k=>{const t=RTREE[k];let done=0,nxt='',cost='';for(let r=0;r<NR;r++)for(let c=0;c<5;c++){if(nlv(k,r,c)>=1)done++;if(!nxt&&nlv(k,r,c)<5&&!nlocked(k,r,c)){nxt=t.rows[r][c];cost=realDays50(k,r,c)}}
   h+='<div class="rcard'+(k==='space'&&branchLv(k)===0?' gray':'')+'" onclick="openBranch(\''+k+'\')"><div class="rimg">'+researchPhoto(t.art,k)+'</div><div class="rstrip">'+nxt+'<b>'+cost+' d.</b></div><div class="rname">'+t.n+'</div><div class="rcost">'+done+'/'+NR*5+' cards</div><div class="pbar"><i style="width:'+Math.round(done/(NR*5)*100)+'%"></i></div></div>'});
- const run=x=>RTREE[x.b].rows[x.r][x.c]+' ('+x.left+' d.)';
+ const run=x=>RTREE[x.b].rows[x.r][x.c]+' ('+realLeft50(x)+' d.)';
  const stt='<div class="rstat" style="font-size:11px;line-height:1.25;white-space:normal;padding:2px 6px 6px">'+(S.rcur?'Lab 1: '+run(S.rcur):'Lab 1 idle')+(open2()?(S.rcur2?' | Lab 2: '+run(S.rcur2):' | Lab 2 idle'):' | Lab 2 opens at 8 researches ('+S.rdone+'/8)')+' | Contracts: '+contracts()+' (-'+Math.round(cut()*100)+'% time)</div>';h=h.replace('@@ST@@',stt)+'</div></div>';
  fshow('research',dlg(h,{cls:'res',w:'min(640px,calc(100% - 16px))'}),{re:openResearch});setNavMain(4)};
 const st=document.createElement('style');st.textContent='.branch .n22{position:relative;overflow:auto;display:grid;grid-template-rows:repeat(8,62px);grid-auto-rows:62px;align-content:start}.n22 .ncell{z-index:1}.n22 .ncell:after,.n22 .ncell:before{display:none!important}.n22 .node2{min-height:54px}.branch .n22{column-gap:22px;padding:6px 12px 10px}.bhd em{font-size:11px}';document.head.appendChild(st);
@@ -4734,7 +4734,7 @@ openResearch=function(){const r=_or.apply(this,arguments);
      const runs=[S.rcur,S.rcur2].filter(function(x){return x&&x.b===k});
      let st='';
      if(runs.length){const x=runs[0],nm=RTREE[k].rows[x.r][x.c],pg=x.total?Math.round((1-x.left/x.total)*100):0;
-       st='<div style="font-size:11px;font-weight:700;color:#0b5a2a;line-height:1.2">Researching: '+nm+'<br>'+Math.max(0,Math.ceil(x.left))+' days left &middot; '+pg+'%</div><div style="height:6px;border-radius:3px;background:rgba(0,0,0,.2);overflow:hidden"><div style="height:100%;width:'+pg+'%;background:#2a8a3a"></div></div>'}
+       st='<div style="font-size:11px;font-weight:700;color:#0b5a2a;line-height:1.2">Researching: '+nm+'<br>'+Math.max(0,Math.ceil(x.left/(rate42().r||1)))+' days left &middot; '+pg+'%</div><div style="height:6px;border-radius:3px;background:rgba(0,0,0,.2);overflow:hidden"><div style="height:100%;width:'+pg+'%;background:#2a8a3a"></div></div>'}
      else st='<div style="font-size:11px;opacity:.75">Nothing running here</div>';
      const dots=[0,1].map(function(n){const used=n===0?S.rcur:S.rcur2,open=n===0||two;const mine=used&&used.b===k;return'<i title="Lab '+(n+1)+(open?'':' (locked)')+'" style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:3px;border:2px solid #fff;background:'+(!open?'#777':mine?'#2ecc40':used?'#e0a020':'#cfd8dc')+'"></i>'}).join('');
      el.style.position='relative';
@@ -4851,22 +4851,23 @@ function scale42(){return Math.max(.4,Math.min(4,Math.sqrt(S.s||1)))}
 function cost42(b,r,c){return Math.round(dur42(b,r,c)*200*scale42())}
 function rate42(){const lab=S.bcnt.lab||0;if(lab<1)return{r:0,lab:0,sci:0,pw:0,fund:0};
  const labF=Math.min(2.5,.75+.25*lab),sci=.7+.1*((S.min&&S.min.hea)||1),pw=(typeof elecGen==='function'&&elecUse()>elecGen()*1.001)?.5:1,fund=.8+.1*((S.min&&S.min.eco)||1);
- return{r:labF*sci*pw*fund*(1+((S.ncb43&&S.ncb43.sci)||0)),lab:labF,sci,pw,fund}}
+ let cb43=(S.ncb43&&S.ncb43.sci)||0;try{if(!cb43&&typeof nc43==='function'&&typeof dom43==='function'){const v43=nc43();const dm43=dom43(v43);if(dm43&&v43[dm43[0]]>=45&&dm43[0]==='sci')cb43=.1}}catch(e){}
+ return{r:labF*sci*pw*fund*(1+cb43),lab:labF,sci,pw,fund}}
 function daysTxt42(d){return d>=360?(Math.round(d/36.5)/10)+' years':d>=60?Math.round(d/30)+' months':d>=14?Math.round(d/7)+' weeks':d+' days'}
 (function(){const _d=doRes;doRes=function(r,c,inst){if(!inst){if(!(S.bcnt.lab>0)){toast('Build a Research Lab first');return}
  const cs=cost42(RB,r,c);if(S.coins<cs){toast('Needs '+fmt(cs)+' coins for the research funding');return}
  const before=[S.rcur,S.rcur2];_d.apply(this,arguments);const o=(S.rcur&&S.rcur!==before[0])?S.rcur:((S.rcur2&&S.rcur2!==before[1])?S.rcur2:null);
- if(o){const d=dur42(RB,r,c);o.left=d;o.total=d;o.cost=cs;S.coins-=cs;updHUD()}return}
+ if(o){const d=dur42(RB,r,c);o.left=d;o.total=d;o.cost=cs;S.coins-=cs;updHUD();toast('Research started: '+realDays50(RB,r,c)+' days')}return}
  return _d.apply(this,arguments)}})();
 (function(){const _n=nodeClick;nodeClick=function(r,c){_n.apply(this,arguments);try{const b=RB,nm=RTREE[b].rows[r][c];if(nlocked(b,r,c)||nlv(b,r,c)>=5)return;const d=dur42(b,r,c),R=rate42(),cs=cost42(b,r,c),real=R.r>0?Math.ceil(d/R.r):0;
- const pt=document.querySelector('.mbody .pt');if(!pt)return;let h=pt.innerHTML;h=h.replace(/<b>Time:<\/b>[\s\S]*?(<br>|$)/,'<b>Time:</b> '+(real?daysTxt42(real)+' ('+real+' days) at your current speed':'needs a Research Lab')+'.<br><b>Cost:</b> '+fmt(cs)+' coins.<br><b>Speed:</b> '+(R.r?'x'+(Math.round(R.r*100)/100)+' (labs x'+R.lab.toFixed(2)+', scientists x'+R.sci.toFixed(1)+', power x'+R.pw+', funding x'+R.fund.toFixed(1)+')':'0, build a lab')+'.<br>');pt.innerHTML=h;
+ const pt=document.querySelector('.mbody .pt');if(!pt)return;let h=pt.innerHTML;h=h.replace(/<b>Time:<\/b>[\s\S]*?(<br>|$)/,'<b>Time:</b> '+(real?daysTxt42(real)+(daysTxt42(real)!==real+' days'?' ('+real+' days)':'')+' at your current speed':'needs a Research Lab')+'.<br><b>Cost:</b> '+fmt(cs)+' coins.<br><b>Speed:</b> '+(R.r?'x'+(Math.round(R.r*100)/100)+' (labs x'+R.lab.toFixed(2)+', scientists x'+R.sci.toFixed(1)+', power x'+R.pw+', funding x'+R.fund.toFixed(1)+')':'0, build a lab')+'.<br>');pt.innerHTML=h;
  document.querySelectorAll('.mfoot .btn.green .sub').forEach(e=>{e.innerHTML=ic('clock',14)+(real?daysTxt42(real):'no lab')})}catch(e){console.log('d42',e)}}})();
 (function(){const _t=tickDay;tickDay=function(){const a=S.rcur,b=S.rcur2;S.rcur=null;S.rcur2=null;let e;try{_t.apply(this,arguments)}catch(x){e=x}
  if(S.over||!MY){S.rcur=S.rcur||a;S.rcur2=S.rcur2||b;if(e)throw e;return}
  S.rcur=a;S.rcur2=b;try{const R=rate42().r;if(a){a.left-=R;if(a.left<=0){a.left=0;finishRes()}}
  if(b&&S.rcur2===b){b.left-=R;if(b.left<=0){S.rs[b.b][b.r][b.c]++;S.rdone++;toast(RTREE[b.b].rows[b.r][b.c]+' level '+S.rs[b.b][b.r][b.c]);S.rcur2=null}}
  if(S.rcur&&S.rcur.left<=0)S.rcur=null}catch(x){console.log('t42',x)}if(e)throw e}})();
-(function(){const _r=renderBranch;renderBranch=function(){const x=_r.apply(this,arguments);try{document.querySelectorAll('.ncell').forEach(el=>{const m=/(\d+)-(\d+)/.exec(el.getAttribute('data-n')||'');if(!m)return;const nb=el.querySelector('.nb');if(!nb)return;const run=el.querySelector('.node2.run');const t=[].slice.call(nb.childNodes).find(n=>n.nodeType===3);if(!t||/\//.test(t.nodeValue)&&false)return;const d=dur42(RB,+m[1],+m[2]);if(!run)t.nodeValue=daysTxt42(d).replace(' years','y').replace(' months',' mo').replace(' weeks',' wk').replace(' days','d')})}catch(e){}return x}})();
+(function(){const _r=renderBranch;renderBranch=function(){const x=_r.apply(this,arguments);try{document.querySelectorAll('.ncell').forEach(el=>{const m=/(\d+)-(\d+)/.exec(el.getAttribute('data-n')||'');if(!m)return;const nb=el.querySelector('.nb');if(!nb)return;const run=el.querySelector('.node2.run');const t=[].slice.call(nb.childNodes).find(n=>n.nodeType===3);if(!t||/\//.test(t.nodeValue)&&false)return;const rd42=(typeof realDays50==='function')?realDays50(RB,+m[1],+m[2]):0;const d=(typeof rd42==='number'&&rd42>0)?rd42:dur42(RB,+m[1],+m[2]);if(!run)t.nodeValue=daysTxt42(d).replace(' years','y').replace(' months',' mo').replace(' weeks',' wk').replace(' days','d')})}catch(e){}return x}})();
 if(location.hash==='#dev42')setTimeout(()=>{const out={err:[]},o={};try{S.name='T';S.pick=false;beginGame('EGY');closeModal();S.speed=0;S.coins=1e7;S.hoff=1;RB='eco';
  o.durs=[0,1,2,3,4].map(c=>dur42('eco',0,c));o.space=dur42('space',0,0);o.nuke=dur42('eco',3,2);
  doRes(0,0,0);if(S.rcur)out.err.push('started without lab');S.bcnt.lab=1;const c0=S.coins;doRes(0,0,0);if(!S.rcur)out.err.push('no start');if(S.coins>=c0)out.err.push('no cost');
@@ -5384,7 +5385,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;try{if(F2&&F2
 /* a paused game must not tick: some code sets S.speed=0 without stopping the timer */
 setInterval(()=>{try{if(S&&S.speed===0&&window._tm){clearInterval(window._tm);window._tm=null}}catch(e){}},200);
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130141045';
+window.BUILD50='20261130142221';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -5404,8 +5405,12 @@ new MutationObserver(()=>requestAnimationFrame(add)).observe(document.body,{chil
 trMax=function(){const half=S.coins*0.5;TR.q=Math.max(1,Math.floor(half/(trPrice()/TR.q)));renderTrade();toast('Quantity set so the deal costs at most half your coins. Type a number for more.')};})();
 /* settings: show which option is selected */
 (function(){const st=document.createElement('style');st.textContent='.btn.sel50{box-shadow:0 0 0 3px #f2c14e,0 0 10px #f2c14e88 !important;filter:brightness(1.15)}.btn.sel50::before{content:"\\2713  "}';document.head.appendChild(st);
-const mark=()=>{try{document.querySelectorAll('.dlg .btn[onclick*="pref22("]').forEach(b=>{const m=/pref22\('([a-z]+)','([^']+)'\)/.exec(b.getAttribute('onclick')||'');if(!m)return;const cur=(PREF22||{})[m[1]];const on=String(cur)===m[2]||(cur===undefined&&((m[1]==='lang'&&m[2]==='en')||(m[1]==='sfx'&&m[2]==='on')||(m[1]==='mus'&&m[2]==='on')));b.classList.toggle('sel50',!!on)})}catch(e){}};
+const mark=()=>{try{document.querySelectorAll('.dlg .btn[onclick*="pref22("]').forEach(b=>{const m=/pref22\('([a-z]+)','([^']+)'\)/.exec(b.getAttribute('onclick')||'');if(!m)return;let cur=(PREF22||{})[m[1]];if((m[1]==='sfx'||m[1]==='mus')&&!cur)cur=(PREF22||{}).snd||'off';const on=String(cur)===m[2]||(cur===undefined&&m[1]==='lang'&&m[2]==='en');b.classList.toggle('sel50',!!on)})}catch(e){}};
 new MutationObserver(()=>requestAnimationFrame(mark)).observe(document.body,{childList:true,subtree:true});})();
+/* research time: one number everywhere = base days divided by the real lab speed */
+window.realDays50=function(b,r,c){try{const R=rate42();return R.r>0?Math.max(1,Math.ceil(dur42(b,r,c)/R.r)):'-'}catch(e){return '-'}};
+window.realLeft50=function(x){try{const R=rate42();return R.r>0?Math.max(0,Math.ceil(x.left/R.r)):Math.ceil(x.left)}catch(e){return Math.ceil(x.left)}};
+
 
 
 
@@ -5925,6 +5930,7 @@ if(location.hash==='#l4t')setTimeout(function(){
 })();
 </script><!--L4-END-->
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><!--/map3-->
+
 
 
 

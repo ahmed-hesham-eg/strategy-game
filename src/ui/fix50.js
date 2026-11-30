@@ -135,5 +135,8 @@ new MutationObserver(()=>requestAnimationFrame(add)).observe(document.body,{chil
 trMax=function(){const half=S.coins*0.5;TR.q=Math.max(1,Math.floor(half/(trPrice()/TR.q)));renderTrade();toast('Quantity set so the deal costs at most half your coins. Type a number for more.')};})();
 /* settings: show which option is selected */
 (function(){const st=document.createElement('style');st.textContent='.btn.sel50{box-shadow:0 0 0 3px #f2c14e,0 0 10px #f2c14e88 !important;filter:brightness(1.15)}.btn.sel50::before{content:"\\2713  "}';document.head.appendChild(st);
-const mark=()=>{try{document.querySelectorAll('.dlg .btn[onclick*="pref22("]').forEach(b=>{const m=/pref22\('([a-z]+)','([^']+)'\)/.exec(b.getAttribute('onclick')||'');if(!m)return;const cur=(PREF22||{})[m[1]];const on=String(cur)===m[2]||(cur===undefined&&((m[1]==='lang'&&m[2]==='en')||(m[1]==='sfx'&&m[2]==='on')||(m[1]==='mus'&&m[2]==='on')));b.classList.toggle('sel50',!!on)})}catch(e){}};
+const mark=()=>{try{document.querySelectorAll('.dlg .btn[onclick*="pref22("]').forEach(b=>{const m=/pref22\('([a-z]+)','([^']+)'\)/.exec(b.getAttribute('onclick')||'');if(!m)return;let cur=(PREF22||{})[m[1]];if((m[1]==='sfx'||m[1]==='mus')&&!cur)cur=(PREF22||{}).snd||'off';const on=String(cur)===m[2]||(cur===undefined&&m[1]==='lang'&&m[2]==='en');b.classList.toggle('sel50',!!on)})}catch(e){}};
 new MutationObserver(()=>requestAnimationFrame(mark)).observe(document.body,{childList:true,subtree:true});})();
+/* research time: one number everywhere = base days divided by the real lab speed */
+window.realDays50=function(b,r,c){try{const R=rate42();return R.r>0?Math.max(1,Math.ceil(dur42(b,r,c)/R.r)):'-'}catch(e){return '-'}};
+window.realLeft50=function(x){try{const R=rate42();return R.r>0?Math.max(0,Math.ceil(x.left/R.r)):Math.ceil(x.left)}catch(e){return Math.ceil(x.left)}};
