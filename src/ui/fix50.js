@@ -114,3 +114,10 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;try{if(F2&&F2
 setInterval(()=>{try{if(S&&S.speed===0&&window._tm){clearInterval(window._tm);window._tm=null}}catch(e){}},200);
 /* watchdog: when no dialog is open, resume the speed we paused and hide the chip, however the dialog was closed */
 setInterval(()=>{try{if(S&&S.rs50&&!document.querySelector('.dlg')){const s=S.rs50;S.rs50=0;setSpeed(s)}const e=document.getElementById('pz50');if(e&&!(S&&S.rs50)&&e.style.display!=='none')e.style.display='none'}catch(x){}},300);
+/* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
+window.BUILD50=window.BUILD50||'dev';
+(function(){
+ const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
+ st();setTimeout(st,500);setTimeout(st,2000);
+ const _om=openMenu;openMenu=function(){const r=_om.apply(this,arguments);try{const c=document.querySelector('.dlg .sv50cap');if(c&&!c.querySelector('.b50')){const b=document.createElement('div');b.className='b50';b.style.cssText='opacity:.75;margin-top:2px';b.textContent='Build '+BUILD50;c.appendChild(b)}}catch(e){}return r};
+})();
