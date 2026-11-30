@@ -1,0 +1,38 @@
+/* kit60.js: lane 2 item 3. Window animations, ghost close, number tick and flash, parallax. */
+(function(){
+'use strict';
+if(typeof ISTEST!=='undefined'&&ISTEST&&!/kit60/.test(location.hash))return;
+const K=window.PCFG.kit,R=()=>window.reduced60&&window.reduced60();
+document.documentElement.style.setProperty('--wms',K.winMs+'ms');document.documentElement.style.setProperty('--fms',K.flashMs+'ms');
+/* open animation: only when a container goes from no dialog to a dialog (a refresh keeps its dialog, so it never replays) */
+['f2','fl','f1'].forEach(id=>{const c=document.getElementById(id);if(!c)return;let had=false;
+  new MutationObserver(()=>{const d=c.querySelector('.dlg'),has=!!d;if(has&&!had&&!R()){d.classList.add('in60');const o=c.querySelector('.ov');if(o)o.classList.add('in60');setTimeout(()=>{d.classList.remove('in60');if(o)o.classList.remove('in60')},K.winMs+60)}had=has}).observe(c,{childList:true})});
+/* close animation: a ghost copy fades out while the real dialog goes away at once, so nothing waits on it */
+function ghost(id){if(R())return;const c=document.getElementById(id),d=c&&c.querySelector('.dlg');if(!d)return;const r=d.getBoundingClientRect();if(r.width<10)return;
+  const g=d.cloneNode(true);g.classList.remove('in60');g.classList.add('ghost60');g.style.cssText+=';left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;margin:0';
+  document.body.appendChild(g);setTimeout(()=>g.remove(),K.closeMs+40)}
+const _cmn=closeMain;window.closeMain=closeMain=function(){try{ghost('fl')}catch(e){}return _cmn.apply(this,arguments)};
+const _cm=closeModal;window.closeModal=closeModal=function(){try{ghost('f2')}catch(e){}return _cm.apply(this,arguments)};
+/* numbers tick up and down, with a brief flash */
+const KEYS=[['gems',()=>S.gems,fc],['iron',()=>S.res.iron,fmt],['wood',()=>S.res.wood,fmt],['pop',()=>S.pop,fmt],['coins',()=>S.coins,fmt]];
+const st=KEYS.map(()=>({disp:null,tgt:null,until:0,dir:0}));let raf=0;
+function nodeOf(i){const c=document.querySelectorAll('#topin .cnt')[i];if(!c)return null;for(const n of c.childNodes)if(n.nodeType===3&&n.nodeValue.trim())return {c,n};return null}
+function paint(){let busy=false;const now=performance.now();
+  KEYS.forEach((k,i)=>{const s=st[i];if(s.tgt==null)return;const o=nodeOf(i);
+    if(s.disp!==s.tgt){const d=s.tgt-s.disp;s.disp=Math.abs(d)<Math.max(1,Math.abs(s.tgt)*.0004)?s.tgt:s.disp+d*K.tickEase;busy=true}
+    if(o){const t=k[2](Math.round(s.disp));if(o.n.nodeValue!==t)o.n.nodeValue=t;
+      const want=now<s.until?(s.dir>0?'up60':'dn60'):'';if(want&&!o.c.classList.contains(want))o.c.classList.add(want)}});
+  raf=busy?requestAnimationFrame(paint):0}
+function onHud(){if(typeof S==='undefined'||!S||S.pick||!S.res||R())return;
+  const n=document.querySelectorAll('#topin .cnt').length;if(n!==5)return;const now=performance.now();
+  KEYS.forEach((k,i)=>{let v;try{v=+k[1]()}catch(e){return}if(!isFinite(v))return;const s=st[i];
+    if(s.tgt==null||Math.abs(v-s.tgt)>Math.max(1e9,1)*1e8){s.tgt=v;s.disp=v;return}
+    if(v!==s.tgt){if(Math.abs(v-s.tgt)>=Math.max(2,Math.abs(s.tgt)*K.flashPct)){s.until=now+K.flashMs;s.dir=v>s.tgt?1:-1}s.tgt=v}});
+  paint();if(!raf)raf=requestAnimationFrame(paint)}
+const _uh=updHUD;window.updHUD=updHUD=function(){const r=_uh.apply(this,arguments);try{onHud()}catch(e){window.ERR60k=''+e}return r};
+/* parallax on big illustrations inside dialogs */
+let px=0,py=0,pr=0;
+function par(){pr=0;document.querySelectorAll('.dlg .char img,.dlg .char svg,.dlg .a13 img').forEach(e=>{e.classList.add('par60');e.style.transform='translate('+(px*K.parallaxPx).toFixed(1)+'px,'+(py*K.parallaxPx).toFixed(1)+'px) scale(1.06)'})}
+document.addEventListener('pointermove',e=>{if(R())return;px=(e.clientX/innerWidth-.5)*2;py=(e.clientY/innerHeight-.5)*2;if(!pr)pr=requestAnimationFrame(par)},{passive:true});
+if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>{if(R()||e.gamma==null)return;px=Math.max(-1,Math.min(1,e.gamma/25));py=Math.max(-1,Math.min(1,((e.beta||45)-45)/25));if(!pr)pr=requestAnimationFrame(par)},{passive:true});
+})();

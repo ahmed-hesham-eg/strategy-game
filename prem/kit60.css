@@ -1,0 +1,47 @@
+/* premium feel pass, item 3: one UI kit. Light comes from the top left everywhere. */
+:root{--paper:url(../assets/prem/paper.webp);--brassTx:url(../assets/prem/brass.webp);--hdTx:url(../assets/prem/header.webp);
+ --brassG:linear-gradient(135deg,#fbe9a3 0%,#d9a83e 22%,#8f6417 48%,#e6bd58 74%,#9a6d1c 100%)}
+.dlg{border:4px solid transparent!important;border-radius:10px!important;
+ background:linear-gradient(180deg,#ffffff30,#0000 18%,#6a45161c 100%) padding-box,var(--paper) padding-box,linear-gradient(180deg,#e8d7b0,#d6c096) padding-box,var(--brassG) border-box!important;
+ background-blend-mode:normal,multiply,normal,normal!important;background-size:auto,256px,auto,auto!important;
+ box-shadow:0 0 0 1px #2b1b06,inset 1px 1px 0 #fff6cf,inset -1px -1px 0 #6a4a1488,inset 0 0 38px #7a4a1066,inset 0 0 90px #8a5a1a22,0 12px 28px #000c!important}
+.bn{background:linear-gradient(180deg,#ffffff38 0%,#ffffff00 42%,#00000040 100%),var(--hdTx) center/cover,#1f5f5f!important;border-top:1px solid #f3dc8f!important;border-bottom:3px solid #0f2f2e!important;border-radius:4px;
+ color:#f8e9bb!important;letter-spacing:.6px;text-shadow:0 -1px 0 #000b,0 1px 0 #ffffff40,0 2px 4px #0008!important;
+ box-shadow:inset 0 1px 0 #fff5,inset 0 -2px 4px #0006,0 2px 3px #0006,0 0 0 1px #2a1a06!important}
+.xb{background:radial-gradient(circle at 32% 28%,#fff6c8 0%,#e0b650 28%,#8f6417 78%),var(--brassTx)!important;background-blend-mode:normal,multiply!important;border:2px solid #4a3008!important;color:#3a2606!important;
+ box-shadow:inset 1px 1px 0 #fff8,inset -1px -2px 2px #0006,0 2px 4px #000a!important;transition:transform .1s,filter .15s}
+.xb:hover{filter:brightness(1.12) drop-shadow(0 0 5px #f6c84a)}.xb:active{transform:scale(.92)}
+.btn{transition:transform .08s,filter .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent;position:relative;overflow:hidden;
+ box-shadow:0 0 0 2px #1a2e26,0 4px 0 #0007,0 6px 8px #0005,inset 1px 1px 0 #fff8,inset -1px -2px 0 #0006!important}
+.btn:before{content:"";position:absolute;left:0;right:0;top:0;height:48%;background:linear-gradient(#ffffff40,#ffffff00);pointer-events:none}
+.btn:hover{filter:brightness(1.1);box-shadow:0 0 0 2px #1a2e26,0 4px 0 #0007,0 0 14px #f6d26a99,inset 1px 1px 0 #fff8,inset -1px -2px 0 #0006!important}
+.btn:active{transform:translateY(3px) scale(.985);filter:brightness(.94);box-shadow:0 0 0 2px #1a2e26,0 1px 0 #0007,inset 0 2px 5px #0008!important}
+.qb,.fb,.sq,.gbtn{transition:transform .08s,filter .15s}.qb:active,.fb:active,.sq:active,.gbtn:active{transform:scale(.93);filter:brightness(.92)}
+.qb:hover,.fb:hover{filter:brightness(1.1) drop-shadow(0 0 5px #f6d26a99)}
+.mfoot{background:var(--paper),linear-gradient(#e0cf9f,#d6c096)!important;background-blend-mode:multiply,normal!important;background-size:256px,auto!important}
+/* window open and close */
+.dlg.in60{animation:win60 var(--wms,190ms) cubic-bezier(.2,.9,.3,1.15)}
+@keyframes win60{from{opacity:0;transform:scale(.9) translateY(8px)}to{opacity:1;transform:none}}
+.ov.dim.in60{animation:dim60 .2s ease-out}@keyframes dim60{from{background:#0000}}
+.ghost60{position:fixed;z-index:999;pointer-events:none;animation:out60 var(--wms,150ms) ease-in forwards}
+@keyframes out60{to{opacity:0;transform:scale(.94) translateY(6px)}}
+.reduce60 .dlg.in60,.reduce60 .ghost60{animation:none}.reduce60 .ghost60{display:none}
+/* progress bars shine */
+.pbar,.bar{box-shadow:inset 0 1px 3px #0008,0 1px 0 #fff5}
+.pbar i{position:relative;overflow:hidden;transition:width .5s ease;box-shadow:inset 0 1px 0 #fffa}
+.pbar i:after,.bar i:after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,#fff0,#fff9,#fff0);animation:shine60b 2.2s linear infinite}
+@keyframes shine60b{from{transform:translateX(-120%)}to{transform:translateX(320%)}}
+.reduce60 .pbar i:after,.reduce60 .bar i:after{animation:none;display:none}
+.bar i,.ring i{transition:width .5s ease}.bar i{position:relative;overflow:hidden;display:block}
+/* number flash */
+.cnt.up60{animation:fup60 var(--fms,900ms) ease-out}.cnt.dn60{animation:fdn60 var(--fms,900ms) ease-out}
+@keyframes fup60{0%{text-shadow:0 0 8px #5fff7a;color:#9dffae}100%{text-shadow:none}}
+@keyframes fdn60{0%{text-shadow:0 0 8px #ff5a4a;color:#ffaaa0}100%{text-shadow:none}}
+.par60{will-change:transform;transition:transform .25s ease-out}
+/* every flat teal bar becomes the same embossed leather strip */
+.banner,.bhd,.rstrip,.bchip,.bonus,.sel{background:linear-gradient(180deg,#ffffff30 0%,#ffffff00 45%,#00000038 100%),var(--hdTx) center/cover,#1f5f5f!important;
+ text-shadow:0 -1px 0 #000a,0 1px 0 #ffffff30!important;color:#f8e9bb!important;box-shadow:inset 0 1px 0 #ffffff55,inset 0 -2px 3px #0006,0 1px 3px #0006!important;border-color:#c9a24a!important}
+.xbtn,.back,.bhd .back,.tip,.upbtn{background:radial-gradient(circle at 32% 28%,#fff1b5 0%,#d9a83e 32%,#7f5712 82%)!important;color:#3a2606!important;border-color:#3a2606!important;box-shadow:inset 1px 1px 0 #fff8,inset -1px -2px 2px #0006,0 2px 4px #000a!important}
+.btn.teal,.btn.green{background:linear-gradient(180deg,#ffffff28,#ffffff00 50%,#00000030),var(--hdTx) center/cover,#1f5f5f!important;border-color:#d9b24f!important}
+.btn.green{filter:saturate(1.15)}
+.obar{box-shadow:inset 0 1px 3px #0008}

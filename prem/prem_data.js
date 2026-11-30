@@ -30,3 +30,4 @@ window.PDATA={
   diffName:['Easy','Normal','Hard','Very hard'],
   diffNote:['A comfortable start.','A fair start.','You will have to work for it.','Few friends and many problems.']
 };
+window.PCFG.kit={winMs:190,closeMs:150,tickEase:.18,tickMinMs:350,flashPct:.012,flashMs:900,parallaxPx:5};
