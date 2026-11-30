@@ -174,3 +174,8 @@ html body #toast{display:block!important}
 .dlg.sheet .stats>*{flex:0 0 auto!important;margin:0!important;max-width:100%}
 .dlg.sheet .stats .rl{white-space:normal}
 }
+@media (max-width:520px){
+.dlg.sheet .bn{font-size:13px!important;justify-content:flex-start!important;padding-left:8px!important;padding-right:112px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dlg.sheet .bn .d3btn{right:44px!important;padding:0 8px!important;font-size:11px!important}
+.dlg.sheet .bn svg.fl{flex:none}
+}
