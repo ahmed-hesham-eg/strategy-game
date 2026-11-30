@@ -97,7 +97,7 @@ closeModal=function(){const r=_c.apply(this,arguments);try{setTimeout(()=>{if(!d
 (function(){
 const saved={};
 const keyOf=sb=>{const m=sb.closest('.mdl,.dlg,.layer,.flr')||document.body;const t=m.querySelector('.bn,.ttl,h2,h3');return (m.id||m.className)+'|'+(t?t.textContent.slice(0,40):'')};
-document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('sbody')&&t.scrollTop>0){saved[keyOf(t)]=t.scrollTop;saved.last=t.scrollTop}else if(t&&t.classList&&t.classList.contains('sbody')){saved[keyOf(t)]=0}},true);
+document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&(t.classList.contains('sbody')||t.classList.contains('ibody'))&&t.scrollTop>0){saved[keyOf(t)]=t.scrollTop;saved.last=t.scrollTop}else if(t&&t.classList&&(t.classList.contains('sbody')||t.classList.contains('ibody'))){saved[keyOf(t)]=0}},true);
 let busy=0;
-new MutationObserver(()=>{if(busy)return;busy=1;requestAnimationFrame(()=>{busy=0;try{document.querySelectorAll('.sbody').forEach(sb=>{const v=saved[keyOf(sb)];if(v>0&&sb.scrollTop===0&&!sb.__rs50){sb.__rs50=1;sb.scrollTop=v}})}catch(e){}})}).observe(document.body,{childList:true,subtree:true});
+new MutationObserver(()=>{if(busy)return;busy=1;requestAnimationFrame(()=>{busy=0;try{document.querySelectorAll('.sbody,.ibody').forEach(sb=>{const v=saved[keyOf(sb)];if(v>0&&sb.scrollTop===0&&!sb.__rs50){sb.__rs50=1;sb.scrollTop=v}})}catch(e){}})}).observe(document.body,{childList:true,subtree:true});
 })();
