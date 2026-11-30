@@ -5553,7 +5553,7 @@ document.addEventListener('click',function(e){const t=e.target&&e.target.closest
 setInterval(function(){try{if(typeof SH==='undefined'||!SH||!SH.iso||SH.iso===MY||S.cap[SH.iso])return;const t=[...document.querySelectorAll('.btn.gold')].find(x=>/^Trade with /.test(x.textContent||''));if(!t||t.parentNode.querySelector('.war50'))return;const p=t.parentNode;p.style.display='flex';p.style.gap='6px';t.style.flex='1';
  p.insertAdjacentHTML('beforeend','<div class="btn war50" style="flex:1;text-align:center;background:linear-gradient(#b02a2a,#7a1414);color:#fff" onclick="actClick(\'attack\')">Declare war on '+CD[SH.iso].name+'</div>')}catch(e){}},400);
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130175402';
+window.BUILD50='20261130175505';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6399,6 +6399,7 @@ G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0
 
 </script><!--L4-END-->
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
 
 
 
