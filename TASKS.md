@@ -155,3 +155,4 @@ Status values: TODO / DONE. DONE needs: implemented + tested in running game + o
   - War items: embassy plan refunded when war is declared, no new pact/alliance while at war ('Not while at war'), ceasefire refusal shows a date, relation band 75+ reads 'Very friendly' (Allied only for real alliances), Encyclopedia relation levels and win text match code. Proof: EM_war (toast 'Embassy plan cancelled by war, 20k coins refunded'), tests war47 err:[].
 - Proof: peace ends war pulse (log reads 'Peace with Laos (truce)', label Diplomacy), ceasefire refusal 'Try after 14 Dec' renders, attack screen force line + red 'Likely to lose' + arrow adds 10% (30000 of 300000), shots CF_peace AT_lose.
 - Proof: country card header keeps relations chip on the same row with an embassy (CARD1 shot, Tense (26) beside 332.6M).
+- Proof: at war the Hostile tile reads Attack (HOST_war shot); standing_deal.py err:[] at head.
