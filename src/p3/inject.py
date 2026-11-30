@@ -8,6 +8,7 @@ h=open(path,encoding='utf-8').read()
 h=re.sub(r'<script id="p3">.*?</script>\n?','',h,flags=re.S)
 if '#(p3t|' not in h:
     h=h.replace('const ISTEST=/^#(','const ISTEST=/^#(p3t|',1) if 'const ISTEST=/^#(' in h else h
+h=h.replace("!(S.rdone||[]).length)return {n:'>',t:'Start your first research.'","!(S.rcur||(typeof S.rdone==='number'?S.rdone:(S.rdone||[]).length)))return {n:'>',t:'Start your first research.'")
 js=''.join(open(f,encoding='utf-8').read()+'\n' for f in sorted(glob.glob(os.path.join(here,'p3_*.js'))))
 assert '</script>' not in js
 i=h.rindex('</body>')

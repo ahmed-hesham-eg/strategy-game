@@ -12,14 +12,15 @@ const ROLE_IDE={Monarchy:'King',Theocracy:'Supreme Leader',Communism:'General Se
 function role(){try{return ROLE_ISO[MY]||ROLE_IDE[CD[MY].ide]||'Leader'}catch(e){return'Leader'}}
 const STEPS=[
  {id:'hello',t:function(){return'Welcome, '+S.name+'. You are the '+role()+' of '+CD[MY].name},big:1,txt:function(){let p;try{p=profile(MY);const t=p.t;return p.text+' <b>Allies:</b> '+relNames(t.allies)+'. <b>Rivals:</b> '+relNames(t.rivals)+'. A short guided start takes about 5 minutes. Time is paused until you press Play.'}catch(e){return'A short guided start takes about 5 minutes. Time is paused until you press Play.'}},btn:'Start the guide'},
- {id:'top',t:function(){return'Your numbers'},txt:function(){return'The top bar shows your coins, materials and people. Tap any number to see what moves it. Green means growing, red means falling.'},tgt:'#top',next:1},
+ {id:'top',t:function(){return'Your numbers'},txt:function(){return'Left to right: <b>Prestige</b> (respect, earned by goals), <b>Iron</b>, <b>Wood</b>, <b>Population</b> and <b>Coins</b> (with the change per day). Hold your finger on any of them to see what moves it. Green means growing, red means falling.'},tgt:'#top',next:1},
  {id:'power',t:function(){return'1. Build power'},txt:function(){return'Machines and mines need power. Open <b>Construction</b> (crane button) and build 1 <b>Thermal Power Plant</b>.'},tgt:'.rb22[title="Construction"]',done:function(){return cnt('thermal')>T().b0.thermal}},
  {id:'farm',t:function(){return'2. Build a farm'},txt:function(){return'People need food or they leave. In Construction, build 1 <b>Farm</b>.'},tgt:'.rb22[title="Construction"]',done:function(){return cnt('farm')>T().b0.farm}},
  {id:'research',t:function(){return'3. Start research'},txt:function(){return'Open the <b>lab</b> (flask button, bottom left) and start any research. It runs in the background and makes your country stronger.'},tgt:'#bl [onclick="openResearch()"]',done:function(){return!!S.rcur||(S.rdone||0)>T().b0.rdone}},
  {id:'play',t:function(){return'4. Let time run'},txt:function(){return'Press <b>Play</b> (bottom right). Builds and research only move forward while time runs. You can pause at any time.'},tgt:'#br [onclick="setSpeed(1)"]',done:function(){return S.speed>0}},
  {id:'wait',t:function(){return'5. Watch it grow'},txt:function(){return'Your buildings finish in a few days. Watch the date and the top bar. The fast button speeds things up.'},tgt:'#br [onclick="setSpeed(5)"]',done:function(){return S.day>=T().d0+3},next:1},
  {id:'embassy',t:function(){return'6. Meet the world'},txt:function(){return'Open <b>Diplomacy</b> (globe button) or tap a neighbour on the map, and build an <b>embassy</b>. Treaties and trade need one.'},tgt:'.rb22[title="Diplomacy"]',done:hasEmbassy},
- {id:'missions',t:function(){return'7. Follow the missions'},txt:function(){return'Open <b>Missions</b> (list button, bottom left). They give the next step and a reward each time.'},tgt:'#bl [onclick="openQuests()"]',done:function(){return!!T().qopen}},
+ {id:'trade',t:function(){return'7. Trade with the world'},txt:function(){return'Open <b>Trade</b> (ship button, or the arrows at the top). Pick a country, choose a material, then <b>buy</b> what you lack or <b>sell</b> what you have extra. Friendly countries sell cheaper, and a trade agreement takes 15% off.'},tgt:'.rb22[title="Trade"],#xchg',done:function(){return!!T().topen}},
+ {id:'missions',t:function(){return'8. Follow the missions'},txt:function(){return'Open <b>Missions</b> (list button, bottom left). They give the next step and a reward each time.'},tgt:'#bl [onclick="openQuests()"]',done:function(){return!!T().qopen}},
  {id:'end',t:function(){return'You are ready'},big:1,txt:function(){return'Reward: coins and prestige. Next goals: make an ally, grow your army (Menu, Grand strategy, Army doctrine) and become a superpower. The Mission list keeps going. Good luck, '+S.name+'.'},btn:'Finish'}];
 P3.TUT_STEPS=STEPS;
 function active(){const t=S&&S.p3&&S.p3.tut;return!!(t&&!t.done&&!t.skipped)}
@@ -51,6 +52,8 @@ function never(){try{localStorage.setItem(KEYOFF,'1')}catch(e){}skip()}
 window.P3TUT={next:function(){const t=T(),s=STEPS[t.i];if(!s)return;if(t.i===0){advance();return}advance()},skip:skip,never:never,start:start,render:render,active:active,tick:tick};
 function tick(){try{if(!MY||!S||S.pick||!S.p3)return;if(active()){const t=T();if(t.i===0&&S.speed>0)setSpeed(0);const s=STEPS[t.i];if(s&&s.done&&s.done()&&!s.big){t.flash=(t.flash||0)+1;if(t.flash>=2){t.flash=0;advance();return}}else t.flash=0;render()}else render()}catch(e){}}
 setInterval(tick,600);
+const _ot=openTrade;openTrade=function(){const r=_ot.apply(this,arguments);try{if(S.p3&&S.p3.tut)S.p3.tut.topen=1}catch(e){}return r};
+setInterval(function(){try{const T={0:'Prestige: respect earned by goals and wins. Hold to see more.',1:'Iron in store. Hold to see what makes and uses it.',2:'Wood in store. Hold to see what makes and uses it.',3:'Population. Hold to see births and deaths.',4:'Coins. Tap to see where money comes from and goes.'};document.querySelectorAll('#topin .cnt').forEach(function(e,i){if(!e.title)e.title=T[i]||''})}catch(e){}},2000);
 const _oq=openQuests;openQuests=function(){const r=_oq.apply(this,arguments);try{if(S.p3&&S.p3.tut)S.p3.tut.qopen=1}catch(e){}return r};
 const _bg=beginGame;
 beginGame=function(iso){const r=_bg.apply(this,arguments);try{const off=(function(){try{return localStorage.getItem(KEYOFF)==='1'}catch(e){return false}})();
@@ -77,7 +80,8 @@ if(/^#p3t30/.test(location.hash)){setTimeout(async function(){const out={err:[],
   if(S.speed!==0)out.err.push('time ran before play');
   setSpeed(1);tick();tick();out.steps.push(stepId());if(stepId()!=='wait')out.err.push('play did not advance');
   setSpeed(0);for(let i=0;i<4;i++)tickDay();tick();tick();out.steps.push(stepId());if(stepId()!=='embassy')out.err.push('wait did not advance, at '+stepId()+' day '+S.day+' d0 '+T().d0);
-  fl(Object.keys(CD).find(i=>i!==MY)).embassy=true;tick();tick();out.steps.push(stepId());if(stepId()!=='missions')out.err.push('embassy did not advance');
+  fl(Object.keys(CD).find(i=>i!==MY)).embassy=true;tick();tick();out.steps.push(stepId());if(stepId()!=='trade')out.err.push('embassy did not advance');
+  openTrade();closeModal();tick();tick();out.steps.push(stepId());if(stepId()!=='missions')out.err.push('trade did not advance');
   openQuests();closeModal();tick();tick();out.steps.push(stepId());if(stepId()!=='end')out.err.push('missions did not advance');
   const c0=S.coins;P3TUT.next();out.done=T().done;if(!T().done)out.err.push('not finished');out.reward=Math.round(S.coins-c0)>0?1:0;if(!out.reward)out.err.push('no reward');
   if(document.getElementById('p3coach').style.display!=='none')out.err.push('coach still visible after finish');
