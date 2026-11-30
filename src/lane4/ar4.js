@@ -43,10 +43,37 @@ var MIN={Health:'الصحة',Education:'التعليم',Economy:'الاقتصا�
 var EXTRA={'rare earths':'المعادن النادرة','neighbours':'الجيران','No direct effect':'لا تأثير مباشر','Opens the trade screen':'يفتح شاشة التجارة'};
 function nm(x){var l=String(x).toLowerCase();return EXTRA[l]||(G.AR4&&AR4.s&&AR4.s[x])||nameAr(x)}
 function sg(x){return '\u2066'+x.replace('-','\u2212')+'\u2069'}
+/* leader-name transliteration for Arabic mode. Overrides restore names of Arabic/Iranian/Turkish
+   origin exactly; other names go through a letter-pattern transliterator. Only words that appear
+   in real leader names are affected. */
+var L4NO=(function(){var M={'ahmed':'أحمد','omar':'عمر','khalid':'خالد','tariq':'طارق','samir':'سمير','faisal':'فيصل','nasser':'ناصر','youssef':'يوسف','layla':'ليلى','amira':'أميرة','nadia':'نادية','fatima':'فاطمة','rania':'رانيا','salma':'سلمى','al-rashid':'الرشيد','mansour':'منصور','haddad':'حداد','el-amin':'الأمين','khalifa':'خليفة','barakat':'بركات','sayed':'سيد','aziz':'عزيز','hamdan':'حمدان','saleh':'صالح','reza':'رضا','shirin':'شيرين','leila':'ليلى','nasrin':'نسرين','parisa':'بريسا','yasamin':'ياسمين','tehrani':'طهراني','parsa':'بارسا','karimi':'كريمي','hosseini':'حسيني','ahmadi':'أحمدي','shirazi':'شيرازي','rahimi':'رحيمي','naderi':'نادري','arash':'آرش','farhad':'فرهاد','mehmet':'محمد','elif':'إليف','zeynep':'زينب','yilmaz':'يلماز','ozturk':'أوزتورك','aydin':'أيدين','arslan':'أرسلان','emre':'إمرة','selim':'سليم','aylin':'آيلين','ibrahim':'إبراهيم','amina':'أمينة','zainab':'زينب','fatou':'فاتو','aisha':'عائشة','imran':'عمران','hamza':'حمزة','maryam':'مريم','ayesha':'عائشة','khan':'خان','ahmedzai':'أحمدزاي','durrani':'دراني','afridi':'أفريدي','iqbal':'إقبال','rahman':'رحمن','hossain':'حسين','islam':'إسلام','chowdhury':'شودهري','james':'جيمس','george':'جورج','william':'ويليام','henry':'هينري','emma':'إيما','maria':'ماريا','sofia':'صوفيا','lucia':'لوشيا','carmen':'كارمن','elena':'إيلينا','giulia':'جوليا','louis':'لويس','camille':'كاميل','hannah':'حنة','anna':'آنا','marie':'ماري','gabriel':'جابرييل','rafael':'رافائيل','daniel':'دانيال','miriam':'مريم','yosef':'يوسف','moshe':'موشيه','noa':'نوعا','yael':'ياعيل','cohen':'كوهين','levi':'ليفي','ivan':'إيفان','petro':'بيترو','oksana':'أوكسانا','iryna':'إيرينا','shevchenko':'شيفتشينكو','kovalenko':'كوفالينكو','melnyk':'ميلنيك','olga':'أولغا','natasha':'ناتاشا','irina':'إيرينا','dmitri':'دميتري','sergei':'سيرغي','nikolai':'نيكولاي','ivanov':'إيفانوف','petrov':'بيتروف','volkov':'فولكوف','sokolov':'سوكولوف','morozov':'موروزوف','orlov':'أورلوف','viktor':'فيكتور','igor':'إيغور','alexei':'أليكسي','svetlana':'سفيتلانا','jose':'خوسيه','miguel':'ميغيل','javier':'خافيير','pablo':'بابلو','diego':'دييغو','lucas':'لوكاس','marco':'ماركو','luca':'لوكا','matteo':'ماتيو','giovanni':'جوفاني','julien':'جوليان','antoine':'أنتوان','hugo':'هوغو','erik':'إيريك','lars':'لارس','sven':'سفين','astrid':'أستريد','ingrid':'إنغريد','arjun':'أرجون','vikram':'فيكرام','rohan':'روهان','aditya':'أديتيا','raj':'راج','priya':'بريا','ananya':'أنانيا','lakshmi':'لاكشمي','kavita':'كافيتا','sharma':'شارما','patel':'باتيل','singh':'سينغ','mehta':'ميهتا','rao':'راو','gupta':'جوبتا','iyer':'آير','kwame':'كوامي','kofi':'كوفي','thabo':'ثابو','farai':'فاراي'};return M})();
+function l4trw(w){
+ var lw=w.toLowerCase();if(L4NO[lw])return L4NO[lw];
+ var dg=[['sch','ش'],['tch','تش'],['sh','ش'],['ch','تش'],['th','ث'],['ph','ف'],['kh','خ'],['gh','غ'],['zh','ج'],['ts','تس'],['ck','ك'],['qu','كو'],['oo','و'],['ee','ي'],['ei','ي'],['ai','اي'],['ay','اي'],['ey','ي'],['au','او'],['ou','و'],['oi','وي'],['eu','يو'],['ia','يا']];
+ var s1={a:'ا',b:'ب',c:'ك',d:'د',e:'ي',f:'ف',g:'غ',h:'ه',i:'ي',j:'ج',k:'ك',l:'ل',m:'م',n:'ن',o:'و',p:'ب',q:'ك',r:'ر',s:'س',t:'ت',u:'و',v:'ف',w:'و',x:'كس',y:'ي',z:'ز','-':'-','\u2019':'',"'":''};
+ if(lw.length>2&&/[^aeiou]e$/.test(lw))lw=lw.slice(0,-1);
+ var out='',i=0;
+ while(i<lw.length){var hit=null;for(var d=0;d<dg.length;d++){var k=dg[d][0];if(lw.substr(i,k.length)===k){hit=dg[d][1];i+=k.length;break}}
+  if(hit){out+=hit;continue}
+  var ch=lw[i];out+=s1[ch]!==undefined?s1[ch]:ch;i++}
+ return out}
+var L4WORDS=null;
+function l4name(full){
+ if(!window.LEAD26||typeof CD==='undefined')return null;
+ if(!L4WORDS){L4WORDS={};try{for(var iso in CD){var nm0=LEAD26.leader(iso).name;nm0.split(' ').forEach(function(w){L4WORDS[w]=1})}}catch(e){}}
+ var ws=full.split(' ');
+ for(var i=0;i<ws.length;i++)if(!L4WORDS[ws[i]])return null;
+ return ws.map(l4trw).join(' ')}
 var RULES=[
+ [/^(.+) \u00b7 (.+)$/,function(m){var a=tu(m[1])||nm(m[1]),b=tu(m[2]);return a?a+' \u00b7 '+(b||m[2]):null}],
+ [/^Embassy: (\d+) days left$/,function(m){return '\u0627\u0644\u0633\u0641\u0627\u0631\u0629: \u2066'+m[1]+'\u2069 \u064a\u0648\u0645\u0627\u064b \u0645\u062a\u0628\u0642\u064a\u0629'}],
+ [/^(\d+) days left$/,function(m){return '\u2066'+m[1]+'\u2069 \u064a\u0648\u0645 \u0645\u062a\u0628\u0642\u064d'}],
+ [/^Trade with (.+)$/,function(m){var a=nm(m[1]);return a?'\u0627\u0644\u062a\u062c\u0627\u0631\u0629 \u0645\u0639 '+a:null}],
+ [/^(friendship|neutrality|hostility) \((\d+)\)$/,function(m){return {friendship:'\u0635\u062f\u0627\u0642\u0629',neutrality:'\u062d\u064a\u0627\u062f',hostility:'\u0639\u062f\u0627\u0621'}[m[1]]+' (\u2066'+m[2]+'\u2069)'}],
+ [/^[A-Z][A-Za-z'\u2019.-]+ [A-Z][A-Za-z'\u2019.-]+(?: [A-Z][A-Za-z'\u2019.-]+)?$/,function(m){return l4name(m[0])}],
  [/^"(.+)"$/,function(m){var q=tu(m[1]);return q?'«'+q+'»':null}],
  [/^\s*· (.+)$/,function(m){var q=tu(m[1]);return q?'· '+q:null}],
- [/^(President|Prime Minister|Chancellor|Premier|Sovereign) (.+)$/,function(m){var q=tu(m[1]);return q?q+' '+m[2]:null}],
+ [/^(President|Prime Minister|Chancellor|Premier|Sovereign) (.+)$/,function(m){var q=tu(m[1]);return q?q+' '+(l4name(m[2])||m[2]):null}],
  [/^Welcome, (.+)$/,function(m){return 'أهلاً، '+m[1]}],
  [/^\(([^()]+)\)\. (.+)$/,function(m){var a=tu(m[1]),b=tu(m[2]);return a&&b?'('+a+'). '+b:null}],
  [/^Population ([\d.,kKMB]+), (a large army for its size|a small army|a modest army)(?:, resources: (.+))?\. Little industry to start\. Build power, lumber and factories first\.$/,function(m){var A={'a large army for its size':'جيش كبير بالنسبة لحجمها','a small army':'جيش صغير','a modest army':'جيش متواضع'}[m[2]];var rs=m[3]?'، الموارد: '+m[3].split(', ').map(nm).join('، '):'';return 'السكان \u2066'+m[1]+'\u2069، '+A+rs+'. صناعة قليلة في البداية. ابنِ الكهرباء والأخشاب والمصانع أولاً.'}],
