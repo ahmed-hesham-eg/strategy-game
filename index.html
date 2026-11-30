@@ -5225,14 +5225,16 @@ function evAct410(id){const P=p410(),e=P.ev;if(!e)return;const c=Math.max(200,Ma
  else{S.appr-=3;w47().loy=Math.max(0,w47().loy-2)}
  cl410();P.log.unshift({d:S.day,t:e.t,c:id});P.ev=null;toast(e.t+': handled');if(window.closeModal)closeModal()}
 function setCor410(v){p410().cor=Math.max(0,Math.min(100,Math.round(v)));if(document.getElementById('cor410'))openPol410()}
-function payArmy410(){const c=Math.max(300,Math.round(S.coins*.05));if(S.coins<c){toast('Not enough coins');return}S.coins-=c;w47().loy=Math.min(100,w47().loy+10);openPol410()}
+function armyCost410(){return Math.max(300,Math.round(S.coins*.05))}
+function prev410(v){v=+v;const c=Math.round(Math.max(3,S.coins*.0001)*v/10),m=(v*.003).toFixed(2),l=((v-30)*.004).toFixed(2);return 'At '+v+'%: about +'+fmt(c)+' coins a day, mood -'+m+' a day, army loyalty '+(l>=0?'+':'')+l+' a day.'}
+function payArmy410(){const c=armyCost410();if(S.coins<c){toast('Not enough coins: paying the army costs '+fmt(c));return}const l0=w47().loy;S.coins-=c;w47().loy=Math.min(100,w47().loy+10);toast('Army paid '+fmt(c)+' coins, loyalty +'+Math.round(w47().loy-l0));updHUD();openPol410()}
 function openPol410(){const P=p410(),w=w47(),A=A44();
- let h='<div id="cor410" style="font-size:12px"><div style="font-weight:700">Corruption: '+P.cor+'%</div><input type="range" min="0" max="100" value="'+P.cor+'" onchange="setCor410(this.value)" style="width:100%"><div class="pt" style="font-size:12px;opacity:.85">More corruption gives coins and keeps the army happy, but the people get angrier and spies and the press may expose it. Less corruption does the opposite.</div>'
- +'<div style="margin:6px 0">Mood of the people: <b>'+Math.round(S.appr)+'%</b> &nbsp; Army loyalty: <b>'+Math.round(w.loy)+'</b> <span class="btn green" style="display:inline-block;padding:2px 8px" onclick="payArmy410()">Pay the army</span></div>'
+ let h='<div id="cor410" style="font-size:12px"><div style="font-weight:700;display:flex;align-items:center;gap:6px">'+ic('coin',16)+'Corruption: '+P.cor+'%</div><input type="range" min="0" max="100" value="'+P.cor+'" oninput="document.getElementById(\'corp410\').textContent=prev410(this.value)" onchange="setCor410(this.value)" style="width:100%"><div id="corp410" class="pt" style="font-size:12px;color:#1d5a2a">'+prev410(P.cor)+'</div><div class="pt" style="font-size:12px;opacity:.85">More corruption gives coins and keeps the army happy, but the people get angrier and spies and the press may expose it. Less corruption does the opposite.</div>'
+ +'<div style="margin:6px 0">Mood of the people: <b>'+Math.round(S.appr)+'%</b> &nbsp; Army loyalty: <b>'+Math.round(w.loy)+'</b> <span class="btn green" style="display:inline-block;padding:2px 8px" onclick="payArmy410()">Pay the army ('+fmt(armyCost410())+' coins)</span></div>'
  +(w.loy<35?'<div style="color:#8a1a1a;font-weight:700">Danger: officers may plot a coup.</div>':'')
- +'<div style="font-weight:700;margin-top:6px">International organization duties</div><div>Member of the world council. Dues every 90 days: 1% of coins. Paid: '+P.org.paid+', missed: '+P.org.missed+'. Votes taken: '+P.org.votes+'.</div><div style="opacity:.85">Duties: pay dues, do not use nuclear weapons, do not attack without a reason. Breaking them costs reputation.</div>'
- +'<div style="font-weight:700;margin-top:6px">Spy exposure</div><div>Spies exposed: '+P.spyN+'. Each exposure costs reputation and relations.</div>'
- +'<div style="font-weight:700;margin-top:6px">What the big powers are doing</div>';
+ +'<div style="font-weight:700;margin-top:10px;padding-top:6px;border-top:1px solid rgba(120,90,30,.45);display:flex;align-items:center;gap:6px">'+ic('embassy',16)+'International organization duties</div><div>Member of the world council. Dues every 90 days: 1% of coins. Paid: '+P.org.paid+', missed: '+P.org.missed+'. Votes taken: '+P.org.votes+'.</div><div style="opacity:.85">Duties: pay dues, do not use nuclear weapons, do not attack without a reason. Breaking them costs reputation.</div>'
+ +'<div style="font-weight:700;margin-top:10px;padding-top:6px;border-top:1px solid rgba(120,90,30,.45);display:flex;align-items:center;gap:6px">'+ic('eye',16)+'Spy exposure</div><div>Spies exposed: '+P.spyN+'. Each exposure costs reputation and relations.</div>'
+ +'<div style="font-weight:700;margin-top:10px;padding-top:6px;border-top:1px solid rgba(120,90,30,.45);display:flex;align-items:center;gap:6px">'+ic('helmet',16)+'What the big powers are doing</div>';
  top49().slice(0,5).forEach(x=>{const i=x[0],a=agenda410(i);h+='<div>'+CD[i].name+': '+AG410[a]+'</div>'});
  h+='</div>';infoModal('Politics and order',h,'adv')}
 (function(){const _t=tickDay;tickDay=function(){const r=_t.apply(this,arguments);try{if(!MY||S.over)return r;const P=p410(),w=w47(),d=S.day;
@@ -5681,7 +5683,7 @@ const _ag=atGo;atGo=function(){const iso=AT&&AT.iso;const r=_ag.apply(this,argum
 (function(){try{let t=0;const _c=closeModal;closeModal=function(){t=Date.now();return _c.apply(this,arguments)};const _f=fmodal;fmodal=function(){t=Date.now();return _f.apply(this,arguments)};
  document.addEventListener('click',function(e){try{const b=e.target.closest&&e.target.closest('.btn.red,.btn');if(b&&/^Declare war on/.test((b.textContent||'').trim())&&Date.now()-t<550){e.stopPropagation();e.preventDefault()}}catch(x){}},true)}catch(e){window.ERRGRD50=''+e}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130200935';
+window.BUILD50='20261130201224';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6543,6 +6545,7 @@ G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0
 
 </script><!--L4-END-->
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
 
 
 

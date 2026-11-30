@@ -142,3 +142,12 @@ Status values: TODO / DONE. DONE needs: implemented + tested in running game + o
 
 - AUTO-PAUSE (fix round): DONE. Any dialog pauses the game and resumes the prior speed on close; a "Paused while open" chip shows. Tested in the running game: speed 1 -> 0 on open, day frozen 4s, speed back to 1 on close, day advances. Proof: shots/F_autopause.png.
 - AUTO-UPDATE: service worker skipWaiting on install (commit 68fcc94).
+
+- [lane 1] FIX ROUND PROOF (running game, screenshots reviewed):
+  - Toasts were hidden whenever a dialog was open (kit60.css dlgopen28); now shown at the top over the status bar. Proof: CB_toast (minister toast visible with Govt open).
+  - Build header "Electricity deficit: N" in red, Arabic too; Treasury popup income/expense rows and Stars explained; country card "Start coins / Your coins / Country budget". Proof: BT_build, BT_treasury, BT_build_ar.
+  - Research: hint chip clears when a lab is busy and repaints on day tick; Research header refreshes on tick; research start and Instantly confirmed working by real touch and mouse at 390x844 and 1280x720.
+  - Standing deals: reason shown without embassy, deal ends when sanctions/war/embargo land, report scrolls, blocked partner never swapped, Lift Sanctions text. Test: tests/standing_deal.py err:[]. Proof: BX_deal_noemb, BY_rep, BZ_ended, BZ_blocked, BZ_lift.
+  - Pact locked for allies, small red badge on Destroy/Leave tiles, Declare-war click guard. Proof: CE_pact.
+  - Politics and order: Pay the army shows cost and toast, section headings with icons, live corruption preview. Proof: CF_pol, CF_pol_paid.
+  - Arabic Build chips and tabs. Proof: CA_build_ar.
