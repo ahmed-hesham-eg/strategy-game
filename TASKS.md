@@ -124,4 +124,5 @@ Status values: TODO / DONE. DONE needs: implemented + tested in running game + o
   - Done: Shots at 740x360, 915x412, 1366x768: menus scroll inside frame; 365 ticks run in about 10 s headless.
 - [x] E. Update REPORT.md in simple Egyptian Arabic: what was built, how each stage was tested, the restore points (stable- tags) with exact steps to go back, how to add events, buildings, countries, techs, treaties, missions, religions and ideologies, and the top 10 things I should check first.
   - Done: REPORT.md rewritten in simple Egyptian Arabic: built items, tests, stable-/final- tags with rollback steps, how to add content, top 10 checks.
-- [ ] F. Send me a short final summary in chat with screenshots of: the map (zoomed out and in), the HUD and ribbon, research, diplomacy card, war screen, the government screen, and the settings screen.
+- [x] F. Send me a short final summary in chat with screenshots of: the map (zoomed out and in), the HUD and ribbon, research, diplomacy card, war screen, the government screen, and the settings screen.
+  - Done: Final summary and 8 screenshots (map out/in, HUD, research, country card, war room, government, settings) sent to Main 11:46.
