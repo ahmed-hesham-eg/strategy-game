@@ -178,6 +178,13 @@ setInterval(()=>{try{if(S&&S.speed===0&&window._tm){clearInterval(window._tm);wi
 (function(){if(typeof mAccept!=='function')return;const _ma=mAccept;mAccept=function(id){const n0=(S.mAct||[]).length;const r=_ma.apply(this,arguments);try{const m=(S.mAct||[])[n0];if(m&&m.k==='build'&&m.base>0&&!/ more /.test(m.t))m.t=m.t.replace(/^Build (\d+) /,'Build $1 more ');if(m&&m.k==='build'&&m.base>0&&document.querySelector('.mdl,.dlg'))openQuests()}catch(e){}return r}})();
 function autoSum50(){const a=[];try{autoKeysAll50().forEach(k=>{const m=metaK50(k);if(m)a.push(m)})}catch(e){}return a.length?'Autosaves: '+a.length+' (latest day '+Math.max.apply(null,a.map(m=>m.day||0))+')':'No autosave yet'}
 setTimeout(()=>{try{svInit()}catch(e){}},900);setTimeout(()=>{try{svInit()}catch(e){}},2500);
+(function(){try{if(typeof law16!=='function'||typeof LAWS==='undefined')return;
+const st=document.createElement('style');st.textContent='.rfl .btn.red{background:#7a1414!important;color:#fff!important;text-shadow:none!important;border-color:#4a0a0a!important}';document.head.appendChild(st);
+const fx=function(l){const a=[];if(l.k==='consc')a.push('army +0.2% a day');if(l.appr)a.push('approval '+(l.appr>0?'+':'')+l.appr);if(l.mil)a.push('military mood '+(l.mil>0?'+':'')+l.mil);if(l.wrk)a.push('workers '+(l.wrk>0?'+':'')+l.wrk);if(l.biz)a.push('business '+(l.biz>0?'+':'')+l.biz);if(l.rel)a.push('faith groups '+(l.rel>0?'+':'')+l.rel);if(l.coin)a.push('income '+(l.coin>0?'+':'')+(Math.round(l.coin*400)/10)+'%');if(l.pop)a.push('population grows');return a.join(', ')};
+window.lawFx50=fx;
+LAWS.forEach(l=>{if(l.k==='consc')l.d='Compulsory service. Army grows 0.2% a day, lower mood.'});
+const _l=law16;law16=function(k){const g=g16(),was=!!g.laws[k];const r=_l.apply(this,arguments);try{const l=LAWS.find(x=>x.k===k);if(l&&!!g.laws[k]!==was)toast((g.laws[k]?'Law passed: '+l.n+'. ':'Law repealed: '+l.n+'. Effects removed. ')+(g.laws[k]?fx(l)+'.':''))}catch(e){}return r};
+const _t=tickDay;tickDay=function(){const r=_t.apply(this,arguments);try{if(typeof S!=='undefined'&&S.conscr&&MY&&!S.over&&S.units)S.units.inf=Math.round(S.units.inf*1.002)}catch(e){}return r}}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
 window.BUILD50=window.BUILD50||'dev';
 (function(){
