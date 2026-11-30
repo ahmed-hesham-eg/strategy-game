@@ -5548,6 +5548,8 @@ window.addEventListener('load',function(){
 
 
 
+
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
 <!--L4-BEGIN--><script>/* lane4/art4.js  (Lane 4: art and sound). One self-contained file, injected after the normal build by inject.py.
    Adds: event picture variety, minister portraits, building category pictures, big full-screen moments,
    a newspaper front page, layered synthesized sound (calm and tense music, new effects), and a haptics switch.
@@ -5782,7 +5784,7 @@ function moment(kind,title,line){
  function close(){if(!momOpen)return;momOpen=false;clearInterval(tm);d.style.opacity=0;setTimeout(function(){d.remove();var n=momQ.shift();if(n)setTimeout(function(){moment(n[0],n[1],n[2])},200)},500)}
  d.addEventListener('click',close);setTimeout(close,6500)}
 G.moment4=moment;
-(function(){var s=document.createElement('style');s.textContent='@keyframes l4kb{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-1.5%,-1%)}}';document.head.appendChild(s)})();
+(function(){var s=document.createElement('style');s.textContent='#end60 .sh{background:linear-gradient(90deg,#000b,#0005 55%,#0001),radial-gradient(ellipse at 50% 50%,#0000 55%,#0006)!important}#end60 .im{filter:brightness(1.5) contrast(1.05)}@keyframes l4kb{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-1.5%,-1%)}}';document.head.appendChild(s)})();
 
 /* ---------- 7. newspaper front page (from real game events) ---------- */
 function paperPick(){
@@ -5790,7 +5792,8 @@ function paperPick(){
  L.forEach(function(x){items.push({d:x.d,t:x.t,k:x.k})});
  log.forEach(function(x){if(!items.some(function(y){return y.t===x.t&&y.d===x.d}))items.push({d:x.d,t:x.t,k:/war|attack|captur|battle/i.test(x.t)?'War':/trade|deal|treaty|pact|alliance|embassy/i.test(x.t)?'Deals':'Other'})});
  var rank={War:0,UN:1,Deals:2,Other:3};
- items.sort(function(a,b){return (rank[a.k]-rank[b.k])||(b.d-a.d)});
+ function rk(x){return /agreed to sell/i.test(x.t)?4:rank[x.k]}
+ items.sort(function(a,b){return (rk(a)-rk(b))||(b.d-a.d)});
  return items}
 function paperHtml(){
  var S=V('S')||{},it=paperPick(),day=S.day||0,my=(V('CD')&&V('MY')&&V('CD')[V('MY')])?V('CD')[V('MY')].name:'Your country';
@@ -5798,7 +5801,7 @@ function paperHtml(){
   pic={War:'moment_war',UN:'moment_treaty',Deals:'moment_treaty',Other:'moment_election'}[kind];
  if(hl&&/won|victory/i.test(hl.t))pic='moment_victory';
  if(hl&&/nuclear|warhead/i.test(hl.t))pic='moment_nuclear';
- var head=hl?hl.t.replace(/\.$/,''):'Quiet days in '+my+'. Markets wait.';
+ var head=hl?hl.t.split(/ Reason:/)[0].replace(/\.$/,''):'Quiet days in '+my+'. Markets wait.';
  var rest=it.slice(1,4);
  var fill=['Treasury stands at '+(G.fmt?G.fmt(Math.round(S.coins||0)):Math.round(S.coins||0))+' coins.','Public mood is '+Math.round(S.appr||0)+' percent.','Army strength: '+(V('CD')&&V('CD')[V('MY')]&&G.fmt?G.fmt(Math.round(V('CD')[V('MY')].army||0)):'n/a')+'.'];
  while(rest.length<3)rest.push({d:day,t:fill[rest.length],k:'Other'});
@@ -5807,7 +5810,7 @@ function paperHtml(){
   +'<div style="text-align:center;border-bottom:3px double #1d1a14;padding-bottom:4px"><div style="font-size:11px;letter-spacing:3px">DAY '+day+' &bull; '+esc(my).toUpperCase()+'</div><div style="font-size:30px;font-weight:900;letter-spacing:1px;font-family:Georgia,serif">THE WORLD GAZETTE</div></div>'
   +'<div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap"><div style="flex:1 1 230px"><div style="font-size:21px;font-weight:900;line-height:1.1;text-transform:uppercase">'+esc(head)+'</div><div style="font-size:11px;margin-top:5px;font-style:italic">Day '+(hl?hl.d:day)+' &mdash; '+esc(kind==='War'?'War desk':kind==='Deals'?'Trade desk':kind==='UN'?'Council desk':'Home desk')+'</div></div>'
   +'<div style="flex:1 1 200px;height:130px;border:2px solid #1d1a14;overflow:hidden;filter:sepia(.55) contrast(1.05)"><img alt="" src="'+au('l4/'+pic)+'" style="width:100%;height:100%;object-fit:cover" onerror="this.parentNode.style.background=\'#b9ab85\';this.remove()"></div></div>'
-  +'<div style="display:flex;gap:10px;margin-top:10px;border-top:1px solid #1d1a14;padding-top:6px;flex-wrap:wrap">'+rest.map(function(x){return '<div style="flex:1 1 140px;font-size:12px;line-height:1.35"><b style="font-size:13px">'+esc(String(x.t).split(/[:.]/)[0])+'</b><br>'+esc(x.t)+'<div style="font-size:10px;opacity:.7;margin-top:2px">Day '+x.d+'</div></div>'}).join('')+'</div></div>'}
+  +'<div style="display:flex;gap:10px;margin-top:10px;border-top:1px solid #1d1a14;padding-top:6px;flex-wrap:wrap">'+rest.map(function(x){return '<div style="flex:1 1 140px;font-size:12px;line-height:1.35"><b style="font-size:13px">'+esc(String(x.t).split(/ Reason:|: /)[0].replace(/\.$/,''))+'</b><br>'+esc(x.t)+'<div style="font-size:10px;opacity:.7;margin-top:2px">Day '+x.d+'</div></div>'}).join('')+'</div></div>'}
 G.openPaper4=function(){
  try{G.fmodal(G.mdl('<div class="bn"><span>Newspaper</span></div><div style="padding:8px 10px;overflow:auto;max-height:70vh">'+paperHtml()+'</div><div class="mfoot"><div class="btn green" onclick="closeModal()">Close</div></div>','min(560px,calc(100% - 16px))'));play('paper')}catch(e){console.log('paper4',e)}};
 safe(function(){
@@ -5830,6 +5833,7 @@ if(/^#l4v-/.test(location.hash))setTimeout(function(){try{
  if(k==='adv'){G.advisor31('army')}
  if(k==='build'){G.openBuildModal('bakery')}
  if(k==='set'){G.openSet22()}
+ if(k==='end'||k==='endwin'){setTimeout(function(){var w=k==='endwin';var _cm=G.closeModal;G.closeModal=function(){console.log('L4V closeModal '+new Error().stack.split('\\n').slice(2,5).join(' <- '));return _cm.apply(this,arguments)};SS.over=w?'win':'revolt';try{G.showEnd(w?'win':'revolt');console.log('L4V sync f2='+document.getElementById('f2').innerHTML.length+' fn='+String(G.showEnd).slice(0,60))}catch(e){console.log('L4V showEnd threw '+e.message+' '+e.stack.split('\\n')[1])};setTimeout(function(){var m=document.querySelector('.mdl');var f=m&&m.closest('.flr,.ov,[id]');console.log('L4V txt '+(document.body.innerText.indexOf('The people fell')>=0)+' '+[].map.call(document.querySelectorAll('.ov,.flr'),function(e){return e.id+':'+e.className+':'+getComputedStyle(e).display+':'+e.innerHTML.length}).join(' ; '));console.log('L4V end '+(m?('in '+(f&&f.id)+' op='+getComputedStyle(m).opacity+' disp='+getComputedStyle(f||m).display+' h='+m.offsetHeight+' imgs='+[].map.call(m.querySelectorAll('img'),function(i){return i.src.slice(-26)+':'+i.naturalWidth})):'nomdl'))},700)},900)}
 }catch(e){console.log('L4V err '+e.message)}},1500);
 
 /* ---------- self test: open index.html#l4t ---------- */
@@ -5856,6 +5860,4 @@ if(location.hash==='#l4t')setTimeout(function(){
  console.log('L4T '+JSON.stringify(out));
 },1500);
 })();
-</script><!--L4-END-->
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
-</body></html>
+</script><!--L4-END--></body></html>
