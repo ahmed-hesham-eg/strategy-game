@@ -296,3 +296,16 @@ body.dlgopen28 #toast{display:none!important}
 #topin>.cnt small{font-size:9.5px!important;margin-left:1px}
 #xchg{flex:none!important;width:28px!important;height:24px!important;min-width:28px!important;margin-left:4px!important}
 }
+
+/* fix31: the scroll pill lives in its own strip below the list, so it never covers a label */
+.sh50{margin-top:30px!important}
+/* fix31: Load this / Save here look clearly enabled (same dark green as the Save game button), slot text is darker */
+#sv50 .btn{background:linear-gradient(180deg,#ffffff28,#ffffff00 50%,#00000030),var(--hdTx) center/cover,#1f5f5f!important;border-color:#d9b24f!important;color:#fff!important;opacity:1!important;filter:none!important}
+#sv50 [style*="5a4a30"]{color:#3a2c14!important}
+/* fix31: the Start button has a generous invisible hit area and clear space under it, so edge taps still start the game */
+#dos60 .go{cursor:pointer}
+#dos60 .go{padding:8px 10px 22px!important}
+/* fix31: toasts never sit on the "Next:" tip at the top centre (short landscape screens put the toast just below it) */
+@media (max-height:520px) and (min-width:481px){
+html body #toast{top:92px!important;bottom:auto!important}
+}
