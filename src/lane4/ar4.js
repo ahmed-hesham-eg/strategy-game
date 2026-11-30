@@ -66,6 +66,9 @@ function l4name(full){
  return ws.map(l4trw).join(' ')}
 var _cnre=null;function cnames(s){try{if(!_cnre){var N=names(),ks=Object.keys(N).filter(function(k){return k.length>3&&/^[a-z .'-]+$/.test(k)}).sort(function(a,b){return b.length-a.length});_cnre=[new RegExp('\\b('+ks.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('|')+')\\b','gi'),N]}return s.replace(_cnre[0],function(x){return _cnre[1][x.toLowerCase()]||x})}catch(e){return s}}
 var RULES=[
+[/^(.+), day (\d+)(?: \((.+)\))?$/,function(m){var n=nm(m[1]);if(n===m[1]&&/^[A-Za-z]/.test(n)&&!/^[A-Z]/.test(n))return null;return n+'، يوم \u2066'+m[2]+'\u2069'+(m[3]?' ('+m[3]+')':'')}],
+[/^Build in (.+) \(rel (\d+)%\)$/,function(m){return 'ابنِ في '+nm(m[1])+' (العلاقات \u2066'+m[2]+'%\u2069)'}],
+[/^Build \((\S+)\)$/,function(m){return 'ابنِ (\u2066'+m[1]+'\u2069)'}],
 [/^Hostile$/,function(){return 'عدائية'}],[/^Gifts$/,function(){return 'الهدايا'}],
 [/^Strait of Hormuz: (.+) is at war and searches ships\. Shipping costs rise\.$/,function(m){return 'مضيق هرمز: '+nm(m[1])+' في حالة حرب وتفتش السفن. ترتفع تكاليف الشحن.'}],
 [/^(.+) and (.+) formed a coalition against (.+)\.$/,function(m){return nm(m[1])+' و'+nm(m[2])+' شكّلتا تحالفًا ضد '+nm(m[3])+'.'}],
@@ -303,6 +306,7 @@ function tu(s){var t=s.trim();if(!t)return null;
  if(t.charAt(0)==='\u2022'){var q=tu(t.slice(1).trim());return q?s.replace(t,'\u2022 '+q.trim()):null}var dl=/^(\d+) d left \S (\d+)%$/.exec(t);if(dl)return s.replace(t,'متبقي '+dl[1]+' يوم · '+dl[2]+'%');var r=ROLE[t]||EXTRA[t]||(G.AR4&&AR4.s&&AR4.s[t])||tseg(t)||thead(t)||tlabs(t)||ttpl(t);
  if(!r){var RA=RULES.concat(SEG);for(var i=0;i<RA.length;i++){var m=RA[i][0].exec(t);if(m){var q=RA[i][1](m);if(q){r=q;break}}}}
  if(!r&&/[\d\u0660-\u0669\u06f0-\u06f9]{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) [\d\u0660-\u0669]{4}/.test(t)){var MA={Jan:'يناير',Feb:'فبراير',Mar:'مارس',Apr:'أبريل',May:'مايو',Jun:'يونيو',Jul:'يوليو',Aug:'أغسطس',Sep:'سبتمبر',Oct:'أكتوبر',Nov:'نوفمبر',Dec:'ديسمبر'};r=t.replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/,function(x){return MA[x]});var pi=r.indexOf(' \u00b7 ');if(pi>0){var pq=tu(r.slice(0,pi));if(pq)r=pq.trim()+r.slice(pi)}}
+ if((!r||r===t)&&G.NX51)r=G.NX51(t)||r;
  if(r&&/[\u0600-\u06ff]/.test(r)&&/[A-Za-z]{4}/.test(r))r=cnames(r);
  if(!r&&/^[\u0600-\u06ff]/.test(t)&&/\b(concrete|rubber|water|salt|rare earths?)\b/.test(t)){var RW={concrete:'الخرسانة',rubber:'المطاط',water:'المياه',salt:'الملح','rare earth':'المعادن النادرة','rare earths':'المعادن النادرة'};r=t.replace(/\b(concrete|rubber|water|salt|rare earths?)\b/g,function(x){return RW[x]})}
  return r?s.replace(t,r):null}
