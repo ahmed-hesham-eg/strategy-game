@@ -19,9 +19,10 @@ window.launch35=function(k){
   if(s.cur){toast('A mission is already flying.');return}
   if(s.done[k])return;const nx=nextMis();if(!nx||nx.k!==k){toast('Reach '+(nx?nx.n:'the planets')+' first.');return}
   if(!hasPort()){toast('Build a Spaceport first.');return}
+  if(window.SPGATE36&&!SPGATE36[k]()){toast('Research the card for the '+m.n+' mission first (Space branch).');return}
   if(lv()<m.lv){toast('Needs Space research level '+m.lv+'. You have '+lv()+'.');return}
-  if(!canPay({coins:m.cost})){toast('Not enough coins');return}
-  pay({coins:m.cost});s.cur={k:k,left:m.days,total:m.days};closeModal();toast(m.n+' mission launched: '+m.days+' days');wnews('Launch! The '+m.n+' mission is on its way.');updHUD();openVictory()};
+  const cc=Math.round(m.cost*(1-(window.SPGATE36?SPGATE36.disc():0)));if(!canPay({coins:cc})){toast('Not enough coins');return}
+  pay({coins:cc});s.cur={k:k,left:m.days,total:m.days};closeModal();toast(m.n+' mission launched: '+m.days+' days');wnews('Launch! The '+m.n+' mission is on its way.');updHUD();openVictory()};
 const _td=tickDay;
 tickDay=function(){const r=_td.apply(this,arguments);
   try{if(!MY||S.over||!S.day||S.pick)return r;const s=sp();
@@ -49,7 +50,7 @@ openVictory=function(){
      +'<div class="pt" style="font-size:11px;opacity:.8;margin-top:4px">Days in office: '+S.day+'. Achievements: '+(S.h20?Object.keys(S.h20.ach).length:0)+'.</div></div>'
      +'<div class="mfoot">'+(hasPort()?'':'<div class="btn gold" onclick="closeModal();openBuild()">Build Spaceport</div>')+'<div class="btn gold" onclick="closeModal();openResearch()">Research</div><div class="btn green" onclick="closeModal()">Close</div></div>';
     fmodal(mdl(h,'min(600px,calc(100% - 16px))'))}catch(e){console.log('vic35',e)}};
-const _db=doBuild;doBuild=function(){try{if(BM&&BM.id==='spaceport'&&lv()<PORT_LV){toast('Needs Space research level '+PORT_LV+'. You have '+lv()+'.');return}}catch(e){}return _db.apply(this,arguments)};
+const _db=doBuild;doBuild=function(){try{if(BM&&BM.id==='spaceport'&&((window.SPGATE36&&!SPGATE36.port())||lv()<PORT_LV)){toast('Research Launch Pad Upgrade (Space branch) and reach Space level '+PORT_LV+' first.');return}}catch(e){}return _db.apply(this,arguments)};
 window.VIC35={frac:spaceFrac,mis:MIS};
 if(location.hash==='#vic35'){setTimeout(function(){
  var out={err:[],screen:0,portBlocked:0,lvBlocked:0,order:0,moon:0,mars:0,venus:0,win:0,frac0:0,fracEnd:0,bld:0};
@@ -59,7 +60,7 @@ if(location.hash==='#vic35'){setTimeout(function(){
   out.bld=BYID.spaceport?1:0;var bl0=branchLv;branchLv=function(){return 0};BM={id:'spaceport'};var q0=(S.bq.spaceport||0);doBuild();out.portNeedsLv=((S.bq.spaceport||0)===q0)?1:0;branchLv=bl0;out.frac0=Math.round(spaceFrac()*100);
   openVictory();out.screen=(document.body.innerText.indexOf('Space victory')>=0&&document.body.innerText.indexOf('How you lose')>=0&&document.body.innerText.indexOf('of 180')>=0)?1:0;closeModal();
   var t0=S.coins;launch35('moon');out.portBlocked=(!sp().cur&&S.coins===t0)?1:0;
-  ensB22();S.bcnt.spaceport=1;
+  ensB22();S.bcnt.spaceport=1;window.SPGATE36=null;
   var bl=branchLv;branchLv=function(){return 2};launch35('moon');out.lvBlocked=sp().cur?0:1;
   branchLv=function(){return 30};launch35('mars');out.order=sp().cur?0:1;
   launch35('moon');for(var i=0;i<21&&!S.over;i++)tickDay();out.moon=sp().done.moon?1:0;
