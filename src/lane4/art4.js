@@ -254,9 +254,9 @@ function paperPick(){
 function paperHtml(){
  var S=V('S')||{},it=paperPick(),day=S.day||0,my=(V('CD')&&V('MY')&&V('CD')[V('MY')])?V('CD')[V('MY')].name:'Your country';
  var hl=it[0],kind=hl?hl.k:'Other',
-  pic={War:'moment_war',UN:'moment_treaty',Deals:'moment_treaty',Other:'moment_election'}[kind];
- if(hl&&/won|victory/i.test(hl.t))pic='moment_victory';
- if(hl&&/nuclear|warhead/i.test(hl.t))pic='moment_nuclear';
+  pic={War:'paper_war',UN:'paper_un',Deals:'paper_deals',Other:'paper_other'}[kind];
+ if(hl&&/won|victory/i.test(hl.t))pic='paper_victory';
+ if(hl&&/nuclear|warhead/i.test(hl.t))pic='paper_nuclear';
  var head=hl?hl.t.split(/ Reason:/)[0].replace(/\.$/,''):'Quiet days in '+my+'. Markets wait.';
  var rest=it.slice(1,4);
  var fill=['Treasury stands at '+(G.fmt?G.fmt(Math.round(S.coins||0)):Math.round(S.coins||0))+' coins.','Public mood is '+Math.round(S.appr||0)+' percent.','Army strength: '+(V('CD')&&V('CD')[V('MY')]&&G.fmt?G.fmt(Math.round(V('CD')[V('MY')].army||0)):'n/a')+'.'];
