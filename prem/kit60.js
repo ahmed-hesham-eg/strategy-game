@@ -124,3 +124,16 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
     if(ch)ch.addEventListener('click',function(e){var f=e.target&&e.target.getAttribute&&e.target.getAttribute('data-f60');if(!f)return;st.f=st.f===f?'':f;redraw()})
   }catch(e){window.ERRPK60=''+e;return _pc.apply(this,arguments)}}
 }catch(e){window.ERRPK60=''+e}})();
+/* fix13: cost rows read as "Cost: 5k" with the balance smaller beside it, red only when short */
+(function(){try{
+  function hv(r){return r==='coins'?S.coins:r==='gems'?S.gems:(S.res[r]||0)}
+  costRows=function(cost){var h='';for(var r in cost){var c=cost[r],have=hv(r),short=c>have;
+    var icon=ic(r==='coins'?'coin':r==='gems'?'gem':r,20);
+    h+='<div class="crow"><span class="ci">'+icon+'</span><span class="cv">'
+      +'<span class="cl60'+(short?' short':'')+'">Cost: '+fmt(c)+'</span>'
+      +'<span class="cb60'+(short?' short':'')+'">'+'Balance: '+fmt(have)+'</span>'
+      +'</span></div>'}
+    return h}}catch(e){}})();
+
+/* fix13: spell out the trade unit beside the price */
+(function(){try{var _rt=renderTrade;renderTrade=function(){var r=_rt.apply(this,arguments);document.querySelectorAll('.mrows .rv>span').forEach(function(e){if(/\/ unit\)/.test(e.textContent))e.textContent=e.textContent.replace(' / unit)',' per unit)')});return r}}catch(e){}})();
