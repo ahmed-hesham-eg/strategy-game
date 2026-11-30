@@ -89,7 +89,7 @@ window.svSaveSlot=function(n){const m=meta50(n);
   if(m&&m.my!==MY){infoModal('Overwrite slot '+n+'?','<p class="pt">Slot '+n+' holds '+esc50(m.name||m.my)+', day '+m.day+'. Overwrite it with '+esc50(CD[MY].name)+', day '+S.day+'?</p>','man',['Overwrite','svSaveSlot2('+n+')']);return}
   svSaveSlot2(n)};
 window.svSaveSlot2=async function(n){const r=await svSave(true,n);
-  if(r&&r.ok){toast('Game saved, day '+S.day+' (slot '+n+')')}else toast('Could not save: '+((r&&r.err)||'unknown error'));
+  if(r&&r.ok){toast('Game saved, day '+S.day+' (slot '+n+')');setTimeout(()=>{try{const m=meta50(n);if(!m||m.at!==r.meta.at)toast('Slot '+n+' was changed by another window after saving. Save again.')}catch(e){}},1500)}else toast('Could not save: '+((r&&r.err)||'unknown error'));
   try{if(document.getElementById('sv50'))openLoad50('save')}catch(e){}};
 saveNow22=async function(){openLoad50('save')};
 async function doLoadK50(keys){try{const d=await loadK50(keys);if(!d){toast('That slot is empty.');return}SV.pending=d;closeModal();svContinue();try{S.away27=null}catch(e){}}catch(e){toast('Could not load: '+(e&&e.message||e))}}
