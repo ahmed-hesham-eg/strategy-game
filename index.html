@@ -1102,7 +1102,7 @@ function renderBranch(){const t=RTREE[RB];
 function nodeClick(r,c){const nm=RTREE[RB].rows[r][c],lv=nlv(RB,r,c);if(nlocked(RB,r,c)){toast('Research the previous card in the row first');return}
   const cs=rcost(RB,r,c),gm=Math.max(1,Math.ceil(cs*.5));const bonus=Math.round(rbonus(RB)*100);
   const h='<div class="bn"><span>'+nm+'</span></div><div class="mbody"><div class="mic">'+ic(nodeIcon(RB,nm),56)+'</div><div class="pt">Tier '+ROM[c]+'. Level '+lv+'/5.<br>Each level adds 1% to the '+RTREE[RB].n+' branch bonus ('+RTREE[RB].eff+'). Branch bonus now: +'+bonus+'%.<br>'+(S.rcur?'<span class="red">The lab is busy with another card.</span>':'')+'</div></div>'
-   +(lv>=5?'<div class="mfoot grn">Fully researched</div>':'<div class="mfoot"><div class="btn gold two" onclick="doRes('+r+','+c+',1)">Instantly<span class="sub">'+ic('gem',14)+gm+'</span></div><div class="btn green two" onclick="doRes('+r+','+c+',0)">Research<span class="sub">'+ic('clock',14)+cs+' d.</span></div></div>');
+   +(lv>=5?'<div class="mfoot grn">Fully researched</div>':'<div class="mfoot"><div class="btn gold two" onclick="doRes('+r+','+c+',1)">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div><div class="btn green two" onclick="doRes('+r+','+c+',0)">Research<span class="sub">'+ic('clock',14)+cs+' d.</span></div></div>');
   fmodal(mdl(h,'min(420px,calc(100% - 16px))'))}
 
 /* ================= MODAL KIT ================= */
@@ -1114,7 +1114,7 @@ function costRows(cost){let h='';for(const r in cost){const have=r==='coins'?S.c
 function infoModal(title,body,kind,btn){fmodal(mdl('<div class="bn"><span>'+title+'</span></div><div class="ibody"><div class="char">'+charSVG(kind)+'</div><div class="itext">'+body+'</div></div><div class="mfoot"><div class="btn green" onclick="closeModal()">Close</div>'+(btn?'<div class="btn gold" onclick="closeModal();'+btn[1]+'">'+btn[0]+'</div>':'')+'</div>','min(560px,calc(100% - 16px))'))}
 function openActModal(a,c,off){const cost=off?{}:actCost(a,c),dd=actDays(a,c),gm=Math.max(1,Math.ceil(dd*.7));
   const h='<div class="bn"><span>'+(off?a.off:a.n)+' · '+c.name+'</span></div><div class="mbody"><div class="mth">'+actThumb(a.art,'m'+a.k)+'</div><div class="mcol">'+costRows(cost)+(Object.keys(cost).length?'':'<div class="pt">Costs nothing.</div>')+'</div></div><div class="pt mpad">'+a.info+'</div>'
-  +twoBtn('<div class="btn gold two" onclick="runAct(\''+a.k+'\','+(off?1:0)+',1)">Instantly<span class="sub">'+ic('gem',14)+gm+'</span></div>','<div class="btn green two" onclick="runAct(\''+a.k+'\','+(off?1:0)+',0)">Start<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
+  +twoBtn('<div class="btn gold two" onclick="runAct(\''+a.k+'\','+(off?1:0)+',1)">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div>','<div class="btn green two" onclick="runAct(\''+a.k+'\','+(off?1:0)+',0)">Start<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
   fmodal(mdl(h))}
 function pickCountry(title,cb,filter){window._pk=cb;const list=Object.values(CD).filter(c=>c.iso!==MY&&!S.cap[c.iso]&&(!filter||filter(c))).sort((a,b)=>b.pop-a.pop).slice(0,60);
   let h='<div class="bn"><span>'+title+'</span></div><div class="sbody">';
@@ -1140,7 +1140,7 @@ function renderBM(){const b=BYID[BM.id],cost=bmCost();const gm=bgems(b,BM.q);
   const h='<div class="bn"><span>'+b.n+'</span></div><div class="mbody"><div class="mth bart">'+bArt(b.id,160,120)+'</div><div class="mcol">'+costRows(cost)+'</div></div>'
    +bar2(0,BM.q,'bmq','BM.q=Math.max(1,Math.floor(+this.value||1));bmUpd()','bmMax()','+10','BM.q+=10;renderBM()')
    +'<div class="mrows"><div class="row"><span>Production per day:</span><span class="rv">'+bmProd()+'</span></div>'+(b.use?'<div class="row"><span>Electricity consumption:</span><span class="rv">'+Math.round(b.use*BM.q*100)/100+' '+ic('bolts',16)+'</span></div>':'')+'</div>'
-   +twoBtn('<div class="btn gold two" onclick="doBuild(1)">Instantly<span class="sub">'+ic('gem',14)+gm+'</span></div>','<div class="btn green two" onclick="doBuild(0)">Build<span class="sub">'+ic('clock',14)+b.days+' d.</span></div>');
+   +twoBtn('<div class="btn gold two" onclick="doBuild(1)">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div>','<div class="btn green two" onclick="doBuild(0)">Build<span class="sub">'+ic('clock',14)+b.days+' d.</span></div>');
   fmodal(mdl(h,'min(540px,calc(100% - 16px))'))}
 function bmProd(){const b=BYID[BM.id],m=1+rbonus('eco');if(b.out){const r=Object.keys(b.out)[0];return fmt(b.out[r]*BM.q*m)+' '+ic(r==='coins'?'coin':r,18)}return fmt(b.elec*BM.q)+' '+ic('bolts',18)}
 /* trade */
@@ -1148,7 +1148,7 @@ function renderTrade(){if(!CD[TR.iso]){TR.iso='CAN'}const c=CD[TR.iso];const pri
   const h='<div class="bn"><span>Trade</span></div><div class="trsel"><div><label>Product:</label><div class="sel" onclick="openRes(1,1)">'+ic('tri',10)+ic(TR.res,20)+RNAME[TR.res]+'</div></div><div><label>State:</label><div class="sel" onclick="pickTrade()">'+ic('tri',10)+flag(TR.iso,24,16)+c.name+'</div></div></div>'
    +bar2(0,TR.q,'trq','TR.q=Math.max(1,Math.floor(+this.value||1));trUpd()','trMax()','+1k','TR.q+=1000;renderTrade()')
    +'<div class="mrows"><div class="row"><span>Contract price:</span><span class="rv">'+fmt(price)+' '+ic('coin',20)+' <span style="font-size:11px;opacity:.7">('+fmt(Math.round(price/TR.q*100)/100)+' / unit)</span></span></div></div>'
-   +twoBtn('<div class="btn gold two" onclick="doTrade(1)">Instantly<span class="sub">'+ic('gem',14)+gm+'</span></div>','<div class="btn green two" onclick="doTrade(0)">Buy<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
+   +twoBtn('<div class="btn gold two" onclick="doTrade(1)">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div>','<div class="btn green two" onclick="doTrade(0)">Buy<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
   fmodal(mdl(h,'min(500px,calc(100% - 16px))'));S.mode='res'}
 /* ================= MILITARY / ARMY ================= */
 function openMil(){const P=[['attack','Attack Country'],['spy','Espionage'],['sabotage','Sabotage'],['capt','Captured Territories'],['nuke','Nuclear Program']];let h='<div class="pgrid">';
@@ -1162,7 +1162,7 @@ function renderTrain(){const u=UBYID[TU.id],cost=tuCost(),dd=tuDays(),gm=Math.ma
   const h='<div class="bn"><span>'+u.n+'</span></div><div class="mbody"><div class="mth bart" style="aspect-ratio:16/10">'+unitArt(u.art,160,100)+'</div><div class="mcol">'+costRows(cost)+'</div></div>'
    +bar2(0,TU.q,'tuq','TU.q=Math.max(1,Math.floor(+this.value||1));tuUpd()','tuMax()','+10','TU.q+=10;renderTrain()')
    +'<div class="mrows"><div class="row"><span>Power added:</span><span class="rv">'+fc(u.pw*TU.q)+' '+ic('arm',16)+'</span></div><div class="row"><span>In service now:</span><span>'+fc(S.units[u.id])+'</span></div></div>'
-   +twoBtn('<div class="btn gold two" onclick="doTrain(1)">Instantly<span class="sub">'+ic('gem',14)+gm+'</span></div>','<div class="btn green two" onclick="doTrain(0)">Train<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
+   +twoBtn('<div class="btn gold two" onclick="doTrain(1)">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div>','<div class="btn green two" onclick="doTrain(0)">Train<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
   fmodal(mdl(h,'min(540px,calc(100% - 16px))'))}
 function showEnd(k){const w=k==='win';fmodal(mdl('<div class="bn" style="background:linear-gradient(#'+(w?'4a9b98,#1b5352':'b85a4a,#6a2a20')+')"><span>'+(w?'Victory':'Revolt')+'</span></div><div class="pt" style="padding:14px 20px;text-align:center;font-size:15px">'+(w?'You hold the world. Your name goes into the books of '+dstr()+'.':'The people fell below a tenth of what they were. They rose against you and the government is gone. The game is over.')+'</div><div class="mfoot"><div class="btn green" onclick="newGame()">New Game</div><div class="btn gold" onclick="closeModal()">Close</div></div>','min(480px,calc(100% - 16px))'))}
 /* ================= VICTORY ================= */
@@ -4135,7 +4135,7 @@ openActModal=function(a,c,off){
      +'<div style="margin:0 10px;height:84px;border-radius:8px;overflow:hidden;border:2px solid #b8912f;position:relative">'+actThumb(a.art,'w'+a.k)+'</div>'
      +'<div class="mbody"><div class="mcol" style="flex:1">'+costRows(cost)+(Object.keys(cost).length?'':'<div class="pt">Costs nothing.</div>')+'</div></div>'
      +'<div class="pt mpad" style="font-size:12px">'+(off?'Closing the embassy ends these treaties: '+(lost.length?lost.join(', '):'none yet')+'. Relations with '+c.name+' fall.':'Distance about '+fmt(dk)+' km, so it takes <b>'+dd+' days</b> to build. An embassy raises relations every day and is needed for trade, research contracts, pacts and alliances.')+'</div>'
-     +twoBtn(off?'<div class="btn red two" onclick="runAct(\'embassy\',1,0)">Destroy<span class="sub">'+ic('clock',14)+dd+' d.</span></div>':'<div class="btn gold two" onclick="runAct(\'embassy\',0,1)">Instantly<span class="sub">'+ic('gem',14)+gm+'</span></div>',off?'<div class="btn green two" onclick="closeModal()">Keep it</div>':'<div class="btn green two" onclick="runAct(\'embassy\',0,0)">Start<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
+     +twoBtn(off?'<div class="btn red two" onclick="runAct(\'embassy\',1,0)">Destroy<span class="sub">'+ic('clock',14)+dd+' d.</span></div>':'<div class="btn gold two" onclick="runAct(\'embassy\',0,1)">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div>',off?'<div class="btn green two" onclick="closeModal()">Keep it</div>':'<div class="btn green two" onclick="runAct(\'embassy\',0,0)">Start<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
     fmodal(mdl(h))}catch(e){console.log('emb33',e);return _oa.apply(this,arguments)}};
 const _fi=finish;
 finish=function(it){const was=it&&it.t==='act'&&it.k==='embassy'&&it.off;const r=_fi.apply(this,arguments);
@@ -4466,7 +4466,7 @@ nodeClick=function(r,c){const b=RB,t=RTREE[b],nm=t.rows[r][c],lv=nlv(b,r,c),e=ef
  const nx=[];if(c<4)nx.push(t.rows[r][c+1]);if(c>=1&&r<NR-1)nx.push(t.rows[r+1][c+1]||'');const nxt=nx.filter(Boolean).join(', ')||'nothing, last tier';
  const busy=S.rcur&&(!open2()||S.rcur2);
  const h='<div class="bn"><span>'+nm+'</span></div><div class="mbody"><div class="mic">'+ic(nodeIcon(b,nm),56)+'</div><div class="pt"><b>Tier '+ROM[c]+'. Level '+lv+'/5.</b><br><b>Effect:</b> '+e.txt+'. Now: +'+e.pct*lv+'%.<br><b>Needs:</b> '+pr+'.<br><b>Opens:</b> '+nxt+'.<br><b>Time:</b> '+dur+' days'+(cut()?' ('+Math.round(cut()*100)+'% shorter from '+contracts()+' research contracts)':'. Research contracts with other countries make it shorter')+'.<br>'+(busy?'<span class="red">Labs are busy.</span>':'')+'</div></div>'
-  +(lv>=5?'<div class="mfoot grn">Fully researched</div>':'<div class="mfoot"><div class="btn gold two" onclick="doRes('+r+','+c+',1)">Instantly<span class="sub">'+ic('gem',14)+gm+'</span></div><div class="btn green two" onclick="doRes('+r+','+c+',0)">Research<span class="sub">'+ic('clock',14)+dur+' d.</span></div></div>');
+  +(lv>=5?'<div class="mfoot grn">Fully researched</div>':'<div class="mfoot"><div class="btn gold two" onclick="doRes('+r+','+c+',1)">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div><div class="btn green two" onclick="doRes('+r+','+c+',0)">Research<span class="sub">'+ic('clock',14)+dur+' d.</span></div></div>');
  fmodal(mdl(h,'min(460px,calc(100% - 16px))'))};
 function lines(){const g=document.querySelector('.ngrid');if(!g)return;let sv=g.querySelector('svg.pl22');if(sv)sv.remove();const gr=g.getBoundingClientRect(),w=g.scrollWidth,h=g.scrollHeight;let d='';
  const P=(r,c)=>{const e=g.querySelector('[data-n="'+r+'-'+c+'"]');if(!e)return null;const q=e.getBoundingClientRect();return{l:q.left-gr.left+g.scrollLeft,r:q.right-gr.left+g.scrollLeft,y:q.top-gr.top+g.scrollTop+q.height/2}};
@@ -5387,7 +5387,7 @@ setInterval(()=>{try{if(ISTEST&&!/svt/.test(location.hash))return;if(!S||S.pick|
   try{if(d&&d.S&&CD[d.my]&&!d.S.savedBy50){const keep=MY;MY=d.my;const fresh=newState();MY=keep;
     const fill=(a,b,dep)=>{for(const k in b){if(a[k]===undefined){a[k]=JSON.parse(JSON.stringify(b[k]))}else if(dep<2&&a[k]&&b[k]&&typeof a[k]==='object'&&typeof b[k]==='object'&&!Array.isArray(a[k])&&!Array.isArray(b[k]))fill(a[k],b[k],dep+1);else if(typeof a[k]==='number'&&!isFinite(a[k])&&typeof b[k]==='number')a[k]=b[k]}};
     fill(d.S,fresh,0)}}catch(e){window.ERRMIG=''+e}
-  const r=_r.apply(this,arguments);try{S.savedBy50=2;updHUD()}catch(e){}return r}})();
+  const r=_r.apply(this,arguments);try{S.savedBy50=2;S.rs50=0;setSpeed(0);updHUD()}catch(e){}return r}})();
 /* auto-pause while any dialog or full panel is open; resume the saved speed when all are closed */
 (function(){
 function chip(){let e=document.getElementById('pz50');if(!e){e=document.createElement('div');e.id='pz50';e.style.cssText='position:fixed;left:50%;top:44px;transform:translateX(-50%);z-index:9998;background:#10202ccc;color:#f2c14e;border:1px solid #f2c14e;border-radius:12px;padding:3px 10px;font:600 11px system-ui;pointer-events:none;display:none';document.body.appendChild(e)}
@@ -5433,7 +5433,7 @@ setInterval(()=>{try{if(S&&S.speed===0&&window._tm){clearInterval(window._tm);wi
   if(d&&!(S.mAct||[]).some(x=>x.id===d.id)){S.mAct=S.mAct||[];const m={id:d.id,t:d.t,ic:d.ic,tier:d.tier,k:d.k,a:d.a,n:d.n,rw:mrw(d.tier)};m.base=mbase(m);S.mAct.push(m)}
  }catch(e){window.ERRFM=''+e}return r}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130151808';
+window.BUILD50='20261130152330';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6150,6 +6150,7 @@ G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0
 
 </script><!--L4-END-->
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
 
 
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
