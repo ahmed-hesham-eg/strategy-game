@@ -5,7 +5,7 @@ function scale42(){return Math.max(.4,Math.min(4,Math.sqrt(S.s||1)))}
 function cost42(b,r,c){return Math.round(dur42(b,r,c)*200*scale42())}
 function rate42(){const lab=S.bcnt.lab||0;if(lab<1)return{r:0,lab:0,sci:0,pw:0,fund:0};
  const labF=Math.min(2.5,.75+.25*lab),sci=.7+.1*((S.min&&S.min.hea)||1),pw=(typeof elecGen==='function'&&elecUse()>elecGen()*1.001)?.5:1,fund=.8+.1*((S.min&&S.min.eco)||1);
- return{r:labF*sci*pw*fund,lab:labF,sci,pw,fund}}
+ return{r:labF*sci*pw*fund*(1+((S.ncb43&&S.ncb43.sci)||0)),lab:labF,sci,pw,fund}}
 function daysTxt42(d){return d>=360?(Math.round(d/36.5)/10)+' years':d>=60?Math.round(d/30)+' months':d>=14?Math.round(d/7)+' weeks':d+' days'}
 (function(){const _d=doRes;doRes=function(r,c,inst){if(!inst){if(!(S.bcnt.lab>0)){toast('Build a Research Lab first');return}
  const cs=cost42(RB,r,c);if(S.coins<cs){toast('Needs '+fmt(cs)+' coins for the research funding');return}
