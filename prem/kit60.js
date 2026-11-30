@@ -124,3 +124,30 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
     if(ch)ch.addEventListener('click',function(e){var f=e.target&&e.target.getAttribute&&e.target.getAttribute('data-f60');if(!f)return;st.f=st.f===f?'':f;redraw()})
   }catch(e){window.ERRPK60=''+e;return _pc.apply(this,arguments)}}
 }catch(e){window.ERRPK60=''+e}})();
+/* fix13: cost rows read as "Cost: 5k" with the balance smaller beside it, red only when short */
+(function(){try{
+  function hv(r){return r==='coins'?S.coins:r==='gems'?S.gems:(S.res[r]||0)}
+  costRows=function(cost){var h='';for(var r in cost){var c=cost[r],have=hv(r),short=c>have;
+    var icon=ic(r==='coins'?'coin':r==='gems'?'gem':r,20);
+    h+='<div class="crow"><span class="ci">'+icon+'</span><span class="cv">'
+      +'<span class="cl60'+(short?' short':'')+'">Cost: '+fmt(c)+'</span>'
+      +'<span class="cb60'+(short?' short':'')+'">'+'Balance: '+fmt(have)+'</span>'
+      +'</span></div>'}
+    return h}}catch(e){}})();
+
+/* fix13: spell out the trade unit beside the price */
+(function(){try{var _rt=renderTrade;renderTrade=function(){var r=_rt.apply(this,arguments);document.querySelectorAll('.mrows .rv>span').forEach(function(e){if(/\/ unit\)/.test(e.textContent))e.textContent=e.textContent.replace(' / unit)',' per unit)')});return r}}catch(e){}})();
+/* fix15: country flag art has no portrait padding; keep treasury amount and coin together */
+(function(){try{setInterval(function(){
+ document.querySelectorAll('.mdl .char>svg:not(.flag15)').forEach(function(s){var f=s.querySelector('svg.fl');if(!f)return;var n=f.cloneNode(true);n.classList.add('flag15');n.style.cssText='width:100%;height:100%;display:block';n.setAttribute('preserveAspectRatio','xMidYMid meet');s.replaceWith(n)});
+ document.querySelectorAll('#sv50>div>div').forEach(function(e){if(e.dataset.inline15)return;var icon=e.querySelector('svg.ic');if(!icon)return;var t=icon.previousSibling;if(!t||t.nodeType!==3)return;var match=/treasury\s+[^,]+$/i.exec(t.nodeValue);if(!match)return;var span=document.createElement('span');span.style.whiteSpace='nowrap';span.textContent=match[0];t.nodeValue=t.nodeValue.slice(0,match.index);e.insertBefore(span,icon);span.appendChild(icon);e.dataset.inline15=1})
+},200)}catch(e){}})();
+/* fix16: the round Leader button opens the leader and politics panel; Missions keeps its own button */
+(function(){try{function fix(){var n=document.querySelector('#nav .rb22');if(!n||n.dataset.lb16)return;n.dataset.lb16=1;n.setAttribute('onclick','openNation()');n.title=window.T60?T60('Leader and politics'):'Leader and politics'}
+ setInterval(fix,300);new MutationObserver(fix).observe(document.body,{childList:true,subtree:true})}catch(e){}})();
+/* fix16: tapping the Scroll-for-more pill scrolls its panel instead of hitting the button under it */
+(function(){try{document.addEventListener('pointerdown',function(e){var c=e.target&&e.target.closest&&e.target.closest('.sh50');if(!c)return;e.preventDefault();e.stopPropagation();
+  var r=c.getBoundingClientRect(),under=document.elementsFromPoint(r.left+r.width/2,r.top-6);
+  for(var i=0;i<under.length;i++){var n=under[i];while(n&&n!==document.body){var o=getComputedStyle(n).overflowY;if((o==='auto'||o==='scroll')&&n.scrollHeight>n.clientHeight+4){n.scrollBy({top:Math.max(60,n.clientHeight*.75),behavior:'smooth'});return}n=n.parentNode}}},{capture:true})}catch(e){}})();
+/* fix17: Menu gets a Trade row (market and country picker in one tap) */
+(function(){try{var _om=openMenu;openMenu=function(){var r=_om.apply(this,arguments);try{var g=document.querySelector('.mdl [style*="grid-template-columns"]');if(g&&!g.querySelector('.tr17')){var b=document.createElement('div');b.className='btn green tr17';b.textContent=window.T60?T60('Trade / Market'):'Trade / Market';b.setAttribute('onclick','closeModal();openTrade()');g.insertBefore(b,g.firstChild)}}catch(e){}return r}}catch(e){}})();

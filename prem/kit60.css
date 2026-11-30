@@ -211,3 +211,46 @@ html body #toast{top:46px!important;bottom:auto!important}
 .branch .ngrid.n22{grid-template-columns:repeat(5,150px)!important;overflow:auto!important;justify-content:start!important;-webkit-overflow-scrolling:touch}
 .branch .n22 .node2{font-size:12px}.branch .n22 .nm2{line-height:1.1}
 }
+/* fix13: portrait ticker above the bottom bar, hint strip, readable unit label */
+.crow .cv{align-items:center;justify-content:space-between;color:#2a1a05}
+.crow .cv .cl60{font-weight:700;font-size:13px;white-space:nowrap}
+.crow .cv .cb60{font-size:11px;color:#6a5a3a;white-space:nowrap}
+.crow .cv .cl60.short{color:#a81818}
+.crow .cv .cb60.short{color:#8a2a1a}
+.mrows .rv>span[style*="font-size:11px"]{font-size:12px!important;opacity:1!important;color:#4a3a1a;white-space:nowrap}
+@media (max-width:600px){
+#hint{left:8px!important;right:8px!important;max-width:none!important;width:auto!important;transform:none!important;top:40px!important;font-size:12px!important;line-height:1.25!important;padding:4px 8px 4px 34px!important;gap:8px!important}
+#hint b{padding:3px 8px!important}
+}
+@media (max-width:480px){
+html body #newsbar{top:auto!important;bottom:127px!important}
+html body #stat{bottom:152px!important}
+html body #toast{bottom:154px!important}
+}
+/* fix13: queued-build date gets its own line, never sits on name or cost */
+.bcard .dt38{position:static!important;display:block!important;width:max-content;max-width:100%;margin:3px auto 0;font-size:10px!important;line-height:14px!important;white-space:nowrap}
+.bcard .dt38{width:auto!important;box-sizing:border-box;white-space:normal!important;text-align:center;overflow-wrap:normal}
+/* fix14: generous close target without covering more of the title */
+.dlg>.xb:before{content:"";position:absolute;inset:-9px;min-width:40px;min-height:40px}
+#nav .rb22:first-child{margin-bottom:12px}
+#nav .rb22:first-child:after{content:"Leader";position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;font:700 9.5px system-ui,sans-serif;color:#f1dc8c;text-shadow:0 1px 1px #000;white-space:nowrap}
+/* fix14: lock reasons remain legible, rather than dimming the whole tile */
+.acard[style*="opacity"]{opacity:1!important}
+.acard>.cap+div{font-size:13px!important;line-height:1.25!important;font-weight:700!important;color:#6b1710!important;background:#fff4d3;padding:4px 5px;border-radius:4px;margin:2px 0;white-space:normal!important}
+/* fix15: dialog footer never covers the last rows on narrow screens */
+@media (max-width:560px){
+.dlg.mdl>.mfoot{position:sticky!important;bottom:0;z-index:7;background:linear-gradient(#d9c49a,#cbb389)!important;box-shadow:0 -4px 8px #0002}
+}
+/* fix16: mission cards stack cleanly on phones; the priority badge gets its own line */
+@media (max-width:560px){
+.qcard{flex-wrap:wrap!important;gap:6px!important}
+.qcard .qic{flex:0 0 26px!important}
+.qcard .qmid{flex:1 1 180px!important;min-width:0!important}
+.qcard>.btn{flex:1 1 100%!important;text-align:center;margin-top:2px}
+.qcard .qt{white-space:normal!important;line-height:1.25!important}
+.qcard .qt>span{display:block!important;width:max-content;margin:3px 0 0!important}
+.qcard .qrw{white-space:normal!important;line-height:1.35!important}
+}
+/* fix17: the six square shortcuts fill their row for a bigger tap target (six at 44px would not fit a 390px phone) */
+#bl{display:flex!important;gap:2px!important}
+#bl .qb{flex:1 1 0!important;width:auto!important;min-width:0!important;height:37px!important}
