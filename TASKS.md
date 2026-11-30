@@ -84,7 +84,8 @@ Status values: TODO / DONE. DONE needs: implemented + tested in running game + o
   - Proof: test hash #res36 prints RES36 {"err":[],"cards":4,"status":4,"dots":8,"embCut":1,"negCut":1,"irRel":1,"ciPres":1,"trRel":1,"rlCrime":1,"spyFree":1,"gates":1,"unlockTxt":1,"runShown":1}; #vic35 still passes with the new gates. Shot res36.png. Tests audit, sim, flow, t7, svt:EGY pass.
 - [x] 3.7 Relations screen: tabs "Why", "Past actions" and "Permanent changes in relations" (with daily values).
   - Done: rel37.js wraps modeCard11 with 3 tabs. Proof: test #rel37 prints AUDIT err [] and shows Why, Past actions (logged -1.5 incident) and Permanent changes with per-day values (-0.014 / day, +0.014 / day); shot rel37.png.
-- [ ] 3.8 Building cards: owned count, buildings under construction (+N), a completion date badge, and the current stock of the product.
+- [x] 3.8 Building cards: owned count, buildings under construction (+N), a completion date badge, and the current stock of the product.
+  - Done: bc38.js adds a completion-date badge; owned count, +N and Stock were already on the card. Proof: test #bc38 prints AUDIT err [] with card text "+2 12-19-2025"; shot bc38.png shows Farm 5 +2, date badge, Stock 472.2k.
 
 ## STAGE 4 - WORLD SYSTEM
 - [ ] 4.1 Start from zero: every country starts with a starter pack scaled to its size and profile (coins, food, water, wood, a few key resources for the first months), minimal base infrastructure so people do not starve, and ZERO research, ZERO advanced buildings, labs at level 0. Real differences stay: bigger or richer countries get more. Nobody starts with nuclear weapons except real nuclear states with a small arsenal. Add a "first 30 days" mission chain for new players.

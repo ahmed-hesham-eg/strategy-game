@@ -162,3 +162,6 @@ Plain-English pass: 12 long lines shortened, no jargon words left in the game te
 
 ## 10:47 final-3-7
 3.7 relations tabs
+
+## 10:50 final-3-8
+3.8 building cards
