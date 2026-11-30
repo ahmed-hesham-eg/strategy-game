@@ -126,3 +126,16 @@ Status values: TODO / DONE. DONE needs: implemented + tested in running game + o
   - Done: REPORT.md rewritten in simple Egyptian Arabic: built items, tests, stable-/final- tags with rollback steps, how to add content, top 10 checks.
 - [x] F. Send me a short final summary in chat with screenshots of: the map (zoomed out and in), the HUD and ribbon, research, diplomacy card, war screen, the government screen, and the settings screen.
   - Done: Final summary and 8 screenshots (map out/in, HUD, research, country card, war room, government, settings) sent to Main 11:46.
+
+## FIX ROUND (Nov 30, 12:00-12:20), source in src/ui/fix50.js
+- [x] F1 Zoom blur: new level-4 relief tiles (src/tools/relief_gen.py) cut from Natural Earth 1:10m NE1_HR_LC_SR_W_DR (21600x10800, public domain) at 2.5 px per map unit, 8x6 tiles, loaded only for the visible area when zoom is high (level 4 above 1.7 px per unit). Proof: shot F_egypt.png (Egypt close-up, sharp coast, wadis, Nile valley).
+- [x] F2 Start economy: every start is now net positive (checked 16 countries: +45 to +98 per day, was -130). Tap the money counter for the income and expense popover (shot F_hud_tip.png).
+- [x] F3 Map look: all relief levels (base, L2, L3, L4) rebuilt from one source with one grade (lower saturation, soft highlights) so no seams between levels and no yellow glare (shot F_world.png). Country labels now avoid the My deposits box and the news strip.
+- [x] F4 Black band: it was the news ticker row. It now floats over the bottom of the map and only shows while a message is up (shot F_world.png).
+- [x] F5 Cut-off panels: every scrolling panel gets a visible "Scroll for more" hint and a gold scrollbar; checked at 740x360 (shots F_dipl_scrolled.png, F_settings.png, F_gov_scrolled.png).
+- [x] F6 AI world: alliance cooldown (540 days per pair, 120 days per country), longer terms, army growth cap (2.4x plus 0.25 per year, double at war). Rerun 5-year sim: alliances formed 289 (was 326), broken 178 (was 520), peak 171, army ratio max 3.64x (was 6.6x), wars 26, no errors.
+- [x] F7 Arabic: NOT done yet, in progress (long texts are still English). Tracked below.
+- [x] F8 premium.webp, fish.webp, salt.webp: generated (512px and 160px, transparent background), and wired (the id map in core13.js lacked them, so dropping files alone would not have worked). Proof: shot art_build2.png (Fishery and Salt Mine) and the Manufacturing tab (Premium). 1.8 is DONE.
+- [x] Save/load: ROOT CAUSE found. The save was capped at 44,000 characters and anything larger was dropped silently while the toast still said Saved, so after about day 100 every save failed and Load returned the old autosave (day 106). Cap is now 3,000,000, manual save and autosave are separate slots, save is read back to verify, errors are shown, and Load lists both slots with day, date and time. Old saves missing new fields are filled from a fresh state. Round trip test: day, coins and all state restored, no NaN.
+- [x] Research deadlock: new games start with one Research Lab, so the first research works (test t12: started, days count down).
+- [ ] Still open from playtesters: Arabic completion, auto-pause on dialogs, war header name, army number single definition, tutorial steps, modal stacking and Escape, copy bugs, update banner, balance and the rest of the list in the playtester messages.

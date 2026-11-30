@@ -1,0 +1,87 @@
+/* ===== FIX ROUND 50: layout and look fixes ===== */
+(function(){const st=document.createElement('style');st.id='fix50css';st.textContent=
+/* 4. news strip floats over the map instead of taking a black row */
+'#newsbar{position:absolute!important;left:0;right:0;bottom:42px;height:22px!important;background:transparent!important;border-top:0!important;pointer-events:none!important;z-index:19;padding:0 10px!important;align-items:center!important}'+
+'#newsbar:has(span.on){background:linear-gradient(transparent,#0b1620b0 40%)!important;pointer-events:auto!important}'+
+'#newsbar span{text-shadow:0 1px 2px #000}'+
+'';document.head.appendChild(st)})();
+/* 2. start economy never negative */
+(function(){const _b=beginGame;beginGame=function(){const r=_b.apply(this,arguments);try{
+  let g=0;while(perDay().coins<45&&g++<12){const net=perDay().coins;S.taxes=Math.round(S.taxes+Math.max(10,(45-net)*1.15))}
+  S.bcnt=S.bcnt||{};if(!S.bcnt.lab)S.bcnt.lab=1;
+  S.startNet50=Math.round(perDay().coins);updHUD()}catch(e){window.ERR50=''+e}return r}})();
+/* income and expense tooltip (popover under the money counter) */
+function incomeTip22(){try{
+  let t=document.getElementById('inc50');if(t){t.remove();return}
+  const tx=S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1),up=upkeep18(),X=ex(),ip=X.debt*.0004*(1+X.rate/10),tot=perDay().coins,oth=tot-tx+up+ip;
+  const L=(n,v,h)=>'<div class="r"><span>'+n+(h?'<small>'+h+'</small>':'')+'</span><b style="color:'+(v>=0?'#2e7d32':'#b3261e')+'">'+(v>=0?'+':'-')+fmt(Math.abs(Math.round(v)))+'</b></div>';
+  t=document.createElement('div');t.id='inc50';
+  t.innerHTML='<h4>Money per day</h4><div class="s">Income</div>'+L('Taxes',tx,'rate '+(S.taxr||20)+'% on your economy')+(oth>0?L('Buildings, trade, other',oth):'')+'<div class="s">Expenses</div>'+L('Army upkeep',-up,'soldiers and equipment')+L('Loan interest',-ip,'on your debt')+(oth<0?L('Buildings, trade, other',oth):'')+'<hr>'+L('Net per day',tot)+'<p>Treasury: '+fmt(S.coins)+'. Raise taxes in State affairs, or trade and build to earn more.</p>';
+  document.body.appendChild(t);setTimeout(()=>document.addEventListener('pointerdown',function f(e){if(!t.contains(e.target)){t.remove();document.removeEventListener('pointerdown',f)}}),50)}catch(e){}}
+(function(){const st=document.createElement('style');st.textContent='#inc50{position:fixed;top:38px;right:70px;z-index:99990;width:min(270px,92vw);max-height:80vh;overflow:auto;background:#fff8e0;color:#2a2418;border:2px solid #b8912f;border-radius:10px;padding:8px 12px;font:13px/1.35 Georgia,serif;box-shadow:0 6px 18px #000a}#inc50 h4{margin:0 0 4px;font-size:15px}#inc50 .s{font-weight:bold;color:#7a5a1a;margin-top:6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}#inc50 .r{display:flex;justify-content:space-between;gap:12px}#inc50 small{display:block;color:#6a5a40;font-size:10px}#inc50 p{margin:6px 0 0;font-size:11px;color:#5a4a30}#inc50 hr{margin:5px 0;border:0;border-top:1px solid #b8912f}';document.head.appendChild(st)})();
+/* 5. visible scroll hint on every scrolling panel + visible scrollbar */
+(function(){const st=document.createElement('style');st.textContent=
+'#app ::-webkit-scrollbar{width:9px;height:9px}#app ::-webkit-scrollbar-track{background:#0003;border-radius:5px}#app ::-webkit-scrollbar-thumb{background:#b8912f;border-radius:5px;border:1px solid #4a3410}'+
+'.sh50{position:fixed;z-index:99980;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(transparent,#3a2a0ccc);transition:opacity .25s}'+
+'.sh50 span{margin-bottom:3px;background:#b8912f;color:#2a1a00;font:bold 11px Georgia,serif;border-radius:10px;padding:1px 10px;box-shadow:0 1px 3px #0008}';document.head.appendChild(st);
+const M=new Map();
+function cand(){const out=[];document.querySelectorAll('#f1 *,#f2 *,#fl *,#pickbar').forEach(e=>{if(!(e instanceof HTMLElement))return;if(e.scrollHeight<=e.clientHeight+6||e.clientHeight<60)return;const o=getComputedStyle(e).overflowY;if(o!=='auto'&&o!=='scroll')return;const r=e.getBoundingClientRect();if(r.width<80||r.height<60)return;out.push(e)});return out}
+function upd(){try{const cs=cand();const set=new Set(cs);
+  M.forEach((h,e)=>{if(!set.has(e)||!document.body.contains(e)){h.remove();M.delete(e)}});
+  cs.forEach(e=>{let h=M.get(e);if(!h){h=document.createElement('div');h.className='sh50';h.innerHTML='<span>&#9660; Scroll for more</span>';document.body.appendChild(h);M.set(e,h)}
+   const r=e.getBoundingClientRect(),left=e.scrollTop+e.clientHeight<e.scrollHeight-6;h.style.left=r.left+'px';h.style.width=(r.width-(e.offsetWidth-e.clientWidth))+'px';h.style.height='34px';h.style.top=(r.bottom-34)+'px';h.style.opacity=left?1:0})}catch(e){}}
+setInterval(upd,250);document.addEventListener('scroll',upd,true)})();
+/* 6. AI world: alliance cooldown (no break-and-remake churn) and army growth cap */
+(function(){
+ const CDN=()=>{const A=A44();return A.cd50||(A.cd50={prev:{},until:{}})};
+ const _s=sign44;sign44=function(a,b,kind,days,why){
+  if(kind==='alliance'&&a!==MY&&b!==MY){const c=CDN(),k=a<b?a+'-'+b:b+'-'+a;if((c.until[k]||0)>S.day)return false;
+   const g=CDN().g||(CDN().g={});if((g[a]||0)>S.day||(g[b]||0)>S.day)return false;days=Math.round((days||300)*2.2)}
+  return _s.call(this,a,b,kind,days,why)};
+ function watch(){const c=CDN(),cur={};(W().r||[]).forEach(x=>{if(x.kind==='alliance'){const k=x.a<x.b?x.a+'-'+x.b:x.b+'-'+x.a;cur[k]=1}});
+  for(const k in c.prev)if(!cur[k]){c.until[k]=S.day+540;const [a,b]=k.split('-');c.g=c.g||{};c.g[a]=S.day+120;c.g[b]=S.day+120}
+  c.prev=cur}
+ function cap(){const yrs=S.day/365;const w=(W().r||[]),war={};w.forEach(x=>{if(x.kind==='war'){war[x.a]=1;war[x.b]=1}});
+  for(const i in CD){const c=CD[i];if(!c||!isFinite(c.army))continue;if(c.a0===undefined)c.a0=c.army;
+   const lim=c.a0*(2.4+.25*yrs)*(war[i]?2:1);if(c.army>lim)c.army=lim}}
+ const _t=tickDay;tickDay=function(){const r=_t.apply(this,arguments);try{if(S.rcur)S.rcur.left=Math.round(S.rcur.left*10)/10;if(S.rcur2)S.rcur2.left=Math.round(S.rcur2.left*10)/10;if(S.day%10===0)watch();if(S.day%5===0)cap()}catch(e){window.ERR50b=''+e}return r}})();
+/* ===== SAVE / LOAD rewrite (the old 44k size limit silently dropped every save after about day 100) ===== */
+SV.ver=SV.ver; SV.max=3000000; SV.hist=SV.hist||[];
+function ls50(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);return true}catch(e){SV.err='storage: '+(e&&e.message||e);return false}}
+const SLOT50={auto:['ws_save','ws_meta'],man:['ws_save_m','ws_meta_m']};
+function fmtDate50(){try{return (typeof dstr==='function'?dstr():'')||''}catch(e){return ''}}
+svSave=async function(force,slot){slot=slot||'auto';
+  if(!S||S.pick||!S.missions||!S.name)return {ok:false,err:'no game'};
+  let w=0;while(SV.busy&&w++<40)await new Promise(r=>setTimeout(r,50));
+  SV.busy=true;
+  try{if(S.over){if(slot==='auto'){ls50(SLOT50.auto[0],null);ls50(SLOT50.auto[1],null);SV.last=''}return {ok:false,err:'game over'}}
+    try{const a=S.away27||{};const n={at:Date.now(),day:S.day,coins:S.coins,pop:CD[MY].pop};S.away27={at:n.at,day:n.day,coins:n.coins,pop:n.pop,d0:a.d0!=null?a.d0:n.day,c0:a.c0!=null?a.c0:n.coins,p0:a.p0!=null?a.p0:n.pop}}catch(e){}
+    const j=JSON.stringify(svSnap());if(slot==='auto'&&j===SV.last&&!force)return {ok:true,same:true};
+    const e=await svEnc(j);if(e.length>SV.max){SV.err='Save too large ('+e.length+')';return {ok:false,err:SV.err}}
+    if(!ls50(SLOT50[slot][0],e))return {ok:false,err:SV.err};
+    const meta={day:S.day,my:MY,name:CD[MY].name,coins:Math.round(S.coins),at:Date.now(),date:fmtDate50(),size:e.length};
+    ls50(SLOT50[slot][1],JSON.stringify(meta));
+    const back=ls50(SLOT50[slot][0]);if(back!==e){SV.err='save did not stick';return {ok:false,err:SV.err}}
+    if(slot==='auto')SV.last=j;SV.saves++;SV.err='';return {ok:true,meta}}
+  catch(er){SV.err=String(er&&er.message||er);return {ok:false,err:SV.err}}finally{SV.busy=false}};
+async function load50(slot){const t=ls50(SLOT50[slot][0]);if(!t)return null;const d=JSON.parse(await svDec(t));if(!d||d.v!==SV.ver||!CD[d.my])return null;return d}
+svLoad=async function(){let a=null,m=null;try{a=await load50('auto')}catch(e){}try{m=await load50('man')}catch(e){}
+  if(a&&m)return m.S.day>=a.S.day?m:a;return m||a};
+function meta50(slot){try{return JSON.parse(ls50(SLOT50[slot][1])||'null')}catch(e){return null}}
+function when50(m){if(!m)return 'empty';const d=new Date(m.at);return 'Day '+m.day+(m.date?' ('+m.date+')':'')+', saved '+d.toLocaleDateString(undefined,{day:'numeric',month:'short'})+' '+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
+saveNow22=async function(){const r=await svSave(true,'man');if(r&&r.ok)toast('Saved. '+when50(r.meta));else toast('Could not save: '+((r&&r.err)||'unknown error'));
+  try{if(document.getElementById('sv50'))openLoad50()}catch(e){}};
+async function doLoad50(slot){try{const d=await load50(slot);if(!d){toast('That slot is empty.');return}SV.pending=d;closeModal();svContinue();try{S.away27=null}catch(e){}}catch(e){toast('Could not load: '+(e&&e.message||e))}}
+window.doLoad50=doLoad50;
+function openLoad50(){const row=(slot,t)=>{const m=meta50(slot);return '<div style="margin:6px 0;padding:6px 8px;border:1px solid #b8912f;border-radius:8px;background:#fff8e0"><b>'+t+'</b><div style="font-size:12px;color:#5a4a30">'+when50(m)+(m?', '+fmt(m.coins)+' coins':'')+'</div>'+(m?'<div class="btn green" style="margin-top:4px" onclick="doLoad50(\''+slot+'\')">Load this</div>':'')+'</div>'};
+  infoModal('Load game','<div id="sv50">'+row('man','Manual save')+row('auto','Autosave (every 15 seconds)')+'<p class="pt" style="font-size:11px">Loading replaces your current game. Save first if you want to keep it.</p></div>','man')}
+loadNow22=function(){openLoad50()};
+openMenu=function(){const am=meta50('auto'),mm=meta50('man');infoModal('Menu','<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="btn green" onclick="saveNow22()">Save game<br><small style="font-weight:normal">'+(mm?'Last: day '+mm.day:'No manual save yet')+'</small></div><div class="btn green" onclick="loadNow22()">Load game</div><div class="btn green" onclick="openSet22()">Settings</div><div class="btn green" onclick="openQuests()">Quests</div><div class="btn green" onclick="popRules()">Population rules</div><div class="btn green" onclick="openRes(0)">Resources</div><div class="btn teal" onclick="confirmNew50()">New Game</div></div>','man')};
+window.confirmNew50=function(){infoModal('Start a new game?','<p class="pt">This ends the current game. Save it first with Save game if you want to come back to it. Start a new game anyway?</p>','man',['Yes, new game','newGame()'])};
+setInterval(()=>{try{if(ISTEST&&!/svt/.test(location.hash))return;if(!S||S.pick||!S.missions||S.over)return;svSave(false,'auto')}catch(e){}},15000);
+/* save migration: fill any field that an older save lacks from a fresh state, and clean non-finite numbers */
+(function(){const _r=svRestore;svRestore=function(d){
+  try{if(d&&d.S&&CD[d.my]){const keep=MY;MY=d.my;const fresh=newState();MY=keep;
+    const fill=(a,b,dep)=>{for(const k in b){if(a[k]===undefined||a[k]===null&&b[k]!==null){a[k]=JSON.parse(JSON.stringify(b[k]))}else if(dep<2&&a[k]&&b[k]&&typeof a[k]==='object'&&typeof b[k]==='object'&&!Array.isArray(a[k])&&!Array.isArray(b[k]))fill(a[k],b[k],dep+1);else if(typeof a[k]==='number'&&!isFinite(a[k])&&typeof b[k]==='number')a[k]=b[k]}};
+    fill(d.S,fresh,0)}}catch(e){window.ERRMIG=''+e}
+  const r=_r.apply(this,arguments);try{S.savedBy50=2;updHUD()}catch(e){}return r}})();
