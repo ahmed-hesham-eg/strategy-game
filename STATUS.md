@@ -168,3 +168,6 @@ Plain-English pass: 12 long lines shortened, no jargon words left in the game te
 
 ## 10:54 final-4-1
 4.1 start from zero
+
+## 11:01 final-4-2
+4.2 real development time
