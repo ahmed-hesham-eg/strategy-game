@@ -152,3 +152,4 @@ Status values: TODO / DONE. DONE needs: implemented + tested in running game + o
   - Politics and order: Pay the army shows cost and toast, section headings with icons, live corruption preview. Proof: CF_pol, CF_pol_paid.
   - Arabic Build chips and tabs. Proof: CA_build_ar.
   - Tutorial chain follows the mission: hint and Next chip both use the mission's Thermal count (2/2), Farms chip after power, 'more' dropped from mission title, mission reward reads '3.4k coins, 3 prestige, 3 XP', locked-act reason on the Gifts tab says 'here'. Proof: CHIP_a, RW_q, RW_g.
+  - War items: embassy plan refunded when war is declared, no new pact/alliance while at war ('Not while at war'), ceasefire refusal shows a date, relation band 75+ reads 'Very friendly' (Allied only for real alliances), Encyclopedia relation levels and win text match code. Proof: EM_war (toast 'Embassy plan cancelled by war, 20k coins refunded'), tests war47 err:[].
