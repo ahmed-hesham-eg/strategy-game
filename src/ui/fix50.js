@@ -121,3 +121,10 @@ window.BUILD50=window.BUILD50||'dev';
  st();setTimeout(st,500);setTimeout(st,2000);
  const _om=openMenu;openMenu=function(){const r=_om.apply(this,arguments);try{const c=document.querySelector('.dlg .sv50cap');if(c&&!c.querySelector('.b50')){const b=document.createElement('div');b.className='b50';b.style.cssText='opacity:.75;margin-top:2px';b.textContent='Build '+BUILD50;c.appendChild(b)}}catch(e){}return r};
 })();
+/* "Lithuania · Lithuania": a country whose capital has the same name shows the name once */
+(function(){const fix=()=>{try{document.querySelectorAll('.dlg .bn span,.dlg .bn,.dlg .ttl').forEach(e=>{if(e.children.length)return;const m=/^(.+?)\s*[·•]\s*(.+)$/.exec(e.textContent);if(m&&m[1].trim().toLowerCase()===m[2].trim().toLowerCase())e.textContent=m[1].trim()})}catch(x){}};
+new MutationObserver(()=>requestAnimationFrame(fix)).observe(document.body,{childList:true,subtree:true});})();
+/* inbox: Mark all read (decisions that still need an answer stay in the list, only the unread flag is cleared) */
+window.markAllRead50=function(){try{(S.inbox10||[]).forEach(m=>{m.read=1});updHUD();openMail();toast('All messages marked as read')}catch(e){}};
+(function(){const add=()=>{try{const d=[...document.querySelectorAll('.dlg .btn')].find(b=>(b.getAttribute('onclick')||'')==='delMail11()');if(d&&!document.querySelector('.mr50')){const b=document.createElement('div');b.className='btn green mr50';b.textContent='Mark all read';b.setAttribute('onclick','markAllRead50()');d.parentNode.insertBefore(b,d)}}catch(x){}};
+new MutationObserver(()=>requestAnimationFrame(add)).observe(document.body,{childList:true,subtree:true});})();
