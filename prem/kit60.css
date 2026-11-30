@@ -261,3 +261,12 @@ html body #toast{bottom:154px!important}
 .dlg>.ntabs{min-height:26px!important}
 .dlg .sbody,.dlg .mbody,.dlg .mrows{padding-bottom:42px!important}
 }
+/* fix21: category tab strips keep their icons and labels fully visible */
+.dlg .ntabs{height:auto!important;min-height:40px!important;flex:none!important;overflow:visible!important}
+.dlg .ntabs .nt{height:auto!important;min-height:36px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px;padding:2px 4px!important;overflow:visible!important}
+.dlg .ntabs .nt svg{font-size:20px!important;flex:none}
+.dlg .ntabs .nt span{font-size:10px!important;line-height:1.1!important;display:block!important;white-space:nowrap}
+@media (max-height:520px){
+.dlg .ntabs{min-height:44px!important}
+.dlg .ntabs .nt{min-height:40px!important}
+}
