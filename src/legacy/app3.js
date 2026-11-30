@@ -64,7 +64,7 @@ Object.values(CD).forEach(c=>c.army0=c.army);
    if(p[0]==='day')for(let i=0;i<+p[1];i++)tickDay();
    if(p[0]==='sheet')openSheet(p[1]||'EGY',+p[2]||0);else if(p[0]==='army')openArmy();else if(p[0]==='build'){BC=p[1]||'p';openBuild()}else if(p[0]==='bm'){openBuild();openBuildModal(p[1]||'water')}
    else if(p[0]==='research')openResearch();else if(p[0]==='branch')openBranch(p[1]||'war');else if(p[0]==='chain')openChain();else if(p[0]==='attack'){openAttack(p[1]||'CAN')}
-   else if(p[0]==='victory')openVictory();else if(p[0]==='quests')openQuests();else if(p[0]==='trade'){TR.iso='PAN';openTrade()}else if(p[0]==='res')openRes(0);else if(p[0]==='military')openMil();else if(p[0]==='info')popRules();
+   else if(p[0]==='victory')openVictory();else if(p[0]==='quests')openQuests();else if(p[0]==='trade'){openTrade()}else if(p[0]==='res')openRes(0);else if(p[0]==='military')openMil();else if(p[0]==='info')popRules();
    else if(p[0]==='train'){openArmy();openTrain(p[1]||'tank')}else if(p[0]==='view'){const m=p[1].split(',');V.k=+m[2];const [x,y]=mproj(+m[0],+m[1]);V.x=773-x*V.k;V.y=360-y*V.k;clampV();drawMap()}
   }catch(e){document.title='ERR '+e.message;console.error(e)}},60)})();
 window.G={S,CD,openSheet,openAttack};
