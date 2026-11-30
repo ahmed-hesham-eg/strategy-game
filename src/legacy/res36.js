@@ -50,7 +50,7 @@ openResearch=function(){const r=_or.apply(this,arguments);
      const runs=[S.rcur,S.rcur2].filter(function(x){return x&&x.b===k});
      let st='';
      if(runs.length){const x=runs[0],nm=RTREE[k].rows[x.r][x.c],pg=x.total?Math.round((1-x.left/x.total)*100):0;
-       st='<div style="font-size:11px;font-weight:700;color:#0b5a2a;line-height:1.2">Researching: '+nm+'<br>'+Math.max(0,Math.ceil(x.left))+' days left &middot; '+pg+'%</div><div style="height:6px;border-radius:3px;background:rgba(0,0,0,.2);overflow:hidden"><div style="height:100%;width:'+pg+'%;background:#2a8a3a"></div></div>'}
+       st='<div style="font-size:11px;font-weight:700;color:#0b5a2a;line-height:1.2">Researching: '+nm+'<br>'+Math.max(0,Math.ceil(x.left/(rate42().r||1)))+' days left &middot; '+pg+'%</div><div style="height:6px;border-radius:3px;background:rgba(0,0,0,.2);overflow:hidden"><div style="height:100%;width:'+pg+'%;background:#2a8a3a"></div></div>'}
      else st='<div style="font-size:11px;opacity:.75">Nothing running here</div>';
      const dots=[0,1].map(function(n){const used=n===0?S.rcur:S.rcur2,open=n===0||two;const mine=used&&used.b===k;return'<i title="Lab '+(n+1)+(open?'':' (locked)')+'" style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:3px;border:2px solid #fff;background:'+(!open?'#777':mine?'#2ecc40':used?'#e0a020':'#cfd8dc')+'"></i>'}).join('');
      el.style.position='relative';

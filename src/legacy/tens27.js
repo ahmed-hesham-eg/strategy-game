@@ -2,7 +2,7 @@
    Before trouble with a hostile neighbour there are two clear warnings and a deadline.
    Calm: inbox messages only, no popups. If the deadline passes with relations still bad, relations fall. */
 (function(){
-function left27(){try{if(S.scene9){const l=Math.max(0,CFG10.expireDays-(S.day-S.scene9.d0));return{k:'dec',l:l,t:'Decision: '+l+' days left'}}}catch(e){}return null}
+function left27(){try{if(S.scene9){const l=Math.max(0,CFG10.expireDays-(S.day-S.scene9.d0));const c=(typeof card10==='function')?card10(S.scene9):null;return{k:'dec',l:l,t:(c?c.title:'Decision')+': '+l+' day'+(l===1?'':'s')+' left'}}}catch(e){}return null}
 function ten27(){const t=S.t27;if(!t||t.done)return null;const l=Math.max(0,t.d0+t.dl-S.day);return{k:'ten',l:l,iso:t.iso,t:CD[t.iso].name+': '+(t.st>=2?'final warning, ':'warning, ')+l+' days'}}
 function chip27(){
   try{
