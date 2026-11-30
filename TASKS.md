@@ -189,3 +189,7 @@ Status values: TODO / DONE. DONE needs: implemented + tested in running game + o
 
 ## Lane 1 numbered diplomacy relations
 - DONE: Allied 92 picker row now Arabic. Added numbered label coverage for Allied, Friendly, Neutral, Tense, Hostile, and At war. Fresh Canada game running at 1280x720 shows US allied 92 and Saint Pierre neutral 46 in Arabic. Pixel proof picker-allied-ar.png inspected. Test: tests/picker51.py includes all relation label checks.
+
+## Lane 1 alliance reasons and abbreviated countries
+- DONE: W. Sahara / S. Sudan aliases now translate inside Arabic sentences. Newspaper defense headline/reason proof fully Arabic. Added standalone Tension with fragment. Pixel proof alliance-reason-ar.png inspected, tests/alliance51.py.
+- DONE: AI alliance reason excludes either alliance member and fixes reason-expression precedence. Running-game decide44 forced Argentina/Brazil threat case emits alliance without Brazil-as-own-threat; helper also excludes Argentina and retains third-party USA. Rendered newspaper proof has no self-reason. tests/alliance51.py.
