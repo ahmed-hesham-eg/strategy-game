@@ -115,7 +115,7 @@ openQuests=function(){S._qopen=1;checkMission();const act=S.mAct||[];let h='<div
 /* ---------- nation sheet extras: threat, effective power, economy ---------- */
 const _cmi5=cmInfo;cmInfo=function(i){_cmi5(i);const pts=document.querySelectorAll('#f2 .pt');const el=pts[pts.length-1];if(!el)return;const c=CD[i];let h='';
  if(knows(i)){const e=effPower(i);h+='<div class="row"><span>Power with allies</span><span class="rv">'+fmt(e)+'</span></div>'}
- h+='<div class="row"><span>Seen by the world as</span><span class="rv">'+threat(i)+'</span></div>'+ecoText(i);el.insertAdjacentHTML('afterend','<div>'+h+'</div>')};
+ h+='<div class="row"><span>Aggression toward others</span><span class="rv">'+threat(i)+'</span></div>'+ecoText(i);el.insertAdjacentHTML('afterend','<div>'+h+'</div>')};
 /* ---------- tick ---------- */
 const _ge5=gameEvents;gameEvents=function(){_ge5();const d=S.day;if(!d)return;ex().unNext=1e9;
  if(d%30===0)ecoTick();if(d%6===0){warAgrScan();if(d%45===0)draftRes();if(S.unr&&!S.unr.done&&d-S.unr.day>=6)resolveRes()}};
