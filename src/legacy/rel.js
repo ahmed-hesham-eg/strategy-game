@@ -53,5 +53,5 @@ function relBase(a,b){if(a===b)return 100;const key=pairKey(a,b);if(PAIRIDX[key]
 function relBand(v){return v>=75?['ally','Allied']:v>=60?['friend','Friendly']:v>=42?['neutral','Neutral']:v>=25?['tense','Tense']:['hostile','Hostile']}
 /* start-of-game realism: who are the allies, rivals, tensions of a country */
 function relTable(iso){const L=Object.values(CD).filter(c=>c.iso!==iso).map(c=>({iso:c.iso,name:c.name,v:relBase(iso,c.iso),d:Math.hypot(c.m.cx-CD[iso].m.cx,c.m.cy-CD[iso].m.cy),pop:c.pop}));
-  const big=L.filter(x=>x.pop>4e6);const ex=x=>x.d<700;
+  const big=L.filter(x=>x.pop>4e6);const ex=x=>x.d<430;
   return{allies:big.filter(x=>x.v>=72).sort((a,b)=>b.v-a.v).slice(0,5),rivals:big.filter(x=>x.v<=24&&x.d<1800&&PAIRIDX[pairKey(iso,x.iso)]!==undefined).sort((a,b)=>a.v-b.v).slice(0,5),tense:big.filter(x=>x.v>24&&x.v<42&&ex(x)).sort((a,b)=>a.v-b.v).slice(0,5),near:L.filter(x=>x.d<900).sort((a,b)=>a.d-b.d).slice(0,6)}}

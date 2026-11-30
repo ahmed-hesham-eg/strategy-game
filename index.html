@@ -834,7 +834,7 @@ function relBase(a,b){if(a===b)return 100;const key=pairKey(a,b);if(PAIRIDX[key]
 function relBand(v){return v>=75?['ally','Allied']:v>=60?['friend','Friendly']:v>=42?['neutral','Neutral']:v>=25?['tense','Tense']:['hostile','Hostile']}
 /* start-of-game realism: who are the allies, rivals, tensions of a country */
 function relTable(iso){const L=Object.values(CD).filter(c=>c.iso!==iso).map(c=>({iso:c.iso,name:c.name,v:relBase(iso,c.iso),d:Math.hypot(c.m.cx-CD[iso].m.cx,c.m.cy-CD[iso].m.cy),pop:c.pop}));
-  const big=L.filter(x=>x.pop>4e6);const ex=x=>x.d<700;
+  const big=L.filter(x=>x.pop>4e6);const ex=x=>x.d<430;
   return{allies:big.filter(x=>x.v>=72).sort((a,b)=>b.v-a.v).slice(0,5),rivals:big.filter(x=>x.v<=24&&x.d<1800&&PAIRIDX[pairKey(iso,x.iso)]!==undefined).sort((a,b)=>a.v-b.v).slice(0,5),tense:big.filter(x=>x.v>24&&x.v<42&&ex(x)).sort((a,b)=>a.v-b.v).slice(0,5),near:L.filter(x=>x.d<900).sort((a,b)=>a.d-b.d).slice(0,6)}}
 /* ================= SHELL ================= */
 
@@ -5585,7 +5585,7 @@ const _ra2=renderAttack;renderAttack=function(){const r=_ra2.apply(this,argument
 try{if(window.AR4&&AR4.s){AR4.s['Country under threat']='\u062f\u0648\u0644\u0629 \u062a\u062d\u062a \u0627\u0644\u062a\u0647\u062f\u064a\u062f';AR4.s['Russia masses troops on your border. Allies send aid, but your factories and power grid are under pressure.']='\u0631\u0648\u0633\u064a\u0627 \u062a\u062d\u0634\u062f \u0642\u0648\u0627\u062a\u0647\u0627 \u0639\u0644\u0649 \u062d\u062f\u0648\u062f\u0643. \u0627\u0644\u062d\u0644\u0641\u0627\u0621 \u064a\u0631\u0633\u0644\u0648\u0646 \u0627\u0644\u0645\u0633\u0627\u0639\u062f\u0627\u062a \u0644\u0643\u0646 \u0645\u0635\u0627\u0646\u0639\u0643 \u0648\u0634\u0628\u0643\u0629 \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0621 \u062a\u062d\u062a \u0627\u0644\u0636\u063a\u0637.'}}catch(e){}
 (function(){try{const st=document.createElement('style');st.textContent='body:has(.atk) #toast{top:8px!important;bottom:auto!important;max-width:70%!important;white-space:normal!important}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130183643';
+window.BUILD50='20261130183812';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6431,6 +6431,7 @@ G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0
 
 </script><!--L4-END-->
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
 
 
 
