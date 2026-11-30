@@ -111,3 +111,6 @@ Plain-English pass: 12 long lines shortened, no jargon words left in the game te
 
 ## 09:23 final-2-1a
 2.1 map look: sea vignette, soft shadows under flag pins, tall country names turned to follow the shape
+
+## 09:25 final-2-1
+2.1 map look done: vignette, pin shadows, names follow the shape, brass outline, icon-only switcher that closes on pick
