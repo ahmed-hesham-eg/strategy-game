@@ -5746,7 +5746,7 @@ window.NX51=function(t){const u=t.replace(/[\u2066-\u2069]/g,'').trim();const nu
 }catch(e){console.log('nx51',e)}})();
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261201002302';
+window.BUILD50='20261201002720';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6064,7 +6064,6 @@ window.addEventListener('load',function(){
 
 
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
-
 
 
 
@@ -6646,6 +6645,26 @@ function ru(x){x=String(x).trim();if(x==='coins')return 'عملة';var R={concre
 function mx(x){x=String(x).replace(/[\u2066-\u2069]/g,'');if(/^[\d.,%\-+ kKM]+$/.test(x))return x;var q=nm(x);if(q===x&&/[A-Za-z]/.test(x)){var t2=tu(x);if(t2)return t2.trim()}return q}
 var RULES=[
 /* hand ui rules (lane1) */
+[/^You need a warhead \(Military, Nuclear Program\)$/,function(){return 'تحتاج إلى رأس نووي (العسكري، البرنامج النووي)'}],
+[/^(\S+) (iron|food|oil)$/,function(m){return sg(m[1])+' '+ru(m[2])}],
+
+[/^You have no reason for war against\s*$/,function(){return 'ليس لديك سبب للحرب على '}],
+[/^\. If you attack anyway:$/,function(){return '. إذا هاجمت رغم ذلك:'}],
+[/^Pick units to send$/,function(){return 'اختر الوحدات لإرسالها'}],
+[/^Pick units$/,function(){return 'اختر الوحدات'}],
+[/^At war$/,function(){return 'في حالة حرب'}],
+[/^Trade is stopped while at war$/,function(){return 'التجارة متوقفة أثناء الحرب'}],
+[/^Offer peace to (.+)$/,function(m){return 'اعرض السلام على '+nameAr(m[1])}],
+[/^War declared on (.+)$/,function(m){return 'أُعلنت الحرب على '+nameAr(m[1])}],
+[/^Armies move to the border\. Your people expect leadership\.$/,function(){return 'تتحرك الجيوش إلى الحدود. شعبك ينتظر منك القيادة.'}],
+[/^Peace with (.+) \(truce\)\.?$/,function(m){return 'سلام مع '+nameAr(m[1])+' (هدنة)'}],
+[/^(.+) raises defense spending\.?$/,function(m){return nameAr(m[1])+' ترفع الإنفاق الدفاعي'}],
+[/^Reason: Tension with (.+)\.?$/,function(m){return 'السبب: التوتر مع '+nameAr(m[1].replace(/\.$/,''))}],
+[/^Achievement: First Battle \(\+(\d+) Prestige\)\.?$/,function(m){return 'إنجاز: المعركة الأولى (+'+m[1]+' مكانة)'}],
+[/^(بحث:|Research:) Hydroelectric Power Plant$/,function(){return 'بحث: محطة طاقة كهرومائية'}],
+[/^(بحث:|Research:) Nuclear Power Plant$/,function(){return 'بحث: محطة طاقة نووية'}],
+[/^Oil$/,function(){return 'النفط'}],
+
 [/^Reason: (.+) lacks it\.?$/,function(m){return 'السبب: '+nameAr(m[1])+' تفتقر إليه.'}],
 
 [/^(.+) sends you (a request|an offer)\. See the War room\.?$/,function(m){return nameAr(m[1])+' ترسل إليك '+(m[2]==='a request'?'طلباً':'عرضاً')+'. راجع غرفة الحرب.'}],
@@ -7200,8 +7219,8 @@ var RULES=[
 [/^Open the War room to sign a peace deal\.$/,function(){return 'افتح غرفة الحرب لتوقيع اتفاق سلام.'}],
 [/^Your losses: (\S+) units \(strength (\S+)\)\. Enemy losses: strength (\S+)\.$/,function(m){return 'خسائرك: \u2066'+m[1]+'\u2069 وحدة (القوة \u2066'+m[2]+'\u2069). خسائر العدو: القوة \u2066'+m[3]+'\u2069.'}],
 [/^(Infantry|APC|Cannons|Tanks|Helicopters|Bombers|Submarines|Aircraft Carriers|Warships):$/,function(m){var U={Infantry:'المشاة',APC:'ناقلات الجند',Cannons:'المدفعية',Tanks:'الدبابات',Helicopters:'المروحيات',Bombers:'القاذفات',Submarines:'الغواصات','Aircraft Carriers':'حاملات الطائرات',Warships:'السفن الحربية'};return U[m[1]]+':'}],
-[/^Sent force (\S+) vs defending force (\S+) \(each swings (\d+)% by luck\)$/,function(m){return 'القوة المرسلة \u2066'+m[1]+'\u2069 مقابل القوة المدافعة \u2066'+m[2]+'\u2069 (يتأرجح كل جانب \u2066'+m[3]+'%\u2069 بالحظ)'}],
-[/^Your force: (\S+) vs their defence: (\S+?)(\. Likely to lose\.)?$/,function(m){return 'قوتك: \u2066'+m[1]+'\u2069 مقابل دفاعهم: \u2066'+m[2]+'\u2069'+(m[3]?'. الخسارة مرجحة.':'')}],
+[/^Sent force (\S+) (?:vs|مقابل) defending force (\S+) \(each swings (\d+)% by luck\)$/,function(m){return 'القوة المرسلة \u2066'+m[1]+'\u2069 مقابل القوة المدافعة \u2066'+m[2]+'\u2069 (يتأرجح كل جانب \u2066'+m[3]+'%\u2069 بالحظ)'}],
+[/^Your force: (\S+) (?:vs|مقابل) their defence: (\S+?)(\. Likely to lose\.)?$/,function(m){return 'قوتك: \u2066'+m[1]+'\u2069 مقابل دفاعهم: \u2066'+m[2]+'\u2069'+(m[3]?'. الخسارة مرجحة.':'')}],
 [/^Attack$/,function(){return 'هجوم'}],
 [/^Strength (\d+)% \(readiness (\d+)%, morale (\d+)%\)\. Upkeep (\S+) \/ day\.$/,function(m){return 'القوة \u2066'+m[1]+'%\u2069 (الجاهزية \u2066'+m[2]+'%\u2069، المعنويات \u2066'+m[3]+'%\u2069). الصيانة \u2066'+m[4]+'\u2069 / يوم.'}],
 [/^coins$/,function(){return 'عملات'}],[/^iron$/,function(){return 'حديد'}],[/^food$/,function(){return 'غذاء'}],[/^oil$/,function(){return 'نفط'}],
@@ -7420,13 +7439,13 @@ function tu(s){var t=s.trim();if(!t)return null;
  return r?s.replace(t,r):null}
 var uo=new WeakMap(),uobs=null;
 function uwalk(n){var w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT),x,L=[];while((x=w.nextNode()))L.push(x);
- L.forEach(function(x){if(uo.has(x))return;var p=x.parentNode;if(!p||/SCRIPT|STYLE/.test(p.nodeName))return;var r=tu(x.nodeValue);if(r){uo.set(x,x.nodeValue);x.nodeValue=r}})}
+ L.forEach(function(x){if(uo.has(x)&&tu(uo.get(x))===x.nodeValue)return;var p=x.parentNode;if(!p||/SCRIPT|STYLE/.test(p.nodeName))return;var r=tu(x.nodeValue);if(r){uo.set(x,x.nodeValue);x.nodeValue=r}})}
 function ustart(){
  if(uobs){uobs.disconnect();uobs=null}
  if(isAr()){uwalk(document.body);
-  uobs=new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){
-   if(n.nodeType===3){var r=tu(n.nodeValue);if(r&&!uo.has(n)){uo.set(n,n.nodeValue);n.nodeValue=r}}else if(n.nodeType===1)uwalk(n)})})});
-  uobs.observe(document.body,{childList:true,subtree:true})}
+  uobs=new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterData'){var n=m.target,p=n.parentNode;if(!p||/SCRIPT|STYLE/.test(p.nodeName))return;var prev=uo.get(n);if(prev!==undefined&&tu(prev)===n.nodeValue)return;var rr=tu(n.nodeValue);if(rr){uo.set(n,n.nodeValue);n.nodeValue=rr}return}m.addedNodes.forEach(function(n){
+   if(n.nodeType===3){var r=tu(n.nodeValue);if(r&&r!==n.nodeValue){uo.set(n,n.nodeValue);n.nodeValue=r}}else if(n.nodeType===1)uwalk(n)})})});
+  uobs.observe(document.body,{childList:true,subtree:true,characterData:true})}
  else{var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),x;while((x=w.nextNode()))if(uo.has(x)){x.nodeValue=uo.get(x);uo.delete(x)}}}
 var l1=G.lang22;
 G.lang22=function(){try{ustart()}catch(e){}return l1&&l1.apply(this,arguments)};
