@@ -5719,9 +5719,14 @@ const st=document.createElement('style');st.textContent='.btn .sub,.btn.two .sub
 const _f=finish;finish=function(it){const a=it&&it.t==='act'&&!it.off&&['embassy','pact','alliance','trade','research'].includes(it.k);let had=0,rf=0;
  if(a){const A=ACTS.find(x=>x.k===it.k);had=A&&A.flag?!!fl(it.iso)[A.flag]:0;rf=S.refus||0}
  const r=_f.apply(this,arguments);
- try{if(a&&(S.refus||0)>rf){const A=ACTS.find(x=>x.k===it.k),c=CD[it.iso];const ref=true;const ok=!ref&&(!A.flag||fl(it.iso)[A.flag]);
-  inbox10({cat:'diplomacy',title:ref?(c.name+' refused: '+A.n):(A.n+' done: '+c.name),from:'Foreign office',iso:it.iso,body:'<p class="pt" style="font-size:12px">'+(ref?(c.name+' refused your '+A.n+'. '+(typeof refuseWhy==='function'?refuseWhy(it.k,it.iso):'')):(A.n+' with '+c.name+' is complete.'))+'</p>'})}}catch(e){console.log('mail51',e)}
+ try{if(a&&(S.refus||0)>rf){const A=ACTS.find(x=>x.k===it.k),c=CD[it.iso];const ref=true;const rc=it.cost||(window._ra51&&window._ra51.cost)||{};let rfd=0;for(const r in rc){if(r==='coins')S.coins+=rc[r];else S.res[r]+=rc[r];rfd=1}const rg=(window._ra51&&window._ra51.gm)||0;if(rg){S.gems+=rg;rfd=1}try{updHUD();toast(c.name+' refused. Coins refunded')}catch(e){}const ok=!ref&&(!A.flag||fl(it.iso)[A.flag]);
+  inbox10({cat:'diplomacy',title:ref?(c.name+' refused: '+A.n):(A.n+' done: '+c.name),from:'Foreign office',iso:it.iso,body:'<p class="pt" style="font-size:12px">'+(ref?(c.name+' refused your '+A.n+'. '+(typeof refuseWhy==='function'?refuseWhy(it.k,it.iso):'')+' Your coins were refunded.'):(A.n+' with '+c.name+' is complete.'))+'</p>'})}}catch(e){console.log('mail51',e)}
  return r}}catch(e){console.log('blk51',e)}})();
+(function(){try{
+const _ra=runAct;runAct=function(k,off,inst){const a=ACTS.find(x=>x.k===k);let cost={},gm=0;try{if(!off&&a){cost=Object.assign({},actCost(a,CD[SH.iso]));gm=inst?Math.max(1,Math.ceil(actDays(a,CD[SH.iso])*.7)):0}}catch(e){}
+ window._ra51={cost:cost,gm:gm};const n=S.q.length;try{return _ra.apply(this,arguments)}finally{if(S.q.length>n)S.q[S.q.length-1].cost=cost;window._ra51=null}};
+const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arguments);try{const k=typeof a==='string'?a:(a&&a.k);if(!off&&['embassy','pact','alliance','trade','research'].includes(k)){const iso=(typeof c==='string'?c:(c&&c.iso))||SH.iso;const p=Math.round(acceptChance(k,iso)*100);const m=document.querySelector('.dlg .mpad,.mdl .mpad');if(m&&!m.querySelector('.odd51'))m.insertAdjacentHTML('beforeend','<div class="odd51" style="margin-top:4px;font-weight:700">Chance they accept: about '+p+'%. If they refuse, your coins are returned.</div>')}}catch(e){}return r};
+}catch(e){console.log('ra51',e)}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
 window.BUILD50='20261130223210';
 (function(){

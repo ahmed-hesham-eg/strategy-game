@@ -160,3 +160,4 @@ Status values: TODO / DONE. DONE needs: implemented + tested in running game + o
 - Proof: First Deal needed a standing deal only (impV/expV clause removed); tests/standing_deal.py forces impV=5 and 12 ticks, fails on old code, passes now.
 - Proof: Seychelles population 121,354 (mid-2024 all-resident, Seychelles NBS/Ministry of Health), welcome, CD, S.pop and HUD agree (121.4k).
 - Proof (Arabic): Next chip body, date order (day month year from the right), Trade / Market string; screenshots AWAY_AR (chip and date viewed). Away dialog and inbox titles added as rules, not yet seen rendered.
+- DONE embassy/treaty refusal: coins refunded + refusal mail + odds line in dialog. Proof: tests/refund51.py PASS (refund after 14 ticks, mail present), shot ODDS51.png (Chance they accept: about 95%).
