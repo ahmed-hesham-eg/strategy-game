@@ -4,6 +4,9 @@ st.textContent=''
 +'.armydlg .dep{padding:3px 8px}.armydlg .dep .btn{min-height:0!important;height:28px!important;line-height:28px!important;padding-top:0!important;padding-bottom:0!important}.armydlg .sbody,.govdlg .sbody{padding-bottom:16px!important}.dlg.mdl .itext{padding-bottom:14px}.dlg.mdl{max-height:296px!important}.dlg.mdl .ibody{min-height:0;flex:1 1 auto}'
 +'.dlg .stats .rl{white-space:nowrap!important;filter:brightness(.55) saturate(1.3);font-weight:700;font-size:12.5px;flex:0 0 auto}'
 ;document.head.appendChild(st);
+/* routes: lighter lines by default (thin, low opacity); war/army keep full weight */
+try{if(typeof routesSvg==='function'&&!routesSvg.f3){var _rs3=routesSvg;routesSvg=function(k){var o=_rs3.apply(this,arguments);try{o=o.split('stroke-opacity=".8" stroke-width="1.4"').join('stroke-opacity=".5" stroke-width="1"').split('stroke-opacity=".35" stroke-width="3.4"').join('stroke-opacity=".18" stroke-width="2.4"')}catch(e){window.ERR3f=''+e}return o};routesSvg.f3=1}}catch(e){window.ERR3f=''+e}
+
 /* the completion mail names the card and level */
 try{if(typeof inbox10==='function'&&!inbox10.f3){var _ib3=inbox10;window.mail3=function(n,l){_ib3({cat:'economy',tab:'res',title:'Research complete: '+n+', level '+l+'/5',from:'Ministry of Science',body:'<p class="pt" style="font-size:12px">'+n+' reached level '+l+' of 5. New options may be open in the Research screen.</p>'})};inbox10=function(m){if(m&&m.title==='Research complete')return;return _ib3.apply(this,arguments)};inbox10.f3=1}}catch(e){window.ERR3f=''+e}
 try{if(typeof doRes==='function'&&!doRes.f3){var _dr3=doRes;doRes=function(r,c,inst){var b0=RB,l0=inst?S.rs[RB][r][c]:0;var o=_dr3.apply(this,arguments);try{if(inst&&S.rs[b0][r][c]>l0)mail3(RTREE[b0].rows[r][c],S.rs[b0][r][c])}catch(e){window.ERR3f=''+e}return o};doRes.f3=1}}catch(e){window.ERR3f=''+e}
