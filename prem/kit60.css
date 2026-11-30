@@ -159,3 +159,18 @@ nav .rb22:nth-child(6){box-shadow:0 0 0 2px #4f95d6,0 2px 3px #0008!important}
 html body #toast{display:block!important}
 #toast.on{opacity:1}
 .sh50[data-h60]{display:none!important}
+/* fix7: portrait title screen */
+@media (max-width:600px){
+#menu60 .col{width:calc(100% - 48px)!important}
+#menu60 .l1{letter-spacing:4px;font-size:10px}
+#menu60 .l2{font-size:min(46px,12vw)!important;letter-spacing:2px!important}
+#menu60 .orn{width:min(230px,70%)}
+#menu60 .shade{background:linear-gradient(90deg,#05070bf2 0%,#05070bcc 45%,#05070b66 80%,#05070b33 100%),radial-gradient(ellipse at 70% 60%,#0000 40%,#000a 100%)}
+}
+.sh50 span{pointer-events:auto!important;cursor:pointer;padding:3px 12px!important}
+/* fix7: country card header wraps on phones */
+@media (max-width:520px){
+.dlg.sheet .stats{flex-wrap:wrap!important;height:auto!important;gap:4px 6px!important;justify-content:flex-start!important;padding:2px 2px 4px;font-size:13px}
+.dlg.sheet .stats>*{flex:0 0 auto!important;margin:0!important;max-width:100%}
+.dlg.sheet .stats .rl{white-space:normal}
+}
