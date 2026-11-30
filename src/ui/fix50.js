@@ -127,7 +127,7 @@ function overlayOpen(){try{
   return false}catch(e){return false}}
 setInterval(()=>{try{
   if(!S||S.pick||!S.missions||S.over||titleUp()){if(S&&S.rs50&&titleUp()){const s=S.rs50;S.rs50=0;setSpeed(s)}chip();return}
-  if(overlayOpen()){if(S.speed>0&&!S.rs50&&!window.__noap){S.rs50=S.speed;setSpeed(0)}}
+  if(overlayOpen()){if(S.speed>0&&!window.__noap){const again=!!S.rs50;S.rs50=S.speed;setSpeed(0);if(again)toast('Time is paused while a window is open. Close it to resume.')}}
   else if(S.rs50){const s=S.rs50;S.rs50=0;setSpeed(s)}
   chip()}catch(e){}},250);
 })();
