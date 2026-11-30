@@ -90,3 +90,6 @@ Stage 1.8 art: 6 generated images wired, TASKS.md, MISSING_ASSETS emptied
 
 ## 08:53 final-1-10
 1.10 real stock data
+
+## 08:57 final-1-11
+1.11 icon audit: one icon table for every dialog (coin, ship, crowd, atom, skull, flag, unit art), test #ico22 generic=[]
