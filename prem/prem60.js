@@ -1,0 +1,134 @@
+/* prem60.js: premium feel pass, lane 2 (UI). Item 1: menu, intro, country screen, loading. Loaded after the game script. */
+(function(){
+'use strict';
+const C=window.PCFG,D=window.PDATA,$=s=>document.querySelector(s);
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const A='assets/prem/';
+/* ---------- reduced effects ---------- */
+function weak(){try{return (navigator.hardwareConcurrency||8)<=C.weakDeviceCores||(navigator.deviceMemory||8)<=C.weakDeviceMemGB}catch(e){return false}}
+function reduced(){try{const v=localStorage.getItem('ws_reduce60');if(v==='1')return true;if(v==='0')return false}catch(e){}return weak()}
+function applyReduce(){document.documentElement.classList.toggle('reduce60',reduced())}
+window.setReduce60=function(on){try{localStorage.setItem('ws_reduce60',on?'1':'0')}catch(e){}applyReduce()};
+window.reduced60=reduced;applyReduce();
+/* ---------- helpers ---------- */
+function T(s){try{const d=window.AR22&&AR22.D;if(d&&PREF22&&PREF22.lang==='ar'&&d[s])return d[s]}catch(e){}return s}
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function preload(list){list.forEach(u=>{const i=new Image();i.src=u})}
+/* ================= MAIN MENU ================= */
+const start=$('#start');
+if(!start||typeof ISTEST!=='undefined'&&ISTEST&&!/prem60/.test(location.hash))return;
+const menu=el('div','',
+ '<div class="bg" style="background-image:url('+A+'menu_bg.webp);--drift:'+C.menuDriftSec+'s;--ds:'+C.menuDriftScale+'"></div><div class="shade"></div>'+
+ '<div class="col"><div class="logo"><div class="l1">The Grand Game of Nations</div><div class="l2">'+D.title+'</div><div class="orn"></div><div class="tag">'+D.tag+'</div></div>'+
+ '<div class="btns"><div class="pb60 off" id="pbCont"></div><div class="pb60" id="pbNew">New Game</div><div class="pb60 dk" id="pbSet">Settings</div></div>'+
+ '<div class="nameBox"><label for="nm60">Your name</label><input id="nm60" maxlength="20" placeholder="Commander" autocomplete="off"><div class="pb60" id="pbGo">Begin</div><div class="pb60 dk" id="pbBack">Back</div></div></div>'+
+ '<div class="ver" id="ver60"></div>');
+menu.id='menu60';start.appendChild(menu);
+preload([A+'intro1.webp']);
+try{const m=/VERSION="?(\d+)/.exec('');$('#ver60').textContent='v'+(window.GAME_VER||'')}catch(e){}
+fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/VERSION="(\d+)"/.exec(t);if(m)$('#ver60').textContent='Build '+m[1]}).catch(()=>{});
+function fs(){try{startGame&&0}catch(e){}const de=document.documentElement;try{const rq=de.requestFullscreen||de.webkitRequestFullscreen;if(rq){const p=rq.call(de,{navigationUI:'hide'});if(p&&p.then)p.then(lockLand,lockLand);else lockLand()}else lockLand()}catch(e){try{lockLand()}catch(_){}}}
+$('#pbNew').addEventListener('click',()=>{fs();menu.classList.add('nm');setTimeout(()=>{const i=$('#nm60');try{i.value=localStorage.getItem('ws_name')||''}catch(e){}i.focus()},60)});
+$('#pbBack').addEventListener('click',()=>menu.classList.remove('nm'));
+function go(){const v=($('#nm60').value||'').trim().slice(0,20)||'Commander';$('#nm').value=v;menu.classList.remove('nm');intro(()=>{nameDone()})}
+$('#pbGo').addEventListener('click',go);$('#nm60').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+$('#pbSet').addEventListener('click',()=>{start.classList.add('mod');try{openSet22()}catch(e){}watchModal()});
+function watchModal(){const f=document.getElementById('f2');if(!f)return;const t=setInterval(()=>{if(!f.querySelector('.dlg')){start.classList.remove('mod');clearInterval(t)}},250)}
+/* continue button appears when a save exists */
+(function(){let n=0;const t=setInterval(()=>{n++;try{if(typeof SV!=="undefined"&&SV.pending){const d=SV.pending,b=$('#pbCont');b.innerHTML='Continue<small>'+CD[d.my].name+', day '+d.S.day+'</small>';b.classList.remove('off');b.onclick=()=>{loadFx(()=>svContinue(),true)};clearInterval(t)}}catch(e){}if(n>40)clearInterval(t)},150)})();
+/* ================= INTRO ================= */
+function intro(done){
+  const root=el('div','');root.id='intro60';root.style.setProperty('--fade',C.introFadeSec+'s');root.style.setProperty('--kb',(C.introSceneSec+C.introFadeSec)+'s');root.style.setProperty('--ks',C.introKenBurns);
+  const sc=D.intro.map(x=>{const d=el('div','sc');d.style.backgroundImage='url('+A+x[0]+'.webp)';root.appendChild(d);return d});
+  const tx=el('div','tx');root.appendChild(tx);const bar=el('div','bar');root.appendChild(bar);const sk=el('div','sk','Skip');root.appendChild(sk);
+  start.appendChild(root);preload(D.intro.map(x=>A+x[0]+'.webp'));
+  const total=D.intro.length*C.introSceneSec*1000;let i=-1,tm=0,fin=false,t0=0;
+  function end(){if(fin)return;fin=true;clearTimeout(tm);root.classList.remove('on');setTimeout(()=>{root.remove()},500);done()}
+  function step(){i++;if(i>=sc.length){end();return}
+    sc.forEach((s,k)=>{s.classList.remove('on','kb');if(k===i){void s.offsetWidth;s.classList.add('on','kb')}});
+    tx.classList.remove('on');setTimeout(()=>{tx.textContent=T(D.intro[i][1]);tx.classList.add('on')},350);
+    tm=setTimeout(step,C.introSceneSec*1000)}
+  sk.addEventListener('click',end);
+  requestAnimationFrame(()=>{root.classList.add('on');t0=performance.now();step();
+    (function f(){if(fin)return;bar.style.width=Math.min(100,(performance.now()-t0)/total*100)+'%';requestAnimationFrame(f)})()});
+  window.skipIntro60=end;
+}
+/* ================= LOADING ================= */
+function loadFx(fn,keepStart){
+  let L=$('#load60');if(!L){L=el('div','','<div class="im"></div><div class="bx"><div class="ld">Loading</div><div class="tp"></div><div class="pg"><i></i></div></div>');L.id='load60';document.body.appendChild(L)}
+  const img=D.loadImgs[Math.floor(Math.random()*D.loadImgs.length)];L.querySelector('.im').style.backgroundImage='url('+A+img+'.webp)';
+  const tp=L.querySelector('.tp'),bar=L.querySelector('.pg i');let ti=Math.floor(Math.random()*D.tips.length);
+  const show=()=>{tp.style.opacity=0;setTimeout(()=>{tp.textContent=T(D.tips[ti%D.tips.length]);tp.style.opacity=1;ti++},300)};show();
+  const tt=setInterval(show,C.loadTipMs);bar.style.width='4%';L.classList.add('on');
+  const t0=performance.now();
+  setTimeout(()=>{bar.style.width='55%';requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    try{fn()}catch(e){window.ERR60=''+e}
+    bar.style.width='92%';
+    const left=Math.max(250,C.loadMinMs-(performance.now()-t0));
+    setTimeout(()=>{bar.style.width='100%';setTimeout(()=>{L.classList.remove('on');clearInterval(tt)},260)},left)}))},60);
+}
+window.loadFx60=loadFx;
+/* ================= CAMERA EASING ================= */
+let camRaf=0;
+function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+function camTo(tk,tx,ty,ms){cancelAnimationFrame(camRaf);if(reduced()||!ms){V.k=tk;V.x=tx;V.y=ty;clampV();drawMap();return}
+  const k0=V.k,x0=V.x,y0=V.y,t0=performance.now();
+  (function f(){const p=Math.min(1,(performance.now()-t0)/ms),e=ease(p);
+    const k=k0*Math.pow(tk/k0,e);const sx=(k0===tk)?1:0;
+    /* keep the target point fixed while zooming: interpolate in world coordinates */
+    V.k=k;V.x=x0+(tx-x0)*e;V.y=y0+(ty-y0)*e;clampV();drawMap();if(p<1)camRaf=requestAnimationFrame(f)})()}
+window.camTo60=camTo;
+function focus(iso,k,frac){const m=CD[iso].m;const pw=Math.min(340,MW*.48);const aw=MW-pw,cx=(frac===0?MW:aw)/2;const cy=MH/2;const fit=Math.min(aw*C.camFit/Math.max(1,m.w),MH*C.camFit/Math.max(1,m.h));const kk=Math.max(C.camMinK,Math.min(C.camMaxK,k?Math.min(k,fit):fit));
+  const x=cx-m.cx*kk,y=cy-m.cy*kk;camTo(kk,x,y,C.camMs)}
+window.focus60=focus;
+/* ================= COUNTRY SELECTION ================= */
+const dos=el('div','','');dos.id='dos60';$('#app').appendChild(dos);
+function pct(arr,v){let n=0;for(const x of arr)if(x<=v)n++;return n/arr.length}
+let POP=null,ARM=null,RAT=null;
+function lists(){if(POP)return;const a=Object.values(CD);POP=a.map(c=>c.pop);ARM=a.map(c=>c.army);RAT=a.map(c=>c.army/Math.max(1,c.pop))}
+function word(tbl,v){for(const r of tbl)if(v>=r[0])return r[1];return tbl[tbl.length-1][1]}
+function resWords(c){const R=C.res,st=(window.STOCK22||{})[c.iso]||{},pop=c.pop/1e6,dep=c.dep||[],rich=[],short=[];
+  const oilP=st.oilP||0,oilC=st.oilC||0;
+  if(dep.includes('oil')||oilP>=C.res.minOilMt&&oilP>oilC*R.oilRichRatio)rich.push('oil');else if(oilC>=C.res.minOilMt&&oilP<oilC*R.oilShortRatio)short.push('oil');
+  if(st.foodP!=null){const pc=st.foodP/Math.max(1,c.pop);if(pc>=R.foodRichT)rich.push('food');else if(pc<R.foodShortT)short.push('food')}
+  if(st.woodP!=null){const pc=st.woodP/Math.max(1,c.pop);if(pc>=R.woodRichT)rich.push('wood');else if(pc<R.woodShortT&&c.pop>5e6)short.push('wood')}
+  ['iron','rare','uranium','gold'].forEach(k=>{if(dep.includes(k)&&rich.length<4)rich.push({iron:'iron',rare:'rare earths',uranium:'uranium',gold:'gold'}[k])});
+  return{rich:rich.slice(0,3),short:short.slice(0,2)}}
+function plain(c){const w=resWords(c);const j=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0];
+  if(w.rich.length&&w.short.length)return'Rich in '+j(w.rich)+', short of '+j(w.short)+'.';
+  if(w.rich.length)return'Rich in '+j(w.rich)+'.';if(w.short.length)return'Short of '+j(w.short)+'.';return'Balanced resources, no big strengths.'}
+function difficulty(c,t){lists();const F=C.diff,w=resWords(c);let s=F.base;
+  s+=Math.min(F.hostileMax,t.rivals.length)*F.rival+Math.min(5,t.allies.length)*F.ally;
+  s+=pct(ARM,c.army)*F.armyPct+pct(POP,c.pop)*F.econPct;
+  if(w.short.includes('food'))s+=F.foodShort;if(w.short.includes('oil'))s+=F.oilShort;
+  const lv=s<F.easy?0:s<F.normal?1:s<F.hard?2:3;return{score:s,lv}}
+function resLine(c){const d=(c.dep||[]).filter(x=>x!=='gold').map(x=>(RNAME[x]||x));return d.length?d.slice(0,4).join(', '):'No major deposits'}
+function portrait(iso){const L=LEAD26.leader(iso);return{L,n:(L.h%8)+1}}
+function dossier(i){const c=CD[i];if(!c)return;lists();const p=profile(i),t=p.t,df=difficulty(c,t),{L,n}=portrait(i);
+  const econ=word(C.econ,c.pop),arm=word(C.army,pct(RAT,c.army/Math.max(1,c.pop)));
+  const stars=[0,1,2,3].map(k=>'<u class="'+(k<=df.lv?'on':'')+'"></u>').join('');
+  dos.innerHTML='<div class="pn"><div class="hd"><div class="fl">'+flag(i,44,29)+'</div><div><b>'+c.name+'</b><span>'+p.title+'</span></div></div>'+
+   '<div class="sc"><div class="ld"><div class="pt" style="background-image:url('+A+'leader'+n+'.webp)"></div><div class="lt"><b>'+L.name+'</b>'+L.title+'<br><span style="color:#7a5a1a">'+L.p.n+': '+L.p.d+'</span></div></div>'+
+   '<div class="tagl">'+plain(c)+'</div>'+
+   '<div class="ds"><i>Economy</i><span>'+econ+', '+fmt(c.pop)+' people, '+fc(c.coins)+' coins</span><i>Army</i><span>'+arm+', '+fmt(c.army)+' soldiers</span><i>Resources</i><span>'+resLine(c)+'</span></div>'+
+   '<div class="df d'+df.lv+'"><b>Difficulty: '+D.diffName[df.lv]+'</b><span class="st">'+stars+'</span></div><div style="font-size:11px;opacity:.85">'+D.diffNote[df.lv]+'</div>'+
+   '<div class="rl"><b>Allies:</b> '+relNames(t.allies.slice(0,3))+'. <b>Rivals:</b> '+relNames(t.rivals.slice(0,3))+'.</div></div>'+
+   '<div class="go"><div class="pb60" id="pbStart">Start as '+c.name+'</div></div></div>';
+  dos.classList.add('on');$('#app').classList.add('pick60');
+  const b=dos.querySelector('#pbStart');if(b)b.addEventListener('click',()=>loadFx(()=>{dos.classList.remove('on');$('#app').classList.remove('pick60');beginGame(i)}));
+  const pb=$('#pickbar');pb.classList.add('hold60')}
+const _sel=selectStart;
+window.selectStart=selectStart=function(i){_sel(i);try{dossier(i);focus(i,C.camZoomSel)}catch(e){window.ERR60=''+e}};
+const _ep=enterPick;
+window.enterPick=enterPick=function(){_ep.apply(this,arguments);dos.classList.remove('on');$('#app').classList.add('pick60');const pb=$('#pickbar');pb.classList.remove('hold60')};
+const _bg=beginGame;
+window.beginGame=beginGame=function(){dos.classList.remove('on');$('#app').classList.remove('pick60');$('#pickbar').classList.remove('hold60');return _bg.apply(this,arguments)};
+/* glow on the selected country */
+const _pm=paintMap;
+window.paintMap=paintMap=function(){_pm();try{document.querySelectorAll('path.cp.sel60').forEach(p=>p.classList.remove('sel60'));if(S.pick&&S.sel){const p=document.querySelector('.cp[data-i="'+S.sel+'"]');if(p){p.classList.add('sel60');p.setAttribute('fill-opacity','.25');p.style.fillOpacity='.25'}}}catch(e){}};
+/* settings: reduced effects switch */
+const _os=window.openSet22;
+window.openSet22=function(){_os.apply(this,arguments);try{const body=document.querySelector('#f2 .dlg');if(!body||body.querySelector('#rf60'))return;
+  const on=reduced();const w=el('div','','<div style="margin:10px 0 4px"><b>Visual effects</b></div><div id="rf60" style="display:flex;gap:8px"><div class="btn '+(on?'teal':'green')+'" onclick="setReduce60(false);openSet22()">Full</div><div class="btn '+(on?'green':'teal')+'" onclick="setReduce60(true);openSet22()">Reduced</div></div><div style="font-size:11px;opacity:.75;margin-top:3px">Reduced turns off slow camera drift and heavy animation. Recommended for older phones.</div>');
+  const host=body.querySelector('.ibody,.itext,.sbody')||body;host.appendChild(w)}catch(e){}};
+})();
