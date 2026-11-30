@@ -236,6 +236,18 @@ setInterval(function(){try{const s=document.querySelector('#flagw svg');if(s&&s.
 (function(){try{let d0=null;const m=document.getElementById('map');if(!m)return;
 m.addEventListener('pointerdown',function(e){d0=[e.clientX,e.clientY]},true);
 m.addEventListener('pointerup',function(e){try{if(!S||!S.pick||!d0||Math.hypot(e.clientX-d0[0],e.clientY-d0[1])>6)return;const g=document.elementsFromPoint(e.clientX,e.clientY).map(x=>x.closest&&x.closest('g[data-i]')).find(x=>x);if(!g)return;const i=g.getAttribute('data-i');if(CD[i]&&S.sel!==i){e.stopPropagation();selectStart(i)}}catch(x){}},true)}catch(e){window.ERRFT50=''+e}})();
+/* fix50: war screen shows the real full cost and why Attack is blocked, arrows add a step, honest labels */
+(function(){try{
+function need50w(){const iso=AT.iso,p=atPower(),d=dist(iso),fm=1+d/900,cs=atCost();return{p:p,coins:cs.coins,iron:Math.ceil(p*.0005*fm),food:Math.ceil(p*.001*fm),oil:cs.oil+Math.ceil(p*.002*(d/900))}}
+const _au=atUpd;atUpd=function(){_au.apply(this,arguments);try{const n=need50w(),have={coins:S.coins,iron:S.res.iron||0,food:S.res.food||0,oil:S.res.oil||0},short=[];
+ const it=(k,ico,nm)=>{const bad=n[k]>have[k];if(bad&&n.p)short.push(nm);return '<span style="'+(bad&&n.p?'color:#b01818;font-weight:700':'')+'">'+ic(ico,18)+fc(n[k])+' '+nm+(bad&&n.p?' (have '+fc(have[k])+')':'')+'</span> '};
+ const c1=$('#atc1'),c2=$('#atc2');if(c1)c1.innerHTML=it('coins','coin','coins');if(c2)c2.innerHTML=it('iron','iron','iron')+it('food','food','food')+it('oil','oil','oil');
+ const sp=(c1&&c1.parentNode)?c1.parentNode:null;if(sp){sp.style.fontSize='12px'}
+ const od=$('#atodds');if(od)od.textContent=n.p?'Sent force '+fmt(n.p*(1+rbonus('war')+S.callBonus))+' vs their whole army '+fmt(CD[AT.iso].army*1.25):'Pick units to send';
+ const go=$('#atgo');if(go){const off=!n.p||short.length;go.style.opacity=off?'.5':'';go.title=!n.p?'Pick at least one unit':short.length?'Short of '+short.join(', '):''}
+ }catch(e){}};
+const _ra2=renderAttack;renderAttack=function(){const r=_ra2.apply(this,arguments);try{document.querySelectorAll('.upbtn').forEach(b=>{const m=/atSet\('(\w+)',/.exec(b.getAttribute('onclick')||'');if(m){const id=m[1];b.setAttribute('onclick',"atSet('"+id+"',Math.min(S.units['"+id+"'],(AT.u['"+id+"']||0)+Math.max(1,Math.ceil(S.units['"+id+"']*.1))))")}});atUpd()}catch(e){}return r};
+}catch(e){window.ERRWAR50=''+e}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
 window.BUILD50=window.BUILD50||'dev';
 (function(){
