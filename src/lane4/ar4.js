@@ -129,6 +129,7 @@ var RULES=[
 ];
 
 var SEG=[
+ [/^(\d+) d left [·\u00b7] (\d+)%$/,function(m){return 'متبقي '+m[1]+' يوم · '+m[2]+'%'}],
  [/^Lab (\d): idle$/,function(m){return 'المختبر '+m[1]+': متاح'}],
  [/^Lab (\d): busy, (.+) \((\d+) d\.\)$/,function(m){var q=tu(m[2]);return 'المختبر '+m[1]+': مشغول، '+(q&&q.trim()||m[2])+' ('+m[3]+' يوم)'}],
  [/^Lab 2 opens after 8 different cards \((\d)\/8\)$/,function(m){return 'المختبر الثاني يفتح بعد 8 بطاقات مختلفة ('+m[1]+'/8)'}],
@@ -179,7 +180,7 @@ function tlabs(t){if(!/^Lab [12]/.test(t)||t.indexOf(' | ')<0)return null;
   if((m=/^Contracts: (\d+) \(-(\d+)% time\)$/.exec(p)))return 'العقود: '+m[1]+' (\u2212'+m[2]+'% من الوقت)';
   return p}).join(' | ')}
 function tu(s){var t=s.trim();if(!t)return null;
- if(t.charAt(0)==='\u2022'){var q=tu(t.slice(1).trim());return q?s.replace(t,'\u2022 '+q.trim()):null}var r=ROLE[t]||EXTRA[t]||(G.AR4&&AR4.s&&AR4.s[t])||tseg(t)||thead(t)||tlabs(t)||ttpl(t);
+ if(t.charAt(0)==='\u2022'){var q=tu(t.slice(1).trim());return q?s.replace(t,'\u2022 '+q.trim()):null}var dl=/^(\d+) d left \S (\d+)%$/.exec(t);if(dl)return s.replace(t,'متبقي '+dl[1]+' يوم · '+dl[2]+'%');var r=ROLE[t]||EXTRA[t]||(G.AR4&&AR4.s&&AR4.s[t])||tseg(t)||thead(t)||tlabs(t)||ttpl(t);
  if(!r)for(var i=0;i<RULES.length;i++){var m=RULES[i][0].exec(t);if(m){var q=RULES[i][1](m);if(q){r=q;break}}}
  return r?s.replace(t,r):null}
 var uo=new WeakMap(),uobs=null;
