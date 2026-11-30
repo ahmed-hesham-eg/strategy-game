@@ -186,3 +186,6 @@ Status values: TODO / DONE. DONE needs: implemented + tested in running game + o
 
 ## Lane 1 war legend Arabic repeat
 - DONE: Their army vs yours prefix now remains Arabic even when legacy translation changes vs first. Running-game reproduction confirmed mixed prefix before fix, fully Arabic after fix. 844x390 screenshot legend-844-ar.png inspected at pixel level. Test: tests/legend51.py.
+
+## Lane 1 numbered diplomacy relations
+- DONE: Allied 92 picker row now Arabic. Added numbered label coverage for Allied, Friendly, Neutral, Tense, Hostile, and At war. Fresh Canada game running at 1280x720 shows US allied 92 and Saint Pierre neutral 46 in Arabic. Pixel proof picker-allied-ar.png inspected. Test: tests/picker51.py includes all relation label checks.
