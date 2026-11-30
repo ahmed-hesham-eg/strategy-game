@@ -53,6 +53,11 @@ X.named=function(c,el){
     const how={eco:'Economy rank compares the size of every country\'s economy (income and production).',army:'Army rank compares total army power of every country.',pre:'Prestige rank compares your prestige with an estimate for every rival.'}[k];
     return{key:'rankcard',label:tt+' rank',title:tt+' rank',how:how,lines:['Your rank: #'+r.rank+' of '+r.of,'Your value: '+n(r.mine),nx?'Next above you: '+nx+' with '+n(r.next[1])+' (gap '+n(r.next[1]-r.mine)+')':'You are first.','Top three: '+r.top.map(function(i){return CD[i].name}).join(', ')],go:'',btn:''}}}
  }
+
+ if(el&&/Instantly/.test(c)){const b=el.closest&&el.closest('.btn'),sub=b&&b.querySelector('.sub'),g=sub?parseInt((sub.textContent||'').replace(/[^\d]/g,''),10):NaN;
+  return{key:'instant',label:'Instantly',title:'Instantly',how:'Instantly finishes the job at once and pays in prestige (the gem icon). The other button takes the days shown and costs no prestige. Prestige comes from goals and wins and cannot be bought, so spend it only when time matters.',lines:['Cost: '+(isFinite(g)?g+' prestige':'prestige'),'You have: '+n(S.gems||0)+' prestige',(isFinite(g)&&(S.gems||0)<g)?'You do not have enough prestige for this.':'You can afford it.'],go:'',btn:''}}
+ if(el&&el.closest&&el.closest('.row.clk')&&/\d/.test(c)){const ci=Object.keys(CD).find(function(i){return c.indexOf(CD[i].name)>=0});
+  if(ci&&CD[ci].army!=null){let mine='?';try{mine=n(RANK29.ranks().army.mine)}catch(e){}return{key:'countryarmy',label:CD[ci].name+' army',title:'Army power',how:'The number next to each country is its army power (the same measure as the Army rank). A bigger number means a stronger army.',lines:[CD[ci].name+': '+n(CD[ci].army),'Your army power: '+mine,'Relations with them: '+Math.round((S.rel&&S.rel[ci])||0)],go:'',btn:''}}}
  const bs=BLD.filter(function(b){return b.n&&c.indexOf(b.n)>=0}).sort(function(a,b){return b.n.length-a.n.length});
  if(bs.length){const b=bs[0],own=(S.bcnt&&S.bcnt[b.id])||0,cost=b.cost?rn(b.cost):(b.coin?n(b.coin)+' coins'+(b.eq?', '+rn(b.eq):''):'free'),ok=b.cost?Object.keys(b.cost).every(function(k){return(S.res[k]||0)>=b.cost[k]}):true;
   const L=['You own: '+own,'Cost: '+cost,'Build time: '+(b.days||b.d||'?')+' days'];
@@ -93,10 +98,11 @@ document.addEventListener('click',function(e){if(X.swallow){X.swallow=0;e.stopPr
  if(!X.mode)return;const t=e.target;if(!t||t.closest('#p3xbtn')||t.closest('#p3coach')||t.closest('.btn.green'))return;if(!t.closest||!(t.closest('.dlg')||t.closest('#top')||t.closest('#hudl')||t.closest('#stat')||t.closest('#fl')||t.closest('#f1')||t.closest('#f2')))return;
  e.stopPropagation();e.preventDefault();setMode(false);X.explain(t)},true);
 let lp=null,lx=0,ly=0;
-document.addEventListener('pointerdown',function(e){const t=e.target;if(!t.closest||!(t.closest('.dlg')||t.closest('#top')||t.closest('#hudl')||t.closest('#fl')||t.closest('#f1')||t.closest('#f2')))return;if(t.closest('#p3xbtn')||t.closest('.btn'))return;lx=e.clientX;ly=e.clientY;clearTimeout(lp);lp=setTimeout(function(){X.swallow=1;setTimeout(function(){X.swallow=0},900);X.explain(t)},600)},true);
+document.addEventListener('pointerdown',function(e){const t=e.target;if(!t.closest||!(t.closest('.dlg')||t.closest('#top')||t.closest('#hudl')||t.closest('#fl')||t.closest('#f1')||t.closest('#f2')))return;if(t.closest('#p3xbtn')||(t.closest('.btn')&&!(t.closest('.sub')&&/Instantly/.test(t.closest('.btn').textContent))))return;lx=e.clientX;ly=e.clientY;clearTimeout(lp);lp=setTimeout(function(){X.swallow=1;setTimeout(function(){X.swallow=0},900);X.explain(t)},600)},true);
 ['pointerup','pointercancel'].forEach(function(k){document.addEventListener(k,function(){clearTimeout(lp)},true)});
 document.addEventListener('pointermove',function(e){if(Math.abs(e.clientX-lx)+Math.abs(e.clientY-ly)>12)clearTimeout(lp)},true);
 P3.reg('explain','Explain a number','Tap "?" on the right, then any number: you get its live causes. Or long-press any number.',function(){closeModal();setMode(true)},function(){return R.length+' explanation rules'});
+const _pc=pickCountry;pickCountry=function(){const r=_pc.apply(this,arguments);try{const b=document.querySelector('.dlg .bn');if(b&&!document.getElementById('p3cap')){const d=document.createElement('div');d.id='p3cap';d.style.cssText='font-size:11px;padding:2px 10px;opacity:.85;text-align:center';let m='?';try{m=n(RANK29.ranks().army.mine)}catch(e){}d.textContent='The number is each country\'s army power. Yours: '+m+'. Hold a row to see more.';b.parentNode.insertBefore(d,b.nextSibling)}}catch(e){}return r};
 X.rules=R;
 /* ---- test ---- */
 if(/^#p3t40/.test(location.hash)){setTimeout(async function(){const out={err:[],cov:{}};window.addEventListener('error',function(e){out.err.push(String(e.message))});
