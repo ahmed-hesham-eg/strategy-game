@@ -37,7 +37,7 @@ const _td=tickDay;tickDay=function(){_td.apply(this,arguments);try{if(S.rcur2){S
 doRes=function(r,c,inst){const b=RB,cs=rcost(b,r,c),gm=Math.max(1,Math.ceil(cs*.5));
  if(nlv(b,r,c)>=5){return}
  if(!inst&&S.rcur&&(!open2()||S.rcur2)){toast(open2()?'Both labs are busy':'The lab is busy');return}
- if(inst){if(S.gems<gm){toast('Not enough prestige');return}S.gems-=gm;S.rs[b][r][c]++;S.rdone++;toast('Researched '+RTREE[b].rows[r][c])}
+ if(inst){if(S.gems<gm){toast('Not enough prestige: Instantly needs '+gm+', you have '+Math.floor(S.gems));return}S.gems-=gm;S.rs[b][r][c]++;S.rdone++;toast('Researched '+RTREE[b].rows[r][c])}
  else{const dur=Math.max(1,Math.round(cs*(1-cut())));const o={b,r,c,left:dur,total:dur};if(!S.rcur)S.rcur=o;else S.rcur2=o;void 0}
  closeModal();updHUD();renderBranch()};
 function busyAt(b,r,c){return[S.rcur,S.rcur2].some(x=>x&&x.b===b&&x.r===r&&x.c===c)}
