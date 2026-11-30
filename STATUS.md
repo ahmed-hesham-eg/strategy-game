@@ -117,3 +117,6 @@ Plain-English pass: 12 long lines shortened, no jargon words left in the game te
 
 ## 09:36 final-2-2
 2.2 bottom ribbon: six embossed brass buttons with emblems and a job progress bar
+
+## 09:39 final-2-3
+2.3 next step strip: one live goal from the country weaknesses, tap opens its screen

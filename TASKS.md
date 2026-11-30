@@ -38,78 +38,45 @@ Status values: TODO / DONE. DONE needs: implemented + tested in running game + o
 - [x] 2.2 Bottom ribbon with 6 round embossed brass buttons: medal with laurel (leader and missions), rising chart over a coin stack (economy), parliament dome with flag (government), tower crane with hard hat (construction), shield with tank (military), globe with olive branch (diplomacy). Small progress bar under a button when work is running. Generate them as one consistent set.
   - Done. Six round embossed brass buttons sit in the middle of the bottom bar, each with its own emblem drawn in the 32x32 icon space: medal with laurel (leader and missions), rising chart over a coin stack (economy), parliament dome with flag (government), tower crane with hard hat (construction), shield with tank (military), globe with olive branch (diplomacy). They are one consistent set: same brass radial fill, same 2px dark rim, same inner highlight.
   - Proof: shots rib1.png (six buttons on the bottom bar, 844x390 landscape, no overlap with the left icon row, the date or the speed buttons) and rib3.png (tapping the crane opens the construction screen). A small gold progress bar sits under a button while that button has work running; test hash #bar22 queues one build and prints BAR22 {"bars":1,"w":"33%"}; shots rib2c.png shows the bar under the crane button. Tests audit, sim, flow, t7, svt:EGY all pass (AUDIT err []).
-  - proof: 
-- [ ] 2.3 "Next step" bar: a small always-visible strip with the most useful current goal, generated from my current weaknesses.
-  - proof: 
+- [x] 2.3 "Next step" bar: a small always-visible strip with the most useful current goal, generated from my current weaknesses.
+  - Done. A small brass pill sits under the top bar, centred, always visible while a game is running: "Next: ..." plus one short plain-English goal and a round marker. It is generated from the country's real weaknesses, checked in this order: food is short (build a farm), power is low and nothing is being built (build a power plant), more than 12% have no job (build a factory), any country under 35 relations (open diplomacy), army power under 400 (train soldiers), a mission ready to claim (open missions), no research done yet (start research), otherwise all calm (grow the economy). It refreshes with the HUD and only redraws when the goal changes, so it never flickers.
+  - Proof: test hash #next23 prints NEXT23 {"err":[],"shown":1,"text":"Next: Start your first research.","tap":1} - the strip is visible, it picked the research goal for a fresh Egypt game, and tapping it opened the research screen. Shot next1.png shows the strip on the map at 844x390, clear of the top bar, the HUD and the bottom ribbon. Tests audit, sim, flow, t7, svt:EGY all pass (AUDIT err []).
 - [ ] 2.4 Decision rhythm: an event, offer or ally request about every 1-2 real minutes at normal speed, never two at once, always state-triggered.
-  - proof: 
 - [ ] 2.5 Visible growth: my buildings shown as small icons on my country with light smoke and pulse; ships moving along active trade routes; gently waving flags.
-  - proof: 
 - [ ] 2.6 Rival leaders: each major AI country has a named leader with a generated portrait, personality and attitude that changes with my actions; they send messages and challenges.
-  - proof: 
 - [ ] 2.7 Crisis tension: deadline countdowns on urgent decisions and clear warnings before attacks.
-  - proof: 
 - [ ] 2.8 "While you were away" briefing when I reopen the game, with 1-3 waiting decisions.
-  - proof: 
 - [ ] 2.9 World ranking: my rank in economy, army and prestige, plus long-term goals.
-  - proof: 
 - [ ] 2.10 Sound: stamp sound on treaties and gold buttons, paper sound on window open, click sound, soft ambient loop. All muted by default, all working.
-  - proof: 
 
 ## STAGE 3 - REFERENCE FEATURES
 - [ ] 3.1 Advisor tooltips: tapping any HUD indicator (population, army, treasury, happiness, electricity, resources) opens a popup with a generated fictional advisor portrait, a short plain explanation, what affects it, and a button that opens the right screen.
-  - proof: 
 - [ ] 3.2 Population screen: exact population, daily growth, and the LOSS CONDITION (severe sustained decline or extreme unrest causes a revolt and the game ends). Show how to raise birth rate (low taxes, food surplus, funding for health, law enforcement and environment). Wire it to the real systems.
-  - proof: 
 - [ ] 3.3 Embassy rule: any treaty or contract (trade deal, research contract, alliance) needs an embassy in that country. Embassy dialog with a wide picture, costs with "+" to buy missing amounts, build time by distance, and "Destroy embassy". Show embassy status on the country card.
-  - proof: 
 - [ ] 3.4 Country identity and stats: top bar with population, army, area, religion, ideology, capital and country name (editable). Side tabs: victory, economy, culture and sports, environment, law and crime, each with real indicators that affect the game (environment affects health and birth rate, crime affects stability). A toggle box on the map showing my deposits.
-  - proof: 
 - [ ] 3.5 Victory types: Military (captured countries X of total), Religious (countries sharing my religion X of total), Ideological (countries sharing my ideology X of total), Space (research the Space branch, build a spaceport, reach Moon, Mars, Venus). Show progress, exact win conditions, and visible loss conditions.
-  - proof: 
 - [ ] 3.6 Research screen: four illustrated branch cards (Economy, Warfare, Diplomacy, Space) with current research, days left, progress and parallel slot dots. Tapping a card opens its grid. Diplomacy branch (embassy benefits, negotiator, international relations, cultural influence, trust-based relations, rule of law) and Space branch (rocket fuel, satellites, orbital launch, moon base, Mars mission) must unlock real things.
-  - proof: 
 - [ ] 3.7 Relations screen: tabs "Why", "Past actions" and "Permanent changes in relations" (with daily values).
-  - proof: 
 - [ ] 3.8 Building cards: owned count, buildings under construction (+N), a completion date badge, and the current stock of the product.
-  - proof: 
 
 ## STAGE 4 - WORLD SYSTEM
 - [ ] 4.1 Start from zero: every country starts with a starter pack scaled to its size and profile (coins, food, water, wood, a few key resources for the first months), minimal base infrastructure so people do not starve, and ZERO research, ZERO advanced buildings, labs at level 0. Real differences stay: bigger or richer countries get more. Nobody starts with nuclear weapons except real nuclear states with a small arsenal. Add a "first 30 days" mission chain for new players.
-  - proof: 
 - [ ] 4.2 Real development time: labs must be built and upgraded. Research speed depends on lab level, scientists (education), electricity and funding. Small things take days, mid-level weeks, advanced months, strategic things (nuclear, space, advanced weapons) a year or more of game time. Show time and cost before confirming.
-  - proof: 
 - [ ] 4.3 National character: my choices slowly shape my identity (industrial, military, trade, scientific, agrarian, diplomatic) with bonuses and costs, and bars to see and change direction. AI countries have one too.
-  - proof: 
 - [ ] 4.4 Smart AI: each country runs a monthly decision loop (staggered for speed). It scores options by need: shortages lead to trade or investment, threats lead to arming or alliances, surplus leads to growth, personality leads to pressure or expansion. Each AI has a personality (cautious, opportunist, aggressive, trader, isolationist), goals, memory (who helped or betrayed it), a threat view, and a budget it cannot exceed. AI arms itself by budget, threats and tech, and reacts to my buildup. Explain AI decisions in the country card and news ("Turkey raises defense spending because of tension with neighbors"). Intelligence about others can be incomplete or wrong.
-  - proof: 
 - [ ] 4.5 Power structure: tiers (superpowers, regional powers, middle powers, small states) computed from economy, army, tech, nuclear status and influence, changing over time. AI countries sign and cancel treaties with me and with each other (trade, non-aggression, defensive alliance, research contracts, military aid). Blocs form and dissolve around big powers. Superpowers protect partners and react to threats near their interests; small states look for protection. Broken treaties cost trust and reputation. Show blocs in Blocs mode and in the news.
-  - proof: 
 - [ ] 4.6 Nuclear program: stages (research, uranium supply, enrichment, reactor, weapon design, test, arsenal), each takes real time and needs electricity, materials, funding and tech. Other countries can detect it and react with warnings, sanctions, sabotage or strikes; the UN reacts. Deterrence: nuclear states are rarely attacked; use has severe global consequences with an escalation ladder, never instant doom. AI countries may pursue it too. Show nuclear status on every country card.
-  - proof: 
 - [ ] 4.7 War is not easy: declaring war needs a reason (casus belli) or brings heavy penalties (aggressor reputation, relations drop with everyone, sanctions, coalition against me, UN condemnation). Mobilization takes days; supply needs fuel, steel and food and distance matters; readiness and morale count. The target's allies and guarantors can step in; superpowers react; nuclear states are practically off limits. War costs economy, unrest, war exhaustion and army loyalty (coup risk). No annexation in one battle: build front lines, provinces, occupation effects and peace deals (ceasefire, tribute, territory, reparations), multi-turn wars. Allies fight as separate armies on the map; the enemy bloc is shown with flags, not a text list.
-  - proof: 
 - [ ] 4.8 AI aggression: AI attacks me only when strength, supply, allies and reputation make it worthwhile, with warnings first (buildup event, ultimatum), then invasion. AI also fights other AI.
-  - proof: 
 - [ ] 4.9 World stability: no AI may conquer the world; weak countries are protected by guarantees and coalitions; the strongest faces more rivals. Global events (pandemic, oil shock, famine) also hit AI countries and change their behavior.
-  - proof: 
 - [ ] 4.10 Politics: strikes and protests as real events with choices; a corruption slider with trade-offs; a coup that can really end my rule; a spy exposure system with fallout; an international organization duties screen; AI agendas (not just descriptions).
-  - proof: 
 - [ ] 4.11 Depth items, one by one: provinces and cities (own population, production, happiness, regional unrest), migration and refugees, unreliable intelligence reports, scenarios (custom start, random world), a short tutorial through the first missions.
-  - proof: 
 - [ ] 4.12 AI-only simulation: run 5 simulated years with no player input. Report alliances formed and broken, arms levels over time, wars and why, collapsed countries, nuclear programs, and any NaN or negative or stuck values. Fix problems until the world looks believable (some tension, a few small conflicts, blocs, no total domination). Then run a normal playthrough with typical player actions and fix what you find.
-  - proof: 
 
 ## FINAL ACCEPTANCE AUDIT (do this before saying you are finished)
 - [ ] A. Go through TASKS.md: every item must be DONE with proof. Open BLOCKERS.md and MISSING_ASSETS.md: both must be empty.
-  - proof: 
 - [ ] B. Compare the game against my original specifications line by line (phases for buildings, electricity, resources, economy, trade, government, diplomacy, war, allies, research, missions, win and loss, save and load, and the reference screens: build dialog, buildings catalog, resources panel, diplomacy card, war screen with unit sliders and the predicted-outcome bar, research grid, inbox, missions, shortage banner, map modes). For each, say complete or not complete and fix anything not complete.
-  - proof: 
 - [ ] C. Play-test: run the game at fast speed for 1 simulated year as a typical player (build, trade, make treaties, fight one war, research, save and load) and fix every error, NaN, stuck value or dead end.
-  - proof: 
 - [ ] D. Test on a small landscape phone, a large phone and desktop. Check performance on the map.
-  - proof: 
 - [ ] E. Update REPORT.md in simple Egyptian Arabic: what was built, how each stage was tested, the restore points (stable- tags) with exact steps to go back, how to add events, buildings, countries, techs, treaties, missions, religions and ideologies, and the top 10 things I should check first.
-  - proof: 
 - [ ] F. Send me a short final summary in chat with screenshots of: the map (zoomed out and in), the HUD and ribbon, research, diplomacy card, war screen, the government screen, and the settings screen.
-  - proof: 
