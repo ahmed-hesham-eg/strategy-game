@@ -130,6 +130,7 @@ var RULES=[
 
 var SEG=[
  [/^(\d+) d left [·\u00b7] (\d+)%$/,function(m){return 'متبقي '+m[1]+' يوم · '+m[2]+'%'}],
+ [/^Not enough (.+) \(need (.+), have (.+)\)(?:\. Not enough .+)?$/,function(m){return 'لا يوجد ما يكفي من '+(m[1]==='coins'?'العملات':nm(m[1]))+' (المطلوب '+m[2]+'، المتاح '+m[3]+')'}],
  [/^Delivery:$/,function(){return 'التسليم:'}],
  [/^Your stock of (.+):$/,function(m){return 'مخزونك من '+nm(m[1])+':'}],
  [/^(.+) \u2192 (.+) after delivery$/,function(m){return m[1]+' \u2190 '+m[2]+' بعد التسليم'}],

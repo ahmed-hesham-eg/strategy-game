@@ -195,6 +195,13 @@ const _oc=openCouncil;openCouncil=function(){const r=_oc.apply(this,arguments);t
 trDays=function(){const d=dist(TR.iso)||0;return Math.max(2,Math.min(30,Math.round(d/150)))};
 (function(){const _r=renderTrade;renderTrade=function(){_r.apply(this,arguments);try{const m=document.querySelector('.mrows');if(!m||m.querySelector('.tr50'))return;const have=Math.floor(S.res[TR.res]||0),q=Math.max(1,Math.floor(TR.q||1)),dd=trDays();
  m.insertAdjacentHTML('afterbegin','<div class="row tr50"><span>Delivery:</span><span class="rv">'+dd+' days</span></div><div class="row tr50"><span>Your stock of '+(RNAME[TR.res]||TR.res)+':</span><span class="rv">'+fmt(have)+' &rarr; '+fmt(have+q)+' after delivery</span></div>')}catch(e){}}})();
+/* fix50: unaffordable actions: grey buttons plus a red "Not enough" line that names what is missing */
+function gate50(cost,sel){try{const miss=[];for(const r in cost){const have=r==='coins'?S.coins:S.res[r]||0;if(have<cost[r])miss.push('Not enough '+(r==='coins'?'coins':(RNAME[r]||r))+' (need '+fmt(Math.ceil(cost[r]))+', have '+fmt(Math.floor(have))+')')}
+ if(!miss.length)return;const bs=[...document.querySelectorAll('#f2 .btn.two,#f1 .btn.two')].filter(b=>/^(runAct|doBuild|doTrade|doTrain)\(/.test(b.getAttribute('onclick')||''));if(!bs.length||document.querySelector('.un50'))return;
+ bs.forEach(b=>{b.style.filter='grayscale(1)';b.style.opacity='.55';b.style.pointerEvents='none';b.setAttribute('aria-disabled','true')});
+ const p=bs[0].parentNode;p.insertAdjacentHTML('beforebegin','<div class="un50" style="color:#b01818;font-weight:700;font-size:12px;text-align:center;padding:4px 8px;background:#fbe9e7;border-radius:6px;margin:4px 8px">'+miss.join('. ')+'</div>')}catch(e){}}
+window.gateRun50=function(){try{if(document.querySelector('.un50'))return;const b=[...document.querySelectorAll('#f2 .btn.two,#f1 .btn.two')].map(x=>x.getAttribute('onclick')||'').find(x=>/^(runAct|doBuild|doTrade|doTrain)\(/.test(x));if(!b)return;
+ if(b[2]==='B'){gate50(bmCost())}else if(/^doBuild/.test(b))gate50(bmCost());else if(/^doTrade/.test(b))gate50({coins:trPrice()});else if(/^doTrain/.test(b))gate50(tuCost());else{const m=/runAct\('([^']+)',(\d)/.exec(b);if(m){const a=ACTS.find(x=>x.k===m[1]),c=CD[SH.iso];gate50(m[2]==='1'?{}:actCost(a,c))}}}catch(e){}};setInterval(function(){gateRun50()},300);(function(){let t=0;const mo=new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){gateRun50()},30)});['f1','f2'].forEach(function(id){const el=document.getElementById(id);if(el)mo.observe(el,{childList:true,subtree:true})})})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
 window.BUILD50=window.BUILD50||'dev';
 (function(){
