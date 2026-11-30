@@ -5593,6 +5593,10 @@ window.addEventListener('load',function(){
 
 
 
+
+<!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><!--/map3-->
+
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
 <!--L4-BEGIN--><script>/* lane4/art4.js  (Lane 4: art and sound). One self-contained file, injected after the normal build by inject.py.
    Adds: event picture variety, minister portraits, building category pictures, big full-screen moments,
    a newspaper front page, layered synthesized sound (calm and tense music, new effects), and a haptics switch.
@@ -5903,8 +5907,49 @@ if(location.hash==='#l4t')setTimeout(function(){
  console.log('L4T '+JSON.stringify(out));
 },1500);
 })();
-</script><!--L4-END-->
-<!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><!--/map3-->
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
-</body></html>
+window.AR4=window.AR4||{};AR4.s={"The treasury is running low": "الخزينة على وشك النفاد", "Income no longer covers spending. Ministries ask for payments that cannot be made on time.": "الإيرادات لم تعد تغطي المصروفات. الوزارات تطلب مدفوعات لا يمكن سدادها في موعدها.", "Raise taxes": "رفع الضرائب", "You raised taxes to fill the treasury.": "رفعت الضرائب لملء الخزينة.", "Borrow from {patron}": "الاقتراض من {patron}", "You borrowed from {patron}.": "اقترضت من {patron}.", "Cut spending": "خفض الإنفاق", "You cut public spending.": "خفضت الإنفاق العام.", "Raise taxes a little or borrow. Waiting makes both options worse.": "ارفع الضرائب قليلاً أو اقترض. الانتظار يزيد الخيارين سوءاً.", "People already feel prices. Another tax will be noticed.": "الناس يشعرون بالأسعار أصلاً. ضريبة جديدة ستكون محسوسة.", "{patron} would lend, but a loan buys influence over us.": "{patron} مستعدة للإقراض، لكن القرض يشتري نفوذاً علينا.", "The loan from {patron} falls due": "حان موعد سداد القرض من {patron}", "{patron} reminds you that the loan is due. The first payment is expected this month.": "{patron} تذكّرك بأن القرض مستحق. الدفعة الأولى متوقعة هذا الشهر.", "Repay now": "سدّد الآن", "You repaid {patron} on time.": "سددت {patron} في موعدك.", "Ask for more time": "اطلب مهلة", "You asked {patron} for more time.": "طلبت من {patron} مهلة إضافية.", "Paying on time keeps credit open for later.": "السداد في الموعد يُبقي باب الائتمان مفتوحاً لاحقاً.", "A delay costs trust, not only money.": "التأخير يكلّف الثقة، لا المال فقط.", "The people do not follow these deals.": "الناس لا يتابعون هذه الصفقات.", "A budget surplus": "فائض في الميزانية", "Revenue is ahead of spending. The treasurer asks what to do with the extra funds.": "الإيرادات أعلى من المصروفات. أمين الخزانة يسأل ماذا نفعل بالأموال الزائدة.", "Hold a reserve": "الاحتفاظ باحتياطي", "You kept the surplus as a reserve.": "احتفظت بالفائض كاحتياطي.", "Cut taxes": "خفض الضرائب", "You cut taxes after a surplus.": "خفضت الضرائب بعد الفائض.", "Fund the army": "تمويل الجيش", "You spent a surplus on the army.": "أنفقت الفائض على الجيش.", "Keep a reserve. Hard years always come.": "احتفظ باحتياطي. السنوات الصعبة تأتي دائماً.", "Cut taxes. People should feel the good times.": "اخفض الضرائب. يجب أن يشعر الناس بالأيام الجيدة.", "A part belongs to the armed forces.": "جزء من الفائض حق للقوات المسلحة.", "Shortage of {res}": "نقص في {res}", "Stocks of {res} are falling fast. Factories and builders wait for deliveries.": "مخزون {res} ينخفض بسرعة. المصانع والبنّاؤون ينتظرون الإمدادات.", "Open a trade deal": "فتح صفقة تجارية", "You looked for {res} on the world market.": "بحثت عن {res} في السوق العالمي.", "Ask {patron} for help": "اطلب المساعدة من {patron}", "You asked {patron} for help with {res}.": "طلبت من {patron} المساعدة في {res}.", "Ration use": "ترشيد الاستخدام", "You rationed {res}.": "رشّدت استهلاك {res}.", "Buying on the open market gets dearer each week.": "الشراء من السوق المفتوح يزداد غلاءً كل أسبوع.", "{patron} may help if asked.": "{patron} قد تساعد إذا طلبنا.", "Shortages mean lost jobs.": "النقص يعني فقدان وظائف.", "A buyer wants your {give}": "مشترٍ يريد {give} الخاص بك", "A trading house offers a good price for your {give}. Selling fills the treasury, but your factories lose stock.": "بيت تجاري يعرض سعراً جيداً مقابل {give} الخاص بك. البيع يملأ الخزينة لكن مصانعك تفقد مخزونها.", "Accept the offer": "قبول العرض", "You sold {give} abroad.": "بعت {give} للخارج.", "Keep the stock": "الاحتفاظ بالمخزون", "You kept your {give} at home.": "أبقيت {give} في الداخل.", "The offer is worth a solid sum today.": "العرض يساوي مبلغاً محترماً اليوم.", "Our own needs come first.": "احتياجاتنا أولاً.", "Exports mean jobs at the ports.": "التصدير يعني وظائف في الموانئ."};
+
+/* lane4/ar4.js: Arabic text for the long game texts (events: titles, texts, choices, results, adviser lines).
+   Data: ar4_data.js (AR4.s = {english: arabic}). English stays the default; Arabic only when Settings language is Arabic.
+   Text only: it swaps strings inside the event data and token names, no layout change. */
+(function(){
+'use strict';
+var G=window;
+function V(n){try{return (0,eval)(n)}catch(e){return undefined}}
+function isAr(){return !!(G.PREF22&&G.PREF22.lang==='ar')}
+var NM=null;
+function names(){
+ if(NM)return NM;NM={};
+ try{var cd=V('CD'),dn=new Intl.DisplayNames(['ar'],{type:'region'});
+  for(var i in cd){var a2=G.AR22&&G.AR22.I3&&G.AR22.I3[i];if(!a2)continue;var ar=dn.of(a2);if(ar&&ar!==a2)NM[cd[i].name.toLowerCase()]=ar}}catch(e){}
+ return NM}
+function nameAr(v){
+ var s=String(v==null?'':v),l=s.toLowerCase();
+ var d=G.AR22&&G.AR22.D;if(d){for(var k in d)if(k.toLowerCase()===l)return d[k]}
+ return names()[l]||(G.AR4&&AR4.n&&AR4.n[l])||s}
+function tr(s){return (G.AR4&&AR4.s&&AR4.s[s])||s}
+function apply(){
+ try{
+  var EV=V('EVENTS');if(!EV)return;var ar=isAr();
+  EV.forEach(function(e){
+   if(!e._en){e._en={title:e.title,text:e.text,opts:(e.opts||[]).map(function(o){return{t:o.t,log:o.log}}),adv:Object.assign({},e.adv||{})}}
+   var o0=e._en;
+   e.title=ar?tr(o0.title):o0.title;e.text=ar?tr(o0.text):o0.text;
+   (e.opts||[]).forEach(function(o,i){var q=o0.opts[i];if(!q)return;o.t=ar?tr(q.t):q.t;if(q.log!==undefined)o.log=ar?tr(q.log):q.log});
+   if(e.adv)for(var k in o0.adv)e.adv[k]=ar?tr(o0.adv[k]):o0.adv[k];
+  });
+ }catch(e){try{console.log('ar4',e)}catch(_){}}}
+/* token names (country, resource) inside Arabic text */
+var t0=G.tok10;
+if(typeof t0==='function')G.tok10=function(t,tk){
+ if(!isAr())return t0.apply(this,arguments);
+ return String(t||'').replace(/\{(\w+)\}/g,function(m,k){return nameAr(t0('{'+k+'}',tk))})};
+var l0=G.lang22;
+G.lang22=function(){var r=l0&&l0.apply(this,arguments);apply();return r};
+G.AR4apply=apply;
+if(isAr())setTimeout(apply,0);
+G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0=e._en||{title:e.title,text:e.text,opts:e.opts,adv:e.adv||{}};var L=[o0.title,o0.text];(o0.opts||[]).forEach(function(o){L.push(o.t);if(o.log)L.push(o.log)});Object.keys(o0.adv||{}).forEach(function(k){L.push(o0.adv[k])});L.forEach(function(s){n++;if(!(G.AR4&&AR4.s&&AR4.s[s]))m++})});return{total:n,missing:m}};
+})();
+
+</script><!--L4-END--></body></html>

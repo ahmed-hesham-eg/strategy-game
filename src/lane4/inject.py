@@ -3,7 +3,7 @@
 import os,re
 here=os.path.dirname(os.path.abspath(__file__));root=os.path.join(here,'..','..')
 p=os.path.join(root,'index.html');h=open(p,encoding='utf-8').read()
-js=open(os.path.join(here,'art4.js'),encoding='utf-8').read()
+js=''.join(open(os.path.join(here,f),encoding='utf-8').read()+'\n' for f in ['art4.js','ar4_data.js','ar4.js'] if os.path.exists(os.path.join(here,f)))
 a,b='<!--L4-BEGIN--><script>','</script><!--L4-END-->'
 h=re.sub(re.escape('<!--L4-BEGIN-->')+r'.*?'+re.escape('<!--L4-END-->'),'',h,flags=re.S)
 i=h.rfind('</body>')
