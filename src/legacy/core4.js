@@ -20,20 +20,21 @@ toast=function(t){const e=document.querySelector('#newsbar span');e.textContent=
 (function(){const p0=popup;popup=function(t,b,btn){const d=S.day||0;if(d<20||(S._lastPop!=null&&d-S._lastPop<6)){note(t+'.');return}if(IMP.test(t)&&!evOpen())S._lastPop=d;p0(t,b,btn)}})();
 /* day-1 hints */
 function hb(id){if(!S._hb)S._hb={};const cur=(S.bcnt[id]||0)+(S.bq[id]||0);if(S._hb[id]===undefined)S._hb[id]=cur;return cur-S._hb[id]}
+function hn(a){try{const m=(S.mAct||[]).find(x=>x&&x.a===a)||MCAT().find(x=>x.a===a);if(m&&m.n)return m.n}catch(e){}return S.s>.5?4:2}
 const HINTS=[
- ['Start with power. Open Build (factory icon, bottom bar) and build 2 Thermal Power Plants.',()=>hb('thermal')>=1],
- ['Good. People need food. Build 2 Farms the same way.',()=>hb('farm')>=1],
+ ['Start with power. Open Build (factory icon, bottom bar) and build 2 Thermal Power Plants.',()=>hb('thermal')>=hn('thermal')],
+ ['Next, people need food. Build 2 Farms the same way.',()=>hb('farm')>=hn('farm')],
  ['Open Missions (checklist icon, bottom left). It lists your next step and its reward.',()=>S._qopen],
  ['Press play (bottom right) to let time run. The slow speed is fine. Pause any time.',()=>S.day>=2],
  ['Wait for buildings to finish. Embassies and deals come later, when your neighbours trust you.',()=>S.day>=6]];
 (function(){const d=document.createElement('div');d.id='hint';(document.getElementById('app')||document.body).appendChild(d);
  const oq=openQuests;openQuests=function(){if(typeof S!=='undefined')S._qopen=1;return oq.apply(this,arguments)};
  d.innerHTML='<span></span><b onclick="hintNext()">Got it</b>';
- window.hintNext=function(){if(typeof S!=='undefined')S.hi=(S.hi||0)+1;hintTick()};
- window.hintTick=function(){try{if(typeof S==='undefined'||!S.bcnt||S.pick||(S.day||0)>14||S.hoff){d.classList.remove('on');return}hb('thermal');hb('farm');const i=S.hi||0;if(i>=HINTS.length){d.classList.remove('on');return}
-  if(HINTS[i][1]()){S.hi=i+1;return hintTick()}
+ window.hintNext=function(){if(typeof S!=='undefined'){const i=S.hi||0;if(HINTS[i]&&HINTS[i][1]())S.hi=i+1;else S._hz=S.day||0}hintTick()};
+ window.hintTick=function(){try{if(typeof S==='undefined'||!S.bcnt||S.pick||(S.day||0)>14||S.hoff){d.classList.remove('on');return}hb('thermal');hb('farm');const i=S.hi||0;if(i>=HINTS.length||(S._hz!=null&&(S.day||0)<=S._hz&&!HINTS[i][1]())){d.classList.remove('on');return}
+  if(HINTS[i][1]()){S.hi=i+1;S._hz=null;return hintTick()}
   if(F1.style.display==='block'||FL.style.display==='block'||F2.style.display==='block'||(typeof evOpen==='function'&&evOpen())||document.getElementById('start').style.display==='block'){d.classList.remove('on');return}
-  d.firstChild.textContent=(function(t){try{const g=a=>{const m=(S.mAct||[]).find(x=>x&&x.a===a)||MCAT().find(x=>x.a===a);return m&&m.n?m.n:2};return t.replace(/build 2 Thermal Power Plants/,'build '+g('thermal')+' Thermal Power Plants').replace(/Build 2 Farms/,'Build '+g('farm')+' Farms')}catch(e){return t}})(HINTS[i][0]);d.classList.add('on')}catch(e){}};
+  d.firstChild.textContent=(function(t){try{const g=hn;return t.replace(/build 2 Thermal Power Plants/,'build '+g('thermal')+' Thermal Power Plants').replace(/Build 2 Farms/,'Build '+g('farm')+' Farms')}catch(e){return t}})(HINTS[i][0]);d.classList.add('on')}catch(e){}};
  setInterval(hintTick,1200)})();
 wnews=function(t){S.log.unshift({d:S.day,t});if(S.log.length>40)S.log.pop();const e=document.querySelector('#newsbar span');e.textContent='Day '+S.day+': '+t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),6000)};
 (function(){const st=document.createElement('style');st.textContent='#wtick{display:none!important}';document.head.appendChild(st)})();

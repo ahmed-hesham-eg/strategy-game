@@ -191,6 +191,10 @@ const _up=unPropose;unPropose=function(){pickCountry('Sanction which country?',i
 const _t=tickDay;tickDay=function(){const r=_t.apply(this,arguments);try{const X=ex(),p=X.prop50;if(p&&S.day>=p.vote&&!X.un){X.prop50=null;const c=CD[p.iso];X.un={iso:p.iso,t:'Impose UN sanctions on '+c.name};unVote(1);const w=W().r.some(x=>x.kind==='embargo'&&x.a==='USA'&&x.b===p.iso);inbox10({cat:'diplomacy',title:w?'UN resolution passed: '+c.name:'UN resolution failed: '+c.name,from:'UN Security Council',body:'<p class="pt" style="font-size:12px">'+(w?'The Council voted for sanctions on '+c.name+'. Their trade routes end for now.':'The vote on '+c.name+' did not reach a majority. Nothing changes.')+'</p>'})}}catch(e){}return r};
 const _oc=openCouncil;openCouncil=function(){const r=_oc.apply(this,arguments);try{const p=ex().prop50;if(p){const el=[...document.querySelectorAll('.pt')].find(e=>/No vote now/.test(e.textContent));if(el)el.innerHTML='<b>Pending:</b> your proposal to sanction '+CD[p.iso].name+'. Vote on day '+p.vote+' ('+Math.max(0,p.vote-S.day)+' days left).'}}catch(e){}return r}
 }catch(e){}})();
+/* fix50: trade delivery days are capped to a sensible number; the dialog shows days, current stock and stock after delivery */
+trDays=function(){const d=dist(TR.iso)||0;return Math.max(2,Math.min(30,Math.round(d/150)))};
+(function(){const _r=renderTrade;renderTrade=function(){_r.apply(this,arguments);try{const m=document.querySelector('.mrows');if(!m||m.querySelector('.tr50'))return;const have=Math.floor(S.res[TR.res]||0),q=Math.max(1,Math.floor(TR.q||1)),dd=trDays();
+ m.insertAdjacentHTML('afterbegin','<div class="row tr50"><span>Delivery:</span><span class="rv">'+dd+' days</span></div><div class="row tr50"><span>Your stock of '+(RNAME[TR.res]||TR.res)+':</span><span class="rv">'+fmt(have)+' &rarr; '+fmt(have+q)+' after delivery</span></div>')}catch(e){}}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
 window.BUILD50=window.BUILD50||'dev';
 (function(){
