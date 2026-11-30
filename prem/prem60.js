@@ -13,6 +13,9 @@ window.reduced60=reduced;applyReduce();
 /* ---------- helpers ---------- */
 const T=window.T60;
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+/* fix58: Arabic country name for the Continue label; mirrors the game's own lookup (AR22.D, Intl region names via AR22.I3, AR4.n) */
+const ARN60={};
+function arName60(en){const l=String(en).toLowerCase();const d=window.AR22&&AR22.D;if(d){for(const k in d)if(k.toLowerCase()===l)return d[k]}if(!(l in ARN60)){ARN60[l]=en;try{const dn=new Intl.DisplayNames(['ar'],{type:'region'});for(const i in CD){if(CD[i].name&&CD[i].name.toLowerCase()===l){const a2=window.AR22&&AR22.I3&&AR22.I3[i];if(a2){const a=dn.of(a2);if(a&&a!==a2)ARN60[l]=a}break}}}catch(e){}}if(ARN60[l]===en&&window.AR4&&AR4.n&&AR4.n[l])return AR4.n[l];return ARN60[l]}
 function preload(list){list.forEach(u=>{const i=new Image();i.src=u})}
 /* ================= MAIN MENU ================= */
 const start=$('#start');
@@ -24,20 +27,20 @@ const menu=el('div','',
  '<div class="nameBox"><label for="nm60" data-t="Your name">Your name</label><input id="nm60" maxlength="20" placeholder="Commander" autocomplete="off"><div class="pb60" id="pbGo" data-t="Begin">Begin</div><div class="pb60 dk" id="pbBack" data-t="Back">Back</div></div></div>'+
  '<div class="ver" id="ver60"></div>');
 menu.id='menu60';start.appendChild(menu);
-function lang60(){menu.querySelectorAll('[data-t]').forEach(e=>{e.textContent=T(e.dataset.t)});menu.classList.toggle('rtl60',ar60());const i=menu.querySelector('#nm60');if(i)i.placeholder=T('Commander');const v=$('#ver60');if(v&&v.dataset.b)v.textContent=T('Build')+' '+v.dataset.b;const c=$('#pbCont');if(c&&c.dataset.n)c.innerHTML=T('Continue')+'<small>'+c.dataset.n+'</small>'}
-window.lang60=lang60;setTimeout(lang60,900);
+function lang60(){menu.querySelectorAll('[data-t]').forEach(e=>{e.textContent=T(e.dataset.t)});menu.classList.toggle('rtl60',ar60());const i=menu.querySelector('#nm60');if(i)i.placeholder=T('Commander');const v=$('#ver60');if(v&&v.dataset.b)v.textContent=T('Build')+' '+v.dataset.b;const c=$('#pbCont');if(c)try{const d=typeof SV!=='undefined'&&SV.pending;if(d){let sm;if(ar60()){sm=arName60(CD[d.my].name)+'، '+T('Day')+' \u2066'+d.S.day+'\u2069'+(d.__slot50?' ('+String(d.__slot50).replace(/^autosave$/,T('autosave')).replace(/^manual slot (\d+)$/,T('manual slot')+' $1')+')':'')}else{sm=CD[d.my].name+', '+T('Day').toLowerCase()+' '+d.S.day+(d.__slot50?' ('+d.__slot50+')':'')}c.innerHTML=T('Continue')+'<small>'+sm+'</small>'}}catch(e){}}
+window.lang60=lang60;lang60();setTimeout(lang60,900);
 preload([A+'intro1.webp']);
 try{const m=/VERSION="?(\d+)/.exec('');$('#ver60').textContent='v'+(window.GAME_VER||'')}catch(e){}
 try{const v=$('#ver60');if(v){v.dataset.b=window.BUILD50||'';v.textContent=T('Build')+' '+(window.BUILD50||'')}}catch(e){}
 function fs(){try{startGame&&0}catch(e){}const de=document.documentElement;try{const rq=de.requestFullscreen||de.webkitRequestFullscreen;if(rq){const p=rq.call(de,{navigationUI:'hide'});if(p&&p.then)p.then(lockLand,lockLand);else lockLand()}else lockLand()}catch(e){try{lockLand()}catch(_){}}}
 $('#pbNew').addEventListener('click',()=>{fs();menu.classList.add('nm');setTimeout(()=>{const i=$('#nm60');try{i.value=localStorage.getItem('ws_name')||''}catch(e){}i.focus()},60)});
 $('#pbBack').addEventListener('click',()=>menu.classList.remove('nm'));
-function go(){const v=($('#nm60').value||'').trim().slice(0,20)||'Commander';$('#nm').value=v;menu.classList.remove('nm');intro(()=>{nameDone()})}
+function go(){const v=($('#nm60').value||'').trim().slice(0,20)||T('Commander');$('#nm').value=v;menu.classList.remove('nm');intro(()=>{nameDone()})}
 $('#pbGo').addEventListener('click',go);$('#nm60').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
 $('#pbSet').addEventListener('click',()=>{start.classList.add('mod');try{openSet22()}catch(e){}watchModal()});
 function watchModal(){const f=document.getElementById('f2');if(!f)return;const t=setInterval(()=>{if(!f.querySelector('.dlg')){start.classList.remove('mod');lang60();clearInterval(t)}},250)}
 /* continue button appears when a save exists */
-(function(){let n=0;const t=setInterval(()=>{n++;try{if(typeof SV!=="undefined"&&SV.pending){const d=SV.pending,b=$('#pbCont');b.dataset.n=CD[d.my].name+', '+T('Day').toLowerCase()+' '+d.S.day;b.innerHTML=T('Continue')+'<small>'+b.dataset.n+'</small>';b.classList.remove('off');b.onclick=()=>{loadFx(()=>svContinue(),true)};clearInterval(t)}}catch(e){}if(n>40)clearInterval(t)},150)})();
+(function(){let n=0;const t=setInterval(()=>{n++;try{if(typeof SV!=="undefined"&&SV.pending){const b=$('#pbCont');b.classList.remove('off');lang60();b.onclick=()=>{loadFx(()=>svContinue(),true)};clearInterval(t)}}catch(e){}if(n>40)clearInterval(t)},150)})();
 /* ================= INTRO ================= */
 function intro(done){
   const root=el('div','');root.id='intro60';root.style.setProperty('--fade',C.introFadeSec+'s');root.style.setProperty('--kb',(C.introSceneSec+C.introFadeSec)+'s');root.style.setProperty('--ks',C.introKenBurns);

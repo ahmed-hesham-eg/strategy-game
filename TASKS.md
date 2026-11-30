@@ -207,3 +207,4 @@ QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unv
 ## Lane 1 treaty mails, build names, research durations
 - DONE: Embassy/trade/pact/alliance inbox titles, bodies and Bonus lines, monthly prestige mail, Build locked research names, Stock/Deposits/No deposit labels, Cold/Warm stance, achievement toast and no-battle hint Arabic. Duplicate English Chance of acceptance line removed. Running game proof treaty-mail-ar.png and build-x-ar.png inspected, tests/treaty52.py.
 - DONE: Research card durations 1.4y/N mo/N wk now Arabic years/months/weeks (was 1.4س). Proof research-dur-ar.png inspected, tests/resdur52.py.
+QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unverified after 100s and 113s timeouts.
