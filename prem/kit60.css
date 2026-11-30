@@ -396,3 +396,5 @@ body.dlgopen28 #pz33{display:none}
 @media (max-width:480px){.dlg .btn.gold,.dlg .btn.war50{height:auto!important;min-height:36px;line-height:1.2!important;padding:6px 8px!important;display:flex;align-items:center;justify-content:center;box-sizing:border-box}}
 /* fix42: landscape news ticker and the Paused cue sit fully above the round bottom-bar icons */
 @media (min-width:481px) and (max-height:520px){html body #newsbar{bottom:78px!important;left:100px!important;right:100px!important;width:auto!important}#pz33{bottom:108px!important}}
+/* fix43: portrait toast sits above the Paused cue so neither covers the other */
+@media (max-width:480px){html body #toast{bottom:204px!important}}
