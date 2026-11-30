@@ -162,3 +162,5 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
  document.addEventListener('pointerup',function(){dg=null},{capture:true});
  setInterval(function(){var e=document.getElementById('pz50');if(!e||e.dataset.p18)return;e.dataset.p18=1;e.style.pointerEvents='auto';e.style.cursor='pointer';e.title='Tap to resume';e.addEventListener('click',function(){try{if(S.rs50){var s=S.rs50;S.rs50=0;setSpeed(s);e.style.display='none'}}catch(x){}})},400);
 }catch(e){}})();
+/* fix19: the scroll pill never sits under a dialog footer */
+(function(){try{setInterval(function(){document.querySelectorAll('.sh50').forEach(function(c){var x=c.getBoundingClientRect();if(!x.width)return;var f=null;document.querySelectorAll('.dlg .mfoot').forEach(function(e){var r=e.getBoundingClientRect();if(r.width&&Math.abs(r.left-x.left)<40&&Math.abs(r.right-x.right)<40)f=e});if(!f)return;var fr=f.getBoundingClientRect();var over=Math.round(x.bottom-(fr.top-2));c.style.transform=over>0?'translateY(-'+over+'px)':''})},300)}catch(e){}})();
