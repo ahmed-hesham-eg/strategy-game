@@ -261,14 +261,14 @@ function labels6(k){const rects=[];const hit=r=>rects.some(q=>r[0]<q[0]+q[2]&&r[
  const out=[];
  vis.forEach(p=>{const id=p.m.id,mine=id===MY,sel=id===S.sel,m=p.m,nm=(SHORTN[id]||CD[id].name).toUpperCase();const pw=m.w*k,ph=m.h*k;
   const fw=mine?20:13,fh=Math.round(fw*.64);
-  const fsT=Math.min(mine?24:22,Math.max(11,pw*.8/(nm.length*1.05)));
-  for(let fs=Math.floor(fsT);fs>=11;fs--){const sp=fs*.22,tw=nm.length*(fs*.7+sp);const r=[p.x-tw/2,p.y-fh-3,tw,fh+fs+6];
-   if(ok(r)&&boxIn(m,r)){rects.push(r);out.push({id,cx:p.x,cy:p.y,fw,fh,tw,name:nm,fs,sp,mine,full:1});return}}
+  const fsT=Math.min(mine?24:22,Math.max(11,pw*.8/(nm.length*1.05)));const vert=(ph>pw*1.3&&nm.length<=9);
+  for(let fs=Math.floor(fsT);fs>=11;fs--){const sp=fs*.22,tw=nm.length*(fs*.7+sp);const r=vert?[p.x-fh-3,p.y-tw/2,fh+fs+6,tw]:[p.x-tw/2,p.y-fh-3,tw,fh+fs+6];
+   if(ok(r)&&boxIn(m,r)){rects.push(r);out.push({id,cx:p.x,cy:p.y,fw,fh,tw,name:nm,fs,sp,mine,vert,full:1});return}}
   const fr=[p.x-fw/2-1,p.y-fh/2-1,fw+2,fh+2];
   if((mine||sel||Math.max(pw,ph)>=7)&&ok(fr)&&(mine||sel||boxIn(m,fr))){rects.push(fr);out.push({id,cx:p.x,cy:p.y,fw,fh,tw:0,name:nm,mine,full:0})}
  });
  let o='';out.forEach(l=>{const c=CD[l.id],cap=S.cap[l.id];const fx=l.cx-l.fw/2,fy=l.full?l.cy-l.fh-3:l.cy-l.fh/2;
-  o+='<g data-i="'+l.id+'" style="cursor:pointer"><svg x="'+fx.toFixed(1)+'" y="'+fy.toFixed(1)+'" width="'+l.fw+'" height="'+l.fh+'" viewBox="0 0 90 60" preserveAspectRatio="none">'+(cap?flagInner(CD[MY].flag):flagInner(c.flag))+'</svg><rect x="'+(fx-.5).toFixed(1)+'" y="'+(fy-.5).toFixed(1)+'" width="'+(l.fw+1)+'" height="'+(l.fh+1)+'" rx="1.5" fill="none" stroke="'+(l.mine?'#d9b45a':'#ffffffcc')+'" stroke-width="'+(l.mine?1.8:1)+'"/>';
-  if(l.full)o+='<text x="'+(l.cx+l.sp/2).toFixed(1)+'" y="'+(l.cy+l.fs*.8).toFixed(1)+'" text-anchor="middle" font-size="'+l.fs+'" fill="'+(l.mine?'#fff0b8':'#fff')+'" fill-opacity=".95" stroke="#2a1c0e" stroke-opacity=".55" stroke-width="'+(l.fs*.16).toFixed(1)+'" paint-order="stroke" stroke-linejoin="round" font-family="Georgia,serif" font-weight="600" letter-spacing="'+l.sp.toFixed(1)+'" pointer-events="none">'+l.name+'</text>';
+  o+='<g data-i="'+l.id+'" style="cursor:pointer"><svg x="'+fx.toFixed(1)+'" y="'+fy.toFixed(1)+'" width="'+l.fw+'" height="'+l.fh+'" viewBox="0 0 90 60" preserveAspectRatio="none" style="filter:drop-shadow(0 1.2px 1.6px rgba(20,12,0,.55))">'+(cap?flagInner(CD[MY].flag):flagInner(c.flag))+'</svg><rect x="'+(fx-.5).toFixed(1)+'" y="'+(fy-.5).toFixed(1)+'" width="'+(l.fw+1)+'" height="'+(l.fh+1)+'" rx="1.5" fill="none" stroke="'+(l.mine?'#d9b45a':'#ffffffcc')+'" stroke-width="'+(l.mine?1.8:1)+'"/>';
+  if(l.full)o+='<text '+(l.vert?'transform="rotate(-90 '+l.cx.toFixed(1)+' '+l.cy.toFixed(1)+')" ':'')+'x="'+(l.cx+l.sp/2).toFixed(1)+'" y="'+(l.cy+l.fs*.8).toFixed(1)+'" text-anchor="middle" font-size="'+l.fs+'" fill="'+(l.mine?'#fff0b8':'#fff')+'" fill-opacity=".95" stroke="#2a1c0e" stroke-opacity=".55" stroke-width="'+(l.fs*.16).toFixed(1)+'" paint-order="stroke" stroke-linejoin="round" font-family="Georgia,serif" font-weight="600" letter-spacing="'+l.sp.toFixed(1)+'" pointer-events="none">'+l.name+'</text>';
   o+='</g>';if(S.cmode&&k>=.46&&l.full)o+=cmIcons({iso:l.id},l.cx,l.cy+l.fs+6)});
  return o}
