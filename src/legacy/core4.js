@@ -31,8 +31,8 @@ const HINTS=[
 (function(){const d=document.createElement('div');d.id='hint';(document.getElementById('app')||document.body).appendChild(d);
  const oq=openQuests;openQuests=function(){if(typeof S!=='undefined')S._qopen=1;return oq.apply(this,arguments)};
  d.innerHTML='<span></span><b onclick="hintNext()">Got it</b>';
- window.hintNext=function(){if(typeof S!=='undefined'){const i=S.hi||0;if(HINTS[i]&&HINTS[i][1]())S.hi=i+1;else S._hz=S.day||0}hintTick()};
- window.hintTick=function(){try{if(typeof S==='undefined'||!S.bcnt||S.pick||(S.day||0)>14||S.hoff){d.classList.remove('on');return}hb('thermal');hb('farm');const i=S.hi||0;if(i>=HINTS.length||(S._hz!=null&&(S.day||0)<=S._hz&&!HINTS[i][1]())){d.classList.remove('on');return}
+ window.hintNext=function(){if(typeof S!=='undefined'){const i=S.hi||0;if(HINTS[i]&&HINTS[i][1]())S.hi=i+1;else{S._hz=S.day||0;S._hd=i}}hintTick()};
+ window.hintTick=function(){try{if(typeof S==='undefined'||!S.bcnt||S.pick||(S.day||0)>14||S.hoff){d.classList.remove('on');return}hb('thermal');hb('farm');const i=S.hi||0;if(i>=HINTS.length||S._hd===i||(S._hz!=null&&(S.day||0)<=S._hz&&!HINTS[i][1]())){d.classList.remove('on');return}
   if(HINTS[i][1]()){S.hi=i+1;S._hz=null;return hintTick()}
   if(F1.style.display==='block'||FL.style.display==='block'||F2.style.display==='block'||(typeof evOpen==='function'&&evOpen())||document.getElementById('start').style.display==='block'){d.classList.remove('on');return}
   d.firstChild.textContent=(function(t){try{const g=hn;return t.replace(/build 2 Thermal Power Plants/,'build '+g('thermal')+' Thermal Power Plants').replace(/Build 2 Farms/,'Build '+g('farm')+' Farms')}catch(e){return t}})(HINTS[i][0])+need50(i);d.classList.add('on')}catch(e){}};

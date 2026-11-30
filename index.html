@@ -1885,8 +1885,8 @@ const HINTS=[
 (function(){const d=document.createElement('div');d.id='hint';(document.getElementById('app')||document.body).appendChild(d);
  const oq=openQuests;openQuests=function(){if(typeof S!=='undefined')S._qopen=1;return oq.apply(this,arguments)};
  d.innerHTML='<span></span><b onclick="hintNext()">Got it</b>';
- window.hintNext=function(){if(typeof S!=='undefined'){const i=S.hi||0;if(HINTS[i]&&HINTS[i][1]())S.hi=i+1;else S._hz=S.day||0}hintTick()};
- window.hintTick=function(){try{if(typeof S==='undefined'||!S.bcnt||S.pick||(S.day||0)>14||S.hoff){d.classList.remove('on');return}hb('thermal');hb('farm');const i=S.hi||0;if(i>=HINTS.length||(S._hz!=null&&(S.day||0)<=S._hz&&!HINTS[i][1]())){d.classList.remove('on');return}
+ window.hintNext=function(){if(typeof S!=='undefined'){const i=S.hi||0;if(HINTS[i]&&HINTS[i][1]())S.hi=i+1;else{S._hz=S.day||0;S._hd=i}}hintTick()};
+ window.hintTick=function(){try{if(typeof S==='undefined'||!S.bcnt||S.pick||(S.day||0)>14||S.hoff){d.classList.remove('on');return}hb('thermal');hb('farm');const i=S.hi||0;if(i>=HINTS.length||S._hd===i||(S._hz!=null&&(S.day||0)<=S._hz&&!HINTS[i][1]())){d.classList.remove('on');return}
   if(HINTS[i][1]()){S.hi=i+1;S._hz=null;return hintTick()}
   if(F1.style.display==='block'||FL.style.display==='block'||F2.style.display==='block'||(typeof evOpen==='function'&&evOpen())||document.getElementById('start').style.display==='block'){d.classList.remove('on');return}
   d.firstChild.textContent=(function(t){try{const g=hn;return t.replace(/build 2 Thermal Power Plants/,'build '+g('thermal')+' Thermal Power Plants').replace(/Build 2 Farms/,'Build '+g('farm')+' Farms')}catch(e){return t}})(HINTS[i][0])+need50(i);d.classList.add('on')}catch(e){}};
@@ -5592,6 +5592,7 @@ try{if(window.AR4&&AR4.s){AR4.s['Country under threat']='\u062f\u0648\u0644\u062
 setInterval(function(){try{if(typeof SH==='undefined'||!SH||!SH.iso||SH.iso===MY||S.pick)return;const t=[...document.querySelectorAll('.btn.gold')].find(x=>/^Trade with /.test(x.textContent||''));if(!t)return;const p=t.parentNode;
  if(!p.parentNode.querySelector('.pg50')){const nm=[['Diplomacy',0],['Hostile',1],['Gifts',2]];p.insertAdjacentHTML('afterend','<div class="pg50" style="display:flex;gap:6px;justify-content:center;margin:4px 0">'+nm.map(function(x){return '<span class="btn '+(SH.pg===x[1]?'gold':'green')+'" style="font-size:11px;height:22px;line-height:20px;min-height:0;padding:0 10px" onclick="sheetPage('+x[1]+')">'+x[0]+'</span>'}).join('')+'</div>')}
  const atw=typeof war47of==='function'&&war47of(SH.iso);const w=p.querySelector('.war50');
+ if(atw&&!t._tw50){t._tw50=1;t.textContent='Trade is stopped while at war';t.style.opacity='.5';t.style.filter='grayscale(.8)';t.setAttribute('onclick',"toast('Trade is stopped while at war')")}
  if(atw&&w&&!w._pc50){w._pc50=1;w.textContent='Offer peace to '+CD[SH.iso].name;w.setAttribute('onclick',"openPeace47('"+SH.iso+"')");w.style.background='linear-gradient(#2a7a3a,#175024)'}
  if(atw&&!p.parentNode.querySelector('.atw50'))p.insertAdjacentHTML('beforebegin','<div class="atw50" style="text-align:center;margin:2px 0"><span style="background:#8a0c0c;color:#fff;border-radius:10px;padding:1px 10px;font:700 11px system-ui">At war</span></div>')}catch(e){}},400);
 const _pc=peace47;peace47=function(i,k){try{if(k==='cease'){const r=war47of(i),w=w47();if(r){const strong=r.role==='att'?r.front<10:r.occ>=40;const losing=r.role==='att'?r.front<30:r.occ>=20;
@@ -5605,7 +5606,7 @@ const _ag=atGo;atGo=function(){const iso=AT&&AT.iso;const r=_ag.apply(this,argum
 }catch(e){window.ERRTS50=''+e}})();
 (function(){try{const st=document.createElement('style');st.textContent='.bcard .lk{right:28px;top:3px;white-space:nowrap;font-size:10px}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130190341';
+window.BUILD50='20261130190459';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6451,6 +6452,7 @@ G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0
 
 </script><!--L4-END-->
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
 
 
 
