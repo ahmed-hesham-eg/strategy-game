@@ -355,6 +355,8 @@ const m=/Sent force (\S+) vs defending force (\S+)/.exec(od.textContent);const p
 document.addEventListener('click',function(ev){try{const u=ev.target.closest&&ev.target.closest('.upbtn');if(!u||!document.querySelector('.atk'))return;const mm=/atSet\('(\w+)'/.exec(u.getAttribute('onclick')||'');if(!mm)return;ev.stopImmediatePropagation();ev.preventDefault();const id=mm[1],st=S.units[id]||0,cur=AT.u[id]||0,step=Math.max(1,Math.ceil(st*.1));atSet(id,cur>=st?0:Math.min(st,cur+step))}catch(x){}},true)}catch(e){}})();
 /* fix50: country card header keeps the relations chip on the same row (no wrap, no 9px jump), army stat explains itself */
 (function(){try{const _rs9=renderSheet;renderSheet=function(){const r=_rs9.apply(this,arguments);try{const st=document.querySelector('.sheet .stats,.mdl .stats');if(st&&st.querySelector('.emb33')){st.style.flexWrap='nowrap';st.style.gap='6px';st.style.justifyContent='center';[...st.children].forEach(function(x){x.style.marginRight='0';x.style.flex='0 1 auto';x.style.whiteSpace='nowrap'});const el=st.querySelector('.emb33');if(el)el.style.padding='0 6px'}}catch(e){}return r}}catch(e){}})();
+/* fix50: Hostile tab tile reads "Attack" while already at war with that country */
+(function(){try{const _rs8=renderSheet;renderSheet=function(){try{const a=ACTS.find(x=>x.k==='attack');if(a&&SH&&SH.iso){if(!a.n0)a.n0=a.n;a.n=(typeof war47of==='function'&&war47of(SH.iso))?'Attack':a.n0}}catch(e){}return _rs8.apply(this,arguments)}}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
 window.BUILD50=window.BUILD50||'dev';
 (function(){
