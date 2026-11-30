@@ -12,7 +12,7 @@ function esc(s){return String(s).replace(/[<>&]/g,'')}
 function row(t,v){return'<div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;margin:2px 0"><span>'+t+'</span><b>'+v+'</b></div>'}
 function head(t){return'<div style="font:800 12px system-ui;margin:8px 0 3px;color:#5a3d0a;border-bottom:1px solid #b8912f">'+t+'</div>'}
 function rank(key){var l=Object.keys(CD).filter(function(i){return !S.cap[i]||i===MY});l.sort(function(a,b){return (CD[b][key]||0)-(CD[a][key]||0)});return l.indexOf(MY)+1+' of '+l.length}
-function neigh(){var o=[];try{var a=(window.ADJ||window.ADJ22||null);if(a&&a[MY])o=a[MY].slice(0,8)}catch(e){}return o}
+function neigh(){var o=[];try{var a=window.ADJ22||null;if(a&&a[MY])o=a[MY].slice(0,8)}catch(e){}return o}
 function overview(){
   var h='';h+=head('World standing');
   h+=row('Population rank',rank('pop'))+row('Army rank',rank('army'));
