@@ -709,7 +709,7 @@ function sgn(n,f){f=f||fmt;const v=Math.round(n);if(!v)return '<span style="colo
 function fc(n){return Math.round(n).toLocaleString('en-US')}
 function dstr(){const d=new Date(Date.UTC(2025,10,24+S.day));const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return d.getUTCDate()+' '+M[d.getUTCMonth()]+' '+d.getUTCFullYear()}
 function armyPower(){let p=0;UNITS.forEach(u=>p+=S.units[u.id]*u.pw);return p}
-function relFace(v){return v>=60?['smile','friendship']:v>=30?['angry','neutrality']:['rage','hostility']}
+function relFace(v){const w=relBand(v)[1];return v>=60?['smile',w]:v>=25?['angry',w]:['rage',w]}
 /* ================= ECONOMY ================= */
 S.baseLoad=0;S.baseLoad=elecGen()-19-BLD.filter(b=>b.cat!=='p').reduce((a,b)=>a+b.start*b.use,0);
 function foodSurplus(){return Math.round(perDay().food)}
@@ -1293,7 +1293,7 @@ const STORY={
  KOR:['Tech tiger','Strong industry and a US alliance. North Korea next door is the constant threat.'],
  FRA:['Nuclear republic','Nuclear power, strong EU and NATO ties. Tension in the Sahel and with Algeria.']};
 function profile(iso){const c=CD[iso],t=relTable(iso);let title,text;
-  const cls=c.pop>2e8&&c.army>=1e6?'Superpower':c.pop>6e7?'Major power':c.pop>1.5e7?'Regional power':c.pop>3e6?'Small state':'Micro state';
+  const cls=c.pop>2e8&&c.army>=3e6?'Superpower':c.pop>6e7?'Major power':c.pop>1.5e7?'Regional power':c.pop>3e6?'Small state':'Micro state';
   if(STORY[iso]){title=STORY[iso][0];text=STORY[iso][1]}
   else{title=cls;const dep=(c.dep||[]);const arm=c.army/c.pop>.012?'a large army for its size':c.army/c.pop<.003?'a small army':'a modest army';
     text='Population '+fmt(c.pop)+', '+arm+(dep.length?', resources: '+dep.map(d=>RNAME[d]||d).join(', '):'')+'. Little industry to start. Build power, lumber and factories first.'}
@@ -1565,7 +1565,7 @@ function openNation(tab){tab=tab||S.ntab||'bud';S.ntab=tab;const X=ex(),U=UNIT()
     +'<p class="pt">Open border: refugees add workers and population, but cost food and upset some voters. Closed border: calmer streets, worse relations with their home countries.</p>'}
   if(tab==='un'){h+=nrow('Sanctions on you',X.sanc>0?X.sanc+' days left':'none',X.sanc>0?'#c0392b':'#2e7d32');
     if(X.un)h+='<div class="sub">Open vote</div><p class="pt"><b>'+X.un.t+'</b></p>'+nrow('Support',nbtn('Yes','unVote(1)','gold')+' '+nbtn('No','unVote(-1)')+' '+nbtn('Abstain','unVote(0)','teal'));
-    else h+=nrow('Next session in',Math.max(0,X.unNext-S.day)+' days');
+    else h+=nrow('Next session in',X.unNext-S.day>1e6?'No session scheduled':Math.max(0,X.unNext-S.day)+' days');
     h+=nrow('UN Security Council',nbtn('Open','openCouncil()','gold'));h+=nrow('Propose sanctions on a rival ('+fmt(U)+')',nbtn('Propose','unPropose()','teal'))+'<p class="pt">Votes follow world opinion of you. Backing a sanction on someone costs their friendship. Fight a war carelessly and the UN may sanction you.</p>'}
   if(tab==='cri'){const d=X.dis,p=X.pan;h+=nrow('Disaster',d&&d.left>0?d.n+' ('+d.left+' d.)':'none',d&&d.left>0?'#c0392b':'#2e7d32')+nrow('Pandemic',p&&p.left>0?'Active, labor -'+Math.round(p.sev*100)+'% ('+p.left+' d.)':'none',p&&p.left>0?'#c0392b':'#2e7d32')+nrow('Emergency fund relief '+fmt(U*2),nbtn('Spend','relief('+U*2+')','gold'))+nrow('Vaccine program '+fmt(U*3),nbtn('Fund','vaccine('+U*3+')','teal'))
     +'<p class="pt">Floods, droughts, earthquakes and outbreaks hit at random. Health ministry level and relief spending shorten them.</p>'}
@@ -5089,6 +5089,11 @@ function war44tick(){const w=w47(),d=S.day,A=A44();
    if(go){if(mine){newWar47(u.a,'def','Ultimatum refused');inbox10({cat:'military',title:a.name+' declares war on you',from:'Foreign office',iso:u.a,body:'<p class="pt" style="font-size:12px">The warnings were ignored. Their army is moving. Open the War room.</p>'})}else{const W_=W();if(wrel(W_,u.a,u.b,'war')<0&&W_.r.filter(x=>x.kind==='war').length<3){if(has44(u.a,u.b,'pact')){break44(u.a,u.b,'pact');wnews(a.name+' broke its pact with '+tgt.name+'.')}W_.r.push({a:u.a,b:u.b,kind:'war',since:d,left:20+Math.floor(Math.random()*20),why:'Ultimatum refused.'});wnews(a.name+' declared war on '+tgt.name+' after an ultimatum.');
      [...allies44(u.b),].forEach(g=>{if(g!==u.a&&CD[g]&&!S.cap[g]&&g!==MY&&wrel(W_,g,u.a,'war')<0&&Math.random()<.6&&W_.r.filter(x=>x.kind==='war').length<4){W_.r.push({a:g,b:u.a,kind:'war',since:d,left:20+Math.floor(Math.random()*20),why:'Defends an ally.'});wnews(CD[g].name+' steps in to defend '+tgt.name+'.')}})}}}
    else{if(mine)inbox10({cat:'military',title:a.name+' backed down',from:'Intelligence',iso:u.a,body:'<p class="pt" style="font-size:12px">They did not think the attack was worth it. Keep your guard up.</p>'});else wnews(a.name+' backed down from '+tgt.name+'.')}}})}
+/* declare war from the dossier tile or the war room: same reputation confirm before the unit screen */
+(function(){const _oa=openAttack;openAttack=function(iso){try{const c=CD[iso];if(S._atpass47){S._atpass47=0;return _oa.apply(this,arguments)}S.cbok47=0;
+ if(c&&!cb47(iso)){if(NUCL44(iso)){infoModal('Too dangerous','<p class="pt" style="font-size:12px">'+c.name+' has nuclear weapons. Attacking without a reason would risk a nuclear answer. Build a reason first or choose another target.</p>','man');return}
+  fmodal(mdl('<div class="bn"><span>Declare war on '+c.name+'?</span></div><div class="ibody" style="flex-direction:column;overflow:auto"><div class="itext" style="max-height:none"><p class="pt" style="font-size:12px">You have no reason for war against <b>'+c.name+'</b>. If you attack anyway:</p><ul style="font-size:12px;margin:0 0 4px 16px;padding:0"><li>Your reputation drops by 20</li><li>Relations fall by 6 with every country</li><li>Rivals put sanctions on you</li><li>The UN condemns you</li><li>A coalition may form against you</li></ul></div></div><div class="mfoot"><div class="btn green" onclick="closeModal()">Cancel</div><div class="btn gold" onclick="closeModal();S._atpass47=1;S.cbok47=1;openAttack(\''+iso+'\')">Declare war anyway</div></div>','min(420px,calc(100% - 16px))'));return}}catch(e){}
+ return _oa.apply(this,arguments)}})();
 /* ---- war room ---- */
 function openWar47(){const w=w47();const bar=(v,col)=>'<div style="height:8px;border-radius:4px;background:rgba(0,0,0,.18);overflow:hidden;margin:2px 0 3px"><div style="height:100%;width:'+Math.round(Math.max(0,Math.min(100,v)))+'%;background:'+col+'"></div></div>';
  let h='<div class="bn"><span>War room</span></div><div class="ibody" style="flex-direction:column;overflow:auto;max-height:calc(100% - 90px)"><div class="itext" style="max-height:none;overflow:visible"><div style="display:flex;gap:12px;font-size:12px;flex-wrap:wrap"><span>Reputation <b>'+Math.round(w.rep)+'</b></span><span>War exhaustion <b>'+Math.round(w.exh)+'%</b></span><span>Army loyalty <b>'+Math.round(w.loy)+'%</b></span></div>'+bar(w.exh,'#b3261e');
@@ -5488,7 +5493,7 @@ setInterval(()=>{try{if(S&&S.speed===0&&window._tm){clearInterval(window._tm);wi
 /* mails that need the player's attention also show a toast, so a timed decision or border warning never passes silently */
 (function(){const _i=inbox10;inbox10=function(m){const r=_i.apply(this,arguments);try{if(m&&(m.ev||/^(Deadline passed|Tension eased|FINAL warning|Warning:|Decision expired)/.test(m.title||'')))toast('New mail: '+m.title)}catch(e){}return r}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130161434';
+window.BUILD50='20261130162133';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6232,6 +6237,7 @@ G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0
 
 </script><!--L4-END-->
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
 
 
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->

@@ -32,7 +32,7 @@ function openNation(tab){tab=tab||S.ntab||'bud';S.ntab=tab;const X=ex(),U=UNIT()
     +'<p class="pt">Open border: refugees add workers and population, but cost food and upset some voters. Closed border: calmer streets, worse relations with their home countries.</p>'}
   if(tab==='un'){h+=nrow('Sanctions on you',X.sanc>0?X.sanc+' days left':'none',X.sanc>0?'#c0392b':'#2e7d32');
     if(X.un)h+='<div class="sub">Open vote</div><p class="pt"><b>'+X.un.t+'</b></p>'+nrow('Support',nbtn('Yes','unVote(1)','gold')+' '+nbtn('No','unVote(-1)')+' '+nbtn('Abstain','unVote(0)','teal'));
-    else h+=nrow('Next session in',Math.max(0,X.unNext-S.day)+' days');
+    else h+=nrow('Next session in',X.unNext-S.day>1e6?'No session scheduled':Math.max(0,X.unNext-S.day)+' days');
     h+=nrow('UN Security Council',nbtn('Open','openCouncil()','gold'));h+=nrow('Propose sanctions on a rival ('+fmt(U)+')',nbtn('Propose','unPropose()','teal'))+'<p class="pt">Votes follow world opinion of you. Backing a sanction on someone costs their friendship. Fight a war carelessly and the UN may sanction you.</p>'}
   if(tab==='cri'){const d=X.dis,p=X.pan;h+=nrow('Disaster',d&&d.left>0?d.n+' ('+d.left+' d.)':'none',d&&d.left>0?'#c0392b':'#2e7d32')+nrow('Pandemic',p&&p.left>0?'Active, labor -'+Math.round(p.sev*100)+'% ('+p.left+' d.)':'none',p&&p.left>0?'#c0392b':'#2e7d32')+nrow('Emergency fund relief '+fmt(U*2),nbtn('Spend','relief('+U*2+')','gold'))+nrow('Vaccine program '+fmt(U*3),nbtn('Fund','vaccine('+U*3+')','teal'))
     +'<p class="pt">Floods, droughts, earthquakes and outbreaks hit at random. Health ministry level and relief spending shorten them.</p>'}
