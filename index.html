@@ -906,7 +906,7 @@ function pickRes(r){closeModal();TR.res=r;renderTrade()}
 /* ================= BUILDINGS ================= */
 let BC='p';
 function openBuild(){renderBuild()}
-function prodLine(c){const pd=perDay();let s=[];BLD.filter(b=>b.cat===c&&b.out).forEach(b=>{for(const r in b.out)s.push(ic(r==='coins'?'coin':r,24)+' '+fmt(pd[r]||0))});return s.slice(0,3).join('&nbsp; ')}
+function prodLine(c){const pd=perDay();let s=[];const seen={};BLD.filter(b=>b.cat===c&&b.out).forEach(b=>{for(const r in b.out)if(!seen[r]){seen[r]=1;s.push(ic(r==='coins'?'coin':r,24)+' '+fmt(pd[r]||0))}});return s.slice(0,3).join('&nbsp; ')}
 function openBonus(){infoModal('Bonuses','<p class="pt">Economy research: +'+Math.round(rbonus('eco')*100)+'% production on every building.</p><p class="pt">Diplomacy research: +'+Math.round(rbonus('dip')*100)+'% on relations you gain and shorter diplomatic actions.</p><p class="pt">Warfare research: +'+Math.round(rbonus('war')*100)+'% attack power.</p><p class="pt">Research contracts signed: '+S.rbonus+' (+1% each to every branch).</p>','doc')}
 let BM={id:'thermal',q:1};
 function openBuildModal(id){BM={id,q:1};renderBM()}
@@ -1312,7 +1312,7 @@ function enterPick(){clearInterval(window._tm);const nm=S.name;S=newState();S.na
   $('#app').classList.add('picking');const pb=$('#pickbar');pb.style.display='flex';pb.innerHTML='<div class="pkhint">Tap any country on the map to choose it. Drag to move and pinch to zoom.</div>';
   V.k=.2;V.x=MW/2-mproj(10,20)[0]*V.k;V.y=MH/2-mproj(10,20)[1]*V.k;clampV();measure();drawMap()}
 function selectStart(i){const c=CD[i];if(!c)return;S.sel=i;const p=profile(i),t=p.t;const pb=$('#pickbar');
-  pb.innerHTML='<div class="pkflag">'+flag(i,54,36)+'</div><div class="pkmid"><div class="pkname">'+c.name+' <span>'+p.title+'</span></div><div class="pkstat">'+ic('head',14)+fmt(c.pop)+'<span style="width:12px;display:inline-block"></span>'+ic('arm',14)+fmt(c.army)+'<span style="width:12px;display:inline-block"></span>'+ic('coin',14)+fmt(c.coins)+'</div><div class="pktxt">'+p.text+'</div><div class="pkrel"><b>Allies:</b> '+relNames(t.allies)+'. <b>Rivals:</b> '+relNames(t.rivals)+'. <b>Tense:</b> '+relNames(t.tense)+'</div></div><div class="btn gold pkgo" onclick="beginGame(\''+i+'\')">Play as<br>'+c.name+'</div>';
+  pb.innerHTML='<div class="pkflag">'+flag(i,54,36)+'</div><div class="pkmid"><div class="pkname">'+c.name+' <span>'+p.title+'</span></div><div class="pkstat">'+ic('head',14)+fmt(c.pop)+'<span style="width:12px;display:inline-block"></span>'+ic('arm',14)+fmt(c.army)+'<span style="width:12px;display:inline-block"></span>'+ic('coin',14)+fmt(c.coins)+'</div><div class="pktxt">'+p.text+'</div><div class="pkrel"><b>Friendly states:</b> '+relNames(t.allies)+'. <b>Rivals:</b> '+relNames(t.rivals)+'. <b>Tense:</b> '+relNames(t.tense)+'</div></div><div class="btn gold pkgo" onclick="beginGame(\''+i+'\')">Play as<br>'+c.name+'</div>';
   drawMap()}
 function seedAlliances(){const c=CD[MY],L=Object.values(CD).filter(x=>x.iso!==MY).map(x=>({iso:x.iso,v:S.rel[x.iso],pop:x.pop,d:Math.hypot(x.m.cx-c.m.cx,x.m.cy-c.m.cy)}));
   L.filter(x=>x.v>=78).sort((a,b)=>b.v-a.v).slice(0,4).forEach(x=>{fl(x.iso).alliance=true;fl(x.iso).embassy=true});
@@ -1344,7 +1344,7 @@ function beginGame(iso){const nm=S.name;MY=iso;S=newState();S.name=nm;S.sel=null
   S.missions=buildMissions();S.mi=0;startMission();S.speed=0;
   centerOn(MY,.55);updHUD();measure();drawMap();
   const p=profile(MY),t=p.t,m=S.missions[0];
-  infoModal('Welcome, '+S.name,'<p class="pt"><b>'+CD[MY].name+'</b> ('+p.title+'). '+p.text+'</p><p class="pt"><b>Allies:</b> '+relNames(t.allies)+'.<br><b>Rivals:</b> '+relNames(t.rivals)+'.<br><b>Tensions:</b> '+relNames(t.tense)+'.</p><p class="pt">First mission: <b>'+m.t+'</b></p>','man',['Start playing','setSpeed(1)'])}
+  infoModal('Welcome, '+S.name,'<p class="pt"><b>'+CD[MY].name+'</b> ('+p.title+'). '+p.text+'</p><p class="pt"><b>Friendly states:</b> '+relNames(t.allies)+'.<br><b>Rivals:</b> '+relNames(t.rivals)+'.<br><b>Tensions:</b> '+relNames(t.tense)+'.</p><p class="pt">First mission: <b>'+m.t+'</b></p>','man',['Start playing','setSpeed(1)'])}
 function newGame(){enterPick()}
 /* ---------- coupled economy ---------- */
 const _ns=newState;function govInit(s){s.min={eco:1,def:1,for:1,hea:1,sec:1};s.appr=62;s.taxr=20;s.opp=45;s.cd={};s.warw=0;s.mu=Math.max(8,Math.round((s.taxes||11)*.05));s.pop0=s.pop;return s}
@@ -1874,10 +1874,11 @@ toast=function(t){const e=document.querySelector('#newsbar span');e.textContent=
 (function(){const p0=popup;popup=function(t,b,btn){const d=S.day||0;if(d<20||(S._lastPop!=null&&d-S._lastPop<6)){note(t+'.');return}if(IMP.test(t)&&!evOpen())S._lastPop=d;p0(t,b,btn)}})();
 /* day-1 hints */
 function hb(id){if(!S._hb)S._hb={};const cur=(S.bcnt[id]||0)+(S.bq[id]||0);if(S._hb[id]===undefined)S._hb[id]=cur;return cur-S._hb[id]}
+function pwNeed(){try{const s=surplus();if(s>=0)return 0;return Math.max(1,Math.ceil(-s/(BYID.thermal.elec||1)))}catch(e){return 0}}
 function hn(a){try{const m=(S.mAct||[]).find(x=>x&&x.a===a)||MCAT().find(x=>x.a===a);if(m&&m.n)return m.n}catch(e){}return S.s>.5?4:2}
 function need50(i){try{const id=i===0?'thermal':i===1?'farm':null;if(!id)return'';const c=BYID[id].cost,m=[];for(const r in c)if((r==='coins'?S.coins:S.res[r]||0)<c[r])m.push(fmt(c[r])+' '+(RNAME[r]||r));return m.length?' You need '+m.join(' and ')+' for one. Buy it in Trade, or build a Concrete Plant or Iron Mine first.':''}catch(e){return''}}
 const HINTS=[
- ['Start with power. Open Build (factory icon, bottom bar) and build 2 Thermal Power Plants.',()=>hb('thermal')>=hn('thermal')],
+ ['Start with power. Open Build (factory icon, bottom bar) and build 2 Thermal Power Plants.',()=>hb('thermal')>=Math.min(hn('thermal'),pwNeed()||1)||pwNeed()===0],
  ['Next, people need food. Build 2 Farms the same way.',()=>hb('farm')>=hn('farm')],
  ['Open Missions (checklist icon, bottom left). It lists your next step and its reward.',()=>S._qopen],
  ['Press play (bottom right) to let time run. The slow speed is fine. Pause any time.',()=>S.day>=2],
@@ -1889,7 +1890,7 @@ const HINTS=[
  window.hintTick=function(){try{if(typeof S==='undefined'||!S.bcnt||S.pick||(S.day||0)>14||S.hoff){d.classList.remove('on');return}hb('thermal');hb('farm');const i=S.hi||0;if(i>=HINTS.length||S._hd===i||(S._hz!=null&&(S.day||0)<=S._hz&&!HINTS[i][1]())){d.classList.remove('on');return}
   if(HINTS[i][1]()){S.hi=i+1;S._hz=null;return hintTick()}
   if(F1.style.display==='block'||FL.style.display==='block'||F2.style.display==='block'||(typeof evOpen==='function'&&evOpen())||document.getElementById('start').style.display==='block'){d.classList.remove('on');return}
-  d.firstChild.textContent=(function(t){try{const g=hn;return t.replace(/build 2 Thermal Power Plants/,'build '+g('thermal')+' Thermal Power Plants').replace(/Build 2 Farms/,'Build '+g('farm')+' Farms')}catch(e){return t}})(HINTS[i][0])+need50(i);d.classList.add('on')}catch(e){}};
+  d.firstChild.textContent=(function(t){try{const g=hn;return t.replace(/build 2 Thermal Power Plants/,'build '+(pwNeed()||g('thermal'))+' Thermal Power Plants').replace(/Build 2 Farms/,'Build '+g('farm')+' Farms')}catch(e){return t}})(HINTS[i][0])+need50(i);d.classList.add('on')}catch(e){}};
  setInterval(hintTick,1200)})();
 wnews=function(t){S.log.unshift({d:S.day,t});if(S.log.length>40)S.log.pop();const e=document.querySelector('#newsbar span');e.textContent='Day '+S.day+': '+t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),6000)};
 (function(){const st=document.createElement('style');st.textContent='#wtick{display:none!important}';document.head.appendChild(st)})();
@@ -3535,7 +3536,7 @@ function pick(){
     if(ap<400)return {n:'>',t:'Your army is small. Train soldiers.',a:'openArmy()'};
     var m=null;try{m=(S.missions||[])[S.mi]}catch(x){}
     if(m&&S.mReady)return {n:'>',t:'A mission is ready to claim. Open missions.',a:'openQuests()'};
-    var am=(S.mAct||[]).find(function(x){return x&&x.id==='pow'&&x.a==='thermal'});if(am&&(am.got||0)+((S.bq&&S.bq.thermal)||0)<am.n)return {n:'>',t:'Open Build, Power: build '+am.n+' Thermal Power Plants.',a:'openBuild()'};
+    var am=(S.mAct||[]).find(function(x){return x&&x.id==='pow'&&x.a==='thermal'});if(am&&pwNeed()>0&&(am.got||0)+((S.bq&&S.bq.thermal)||0)<am.n)return {n:'>',t:'Open Build, Power: build '+pwNeed()+' Thermal Power Plants.',a:'openBuild()'};
     if(!(S.rdone||[]).length)return {n:'>',t:'Start your first research.',a:'openResearch()'};
     return {n:'>',t:'All calm. Grow your economy.',a:'openTreasury()'};
   }catch(x){return null}
@@ -3807,7 +3808,7 @@ function openLeader26(iso){
   try{
     const L=leader(iso),m=mood(iso),c=CD[iso];
     const likes={army:'Likes a strong army.',trade:'Likes trade and open ports.',gift:'Likes gifts and respect.',research:'Likes research and peace.',any:'Hard to read.'}[L.p.up];
-    const fl0=(S.fl&&S.fl[iso])||{},met=Object.keys(fl0).some(k=>fl0[k])||(S.q||[]).some(q=>q&&q.iso===iso)||!!(S.mact&&Object.keys(S.mact).length&&false);const msg=!met?(m.r>=55?'We have heard good things about you. Let us get to know each other.':'We have not dealt with you before. Show us what kind of neighbour you will be.'):m.r<40?L.p.ch:(m.r>=55?L.p.fr:'We are watching. Nothing more to say for now.');
+    const fl0=(S.fl&&S.fl[iso])||{},met=Object.keys(fl0).some(k=>fl0[k])||(S.q||[]).some(q=>q&&q.iso===iso)||!!(S.mact&&Object.keys(S.mact).length&&false);const wd=(S._wd&&S._wd[iso]!==undefined)||(window.war47of&&war47of(iso));const msg=wd?'We remember the war. Do not expect warm words from us yet.':!met?(m.r>=55?'We have heard good things about you. Let us get to know each other.':'We have not dealt with you before. Show us what kind of neighbour you will be.'):m.r<40?L.p.ch:(m.r>=55?L.p.fr:'We are watching. Nothing more to say for now.');
     const h='<div class="bn">'+flag(iso,22,15)+'<span>'+L.title+' '+L.name+'</span></div>'
      +'<div class="mbody" style="display:flex;gap:10px;align-items:flex-start;padding:8px">'
      +'<div style="flex:none;width:96px;height:96px;border:2px solid #b8912f;border-radius:6px;overflow:hidden">'+(window.portrait60?'<img src="assets/prem/leader'+portrait60(iso).n+'.webp" alt="" style="width:100%;height:100%;object-fit:cover">':face(L,96))+'</div>'
@@ -3837,9 +3838,9 @@ tickDay=function(){const r=_td.apply(this,arguments);
     S.l26next=S.day+14+H('n26'+S.day)%13;
     const ids=Object.keys(CD).filter(i=>i!==MY&&!(S.cap&&S.cap[i])&&CD[i].army).sort((a,b)=>CD[b].army-CD[a].army).slice(0,12);
     if(!ids.length)return r;
-    const iso=ids[H('p26'+S.day)%ids.length],L=leader(iso),m=mood(iso),hostile=m.r<35;
+    const iso=ids[H('p26'+S.day)%ids.length],L=leader(iso),m=mood(iso),adj26=((window.ADJ22||{})[MY]||[]).includes(iso),fk26=(S.fl&&S.fl[iso])||{},known26=adj26||Object.keys(fk26).some(k=>fk26[k])||(S._wd&&S._wd[iso]!==undefined),hostile=m.r<35&&known26;
     inbox10({cat:'diplomacy',title:hostile?'Challenge from '+CD[iso].name:'Message from '+CD[iso].name,from:L.title+' '+L.name,
-      body:'<p class="pt" style="font-size:12px">'+(hostile?L.p.ch:L.p.fr)+'</p><p class="pt" style="font-size:12px">Attitude: <b>'+m.t+'</b>. Open their country to answer.</p>'});
+      body:'<p class="pt" style="font-size:12px">'+(hostile?L.p.ch:(m.r<35?'We have not dealt with you before. Let us see what kind of partner you will be.':L.p.fr))+'</p><p class="pt" style="font-size:12px">Attitude: <b>'+m.t+'</b>. Open their country to answer.</p>'});
     S.l26log=(S.l26log||0)+1;
   }catch(e){console.log('l26',e)}
   return r};
@@ -5043,7 +5044,7 @@ function cb47(i){if(war47of(i)||wars11(MY).some(x=>x.a===i||x.b===i))return'You 
  const foe=[...allies11(MY)].find(a=>a!==MY&&wars11(a).some(x=>x.a===i||x.b===i));if(foe)return'They are at war with your ally '+CD[foe].name+'.';return null}
 function newWar47(i,role,why){const w=w47();let r=war47of(i);if(r)return r;const eb=allies44(i).filter(a=>a!==MY&&CD[a]&&!S.cap[a]);
  r={e:i,role,d0:S.day,front:0,occ:0,why:why||'',al:[...allies11(MY)].filter(a=>a!==MY&&CD[a]&&!S.cap[a]&&a!==i).slice(0,4),eb:eb.slice(0,5),last:S.day};w.wars.push(r);const W_=W();if(wrel(W_,MY,i,'war')<0)W_.r.push({a:role==='att'?MY:i,b:role==='att'?i:MY,kind:'war',since:S.day,left:9999,why:why||''});return r}
-function end47(i,how){const w=w47(),k=w.wars.findIndex(x=>x.e===i);if(k<0)return;w.wars.splice(k,1);const W_=W();for(let n=W_.r.length-1;n>=0;n--){const x=W_.r[n];if(x.kind==='war'&&((x.a===MY&&x.b===i)||(x.b===MY&&x.a===i)))W_.r.splice(n,1)}w.exh=Math.max(0,w.exh-18);w.hist++;wnews('War with '+CD[i].name+' ended: '+how+'.')}
+function end47(i,how){const w=w47(),k=w.wars.findIndex(x=>x.e===i);if(k<0)return;w.wars.splice(k,1);const W_=W();for(let n=W_.r.length-1;n>=0;n--){const x=W_.r[n];if(x.kind==='war'&&((x.a===MY&&x.b===i)||(x.b===MY&&x.a===i)))W_.r.splice(n,1)}w.exh=Math.max(0,w.exh-18);w.hist++;S._wd=S._wd||{};S._wd[i]=S.day;wnews('War with '+CD[i].name+' ended: '+how+'.')}
 /* ---- attack flow: reasons, penalties, supply, mobilization ---- */
 (function(){const _g=atGo;atGo=function(){const iso=AT.iso,c=CD[iso];if(!iso||!c)return _g.apply(this,arguments);const p=atPower();if(!p){toast('Send at least one unit');return}
  if(NUCL44(iso)&&!war47of(iso)&&!cb47(iso)){infoModal('Too dangerous',"<p class=\"pt\" style=\"font-size:12px\">"+c.name+' has nuclear weapons. Attacking without a reason would risk a nuclear answer. A reason comes from them: they threaten you, put sanctions on you, are at war with your ally, or relations fall to 12 or less. Or choose another target.</p>','man');return}
@@ -5365,7 +5366,7 @@ function cand(){const out=[];document.querySelectorAll('#f1 *,#f2 *,#fl *,#pickb
 function upd(){try{const cs=cand();const set=new Set(cs);
   M.forEach((h,e)=>{if(!set.has(e)||!document.body.contains(e)){h.remove();M.delete(e)}});
   cs.forEach(e=>{let h=M.get(e);if(!h){h=document.createElement('div');h.className='sh50';h.innerHTML='<span>&#9660; Scroll for more</span>';document.body.appendChild(h);M.set(e,h)}
-   const r=e.getBoundingClientRect(),left=e.scrollTop+e.clientHeight<e.scrollHeight-6;h.style.left=r.left+'px';h.style.width=(r.width-(e.offsetWidth-e.clientWidth))+'px';h.style.height='34px';h.style.top=(r.bottom-34)+'px';h.style.opacity=left?1:0})}catch(e){}}
+   const r=e.getBoundingClientRect(),left=e.scrollTop+e.clientHeight<e.scrollHeight-6;h.style.left=r.left+'px';h.style.width=(r.width-(e.offsetWidth-e.clientWidth))+'px';const ft=e.querySelector('.mfoot,.afoot,.dfoot'),bt=(ft&&ft.getBoundingClientRect().height>0&&ft.getBoundingClientRect().top>r.top+40)?Math.min(r.bottom,ft.getBoundingClientRect().top):r.bottom;h.style.height='34px';h.style.top=(bt-(bt===r.bottom?34:40))+'px';h.style.opacity=left?1:0})}catch(e){}}
 setInterval(upd,250);document.addEventListener('scroll',upd,true)})();
 /* 6. AI world: alliance cooldown (no break-and-remake churn) and army growth cap */
 (function(){
@@ -5605,8 +5606,29 @@ setInterval(function(){try{if(!S||S.pick||!S.w47)return;S.w47.wars.forEach(funct
 const _ag=atGo;atGo=function(){const iso=AT&&AT.iso;const r=_ag.apply(this,arguments);try{if(iso&&CD[iso]&&!S.pick)setTimeout(function(){centerOn(iso,Math.max(V.k,.6))},50)}catch(e){}return r};
 }catch(e){window.ERRTS50=''+e}})();
 (function(){try{const st=document.createElement('style');st.textContent='.bcard .lk{right:28px;top:3px;white-space:nowrap;font-size:10px}';document.head.appendChild(st)}catch(e){}})();
+/* fix50 (tester 8 s27 / tester 7 / Japan s14): trade tab, embassy tile, aid result, attack button */
+(function(){try{
+ const st=document.createElement('style');st.textContent='.bgrid{padding-top:6px}.bcard.lk22 .bchip{height:auto!important;min-height:20px;padding:1px 2px}.btabs{overflow-y:auto;overflow-x:hidden;max-height:100%}.btab{min-height:40px}body .sh50{margin-top:0!important}';document.head.appendChild(st);
+ const _rs=renderSheet;renderSheet=function(){const r=_rs.apply(this,arguments);try{document.querySelectorAll('.acard').forEach(function(el){const l=el.querySelector('div[onclick*="actClick(\'embassy\')"]');if(l&&el.getAttribute('onclick')&&el.getAttribute('onclick').indexOf("'embassy'")<0){el.setAttribute('onclick',"actClick('embassy')");el.style.cursor='pointer'}})}catch(e){}return r};
+ const _au2=atUpd;atUpd=function(){const r=_au2.apply(this,arguments);try{const go=$('#atgo'),sub=go&&go.querySelector('.sub');if(go&&sub&&AT&&AT.iso){const off=go.style.opacity==='0.5'||go.style.opacity==='.5';const t=go.title||'';if(off&&/^Short of/.test(t))sub.innerHTML=t.replace('Short of ','Need ');else if(off)sub.innerHTML='Pick units';else sub.innerHTML=ic('clock',14)+atkDays(AT.iso)+' d.';go.style.filter=off?'grayscale(.6)':'none'}}catch(e){}return r};
+ const A=ACTS.find(a=>a.k==='aid');if(A&&!A._f50){A._f50=1;const e0=A.eff;A.eff=function(c){const b=S.coins;const r=e0.apply(this,arguments);try{const g=Math.round(S.coins-b);if(g>0)inbox10({cat:'diplomacy',title:'Aid received from '+c.name,from:'Foreign office',iso:c.iso,body:'<p class="pt" style="font-size:12px">'+c.name+' sent you '+fmt(g)+' coins. Relations with them fell a little.</p>'})}catch(x){}return r}}
+}catch(e){window.ERRAID50=''+e}})();
+/* fix50 (tester 6 s14): Budget rows refresh on every slider change and list every cost that goes into the net */
+(function(){try{
+ function bud50(){try{if(S.ntab&&S.ntab!=='bud')return;const rows=[].slice.call(document.querySelectorAll('.sbody .row'));const f=re=>rows.find(r=>r.firstChild&&re.test(r.firstChild.textContent||''));
+  const rt=f(/^Tax collected per day/),rn=f(/^Net income per day/);if(!rt||!rn)return;
+  const X=ex(),net=Math.round(perDay().coins),tax=Math.round(S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1)),mc=Math.round(S.mu*Object.values(S.min).reduce((a,b)=>a+b,0)),ip=Math.round(X.debt*.0004*(1+X.rate/10)),up=Math.round(typeof upkeep18==='function'?upkeep18():0),oth=net+mc+up+ip-tax;
+  const sp=(r,t,c)=>{const v=r.querySelector('.rv');if(v){v.textContent=t;if(c)v.style.color=c}};
+  sp(rt,'+'+fmt(tax));sp(rn,(net>=0?'+':'')+fmt(net),net<0?'#c0392b':'#2e7d32');
+  rows.forEach(r=>{if(r.dataset.b50)r.remove()});
+  const mk=(l,v)=>{const d=document.createElement('div');d.className='row';d.dataset.b50='1';d.style.opacity='.9';d.innerHTML='<span style="padding-left:12px;font-size:12px">'+l+'</span><span class="rv" style="font-size:12px;color:'+(v<0?'#a81818':'#2e7d32')+'">'+(v>0?'+':'')+fmt(v)+'</span>';return d};
+  let at=rn;[['Other income and modifiers',oth],['Ministries',-mc],['Army upkeep',-up],['Debt interest',-ip]].forEach(a=>{const d=mk(a[0],a[1]);at.after(d);at=d});
+ }catch(e){window.ERRBUD50=''+e}}
+ const _on=openNation;openNation=function(){const r=_on.apply(this,arguments);bud50();return r};
+ const _tp=taxPrev12;taxPrev12=function(){const r=_tp.apply(this,arguments);bud50();return r};
+}catch(e){window.ERRBUD50=''+e}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130190459';
+window.BUILD50='20261130192114';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6376,6 +6398,15 @@ var SEG=[
  [/^Declare war on (.+)$/,function(m){return 'إعلان الحرب على '+nm(m[1])}],
  [/^We have not dealt with you before\. Show us what kind of neighbour you will be\.$/,function(){return 'لم نتعامل معكم من قبل. أرونا أي نوع من الجيران ستكونون.'}],
  [/^We have heard good things about you\. Let us get to know each other\.$/,function(){return 'سمعنا عنكم كلاماً طيباً. دعونا نتعارف.'}],
+ [/^Friendly states:$/,function(){return 'دول صديقة:'}],
+ [/^We remember the war\. Do not expect warm words from us yet\.$/,function(){return 'نتذكر الحرب. لا تتوقعوا منا كلمات دافئة بعد.'}],
+ [/^We have not dealt with you before\. Let us see what kind of partner you will be\.$/,function(){return 'لم نتعامل معكم من قبل. لنرَ أي نوع من الشركاء ستكونون.'}],
+ [/^Research: (.+)$/,function(m){return 'بحث: '+m[1]}],
+ [/^Aid received from (.+)$/,function(m){return 'وصلت مساعدة من '+m[1]}],
+ [/^Other income and modifiers$/,function(){return 'دخل آخر وتعديلات'}],
+ [/^Army upkeep$/,function(){return 'تكلفة الجيش'}],
+ [/^Debt interest$/,function(){return 'فوائد الدين'}],
+ [/^Need (.+)$/,function(m){return 'تحتاج '+m[1]}],
  [/^Delivery:$/,function(){return 'التسليم:'}],
  [/^Your stock of (.+):$/,function(m){return 'مخزونك من '+nm(m[1])+':'}],
  [/^(.+) \u2192 (.+) after delivery$/,function(m){return m[1]+' \u2190 '+m[2]+' بعد التسليم'}],

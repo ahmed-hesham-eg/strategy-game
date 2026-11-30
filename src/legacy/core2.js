@@ -52,7 +52,7 @@ function enterPick(){clearInterval(window._tm);const nm=S.name;S=newState();S.na
   $('#app').classList.add('picking');const pb=$('#pickbar');pb.style.display='flex';pb.innerHTML='<div class="pkhint">Tap any country on the map to choose it. Drag to move and pinch to zoom.</div>';
   V.k=.2;V.x=MW/2-mproj(10,20)[0]*V.k;V.y=MH/2-mproj(10,20)[1]*V.k;clampV();measure();drawMap()}
 function selectStart(i){const c=CD[i];if(!c)return;S.sel=i;const p=profile(i),t=p.t;const pb=$('#pickbar');
-  pb.innerHTML='<div class="pkflag">'+flag(i,54,36)+'</div><div class="pkmid"><div class="pkname">'+c.name+' <span>'+p.title+'</span></div><div class="pkstat">'+ic('head',14)+fmt(c.pop)+'<span style="width:12px;display:inline-block"></span>'+ic('arm',14)+fmt(c.army)+'<span style="width:12px;display:inline-block"></span>'+ic('coin',14)+fmt(c.coins)+'</div><div class="pktxt">'+p.text+'</div><div class="pkrel"><b>Allies:</b> '+relNames(t.allies)+'. <b>Rivals:</b> '+relNames(t.rivals)+'. <b>Tense:</b> '+relNames(t.tense)+'</div></div><div class="btn gold pkgo" onclick="beginGame(\''+i+'\')">Play as<br>'+c.name+'</div>';
+  pb.innerHTML='<div class="pkflag">'+flag(i,54,36)+'</div><div class="pkmid"><div class="pkname">'+c.name+' <span>'+p.title+'</span></div><div class="pkstat">'+ic('head',14)+fmt(c.pop)+'<span style="width:12px;display:inline-block"></span>'+ic('arm',14)+fmt(c.army)+'<span style="width:12px;display:inline-block"></span>'+ic('coin',14)+fmt(c.coins)+'</div><div class="pktxt">'+p.text+'</div><div class="pkrel"><b>Friendly states:</b> '+relNames(t.allies)+'. <b>Rivals:</b> '+relNames(t.rivals)+'. <b>Tense:</b> '+relNames(t.tense)+'</div></div><div class="btn gold pkgo" onclick="beginGame(\''+i+'\')">Play as<br>'+c.name+'</div>';
   drawMap()}
 function seedAlliances(){const c=CD[MY],L=Object.values(CD).filter(x=>x.iso!==MY).map(x=>({iso:x.iso,v:S.rel[x.iso],pop:x.pop,d:Math.hypot(x.m.cx-c.m.cx,x.m.cy-c.m.cy)}));
   L.filter(x=>x.v>=78).sort((a,b)=>b.v-a.v).slice(0,4).forEach(x=>{fl(x.iso).alliance=true;fl(x.iso).embassy=true});
@@ -84,7 +84,7 @@ function beginGame(iso){const nm=S.name;MY=iso;S=newState();S.name=nm;S.sel=null
   S.missions=buildMissions();S.mi=0;startMission();S.speed=0;
   centerOn(MY,.55);updHUD();measure();drawMap();
   const p=profile(MY),t=p.t,m=S.missions[0];
-  infoModal('Welcome, '+S.name,'<p class="pt"><b>'+CD[MY].name+'</b> ('+p.title+'). '+p.text+'</p><p class="pt"><b>Allies:</b> '+relNames(t.allies)+'.<br><b>Rivals:</b> '+relNames(t.rivals)+'.<br><b>Tensions:</b> '+relNames(t.tense)+'.</p><p class="pt">First mission: <b>'+m.t+'</b></p>','man',['Start playing','setSpeed(1)'])}
+  infoModal('Welcome, '+S.name,'<p class="pt"><b>'+CD[MY].name+'</b> ('+p.title+'). '+p.text+'</p><p class="pt"><b>Friendly states:</b> '+relNames(t.allies)+'.<br><b>Rivals:</b> '+relNames(t.rivals)+'.<br><b>Tensions:</b> '+relNames(t.tense)+'.</p><p class="pt">First mission: <b>'+m.t+'</b></p>','man',['Start playing','setSpeed(1)'])}
 function newGame(){enterPick()}
 /* ---------- coupled economy ---------- */
 const _ns=newState;function govInit(s){s.min={eco:1,def:1,for:1,hea:1,sec:1};s.appr=62;s.taxr=20;s.opp=45;s.cd={};s.warw=0;s.mu=Math.max(8,Math.round((s.taxes||11)*.05));s.pop0=s.pop;return s}

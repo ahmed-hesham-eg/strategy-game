@@ -68,7 +68,7 @@ function pickRes(r){closeModal();TR.res=r;renderTrade()}
 /* ================= BUILDINGS ================= */
 let BC='p';
 function openBuild(){renderBuild()}
-function prodLine(c){const pd=perDay();let s=[];BLD.filter(b=>b.cat===c&&b.out).forEach(b=>{for(const r in b.out)s.push(ic(r==='coins'?'coin':r,24)+' '+fmt(pd[r]||0))});return s.slice(0,3).join('&nbsp; ')}
+function prodLine(c){const pd=perDay();let s=[];const seen={};BLD.filter(b=>b.cat===c&&b.out).forEach(b=>{for(const r in b.out)if(!seen[r]){seen[r]=1;s.push(ic(r==='coins'?'coin':r,24)+' '+fmt(pd[r]||0))}});return s.slice(0,3).join('&nbsp; ')}
 function openBonus(){infoModal('Bonuses','<p class="pt">Economy research: +'+Math.round(rbonus('eco')*100)+'% production on every building.</p><p class="pt">Diplomacy research: +'+Math.round(rbonus('dip')*100)+'% on relations you gain and shorter diplomatic actions.</p><p class="pt">Warfare research: +'+Math.round(rbonus('war')*100)+'% attack power.</p><p class="pt">Research contracts signed: '+S.rbonus+' (+1% each to every branch).</p>','doc')}
 let BM={id:'thermal',q:1};
 function openBuildModal(id){BM={id,q:1};renderBM()}
