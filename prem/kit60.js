@@ -190,6 +190,21 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
  function live(){return document.querySelector('#f2 .dlg:not(.ghost60),#fl .dlg:not(.ghost60),#f1 .dlg:not(.ghost60)')}
  function empty(d){var b=d&&d.querySelector('.sbody');return !!b&&!(b.innerText||'').trim()}
  openNation=function(tab){var r=_on.apply(this,arguments);try{var tk=tab||(typeof S!=='undefined'&&S.ntab)||'bud';
-  setTimeout(function(){var d=live();if(!d)return;try{d.scrollTop=0;var sc=d.querySelector('.sbody');if(sc)sc.scrollTop=0}catch(e){}
+  setTimeout(function(){var d=live();if(!d)return;try{d.scrollTop=0;d.scrollLeft=0;var sc=d.querySelector('.sbody');if(sc){sc.scrollTop=0;sc.scrollLeft=0}var tb=d.querySelector('.ntabs');if(tb)tb.scrollLeft=0}catch(e){}
    if(!empty(d))return;try{_on.call(null,tk)}catch(e){}
    setTimeout(function(){var d2=live();if(!d2||!empty(d2))return;var t=d2.querySelector('.ntabs .nt[onclick*="\''+tk+'\'"]');if(t)t.click()},160)},120)}catch(e){}return r}}catch(e){}})();
+
+/* fix26: keep the State affairs panel and its tab strip at the left edge on every open and tab switch */
+(function(){try{setInterval(function(){var d=document.querySelector('#f2 .dlg:not(.ghost60),#fl .dlg:not(.ghost60)');if(!d||!d.querySelector('.ntabs'))return;
+ if(d.scrollLeft)d.scrollLeft=0},500)}catch(e){}})();
+/* fix27: the scroll pill only appears for real overflow and never over an action row */
+(function(){try{
+ function paneUnder(c){var r=c.getBoundingClientRect();var els=document.elementsFromPoint(r.left+r.width/2,r.top-6)||[];
+  for(var i=0;i<els.length;i++){var n=els[i];while(n&&n.nodeType===1&&n!==document.body){var o=getComputedStyle(n).overflowY;if((o==='auto'||o==='scroll')&&n.scrollHeight>n.clientHeight+2)return n;n=n.parentNode}}return null}
+ function footOf(d){var f=d.querySelectorAll('.mfoot,.afoot');for(var i=0;i<f.length;i++){var r=f[i].getBoundingClientRect();if(r.height>0)return r}return null}
+ setInterval(function(){document.querySelectorAll('.sh50').forEach(function(c){var p=paneUnder(c);if(!p){c.style.visibility='hidden';return}
+  var pad=parseFloat(getComputedStyle(p).paddingBottom)||0;
+  var real=p.scrollHeight-p.clientHeight-pad;
+  var d=p.closest('.dlg');var f=d?footOf(d):null;var cr=c.getBoundingClientRect();
+  var overFoot=f&&cr.bottom>f.top-2&&cr.top<f.bottom+2;
+  c.style.visibility=(real>10&&!overFoot)?'visible':'hidden'})},260)}catch(e){}})();

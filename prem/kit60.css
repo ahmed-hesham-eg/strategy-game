@@ -270,3 +270,9 @@ html body #toast{bottom:154px!important}
 .dlg .ntabs{min-height:44px!important}
 .dlg .ntabs .nt{min-height:40px!important}
 }
+/* fix26: the category tab strip scrolls inside its own box and never shifts the panel sideways */
+.dlg{overflow-x:hidden!important}
+.dlg .ntabs{max-width:100%!important;width:100%!important;box-sizing:border-box!important;overflow:visible!important;display:flex!important;flex-wrap:wrap!important;justify-content:center!important;row-gap:2px}
+.dlg .ntabs .nt{flex:0 0 auto!important}
+/* fix27: long research tier titles wrap between words, not mid-word */
+.branch .n22 .node2,.branch .n22 .nm2,.ngrid .node2{word-break:normal!important;overflow-wrap:break-word!important;hyphens:none!important;font-size:11px!important;line-height:1.12!important;white-space:normal!important}
