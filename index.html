@@ -659,7 +659,7 @@ const ACTS=[
  {k:'troops',pg:0,n:'Send Troops',art:'troops',coins:5000,days:3,info:'Sends 5% of your infantry as a show of strength. They come back after the visit.',need:()=>null,eff:(c)=>{rel(c.iso,8)}},
  {k:'call',pg:0,n:'Call to Arms',art:'arms',coins:8000,days:2,info:'Your allies add 15% to the power of your next attack.',need:(c)=>!fl(c.iso).alliance?'Only allies answer the call':null,eff:(c)=>{S.callBonus=Math.max(S.callBonus,.15)}},
  {k:'sanction',pg:0,n:'Impose Sanctions',off:'Lift Sanctions',art:'sanction',coins:10000,days:2,flag:'sanction',info:'Cut their trade. Their treasury shrinks every day and relations fall.',need:()=>null,eff:(c)=>{rel(c.iso,-15)}},
- {k:'attack',pg:1,n:'Declare war',art:'attack',coins:0,days:0,info:'Declare war and send an army. Attacking a country with no reason hurts your reputation.',need:()=>null,eff:null,special:'attack'},
+ {k:'attack',pg:1,n:'Attack Country',art:'attack',coins:0,days:0,info:'Send an army against this country.',need:()=>null,eff:null,special:'attack'},
  {k:'spy',pg:1,n:'Espionage',art:'spy',coins:12000,days:3,info:'Learn the true size of their army.',need:()=>null,eff:(c)=>{fl(c.iso).spied=S.day;note('Espionage report: '+c.name+' fields '+fmt(c.army)+' power.')}},
  {k:'sabotage',pg:1,n:'Sabotage',art:'sabotage',coins:25000,days:4,info:'Blow up their arsenals. Costs them 10% of their army. May fail and hurt relations.',need:()=>null,eff:(c)=>{if(Math.random()<.65){c.army=Math.round(c.army*.9);note('Sabotage worked. '+c.name+' lost 10% of its army.');rel(c.iso,-12)}else{note('Sabotage failed. Your agents were caught.');rel(c.iso,-25)}}},
  {k:'nuke',pg:1,n:'Nuclear War',art:'nuke',coins:0,days:6,info:'Fire one warhead. The target is destroyed and the world reacts. Needs a warhead from the Nuclear Program.',need:()=>S.nukes<1?'You need a warhead (Military, Nuclear Program)':null,eff:(c)=>{nuke(c)}},
@@ -709,7 +709,7 @@ function sgn(n,f){f=f||fmt;const v=Math.round(n);if(!v)return '<span style="colo
 function fc(n){return Math.round(n).toLocaleString('en-US')}
 function dstr(){const d=new Date(Date.UTC(2025,10,24+S.day));const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return d.getUTCDate()+' '+M[d.getUTCMonth()]+' '+d.getUTCFullYear()}
 function armyPower(){let p=0;UNITS.forEach(u=>p+=S.units[u.id]*u.pw);return p}
-function relFace(v){const w=relBand(v)[1];return v>=60?['smile',w]:v>=25?['angry',w]:['rage',w]}
+function relFace(v){return v>=60?['smile','friendship']:v>=30?['angry','neutrality']:['rage','hostility']}
 /* ================= ECONOMY ================= */
 S.baseLoad=0;S.baseLoad=elecGen()-19-BLD.filter(b=>b.cat!=='p').reduce((a,b)=>a+b.start*b.use,0);
 function foodSurplus(){return Math.round(perDay().food)}
@@ -1064,7 +1064,7 @@ const AIC={embassy:'embassy',pact:'book',alliance:'shake',trade:'tradeship',rese
 function renderSheet(){
   const c=CD[SH.iso],r=Math.round(S.rel[SH.iso]),f=relFace(r),fg=fl(SH.iso);let b='';
   b+='<div class="bn">'+flag(SH.iso,22,15)+'<span>'+c.name+' · '+c.cap+'</span></div>';
-  b+='<div class="stats">'+chip('coin',fmt(c.coins))+chip('arm',knows(c.iso)?fmt(c.army):'Unknown')+chip('head',fmt(c.pop))+'<span class="rl">'+ic(f[0],18)+f[1]+' ('+r+')</span></div>';
+  b+='<div class="stats">'+chip('coin',fmt(c.coins))+chip('arm',fmt(c.army))+chip('head',fmt(c.pop))+'<span class="rl">'+ic(f[0],18)+f[1]+' ('+r+')</span></div>';
   b+='<div style="padding:6px 10px 0"><div class="btn gold" style="text-align:center" onclick="TR.iso=SH.iso;openTrade()">Trade with '+c.name+'</div></div>';
   b+='<div class="sbody">';
   if(SH.pg<=2){b+='<div class="agrid">';ACTS.filter(a=>a.pg===SH.pg).forEach(a=>{const dead=a.flag&&fg[a.flag];
@@ -1156,7 +1156,7 @@ function renderBM(){const b=BYID[BM.id],cost=bmCost();const gm=bgems(b,BM.q);
 function bmProd(){const b=BYID[BM.id],m=1+rbonus('eco');if(b.out){const r=Object.keys(b.out)[0];return fmt(b.out[r]*BM.q*m)+' '+ic(r==='coins'?'coin':r,18)}return fmt(b.elec*BM.q)+' '+ic('bolts',18)}
 /* trade */
 function renderTrade(){if(!CD[TR.iso]){TR.iso='CAN'}const c=CD[TR.iso];const price=trPrice(),dd=trDays(),gm=Math.max(2,Math.round(price/250));
-  const h='<div class="bn"><span>Trade</span></div><div class="trsel"><div><label>Product:</label><div class="sel" onclick="event.stopPropagation();openRes(1,1)">'+ic('tri',10)+ic(TR.res,20)+RNAME[TR.res]+'</div></div><div><label>State:</label><div class="sel" onclick="pickTrade()">'+ic('tri',10)+flag(TR.iso,24,16)+c.name+'</div></div></div>'
+  const h='<div class="bn"><span>Trade</span></div><div class="trsel"><div><label>Product:</label><div class="sel" onclick="openRes(1,1)">'+ic('tri',10)+ic(TR.res,20)+RNAME[TR.res]+'</div></div><div><label>State:</label><div class="sel" onclick="pickTrade()">'+ic('tri',10)+flag(TR.iso,24,16)+c.name+'</div></div></div>'
    +bar2(0,TR.q,'trq','TR.q=Math.max(1,Math.floor(+this.value||1));trUpd()','trMax()','+1k','TR.q+=1000;renderTrade()')
    +'<div class="mrows"><div class="row"><span>Contract price:</span><span class="rv">'+fmt(price)+' '+ic('coin',20)+' <span style="font-size:11px;opacity:.7">('+fmt(Math.round(price/TR.q*100)/100)+' / unit)</span></span></div></div>'
    +twoBtn('<div class="btn gold two" onclick="doTrade(1)">Instantly<span class="sub">'+PST(15)+gm+' prestige</span></div>','<div class="btn green two" onclick="doTrade(0)">Buy<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
@@ -1294,7 +1294,7 @@ const STORY={
  KOR:['Tech tiger','Strong industry and a US alliance. North Korea next door is the constant threat.'],
  FRA:['Nuclear republic','Nuclear power, strong EU and NATO ties. Tension in the Sahel and with Algeria.']};
 function profile(iso){const c=CD[iso],t=relTable(iso);let title,text;
-  const cls=c.pop>2e8&&c.army>=3e6?'Superpower':c.pop>6e7?'Major power':c.pop>1.5e7?'Regional power':c.pop>3e6?'Small state':'Micro state';
+  const cls=c.pop>2e8&&c.army>=1e6?'Superpower':c.pop>6e7?'Major power':c.pop>1.5e7?'Regional power':c.pop>3e6?'Small state':'Micro state';
   if(STORY[iso]){title=STORY[iso][0];text=STORY[iso][1]}
   else{title=cls;const dep=(c.dep||[]);const arm=c.army/c.pop>.012?'a large army for its size':c.army/c.pop<.003?'a small army':'a modest army';
     text='Population '+fmt(c.pop)+', '+arm+(dep.length?', resources: '+dep.map(d=>RNAME[d]||d).join(', '):'')+'. Little industry to start. Build power, lumber and factories first.'}
@@ -1566,7 +1566,7 @@ function openNation(tab){tab=tab||S.ntab||'bud';S.ntab=tab;const X=ex(),U=UNIT()
     +'<p class="pt">Open border: refugees add workers and population, but cost food and upset some voters. Closed border: calmer streets, worse relations with their home countries.</p>'}
   if(tab==='un'){h+=nrow('Sanctions on you',X.sanc>0?X.sanc+' days left':'none',X.sanc>0?'#c0392b':'#2e7d32');
     if(X.un)h+='<div class="sub">Open vote</div><p class="pt"><b>'+X.un.t+'</b></p>'+nrow('Support',nbtn('Yes','unVote(1)','gold')+' '+nbtn('No','unVote(-1)')+' '+nbtn('Abstain','unVote(0)','teal'));
-    else h+=nrow('Next session in',X.unNext-S.day>1e6?'No session scheduled':Math.max(0,X.unNext-S.day)+' days');
+    else h+=nrow('Next session in',Math.max(0,X.unNext-S.day)+' days');
     h+=nrow('UN Security Council',nbtn('Open','openCouncil()','gold'));h+=nrow('Propose sanctions on a rival ('+fmt(U)+')',nbtn('Propose','unPropose()','teal'))+'<p class="pt">Votes follow world opinion of you. Backing a sanction on someone costs their friendship. Fight a war carelessly and the UN may sanction you.</p>'}
   if(tab==='cri'){const d=X.dis,p=X.pan;h+=nrow('Disaster',d&&d.left>0?d.n+' ('+d.left+' d.)':'none',d&&d.left>0?'#c0392b':'#2e7d32')+nrow('Pandemic',p&&p.left>0?'Active, labor -'+Math.round(p.sev*100)+'% ('+p.left+' d.)':'none',p&&p.left>0?'#c0392b':'#2e7d32')+nrow('Emergency fund relief '+fmt(U*2),nbtn('Spend','relief('+U*2+')','gold'))+nrow('Vaccine program '+fmt(U*3),nbtn('Fund','vaccine('+U*3+')','teal'))
     +'<p class="pt">Floods, droughts, earthquakes and outbreaks hit at random. Health ministry level and relief spending shorten them.</p>'}
@@ -1756,7 +1756,7 @@ function routeInfo(idx){const r=RT[idx];if(!r)return;const d=r.deal||{},A=CD[r.a
   let h='',title='';
   if(r.kind==='trade'||r.kind==='amb'){title='Trade deal';const rv=Math.round(relBase(r.a,r.b));
     h='<div class="row"><span>Seller</span><span class="rv">'+fl2(r.a)+'</span></div><div class="row"><span>Buyer</span><span class="rv">'+fl2(r.b)+'</span></div><div class="row"><span>Goods</span><span class="rv">'+ic(r.res,18)+' '+RNAME[r.res]+(d.qty?', '+fmt(d.qty)+' per day':'')+'</span></div>'
-    +'<p class="pt"><b>Why:</b> '+(d.why?d.why.replace(/^.+ lacks /,B.name+' lacks '):(B.name+' needs '+RNAME[r.res]+' and '+A.name+' has a surplus.'))+'</p><div class="row"><span>Started</span><span class="rv">'+dayStr(d.since||0)+'</span></div><div class="row"><span>Ends</span><span class="rv">'+(dl===null?'when you cancel it':'day '+d.until+' (in '+dl+' days)')+'</span></div>'+(d.price?'<div class="row"><span>Price</span><span class="rv">'+ic('coin',14)+' '+d.price+' per unit</span></div>':'')
+    +'<p class="pt"><b>Why:</b> '+(d.why||(B.name+' needs '+RNAME[r.res]+' and '+A.name+' has a surplus.'))+'</p><div class="row"><span>Started</span><span class="rv">'+dayStr(d.since||0)+'</span></div><div class="row"><span>Ends</span><span class="rv">'+(dl===null?'when you cancel it':'day '+d.until+' (in '+dl+' days)')+'</span></div>'+(d.price?'<div class="row"><span>Price</span><span class="rv">'+ic('coin',14)+' '+d.price+' per unit</span></div>':'')
     +(r.a===MY||r.b===MY?'<div class="row"><span>Raid risk</span><span class="rv">'+Math.round(raidProb(r.a===MY?r.b:r.a)*100)+'% per shipment</span></div>':'')}
   else if(r.kind==='ally'){title='Alliance';h='<div class="row"><span>Allies</span><span class="rv">'+fl2(r.a)+' '+fl2(r.b)+'</span></div><p class="pt"><b>Why:</b> '+(d.why||'')+'</p><div class="row"><span>Since</span><span class="rv">'+dayStr(d.since||0)+'</span></div>'+(dl!==null?'<div class="row"><span>Runs until</span><span class="rv">day '+d.until+'</span></div>':'')}
   else if(r.kind==='war'){title='War';h='<div class="row"><span>At war</span><span class="rv">'+fl2(r.a)+' '+fl2(r.b)+'</span></div><p class="pt"><b>How it started:</b> '+(d.why||'')+'</p><div class="row"><span>Since</span><span class="rv">'+dayStr(d.since||0)+'</span></div>'}
@@ -1843,9 +1843,9 @@ const _on3=openNation;openNation=function(tab){if(tab!=='vice')return _on3(tab);
 function knows(i){return i===MY||(fl(i)&&fl(i).spied)||ex().spy>=2}
 function cmColor(i){if(i===MY)return'#3a8bff';const c=CD[i];if(!knows(i))return'#8a8e96';const r=c.army/(armyPower()+1);return r<.5?'#2f9e44':r<.9?'#9acb52':r<1.3?'#e8c93a':r<2?'#f08a2a':'#d03626'}
 function cmIcons(l,x,y){const c=CD[l.iso];if(!c||l.iso===MY)return'';const L=(c.dep||[]).filter(r=>ICONS[r]).slice(0,4);if(!L.length)return'';let o='<g pointer-events="none" transform="translate('+(x-L.length*7).toFixed(1)+' '+y.toFixed(1)+')">';L.forEach((r,i)=>{o+='<circle cx="'+(i*14+7)+'" cy="6" r="6.500" fill="#fff8e0" stroke="#4a3a1a" stroke-width="1"/><svg x="'+(i*14+2)+'" y="1" width="10" height="10" viewBox="0 0 32 32">'+ICONS[r]+'</svg>'});return o+'</g>'}
-function cmInfo(i){const c=CD[i],kn=knows(i),r=c.army/(armyPower()+1);let st=!kn?'Send spies or raise your spy network to level 2 to see it.':(r<.5?'Much weaker than you':r<.9?'Weaker than you':r<1.3?'About equal':r<2?'Stronger than you':'Far stronger than you');
+function cmInfo(i){const c=CD[i],kn=knows(i),r=c.army/(armyPower()+1);let st=!kn?'Unknown. Send spies or raise your spy network to level 2.':(r<.5?'Much weaker than you':r<.9?'Weaker than you':r<1.3?'About equal':r<2?'Stronger than you':'Far stronger than you');
   const res=(c.dep||[]).map(x=>'<span style="display:inline-flex;align-items:center;gap:4px;margin-right:10px">'+ic(x==='gold'?'coin':x,20)+(RNAME[x]||x)+'</span>').join('')||'No special resources';
-  infoModal(c.name,'<p class="pt"><b>Holds:</b><br>'+res+'</p><p class="pt"><b>Army:</b> '+(kn?fmt(c.army):ic('spy',16)+' <b>Unknown</b>')+' ('+st+')<br><b>People:</b> '+fmt(c.pop)+'<br><b>Treasury:</b> '+fmt(c.coins)+'<br><b>Relations:</b> '+Math.round(S.rel[i])+'% ('+relBand(S.rel[i])[1]+')</p>','doc',['Open country','closeModal();openSheet(\''+i+'\',1)'])}
+  infoModal(c.name,'<p class="pt"><b>Holds:</b><br>'+res+'</p><p class="pt"><b>Army:</b> '+(kn?fmt(c.army):'?')+' ('+st+')<br><b>People:</b> '+fmt(c.pop)+'<br><b>Treasury:</b> '+fmt(c.coins)+'<br><b>Relations:</b> '+Math.round(S.rel[i])+'%</p>','doc',['Open country','closeModal();openSheet(\''+i+'\')'])}
 const _oc3=onCountry;onCountry=function(i){if(S.cmode&&!S.pick&&i!==MY){cmInfo(i);return}_oc3(i)};
 function toggleCm(){S.cmode=!S.cmode;if(S.cmode){S.rmode=false;$('#rmbtn').classList.remove('on')}$('#cmbtn').classList.toggle('on',!!S.cmode);const lg=$('#rlegend');lg.style.display=S.cmode?'flex':'none';if(S.cmode)lg.innerHTML='<i style="background:#2f9e44"></i>weak<i style="background:#e8c93a"></i>equal<i style="background:#d03626"></i>strong<i style="background:#8a8e96"></i>unknown';drawMap()}
 function toggleRel2(){S.rmode=!S.rmode;if(S.rmode){S.cmode=false;$('#cmbtn').classList.remove('on')}$('#rmbtn').classList.toggle('on',!!S.rmode);const lg=$('#rlegend');lg.style.display=S.rmode?'flex':'none';if(S.rmode)lg.innerHTML='<i style="background:#0b6e27"></i>75+<i style="background:#3fae45"></i>60<i style="background:#d9d36a"></i>42<i style="background:#f09a3a"></i>25<i style="background:#d03626"></i>hostile';drawMap()}
@@ -1887,7 +1887,7 @@ const HINTS=[
  window.hintTick=function(){try{if(typeof S==='undefined'||!S.bcnt||S.pick||(S.day||0)>14||S.hoff){d.classList.remove('on');return}hb('thermal');hb('farm');const i=S.hi||0;if(i>=HINTS.length){d.classList.remove('on');return}
   if(HINTS[i][1]()){S.hi=i+1;return hintTick()}
   if(F1.style.display==='block'||FL.style.display==='block'||F2.style.display==='block'||(typeof evOpen==='function'&&evOpen())||document.getElementById('start').style.display==='block'){d.classList.remove('on');return}
-  d.firstChild.textContent=(function(t){try{const g=a=>{const m=(S.mAct||[]).find(x=>x&&x.a===a)||MCAT().find(x=>x.a===a);return m&&m.n?m.n:2};return t.replace(/build 2 Thermal Power Plants/,'build '+g('thermal')+' Thermal Power Plants').replace(/Build 2 Farms/,'Build '+g('farm')+' Farms')}catch(e){return t}})(HINTS[i][0]);d.classList.add('on')}catch(e){}};
+  d.firstChild.textContent=HINTS[i][0];d.classList.add('on')}catch(e){}};
  setInterval(hintTick,1200)})();
 wnews=function(t){S.log.unshift({d:S.day,t});if(S.log.length>40)S.log.pop();const e=document.querySelector('#newsbar span');e.textContent='Day '+S.day+': '+t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),6000)};
 (function(){const st=document.createElement('style');st.textContent='#wtick{display:none!important}';document.head.appendChild(st)})();
@@ -1968,7 +1968,7 @@ const TIERS=[['Priority: Low','#2e7d32'],['Priority: Medium','#c98a12'],['Priori
 function mrw(t){const s=S.s||1,b=Math.round((3000+8000*s)*[1,2.2,4.5,9][t-1]);const r={coins:b,gems:[3,6,12,25][t-1],xp:[1,2,4,8][t-1]*3};if(t===3)r.rare=15;if(t===4){r.rare=40;r.uranium=15;r.gold=60}return r}
 function MCAT(){const k=S.s>.5?4:2,inf=Math.max(500,Math.round(CD[MY].army*.03)),emb=Object.keys(S.fl).filter(i=>S.fl[i].embassy&&!S.cap[i]).length,tr=Object.keys(S.fl).filter(i=>S.fl[i].trade&&!S.cap[i]).length,al=Object.keys(S.fl).filter(i=>S.fl[i].alliance&&!S.cap[i]).length;
  const gv=Object.values(S.min).reduce((x,y)=>x+y,0),L=[];const A=(id,t,ic,tier,m,why,when)=>L.push(Object.assign({id,t,ic,tier,why,when:when||(()=>true)},m));
- A('pow','Build '+k+(((S.bcnt||{}).thermal||0)>0?' more':'')+' Thermal Power Plants','bolt',1,{k:'build',a:'thermal',n:k},'Power runs every factory.');
+ A('pow','Build '+k+' Thermal Power Plants','bolt',1,{k:'build',a:'thermal',n:k},'Power runs every factory.');
  A('farm','Build '+k+' Farms','food',1,{k:'build',a:'farm',n:k},'More food means a calmer people.');
  A('wood','Build '+k+' Sawmills','wood',1,{k:'build',a:'sawmill',n:k},'Wood is needed for most buildings.');
  A('conc','Build '+k+' Concrete Plants','concrete',1,{k:'build',a:'concrete',n:k},'Concrete is needed for almost everything.');
@@ -2012,7 +2012,7 @@ openQuests=function(){S._qopen=1;checkMission();const act=S.mAct||[];let h='<div
 /* ---------- nation sheet extras: threat, effective power, economy ---------- */
 const _cmi5=cmInfo;cmInfo=function(i){_cmi5(i);const pts=document.querySelectorAll('#f2 .pt');const el=pts[pts.length-1];if(!el)return;const c=CD[i];let h='';
  if(knows(i)){const e=effPower(i);h+='<div class="row"><span>Power with allies</span><span class="rv">'+fmt(e)+'</span></div>'}
- h+='<div class="row"><span>Aggression toward others</span><span class="rv">'+threat(i)+'</span></div>'+ecoText(i);el.insertAdjacentHTML('afterend','<div>'+h+'</div>')};
+ h+='<div class="row"><span>Seen by the world as</span><span class="rv">'+threat(i)+'</span></div>'+ecoText(i);el.insertAdjacentHTML('afterend','<div>'+h+'</div>')};
 /* ---------- tick ---------- */
 const _ge5=gameEvents;gameEvents=function(){_ge5();const d=S.day;if(!d)return;ex().unNext=1e9;
  if(d%30===0)ecoTick();if(d%6===0){warAgrScan();if(d%45===0)draftRes();if(S.unr&&!S.unr.done&&d-S.unr.day>=6)resolveRes()}};
@@ -2731,7 +2731,7 @@ function pick9(i){const it=S.scene9;if(!it)return;const c=card10(it);const o=c&&
  wnews(tok10(o.log||c.title,it.tk));S.scene9=null;closeModal();S.agenda9=null;agenda9();badge10();if(o.go&&S.res)setTimeout(()=>openTrade(it.tk.res||(ident9()||{}).need),60);updHUD()}
 /* ---- weekly director + treasurer report ---- */
 const _td10=tickDay;tickDay=function(){snap10();_td10();if(S.over||!MY)return;try{
- if(S.scene9&&S.day-S.scene9.d0>=CFG10.expireDays){const c=card10(S.scene9);if(c)chron9('You let the matter of "'+c.title+'" pass.');const ib=(S.inbox10||[]).find(m=>m.ev===S.scene9.id);if(ib){ib.ev=null;ib.body='<p class="pt">No answer was given. The matter passed.</p>'}if(c)inbox10({cat:'politics',title:'Decision expired: '+c.title,from:'Your office',body:'<p class="pt" style="font-size:12px">You did not answer in time, so the matter passed. No option was applied and nothing changed.</p>'});S.scene9=null}
+ if(S.scene9&&S.day-S.scene9.d0>=CFG10.expireDays){const c=card10(S.scene9);if(c)chron9('You let the matter of "'+c.title+'" pass.');const ib=(S.inbox10||[]).find(m=>m.ev===S.scene9.id);if(ib){ib.ev=null;ib.body='<p class="pt">No answer was given. The matter passed.</p>'}S.scene9=null}
  if(S.day>=7&&S.day>=(S.d24next||0)&&!S.scene9){const it=pickEvent10();if(it){const c=card10(it);S.scene9=it;S.lastWk9=S.day;try{S.d24next=S.day+(23+(hash('d24'+S.day)%24))}catch(e){}inbox10({cat:c.cat,title:c.title,from:CATNAME10[c.cat],ev:it.id});wnews(c.title+'. Tap this bar or open the Inbox.')}else{try{S.d24next=S.day+5}catch(e){}}}
  if(S.day>=CFG10.reportEveryDays&&S.day%CFG10.reportEveryDays===0&&S.lastRp10!==S.day){S.lastRp10=S.day;const pd=perDay(),g=Math.round(elecGen()),u=Math.round(elecUse());
   inbox10({cat:'economy',title:'Treasurer: monthly report',from:'Treasurer',body:'<p class="pt" style="font-size:12px">Treasury: <b>'+fmt(S.coins)+'</b>. Income per day: <b>'+fmt(Math.round(pd.coins))+'</b>.</p><p class="pt" style="font-size:12px">Power: '+g+' made, '+u+' used'+(u>g?' (<b style="color:#b02020">short</b>)':'')+'. Mood: '+Math.round(S.appr)+'%. Tax rate: '+(S.taxr||20)+'.</p>'+((ctx10()||{short:[]}).short.length?'<p class="pt" style="font-size:12px;color:#b02020">Short of: '+ctx10().short.map(r=>RESN9[r]||r).join(', ')+'.</p>':'')})}
@@ -3101,7 +3101,7 @@ const HELP17=[
 {t:'Espionage',b:'Agents report on a country. A higher spy level lowers the chance of exposure. Exposed operations cost relations and may bring sanctions.'}];
 /* Phase 5: unavailable actions with reasons, acceptance chance, stance, UN lobbying, help encyclopedia. */
 function stance17(iso){const c=CD[iso],me=CD[MY],r=S.rel[iso]||50,rt=(c.army||1)/Math.max(1,armyPower());if(rt>1.4&&r<45)return['Hawkish','Strong army and cool relations. It may test you.'];if(c.ide===me.ide&&r>=55)return['Friendly partner','Shared ideology and good relations. Open to deals.'];if(r<30)return['Hostile','It sees you as a rival and may support your enemies.'];if(c.votes>=6)return['Pragmatic power','Weighs every deal by its own interest and its rivals.'];return['Cautious','Looks for safe agreements and avoids quarrels.']}
-(function(){const _r=renderSheet;renderSheet=function(){_r.apply(this,arguments);try{if(SH.pg<=2){const cards=document.querySelectorAll('.acard');const L=ACTS.filter(a=>a.pg===SH.pg);cards.forEach((el,i)=>{const a=L[i];if(!a)return;const dead=a.flag&&fl(SH.iso)[a.flag];if(dead||a.special==='attack')return;let why=null;try{why=a.need(CD[SH.iso])}catch(e){}if(why){const cap=el.querySelector('.cap');if(cap){cap.style.textDecoration='line-through';const emb=why==='Open an embassy first';cap.insertAdjacentHTML('afterend','<div'+(emb?' onclick="event.stopPropagation();actClick(\'embassy\')" style="font:700 11px Georgia,serif;color:#8a2a1a;text-align:center;line-height:1.15;text-decoration:underline;cursor:pointer;padding:3px 0"':' style="font:11px Georgia,serif;color:#8a2a1a;text-align:center;line-height:1.15"')+'>'+why+(emb?' &rsaquo;':'')+'</div>')}el.style.opacity='.72'}})}
+(function(){const _r=renderSheet;renderSheet=function(){_r.apply(this,arguments);try{if(SH.pg<=2){const cards=document.querySelectorAll('.acard');const L=ACTS.filter(a=>a.pg===SH.pg);cards.forEach((el,i)=>{const a=L[i];if(!a)return;const dead=a.flag&&fl(SH.iso)[a.flag];if(dead||a.special==='attack')return;let why=null;try{why=a.need(CD[SH.iso])}catch(e){}if(why){const cap=el.querySelector('.cap');if(cap){cap.style.textDecoration='line-through';cap.insertAdjacentHTML('afterend','<div style="font:11px Georgia,serif;color:#8a2a1a;text-align:center;line-height:1.15">'+why+'</div>')}el.style.opacity='.72'}})}
  else if(SH.pg===3){const b=document.querySelector('.sbody');if(!b)return;const s=stance17(SH.iso),U=UNIT();b.insertAdjacentHTML('beforeend','<div class="row"><span>Stance:</span><span class="rv"><b>'+s[0]+'</b></span></div><p class="pt" style="font-size:11px;margin:2px 6px">'+s[1]+'</p><div class="row"><span>Lobby this country for UN votes ('+fmt(U)+')</span><span class="rv"><div class="btn sm teal" onclick="lobby17(\''+SH.iso+'\')">Lobby</div></span></div>')}}catch(e){console.log('rs17',e)}}})();
 function lobby17(iso){const U=UNIT();if(!nspend(U))return;rel(iso,5);note('Your envoys lobbied '+CD[iso].name+'. Relations improved.');updHUD();renderSheet()}
 (function(){const _m=openActModal;openActModal=function(a,c,off){_m.apply(this,arguments);try{if(off||!['embassy','pact','alliance','trade','research'].includes(a.k))return;const p=Math.round(acceptChance(a.k,c.iso)*100),why=a.need(c);const nodes=[...document.querySelectorAll('.dlg div,.dlg p,.mbody div,.mbody p')].filter(e=>e.children.length===0&&e.textContent===a.info);const t=nodes[0];if(t)t.insertAdjacentHTML('afterend','<div style="font:700 12px Georgia,serif;margin:4px 0;color:'+(p>=60?'#17701f':p>=35?'#7a4e00':'#a81818')+'">Chance of acceptance: '+p+'%'+(why?' &middot; '+why:'')+'</div>')}catch(e){console.log('am17',e)}}})();
@@ -3146,9 +3146,9 @@ function reply19(yes){const A=a19(),q=A.req;if(!q)return;if(yes){if(q.kind==='st
 /* Achievements. Add an entry: id, name, text, test(), prestige reward. */
 const ACH=[
 {id:'a_first_deal',n:'First Deal',t:'Sign a standing trade deal.',f:()=>(S.t15&&S.t15.deals.length>0)||(S.t15&&(S.t15.impV>0||S.t15.expV>0)),p:2},
-{id:'a_ally',n:'Allied',t:'Form an alliance.',f:()=>{const n=Object.keys(S.fl).filter(i=>S.fl[i].alliance).length;if(S.a0===undefined)S.a0={};if(S.a0.al===undefined)S.a0.al=n;return n>S.a0.al},p:3},
-{id:'a_embassy',n:'Open Doors',t:'Open an embassy.',f:()=>{const n=Object.keys(S.fl).filter(i=>S.fl[i].embassy).length;if(S.a0===undefined)S.a0={};if(S.a0.em===undefined)S.a0.em=n;return n>S.a0.em},p:1},
-{id:'a_build10',n:'Builder',t:'Build 10 new buildings.',f:()=>{const t=Object.values(S.bcnt).reduce((a,b)=>a+b,0);if(S.bstart===undefined)S.bstart=t;return t-S.bstart>=10},p:2},
+{id:'a_ally',n:'Allied',t:'Form an alliance.',f:()=>Object.keys(S.fl).some(i=>S.fl[i].alliance),p:3},
+{id:'a_embassy',n:'Open Doors',t:'Open an embassy.',f:()=>Object.keys(S.fl).some(i=>S.fl[i].embassy),p:1},
+{id:'a_build10',n:'Builder',t:'Own 10 buildings.',f:()=>Object.values(S.bcnt).reduce((a,b)=>a+b,0)>=10,p:2},
 {id:'a_power',n:'Lights On',t:'Keep full electricity for 30 days.',f:()=>powerF()>=1&&S.day>=30,p:2},
 {id:'a_conquer',n:'Conqueror',t:'Capture a country.',f:()=>Object.keys(S.cap).length>=1,p:4},
 {id:'a_mood',n:'Beloved Leader',t:'Reach 75% public mood.',f:()=>S.appr>=75,p:3},
@@ -3865,7 +3865,7 @@ if(location.hash==='#lead26'){setTimeout(function(){
    Calm: inbox messages only, no popups. If the deadline passes with relations still bad, relations fall. */
 (function(){
 function left27(){try{if(S.scene9){const l=Math.max(0,CFG10.expireDays-(S.day-S.scene9.d0));const c=(typeof card10==='function')?card10(S.scene9):null;return{k:'dec',l:l,t:(c?c.title:'Decision')+': '+l+' day'+(l===1?'':'s')+' left'}}}catch(e){}return null}
-function ten27(){const t=S.t27;if(!t||t.done)return null;const l=Math.max(0,t.d0+t.dl-S.day);return{k:'ten',l:l,iso:t.iso,t:CD[t.iso].name+': '+(t.st>=2?'final warning, ':'warning, ')+l+(l===1?' day':' days')}}
+function ten27(){const t=S.t27;if(!t||t.done)return null;const l=Math.max(0,t.d0+t.dl-S.day);return{k:'ten',l:l,iso:t.iso,t:CD[t.iso].name+': '+(t.st>=2?'final warning, ':'warning, ')+l+' days'}}
 function chip27(){
   try{
     const w=document.getElementById('mapw');if(!w)return;let e=document.getElementById('ten27');
@@ -3938,7 +3938,7 @@ function showAway27(){
     const a=S.away27,now=snap27();if(!a||!now||S.pick||evOpen())return 0;
     const w=waits27();const dd=now.day-(a.d0!=null?a.d0:now.day);
     let h='<div class="bn"><span>While you were away</span></div><div class="mpad" style="padding:8px 12px"><div class="pt" style="font-size:13px">You were away for <b>'+ago27(now.at-a.at)+'</b>. Your country waited for you, on day '+now.day+'.</div>';
-    if(a.c0!=null)h+='<div class="pt" style="font-size:12px;margin-top:3px">Last session: '+(dd>0?dd+' days played. ':'')+'Treasury '+(a.coins>=a.c0?'up ':'down ')+fmt(Math.abs(Math.round(a.coins-a.c0)))+' '+ic('coin',14)+', population '+(a.pop>=a.p0?'up ':'down ')+fmt(Math.abs(Math.round(a.pop-a.p0)))+' people.</div>';
+    if(a.c0!=null)h+='<div class="pt" style="font-size:12px;margin-top:3px">Last session: '+(dd>0?dd+' days played. ':'')+'Treasury '+(a.coins>=a.c0?'up ':'down ')+fmt(Math.abs(Math.round(a.coins-a.c0)))+', population '+(a.pop>=a.p0?'up ':'down ')+fmt(Math.abs(Math.round(a.pop-a.p0)))+'.</div>';
     h+='<div style="margin-top:6px;font-size:12px;font-weight:700">'+(w.length?'Waiting for you:':'Nothing urgent. All is calm.')+'</div>';
     w.forEach(function(x){h+='<div class="btn gold aw27" style="margin:4px 0;text-align:left;font-size:12px" onclick="closeModal();'+x.go+'">'+x.t+' <span style="opacity:.8">&middot; '+x.s+'</span></div>'});
     h+='</div><div class="mfoot"><div class="btn green" onclick="closeModal()">Continue</div></div>';
@@ -3984,8 +3984,8 @@ function goals29(){
   const al=(function(){try{return allies11(MY).size||[...allies11(MY)].length}catch(e){return 0}})();
   const rs=(S.done10&&Object.keys(S.done10).length)||0;
   return[
-   {k:'e',t:'Economy: reach the top 30',v:R.eco.rank<=30?1:Math.min(.9,30/R.eco.rank),s:'Rank '+R.eco.rank+' of '+R.eco.of,ok:R.eco.rank<=30},
-   {k:'a',t:'Army: reach the top 30',v:R.army.rank<=30?1:Math.min(.9,30/R.army.rank),s:'Rank '+R.army.rank+' of '+R.army.of,ok:R.army.rank<=30},
+   {k:'e',t:'Economy: reach the top 30',v:Math.max(0,Math.min(1,(R.eco.of-R.eco.rank)/(R.eco.of-30))),s:'Rank '+R.eco.rank+' of '+R.eco.of,ok:R.eco.rank<=30},
+   {k:'a',t:'Army: reach the top 30',v:Math.max(0,Math.min(1,(R.army.of-R.army.rank)/(R.army.of-30))),s:'Rank '+R.army.rank+' of '+R.army.of,ok:R.army.rank<=30},
    {k:'p',t:'Prestige: reach 500',v:Math.min(1,(S.gems||0)/500),s:(S.gems||0)+' of 500',ok:(S.gems||0)>=500},
    {k:'f',t:'Friends: have 5 allies',v:Math.min(1,al/5),s:al+' of 5',ok:al>=5},
    {k:'y',t:'Survive 5 years',v:Math.min(1,(S.day||0)/1825),s:'Day '+(S.day||0)+' of 1825',ok:(S.day||0)>=1825}]}
@@ -4391,7 +4391,7 @@ if(location.hash==='#vic35'){setTimeout(function(){
 },1400)}
 })();
 /* ar22.js: sound effects, ambient loop, Arabic (RTL text) */
-window.AR22={D:{"Mark all read": "تحديد الكل كمقروء", "Declare war": "إعلان الحرب", "Unknown": "غير معروف", "Aggression toward others": "العدوانية تجاه الآخرين", "All messages marked as read": "تم تحديد كل الرسائل كمقروءة", "Fewer strikes, sabotage and spy hits": "إضرابات وتخريب وضربات تجسس أقل", "Oil": "نفط", "Wood": "خشب", "Iron": "حديد", "Gold": "ذهب", "Food": "غذاء", "Water": "مياه", "Rubber": "مطاط", "Uranium": "يورانيوم", "Salt": "ملح", "Fish": "سمك", "Next:": "التالي:", "Start your first research.": "ابدأ أول بحث لك.", "Newspaper": "الجريدة", "English": "English", "Digits": "الأرقام", "Defence": "الدفاع", "Foreign Affairs": "الخارجية", "Health": "الصحة", "Security": "الأمن", "Inbox": "صندوق الوارد", "All": "الكل", "Military": "عسكري", "Intelligence": "استخبارات", "Home": "الداخل", "Diplomacy": "دبلوماسية", "Research": "بحث", "Nothing here.": "لا شيء هنا.", "Select a message.": "اختر رسالة.", "Delete all messages": "حذف كل الرسائل", "Bonuses": "المكافآت", "Thermal Power Plant": "محطة طاقة حرارية", "Hydroelectric Power Plant": "محطة طاقة كهرومائية", "Nuclear Power Plant": "محطة طاقة نووية", "Alternative Power": "طاقة بديلة", "Readiness, morale, upkeep, last battle.": "الجاهزية والمعنويات والتكلفة وآخر معركة.", "UN, relations, religion, ideology, espionage.": "الأمم المتحدة والعلاقات والدين والأيديولوجيا والتجسس.", "Scroll for more": "مرّر للمزيد", "Paused while open": "متوقف مؤقتًا أثناء فتح النافذة", "Haptics (vibration)": "الاهتزاز", "Haptics": "الاهتزاز", "My deposits": "مواردي", "Got it": "تمام", "No manual save yet": "لا يوجد حفظ يدوي بعد", "Autosaved": "تم الحفظ التلقائي", "Volume": "مستوى الصوت", "Close": "إغلاق", "Continue": "متابعة", "New Game": "لعبة جديدة", "Start Game": "ابدأ اللعب", "Quests": "المهام", "Population rules": "قواعد السكان", "Resources": "الموارد", "World ranking": "ترتيب العالم", "National character": "الطابع الوطني", "War room": "غرفة الحرب", "Politics and order": "السياسة والنظام", "Regions and cities": "المناطق والمدن", "Scenarios": "السيناريوهات", "Tutorial": "الشرح", "Sound effects": "المؤثرات الصوتية", "Music": "الموسيقى", "Menu": "القائمة", "Save game": "حفظ اللعبة", "Load game": "تحميل اللعبة", "Settings": "الإعدادات", "Quests": "المهام", "Population rules": "قواعد السكان", "Resources": "الموارد", "New Game": "لعبة جديدة", "Close": "إغلاق", "Open": "فتح", "Sound": "الصوت", "On": "تشغيل", "Off": "إيقاف", "Language": "اللغة", "Text size": "حجم الخط", "Normal": "عادي", "Large": "كبير", "Extra large": "كبير جداً", "Color-blind mode": "وضع عمى الألوان", "Research": "الأبحاث", "Economy": "الاقتصاد", "Warfare": "الحرب", "Diplomacy": "الدبلوماسية", "Space Exploration": "استكشاف الفضاء", "Instantly": "فوراً", "Prestige pays for Instantly actions. It is earned by playing: missions, good decisions, a stable mood and power. It cannot be bought.": "الهيبة تدفع لإجراءات فوراً. تُكتسب باللعب: المهام والقرارات الجيدة والرضا المستقر والطاقة. لا يمكن شراؤها.", "Stars grow by 3 for every country you hold.": "النجوم تزيد 3 عن كل دولة تسيطر عليها.", "Prestige shows how respected your country is. It pays for Instantly actions.": "الهيبة تظهر مدى احترام دولتك. تدفع لإجراءات فوراً.", "Needs:": "يتطلب:", "Unlocks:": "يفتح:", "Fully researched": "تم البحث بالكامل", "Government of": "حكومة", "Achievements and history": "الإنجازات والتاريخ", "War room": "غرفة الحرب", "Encyclopedia": "الموسوعة", "Cabinet, factions and laws": "الحكومة والفصائل والقوانين", "Attack Country": "مهاجمة دولة", "Espionage": "التجسس", "Sabotage": "التخريب", "Captured Territories": "الأراضي المحتلة", "Nuclear Program": "البرنامج النووي", "Political": "سياسي", "Relations": "العلاقات", "Resources ": "الموارد", "War": "الحرب", "Blocs": "التكتلات", "Hostility": "عداء", "Tension": "توتر", "Neutral": "محايد", "Friendship": "صداقة", "Alliance": "تحالف", "YOU": "أنت", "Wood": "خشب", "Concrete": "خرسانة", "Oil": "نفط", "Iron": "حديد", "Rare Earth Metals": "معادن نادرة", "Rubber": "مطاط", "Uranium": "يورانيوم", "Water": "ماء", "Salt": "ملح", "Gold": "ذهب", "Treasury": "الخزينة", "Army": "الجيش", "Trade": "التجارة", "Buy": "شراء", "Sell": "بيع", "Cancel": "إلغاء", "Confirm": "تأكيد", "Back": "رجوع", "Yes": "نعم", "No": "لا", "Approval": "الرضا الشعبي", "Population": "السكان", "Standing": "المكانة", "Your record": "سجلك", "Victory": "النصر", "Defeat": "الهزيمة", "Mediterranean": "البحر المتوسط", "RED SEA": "البحر الأحمر", "Red Sea": "البحر الأحمر", "ARABIAN SEA": "بحر العرب", "MEDITERRANEAN": "البحر المتوسط", "ATLANTIC OCEAN": "المحيط الأطلسي", "PACIFIC OCEAN": "المحيط الهادئ", "INDIAN OCEAN": "المحيط الهندي", "Game saved.": "تم حفظ اللعبة.", "No saved game found.": "لا توجد لعبة محفوظة.", "Experiment": "تجربة", "More languages are not available yet.": "لغات أخرى غير متاحة بعد.", "Tax rate": "معدل الضريبة", "Build": "بناء", "Upgrade": "ترقية", "Train": "تدريب", "Mail": "البريد", "News": "الأخبار", "Diplomatic actions": "الإجراءات الدبلوماسية", "Research contract": "عقد بحث", "Contracts": "العقود", "Time": "الوقت", "Researching": "قيد البحث"},I3:{"ZWE": "ZW", "ZMB": "ZM", "YEM": "YE", "VNM": "VN", "VEN": "VE", "VAT": "VA", "VUT": "VU", "UZB": "UZ", "URY": "UY", "FSM": "FM", "MHL": "MH", "MNP": "MP", "VIR": "VI", "GUM": "GU", "ASM": "AS", "PRI": "PR", "USA": "US", "SGS": "GS", "IOT": "IO", "SHN": "SH", "PCN": "PN", "AIA": "AI", "FLK": "FK", "CYM": "KY", "BMU": "BM", "VGB": "VG", "TCA": "TC", "MSR": "MS", "JEY": "JE", "GGY": "GG", "IMN": "IM", "GBR": "GB", "ARE": "AE", "UKR": "UA", "UGA": "UG", "TKM": "TM", "TUR": "TR", "TUN": "TN", "TTO": "TT", "TON": "TO", "TGO": "TG", "TLS": "TL", "THA": "TH", "TZA": "TZ", "TJK": "TJ", "TWN": "CN-TW", "SYR": "SY", "CHE": "CH", "SWE": "SE", "SWZ": "SZ", "SUR": "SR", "SDS": "SS", "SDN": "SD", "LKA": "LK", "ESP": "ES", "KOR": "KR", "ZAF": "ZA", "SOM": "SO", "SLB": "SB", "SVK": "SK", "SVN": "SI", "SGP": "SG", "SLE": "SL", "SYC": "SC", "SRB": "RS", "SEN": "SN", "SAU": "SA", "STP": "ST", "SMR": "SM", "WSM": "WS", "VCT": "VC", "LCA": "LC", "KNA": "KN", "RWA": "RW", "RUS": "RU", "ROU": "RO", "QAT": "QA", "PRT": "PT", "POL": "PL", "PHL": "PH", "PER": "PE", "PRY": "PY", "PNG": "PG", "PAN": "PA", "PLW": "PW", "PAK": "PK", "OMN": "OM", "NOR": "NO", "PRK": "KP", "NGA": "NG", "NER": "NE", "NIC": "NI", "NZL": "NZ", "NIU": "NU", "COK": "CK", "NLD": "NL", "ABW": "AW", "CUW": "CW", "NPL": "NP", "NRU": "NR", "NAM": "NA", "MOZ": "MZ", "MAR": "MA", "SAH": "EH", "MNE": "ME", "MNG": "MN", "MDA": "MD", "MCO": "MC", "MEX": "MX", "MUS": "MU", "MRT": "MR", "MLT": "MT", "MLI": "ML", "MDV": "MV", "MYS": "MY", "MWI": "MW", "MDG": "MG", "MKD": "MK", "LUX": "LU", "LTU": "LT", "LIE": "LI", "LBY": "LY", "LBR": "LR", "LSO": "LS", "LBN": "LB", "LVA": "LV", "LAO": "LA", "KGZ": "KG", "KWT": "KW", "KOS": "XK", "KIR": "KI", "KEN": "KE", "KAZ": "KZ", "JOR": "JO", "JPN": "JP", "JAM": "JM", "ITA": "IT", "ISR": "IL", "PSX": "PS", "IRL": "IE", "IRQ": "IQ", "IRN": "IR", "IDN": "ID", "IND": "IN", "ISL": "IS", "HUN": "HU", "HND": "HN", "HTI": "HT", "GUY": "GY", "GNB": "GW", "GIN": "GN", "GTM": "GT", "GRD": "GD", "GRC": "GR", "GHA": "GH", "DEU": "DE", "GEO": "GE", "GMB": "GM", "GAB": "GA", "FRA": "FR", "SPM": "PM", "WLF": "WF", "MAF": "MF", "BLM": "BL", "PYF": "PF", "NCL": "NC", "ATF": "TF", "ALD": "AX", "FIN": "FI", "FJI": "FJ", "ETH": "ET", "EST": "EE", "ERI": "ER", "GNQ": "GQ", "SLV": "SV", "EGY": "EG", "ECU": "EC", "DOM": "DO", "DMA": "DM", "DJI": "DJ", "GRL": "GL", "FRO": "FO", "DNK": "DK", "CZE": "CZ", "CYP": "CY", "CUB": "CU", "HRV": "HR", "CIV": "CI", "CRI": "CR", "COD": "CD", "COG": "CG", "COM": "KM", "COL": "CO", "CHN": "CN", "MAC": "MO", "HKG": "HK", "CHL": "CL", "TCD": "TD", "CAF": "CF", "CPV": "CV", "CAN": "CA", "CMR": "CM", "KHM": "KH", "MMR": "MM", "BDI": "BI", "BFA": "BF", "BGR": "BG", "BRN": "BN", "BRA": "BR", "BWA": "BW", "BIH": "BA", "BOL": "BO", "BTN": "BT", "BEN": "BJ", "BLZ": "BZ", "BEL": "BE", "BLR": "BY", "BRB": "BB", "BGD": "BD", "BHR": "BH", "BHS": "BS", "AZE": "AZ", "AUT": "AT", "AUS": "AU", "IOA": "AU", "HMD": "HM", "NFK": "NF", "ATC": "AU", "ARM": "AM", "ARG": "AR", "ATG": "AG", "AGO": "AO", "AND": "AD", "DZA": "DZ", "ALB": "AL", "AFG": "AF", "ATA": "AQ", "SXM": "SX", "TUV": "TV"}};
+window.AR22={D:{"Mark all read": "تحديد الكل كمقروء", "All messages marked as read": "تم تحديد كل الرسائل كمقروءة", "Fewer strikes, sabotage and spy hits": "إضرابات وتخريب وضربات تجسس أقل", "Oil": "نفط", "Wood": "خشب", "Iron": "حديد", "Gold": "ذهب", "Food": "غذاء", "Water": "مياه", "Rubber": "مطاط", "Uranium": "يورانيوم", "Salt": "ملح", "Fish": "سمك", "Next:": "التالي:", "Start your first research.": "ابدأ أول بحث لك.", "Newspaper": "الجريدة", "English": "English", "Digits": "الأرقام", "Defence": "الدفاع", "Foreign Affairs": "الخارجية", "Health": "الصحة", "Security": "الأمن", "Inbox": "صندوق الوارد", "All": "الكل", "Military": "عسكري", "Intelligence": "استخبارات", "Home": "الداخل", "Diplomacy": "دبلوماسية", "Research": "بحث", "Nothing here.": "لا شيء هنا.", "Select a message.": "اختر رسالة.", "Delete all messages": "حذف كل الرسائل", "Bonuses": "المكافآت", "Thermal Power Plant": "محطة طاقة حرارية", "Hydroelectric Power Plant": "محطة طاقة كهرومائية", "Nuclear Power Plant": "محطة طاقة نووية", "Alternative Power": "طاقة بديلة", "Readiness, morale, upkeep, last battle.": "الجاهزية والمعنويات والتكلفة وآخر معركة.", "UN, relations, religion, ideology, espionage.": "الأمم المتحدة والعلاقات والدين والأيديولوجيا والتجسس.", "Scroll for more": "مرّر للمزيد", "Paused while open": "متوقف مؤقتًا أثناء فتح النافذة", "Haptics (vibration)": "الاهتزاز", "Haptics": "الاهتزاز", "My deposits": "مواردي", "Got it": "تمام", "No manual save yet": "لا يوجد حفظ يدوي بعد", "Autosaved": "تم الحفظ التلقائي", "Volume": "مستوى الصوت", "Close": "إغلاق", "Continue": "متابعة", "New Game": "لعبة جديدة", "Start Game": "ابدأ اللعب", "Quests": "المهام", "Population rules": "قواعد السكان", "Resources": "الموارد", "World ranking": "ترتيب العالم", "National character": "الطابع الوطني", "War room": "غرفة الحرب", "Politics and order": "السياسة والنظام", "Regions and cities": "المناطق والمدن", "Scenarios": "السيناريوهات", "Tutorial": "الشرح", "Sound effects": "المؤثرات الصوتية", "Music": "الموسيقى", "Menu": "القائمة", "Save game": "حفظ اللعبة", "Load game": "تحميل اللعبة", "Settings": "الإعدادات", "Quests": "المهام", "Population rules": "قواعد السكان", "Resources": "الموارد", "New Game": "لعبة جديدة", "Close": "إغلاق", "Open": "فتح", "Sound": "الصوت", "On": "تشغيل", "Off": "إيقاف", "Language": "اللغة", "Text size": "حجم الخط", "Normal": "عادي", "Large": "كبير", "Extra large": "كبير جداً", "Color-blind mode": "وضع عمى الألوان", "Research": "الأبحاث", "Economy": "الاقتصاد", "Warfare": "الحرب", "Diplomacy": "الدبلوماسية", "Space Exploration": "استكشاف الفضاء", "Instantly": "فوراً", "Prestige pays for Instantly actions. It is earned by playing: missions, good decisions, a stable mood and power. It cannot be bought.": "الهيبة تدفع لإجراءات فوراً. تُكتسب باللعب: المهام والقرارات الجيدة والرضا المستقر والطاقة. لا يمكن شراؤها.", "Stars grow by 3 for every country you hold.": "النجوم تزيد 3 عن كل دولة تسيطر عليها.", "Prestige shows how respected your country is. It pays for Instantly actions.": "الهيبة تظهر مدى احترام دولتك. تدفع لإجراءات فوراً.", "Needs:": "يتطلب:", "Unlocks:": "يفتح:", "Fully researched": "تم البحث بالكامل", "Government of": "حكومة", "Achievements and history": "الإنجازات والتاريخ", "War room": "غرفة الحرب", "Encyclopedia": "الموسوعة", "Cabinet, factions and laws": "الحكومة والفصائل والقوانين", "Attack Country": "مهاجمة دولة", "Espionage": "التجسس", "Sabotage": "التخريب", "Captured Territories": "الأراضي المحتلة", "Nuclear Program": "البرنامج النووي", "Political": "سياسي", "Relations": "العلاقات", "Resources ": "الموارد", "War": "الحرب", "Blocs": "التكتلات", "Hostility": "عداء", "Tension": "توتر", "Neutral": "محايد", "Friendship": "صداقة", "Alliance": "تحالف", "YOU": "أنت", "Wood": "خشب", "Concrete": "خرسانة", "Oil": "نفط", "Iron": "حديد", "Rare Earth Metals": "معادن نادرة", "Rubber": "مطاط", "Uranium": "يورانيوم", "Water": "ماء", "Salt": "ملح", "Gold": "ذهب", "Treasury": "الخزينة", "Army": "الجيش", "Trade": "التجارة", "Buy": "شراء", "Sell": "بيع", "Cancel": "إلغاء", "Confirm": "تأكيد", "Back": "رجوع", "Yes": "نعم", "No": "لا", "Approval": "الرضا الشعبي", "Population": "السكان", "Standing": "المكانة", "Your record": "سجلك", "Victory": "النصر", "Defeat": "الهزيمة", "Mediterranean": "البحر المتوسط", "RED SEA": "البحر الأحمر", "Red Sea": "البحر الأحمر", "ARABIAN SEA": "بحر العرب", "MEDITERRANEAN": "البحر المتوسط", "ATLANTIC OCEAN": "المحيط الأطلسي", "PACIFIC OCEAN": "المحيط الهادئ", "INDIAN OCEAN": "المحيط الهندي", "Game saved.": "تم حفظ اللعبة.", "No saved game found.": "لا توجد لعبة محفوظة.", "Experiment": "تجربة", "More languages are not available yet.": "لغات أخرى غير متاحة بعد.", "Tax rate": "معدل الضريبة", "Build": "بناء", "Upgrade": "ترقية", "Train": "تدريب", "Mail": "البريد", "News": "الأخبار", "Diplomatic actions": "الإجراءات الدبلوماسية", "Research contract": "عقد بحث", "Contracts": "العقود", "Time": "الوقت", "Researching": "قيد البحث"},I3:{"ZWE": "ZW", "ZMB": "ZM", "YEM": "YE", "VNM": "VN", "VEN": "VE", "VAT": "VA", "VUT": "VU", "UZB": "UZ", "URY": "UY", "FSM": "FM", "MHL": "MH", "MNP": "MP", "VIR": "VI", "GUM": "GU", "ASM": "AS", "PRI": "PR", "USA": "US", "SGS": "GS", "IOT": "IO", "SHN": "SH", "PCN": "PN", "AIA": "AI", "FLK": "FK", "CYM": "KY", "BMU": "BM", "VGB": "VG", "TCA": "TC", "MSR": "MS", "JEY": "JE", "GGY": "GG", "IMN": "IM", "GBR": "GB", "ARE": "AE", "UKR": "UA", "UGA": "UG", "TKM": "TM", "TUR": "TR", "TUN": "TN", "TTO": "TT", "TON": "TO", "TGO": "TG", "TLS": "TL", "THA": "TH", "TZA": "TZ", "TJK": "TJ", "TWN": "CN-TW", "SYR": "SY", "CHE": "CH", "SWE": "SE", "SWZ": "SZ", "SUR": "SR", "SDS": "SS", "SDN": "SD", "LKA": "LK", "ESP": "ES", "KOR": "KR", "ZAF": "ZA", "SOM": "SO", "SLB": "SB", "SVK": "SK", "SVN": "SI", "SGP": "SG", "SLE": "SL", "SYC": "SC", "SRB": "RS", "SEN": "SN", "SAU": "SA", "STP": "ST", "SMR": "SM", "WSM": "WS", "VCT": "VC", "LCA": "LC", "KNA": "KN", "RWA": "RW", "RUS": "RU", "ROU": "RO", "QAT": "QA", "PRT": "PT", "POL": "PL", "PHL": "PH", "PER": "PE", "PRY": "PY", "PNG": "PG", "PAN": "PA", "PLW": "PW", "PAK": "PK", "OMN": "OM", "NOR": "NO", "PRK": "KP", "NGA": "NG", "NER": "NE", "NIC": "NI", "NZL": "NZ", "NIU": "NU", "COK": "CK", "NLD": "NL", "ABW": "AW", "CUW": "CW", "NPL": "NP", "NRU": "NR", "NAM": "NA", "MOZ": "MZ", "MAR": "MA", "SAH": "EH", "MNE": "ME", "MNG": "MN", "MDA": "MD", "MCO": "MC", "MEX": "MX", "MUS": "MU", "MRT": "MR", "MLT": "MT", "MLI": "ML", "MDV": "MV", "MYS": "MY", "MWI": "MW", "MDG": "MG", "MKD": "MK", "LUX": "LU", "LTU": "LT", "LIE": "LI", "LBY": "LY", "LBR": "LR", "LSO": "LS", "LBN": "LB", "LVA": "LV", "LAO": "LA", "KGZ": "KG", "KWT": "KW", "KOS": "XK", "KIR": "KI", "KEN": "KE", "KAZ": "KZ", "JOR": "JO", "JPN": "JP", "JAM": "JM", "ITA": "IT", "ISR": "IL", "PSX": "PS", "IRL": "IE", "IRQ": "IQ", "IRN": "IR", "IDN": "ID", "IND": "IN", "ISL": "IS", "HUN": "HU", "HND": "HN", "HTI": "HT", "GUY": "GY", "GNB": "GW", "GIN": "GN", "GTM": "GT", "GRD": "GD", "GRC": "GR", "GHA": "GH", "DEU": "DE", "GEO": "GE", "GMB": "GM", "GAB": "GA", "FRA": "FR", "SPM": "PM", "WLF": "WF", "MAF": "MF", "BLM": "BL", "PYF": "PF", "NCL": "NC", "ATF": "TF", "ALD": "AX", "FIN": "FI", "FJI": "FJ", "ETH": "ET", "EST": "EE", "ERI": "ER", "GNQ": "GQ", "SLV": "SV", "EGY": "EG", "ECU": "EC", "DOM": "DO", "DMA": "DM", "DJI": "DJ", "GRL": "GL", "FRO": "FO", "DNK": "DK", "CZE": "CZ", "CYP": "CY", "CUB": "CU", "HRV": "HR", "CIV": "CI", "CRI": "CR", "COD": "CD", "COG": "CG", "COM": "KM", "COL": "CO", "CHN": "CN", "MAC": "MO", "HKG": "HK", "CHL": "CL", "TCD": "TD", "CAF": "CF", "CPV": "CV", "CAN": "CA", "CMR": "CM", "KHM": "KH", "MMR": "MM", "BDI": "BI", "BFA": "BF", "BGR": "BG", "BRN": "BN", "BRA": "BR", "BWA": "BW", "BIH": "BA", "BOL": "BO", "BTN": "BT", "BEN": "BJ", "BLZ": "BZ", "BEL": "BE", "BLR": "BY", "BRB": "BB", "BGD": "BD", "BHR": "BH", "BHS": "BS", "AZE": "AZ", "AUT": "AT", "AUS": "AU", "IOA": "AU", "HMD": "HM", "NFK": "NF", "ATC": "AU", "ARM": "AM", "ARG": "AR", "ATG": "AG", "AGO": "AO", "AND": "AD", "DZA": "DZ", "ALB": "AL", "AFG": "AF", "ATA": "AQ", "SXM": "SX", "TUV": "TV"}};
 
 (function(){
  /* ---------- sound (muted by default) ---------- */
@@ -4527,7 +4527,7 @@ function lines(){const g=document.querySelector('.ngrid');if(!g)return;let sv=g.
  for(let r=0;r<NR;r++)for(let c=1;c<5;c++){const to=P(r,c);if(!to)continue;pre(RB,r,c).forEach(p=>{const fr=P(p[0],p[1]);if(!fr)return;const ok=nlv(RB,p[0],p[1])>=1;const mx=(fr.r+to.l)/2;d+='<path d="M'+fr.r+' '+fr.y+'C'+mx+' '+fr.y+' '+mx+' '+to.y+' '+to.l+' '+to.y+'" fill="none" stroke="'+(ok?'#3f9a3a':'#8a7a5a')+'" stroke-width="'+(ok?2.5:2)+'" '+(ok?'':'stroke-dasharray="4 3" ')+'stroke-linecap="round"/>'})}
  g.insertAdjacentHTML('afterbegin','<svg class="pl22" width="'+w+'" height="'+h+'" style="position:absolute;left:0;top:0;pointer-events:none;z-index:0">'+d+'</svg>')}
 renderBranch=function(){ens();const t=RTREE[RB];
- let h='<div class="bhd"><div class="back" onclick="openResearch()">'+ic('back',18)+'</div><span>'+t.n+'</span><em>Bonus +'+Math.round(rbonus(RB)*100)+'% &middot; Labs busy: '+((S.rcur?1:0)+(S.rcur2?1:0))+' of '+(open2()?2:1)+(open2()?'':' &middot; Lab 2 opens after 8 different cards ('+Math.min(8,rcards())+'/8)')+(contracts()?' &middot; Contracts '+contracts()+' (-'+Math.round(cut()*100)+'% time)':'')+'</em></div><div class="ngrid n22">';
+ let h='<div class="bhd"><div class="back" onclick="openResearch()">'+ic('back',18)+'</div><span>'+t.n+'</span><em>Bonus +'+Math.round(rbonus(RB)*100)+'% &middot; Labs '+((S.rcur?1:0)+(S.rcur2?1:0))+'/'+(open2()?2:1)+(open2()?'':' (2nd lab after 8 researches)')+' &middot; Contracts '+contracts()+' (-'+Math.round(cut()*100)+'% time)</em></div><div class="ngrid n22">';
  for(let r=0;r<NR;r++)for(let c=0;c<5;c++){const lv=nlv(RB,r,c),lk=nlocked(RB,r,c),run=busyAt(RB,r,c);const nm=t.rows[r][c];if(!nm)continue;const cs=Math.max(1,Math.round(rcost(RB,r,c)*(1-cut())));const rc=run?(S.rcur&&S.rcur.b===RB&&S.rcur.r===r&&S.rcur.c===c?S.rcur:S.rcur2):null;
   h+='<div class="ncell" data-n="'+r+'-'+c+'"><div class="node2'+(lk?' lock':'')+(lv>=5?' max':'')+(run?' run':'')+'" onclick="nodeClick('+r+','+c+')"><div class="ni2">'+ic(nodeIcon(RB,nm),22)+'</div><div class="nm2">'+nm+'</div><div class="tr2" style="background:'+TCOL[c]+'">'+ROM[c]+'</div><div class="nb">'+ic('clock',12)+(run?'<b style="color:#17701f">'+realLeft50(rc)+' d left</b>':cs)+'<div class="pb2"><i style="width:'+(run?Math.max(10,Math.round((lv+(1-rc.left/rc.total))*20)):lv*20)+'%"'+(run?' title="Researching now"':'')+'></i></div>'+lv+'/5</div></div></div>'}
  h+='</div>';fshow('branch','<div class="branch">'+h+'</div>',{full:1,re:renderBranch});setNav(null);setTimeout(lines,30)};
@@ -4535,7 +4535,7 @@ openResearch=function(){ens();let h='<div class="bn"><span>Research</span></div>
  Object.keys(RTREE).forEach(k=>{const t=RTREE[k];let done=0,nxt='',cost='';for(let r=0;r<NR;r++)for(let c=0;c<5;c++){if(nlv(k,r,c)>=1)done++;if(!nxt&&nlv(k,r,c)<5&&!nlocked(k,r,c)){nxt=t.rows[r][c];cost=realDays50(k,r,c)}}
   h+='<div class="rcard'+(k==='space'&&branchLv(k)===0?' gray':'')+'" onclick="openBranch(\''+k+'\')"><div class="rimg">'+researchPhoto(t.art,k)+'</div><div class="rstrip">'+nxt+'<b>'+cost+' d.</b></div><div class="rname">'+t.n+'</div><div class="rcost">'+done+'/'+NR*5+' cards</div><div class="pbar"><i style="width:'+Math.round(done/(NR*5)*100)+'%"></i></div></div>'});
  const run=x=>RTREE[x.b].rows[x.r][x.c]+' ('+realLeft50(x)+' d.)';
- const stt='<div class="rstat" style="font-size:11px;line-height:1.25;white-space:normal;padding:2px 6px 6px">'+(S.rcur?'Lab 1: '+run(S.rcur):'Lab 1 idle')+(open2()?(S.rcur2?' | Lab 2: '+run(S.rcur2):' | Lab 2 idle'):' | Lab 2 opens after 8 different cards ('+Math.min(8,rcards())+'/8)')+(contracts()?' | Contracts: '+contracts()+' (-'+Math.round(cut()*100)+'% time)':'')+'</div>';h=h.replace('@@ST@@',stt)+'</div></div>';
+ const stt='<div class="rstat" style="font-size:11px;line-height:1.25;white-space:normal;padding:2px 6px 6px">'+(S.rcur?'Lab 1: '+run(S.rcur):'Lab 1 idle')+(open2()?(S.rcur2?' | Lab 2: '+run(S.rcur2):' | Lab 2 idle'):' | Lab 2 opens at 8 researches ('+S.rdone+'/8)')+' | Contracts: '+contracts()+' (-'+Math.round(cut()*100)+'% time)</div>';h=h.replace('@@ST@@',stt)+'</div></div>';
  fshow('research',dlg(h,{cls:'res',w:'min(640px,calc(100% - 16px))'}),{re:openResearch});setNavMain(4)};
 const st=document.createElement('style');st.textContent='.branch .n22{position:relative;overflow:auto;display:grid;grid-template-rows:repeat(8,62px);grid-auto-rows:62px;align-content:start}.n22 .ncell{z-index:1}.n22 .ncell:after,.n22 .ncell:before{display:none!important}.n22 .node2{min-height:54px}.branch .n22{column-gap:22px;padding:6px 12px 10px}.bhd em{font-size:11px}';document.head.appendChild(st);
 })();
@@ -4915,7 +4915,7 @@ function daysTxt42(d){return d>=360?(Math.round(d/36.5)/10)+' years':d>=60?Math.
  if(o){const d=dur42(RB,r,c);o.left=d;o.total=d;o.cost=cs;S.coins-=cs;updHUD();toast('Research started: '+realDays50(RB,r,c)+' days')}return}
  return _d.apply(this,arguments)}})();
 (function(){const _n=nodeClick;nodeClick=function(r,c){_n.apply(this,arguments);try{const b=RB,nm=RTREE[b].rows[r][c];if(nlocked(b,r,c)||nlv(b,r,c)>=5)return;const d=dur42(b,r,c),R=rate42(),cs=cost42(b,r,c),real=R.r>0?Math.ceil(d/R.r):0;
- const pt=document.querySelector('.mbody .pt');if(!pt)return;let h=pt.innerHTML;h=h.replace(/<b>Time:<\/b>[\s\S]*?(<br>|$)/,'<b>Time:</b> '+(real?daysTxt42(real)+(daysTxt42(real)!==real+' days'?' ('+real+' days)':'')+' at your current speed':'needs a Research Lab')+'.<br><b>Cost:</b> '+fmt(cs)+' coins.<br><b>Speed:</b> '+(R.r?'x'+(Math.round(R.r*100)/100)+' (labs x'+R.lab.toFixed(2)+', scientists x'+R.sci.toFixed(1)+', power x'+(+R.pw).toFixed(2)+', funding x'+R.fund.toFixed(1)+')':'0, build a lab')+'.<br>');pt.innerHTML=h;
+ const pt=document.querySelector('.mbody .pt');if(!pt)return;let h=pt.innerHTML;h=h.replace(/<b>Time:<\/b>[\s\S]*?(<br>|$)/,'<b>Time:</b> '+(real?daysTxt42(real)+(daysTxt42(real)!==real+' days'?' ('+real+' days)':'')+' at your current speed':'needs a Research Lab')+'.<br><b>Cost:</b> '+fmt(cs)+' coins.<br><b>Speed:</b> '+(R.r?'x'+(Math.round(R.r*100)/100)+' (labs x'+R.lab.toFixed(2)+', scientists x'+R.sci.toFixed(1)+', power x'+R.pw+', funding x'+R.fund.toFixed(1)+')':'0, build a lab')+'.<br>');pt.innerHTML=h;
  document.querySelectorAll('.mfoot .btn.green .sub').forEach(e=>{e.innerHTML=ic('clock',14)+(real?daysTxt42(real):'no lab')})}catch(e){console.log('d42',e)}}})();
 (function(){const _t=tickDay;tickDay=function(){const a=S.rcur,b=S.rcur2;S.rcur=null;S.rcur2=null;let e;try{_t.apply(this,arguments)}catch(x){e=x}
  if(S.over||!MY){S.rcur=S.rcur||a;S.rcur2=S.rcur2||b;if(e)throw e;return}
@@ -5005,7 +5005,7 @@ function decide44(i){const A=A44(),c=CD[i],p=pers44(i),k=PERS44[p.k][0],w=W(),T=
  const nm=n=>n===MY?'you':CD[n].name,N=c.name;
  if(o.k==='arm'){const s=Math.min(p.budget,c.coins);c.coins-=s;c.army=Math.round(c.army+Math.min(c.army*.04,s/120)+s/400);const why=th.from?'tension with '+(th.from===MY?'you':CD[th.from].name):'its goal: '+p.goal.toLowerCase();plog44(i,'Raised defense spending because of '+why+'.');if(T[i]!=='Small state'&&th.v>.7)news44(N+' raises defense spending because of '+why+'.')}
  else if(o.k==='ally'){if(sign44(i,o.j,'alliance',300+Math.floor(Math.random()*200),N+' sought protection.')){plog44(i,'Allied with '+CD[o.j].name+' for protection'+(th.from?' against '+nm(th.from):'')+'.');news44(N+' and '+CD[o.j].name+' formed a defensive alliance'+(th.from?' because of '+nm(th.from)==='you'?' because of tension with you':' because of tension with '+nm(th.from):'')+'.')}}
- else if(o.k==='trade'){w.r.push({a:o.j,b:i,res:o.r,kind:'trade',since:S.day,until:S.day+150+Math.floor(Math.random()*100),why:N+' lacks '+RNAME[o.r]+'.'});plog44(i,'Signed a trade deal with '+CD[o.j].name+' for '+RNAME[o.r]+' (a shortage).');news44(N+' buys '+RNAME[o.r]+' from '+CD[o.j].name+' to cover a shortage.')}
+ else if(o.k==='trade'){w.r.push({a:i,b:o.j,res:o.r,kind:'trade',since:S.day,until:S.day+150+Math.floor(Math.random()*100),why:N+' lacks '+RNAME[o.r]+'.'});plog44(i,'Signed a trade deal with '+CD[o.j].name+' for '+RNAME[o.r]+' (a shortage).');news44(N+' buys '+RNAME[o.r]+' from '+CD[o.j].name+' to cover a shortage.')}
  else if(o.k==='grow'){const s=p.budget*.6;c.coins-=s;c.pop=Math.round(c.pop*1.0015);plog44(i,'Invested its surplus in growth.')}
  else if(o.k==='pact'){if(sign44(i,o.j,'pact',200)){plog44(i,'Signed a non-aggression pact with '+CD[o.j].name+'.');if(T[i]!=='Small state')news44(N+' signed a non-aggression pact with '+CD[o.j].name+'.')}}
  else if(o.k==='research'){if(sign44(i,o.j,'research',240)){c.army=Math.round(c.army*1.002);plog44(i,'Signed a research contract with '+CD[o.j].name+'.')}}
@@ -5090,11 +5090,6 @@ function war44tick(){const w=w47(),d=S.day,A=A44();
    if(go){if(mine){newWar47(u.a,'def','Ultimatum refused');inbox10({cat:'military',title:a.name+' declares war on you',from:'Foreign office',iso:u.a,body:'<p class="pt" style="font-size:12px">The warnings were ignored. Their army is moving. Open the War room.</p>'})}else{const W_=W();if(wrel(W_,u.a,u.b,'war')<0&&W_.r.filter(x=>x.kind==='war').length<3){if(has44(u.a,u.b,'pact')){break44(u.a,u.b,'pact');wnews(a.name+' broke its pact with '+tgt.name+'.')}W_.r.push({a:u.a,b:u.b,kind:'war',since:d,left:20+Math.floor(Math.random()*20),why:'Ultimatum refused.'});wnews(a.name+' declared war on '+tgt.name+' after an ultimatum.');
      [...allies44(u.b),].forEach(g=>{if(g!==u.a&&CD[g]&&!S.cap[g]&&g!==MY&&wrel(W_,g,u.a,'war')<0&&Math.random()<.6&&W_.r.filter(x=>x.kind==='war').length<4){W_.r.push({a:g,b:u.a,kind:'war',since:d,left:20+Math.floor(Math.random()*20),why:'Defends an ally.'});wnews(CD[g].name+' steps in to defend '+tgt.name+'.')}})}}}
    else{if(mine)inbox10({cat:'military',title:a.name+' backed down',from:'Intelligence',iso:u.a,body:'<p class="pt" style="font-size:12px">They did not think the attack was worth it. Keep your guard up.</p>'});else wnews(a.name+' backed down from '+tgt.name+'.')}}})}
-/* declare war from the dossier tile or the war room: same reputation confirm before the unit screen */
-(function(){const _oa=openAttack;openAttack=function(iso){try{const c=CD[iso];if(S._atpass47){S._atpass47=0;return _oa.apply(this,arguments)}S.cbok47=0;
- if(c&&!cb47(iso)){if(NUCL44(iso)){infoModal('Too dangerous','<p class="pt" style="font-size:12px">'+c.name+' has nuclear weapons. Attacking without a reason would risk a nuclear answer. Build a reason first or choose another target.</p>','man');return}
-  fmodal(mdl('<div class="bn"><span>Declare war on '+c.name+'?</span></div><div class="ibody" style="flex-direction:column;overflow:auto"><div class="itext" style="max-height:none"><p class="pt" style="font-size:12px">You have no reason for war against <b>'+c.name+'</b>. If you attack anyway:</p><ul style="font-size:12px;margin:0 0 4px 16px;padding:0"><li>Your reputation drops by 20</li><li>Relations fall by 6 with every country</li><li>Rivals put sanctions on you</li><li>The UN condemns you</li><li>A coalition may form against you</li></ul></div></div><div class="mfoot"><div class="btn green" onclick="closeModal()">Cancel</div><div class="btn gold" onclick="closeModal();S._atpass47=1;S.cbok47=1;openAttack(\''+iso+'\')">Declare war anyway</div></div>','min(420px,calc(100% - 16px))'));return}}catch(e){}
- return _oa.apply(this,arguments)}})();
 /* ---- war room ---- */
 function openWar47(){const w=w47();const bar=(v,col)=>'<div style="height:8px;border-radius:4px;background:rgba(0,0,0,.18);overflow:hidden;margin:2px 0 3px"><div style="height:100%;width:'+Math.round(Math.max(0,Math.min(100,v)))+'%;background:'+col+'"></div></div>';
  let h='<div class="bn"><span>War room</span></div><div class="ibody" style="flex-direction:column;overflow:auto;max-height:calc(100% - 90px)"><div class="itext" style="max-height:none;overflow:visible"><div style="display:flex;gap:12px;font-size:12px;flex-wrap:wrap"><span>Reputation <b>'+Math.round(w.rep)+'</b></span><span>War exhaustion <b>'+Math.round(w.exh)+'%</b></span><span>Army loyalty <b>'+Math.round(w.loy)+'%</b></span></div>'+bar(w.exh,'#b3261e');
@@ -5416,7 +5411,7 @@ svLoad=async function(){let best=null,lab='';
   if(best)best.__slot50=lab;return best};
 function metaK50(keys){try{return JSON.parse(ls50(keys[1])||'null')}catch(e){return null}}
 function meta50(slot){const keys=keys50(slot);return keys?metaK50(keys):null}
-function when50(m){if(!m)return 'empty';const d=new Date(m.at);let dt=m.date;try{dt=dd10(m.day)}catch(e){}return 'Day '+m.day+(dt?' ('+dt+')':'')+', saved '+d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+' '+d.getFullYear()+', '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function when50(m){if(!m)return 'empty';const d=new Date(m.at);return 'Day '+m.day+(m.date?' ('+m.date+')':'')+', saved '+d.toLocaleDateString(undefined,{day:'numeric',month:'short'})+' '+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
 window.svSaveSlot=function(n){const m=meta50(n);
   if(m&&m.my!==MY){infoModal('Overwrite slot '+n+'?','<p class="pt">Slot '+n+' holds '+esc50(m.name||m.my)+', day '+m.day+'. Overwrite it with '+esc50(CD[MY].name)+', day '+S.day+'?</p>','man',['Overwrite','svSaveSlot2('+n+')']);return}
   svSaveSlot2(n)};
@@ -5428,7 +5423,7 @@ async function doLoadK50(keys){try{const d=await loadK50(keys);if(!d){toast('Tha
 window.doLoad50=function(n){doLoadK50(mkeys50(n))};
 window.doLoadA50=function(iso){doLoadK50(akeys50(iso))};
 function openLoad50(mode){mode=mode||'load';
-  const row=(title,m,saveN,loadFn)=>{return '<div style="margin:6px 0;padding:6px 8px;border:1px solid #b8912f;border-radius:8px;background:#fff8e0"><b>'+title+'</b><div style="font-size:12px;color:#5a4a30">'+when50(m)+(m?', '+esc50(m.name||m.my)+', treasury '+fmt(m.coins)+' '+ic('coin',14):'')+'</div>'+(saveN?'<div class="btn green" style="margin-top:4px" onclick="svSaveSlot('+saveN+')">Save here</div>':'')+(m&&loadFn?'<div class="btn green" style="margin-top:4px" onclick="'+loadFn+'">Load this</div>':'')+'</div>'};
+  const row=(title,m,saveN,loadFn)=>{return '<div style="margin:6px 0;padding:6px 8px;border:1px solid #b8912f;border-radius:8px;background:#fff8e0"><b>'+title+'</b><div style="font-size:12px;color:#5a4a30">'+when50(m)+(m?', '+esc50(m.name||m.my)+', treasury '+fmt(m.coins)+' '+ic('coin',14):'')+'</div>'+(saveN?'<div class="btn green" style="margin-top:4px" onclick="svSaveSlot('+saveN+')">Save here</div>':'')+(m&&loadFn?'<div class="btn" style="margin-top:4px" onclick="'+loadFn+'">Load this</div>':'')+'</div>'};
   let h='<div id="sv50">';
   for(const n of [1,2,3])h+=row('Slot '+n,meta50(n),mode==='save'?n:0,'doLoad50('+n+')');
   let autos=[];for(const keys of autoKeysAll50()){const m=metaK50(keys);if(m)autos.push(m)}
@@ -5446,22 +5441,14 @@ setInterval(()=>{try{if(ISTEST&&!/svt/.test(location.hash))return;if(!S||S.pick|
   try{if(d&&d.S&&CD[d.my]&&!d.S.savedBy50){const keep=MY;MY=d.my;const fresh=newState();MY=keep;
     const fill=(a,b,dep)=>{for(const k in b){if(a[k]===undefined){a[k]=JSON.parse(JSON.stringify(b[k]))}else if(dep<2&&a[k]&&b[k]&&typeof a[k]==='object'&&typeof b[k]==='object'&&!Array.isArray(a[k])&&!Array.isArray(b[k]))fill(a[k],b[k],dep+1);else if(typeof a[k]==='number'&&!isFinite(a[k])&&typeof b[k]==='number')a[k]=b[k]}};
     fill(d.S,fresh,0)}}catch(e){window.ERRMIG=''+e}
-  const r=_r.apply(this,arguments);try{S.savedBy50=2;S.rs50=0;setSpeed(0);updHUD()}catch(e){}return r}})();
-/* auto-pause while any dialog or full panel is open; resume the saved speed when all are closed */
+  const r=_r.apply(this,arguments);try{S.savedBy50=2;updHUD()}catch(e){}return r}})();
+/* auto-pause on dialogs, with resume and speed chip */
 (function(){
+const _i=infoModal,_c=closeModal;
 function chip(){let e=document.getElementById('pz50');if(!e){e=document.createElement('div');e.id='pz50';e.style.cssText='position:fixed;left:50%;top:44px;transform:translateX(-50%);z-index:9998;background:#10202ccc;color:#f2c14e;border:1px solid #f2c14e;border-radius:12px;padding:3px 10px;font:600 11px system-ui;pointer-events:none;display:none';document.body.appendChild(e)}
- const on=S&&S.rs50&&!titleUp();e.textContent=on?'Paused while open':'';e.style.display=on?'block':'none'}
-function titleUp(){try{const vis=e=>{if(!e)return false;const c=getComputedStyle(e),r=e.getBoundingClientRect();return c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>.05&&r.width>200&&r.height>150&&!e.classList.contains('gone')};return vis(document.getElementById('start'))||vis(document.getElementById('menu60'))||vis(document.getElementById('intro60'))}catch(e){return false}}
-function overlayOpen(){try{
-  if(titleUp())return false;
-  if(document.querySelector('.dlg,.mdl'))return true;
-  if(window.F1&&F1.style.display!=='none'&&F1.innerHTML)return true;
-  return false}catch(e){return false}}
-setInterval(()=>{try{
-  if(!S||S.pick||!S.missions||S.over||titleUp()){if(S&&S.rs50&&titleUp()){const s=S.rs50;S.rs50=0;setSpeed(s)}chip();return}
-  if(overlayOpen()){if(S.speed>0&&!S.rs50&&!window.__noap){S.rs50=S.speed;setSpeed(0)}}
-  else if(S.rs50){const s=S.rs50;S.rs50=0;setSpeed(s)}
-  chip()}catch(e){}},250);
+ const paused=S&&S.speed===0&&S.day>0;e.textContent=S&&S.rs50?'Paused while open':'';e.style.display=S&&S.rs50?'block':'none'}
+infoModal=function(){const r=_i.apply(this,arguments);try{if(S.speed>0&&!window.__noap){S.rs50=S.speed;setSpeed(0)}chip()}catch(e){}return r};
+closeModal=function(){const r=_c.apply(this,arguments);try{setTimeout(()=>{if(!document.querySelector('.dlg,.mdl')&&S.rs50){const s=S.rs50;S.rs50=0;setSpeed(s)}chip()},60)}catch(e){}return r};
 })();
 /* keep scroll position when an open panel is re-rendered by a game tick */
 (function(){
@@ -5534,6 +5521,8 @@ window.realLeft50=function(x){try{const R=rate42();return R.r>0?Math.max(0,Math.
 
 
 
+/* watchdog: when no dialog is open, resume the speed we paused and hide the chip, however the dialog was closed */
+setInterval(()=>{try{if(S&&S.rs50&&!document.querySelector('.dlg')){const s=S.rs50;S.rs50=0;setSpeed(s)}const e=document.getElementById('pz50');if(e&&!(S&&S.rs50)&&e.style.display!=='none')e.style.display='none'}catch(x){}},300);
 
 
 
@@ -5644,7 +5633,7 @@ function svTest(){const out={err:[]};window.addEventListener('error',e=>out.err.
   const d=JSON.parse(await svDec(enc));svRestore(d);out.afterRestore={day:S.day,my:MY,pause:S.speed};
   seed(99);run(120);const B=JSON.stringify(svSnap());const mB={day:S.day,coins:Math.round(S.coins),pop:Math.round(S.pop),army:Math.round(armyPower()),appr:Math.round(S.appr)};
   out.same=A===B;out.mA=mA;out.mB=mB;
-  if(A!==B){const a=JSON.parse(A),b=JSON.parse(B);const diffs=[];(function df(x,y,p){if(diffs.length>12)return;if(typeof x!==typeof y||x===null||typeof x!=='object'){if(x!==y)diffs.push(p+': '+String(JSON.stringify(x)).slice(0,40)+' vs '+String(JSON.stringify(y)).slice(0,40));return}for(const k of new Set([...Object.keys(x),...Object.keys(y)]))df(x[k],y[k],p+'.'+k)})(a,b,'');out.diffs=diffs}
+  if(A!==B){const a=JSON.parse(A),b=JSON.parse(B);const diffs=[];(function df(x,y,p){if(diffs.length>12)return;if(typeof x!==typeof y||x===null||typeof x!=='object'){if(x!==y)diffs.push(p+': '+JSON.stringify(x).slice(0,40)+' vs '+JSON.stringify(y).slice(0,40));return}for(const k of new Set([...Object.keys(x),...Object.keys(y)]))df(x[k],y[k],p+'.'+k)})(a,b,'');out.diffs=diffs}
   // UI checks after restore
   NTABS.forEach(t=>{try{openNation(t[0]);closeModal()}catch(e){out.err.push('tab '+t[0]+' '+e.message)}});openQuests();openGov();econModal();closeModal();
  }catch(e){out.err.push(String(e&&e.stack||e).slice(0,300))}
@@ -5777,6 +5766,45 @@ window.addEventListener('load',function(){
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
 <!--L4-BEGIN--><script>/* lane4/art4.js  (Lane 4: art and sound). One self-contained file, injected after the normal build by inject.py.
    Adds: event picture variety, minister portraits, building category pictures, big full-screen moments,
    a newspaper front page, layered synthesized sound (calm and tense music, new effects), and a haptics switch.
@@ -6283,8 +6311,4 @@ G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0
 
 </script><!--L4-END-->
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
-
-
-
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
 </body></html>
