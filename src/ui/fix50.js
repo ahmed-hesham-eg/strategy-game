@@ -373,6 +373,15 @@ for(const p of pts){const els=document.elementsFromPoint(p[0],p[1]);if(els[0]&&e
 if(typeof openWar18==='function'){const _o=openWar18;openWar18=function(){_o.apply(this,arguments);try{const L=S.lastWarEnd;if(!L)return;const el=[...document.querySelectorAll('.sub')].find(x=>x.textContent==='Last battle');if(el)el.insertAdjacentHTML('beforebegin','<div class="sub">Last war</div><div class="rfl"><span style="flex:1">'+CD[L.iso].name+' (day '+L.d+')</span><b style="color:#2a2418;text-align:right">'+String(L.how).replace(/^./,function(c){return c.toUpperCase()})+'</b></div>')}catch(e){}}}}catch(e){}})();
 /* fix50: long names in the trade dropdowns wrap instead of clipping */
 (function(){const s=document.createElement('style');s.textContent='.mdl .sel{height:auto!important;min-height:30px;padding-top:3px!important;padding-bottom:3px!important;line-height:1.15!important;overflow:visible!important}';document.head.appendChild(s)})();
+/* embassy/treaty completion mail + Arabic "5 d." bidi (lane1) */
+(function(){try{
+const st=document.createElement('style');st.textContent='.btn .sub,.btn.two .sub{direction:ltr;unicode-bidi:isolate}';document.head.appendChild(st);
+const _f=finish;finish=function(it){const a=it&&it.t==='act'&&!it.off&&['embassy','pact','alliance','trade','research'].includes(it.k);let had=0,rf=0;
+ if(a){const A=ACTS.find(x=>x.k===it.k);had=A&&A.flag?!!fl(it.iso)[A.flag]:0;rf=S.refus||0}
+ const r=_f.apply(this,arguments);
+ try{if(a&&(S.refus||0)>rf){const A=ACTS.find(x=>x.k===it.k),c=CD[it.iso];const ref=true;const ok=!ref&&(!A.flag||fl(it.iso)[A.flag]);
+  inbox10({cat:'diplomacy',title:ref?(c.name+' refused: '+A.n):(A.n+' done: '+c.name),from:'Foreign office',iso:it.iso,body:'<p class="pt" style="font-size:12px">'+(ref?(c.name+' refused your '+A.n+'. '+(typeof refuseWhy==='function'?refuseWhy(it.k,it.iso):'')):(A.n+' with '+c.name+' is complete.'))+'</p>'})}}catch(e){console.log('mail51',e)}
+ return r}}catch(e){console.log('blk51',e)}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
 window.BUILD50=window.BUILD50||'dev';
 (function(){
