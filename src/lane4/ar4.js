@@ -65,6 +65,19 @@ function l4name(full){
  for(var i=0;i<ws.length;i++)if(!L4WORDS[ws[i]])return null;
  return ws.map(l4trw).join(' ')}
 var RULES=[
+ [/^Open Build, Food: build ([\d٠-٩]+) Farms\.$/,function(m){return 'افتح البناء، الغذاء: ابنِ '+m[1]+' مزارع.'}],
+ [/^You were away for\s*$/,function(){return 'غبت لمدة '}],
+ [/^(\d+) (minute|minutes|hour|hours|day|days)$/,function(m){var u={minute:'دقيقة',minutes:'دقيقة',hour:'ساعة',hours:'ساعة',day:'يوم',days:'يوماً'}[m[2]];return m[1]+' '+u}],
+ [/^\. Your country waited for you, on day (\d+)\.$/,function(m){return '. بلدك كان بانتظارك، في اليوم '+m[1]+'.'}],
+ [/^Battle lost at (.+)$/,function(m){return 'خسارة معركة في '+nameAr(m[1])}],
+ [/^Battle won at (.+)$/,function(m){return 'فوز في معركة في '+nameAr(m[1])}],
+ [/^Message from (.+)$/,function(m){return 'رسالة من '+nameAr(m[1])}],
+ [/^Open the inbox$/,function(){return 'افتح البريد'}],
+ [/^Start a research$/,function(){return 'ابدأ بحثاً'}],
+ [/^Your lab is idle$/,function(){return 'مختبرك متوقف'}],
+ [/^Nothing is being built$/,function(){return 'لا يُبنى شيء حالياً'}],
+ [/^(\d+) unread messages?$/,function(m){return m[1]+' رسائل غير مقروءة'}],
+ [/^Open Build, Power: build ([\d٠-٩]+) Thermal Power Plants\.$/,function(m){return 'افتح البناء، الطاقة: ابنِ '+m[1]+' محطات طاقة حرارية.'}],
  [/^(.+), day ([\d٠-٩]+)( \(.+\))?$/,function(m){return nameAr(m[1])+'، اليوم '+m[2]+(m[3]||'')}],
  [/^(.+) \u00b7 (.+)$/,function(m){var a=tu(m[1])||nm(m[1]),b=tu(m[2]);return a?a+' \u00b7 '+(b||m[2]):null}],
  [/^Embassy: (\d+) days left$/,function(m){return '\u0627\u0644\u0633\u0641\u0627\u0631\u0629: \u2066'+m[1]+'\u2069 \u064a\u0648\u0645\u0627\u064b \u0645\u062a\u0628\u0642\u064a\u0629'}],
