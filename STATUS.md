@@ -177,3 +177,6 @@ Plain-English pass: 12 long lines shortened, no jargon words left in the game te
 
 ## 11:08 final-4-4
 4.4 smart AI
+
+## 11:13 final-4-7
+4.7 4.8 war system
