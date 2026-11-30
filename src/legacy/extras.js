@@ -19,7 +19,7 @@ function openNation(tab){tab=tab||S.ntab||'bud';S.ntab=tab;const X=ex(),U=UNIT()
   const pd=perDay(),inc=pd.coins;
   if(tab==='bud'){const mc=S.mu*Object.values(S.min).reduce((a,b)=>a+b,0),ip=Math.round(X.debt*.0004*(1+X.rate/10));
     h+=nrow('Net income per day',(inc>=0?'+':'')+fmt(inc),inc<0?'#c0392b':'#2e7d32')+nrow('Tax rate '+S.taxr+'%','<span>'+nbtn('-','taxSet(-2);openNation()')+' '+nbtn('+','taxSet(2);openNation()')+'</span>')+nrow('Ministries cost per day',fmt(mc))+nrow('Debt',fmt(X.debt),X.debt>S.taxes*400?'#c0392b':'')+nrow('Interest per day',fmt(ip))
-    +nrow('Borrow '+fmt(U*3)+' coins',nbtn('Borrow','borrow('+U*3+')','gold'))+nrow('Repay '+fmt(U*3),nbtn('Repay','repay('+U*3+')'))
+    +nrow('Borrow '+fmt(U*3)+' coins',nbtn('Borrow','borrow('+U*3+')','gold'))+nrow('Repay '+fmt(U*3),nbtn('Repay','repay('+U*3+')'))+nrow('Trade / Market',nbtn('Open','openTrade()','gold'))
     +'<p class="pt">High taxes bring money but cut approval. Debt costs interest every day and drags approval when it grows beyond 400 days of tax income.</p>'}
   if(tab==='bank'){h+=nrow('Inflation',X.infl.toFixed(1)+'%',X.infl>6?'#c0392b':'#2e7d32')+nrow('Price level (trade costs)','x'+X.pidx.toFixed(2))+nrow('Policy interest rate',X.rate.toFixed(1)+'%<span> '+nbtn('-','setRate(-.5)')+' '+nbtn('+','setRate(.5)')+'</span>')
     +nrow('Print money (+'+fmt(U*4)+' coins, inflation +1.5)',nbtn('Print','printMoney('+U*4+')','gold'))

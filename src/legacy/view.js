@@ -40,6 +40,7 @@ function renderSheet(){
   const c=CD[SH.iso],r=Math.round(S.rel[SH.iso]),f=relFace(r),fg=fl(SH.iso);let b='';
   b+='<div class="bn">'+flag(SH.iso,22,15)+'<span>'+c.name+' · '+c.cap+'</span></div>';
   b+='<div class="stats">'+chip('coin',fmt(c.coins))+chip('arm',fmt(c.army))+chip('head',fmt(c.pop))+'<span class="rl">'+ic(f[0],18)+f[1]+' ('+r+')</span></div>';
+  b+='<div style="padding:6px 10px 0"><div class="btn gold" style="text-align:center" onclick="TR.iso=SH.iso;openTrade()">Trade with '+c.name+'</div></div>';
   b+='<div class="sbody">';
   if(SH.pg<=2){b+='<div class="agrid">';ACTS.filter(a=>a.pg===SH.pg).forEach(a=>{const dead=a.flag&&fg[a.flag];
     b+='<div class="acard'+(dead?' dead':'')+'" onclick="actClick(\''+a.k+'\')"><div class="th">'+actThumb(a.art,a.k)+'<i class="abadge">'+ic(AIC[a.k]||'info',15)+'</i></div><div class="cap">'+(dead?a.off:a.n)+'</div></div>'});b+='</div>'}
@@ -106,7 +107,7 @@ function pickCountry(title,cb,filter){window._pk=cb;const list=Object.values(CD)
   fmodal(mdl(h+'</div>','min(340px,calc(100% - 16px))'))}
 function openRes(full,sel){
   const row=r=>'<div class="row clk" '+(sel?'onclick="pickRes(\''+r[0]+'\')"':'')+'><span>'+r[1]+'</span><span class="rv">'+(full?fc(S.res[r[0]]):fmt(S.res[r[0]]))+ic(r[0],18)+'</span></div>';
-  let h='<div class="bn"><span>Resources</span></div><div class="sbody">'+RES.map(row).join('')+'<div class="sub">Equipment</div>'+EQP.map(row).join('')+'</div>';
+  let h='<div class="bn"><span>Resources</span></div><div class="sbody">'+RES.map(row).join('')+'<div class="sub">Equipment</div>'+EQP.map(row).join('')+'</div>'+(sel?'':'<div class="mfoot"><div class="btn gold" style="width:100%" onclick="closeModal();openTrade()">Trade / Market</div></div>');
   F2.innerHTML='<div class="ov dim" style="align-items:flex-start;padding-top:36px" onclick="if(event.target===this)closeModal()">'+mdl(h,'min(260px,calc(100% - 16px))')+'</div>';F2.style.display='block'}
 /* buildings */
 function setNavMain(i){setNav(null);const h=$('#nav').children[i];if(h){h.classList.add('on')}}
