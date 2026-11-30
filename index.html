@@ -5740,7 +5740,7 @@ const NUM=/(?:\d+(?:[,.]\d+)*|NaN)/g;
 window.NX51=function(t){const u=t.replace(/[\u2066-\u2069]/g,'').trim();const nums=u.match(NUM)||[];const k=u.replace(NUM,'#');let v=D[k];if(v===undefined)return null;let i=0;return v.replace(/#/g,function(){const n=nums[i++];return n===undefined?'':'\u2066'+n+'\u2069'})};
 }catch(e){console.log('nx51',e)}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130225040';
+window.BUILD50='20261130225938';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6058,6 +6058,8 @@ window.addEventListener('load',function(){
 
 
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
+
 
 
 
