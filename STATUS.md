@@ -114,3 +114,6 @@ Plain-English pass: 12 long lines shortened, no jargon words left in the game te
 
 ## 09:25 final-2-1
 2.1 map look done: vignette, pin shadows, names follow the shape, brass outline, icon-only switcher that closes on pick
+
+## 09:36 final-2-2
+2.2 bottom ribbon: six embossed brass buttons with emblems and a job progress bar

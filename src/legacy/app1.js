@@ -1,4 +1,4 @@
-const ISTEST=/^#(eco22|tiles22|arcov22|bld22|start22|res22|pins22|flow|sim|multi|audit|selftest|demo|starttest|day|t[0-9]|s[0-9]|st_|z_|ico22|unl22|menu22|icons|bsheet|dbg|svt|sc9)/.test(location.hash);
+const ISTEST=/^#(eco22|tiles22|arcov22|bld22|start22|res22|pins22|flow|sim|multi|audit|selftest|demo|starttest|day|t[0-9]|s[0-9]|st_|z_|ico22|unl22|menu22|bar22|icons|bsheet|dbg|svt|sc9)/.test(location.hash);
 /* ================= DATA ================= */
 const $=s=>document.querySelector(s);
 const SEA=[['MEDITERRANEAN',17,34.2],['ATLANTIC OCEAN',-38,30],['PACIFIC OCEAN',-150,25],['INDIAN OCEAN',78,-12],['ARABIAN SEA',65,16],['CARIBBEAN SEA',-76,15],['GULF OF MEXICO',-90,25],['NORTH SEA',3,56],['BLACK SEA',34,43],['RED SEA',38,21],['SOUTH CHINA SEA',113,13],['BAY OF BENGAL',89,14],['ARCTIC OCEAN',-30,78],['SEA OF JAPAN',134,40],['SOUTHERN OCEAN',20,-52],['TASMAN SEA',160,-38],['NORWEGIAN SEA',2,68],['HUDSON BAY',-85,60]];
