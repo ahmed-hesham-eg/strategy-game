@@ -5703,7 +5703,7 @@ m.addEventListener('click',function(e){try{if(Math.abs(e.clientX-dx)>6||Math.abs
 const pts=[];[8,14,20].forEach(function(r){for(let a=0;a<8;a++)pts.push([e.clientX+r*Math.cos(a*Math.PI/4),e.clientY+r*Math.sin(a*Math.PI/4)])});
 for(const p of pts){const els=document.elementsFromPoint(p[0],p[1]);if(els[0]&&els[0].id!=='map'&&!m.contains(els[0]))continue;const t=els.map(function(x){return x.closest&&x.closest('[data-i]')}).find(Boolean);if(t){e.stopImmediatePropagation();e.preventDefault();onCountry(t.dataset.i);return}}}catch(x){}},true)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130214530';
+window.BUILD50='20261130214534';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6021,6 +6021,11 @@ window.addEventListener('load',function(){
 
 
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
+
+
+
+
 
 
 
