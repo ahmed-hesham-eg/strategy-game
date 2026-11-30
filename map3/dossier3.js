@@ -53,18 +53,57 @@ function prod(){
      +'<div>Needed for: '+(needs.length?needs.map(function(b){return esc(b.n)}).join(', ')+(BLD.filter(function(b){return b.cost&&b.cost[id]}).length>4?'...':''):'<i>trade only</i>')+'</div>'
      +'<div style="opacity:.75">'+cover+'</div></div>'});
   return h}
+
+function dash(){snap();var pd=perDay(),h='';
+  function card(t,v,sub,col){return'<div style="flex:1;min-width:0;background:rgba(255,255,255,.55);border:1px solid #b8912f;border-radius:8px;padding:4px 6px"><div style="font-size:10px;opacity:.75">'+t+'</div><div style="font:800 15px system-ui;color:'+(col||'#2a1c05')+'">'+v+'</div><div style="font-size:10px;opacity:.75">'+sub+'</div></div>'}
+  var inc=pd.coins||0,mood=Math.round(S.appr||0);
+  h+='<div style="display:flex;gap:4px;margin-bottom:4px">'+card('Treasury',fmt(S.coins),(inc>=0?'+':'-')+fmt(Math.abs(Math.round(inc)))+' per day',inc>=0?'#2a8a3a':'#b3261e')
+    +card('People',fmt(Math.round(S.pop)),'rank '+rank('pop'))+card('Army',fmt(Math.round(CD[MY].army||0)),'rank '+rank('army'))+card('Mood',mood+'%',mood>=70?'calm':mood>=45?'uneasy':'unrest',mood>=45?'#2a8a3a':'#b3261e')+'</div>';
+  h+=head('Resources (stock, bar = days of cover up to 60)');
+  RES.forEach(function(rr){var id=rr[0],net=pd[id]||0,st=(S.res&&S.res[id])||0,days=net<0?Math.min(60,st/-net):60,col=net>=0?'#2a8a3a':(days<10?'#b3261e':'#c98a1a');
+    h+='<div style="display:flex;align-items:center;gap:6px;font-size:11px;margin:2px 0"><span style="width:84px">'+rr[1]+'</span><div style="flex:1;height:8px;border-radius:4px;background:rgba(0,0,0,.15);overflow:hidden"><div style="height:100%;width:'+Math.round(days/60*100)+'%;background:'+col+'"></div></div><span style="width:92px;text-align:right">'+fmt(Math.round(st))+' <span style="color:'+col+'">'+(net>=0?'+':'-')+fmt(Math.abs(Math.round(net)))+'</span></span></div>'});
+  try{var top=Object.keys(CD).filter(function(i){return i!==MY&&!S.cap[i]}).sort(function(a,b){return(CD[b].army||0)-(CD[a].army||0)}).slice(0,5);
+   h+=head('Strongest armies abroad');top.forEach(function(i){var r=Math.round(S.rel[i]!==undefined?S.rel[i]:50);h+=row(esc(CD[i].name)+' <span style="opacity:.7">(relations '+r+')</span>',fmt(Math.round(CD[i].army||0)))})}catch(e){}
+  return h}
 function patch(tab){
   var md=document.querySelector('.mdl');if(!md)return;
   var left=md.querySelector('div[style*="width:128px"]'),right=md.querySelector('div[style*="max-height:178px"]');if(!left||!right)return;
   right.style.maxHeight='200px';left.style.maxHeight='200px';left.style.overflowY='auto';left.querySelectorAll('.btn').forEach(function(b){b.style.height='22px';b.style.lineHeight='22px'});
-  var add=[['charts','Charts'],['prod','Production chain']];
+  var add=[['dash','Dashboard'],['charts','Charts'],['prod','Production chain']];
   add.forEach(function(a){var b=document.createElement('div');b.className='btn '+(tab===a[0]?'green':'teal');b.style.cssText='font-size:12px;height:22px;line-height:22px;padding:0 6px;white-space:nowrap';b.textContent=a[1];b.onclick=function(){openCountry34(a[0])};left.appendChild(b)});
-  if(tab==='charts'||tab==='prod'){left.querySelectorAll('.btn.green').forEach(function(b){if(b.textContent!=='Charts'&&b.textContent!=='Production chain')b.className='btn teal'});right.innerHTML=tab==='charts'?charts():prod()}
+  if(tab==='charts'||tab==='prod'||tab==='dash'){left.querySelectorAll('.btn.green').forEach(function(b){if(b.textContent!=='Charts'&&b.textContent!=='Production chain'&&b.textContent!=='Dashboard')b.className='btn teal'});right.innerHTML=tab==='charts'?charts():tab==='dash'?dash():prod()}
   else if(tab==='id'||tab==null)right.insertAdjacentHTML('beforeend',overview())}
-function boot(){try{
+
+/* ---- foreign country dossier ---- */
+function frank(iso,key){var l=Object.keys(CD).filter(function(i){return !S.cap[i]||i===iso});l.sort(function(a,b){return (CD[b][key]||0)-(CD[a][key]||0)});return l.indexOf(iso)+1+' of '+l.length}
+function foreign(iso){
+  var c=CD[iso];if(!c)return;var r=Math.round(S.rel[iso]!==undefined?S.rel[iso]:50),h='';
+  var me=0;try{me=armyPower()}catch(e){}var pc=me?Math.round(100*me/(me+(c.army||1))):50;
+  var ally=false,war=false,theirAl=[],trade=[];
+  try{ally=allies11(MY).has(iso)}catch(e){}
+  try{war=!!((S.w47&&S.w47.wars||[]).some(function(x){return x.e===iso}))}catch(e){}
+  try{theirAl=Array.from(allies11(iso)).filter(function(i){return i!==iso&&CD[i]}).slice(0,6)}catch(e){}
+  try{(W().r||[]).forEach(function(x){if(x.kind==='trade'||x.res){if(x.a===iso&&x.b===MY||x.b===iso&&x.a===MY)trade.push(x)}})}catch(e){}
+  var chip=function(t,v){return'<div style="flex:1;min-width:0;background:rgba(255,255,255,.6);border:1px solid #b8912f;border-radius:8px;padding:2px 6px"><div style="font-size:11px;opacity:.8">'+t+'</div><div style="font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+v+'</div></div>'};
+  h+='<div class="bn"><span>'+esc(c.name)+' dossier</span></div><div style="padding:4px 8px 0"><div style="display:flex;gap:6px;align-items:center;margin-bottom:4px"><div style="width:34px;height:23px;flex:none">'+flag(iso,34,23)+'</div><b style="font-size:14px">'+esc(c.name)+'</b><span style="font-size:12px;opacity:.8">capital '+esc(c.cap||'-')+'</span></div>'
+   +'<div style="display:flex;gap:4px">'+chip('People',fmt(Math.round(c.pop||0)))+chip('Army',fmt(Math.round(c.army||0)))+chip('Treasury',fmt(Math.round(c.coins||0)))+chip('Relations',r+' / 100')+chip('Religion',esc(c.rel))+chip('Ideology',esc(c.ide))+'</div></div>'
+   +'<div style="padding:6px 10px;max-height:215px;overflow:auto">'
+   +head('Standing')+row('Population rank',frank(iso,'pop'))+row('Army rank',frank(iso,'army'))+row('Votes in the UN',c.votes!=null?c.votes:'-')
+   +row('Area',(typeof area34==='function'?area34(iso).toLocaleString('en-US')+' km&sup2;':'-'))
+   +head('Towards you')+row('Status',war?'<span style="color:#b3261e">At war</span>':ally?'<span style="color:#2a8a3a">Allied</span>':(S.cap[iso]?'Captured':'Neutral'))
+   +row('Balance of forces',pc+'% you')+'<div style="height:8px;border-radius:4px;background:#d04a4a;overflow:hidden;margin:2px 0 4px"><div style="height:100%;width:'+pc+'%;background:#3fb04a"></div></div>'
+   +row('Trade routes with you',trade.length)
+   +head('Their world')+row('Allies',theirAl.length?theirAl.map(function(i){return esc(CD[i].name)}).join(', '):'none known')
+   +row('Resource deposits',(c.dep&&c.dep.length)?c.dep.join(', '):'none')
+   +'</div><div class="mfoot"><div class="btn gold" onclick="openSheet(\''+iso+'\',0)">Actions</div><div class="btn green" onclick="closeModal()">Close</div></div>';
+  fmodal(mdl(h,'min(560px,calc(100% - 16px))'))}
+window.openForeign3=foreign;
+function hookSheet(){if(typeof renderSheet==='function'&&!renderSheet.d3){var _r=renderSheet;renderSheet=function(){var r=_r.apply(this,arguments);try{
+  var iso=SH.iso;if(iso&&iso!==MY){var st=document.querySelector('.stats');if(st&&!st.querySelector('.d3btn')){var b=document.createElement('span');b.className='btn teal sm d3btn';b.style.cssText='margin-left:6px;cursor:pointer';b.textContent='Dossier';b.onclick=function(e){e.stopPropagation();foreign(iso)};st.appendChild(b)}}}catch(e){window.ERR3d=''+e}return r};renderSheet.d3=1}}
+function boot(){try{hookSheet();
   if(typeof openCountry34!=='function'||openCountry34.d3){hookTick();return}
   var _o=openCountry34;
-  openCountry34=function(tab){var t=tab||'id';_o((t==='charts'||t==='prod')?'id':t);try{patch(t)}catch(e){window.ERR3d=''+e}};
+  openCountry34=function(tab){var t=tab||'id';_o((t==='charts'||t==='prod'||t==='dash')?'id':t);try{patch(t)}catch(e){window.ERR3d=''+e}};
   openCountry34.d3=1;window.openCountry34=openCountry34;hookTick()}catch(e){window.ERR3d=''+e}}
 setInterval(boot,1000);boot();
 window.dossier3=function(){return{hist:H.length,err:window.ERR3d||null}};
