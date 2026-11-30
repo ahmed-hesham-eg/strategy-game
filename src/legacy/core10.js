@@ -56,7 +56,7 @@ function pickEvent10(){const c=ctx10();if(!c)return null;const last=S.last10||(S
 function card10(it){const ev=EVENTS.find(e=>e.id===it.id);if(!ev)return null;const tk=it.tk||{};
  return{ev,tk,title:tok10(ev.title,tk),text:tok10(ev.text,tk),cat:ev.cat}}
 function amt10(f){return Math.max(CFG10.minCost,Math.round(Math.abs(f)*S.coins/100)*100)}
-function pv10(o,tk){const P=[],g=(t,c)=>P.push('<span style="color:'+c+'">'+t+'</span>'),G='#17701f',R='#a81818',A='#7a4e00';
+function pv10(o,tk){const P=[],g=(t,c)=>P.push('<span style="color:'+c+';display:inline-block;unicode-bidi:isolate">'+(/^[+-][0-9]/.test(t)?'<bdi dir="ltr">'+t+'</bdi>':t)+'</span>'),G='#17701f',R='#a81818',A='#7a4e00';
  if(o.cost&&o.cost.coins)g('Cost '+fmt(amt10(o.cost.coins)),R);const f=o.fx||{};
  if(f.coins)g((f.coins>0?'+':'-')+fmt(amt10(f.coins)),f.coins>0?G:R);
  if(f.prestige)g('Prestige +'+f.prestige,G);
