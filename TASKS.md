@@ -183,3 +183,6 @@ Status values: TODO / DONE. DONE needs: implemented + tested in running game + o
 - DONE: Sanctions newspaper headline and overwrite-save title, body, and action now Arabic. Running-game test `tests/sanbuild51.py` creates a real local occupied slot (Kazakhstan day 7), then previews replacement (Mauritania day 147). Pixel proof inspected: sanctions-paper-ar.png and overwrite-ar.png. No overwrite committed.
 - DONE: Power Build locked research names visually verified Arabic for hydroelectric and nuclear plants. Pixel proof inspected: build-research-ar.png.
 - Save mode deliberately retains Load this on occupied rows: openLoad50 uses one shared row function with independent save and load controls. No behavior change.
+
+## Lane 1 war legend Arabic repeat
+- DONE: Their army vs yours prefix now remains Arabic even when legacy translation changes vs first. Running-game reproduction confirmed mixed prefix before fix, fully Arabic after fix. 844x390 screenshot legend-844-ar.png inspected at pixel level. Test: tests/legend51.py.
