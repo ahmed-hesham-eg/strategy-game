@@ -114,7 +114,7 @@ const _profile60=profile;profile=function(iso){const p=_profile60(iso),c=CD[iso]
     const ph={Elite:'an elite army',Strong:'a strong army',Average:'a modest army',Weak:'a small army',Token:'a token army'}[aw];
     if(ph)p.text=p.text.replace(/a (?:large|small|modest) army(?: for its size)?/,ph)}
   return p};
-function portrait(iso){const L=LEAD26.leader(iso);return{L,n:(L.h%8)+1}}window.portrait60=portrait;
+function portrait(iso){const L=LEAD26.leader(iso);const P=L.g==='f'?[2,4,7]:[1,3,5,6,8];return{L,n:P[(L.h>>>4)%P.length]}}window.portrait60=portrait;
 function dossier(i){const c=CD[i];if(!c)return;lists();const p=profile(i),t=p.t,df=difficulty(c,t),{L,n}=portrait(i);
   const econ=word(C.econ,c.pop),arm=word(C.army,pct(RAT,c.army/Math.max(1,c.pop)));
   const stars=[0,1,2,3].map(k=>'<u class="'+(k<=df.lv?'on':'')+'"></u>').join('');

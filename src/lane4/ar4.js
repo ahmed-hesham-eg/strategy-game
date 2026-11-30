@@ -44,6 +44,13 @@ var EXTRA={'rare earths':'المعادن النادرة','neighbours':'الجي�
 function nm(x){var l=String(x).toLowerCase();return EXTRA[l]||(G.AR4&&AR4.s&&AR4.s[x])||nameAr(x)}
 function sg(x){return '\u2066'+x.replace('-','\u2212')+'\u2069'}
 var RULES=[
+ [/^"(.+)"$/,function(m){var q=tu(m[1]);return q?'«'+q+'»':null}],
+ [/^\s*· (.+)$/,function(m){var q=tu(m[1]);return q?'· '+q:null}],
+ [/^(President|Prime Minister|Chancellor|Premier|Sovereign) (.+)$/,function(m){var q=tu(m[1]);return q?q+' '+m[2]:null}],
+ [/^Welcome, (.+)$/,function(m){return 'أهلاً، '+m[1]}],
+ [/^\(([^()]+)\)\. (.+)$/,function(m){var a=tu(m[1]),b=tu(m[2]);return a&&b?'('+a+'). '+b:null}],
+ [/^Population ([\d.,kKMB]+), (a large army for its size|a small army|a modest army)(?:, resources: (.+))?\. Little industry to start\. Build power, lumber and factories first\.$/,function(m){var A={'a large army for its size':'جيش كبير بالنسبة لحجمها','a small army':'جيش صغير','a modest army':'جيش متواضع'}[m[2]];var rs=m[3]?'، الموارد: '+m[3].split(', ').map(nm).join('، '):'';return 'السكان \u2066'+m[1]+'\u2069، '+A+rs+'. صناعة قليلة في البداية. ابنِ الكهرباء والأخشاب والمصانع أولاً.'}],
+ [/^(.+)$/,function(m){var cs=[],r=cre();if(!r)return null;var k=m[1].replace(r,function(x){cs.push(x);return '{c}'});if(!/^\{c\}(?:, \{c\})*\.?$/.test(k))return null;return cs.map(nm).join('، ')+(k.slice(-1)==='.'?'.':'')}],
  [/^First 30 days (\d)\/5: (.+)$/,function(m){var q=tu(m[2]);return q?'أول 30 يوماً '+m[1]+'/5: '+q:null}],
  [/^Decision waiting: (.+)$/,function(m){var q=tu(m[1]);return q?'قرار ينتظر: '+q:null}],
  [/^Unlocks per level: (.+)$/,function(m){var q=tu(m[1]);return q?'يفتح لكل مستوى: '+q:null}],
