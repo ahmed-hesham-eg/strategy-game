@@ -242,13 +242,14 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
 (function(){try{document.addEventListener('click',function(ev){var t=ev.target;if(!t||!t.classList||!t.classList.contains('ov'))return;
   var els=document.elementsFromPoint(ev.clientX,ev.clientY),hit=null;for(var i=0;i<els.length;i++){var n=els[i].closest&&els[i].closest('#nav .rb22,#bl .qb,#hudl .fb,#hudr .fb');if(n){hit=n;break}}
   if(!hit)return;ev.stopPropagation();ev.preventDefault();try{closeModal()}catch(e){}setTimeout(function(){hit.click()},30)},true)}catch(e){}})();
-/* fix33: a new game starts paused, so show "Paused, press Play" on the map until the first Play press */
+/* fix33/fix57: the "Paused, press Play" cue shows whenever the game is paused (new game, or Play then Pause); wording says start before the first Play and continue after it. Dialogs hide it by CSS (dlgopen28). */
 (function(){try{var played=false;
  setInterval(function(){var e=document.getElementById('pz33');
   var ok=false;try{ok=!!(S&&!S.pick&&!S.over&&S.missions&&document.getElementById('bplay')&&document.getElementById('top').getClientRects().length&&!document.getElementById('app').classList.contains('picking')&&!document.getElementById('app').classList.contains('pick60'))}catch(x){}
   if(ok&&S.speed>0)played=true;
-  var show=ok&&!played&&S.speed===0;
-  if(show&&!e){e=document.createElement('div');e.id='pz33';e.innerHTML='<i></i><span>Paused. Press <b>Play</b> to start.</span>';e.onclick=function(){var p=document.getElementById('bplay');if(p)p.click()};document.body.appendChild(e)}
+  var show=ok&&S.speed===0;
+  if(show&&!e){e=document.createElement('div');e.id='pz33';e.innerHTML='<i></i><span></span>';e.onclick=function(){var p=document.getElementById('bplay');if(p)p.click()};document.body.appendChild(e)}
+  if(show&&e){var w=played?'c':'s';if(e.dataset.w!==w+(window.PREF22&&PREF22.lang)){e.dataset.w=w+(window.PREF22&&PREF22.lang);var ar=!!(window.PREF22&&PREF22.lang==='ar');e.setAttribute('dir',ar?'rtl':'ltr');e.style.direction=ar?'rtl':'ltr';e.lang=ar?'ar':'en';e.firstChild.nextSibling.innerHTML=played?(window.T60?T60('Paused. Press <b>Play</b> to continue.'):'Paused. Press <b>Play</b> to continue.'):(window.T60?T60('Paused. Press <b>Play</b> to start.'):'Paused. Press <b>Play</b> to start.')}}
   else if(!show&&e)e.remove()},300)}catch(e){}})();
 /* fix34: on the country picker, a tap that lands just outside a country (ocean or a gap, up to 22px away) picks the nearest one, so small countries are easy to hit */
 (function(){try{document.addEventListener('click',function(ev){
