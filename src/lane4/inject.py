@@ -1,0 +1,11 @@
+#!/usr/bin/env python3
+"""Idempotent: put src/lane4/art4.js into index.html as one extra script before </body>. Run after the normal build."""
+import os,re
+here=os.path.dirname(os.path.abspath(__file__));root=os.path.join(here,'..','..')
+p=os.path.join(root,'index.html');h=open(p,encoding='utf-8').read()
+js=open(os.path.join(here,'art4.js'),encoding='utf-8').read()
+a,b='<!--L4-BEGIN--><script>','</script><!--L4-END-->'
+h=re.sub(re.escape('<!--L4-BEGIN-->')+r'.*?'+re.escape('<!--L4-END-->'),'',h,flags=re.S)
+i=h.rfind('</body>')
+h=h[:i]+a+js+b+h[i:]
+open(p,'w',encoding='utf-8').write(h);print('injected',len(js))
