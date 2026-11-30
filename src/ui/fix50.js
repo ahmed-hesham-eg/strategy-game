@@ -271,7 +271,7 @@ const _ag=atGo;atGo=function(){const iso=AT&&AT.iso;const r=_ag.apply(this,argum
 (function(){try{const st=document.createElement('style');st.textContent='.bcard .lk{right:28px;top:3px;white-space:nowrap;font-size:10px}';document.head.appendChild(st)}catch(e){}})();
 /* fix50 (tester 8 s27 / tester 7 / Japan s14): trade tab, embassy tile, aid result, attack button */
 (function(){try{
- const st=document.createElement('style');st.textContent='.bgrid{padding-top:6px}.bcard.lk22 .bchip{height:auto!important;min-height:20px;padding:1px 2px}.btabs{overflow-y:auto;overflow-x:hidden;max-height:100%}.btab{min-height:40px}body .sh50{margin-top:0!important}';document.head.appendChild(st);
+ const st=document.createElement('style');st.textContent='.bgrid{padding-top:6px}.bcard.lk22 .bchip{height:auto!important;min-height:20px;padding:1px 2px}.btabs{overflow-y:auto;overflow-x:hidden;max-height:100%}.btab{min-height:40px}body .sh50{margin-top:0!important}#rlegend{flex-wrap:wrap;max-width:calc(100vw - 110px);justify-content:flex-end}';document.head.appendChild(st);
  const _rs=renderSheet;renderSheet=function(){const r=_rs.apply(this,arguments);try{document.querySelectorAll('.acard').forEach(function(el){const l=el.querySelector('div[onclick*="actClick(\'embassy\')"]');if(l&&el.getAttribute('onclick')&&el.getAttribute('onclick').indexOf("'embassy'")<0){el.setAttribute('onclick',"actClick('embassy')");el.style.cursor='pointer'}})}catch(e){}return r};
  const _au2=atUpd;atUpd=function(){const r=_au2.apply(this,arguments);try{const go=$('#atgo'),sub=go&&go.querySelector('.sub');if(go&&sub&&AT&&AT.iso){const off=go.style.opacity==='0.5'||go.style.opacity==='.5';const t=go.title||'';if(off&&/^Short of/.test(t))sub.innerHTML=t.replace('Short of ','Need ');else if(off)sub.innerHTML='Pick units';else sub.innerHTML=ic('clock',14)+atkDays(AT.iso)+' d.';go.style.filter=off?'grayscale(.6)':'none'}}catch(e){}return r};
  const A=ACTS.find(a=>a.k==='aid');if(A&&!A._f50){A._f50=1;const e0=A.eff;A.eff=function(c){const b=S.coins;const r=e0.apply(this,arguments);try{const g=Math.round(S.coins-b);if(g>0)inbox10({cat:'diplomacy',title:'Aid received from '+c.name,from:'Foreign office',iso:c.iso,body:'<p class="pt" style="font-size:12px">'+c.name+' sent you '+fmt(g)+' coins. Relations with them fell a little.</p>'})}catch(x){}return r}}
@@ -290,6 +290,22 @@ const _ag=atGo;atGo=function(){const iso=AT&&AT.iso;const r=_ag.apply(this,argum
  const _on=openNation;openNation=function(){const r=_on.apply(this,arguments);bud50();return r};
  const _tp=taxPrev12;taxPrev12=function(){const r=_tp.apply(this,arguments);bud50();return r};
 }catch(e){window.ERRBUD50=''+e}})();
+/* fix50 (Algeria s26): attack screen shows the same two numbers the battle uses (our sent force with readiness/morale, their defending force with allies and treaty bonus) and the bar matches */
+(function(){try{
+ const _au3=atUpd;atUpd=function(){const r=_au3.apply(this,arguments);try{const iso=AT.iso,c=CD[iso],p=atPower();if(!p){return r}
+  const m=(typeof mod18==='function')?mod18():1;let add=0;try{allies11(iso).forEach(i=>{if(i!==MY&&CD[i]&&!S.cap[i]&&(S.rel[i]||50)<75)add+=(CD[i].army||0)*CFG16.enemyAllyShare})}catch(e){}
+  const att=p*(1+rbonus('war')+S.callBonus+(m-1)),def=(c.army+add)*1.25*(fl(iso).alliance?1.3:1);
+  const od=$('#atodds');if(od)od.textContent='Sent force '+fmt(att)+' vs defending force '+fmt(def)+' (each swings 15% by luck)';
+  const bar=$('#atbar');if(bar)bar.style.width=Math.round(att/(att+def||1)*100)+'%'}catch(e){window.ERRATK50=''+e}return r};
+}catch(e){window.ERRATK50=''+e}})();
+/* fix50 (Brazil S13, Arabic): signed numbers and percentages keep their order inside RTL text (bidi isolate); missing sea names; tax line */
+(function(){try{
+ let busy=0;const RX=/([+\-\u2212]\d[\d.,]*%?|\d[\d.,]*%)/g;
+ function iso(){if(busy)return;try{if(!(window.PREF22&&PREF22.lang==='ar'))return;busy=1;
+  document.querySelectorAll('.dlg,#f1,#f2').forEach(root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const L=[];while(n=w.nextNode()){let v=n.nodeValue;const tm=/^Tax rate (\d+)% \(tax income x([\d.]+)\)$/.exec(v||'');if(tm){n.nodeValue=v='معدل الضريبة '+tm[1]+'% (دخل الضرائب ×'+tm[2]+')'}if(v&&v.indexOf('\u2066')<0&&RX.test(v))L.push(n);RX.lastIndex=0}
+   L.forEach(n=>{const p=n.parentNode;if(p&&/^(SCRIPT|STYLE|INPUT|TEXTAREA)$/.test(p.tagName))return;n.nodeValue=n.nodeValue.replace(RX,'\u2066$1\u2069')})})}catch(e){}busy=0}
+ new MutationObserver(()=>{clearTimeout(iso.t);iso.t=setTimeout(iso,120)}).observe(document.body,{childList:true,subtree:true,characterData:true});
+}catch(e){window.ERRBIDI50=''+e}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
 window.BUILD50=window.BUILD50||'dev';
 (function(){
@@ -311,7 +327,7 @@ new MutationObserver(()=>requestAnimationFrame(add)).observe(document.body,{chil
 trMax=function(){const half=S.coins*0.5;TR.q=Math.max(1,Math.floor(half/(trPrice()/TR.q)));renderTrade();toast('Quantity set so the deal costs at most half your coins. Type a number for more.')};})();
 /* settings: show which option is selected */
 (function(){const st=document.createElement('style');st.textContent='.btn.sel50{box-shadow:0 0 0 3px #f2c14e,0 0 10px #f2c14e88 !important;filter:brightness(1.15)}.btn.sel50::before{content:"\\2713  "}';document.head.appendChild(st);
-const mark=()=>{try{document.querySelectorAll('.dlg .btn[onclick*="pref22("]').forEach(b=>{const m=/pref22\('([a-z]+)','([^']+)'\)/.exec(b.getAttribute('onclick')||'');if(!m)return;let cur=(PREF22||{})[m[1]];if((m[1]==='sfx'||m[1]==='mus')&&!cur)cur=(PREF22||{}).snd||'off';const on=String(cur)===m[2]||(cur===undefined&&m[1]==='lang'&&m[2]==='en');b.classList.toggle('sel50',!!on)})}catch(e){}};
+const mark=()=>{try{document.querySelectorAll('.dlg .btn[onclick*="pref22("]').forEach(b=>{const m=/pref22\('([a-z]+)','([^']+)'\)/.exec(b.getAttribute('onclick')||'');if(!m)return;let cur=(PREF22||{})[m[1]];if((m[1]==='sfx'||m[1]==='mus')&&!cur)cur=(PREF22||{}).snd||'off';const on=String(cur)===m[2]||(cur===undefined&&m[1]==='lang'&&m[2]==='en');b.classList.toggle('sel50',!!on)});document.querySelectorAll('.dlg #rf60 .btn,.dlg .l4hap .btn').forEach(b=>b.classList.toggle('sel50',b.classList.contains('green')));const vr=document.querySelector('#setsc input[type=range]');if(vr){const so=(PREF22||{}).sfx||(PREF22||{}).snd||'off',mo=(PREF22||{}).mus||(PREF22||{}).snd||'off',off=so!=='on'&&mo!=='on';vr.disabled=off;vr.style.opacity=off?'.35':'';if(vr.previousSibling)vr.previousSibling.style&&(vr.previousSibling.style.opacity=off?'.5':'')}}catch(e){}};
 new MutationObserver(()=>requestAnimationFrame(mark)).observe(document.body,{childList:true,subtree:true});})();
 /* research time: one number everywhere = base days divided by the real lab speed */
 window.realDays50=function(b,r,c){try{const R=rate42();return R.r>0?Math.max(1,Math.ceil(dur42(b,r,c)/R.r)):'-'}catch(e){return '-'}};

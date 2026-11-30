@@ -146,6 +146,7 @@ var SEG=[
  [/^Army upkeep$/,function(){return 'تكلفة الجيش'}],
  [/^Debt interest$/,function(){return 'فوائد الدين'}],
  [/^Need (.+)$/,function(m){return 'تحتاج '+m[1]}],
+ [/^Tax rate (\d+)% \(tax income x([\d.]+)\)$/,function(m){return 'معدل الضريبة '+m[1]+'% (دخل الضرائب ×'+m[2]+')'}],
  [/^Delivery:$/,function(){return 'التسليم:'}],
  [/^Your stock of (.+):$/,function(m){return 'مخزونك من '+nm(m[1])+':'}],
  [/^(.+) \u2192 (.+) after delivery$/,function(m){return m[1]+' \u2190 '+m[2]+' بعد التسليم'}],
