@@ -447,3 +447,13 @@ body:has(.atk) #pz50,body:has(.atk) #pz33{display:none!important}
 #setsc b[style*="opacity: 0.5"],#setsc b[style*="opacity:0.5"]{opacity:1!important;color:#3b2a10}
 /* fix50: the Latin numerals choice always shows 123 (drawn by CSS so the digit converter leaves it alone) */
 .dg47en{font-size:0!important}.dg47en::before{font-size:14px}.dg47en::after{content:"123";font-size:14px}
+
+/* fix52: one top banner at a time; the tip banner stays clear of the flag and the right icon column; the routes chip sits under the deposits chip, off the map labels and the icon column */
+body:has(#hint.on) #next23{display:none!important}
+#hint.on{top:58px!important;left:52px!important;right:60px!important;width:auto!important;max-width:720px!important;transform:none!important}
+#tlbtn .rtc3{position:absolute!important;right:auto!important;z-index:25}
+@media (max-height:520px) and (min-width:481px){
+ #hint.on{top:44px!important;left:60px!important;right:64px!important;max-width:720px!important;transform:none!important}
+}
+body:has(#hint.on) #dep34{margin-top:14px}
+@media (max-height:520px) and (min-width:481px){body:has(#hint.on) #dep34{margin-top:10px}}

@@ -287,3 +287,10 @@ renderBuild=function(){var r=_rb.apply(this,arguments);try{document.querySelecto
 (function(){try{var _p=pref22;pref22=function(k,v){var r=_p.apply(this,arguments);try{if(k==='lang'&&typeof window.lang60==='function'){window.lang60();setTimeout(window.lang60,60)}}catch(x){}return r}}catch(e){}})();
 /* fix50: Settings: the "123" choice is drawn by CSS so Arabic digit mode cannot turn it into Arabic digits */
 (function(){try{var _o=openSet22;openSet22=function(){var r=_o.apply(this,arguments);try{document.querySelectorAll('.dlg .btn[onclick*="pref22(\'dig\',\'en\')"]').forEach(function(b){b.textContent='';b.classList.add('dg47en')})}catch(x){}return r}}catch(e){}})();
+
+/* fix52: the "My routes only" chip is placed under the deposits chip (left side), clear of the map labels, borders and the right icon column. It is kept in place by measuring, so it follows any layout. */
+(function(){try{function place(){var c=document.querySelector('#tlbtn .rtc3'),b=document.getElementById('tlbtn'),d=document.getElementById('dep34');if(!c||!b)return;
+  var br=b.getBoundingClientRect(),dr=d&&d.offsetWidth?d.getBoundingClientRect():null;if(!br.width)return;
+  var L=dr?dr.left:62,T=dr?dr.bottom+4:112;var l=Math.round(L-br.left),t=Math.round(T-br.top);
+  if(c.dataset.p60!==l+','+t){c.dataset.p60=l+','+t;c.style.left=l+'px';c.style.top=t+'px'}}
+  setInterval(place,400);window.addEventListener('resize',place);place()}catch(e){}})();
