@@ -5518,7 +5518,7 @@ setInterval(()=>{try{if(S&&S.speed===0&&window._tm){clearInterval(window._tm);wi
 (function(){const _d=doRes;doRes=function(){const r=_d.apply(this,arguments);try{if(window.NEXT23)NEXT23.paint()}catch(e){}try{if(document.querySelector('.branch')&&typeof renderBranch==='function')setTimeout(renderBranch,0)}catch(e){}return r};
  const _b=renderBranch;renderBranch=function(){const r=_b.apply(this,arguments);try{const R=rate42();const em=document.querySelector('.bhd em');if(em&&R.r>0&&R.pw<1)em.textContent+=' \u00B7 Labs at half speed: power shortage'}catch(e){}return r}})();
 (function(){const _t=tickDay;tickDay=function(){const d0=S.rdone;const r=_t.apply(this,arguments);try{if(S.rdone!==d0){if(document.querySelector('.branch')&&typeof renderBranch==='function')renderBranch();else if(document.querySelector('.rcard')&&typeof openResearch==='function'&&!document.querySelector('.dlg'))openResearch()}else if(document.querySelector('.rcard')&&!document.querySelector('.branch,.mdl')&&typeof openResearch==='function'){const q=document.querySelector('.rstat'),sc=q&&q.scrollTop;openResearch()}}catch(e){}return r}})();
-(function(){const _om=openMail;openMail=function(){const r=_om.apply(this,arguments);const go=function(){try{const m=(S.inbox10||[])[S.msel11];if(!m||!m.body)return;let iso=null;const t=m.title||'';for(const k in CD)if(t.indexOf(CD[k].name)>=0&&(!iso||CD[k].name.length>CD[iso].name.length))iso=k;if(!iso||iso===MY||!/Open their country/.test(m.body))return;const hit=[...document.querySelectorAll('p,div')].filter(e=>!e.children.length&&/Open their country/.test(e.textContent)).pop()||[...document.querySelectorAll('p')].filter(e=>/Open their country/.test(e.innerHTML)).pop();if(!hit||hit.querySelector('.oc50'))return;if(!document.querySelector('.oc50'))hit.insertAdjacentHTML('afterend','<div style="margin:10px 0 4px;display:flex"><div class="btn green oc50" style="display:flex;min-width:150px" onclick="closeModal();openSheet(\''+iso+'\',0)">Open country</div></div>')}catch(e){}};go();setTimeout(go,150);setTimeout(go,500);return r}})();
+(function(){const _om=openMail;openMail=function(){const r=_om.apply(this,arguments);const go=function(){try{const m=(S.inbox10||[])[S.msel11];if(!m||!m.body)return;let iso=null;const t=m.title||'';for(const k in CD)if(t.indexOf(CD[k].name)>=0&&(!iso||CD[k].name.length>CD[iso].name.length))iso=k;if(!iso||iso===MY||!/Open their country/.test(m.body))return;const hit=[...document.querySelectorAll('p,div')].filter(e=>!e.children.length&&/Open their country|افتح صفحة الدولة للرد/.test(e.textContent)).pop()||[...document.querySelectorAll('p')].filter(e=>/Open their country|افتح صفحة الدولة للرد/.test(e.innerHTML)).pop();if(!hit||hit.querySelector('.oc50'))return;if(!document.querySelector('.oc50'))hit.insertAdjacentHTML('afterend','<div style="margin:10px 0 4px;display:flex"><div class="btn green oc50" style="display:flex;min-width:150px" onclick="closeModal();openSheet(\''+iso+'\',0)">Open country</div></div>')}catch(e){}};go();setTimeout(go,150);setTimeout(go,500);return r}})();
 (function(){if(typeof mAccept!=='function')return;const _ma=mAccept;mAccept=function(id){const n0=(S.mAct||[]).length;const r=_ma.apply(this,arguments);try{const m=(S.mAct||[])[n0];if(m&&m.k==='build'&&m.base>0&&!/ more /.test(m.t))m.t=m.t.replace(/^Build (\d+) /,'Build $1 more ');if(m&&m.k==='build'&&m.base>0&&document.querySelector('.mdl,.dlg'))openQuests()}catch(e){}return r}})();
 function autoSum50(){const a=[];try{autoKeysAll50().forEach(k=>{const m=metaK50(k);if(m)a.push(m)})}catch(e){}return a.length?'Autosaves: '+a.length+' (latest day '+Math.max.apply(null,a.map(m=>m.day||0))+')':'No autosave yet'}
 setTimeout(()=>{try{svInit()}catch(e){}},900);setTimeout(()=>{try{svInit()}catch(e){}},2500);
@@ -5746,7 +5746,7 @@ window.NX51=function(t){const u=t.replace(/[\u2066-\u2069]/g,'').trim();const nu
 }catch(e){console.log('nx51',e)}})();
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261201000356';
+window.BUILD50='20261201000529';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6064,7 +6064,6 @@ window.addEventListener('load',function(){
 
 
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
-
 
 
 
@@ -6643,6 +6642,14 @@ function ru(x){x=String(x).trim();if(x==='coins')return 'عملة';var R={concre
 function mx(x){x=String(x).replace(/[\u2066-\u2069]/g,'');if(/^[\d.,%\-+ kKM]+$/.test(x))return x;var q=nm(x);if(q===x&&/[A-Za-z]/.test(x)){var t2=tu(x);if(t2)return t2.trim()}return q}
 var RULES=[
 /* hand ui rules (lane1) */
+[/^Friendly$/,function(){return 'ودود'}],
+[/^Sent: (.+)\.$/,function(m){var U={inf:'مشاة',can:'مدافع',apc:'ناقلات جنود',tank:'دبابات',heli:'مروحيات',bomb:'قاذفات',sub:'غواصات',ship:'سفن',carr:'حاملات طائرات'};return 'المُرسَل: '+m[1].replace(/\b(inf|can|apc|tank|heli|bomb|sub|ship|carr)\b/g,function(k){return U[k]})+'.'}],
+[/^(.+) refused\. They are winning and not tired of war yet\. Try after (\d+) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) or when the front moves\.$/,function(m){var M={Jan:'يناير',Feb:'فبراير',Mar:'مارس',Apr:'أبريل',May:'مايو',Jun:'يونيو',Jul:'يوليو',Aug:'أغسطس',Sep:'سبتمبر',Oct:'أكتوبر',Nov:'نوفمبر',Dec:'ديسمبر'};return nameAr(m[1])+' رفضت. إنها تتقدم ولم ترهقها الحرب بعد. حاول بعد '+m[2]+' '+M[m[3]]+' أو عندما تتحرك الجبهة.'}],
+[/^\.?\s*Open their country to answer\.$/,function(){return '. افتح صفحة الدولة للرد.'}],
+[/^Attitude:\s*$/,function(){return 'الموقف: '}],
+[/^Open country$/,function(){return 'افتح صفحة الدولة'}],
+[/^See the report in your inbox\.$/,function(){return 'راجع التقرير في صندوق الوارد.'}],
+
 [/^((?:[A-Z][A-Za-z' .-]+ \(\S+\))(?:, [A-Z][A-Za-z' .-]+ \(\S+\))*)$/,function(m){var ok=true,o2=m[1].split(', ').map(function(x){var k=x.lastIndexOf(' ('),a=nm(x.slice(0,k));if(a===x.slice(0,k))ok=false;return a+' '+x.slice(k+1)});return ok?o2.join('، '):null}],
 [/^Cost: ([\d.,]+[kMB]?) (.+)$/,function(m){return 'التكلفة: '+m[1]+' '+ru(m[2])}],
 [/^([\d.,]+[kMB]?) coins$/,function(m){return m[1]+' عملة'}],
