@@ -343,6 +343,13 @@ html body #newsbar{bottom:50px!important}
 @keyframes pz33{0%,100%{box-shadow:0 4px 14px #000b,0 0 0 0 #f2d27a88}50%{box-shadow:0 4px 14px #000b,0 0 0 8px #f2d27a00}}
 .reduce60 #pz33{animation:none}
 @media (max-width:480px){#pz33{bottom:150px;font-size:13px}}
+/* fix62: portrait - a wide resource chip (e.g. 200.2k) reached the centered Paused pill's left cap, and the news line truncated every long item with an ellipsis. The pill hugs the right edge clear of the chip column; the news line wraps to two full lines; while news is up the pill rides 24px higher so the second line never slides under it. */
+@media (max-width:480px){
+#pz33{left:auto!important;right:8px!important;transform:none!important;max-width:calc(100vw - 122px)!important}
+#newsbar{height:auto!important;min-height:22px!important}
+#newsbar span{white-space:normal!important;text-overflow:clip!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25!important}
+body:has(#newsbar span.on) #pz33{bottom:174px!important}
+}
 @media (max-height:520px) and (min-width:481px){#pz33{bottom:78px}}
 body.dlgopen28 #pz33{display:none}
 
