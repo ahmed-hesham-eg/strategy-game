@@ -21,13 +21,13 @@ const ADV={
 function advisor31(k){
   const a=ADV[k];if(!a)return 0;
   try{
-    const f=(window.LEAD26&&LEAD26.face)?LEAD26.face({h:hash('adv31'+k)},64):'';
+    const f=(window.LEAD26&&LEAD26.face)?LEAD26.face({h:hash('adv31'+k),g:/^(Leila|Nadia|Hana)/.test(a.name)?'f':'m'},64):'';
     let h='<div class="bn"><span>'+a.role+'</span></div><div class="mpad" style="padding:8px 12px"><div style="display:flex;gap:10px;align-items:flex-start"><div style="flex:none;width:64px;height:64px;border-radius:8px;overflow:hidden;border:2px solid #b8912f">'+f+'</div><div style="min-width:0"><div style="font-size:12px;font-weight:700">'+a.name+'</div><div class="pt" style="font-size:12px">'+a.tip+'</div></div></div>'
      +'<div style="font-size:12px;font-weight:700;margin:6px 0 2px">What affects it</div>'+a.fx().map(function(x){return'<div class="pt" style="font-size:12px;margin:1px 0">&bull; '+x+'</div>'}).join('')+'</div>'
      +'<div class="mfoot"><div class="btn gold adv31go" onclick="closeModal();'+a.go+'">'+a.btn+'</div><div class="btn green" onclick="closeModal()">Close</div></div>';
     fmodal(mdl(h,'min(500px,calc(100% - 16px))'));return 1}catch(e){console.log('adv31',e);return 0}}
 window.advisor31=advisor31;
-const _us=updStat;updStat=function(){_us.apply(this,arguments);try{const e=document.getElementById('stat');if(e&&S.min&&!e.querySelector('.army31')){const d=document.createElement('div');d.className='sc ok army31';d.innerHTML=ic('helmet',14)+fmt(Math.round(CD[MY].army||0));e.appendChild(d)}}catch(x){}};
+const _us=updStat;updStat=function(){_us.apply(this,arguments);try{const e=document.getElementById('stat');if(e&&S.min){let d=e.querySelector('.army31');if(!d){d=document.createElement('div');d.className='sc ok army31';e.appendChild(d)}d.innerHTML=ic('helmet',14)+fmt(Math.round(armyPower()))}}catch(x){}};
 const KEYS=['gems','iron','iron','pop','coins'];
 document.addEventListener('click',function(e){
   try{if(S.pick||S.over)return;const t=e.target&&e.target.closest&&e.target.closest('#topin .cnt,#stat .sc');if(!t)return;

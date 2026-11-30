@@ -28,7 +28,7 @@ function lang60(){menu.querySelectorAll('[data-t]').forEach(e=>{e.textContent=T(
 window.lang60=lang60;setTimeout(lang60,900);
 preload([A+'intro1.webp']);
 try{const m=/VERSION="?(\d+)/.exec('');$('#ver60').textContent='v'+(window.GAME_VER||'')}catch(e){}
-fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/VERSION="(\d+)"/.exec(t);if(m){$('#ver60').dataset.b=m[1];$('#ver60').textContent=T('Build')+' '+m[1]}}).catch(()=>{});
+try{const v=$('#ver60');if(v){v.dataset.b=window.BUILD50||'';v.textContent=T('Build')+' '+(window.BUILD50||'')}}catch(e){}
 function fs(){try{startGame&&0}catch(e){}const de=document.documentElement;try{const rq=de.requestFullscreen||de.webkitRequestFullscreen;if(rq){const p=rq.call(de,{navigationUI:'hide'});if(p&&p.then)p.then(lockLand,lockLand);else lockLand()}else lockLand()}catch(e){try{lockLand()}catch(_){}}}
 $('#pbNew').addEventListener('click',()=>{fs();menu.classList.add('nm');setTimeout(()=>{const i=$('#nm60');try{i.value=localStorage.getItem('ws_name')||''}catch(e){}i.focus()},60)});
 $('#pbBack').addEventListener('click',()=>menu.classList.remove('nm'));
@@ -89,12 +89,13 @@ function pct(arr,v){let n=0;for(const x of arr)if(x<=v)n++;return n/arr.length}
 let POP=null,ARM=null,RAT=null;
 function lists(){if(POP)return;const a=Object.values(CD);POP=a.map(c=>c.pop);ARM=a.map(c=>c.army);RAT=a.map(c=>c.army/Math.max(1,c.pop))}
 function word(tbl,v){for(const r of tbl)if(v>=r[0])return r[1];return tbl[tbl.length-1][1]}
-function resWords(c){const R=C.res,st=(window.STOCK22||{})[c.iso]||{},pop=c.pop/1e6,dep=c.dep||[],rich=[],short=[];
-  const oilP=st.oilP||0,oilC=st.oilC||0;
-  if(dep.includes('oil')||oilP>=C.res.minOilMt&&oilP>oilC*R.oilRichRatio)rich.push('oil');else if(oilC>=C.res.minOilMt&&oilP<oilC*R.oilShortRatio)short.push('oil');
-  if(st.foodP!=null){const pc=st.foodP/Math.max(1,c.pop);if(pc>=R.foodRichT)rich.push('food');else if(pc<R.foodShortT)short.push('food')}
-  if(st.woodP!=null){const pc=st.woodP/Math.max(1,c.pop);if(pc>=R.woodRichT)rich.push('wood');else if(pc<R.woodShortT&&c.pop>5e6)short.push('wood')}
-  ['iron','rare','uranium','gold'].forEach(k=>{if(dep.includes(k)&&rich.length<4)rich.push({iron:'iron',rare:'rare earths',uranium:'uranium',gold:'gold'}[k])});
+function resWords(c){const R=C.res,st=(window.STOCK22||{})[c.iso]||{},dep=c.dep||[],rich=[],short=[];
+  const MAP={oil:'oil',wood:'wood',iron:'iron',rare:'rare earths',uranium:'uranium',gold:'gold',rubber:'rubber',concrete:'concrete'};
+  dep.forEach(k=>{if(MAP[k]&&rich.length<3)rich.push(MAP[k])});
+  const oilC=st.oilC||0,oilP=st.oilP||0;
+  if(!dep.includes('oil')&&oilC>=C.res.minOilMt&&oilP<oilC*R.oilShortRatio)short.push('oil');
+  if(st.foodP!=null){const pc=st.foodP/Math.max(1,c.pop);if(pc<R.foodShortT)short.push('food')}
+  if(st.woodP!=null){const pc=st.woodP/Math.max(1,c.pop);if(pc<R.woodShortT&&c.pop>5e6&&!dep.includes('wood'))short.push('wood')}
   return{rich:rich.slice(0,3),short:short.slice(0,2)}}
 function arName(i){try{if(ar60()&&AR22&&AR22.I3&&AR22.I3[i]){const r=new Intl.DisplayNames(['ar'],{type:'region'}).of(AR22.I3[i]);if(r&&r!==AR22.I3[i])return r}}catch(e){}return CD[i].name}
 function nl(L){return (L||[]).map(x=>x.iso?arName(x.iso):x.name).join(ar60()?'، ':', ')}
@@ -108,6 +109,11 @@ function difficulty(c,t){lists();const F=C.diff,w=resWords(c);let s=F.base;
   if(w.short.includes('food'))s+=F.foodShort;if(w.short.includes('oil'))s+=F.oilShort;
   const lv=s<F.easy?0:s<F.normal?1:s<F.hard?2:3;return{score:s,lv}}
 function resLine(c){const d=(c.dep||[]).map(x=>T(RNAME[x]||(x.charAt(0).toUpperCase()+x.slice(1))));return d.length?d.slice(0,5).join(ar60()?'، ':', '):T('No major deposits')}
+const _profile60=profile;profile=function(iso){const p=_profile60(iso),c=CD[iso];
+  if(c&&!(typeof STORY!=='undefined'&&STORY[iso])){lists();const aw=word(C.army,pct(RAT,c.army/Math.max(1,c.pop)));
+    const ph={Elite:'an elite army',Strong:'a strong army',Average:'a modest army',Weak:'a small army',Token:'a token army'}[aw];
+    if(ph)p.text=p.text.replace(/a (?:large|small|modest) army(?: for its size)?/,ph)}
+  return p};
 function portrait(iso){const L=LEAD26.leader(iso);return{L,n:(L.h%8)+1}}window.portrait60=portrait;
 function dossier(i){const c=CD[i];if(!c)return;lists();const p=profile(i),t=p.t,df=difficulty(c,t),{L,n}=portrait(i);
   const econ=word(C.econ,c.pop),arm=word(C.army,pct(RAT,c.army/Math.max(1,c.pop)));
