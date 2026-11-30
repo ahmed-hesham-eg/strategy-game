@@ -87,7 +87,7 @@ function renderBranch(){const t=RTREE[RB];
 function nodeClick(r,c){const nm=RTREE[RB].rows[r][c],lv=nlv(RB,r,c);if(nlocked(RB,r,c)){toast('Research the previous card in the row first');return}
   const cs=rcost(RB,r,c),gm=Math.max(1,Math.ceil(cs*.5));const bonus=Math.round(rbonus(RB)*100);
   const h='<div class="bn"><span>'+nm+'</span></div><div class="mbody"><div class="mic">'+ic(nodeIcon(RB,nm),56)+'</div><div class="pt">Tier '+ROM[c]+'. Level '+lv+'/5.<br>Each level adds 1% to the '+RTREE[RB].n+' branch bonus ('+RTREE[RB].eff+'). Branch bonus now: +'+bonus+'%.<br>'+(S.rcur?'<span class="red">The lab is busy with another card.</span>':'')+'</div></div>'
-   +(lv>=5?'<div class="mfoot grn">Fully researched</div>':'<div class="mfoot"><div class="btn gold two" onclick="doRes('+r+','+c+',1)">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div><div class="btn green two" onclick="doRes('+r+','+c+',0)">Research<span class="sub">'+ic('clock',14)+cs+' d.</span></div></div>');
+   +(lv>=5?'<div class="mfoot grn">Fully researched</div>':'<div class="mfoot"><div class="btn gold two" onclick="doRes('+r+','+c+',1)">Instantly<span class="sub">'+PST(15)+gm+' prestige</span></div><div class="btn green two" onclick="doRes('+r+','+c+',0)">Research<span class="sub">'+ic('clock',14)+cs+' d.</span></div></div>');
   fmodal(mdl(h,'min(420px,calc(100% - 16px))'))}
 
 /* ================= MODAL KIT ================= */
@@ -96,10 +96,11 @@ function showModal(html){fmodal(html)}
 function bar2(a,b,qid,onin,mx,plus,plusfn){return '<div class="qrow"><span>Quantity:</span><input class="numin" id="'+qid+'" type="number" min="1" value="'+b+'" oninput="'+onin+'"><div class="upbtn" onclick="'+mx+'">'+ic('up',16)+'</div><div class="upbtn" onclick="'+plusfn+'">'+plus+'</div></div>'}
 function twoBtn(a,b){return '<div class="mfoot">'+a+b+'</div>'}
 function costRows(cost){let h='';for(const r in cost){const have=r==='coins'?S.coins:r==='gems'?S.gems:S.res[r];const ok=have>=cost[r];h+='<div class="crow"><span class="ci">'+ic(r==='coins'?'coin':r==='gems'?'gem':r,20)+'</span><span class="cv">'+(ok?'':'<span class="red">')+fmt(have)+(ok?'':'</span>')+'<span class="red">-'+fmt(cost[r])+'</span></span><span class="plus" onclick="openTrade(\''+r+'\')">+</span></div>'}return h}
+function PST(s){return '<svg class="ic" viewBox="0 0 32 32" style="font-size:'+(s||14)+'px"><path d="M16 2l4.2 8.8 9.8 1.2-7.2 6.7 1.9 9.7L16 23.6 7.3 28.4l1.9-9.7L2 12l9.8-1.2z" fill="#ffd84a" stroke="#7a4a08" stroke-width="2" stroke-linejoin="round"/></svg>'}
 function infoModal(title,body,kind,btn){fmodal(mdl('<div class="bn"><span>'+title+'</span></div><div class="ibody"><div class="char">'+charSVG(kind)+'</div><div class="itext">'+body+'</div></div><div class="mfoot"><div class="btn green" onclick="closeModal()">Close</div>'+(btn?'<div class="btn gold" onclick="closeModal();'+btn[1]+'">'+btn[0]+'</div>':'')+'</div>','min(560px,calc(100% - 16px))'))}
 function openActModal(a,c,off){const cost=off?{}:actCost(a,c),dd=actDays(a,c),gm=Math.max(1,Math.ceil(dd*.7));
   const h='<div class="bn"><span>'+(off?a.off:a.n)+' · '+c.name+'</span></div><div class="mbody"><div class="mth">'+actThumb(a.art,'m'+a.k)+'</div><div class="mcol">'+costRows(cost)+(Object.keys(cost).length?'':'<div class="pt">Costs nothing.</div>')+'</div></div><div class="pt mpad">'+a.info+'</div>'
-  +twoBtn('<div class="btn gold two" onclick="runAct(\''+a.k+'\','+(off?1:0)+',1)">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div>','<div class="btn green two" onclick="runAct(\''+a.k+'\','+(off?1:0)+',0)">Start<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
+  +twoBtn('<div class="btn gold two" onclick="runAct(\''+a.k+'\','+(off?1:0)+',1)">Instantly<span class="sub">'+PST(15)+gm+' prestige</span></div>','<div class="btn green two" onclick="runAct(\''+a.k+'\','+(off?1:0)+',0)">Start<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
   fmodal(mdl(h))}
 function pickCountry(title,cb,filter){window._pk=cb;const list=Object.values(CD).filter(c=>c.iso!==MY&&!S.cap[c.iso]&&(!filter||filter(c))).sort((a,b)=>b.pop-a.pop).slice(0,60);
   let h='<div class="bn"><span>'+title+'</span></div><div class="sbody">';
@@ -125,7 +126,7 @@ function renderBM(){const b=BYID[BM.id],cost=bmCost();const gm=bgems(b,BM.q);
   const h='<div class="bn"><span>'+b.n+'</span></div><div class="mbody"><div class="mth bart">'+bArt(b.id,160,120)+'</div><div class="mcol">'+costRows(cost)+'</div></div>'
    +bar2(0,BM.q,'bmq','BM.q=Math.max(1,Math.floor(+this.value||1));bmUpd()','bmMax()','+10','BM.q+=10;renderBM()')
    +'<div class="mrows"><div class="row"><span>Production per day:</span><span class="rv">'+bmProd()+'</span></div>'+(b.use?'<div class="row"><span>Electricity consumption:</span><span class="rv">'+Math.round(b.use*BM.q*100)/100+' '+ic('bolts',16)+'</span></div>':'')+'</div>'
-   +twoBtn('<div class="btn gold two" onclick="doBuild(1)">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div>','<div class="btn green two" onclick="doBuild(0)">Build<span class="sub">'+ic('clock',14)+b.days+' d.</span></div>');
+   +twoBtn('<div class="btn gold two" onclick="doBuild(1)">Instantly<span class="sub">'+PST(15)+gm+' prestige</span></div>','<div class="btn green two" onclick="doBuild(0)">Build<span class="sub">'+ic('clock',14)+b.days+' d.</span></div>');
   fmodal(mdl(h,'min(540px,calc(100% - 16px))'))}
 function bmProd(){const b=BYID[BM.id],m=1+rbonus('eco');if(b.out){const r=Object.keys(b.out)[0];return fmt(b.out[r]*BM.q*m)+' '+ic(r==='coins'?'coin':r,18)}return fmt(b.elec*BM.q)+' '+ic('bolts',18)}
 /* trade */
@@ -133,7 +134,7 @@ function renderTrade(){if(!CD[TR.iso]){TR.iso='CAN'}const c=CD[TR.iso];const pri
   const h='<div class="bn"><span>Trade</span></div><div class="trsel"><div><label>Product:</label><div class="sel" onclick="event.stopPropagation();openRes(1,1)">'+ic('tri',10)+ic(TR.res,20)+RNAME[TR.res]+'</div></div><div><label>State:</label><div class="sel" onclick="pickTrade()">'+ic('tri',10)+flag(TR.iso,24,16)+c.name+'</div></div></div>'
    +bar2(0,TR.q,'trq','TR.q=Math.max(1,Math.floor(+this.value||1));trUpd()','trMax()','+1k','TR.q+=1000;renderTrade()')
    +'<div class="mrows"><div class="row"><span>Contract price:</span><span class="rv">'+fmt(price)+' '+ic('coin',20)+' <span style="font-size:11px;opacity:.7">('+fmt(Math.round(price/TR.q*100)/100)+' / unit)</span></span></div></div>'
-   +twoBtn('<div class="btn gold two" onclick="doTrade(1)">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div>','<div class="btn green two" onclick="doTrade(0)">Buy<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
+   +twoBtn('<div class="btn gold two" onclick="doTrade(1)">Instantly<span class="sub">'+PST(15)+gm+' prestige</span></div>','<div class="btn green two" onclick="doTrade(0)">Buy<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
   fmodal(mdl(h,'min(500px,calc(100% - 16px))'));S.mode='res'}
 /* ================= MILITARY / ARMY ================= */
 function openMil(){const P=[['attack','Attack Country'],['spy','Espionage'],['sabotage','Sabotage'],['capt','Captured Territories'],['nuke','Nuclear Program']];let h='<div class="pgrid">';
@@ -147,7 +148,7 @@ function renderTrain(){const u=UBYID[TU.id],cost=tuCost(),dd=tuDays(),gm=Math.ma
   const h='<div class="bn"><span>'+u.n+'</span></div><div class="mbody"><div class="mth bart" style="aspect-ratio:16/10">'+unitArt(u.art,160,100)+'</div><div class="mcol">'+costRows(cost)+'</div></div>'
    +bar2(0,TU.q,'tuq','TU.q=Math.max(1,Math.floor(+this.value||1));tuUpd()','tuMax()','+10','TU.q+=10;renderTrain()')
    +'<div class="mrows"><div class="row"><span>Power added:</span><span class="rv">'+fc(u.pw*TU.q)+' '+ic('arm',16)+'</span></div><div class="row"><span>In service now:</span><span>'+fc(S.units[u.id])+'</span></div></div>'
-   +twoBtn('<div class="btn gold two" onclick="doTrain(1)">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div>','<div class="btn green two" onclick="doTrain(0)">Train<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
+   +twoBtn('<div class="btn gold two" onclick="doTrain(1)">Instantly<span class="sub">'+PST(15)+gm+' prestige</span></div>','<div class="btn green two" onclick="doTrain(0)">Train<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
   fmodal(mdl(h,'min(540px,calc(100% - 16px))'))}
 function showEnd(k){const w=k==='win';fmodal(mdl('<div class="bn" style="background:linear-gradient(#'+(w?'4a9b98,#1b5352':'b85a4a,#6a2a20')+')"><span>'+(w?'Victory':'Revolt')+'</span></div><div class="pt" style="padding:14px 20px;text-align:center;font-size:15px">'+(w?'You hold the world. Your name goes into the books of '+dstr()+'.':'The people fell below a tenth of what they were. They rose against you and the government is gone. The game is over.')+'</div><div class="mfoot"><div class="btn green" onclick="newGame()">New Game</div><div class="btn gold" onclick="closeModal()">Close</div></div>','min(480px,calc(100% - 16px))'))}
 /* ================= VICTORY ================= */

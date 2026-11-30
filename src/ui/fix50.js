@@ -161,6 +161,15 @@ setInterval(()=>{try{if(S&&S.speed===0&&window._tm){clearInterval(window._tm);wi
  }catch(e){window.ERRFM=''+e}return r}})();
 /* mails that need the player's attention also show a toast, so a timed decision or border warning never passes silently */
 (function(){const _i=inbox10;inbox10=function(m){const r=_i.apply(this,arguments);try{if(m&&(m.ev||/^(Deadline passed|Tension eased|FINAL warning|Warning:|Decision expired)/.test(m.title||'')))toast('New mail: '+m.title)}catch(e){}return r}})();
+/* Send Troops: a visible outcome (toast + mail + war-room line) and a marching status while underway */
+(function(){const _f=finish;finish=function(it){let r0;const tr=it&&it.t==='act'&&it.k==='troops';try{if(tr)r0=S.rel[it.iso]}catch(e){}const r=_f.apply(this,arguments);
+ try{if(tr){const c=CD[it.iso],d=Math.round((S.rel[it.iso]||0)-(r0||0)),now=Math.round(S.rel[it.iso]||0);const txt='Your troops reached '+c.name+', held a show of strength and are back home. Relations '+(d>=0?'+':'')+d+' (now '+now+'). Your reputation did not change.';
+  S.lastTr50={d:S.day,iso:it.iso,txt};toast('Troops back from '+c.name+': relations '+(d>=0?'+':'')+d);
+  inbox10({cat:'military',title:'Show of strength in '+c.name,from:'General staff',iso:it.iso,body:'<p class="pt" style="font-size:12px">'+txt+'</p>'})}}catch(e){}return r}})();
+(function(){const _w=openWar47;openWar47=function(){const r=_w.apply(this,arguments);try{const it=document.querySelector('#f2 .itext');if(!it)return r;let h='';
+ (S.q||[]).filter(x=>x.t==='act'&&x.k==='troops').forEach(x=>{h+='<div style="border:1px solid #9a7a2a;border-radius:8px;padding:6px;margin:6px 0;font-size:12px"><b>Troops marching to '+CD[x.iso].name+'</b> (show of strength): arrives in '+Math.max(1,Math.ceil(x.left))+' days</div>'});
+ if(S.lastTr50)h+='<div style="font-size:12px;margin:6px 0"><b>Last event, day '+S.lastTr50.d+':</b> '+S.lastTr50.txt+'</div>';
+ if(h)it.insertAdjacentHTML('beforeend',h)}catch(e){}return r}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
 window.BUILD50=window.BUILD50||'dev';
 (function(){

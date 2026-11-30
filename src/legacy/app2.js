@@ -75,7 +75,7 @@ function openBuildModal(id){BM={id,q:1};renderBM()}
 function bmCost(){const b=BYID[BM.id],c={};for(const r in b.cost)c[r]=b.cost[r]*BM.q;return c}
 function bmUpd(){renderBM();const e=$('#bmq');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}}
 function bmMax(){const b=BYID[BM.id];let n=999;for(const r in b.cost)n=Math.min(n,Math.floor(S.res[r]/b.cost[r]));BM.q=Math.max(1,n);renderBM()}
-function doBuild(inst){const b=BYID[BM.id],cost=bmCost(),gm=bgems(b,BM.q);if(!canPay(cost)){toast('Not enough resources. Tap + to buy more.');return}if(inst&&S.gems<gm){toast('Not enough prestige');return}
+function doBuild(inst){const b=BYID[BM.id],cost=bmCost(),gm=bgems(b,BM.q);if(!canPay(cost)){const sh=Object.keys(cost).filter(r=>(r==='coins'?S.coins:S.res[r])<cost[r]).map(r=>'Need '+fmt(cost[r])+' '+(r==='coins'?'coins':RNAME[r]||r)+', have '+fmt(Math.floor(r==='coins'?S.coins:S.res[r]||0)));toast(sh.join('. ')+'. Tap + to buy more.');return}if(inst&&S.gems<gm){toast('Not enough prestige');return}
   pay(cost);if(inst){S.gems-=gm;S.bcnt[b.id]+=BM.q;toast(b.n+' x'+BM.q+' built')}else{S.q.push({t:'build',id:b.id,qty:BM.q,left:b.days});S.bq[b.id]=(S.bq[b.id]||0)+BM.q;toast(b.n+' started: '+b.days+' days')}
   closeModal();updHUD();refreshOpen()}
 /* ================= TRADE ================= */
