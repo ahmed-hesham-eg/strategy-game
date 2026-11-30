@@ -401,7 +401,7 @@ setInterval(function(){try{if(!document.documentElement.classList.contains('ar')
 const NUM=/(?:\d+(?:[,.]\d+)*|NaN)/g;
 window.NX51=function(t){const u=t.replace(/[\u2066-\u2069]/g,'').trim();const nums=u.match(NUM)||[];const k=u.replace(NUM,'#');let v=D[k];if(v===undefined)return null;let i=0;return v.replace(/#/g,function(){const n=nums[i++];return n===undefined?'':'\u2066'+n+'\u2069'})};
 }catch(e){console.log('nx51',e)}})();
-(function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
+(function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
 window.BUILD50=window.BUILD50||'dev';
 (function(){
