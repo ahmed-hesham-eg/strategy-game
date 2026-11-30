@@ -914,6 +914,7 @@ function tlabs(t){if(!/^Lab [12]/.test(t)||t.indexOf(' | ')<0)return null;
   return p}).join(' | ')}
 function tu(s){var t=s.trim();if(!t)return null;
  if(G.CAP51&&G.CAPAR53&&!G._cm53){for(var ck in G.CAPAR53)if(!G.CAP51[ck])G.CAP51[ck]=G.CAPAR53[ck];G._cm53=1}
+ var rj=/^(.+?) refused your ([^.]+)\. (.+)$/.exec(t);if(rj&&!/Demand|demand/.test(rj[2])){var r2=tu(rj[3]);if(r2)return s.replace(t,nameAr(rj[1])+' رفضت '+(tu(rj[2])||rj[2])+'. '+r2)}
  var sf=/^Sent force (\S+) vs defending force (\S+) \(each swings (\d+)% by luck\)$/.exec(t);if(sf)return s.replace(t,'القوة المرسلة \u2066'+sf[1]+'\u2069 مقابل القوة المدافعة \u2066'+sf[2]+'\u2069 (يتأرجح كل جانب \u2066'+sf[3]+'%\u2069 بالحظ)');
  if(/[\u0600-\u06ff]/.test(t)&&/Occupied \d+%/.test(t))return s.replace(/Occupied (\d+)%/g,function(_,n){return 'المحتل '+sg(n+'%')});
 
