@@ -11,6 +11,8 @@ if '#(p3t|' not in h:
 h=h.replace("!(S.rdone||[]).length)return {n:'>',t:'Start your first research.'","!(S.rcur||(typeof S.rdone==='number'?S.rdone:(S.rdone||[]).length)))return {n:'>',t:'Start your first research.'")
 h=h.replace("Egypt, '+CD.EGY.name+', sits at '+Math.round(S.rel.EGY)+' relations.","'+(function(){var t=null;try{t=relTable(MY).near[0]}catch(e){}return t?'Our nearest neighbour, '+t.name+', sits at '+Math.round(S.rel[t.iso]!=null?S.rel[t.iso]:t.v)+' relations.':''})()+'")
 h=h.replace("Sends 5% of your infantry as a show of strength. They come back after the visit.","A show of strength. When the visit ends, relations with this country rise by 8. Your army stays at home at full strength.")
+h=h.replace("for:'{patron} is watching what we choose.'}","for:(JSON.stringify(e).indexOf('{patron}')>=0?'{patron} is watching what we choose.':'Other governments will watch how we handle this.')}")
+h=h.replace("t:'Decision: '+l+' days left'","t:'Decision: '+(function(){try{var c=card10(S.scene9);return c&&c.title?c.title+', ':''}catch(e){return ''}})()+l+' days left'")
 js=''.join(open(f,encoding='utf-8').read()+'\n' for f in sorted(glob.glob(os.path.join(here,'p3_*.js'))))
 assert '</script>' not in js
 i=h.rindex('</body>')

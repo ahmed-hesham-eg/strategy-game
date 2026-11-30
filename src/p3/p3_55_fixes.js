@@ -16,6 +16,8 @@ const _mb=mbase;
 mbase=function(m){try{const b=S.p3&&S.p3.b0;if(b&&m.k==='build')return b.bcnt[m.a]||0;if(b&&m.k==='unit')return b.units[m.a]||0}catch(e){}return _mb.apply(this,arguments)};
 const _bg=beginGame;
 beginGame=function(){const r=_bg.apply(this,arguments);try{P3.st().b0={bcnt:Object.assign({},S.bcnt),units:Object.assign({},S.units)}}catch(e){}return r};
+const st2=document.createElement('style');st2.textContent='body.p3modal #ten27{display:none!important}#ten27{max-width:236px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}';document.head.appendChild(st2);
+setInterval(function(){try{const d=document.querySelector('.dlg');document.body.classList.toggle('p3modal',!!(d&&d.offsetWidth>0))}catch(e){}},300);
 if(/^#p3t55/.test(location.hash)){setTimeout(function(){const out={err:[]};window.addEventListener('error',function(e){out.err.push(String(e.message))});
  try{P3.testGame('EGY');P3.st().tut={i:0,done:1};closeModal();
   /* missions: what you built since the game began counts when you accept the mission */
@@ -31,6 +33,12 @@ if(/^#p3t55/.test(location.hash)){setTimeout(function(){const out={err:[]};windo
   S.p3.lastAct=null;fl(iso).pact=false;S.rel[iso]=45;Math.random=function(){return .9999};runAct('pact',0,0);for(let i=0;i<12&&!S.p3.lastAct;i++)tickDay();Math.random=R;
   out.refused=!!(S.p3.lastAct&&S.p3.lastAct.refused);if(!out.refused)out.err.push('refusal not reported');
  
+  /* adviser lines: no named patron on events that never involve a foreign country */
+  try{const E=window.EVENTS2||[];let bad=0,neutral=0;E.forEach(function(e){const f=(e.adv&&e.adv.for)||'';const j=JSON.stringify(Object.assign({},e,{adv:0}));if(/\{patron\}/.test(f)&&j.indexOf('{patron}')<0)bad++;if(/Other governments/.test(f))neutral++});out.advFor={events:E.length,bad:bad,neutral:neutral};if(bad)out.err.push('adviser names a patron on '+bad+' events with no foreign country')}catch(e){out.err.push('advFor '+e.message)}
+  /* chips: hidden while a panel is open, decision chip names the decision */
+  S.scene9={id:'e2_strike_general',d0:S.day,tk:{}};updHUD();tickDay();
+  const ch=document.getElementById('ten27');out.chip=ch?ch.textContent:'none';if(!ch||!/General strike|A general strike/i.test(ch.textContent))out.err.push('chip does not name the decision: '+out.chip);
+  openMenu();document.body.classList.toggle('p3modal',true);out.chipHidden=ch&&getComputedStyle(ch).display==='none'?1:0;if(!out.chipHidden)out.err.push('chip visible over modal');closeModal();document.body.classList.toggle('p3modal',false);S.scene9=null;
   /* advisors text: no repeated country name, for several countries */
   out.adv=[];['EGY','USA','MLT','JPN'].forEach(function(i){S.name='T';S.pick=false;beginGame(i);closeModal();openChat();const d=document.querySelectorAll('.dlg');const tx=d[d.length-1].innerText;const m=tx.match(/Chief of Staff:[^\n]*/);out.adv.push((m?m[0]:'none').slice(0,110));if(!m||/(\b[A-Z][a-z]+), \1\b/.test(m[0])||/Egypt, Egypt/.test(m[0])||/relations/.test(m[0])===false)out.err.push('advisor text bad for '+i);closeModal()});
  }catch(e){out.err.push('x '+e.message)}
