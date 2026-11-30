@@ -398,3 +398,12 @@ body.dlgopen28 #pz33{display:none}
 @media (min-width:481px) and (max-height:520px){html body #newsbar{bottom:78px!important;left:100px!important;right:100px!important;width:auto!important}#pz33{bottom:108px!important}}
 /* fix43: portrait toast sits above the Paused cue so neither covers the other */
 @media (max-width:480px){html body #toast{bottom:204px!important}}
+/* fix44: the toast never shares the Paused cue's box (desktop and tall landscape); portrait build tabs show their names; the top bar keeps the income visible */
+@media (min-width:481px) and (min-height:521px){html body #toast{bottom:128px!important}#pz33{bottom:84px!important}html body #newsbar{bottom:60px!important}}
+@media (max-width:480px){
+.btab .cap35{display:block!important;font-size:9px}
+.btab{height:46px!important;min-height:46px!important}
+#topin>.cnt{padding:0 2px!important;gap:1px!important;font-size:10.5px!important}
+#topin>.cnt small{font-size:9px!important}
+#topin .sep{margin:0 1px!important}
+}
