@@ -12,7 +12,7 @@ const CD={};
   rows.forEach(r=>{const p=r.split('|');CD[p[0]]={iso:p[0],cap:p[1],pop:+p[2]*1e6,army:+p[3]*1e6,rel:p[4],ide:p[5],flag:p[6]}});
   window.MAP.forEach(m=>{
     let c=CD[m.id];const h=hash(m.id);const [lon,lat]=minv(m.cx,m.cy);
-    if(!c){const pop=Math.max(0.3e6,Math.round(m.a/9000)*1e5+h%30*1e5);const rel=(lon>-20&&lon<65&&lat<35&&lat>5)?'Islam':(lon>65&&lon<145&&lat>-10)?'Buddhism':(lat<-5&&lon<-30)?'Catholicism':(lon<-60?'Catholicism':'Christianity');
+    if(!c){const POPFIX={SYC:0.121354e6};const pop=POPFIX[m.id]||Math.max(0.3e6,Math.round(m.a/9000)*1e5+h%30*1e5);const rel=(lon>-20&&lon<65&&lat<35&&lat>5)?'Islam':(lon>65&&lon<145&&lat>-10)?'Buddhism':(lat<-5&&lon<-30)?'Catholicism':(lon<-60?'Catholicism':'Christianity');
       c=CD[m.id]={iso:m.id,cap:m.n,pop,army:Math.max(2e4,Math.round(pop*0.0045/1e4)*1e4),rel,ide:['Democracy','Authoritarian','Conservatism','Socialism','Monarchy'][h%5],flag:genFlag(m.id),minor:true}}
     c.n=NAMEFIX[m.n]||m.n.toUpperCase();c.name=m.n==='United States of America'?'United States':m.n;m.c=c;c.m=m;c.lon=lon;c.lat=lat;
     c.coins=Math.round(c.pop*0.01);c.votes=Math.round(Math.sqrt(c.pop/1e6)*4.8)||1;c.attr=Math.round(c.pop/1e6*0.675)||1;
