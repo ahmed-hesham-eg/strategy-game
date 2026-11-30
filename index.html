@@ -5391,13 +5391,15 @@ setInterval(()=>{try{if(ISTEST&&!/svt/.test(location.hash))return;if(!S||S.pick|
 /* auto-pause while any dialog or full panel is open; resume the saved speed when all are closed */
 (function(){
 function chip(){let e=document.getElementById('pz50');if(!e){e=document.createElement('div');e.id='pz50';e.style.cssText='position:fixed;left:50%;top:44px;transform:translateX(-50%);z-index:9998;background:#10202ccc;color:#f2c14e;border:1px solid #f2c14e;border-radius:12px;padding:3px 10px;font:600 11px system-ui;pointer-events:none;display:none';document.body.appendChild(e)}
- const on=S&&S.rs50;e.textContent=on?'Paused while open':'';e.style.display=on?'block':'none'}
+ const on=S&&S.rs50&&!titleUp();e.textContent=on?'Paused while open':'';e.style.display=on?'block':'none'}
+function titleUp(){try{const vis=e=>{if(!e)return false;const c=getComputedStyle(e),r=e.getBoundingClientRect();return c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>.05&&r.width>200&&r.height>150&&!e.classList.contains('gone')};return vis(document.getElementById('start'))||vis(document.getElementById('menu60'))||vis(document.getElementById('intro60'))}catch(e){return false}}
 function overlayOpen(){try{
+  if(titleUp())return false;
   if(document.querySelector('.dlg,.mdl'))return true;
   if(window.F1&&F1.style.display!=='none'&&F1.innerHTML)return true;
   return false}catch(e){return false}}
 setInterval(()=>{try{
-  if(!S||S.pick||!S.missions||S.over){chip();return}
+  if(!S||S.pick||!S.missions||S.over||titleUp()){if(S&&S.rs50&&titleUp()){const s=S.rs50;S.rs50=0;setSpeed(s)}chip();return}
   if(overlayOpen()){if(S.speed>0&&!S.rs50&&!window.__noap){S.rs50=S.speed;setSpeed(0)}}
   else if(S.rs50){const s=S.rs50;S.rs50=0;setSpeed(s)}
   chip()}catch(e){}},250);
@@ -5422,7 +5424,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;try{if(F2&&F2
 /* a paused game must not tick: some code sets S.speed=0 without stopping the timer */
 setInterval(()=>{try{if(S&&S.speed===0&&window._tm){clearInterval(window._tm);window._tm=null}}catch(e){}},200);
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130150331';
+window.BUILD50='20261130151032';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -5669,7 +5671,6 @@ window.addEventListener('load',function(){
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
 <!--L4-BEGIN--><script>/* lane4/art4.js  (Lane 4: art and sound). One self-contained file, injected after the normal build by inject.py.
    Adds: event picture variety, minister portraits, building category pictures, big full-screen moments,
    a newspaper front page, layered synthesized sound (calm and tense music, new effects), and a haptics switch.
@@ -6140,4 +6141,6 @@ G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0
 
 </script><!--L4-END-->
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
 </body></html>
