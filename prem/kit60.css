@@ -191,3 +191,23 @@ html body #toast{display:block!important}
 .dlg .mfoot{flex-wrap:wrap!important;gap:6px!important}
 .dlg .mfoot .btn{white-space:normal!important;font-size:12px!important;line-height:1.1!important;padding-left:6px!important;padding-right:6px!important;min-width:0!important;height:auto!important;min-height:34px}
 }
+/* fix10: landscape and small fixes */
+#pz50{left:8px!important;top:auto!important;bottom:54px!important;transform:none!important;font-size:0!important;padding:2px 9px!important}
+#pz50:after{content:"Paused";font:600 11px system-ui}
+span.btn[onclick*="payArmy410"]{display:block!important;width:max-content;margin:6px 0 2px!important;position:static!important;transform:none!important}
+.mdl .bgrid{padding-top:12px}
+@media (max-height:500px){
+.mdl .l4cat{height:44px!important;overflow:hidden}.mdl .l4cat img{height:100%!important;object-fit:cover}
+.mdl .mth.bart{height:104px!important;width:150px!important}.mdl .mth.bart .a13b,.mdl .mth.bart img{height:100%!important}
+html body #toast{top:46px!important;bottom:auto!important}
+}
+/* strength legend sits above the news bar, clear of the tip bar */
+#rlegend{top:auto!important;bottom:62px!important;right:56px!important}
+@media (max-width:480px){#rlegend{right:8px!important;bottom:136px!important;flex-wrap:wrap;max-width:60vw}}
+/* tech tree tiles: long names wrap, progress text never clips */
+.node2 .nm2{min-width:0;overflow-wrap:break-word}.node2 .nb{white-space:nowrap}.node2 .nb .pb2{min-width:18px}
+/* research trees on phones: readable cards, scroll sideways */
+@media (max-width:600px){
+.branch .ngrid.n22{grid-template-columns:repeat(5,150px)!important;overflow:auto!important;justify-content:start!important;-webkit-overflow-scrolling:touch}
+.branch .n22 .node2{font-size:12px}.branch .n22 .nm2{line-height:1.1}
+}
