@@ -343,6 +343,8 @@ const _ag=atGo;atGo=function(){const iso=AT&&AT.iso;const r=_ag.apply(this,argum
 /* fix50 (tester 8): a click that lands right as a dialog closes cannot hit Declare war on the sheet under it */
 (function(){try{let t=0;const _c=closeModal;closeModal=function(){t=Date.now();return _c.apply(this,arguments)};const _f=fmodal;fmodal=function(){t=Date.now();return _f.apply(this,arguments)};
  document.addEventListener('click',function(e){try{const b=e.target.closest&&e.target.closest('.btn.red,.btn');if(b&&/^Declare war on/.test((b.textContent||'').trim())&&Date.now()-t<550){e.stopPropagation();e.preventDefault()}}catch(x){}},true)}catch(e){window.ERRGRD50=''+e}})();
+/* lane1: timed/instant action handlers never fail silently: show a toast and log the error */
+(function(){try{['doTrade','runAct','doBuild','doTrain'].forEach(function(n){var f=window[n];if(typeof f!=='function'||f.__safe50)return;var g=function(){try{return f.apply(this,arguments)}catch(e){try{window.ERRACT50=(window.ERRACT50||[]);window.ERRACT50.push(n+': '+(e&&e.message));console.error('action '+n+' failed',e);toast('That did not go through. Try again.')}catch(x){}}};g.__safe50=1;window[n]=g})}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
 window.BUILD50=window.BUILD50||'dev';
 (function(){
