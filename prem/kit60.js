@@ -287,3 +287,20 @@ renderBuild=function(){var r=_rb.apply(this,arguments);try{document.querySelecto
 (function(){try{var _p=pref22;pref22=function(k,v){var r=_p.apply(this,arguments);try{if(k==='lang'&&typeof window.lang60==='function'){window.lang60();setTimeout(window.lang60,60)}}catch(x){}return r}}catch(e){}})();
 /* fix50: Settings: the "123" choice is drawn by CSS so Arabic digit mode cannot turn it into Arabic digits */
 (function(){try{var _o=openSet22;openSet22=function(){var r=_o.apply(this,arguments);try{document.querySelectorAll('.dlg .btn[onclick*="pref22(\'dig\',\'en\')"]').forEach(function(b){b.textContent='';b.classList.add('dg47en')})}catch(x){}return r}}catch(e){}})();
+
+/* fix52: the "My routes only" chip is placed under the deposits chip (left side), clear of the map labels, borders and the right icon column. It is kept in place by measuring, so it follows any layout. */
+(function(){try{function place(){var c=document.querySelector('#tlbtn .rtc3'),b=document.getElementById('tlbtn'),d=document.getElementById('dep34');if(!c||!b)return;
+  var br=b.getBoundingClientRect(),dr=d&&d.offsetWidth?d.getBoundingClientRect():null;if(!br.width)return;
+  var L=dr?dr.left:62,T=dr?dr.bottom+4:112;var l=Math.round(L-br.left),t=Math.round(T-br.top);
+  if(c.dataset.p60!==l+','+t){c.dataset.p60=l+','+t;c.style.left=l+'px';c.style.top=t+'px'}}
+  setInterval(place,400);window.addEventListener('resize',place);place()}catch(e){}})();
+/* fix53: the army/relations legend sits just above the news ticker (measured), so the ticker and bottom bar never clip it. */
+(function(){try{function lift(){var g=document.getElementById('rlegend'),n=document.getElementById('newsbar');if(!g||!n||getComputedStyle(g).display==='none')return;
+  var nr=n.getBoundingClientRect();if(!nr.height)return;var top=nr.top,pz=document.getElementById('pz33');if(pz&&pz.offsetHeight&&getComputedStyle(pz).display!=='none'){var pr=pz.getBoundingClientRect();if(pr.top<top)top=pr.top}var b=Math.round(innerHeight-top+6);if(g.dataset.l53!==String(b)){g.dataset.l53=b;g.style.setProperty('bottom',b+'px','important');g.style.setProperty('top','auto','important')}}
+  setInterval(lift,300);window.addEventListener('resize',lift)}catch(e){}})();
+
+/* fix53: tips and toasts never linger. They clear on a tap elsewhere, on a tab change, and when a dialog opens (a toast fired after the dialog is open still shows, so errors inside dialogs stay visible). */
+(function(){try{function clr(){var t=document.getElementById('toast');if(t)t.classList.remove('on');var p=document.getElementById('tip10');if(p)p.style.display='none'}
+  document.addEventListener('pointerdown',function(e){if(e.target&&e.target.closest&&e.target.closest('#toast'))return;clr()},true);
+  var n0=0;setInterval(function(){var n=document.querySelectorAll('#f1 .dlg,#f2 .dlg,#fl .dlg').length;if(n>n0)clr();n0=n},120);
+  var rs=window.renderSheet;if(typeof rs==='function'){window.renderSheet=renderSheet=function(){clr();return rs.apply(this,arguments)}}}catch(e){}})();

@@ -5745,7 +5745,12 @@ window.NX51=function(t){const u=t.replace(/[\u2066-\u2069]/g,'').trim();const nu
 }catch(e){console.log('nx51',e)}})();
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130233731';
+<<<<<<< HEAD
+window.BUILD50='20261130234106
+20261130234106';
+=======
+window.BUILD50='20261130233346';
+>>>>>>> origin/main
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6063,6 +6068,17 @@ window.addEventListener('load',function(){
 
 
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -7121,7 +7137,7 @@ var RULES=[
 [/^Day ([\d\u0660-\u0669]+) \u2014 (.+)$/,function(m){var q=tu(m[2]);return 'اليوم \u2066'+m[1]+'\u2069 \u2014 '+(q?q.trim():m[2])}],
 [/^Quiet days in (.+)\. Markets wait\.$/,function(m){return 'أيام هادئة في '+nm(m[1])+'. الأسواق تنتظر.'}],
 [/^Reason: (.+)$/,function(m){var q=tu(m[1]);return 'السبب: '+(q?q.trim():cnames(m[1]))}],
-[/^(.+?) refused your ([^.]+)\. (.+)$/,function(m){var q=tu(m[3]);return nm(m[1])+' رفضت '+(tu(m[2])||m[2]).trim()+'. '+(q?q.trim():cnames(m[3]))}],
+[/^(.+?) refused your ([^.]+)\. (.+)$/,function(m){var q=tu(m[3]);return nm(m[1])+' رفضت '+(tu(m[2])||m[2]).trim()+' '+(q?q.trim():cnames(m[3]))}],
 [/^(.+) does not trust you yet\.$/,function(m){return nm(m[1])+' لا تثق بك بعد.'}],
 [/^(.+) is wary of your politics\.?$/,function(m){return nm(m[1])+' متوجسة من سياستك.'}],
 [/^(.+) is not ready\. Improve relations and ask again\.$/,function(m){return nm(m[1])+' غير مستعدة. حسّن العلاقات واطلب مجددًا.'}],
@@ -7395,10 +7411,14 @@ G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0
 
 </script><!--L4-END-->
 
+<<<<<<< HEAD
 
 
 
 
+
+=======
+>>>>>>> origin/main
 
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
 </body></html>
