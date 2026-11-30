@@ -116,7 +116,7 @@ function innerEvents(){const d=S.day;if(S.over)return;
   if(S.appr<45&&Math.random()<(45-S.appr)/2200*secF&&!(S.st&&S.st.left>0)){S.st={left:5};popup('Strike','<p class="pt">Workers walked out because approval is only '+Math.round(S.appr)+'%. Labor drops 30% for 5 days.</p><p class="pt">Fund Health and Security, lower taxes, or fix shortages to calm them.</p>')}
   if(S.appr<38&&Math.random()<.005*secF&&!(S.bo&&S.bo.left>0)){S.bo={left:6,loss:.18};popup('Sabotage at a power station','<p class="pt">Unknown saboteurs hit the grid. You lose 18% of your power for 6 days. More security funding lowers the odds.</p>')}
   if(d%30===0){const h=Object.values(CD).filter(c=>c.iso!==MY&&!S.cap[c.iso]&&S.rel[c.iso]<18&&c.army>2e5);if(h.length&&Math.random()<.35*secF&&!(S.bo&&S.bo.left>0)){const c=h[Math.floor(Math.random()*h.length)];S.bo={left:5,loss:.1};S.appr-=2;popup('Foreign sabotage','<p class="pt">Agents of '+c.name+' blew up part of your grid: -10% power for 5 days.</p>')}}
-  if(S.appr<10&&Math.random()<.04){S.over='revolt';showEnd('revolt')}}
+  }
 /* ---------- status chips ---------- */
 function updStat(){const e=$('#stat');if(!e||!S.min)return;const pf=powerF(),lf=laborF(),a=Math.round(S.appr);const g=Math.round(elecGen()),u=Math.round(elecUse());
   const cl=v=>v>=.98?'ok':v>=.75?'warn':'bad';
