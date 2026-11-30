@@ -10,8 +10,8 @@ Status values: TODO / DONE. DONE needs: implemented + tested in running game + o
   - proof: 
 - [ ] 1.3 Relations map mode: make the tint more transparent so hillshade, rivers and mountains stay visible. Lines only for allies (thin green) and enemies at war with me (thin red dashed), maximum about 8; tapping a country shows only its own links.
   - proof: 
-- [ ] 1.4 Flag pins: every flag must sit on its own country (a Russia-like flag appears in central Europe). Check every country, list mismatches, fix all.
-  - proof: 
+- [x] 1.4 Flag pins: every flag must sit on its own country (a Russia-like flag appears in central Europe). Check every country, list mismatches, fix all.
+  - proof: DONE, test hash #pins22 checks all 240 map countries: pin inside own shape (3 tiny islands MAF, BLM, MAC were outside, fixed), flag exists for all, lookalike flags SVK, SVN, MDA, TCD, HRV, PRY, ECU, MLI, JOR, PSE, NIC, SLV now distinct; result bad=[] nof=[]; only true twins remain (FRA/GUF, MCO/ALD, CS-KM/HMD). 
 - [ ] 1.5 Start economy: income is negative (about -650 to -750 per day) and happiness slowly drops with no player action. Fix the starting balance so a new player can survive and grow, and add a tooltip showing where money comes from and goes.
   - proof: 
 - [ ] 1.6 Settings: the dialog must scroll (the color-blind option is cut off); remove or fill the empty shield panel; sound volume slider plus separate effects and music switches; sounds must not stack into noise; music loops smoothly; the color-blind mode must change the map and UI colors for real (patterns or icons per relation level).
