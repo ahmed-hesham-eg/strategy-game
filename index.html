@@ -4527,7 +4527,7 @@ function lines(){const g=document.querySelector('.ngrid');if(!g)return;let sv=g.
  for(let r=0;r<NR;r++)for(let c=1;c<5;c++){const to=P(r,c);if(!to)continue;pre(RB,r,c).forEach(p=>{const fr=P(p[0],p[1]);if(!fr)return;const ok=nlv(RB,p[0],p[1])>=1;const mx=(fr.r+to.l)/2;d+='<path d="M'+fr.r+' '+fr.y+'C'+mx+' '+fr.y+' '+mx+' '+to.y+' '+to.l+' '+to.y+'" fill="none" stroke="'+(ok?'#3f9a3a':'#8a7a5a')+'" stroke-width="'+(ok?2.5:2)+'" '+(ok?'':'stroke-dasharray="4 3" ')+'stroke-linecap="round"/>'})}
  g.insertAdjacentHTML('afterbegin','<svg class="pl22" width="'+w+'" height="'+h+'" style="position:absolute;left:0;top:0;pointer-events:none;z-index:0">'+d+'</svg>')}
 renderBranch=function(){ens();const t=RTREE[RB];
- let h='<div class="bhd"><div class="back" onclick="openResearch()">'+ic('back',18)+'</div><span>'+t.n+'</span><em>Bonus +'+Math.round(rbonus(RB)*100)+'% &middot; Labs busy: '+((S.rcur?1:0)+(S.rcur2?1:0))+' of '+(open2()?2:1)+(open2()?'':' &middot; Lab 2 opens after 8 different cards ('+Math.min(8,rcards())+'/8)')+(contracts()?' &middot; Contracts '+contracts()+' (-'+Math.round(cut()*100)+'% time)':'')+'</em></div><div class="ngrid n22">';
+ let h='<div class="bhd"><div class="back" onclick="openResearch()">'+ic('back',18)+'</div><span>'+t.n+'</span><em>Branch bonus +'+Math.round(rbonus(RB)*100)+'% &middot; Labs busy: '+((S.rcur?1:0)+(S.rcur2?1:0))+' of '+(open2()?2:1)+(open2()?'':' &middot; Lab 2 opens after 8 different cards ('+Math.min(8,rcards())+'/8)')+(contracts()?' &middot; Contracts '+contracts()+' (-'+Math.round(cut()*100)+'% time)':'')+'</em></div><div class="ngrid n22">';
  for(let r=0;r<NR;r++)for(let c=0;c<5;c++){const lv=nlv(RB,r,c),lk=nlocked(RB,r,c),run=busyAt(RB,r,c);const nm=t.rows[r][c];if(!nm)continue;const cs=Math.max(1,Math.round(rcost(RB,r,c)*(1-cut())));const rc=run?(S.rcur&&S.rcur.b===RB&&S.rcur.r===r&&S.rcur.c===c?S.rcur:S.rcur2):null;
   h+='<div class="ncell" data-n="'+r+'-'+c+'"><div class="node2'+(lk?' lock':'')+(lv>=5?' max':'')+(run?' run':'')+'" onclick="nodeClick('+r+','+c+')"><div class="ni2">'+ic(nodeIcon(RB,nm),22)+'</div><div class="nm2">'+nm+'</div><div class="tr2" style="background:'+TCOL[c]+'">'+ROM[c]+'</div><div class="nb">'+ic('clock',12)+(run?'<b style="color:#17701f">'+realLeft50(rc)+' d left</b>':cs)+'<div class="pb2"><i style="width:'+(run?Math.max(10,Math.round((lv+(1-rc.left/rc.total))*20)):lv*20)+'%"'+(run?' title="Researching now"':'')+'></i></div>'+lv+'/5</div></div></div>'}
  h+='</div>';fshow('branch','<div class="branch">'+h+'</div>',{full:1,re:renderBranch});setNav(null);setTimeout(lines,30)};
@@ -5503,7 +5503,7 @@ setInterval(()=>{try{if(S&&S.speed===0&&window._tm){clearInterval(window._tm);wi
  const _b=renderBranch;renderBranch=function(){const r=_b.apply(this,arguments);try{const R=rate42();const em=document.querySelector('.bhd em');if(em&&R.r>0&&R.pw<1)em.textContent+=' \u00B7 Labs at half speed: power shortage'}catch(e){}return r}})();
 (function(){const _t=tickDay;tickDay=function(){const d0=S.rdone;const r=_t.apply(this,arguments);try{if(S.rdone!==d0){if(document.querySelector('.branch')&&typeof renderBranch==='function')renderBranch();else if(document.querySelector('.rcard')&&typeof openResearch==='function'&&!document.querySelector('.dlg'))openResearch()}}catch(e){}return r}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130165632';
+window.BUILD50='20261130165847';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6297,10 +6297,13 @@ function ttpl(t){var cs=[],k=t,r=cre();
  var a=G.AR4&&AR4.s&&AR4.s[k];if(!a)return null;var i=0,j=0;
  return a.replace(/\{([nc])\}/g,function(m,x){if(x==='c'){var v=cs[j++];return v===undefined?'':nm(v)}var v2=nums[i++];return v2===undefined?'':'\u2066'+v2.replace('-','\u2212')+'\u2069'})}
 
-function thead(t){if(!/^Bonus /.test(t)||t.indexOf(' \u00b7 ')<0)return null;
+function thead(t){if(!/^(Branch b|B)onus /.test(t)||t.indexOf(' \u00b7 ')<0)return null;
  return t.split(' \u00b7 ').map(function(p){var m;
-  if((m=/^Bonus \+(\d+)%$/.exec(p)))return 'المكافأة +'+m[1]+'%';
+  if((m=/^(?:Branch b|B)onus \+(\d+)%$/.exec(p)))return (/^Branch/.test(p)?'مكافأة الفرع +':'المكافأة +')+m[1]+'%';
   if((m=/^Labs (\d)\/(\d)( \(2nd lab after 8 researches\))?$/.exec(p)))return 'المختبرات '+m[1]+'/'+m[2]+(m[3]?' (المختبر الثاني بعد 8 أبحاث)':'');
+  if((m=/^Labs busy: (\d) of (\d)$/.exec(p)))return 'المختبرات المشغولة: '+m[1]+' من '+m[2];
+  if((m=/^Lab 2 opens after 8 different cards \((\d)\/8\)$/.exec(p)))return 'المختبر الثاني يفتح بعد 8 بطاقات مختلفة ('+m[1]+'/8)';
+  if((m=/^Labs at half speed: power shortage$/.exec(p)))return 'المختبرات بنصف السرعة: نقص الكهرباء';
   if((m=/^Contracts (\d+) \(-(\d+)% time\)$/.exec(p)))return 'العقود '+m[1]+' (\u2212'+m[2]+'% من الوقت)';
   return p}).join(' \u00b7 ')}
 function tu(s){var t=s.trim();if(!t)return null;
@@ -6327,6 +6330,7 @@ G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0
 
 </script><!--L4-END-->
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
 
 
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->

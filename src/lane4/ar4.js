@@ -159,10 +159,13 @@ function ttpl(t){var cs=[],k=t,r=cre();
  var a=G.AR4&&AR4.s&&AR4.s[k];if(!a)return null;var i=0,j=0;
  return a.replace(/\{([nc])\}/g,function(m,x){if(x==='c'){var v=cs[j++];return v===undefined?'':nm(v)}var v2=nums[i++];return v2===undefined?'':'\u2066'+v2.replace('-','\u2212')+'\u2069'})}
 
-function thead(t){if(!/^Bonus /.test(t)||t.indexOf(' \u00b7 ')<0)return null;
+function thead(t){if(!/^(Branch b|B)onus /.test(t)||t.indexOf(' \u00b7 ')<0)return null;
  return t.split(' \u00b7 ').map(function(p){var m;
-  if((m=/^Bonus \+(\d+)%$/.exec(p)))return 'المكافأة +'+m[1]+'%';
+  if((m=/^(?:Branch b|B)onus \+(\d+)%$/.exec(p)))return (/^Branch/.test(p)?'مكافأة الفرع +':'المكافأة +')+m[1]+'%';
   if((m=/^Labs (\d)\/(\d)( \(2nd lab after 8 researches\))?$/.exec(p)))return 'المختبرات '+m[1]+'/'+m[2]+(m[3]?' (المختبر الثاني بعد 8 أبحاث)':'');
+  if((m=/^Labs busy: (\d) of (\d)$/.exec(p)))return 'المختبرات المشغولة: '+m[1]+' من '+m[2];
+  if((m=/^Lab 2 opens after 8 different cards \((\d)\/8\)$/.exec(p)))return 'المختبر الثاني يفتح بعد 8 بطاقات مختلفة ('+m[1]+'/8)';
+  if((m=/^Labs at half speed: power shortage$/.exec(p)))return 'المختبرات بنصف السرعة: نقص الكهرباء';
   if((m=/^Contracts (\d+) \(-(\d+)% time\)$/.exec(p)))return 'العقود '+m[1]+' (\u2212'+m[2]+'% من الوقت)';
   return p}).join(' \u00b7 ')}
 function tu(s){var t=s.trim();if(!t)return null;
