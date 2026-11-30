@@ -659,7 +659,7 @@ const ACTS=[
  {k:'troops',pg:0,n:'Send Troops',art:'troops',coins:5000,days:3,info:'Sends 5% of your infantry as a show of strength. They come back after the visit.',need:()=>null,eff:(c)=>{rel(c.iso,8)}},
  {k:'call',pg:0,n:'Call to Arms',art:'arms',coins:8000,days:2,info:'Your allies add 15% to the power of your next attack.',need:(c)=>!fl(c.iso).alliance?'Only allies answer the call':null,eff:(c)=>{S.callBonus=Math.max(S.callBonus,.15)}},
  {k:'sanction',pg:0,n:'Impose Sanctions',off:'Lift Sanctions',art:'sanction',coins:10000,days:2,flag:'sanction',info:'Cut their trade. Their treasury shrinks every day and relations fall.',need:()=>null,eff:(c)=>{rel(c.iso,-15)}},
- {k:'attack',pg:1,n:'Declare war',art:'attack',coins:0,days:0,info:'Declare war and send an army. Attacking a country with no reason hurts your reputation.',need:()=>null,eff:null,special:'attack'},
+ {k:'attack',pg:1,n:'Attack Country',art:'attack',coins:0,days:0,info:'Send an army against this country.',need:()=>null,eff:null,special:'attack'},
  {k:'spy',pg:1,n:'Espionage',art:'spy',coins:12000,days:3,info:'Learn the true size of their army.',need:()=>null,eff:(c)=>{fl(c.iso).spied=S.day;note('Espionage report: '+c.name+' fields '+fmt(c.army)+' power.')}},
  {k:'sabotage',pg:1,n:'Sabotage',art:'sabotage',coins:25000,days:4,info:'Blow up their arsenals. Costs them 10% of their army. May fail and hurt relations.',need:()=>null,eff:(c)=>{if(Math.random()<.65){c.army=Math.round(c.army*.9);note('Sabotage worked. '+c.name+' lost 10% of its army.');rel(c.iso,-12)}else{note('Sabotage failed. Your agents were caught.');rel(c.iso,-25)}}},
  {k:'nuke',pg:1,n:'Nuclear War',art:'nuke',coins:0,days:6,info:'Fire one warhead. The target is destroyed and the world reacts. Needs a warhead from the Nuclear Program.',need:()=>S.nukes<1?'You need a warhead (Military, Nuclear Program)':null,eff:(c)=>{nuke(c)}},
@@ -1112,7 +1112,7 @@ function renderBranch(){const t=RTREE[RB];
 function nodeClick(r,c){const nm=RTREE[RB].rows[r][c],lv=nlv(RB,r,c);if(nlocked(RB,r,c)){toast('Research the previous card in the row first');return}
   const cs=rcost(RB,r,c),gm=Math.max(1,Math.ceil(cs*.5));const bonus=Math.round(rbonus(RB)*100);
   const h='<div class="bn"><span>'+nm+'</span></div><div class="mbody"><div class="mic">'+ic(nodeIcon(RB,nm),56)+'</div><div class="pt">Tier '+ROM[c]+'. Level '+lv+'/5.<br>Each level adds 1% to the '+RTREE[RB].n+' branch bonus ('+RTREE[RB].eff+'). Branch bonus now: +'+bonus+'%.<br>'+(S.rcur?'<span class="red">The lab is busy with another card.</span>':'')+'</div></div>'
-   +(lv>=5?'<div class="mfoot grn">Fully researched</div>':'<div class="mfoot"><div class="btn gold two" onclick="doRes('+r+','+c+',1)">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div><div class="btn green two" onclick="doRes('+r+','+c+',0)">Research<span class="sub">'+ic('clock',14)+cs+' d.</span></div></div>');
+   +(lv>=5?'<div class="mfoot grn">Fully researched</div>':'<div class="mfoot"><div class="btn gold two" onclick="doRes('+r+','+c+',1)">Instantly<span class="sub">'+ic('gem',14)+gm+'</span></div><div class="btn green two" onclick="doRes('+r+','+c+',0)">Research<span class="sub">'+ic('clock',14)+cs+' d.</span></div></div>');
   fmodal(mdl(h,'min(420px,calc(100% - 16px))'))}
 
 /* ================= MODAL KIT ================= */
@@ -1124,7 +1124,7 @@ function costRows(cost){let h='';for(const r in cost){const have=r==='coins'?S.c
 function infoModal(title,body,kind,btn){fmodal(mdl('<div class="bn"><span>'+title+'</span></div><div class="ibody"><div class="char">'+charSVG(kind)+'</div><div class="itext">'+body+'</div></div><div class="mfoot"><div class="btn green" onclick="closeModal()">Close</div>'+(btn?'<div class="btn gold" onclick="closeModal();'+btn[1]+'">'+btn[0]+'</div>':'')+'</div>','min(560px,calc(100% - 16px))'))}
 function openActModal(a,c,off){const cost=off?{}:actCost(a,c),dd=actDays(a,c),gm=Math.max(1,Math.ceil(dd*.7));
   const h='<div class="bn"><span>'+(off?a.off:a.n)+' · '+c.name+'</span></div><div class="mbody"><div class="mth">'+actThumb(a.art,'m'+a.k)+'</div><div class="mcol">'+costRows(cost)+(Object.keys(cost).length?'':'<div class="pt">Costs nothing.</div>')+'</div></div><div class="pt mpad">'+a.info+'</div>'
-  +twoBtn('<div class="btn gold two" onclick="runAct(\''+a.k+'\','+(off?1:0)+',1)">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div>','<div class="btn green two" onclick="runAct(\''+a.k+'\','+(off?1:0)+',0)">Start<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
+  +twoBtn('<div class="btn gold two" onclick="runAct(\''+a.k+'\','+(off?1:0)+',1)">Instantly<span class="sub">'+ic('gem',14)+gm+'</span></div>','<div class="btn green two" onclick="runAct(\''+a.k+'\','+(off?1:0)+',0)">Start<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
   fmodal(mdl(h))}
 function pickCountry(title,cb,filter){window._pk=cb;const list=Object.values(CD).filter(c=>c.iso!==MY&&!S.cap[c.iso]&&(!filter||filter(c))).sort((a,b)=>b.pop-a.pop).slice(0,60);
   let h='<div class="bn"><span>'+title+'</span></div><div class="sbody">';
@@ -1150,7 +1150,7 @@ function renderBM(){const b=BYID[BM.id],cost=bmCost();const gm=bgems(b,BM.q);
   const h='<div class="bn"><span>'+b.n+'</span></div><div class="mbody"><div class="mth bart">'+bArt(b.id,160,120)+'</div><div class="mcol">'+costRows(cost)+'</div></div>'
    +bar2(0,BM.q,'bmq','BM.q=Math.max(1,Math.floor(+this.value||1));bmUpd()','bmMax()','+10','BM.q+=10;renderBM()')
    +'<div class="mrows"><div class="row"><span>Production per day:</span><span class="rv">'+bmProd()+'</span></div>'+(b.use?'<div class="row"><span>Electricity consumption:</span><span class="rv">'+Math.round(b.use*BM.q*100)/100+' '+ic('bolts',16)+'</span></div>':'')+'</div>'
-   +twoBtn('<div class="btn gold two" onclick="doBuild(1)">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div>','<div class="btn green two" onclick="doBuild(0)">Build<span class="sub">'+ic('clock',14)+b.days+' d.</span></div>');
+   +twoBtn('<div class="btn gold two" onclick="doBuild(1)">Instantly<span class="sub">'+ic('gem',14)+gm+'</span></div>','<div class="btn green two" onclick="doBuild(0)">Build<span class="sub">'+ic('clock',14)+b.days+' d.</span></div>');
   fmodal(mdl(h,'min(540px,calc(100% - 16px))'))}
 function bmProd(){const b=BYID[BM.id],m=1+rbonus('eco');if(b.out){const r=Object.keys(b.out)[0];return fmt(b.out[r]*BM.q*m)+' '+ic(r==='coins'?'coin':r,18)}return fmt(b.elec*BM.q)+' '+ic('bolts',18)}
 /* trade */
@@ -1158,7 +1158,7 @@ function renderTrade(){if(!CD[TR.iso]){TR.iso='CAN'}const c=CD[TR.iso];const pri
   const h='<div class="bn"><span>Trade</span></div><div class="trsel"><div><label>Product:</label><div class="sel" onclick="event.stopPropagation();openRes(1,1)">'+ic('tri',10)+ic(TR.res,20)+RNAME[TR.res]+'</div></div><div><label>State:</label><div class="sel" onclick="pickTrade()">'+ic('tri',10)+flag(TR.iso,24,16)+c.name+'</div></div></div>'
    +bar2(0,TR.q,'trq','TR.q=Math.max(1,Math.floor(+this.value||1));trUpd()','trMax()','+1k','TR.q+=1000;renderTrade()')
    +'<div class="mrows"><div class="row"><span>Contract price:</span><span class="rv">'+fmt(price)+' '+ic('coin',20)+' <span style="font-size:11px;opacity:.7">('+fmt(Math.round(price/TR.q*100)/100)+' / unit)</span></span></div></div>'
-   +twoBtn('<div class="btn gold two" onclick="doTrade(1)">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div>','<div class="btn green two" onclick="doTrade(0)">Buy<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
+   +twoBtn('<div class="btn gold two" onclick="doTrade(1)">Instantly<span class="sub">'+ic('gem',14)+gm+'</span></div>','<div class="btn green two" onclick="doTrade(0)">Buy<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
   fmodal(mdl(h,'min(500px,calc(100% - 16px))'));S.mode='res'}
 /* ================= MILITARY / ARMY ================= */
 function openMil(){const P=[['attack','Attack Country'],['spy','Espionage'],['sabotage','Sabotage'],['capt','Captured Territories'],['nuke','Nuclear Program']];let h='<div class="pgrid">';
@@ -1172,7 +1172,7 @@ function renderTrain(){const u=UBYID[TU.id],cost=tuCost(),dd=tuDays(),gm=Math.ma
   const h='<div class="bn"><span>'+u.n+'</span></div><div class="mbody"><div class="mth bart" style="aspect-ratio:16/10">'+unitArt(u.art,160,100)+'</div><div class="mcol">'+costRows(cost)+'</div></div>'
    +bar2(0,TU.q,'tuq','TU.q=Math.max(1,Math.floor(+this.value||1));tuUpd()','tuMax()','+10','TU.q+=10;renderTrain()')
    +'<div class="mrows"><div class="row"><span>Power added:</span><span class="rv">'+fc(u.pw*TU.q)+' '+ic('arm',16)+'</span></div><div class="row"><span>In service now:</span><span>'+fc(S.units[u.id])+'</span></div></div>'
-   +twoBtn('<div class="btn gold two" onclick="doTrain(1)">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div>','<div class="btn green two" onclick="doTrain(0)">Train<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
+   +twoBtn('<div class="btn gold two" onclick="doTrain(1)">Instantly<span class="sub">'+ic('gem',14)+gm+'</span></div>','<div class="btn green two" onclick="doTrain(0)">Train<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
   fmodal(mdl(h,'min(540px,calc(100% - 16px))'))}
 function showEnd(k){const w=k==='win';fmodal(mdl('<div class="bn" style="background:linear-gradient(#'+(w?'4a9b98,#1b5352':'b85a4a,#6a2a20')+')"><span>'+(w?'Victory':'Revolt')+'</span></div><div class="pt" style="padding:14px 20px;text-align:center;font-size:15px">'+(w?'You hold the world. Your name goes into the books of '+dstr()+'.':'The people fell below a tenth of what they were. They rose against you and the government is gone. The game is over.')+'</div><div class="mfoot"><div class="btn green" onclick="newGame()">New Game</div><div class="btn gold" onclick="closeModal()">Close</div></div>','min(480px,calc(100% - 16px))'))}
 /* ================= VICTORY ================= */
@@ -1755,7 +1755,7 @@ function routeInfo(idx){const r=RT[idx];if(!r)return;const d=r.deal||{},A=CD[r.a
   let h='',title='';
   if(r.kind==='trade'||r.kind==='amb'){title='Trade deal';const rv=Math.round(relBase(r.a,r.b));
     h='<div class="row"><span>Seller</span><span class="rv">'+fl2(r.a)+'</span></div><div class="row"><span>Buyer</span><span class="rv">'+fl2(r.b)+'</span></div><div class="row"><span>Goods</span><span class="rv">'+ic(r.res,18)+' '+RNAME[r.res]+(d.qty?', '+fmt(d.qty)+' per day':'')+'</span></div>'
-    +'<p class="pt"><b>Why:</b> '+(d.why?d.why.replace(/^.+ lacks /,B.name+' lacks '):(B.name+' needs '+RNAME[r.res]+' and '+A.name+' has a surplus.'))+'</p><div class="row"><span>Started</span><span class="rv">'+dayStr(d.since||0)+'</span></div><div class="row"><span>Ends</span><span class="rv">'+(dl===null?'when you cancel it':'day '+d.until+' (in '+dl+' days)')+'</span></div>'+(d.price?'<div class="row"><span>Price</span><span class="rv">'+ic('coin',14)+' '+d.price+' per unit</span></div>':'')
+    +'<p class="pt"><b>Why:</b> '+(d.why||(B.name+' needs '+RNAME[r.res]+' and '+A.name+' has a surplus.'))+'</p><div class="row"><span>Started</span><span class="rv">'+dayStr(d.since||0)+'</span></div><div class="row"><span>Ends</span><span class="rv">'+(dl===null?'when you cancel it':'day '+d.until+' (in '+dl+' days)')+'</span></div>'+(d.price?'<div class="row"><span>Price</span><span class="rv">'+ic('coin',14)+' '+d.price+' per unit</span></div>':'')
     +(r.a===MY||r.b===MY?'<div class="row"><span>Raid risk</span><span class="rv">'+Math.round(raidProb(r.a===MY?r.b:r.a)*100)+'% per shipment</span></div>':'')}
   else if(r.kind==='ally'){title='Alliance';h='<div class="row"><span>Allies</span><span class="rv">'+fl2(r.a)+' '+fl2(r.b)+'</span></div><p class="pt"><b>Why:</b> '+(d.why||'')+'</p><div class="row"><span>Since</span><span class="rv">'+dayStr(d.since||0)+'</span></div>'+(dl!==null?'<div class="row"><span>Runs until</span><span class="rv">day '+d.until+'</span></div>':'')}
   else if(r.kind==='war'){title='War';h='<div class="row"><span>At war</span><span class="rv">'+fl2(r.a)+' '+fl2(r.b)+'</span></div><p class="pt"><b>How it started:</b> '+(d.why||'')+'</p><div class="row"><span>Since</span><span class="rv">'+dayStr(d.since||0)+'</span></div>'}
@@ -1842,7 +1842,7 @@ const _on3=openNation;openNation=function(tab){if(tab!=='vice')return _on3(tab);
 function knows(i){return i===MY||(fl(i)&&fl(i).spied)||ex().spy>=2}
 function cmColor(i){if(i===MY)return'#3a8bff';const c=CD[i];if(!knows(i))return'#8a8e96';const r=c.army/(armyPower()+1);return r<.5?'#2f9e44':r<.9?'#9acb52':r<1.3?'#e8c93a':r<2?'#f08a2a':'#d03626'}
 function cmIcons(l,x,y){const c=CD[l.iso];if(!c||l.iso===MY)return'';const L=(c.dep||[]).filter(r=>ICONS[r]).slice(0,4);if(!L.length)return'';let o='<g pointer-events="none" transform="translate('+(x-L.length*7).toFixed(1)+' '+y.toFixed(1)+')">';L.forEach((r,i)=>{o+='<circle cx="'+(i*14+7)+'" cy="6" r="6.500" fill="#fff8e0" stroke="#4a3a1a" stroke-width="1"/><svg x="'+(i*14+2)+'" y="1" width="10" height="10" viewBox="0 0 32 32">'+ICONS[r]+'</svg>'});return o+'</g>'}
-function cmInfo(i){const c=CD[i],kn=knows(i),r=c.army/(armyPower()+1);let st=!kn?'Send spies or raise your spy network to level 2 to see it.':(r<.5?'Much weaker than you':r<.9?'Weaker than you':r<1.3?'About equal':r<2?'Stronger than you':'Far stronger than you');
+function cmInfo(i){const c=CD[i],kn=knows(i),r=c.army/(armyPower()+1);let st=!kn?'Unknown. Send spies or raise your spy network to level 2.':(r<.5?'Much weaker than you':r<.9?'Weaker than you':r<1.3?'About equal':r<2?'Stronger than you':'Far stronger than you');
   const res=(c.dep||[]).map(x=>'<span style="display:inline-flex;align-items:center;gap:4px;margin-right:10px">'+ic(x==='gold'?'coin':x,20)+(RNAME[x]||x)+'</span>').join('')||'No special resources';
   infoModal(c.name,'<p class="pt"><b>Holds:</b><br>'+res+'</p><p class="pt"><b>Army:</b> '+(kn?fmt(c.army):ic('spy',16)+' <b>Unknown</b>')+' ('+st+')<br><b>People:</b> '+fmt(c.pop)+'<br><b>Treasury:</b> '+fmt(c.coins)+'<br><b>Relations:</b> '+Math.round(S.rel[i])+'% ('+relBand(S.rel[i])[1]+')</p>','doc',['Open country','closeModal();openSheet(\''+i+'\',1)'])}
 const _oc3=onCountry;onCountry=function(i){if(S.cmode&&!S.pick&&i!==MY){cmInfo(i);return}_oc3(i)};
@@ -2011,7 +2011,7 @@ openQuests=function(){S._qopen=1;checkMission();const act=S.mAct||[];let h='<div
 /* ---------- nation sheet extras: threat, effective power, economy ---------- */
 const _cmi5=cmInfo;cmInfo=function(i){_cmi5(i);const pts=document.querySelectorAll('#f2 .pt');const el=pts[pts.length-1];if(!el)return;const c=CD[i];let h='';
  if(knows(i)){const e=effPower(i);h+='<div class="row"><span>Power with allies</span><span class="rv">'+fmt(e)+'</span></div>'}
- h+='<div class="row"><span>Aggression toward others</span><span class="rv">'+threat(i)+'</span></div>'+ecoText(i);el.insertAdjacentHTML('afterend','<div>'+h+'</div>')};
+ h+='<div class="row"><span>Seen by the world as</span><span class="rv">'+threat(i)+'</span></div>'+ecoText(i);el.insertAdjacentHTML('afterend','<div>'+h+'</div>')};
 /* ---------- tick ---------- */
 const _ge5=gameEvents;gameEvents=function(){_ge5();const d=S.day;if(!d)return;ex().unNext=1e9;
  if(d%30===0)ecoTick();if(d%6===0){warAgrScan();if(d%45===0)draftRes();if(S.unr&&!S.unr.done&&d-S.unr.day>=6)resolveRes()}};
@@ -2730,7 +2730,7 @@ function pick9(i){const it=S.scene9;if(!it)return;const c=card10(it);const o=c&&
  wnews(tok10(o.log||c.title,it.tk));S.scene9=null;closeModal();S.agenda9=null;agenda9();badge10();if(o.go&&S.res)setTimeout(()=>openTrade(it.tk.res||(ident9()||{}).need),60);updHUD()}
 /* ---- weekly director + treasurer report ---- */
 const _td10=tickDay;tickDay=function(){snap10();_td10();if(S.over||!MY)return;try{
- if(S.scene9&&S.day-S.scene9.d0>=CFG10.expireDays){const c=card10(S.scene9);if(c)chron9('You let the matter of "'+c.title+'" pass.');const ib=(S.inbox10||[]).find(m=>m.ev===S.scene9.id);if(ib){ib.ev=null;ib.body='<p class="pt">No answer was given. The matter passed.</p>'}if(c)inbox10({cat:'politics',title:'Decision expired: '+c.title,from:'Your office',body:'<p class="pt" style="font-size:12px">You did not answer in time, so the matter passed. No option was applied and nothing changed.</p>'});S.scene9=null}
+ if(S.scene9&&S.day-S.scene9.d0>=CFG10.expireDays){const c=card10(S.scene9);if(c)chron9('You let the matter of "'+c.title+'" pass.');const ib=(S.inbox10||[]).find(m=>m.ev===S.scene9.id);if(ib){ib.ev=null;ib.body='<p class="pt">No answer was given. The matter passed.</p>'}S.scene9=null}
  if(S.day>=7&&S.day>=(S.d24next||0)&&!S.scene9){const it=pickEvent10();if(it){const c=card10(it);S.scene9=it;S.lastWk9=S.day;try{S.d24next=S.day+(23+(hash('d24'+S.day)%24))}catch(e){}inbox10({cat:c.cat,title:c.title,from:CATNAME10[c.cat],ev:it.id});wnews(c.title+'. Tap this bar or open the Inbox.')}else{try{S.d24next=S.day+5}catch(e){}}}
  if(S.day>=CFG10.reportEveryDays&&S.day%CFG10.reportEveryDays===0&&S.lastRp10!==S.day){S.lastRp10=S.day;const pd=perDay(),g=Math.round(elecGen()),u=Math.round(elecUse());
   inbox10({cat:'economy',title:'Treasurer: monthly report',from:'Treasurer',body:'<p class="pt" style="font-size:12px">Treasury: <b>'+fmt(S.coins)+'</b>. Income per day: <b>'+fmt(Math.round(pd.coins))+'</b>.</p><p class="pt" style="font-size:12px">Power: '+g+' made, '+u+' used'+(u>g?' (<b style="color:#b02020">short</b>)':'')+'. Mood: '+Math.round(S.appr)+'%. Tax rate: '+(S.taxr||20)+'.</p>'+((ctx10()||{short:[]}).short.length?'<p class="pt" style="font-size:12px;color:#b02020">Short of: '+ctx10().short.map(r=>RESN9[r]||r).join(', ')+'.</p>':'')})}
@@ -3145,9 +3145,9 @@ function reply19(yes){const A=a19(),q=A.req;if(!q)return;if(yes){if(q.kind==='st
 /* Achievements. Add an entry: id, name, text, test(), prestige reward. */
 const ACH=[
 {id:'a_first_deal',n:'First Deal',t:'Sign a standing trade deal.',f:()=>(S.t15&&S.t15.deals.length>0)||(S.t15&&(S.t15.impV>0||S.t15.expV>0)),p:2},
-{id:'a_ally',n:'Allied',t:'Form an alliance.',f:()=>{const n=Object.keys(S.fl).filter(i=>S.fl[i].alliance).length;if(S.a0===undefined)S.a0={};if(S.a0.al===undefined)S.a0.al=n;return n>S.a0.al},p:3},
-{id:'a_embassy',n:'Open Doors',t:'Open an embassy.',f:()=>{const n=Object.keys(S.fl).filter(i=>S.fl[i].embassy).length;if(S.a0===undefined)S.a0={};if(S.a0.em===undefined)S.a0.em=n;return n>S.a0.em},p:1},
-{id:'a_build10',n:'Builder',t:'Build 10 new buildings.',f:()=>{const t=Object.values(S.bcnt).reduce((a,b)=>a+b,0);if(S.bstart===undefined)S.bstart=t;return t-S.bstart>=10},p:2},
+{id:'a_ally',n:'Allied',t:'Form an alliance.',f:()=>Object.keys(S.fl).some(i=>S.fl[i].alliance),p:3},
+{id:'a_embassy',n:'Open Doors',t:'Open an embassy.',f:()=>Object.keys(S.fl).some(i=>S.fl[i].embassy),p:1},
+{id:'a_build10',n:'Builder',t:'Own 10 buildings.',f:()=>Object.values(S.bcnt).reduce((a,b)=>a+b,0)>=10,p:2},
 {id:'a_power',n:'Lights On',t:'Keep full electricity for 30 days.',f:()=>powerF()>=1&&S.day>=30,p:2},
 {id:'a_conquer',n:'Conqueror',t:'Capture a country.',f:()=>Object.keys(S.cap).length>=1,p:4},
 {id:'a_mood',n:'Beloved Leader',t:'Reach 75% public mood.',f:()=>S.appr>=75,p:3},
@@ -3864,7 +3864,7 @@ if(location.hash==='#lead26'){setTimeout(function(){
    Calm: inbox messages only, no popups. If the deadline passes with relations still bad, relations fall. */
 (function(){
 function left27(){try{if(S.scene9){const l=Math.max(0,CFG10.expireDays-(S.day-S.scene9.d0));const c=(typeof card10==='function')?card10(S.scene9):null;return{k:'dec',l:l,t:(c?c.title:'Decision')+': '+l+' day'+(l===1?'':'s')+' left'}}}catch(e){}return null}
-function ten27(){const t=S.t27;if(!t||t.done)return null;const l=Math.max(0,t.d0+t.dl-S.day);return{k:'ten',l:l,iso:t.iso,t:CD[t.iso].name+': '+(t.st>=2?'final warning, ':'warning, ')+l+(l===1?' day':' days')}}
+function ten27(){const t=S.t27;if(!t||t.done)return null;const l=Math.max(0,t.d0+t.dl-S.day);return{k:'ten',l:l,iso:t.iso,t:CD[t.iso].name+': '+(t.st>=2?'final warning, ':'warning, ')+l+' days'}}
 function chip27(){
   try{
     const w=document.getElementById('mapw');if(!w)return;let e=document.getElementById('ten27');
@@ -3937,7 +3937,7 @@ function showAway27(){
     const a=S.away27,now=snap27();if(!a||!now||S.pick||evOpen())return 0;
     const w=waits27();const dd=now.day-(a.d0!=null?a.d0:now.day);
     let h='<div class="bn"><span>While you were away</span></div><div class="mpad" style="padding:8px 12px"><div class="pt" style="font-size:13px">You were away for <b>'+ago27(now.at-a.at)+'</b>. Your country waited for you, on day '+now.day+'.</div>';
-    if(a.c0!=null)h+='<div class="pt" style="font-size:12px;margin-top:3px">Last session: '+(dd>0?dd+' days played. ':'')+'Treasury '+(a.coins>=a.c0?'up ':'down ')+fmt(Math.abs(Math.round(a.coins-a.c0)))+' '+ic('coin',14)+', population '+(a.pop>=a.p0?'up ':'down ')+fmt(Math.abs(Math.round(a.pop-a.p0)))+' people.</div>';
+    if(a.c0!=null)h+='<div class="pt" style="font-size:12px;margin-top:3px">Last session: '+(dd>0?dd+' days played. ':'')+'Treasury '+(a.coins>=a.c0?'up ':'down ')+fmt(Math.abs(Math.round(a.coins-a.c0)))+', population '+(a.pop>=a.p0?'up ':'down ')+fmt(Math.abs(Math.round(a.pop-a.p0)))+'.</div>';
     h+='<div style="margin-top:6px;font-size:12px;font-weight:700">'+(w.length?'Waiting for you:':'Nothing urgent. All is calm.')+'</div>';
     w.forEach(function(x){h+='<div class="btn gold aw27" style="margin:4px 0;text-align:left;font-size:12px" onclick="closeModal();'+x.go+'">'+x.t+' <span style="opacity:.8">&middot; '+x.s+'</span></div>'});
     h+='</div><div class="mfoot"><div class="btn green" onclick="closeModal()">Continue</div></div>';
@@ -3983,8 +3983,8 @@ function goals29(){
   const al=(function(){try{return allies11(MY).size||[...allies11(MY)].length}catch(e){return 0}})();
   const rs=(S.done10&&Object.keys(S.done10).length)||0;
   return[
-   {k:'e',t:'Economy: reach the top 30',v:R.eco.rank<=30?1:Math.min(.9,30/R.eco.rank),s:'Rank '+R.eco.rank+' of '+R.eco.of,ok:R.eco.rank<=30},
-   {k:'a',t:'Army: reach the top 30',v:R.army.rank<=30?1:Math.min(.9,30/R.army.rank),s:'Rank '+R.army.rank+' of '+R.army.of,ok:R.army.rank<=30},
+   {k:'e',t:'Economy: reach the top 30',v:Math.max(0,Math.min(1,(R.eco.of-R.eco.rank)/(R.eco.of-30))),s:'Rank '+R.eco.rank+' of '+R.eco.of,ok:R.eco.rank<=30},
+   {k:'a',t:'Army: reach the top 30',v:Math.max(0,Math.min(1,(R.army.of-R.army.rank)/(R.army.of-30))),s:'Rank '+R.army.rank+' of '+R.army.of,ok:R.army.rank<=30},
    {k:'p',t:'Prestige: reach 500',v:Math.min(1,(S.gems||0)/500),s:(S.gems||0)+' of 500',ok:(S.gems||0)>=500},
    {k:'f',t:'Friends: have 5 allies',v:Math.min(1,al/5),s:al+' of 5',ok:al>=5},
    {k:'y',t:'Survive 5 years',v:Math.min(1,(S.day||0)/1825),s:'Day '+(S.day||0)+' of 1825',ok:(S.day||0)>=1825}]}
@@ -4188,7 +4188,7 @@ openActModal=function(a,c,off){
      +'<div style="margin:0 10px;height:84px;border-radius:8px;overflow:hidden;border:2px solid #b8912f;position:relative">'+actThumb(a.art,'w'+a.k)+'</div>'
      +'<div class="mbody"><div class="mcol" style="flex:1">'+costRows(cost)+(Object.keys(cost).length?'':'<div class="pt">Costs nothing.</div>')+'</div></div>'
      +'<div class="pt mpad" style="font-size:12px">'+(off?'Closing the embassy ends these treaties: '+(lost.length?lost.join(', '):'none yet')+'. Relations with '+c.name+' fall.':'Distance about '+fmt(dk)+' km, so it takes <b>'+dd+' days</b> to build. An embassy raises relations every day and is needed for trade, research contracts, pacts and alliances.')+'</div>'
-     +twoBtn(off?'<div class="btn red two" onclick="runAct(\'embassy\',1,0)">Destroy<span class="sub">'+ic('clock',14)+dd+' d.</span></div>':'<div class="btn gold two" onclick="runAct(\'embassy\',0,1)">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div>',off?'<div class="btn green two" onclick="closeModal()">Keep it</div>':'<div class="btn green two" onclick="runAct(\'embassy\',0,0)">Start<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
+     +twoBtn(off?'<div class="btn red two" onclick="runAct(\'embassy\',1,0)">Destroy<span class="sub">'+ic('clock',14)+dd+' d.</span></div>':'<div class="btn gold two" onclick="runAct(\'embassy\',0,1)">Instantly<span class="sub">'+ic('gem',14)+gm+'</span></div>',off?'<div class="btn green two" onclick="closeModal()">Keep it</div>':'<div class="btn green two" onclick="runAct(\'embassy\',0,0)">Start<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
     fmodal(mdl(h))}catch(e){console.log('emb33',e);return _oa.apply(this,arguments)}};
 const _fi=finish;
 finish=function(it){const was=it&&it.t==='act'&&it.k==='embassy'&&it.off;const r=_fi.apply(this,arguments);
@@ -4519,7 +4519,7 @@ nodeClick=function(r,c){const b=RB,t=RTREE[b],nm=t.rows[r][c],lv=nlv(b,r,c),e=ef
  const nx=[];if(c<4)nx.push(t.rows[r][c+1]);if(c>=1&&r<NR-1)nx.push(t.rows[r+1][c+1]||'');const nxt=nx.filter(Boolean).join(', ')||'nothing, last tier';
  const busy=S.rcur&&(!open2()||S.rcur2);
  const h='<div class="bn"><span>'+nm+'</span></div><div class="mbody"><div class="mic">'+ic(nodeIcon(b,nm),56)+'</div><div class="pt"><b>Tier '+ROM[c]+'. Level '+lv+'/5.</b><br><b>Effect:</b> '+e.txt+'. Now: +'+e.pct*lv+'%.<br><b>Needs:</b> '+pr+'.<br><b>Opens:</b> '+nxt+'.<br><b>Time:</b> '+dur+' days'+(cut()?' ('+Math.round(cut()*100)+'% shorter from '+contracts()+' research contracts)':'. Research contracts with other countries make it shorter')+'.<br>'+(busy?'<span class="red">Labs are busy.</span>':'')+'</div></div>'
-  +(lv>=5?'<div class="mfoot grn">Fully researched</div>':'<div class="mfoot"><div class="btn gold two" onclick="doRes('+r+','+c+',1)">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div><div class="btn green two" onclick="doRes('+r+','+c+',0)">Research<span class="sub">'+ic('clock',14)+dur+' d.</span></div></div>');
+  +(lv>=5?'<div class="mfoot grn">Fully researched</div>':'<div class="mfoot"><div class="btn gold two" onclick="doRes('+r+','+c+',1)">Instantly<span class="sub">'+ic('gem',14)+gm+'</span></div><div class="btn green two" onclick="doRes('+r+','+c+',0)">Research<span class="sub">'+ic('clock',14)+dur+' d.</span></div></div>');
  fmodal(mdl(h,'min(460px,calc(100% - 16px))'))};
 function lines(){const g=document.querySelector('.ngrid');if(!g)return;let sv=g.querySelector('svg.pl22');if(sv)sv.remove();const gr=g.getBoundingClientRect(),w=g.scrollWidth,h=g.scrollHeight;let d='';
  const P=(r,c)=>{const e=g.querySelector('[data-n="'+r+'-'+c+'"]');if(!e)return null;const q=e.getBoundingClientRect();return{l:q.left-gr.left+g.scrollLeft,r:q.right-gr.left+g.scrollLeft,y:q.top-gr.top+g.scrollTop+q.height/2}};
@@ -4914,7 +4914,7 @@ function daysTxt42(d){return d>=360?(Math.round(d/36.5)/10)+' years':d>=60?Math.
  if(o){const d=dur42(RB,r,c);o.left=d;o.total=d;o.cost=cs;S.coins-=cs;updHUD();toast('Research started: '+realDays50(RB,r,c)+' days')}return}
  return _d.apply(this,arguments)}})();
 (function(){const _n=nodeClick;nodeClick=function(r,c){_n.apply(this,arguments);try{const b=RB,nm=RTREE[b].rows[r][c];if(nlocked(b,r,c)||nlv(b,r,c)>=5)return;const d=dur42(b,r,c),R=rate42(),cs=cost42(b,r,c),real=R.r>0?Math.ceil(d/R.r):0;
- const pt=document.querySelector('.mbody .pt');if(!pt)return;let h=pt.innerHTML;h=h.replace(/<b>Time:<\/b>[\s\S]*?(<br>|$)/,'<b>Time:</b> '+(real?daysTxt42(real)+(daysTxt42(real)!==real+' days'?' ('+real+' days)':'')+' at your current speed':'needs a Research Lab')+'.<br><b>Cost:</b> '+fmt(cs)+' coins.<br><b>Speed:</b> '+(R.r?'x'+(Math.round(R.r*100)/100)+' (labs x'+R.lab.toFixed(2)+', scientists x'+R.sci.toFixed(1)+', power x'+(+R.pw).toFixed(2)+', funding x'+R.fund.toFixed(1)+')':'0, build a lab')+'.<br>');pt.innerHTML=h;
+ const pt=document.querySelector('.mbody .pt');if(!pt)return;let h=pt.innerHTML;h=h.replace(/<b>Time:<\/b>[\s\S]*?(<br>|$)/,'<b>Time:</b> '+(real?daysTxt42(real)+(daysTxt42(real)!==real+' days'?' ('+real+' days)':'')+' at your current speed':'needs a Research Lab')+'.<br><b>Cost:</b> '+fmt(cs)+' coins.<br><b>Speed:</b> '+(R.r?'x'+(Math.round(R.r*100)/100)+' (labs x'+R.lab.toFixed(2)+', scientists x'+R.sci.toFixed(1)+', power x'+R.pw+', funding x'+R.fund.toFixed(1)+')':'0, build a lab')+'.<br>');pt.innerHTML=h;
  document.querySelectorAll('.mfoot .btn.green .sub').forEach(e=>{e.innerHTML=ic('clock',14)+(real?daysTxt42(real):'no lab')})}catch(e){console.log('d42',e)}}})();
 (function(){const _t=tickDay;tickDay=function(){const a=S.rcur,b=S.rcur2;S.rcur=null;S.rcur2=null;let e;try{_t.apply(this,arguments)}catch(x){e=x}
  if(S.over||!MY){S.rcur=S.rcur||a;S.rcur2=S.rcur2||b;if(e)throw e;return}
@@ -5004,7 +5004,7 @@ function decide44(i){const A=A44(),c=CD[i],p=pers44(i),k=PERS44[p.k][0],w=W(),T=
  const nm=n=>n===MY?'you':CD[n].name,N=c.name;
  if(o.k==='arm'){const s=Math.min(p.budget,c.coins);c.coins-=s;c.army=Math.round(c.army+Math.min(c.army*.04,s/120)+s/400);const why=th.from?'tension with '+(th.from===MY?'you':CD[th.from].name):'its goal: '+p.goal.toLowerCase();plog44(i,'Raised defense spending because of '+why+'.');if(T[i]!=='Small state'&&th.v>.7)news44(N+' raises defense spending because of '+why+'.')}
  else if(o.k==='ally'){if(sign44(i,o.j,'alliance',300+Math.floor(Math.random()*200),N+' sought protection.')){plog44(i,'Allied with '+CD[o.j].name+' for protection'+(th.from?' against '+nm(th.from):'')+'.');news44(N+' and '+CD[o.j].name+' formed a defensive alliance'+(th.from?' because of '+nm(th.from)==='you'?' because of tension with you':' because of tension with '+nm(th.from):'')+'.')}}
- else if(o.k==='trade'){w.r.push({a:o.j,b:i,res:o.r,kind:'trade',since:S.day,until:S.day+150+Math.floor(Math.random()*100),why:N+' lacks '+RNAME[o.r]+'.'});plog44(i,'Signed a trade deal with '+CD[o.j].name+' for '+RNAME[o.r]+' (a shortage).');news44(N+' buys '+RNAME[o.r]+' from '+CD[o.j].name+' to cover a shortage.')}
+ else if(o.k==='trade'){w.r.push({a:i,b:o.j,res:o.r,kind:'trade',since:S.day,until:S.day+150+Math.floor(Math.random()*100),why:N+' lacks '+RNAME[o.r]+'.'});plog44(i,'Signed a trade deal with '+CD[o.j].name+' for '+RNAME[o.r]+' (a shortage).');news44(N+' buys '+RNAME[o.r]+' from '+CD[o.j].name+' to cover a shortage.')}
  else if(o.k==='grow'){const s=p.budget*.6;c.coins-=s;c.pop=Math.round(c.pop*1.0015);plog44(i,'Invested its surplus in growth.')}
  else if(o.k==='pact'){if(sign44(i,o.j,'pact',200)){plog44(i,'Signed a non-aggression pact with '+CD[o.j].name+'.');if(T[i]!=='Small state')news44(N+' signed a non-aggression pact with '+CD[o.j].name+'.')}}
  else if(o.k==='research'){if(sign44(i,o.j,'research',240)){c.army=Math.round(c.army*1.002);plog44(i,'Signed a research contract with '+CD[o.j].name+'.')}}
@@ -5410,7 +5410,7 @@ svLoad=async function(){let best=null,lab='';
   if(best)best.__slot50=lab;return best};
 function metaK50(keys){try{return JSON.parse(ls50(keys[1])||'null')}catch(e){return null}}
 function meta50(slot){const keys=keys50(slot);return keys?metaK50(keys):null}
-function when50(m){if(!m)return 'empty';const d=new Date(m.at);let dt=m.date;try{dt=dd10(m.day)}catch(e){}return 'Day '+m.day+(dt?' ('+dt+')':'')+', saved '+d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+' '+d.getFullYear()+', '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function when50(m){if(!m)return 'empty';const d=new Date(m.at);return 'Day '+m.day+(m.date?' ('+m.date+')':'')+', saved '+d.toLocaleDateString(undefined,{day:'numeric',month:'short'})+' '+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
 window.svSaveSlot=function(n){const m=meta50(n);
   if(m&&m.my!==MY){infoModal('Overwrite slot '+n+'?','<p class="pt">Slot '+n+' holds '+esc50(m.name||m.my)+', day '+m.day+'. Overwrite it with '+esc50(CD[MY].name)+', day '+S.day+'?</p>','man',['Overwrite','svSaveSlot2('+n+')']);return}
   svSaveSlot2(n)};
@@ -5422,7 +5422,7 @@ async function doLoadK50(keys){try{const d=await loadK50(keys);if(!d){toast('Tha
 window.doLoad50=function(n){doLoadK50(mkeys50(n))};
 window.doLoadA50=function(iso){doLoadK50(akeys50(iso))};
 function openLoad50(mode){mode=mode||'load';
-  const row=(title,m,saveN,loadFn)=>{return '<div style="margin:6px 0;padding:6px 8px;border:1px solid #b8912f;border-radius:8px;background:#fff8e0"><b>'+title+'</b><div style="font-size:12px;color:#5a4a30">'+when50(m)+(m?', '+esc50(m.name||m.my)+', treasury '+fmt(m.coins)+' '+ic('coin',14):'')+'</div>'+(saveN?'<div class="btn green" style="margin-top:4px" onclick="svSaveSlot('+saveN+')">Save here</div>':'')+(m&&loadFn?'<div class="btn green" style="margin-top:4px" onclick="'+loadFn+'">Load this</div>':'')+'</div>'};
+  const row=(title,m,saveN,loadFn)=>{return '<div style="margin:6px 0;padding:6px 8px;border:1px solid #b8912f;border-radius:8px;background:#fff8e0"><b>'+title+'</b><div style="font-size:12px;color:#5a4a30">'+when50(m)+(m?', '+esc50(m.name||m.my)+', treasury '+fmt(m.coins)+' '+ic('coin',14):'')+'</div>'+(saveN?'<div class="btn green" style="margin-top:4px" onclick="svSaveSlot('+saveN+')">Save here</div>':'')+(m&&loadFn?'<div class="btn" style="margin-top:4px" onclick="'+loadFn+'">Load this</div>':'')+'</div>'};
   let h='<div id="sv50">';
   for(const n of [1,2,3])h+=row('Slot '+n,meta50(n),mode==='save'?n:0,'doLoad50('+n+')');
   let autos=[];for(const keys of autoKeysAll50()){const m=metaK50(keys);if(m)autos.push(m)}
@@ -5440,22 +5440,14 @@ setInterval(()=>{try{if(ISTEST&&!/svt/.test(location.hash))return;if(!S||S.pick|
   try{if(d&&d.S&&CD[d.my]&&!d.S.savedBy50){const keep=MY;MY=d.my;const fresh=newState();MY=keep;
     const fill=(a,b,dep)=>{for(const k in b){if(a[k]===undefined){a[k]=JSON.parse(JSON.stringify(b[k]))}else if(dep<2&&a[k]&&b[k]&&typeof a[k]==='object'&&typeof b[k]==='object'&&!Array.isArray(a[k])&&!Array.isArray(b[k]))fill(a[k],b[k],dep+1);else if(typeof a[k]==='number'&&!isFinite(a[k])&&typeof b[k]==='number')a[k]=b[k]}};
     fill(d.S,fresh,0)}}catch(e){window.ERRMIG=''+e}
-  const r=_r.apply(this,arguments);try{S.savedBy50=2;S.rs50=0;setSpeed(0);updHUD()}catch(e){}return r}})();
-/* auto-pause while any dialog or full panel is open; resume the saved speed when all are closed */
+  const r=_r.apply(this,arguments);try{S.savedBy50=2;updHUD()}catch(e){}return r}})();
+/* auto-pause on dialogs, with resume and speed chip */
 (function(){
+const _i=infoModal,_c=closeModal;
 function chip(){let e=document.getElementById('pz50');if(!e){e=document.createElement('div');e.id='pz50';e.style.cssText='position:fixed;left:50%;top:44px;transform:translateX(-50%);z-index:9998;background:#10202ccc;color:#f2c14e;border:1px solid #f2c14e;border-radius:12px;padding:3px 10px;font:600 11px system-ui;pointer-events:none;display:none';document.body.appendChild(e)}
- const on=S&&S.rs50&&!titleUp();e.textContent=on?'Paused while open':'';e.style.display=on?'block':'none'}
-function titleUp(){try{const vis=e=>{if(!e)return false;const c=getComputedStyle(e),r=e.getBoundingClientRect();return c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>.05&&r.width>200&&r.height>150&&!e.classList.contains('gone')};return vis(document.getElementById('start'))||vis(document.getElementById('menu60'))||vis(document.getElementById('intro60'))}catch(e){return false}}
-function overlayOpen(){try{
-  if(titleUp())return false;
-  if(document.querySelector('.dlg,.mdl'))return true;
-  if(window.F1&&F1.style.display!=='none'&&F1.innerHTML)return true;
-  return false}catch(e){return false}}
-setInterval(()=>{try{
-  if(!S||S.pick||!S.missions||S.over||titleUp()){if(S&&S.rs50&&titleUp()){const s=S.rs50;S.rs50=0;setSpeed(s)}chip();return}
-  if(overlayOpen()){if(S.speed>0&&!S.rs50&&!window.__noap){S.rs50=S.speed;setSpeed(0)}}
-  else if(S.rs50){const s=S.rs50;S.rs50=0;setSpeed(s)}
-  chip()}catch(e){}},250);
+ const paused=S&&S.speed===0&&S.day>0;e.textContent=S&&S.rs50?'Paused while open':'';e.style.display=S&&S.rs50?'block':'none'}
+infoModal=function(){const r=_i.apply(this,arguments);try{if(S.speed>0&&!window.__noap){S.rs50=S.speed;setSpeed(0)}chip()}catch(e){}return r};
+closeModal=function(){const r=_c.apply(this,arguments);try{setTimeout(()=>{if(!document.querySelector('.dlg,.mdl')&&S.rs50){const s=S.rs50;S.rs50=0;setSpeed(s)}chip()},60)}catch(e){}return r};
 })();
 /* keep scroll position when an open panel is re-rendered by a game tick */
 (function(){
@@ -5476,19 +5468,8 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;try{if(F2&&F2
 })();
 /* a paused game must not tick: some code sets S.speed=0 without stopping the timer */
 setInterval(()=>{try{if(S&&S.speed===0&&window._tm){clearInterval(window._tm);window._tm=null}}catch(e){}},200);
-/* new game: Builder counts only buildings the player adds; the announced first mission is accepted for the player */
-(function(){const _b=beginGame;beginGame=function(){const r=_b.apply(this,arguments);try{
-  S.bstart=Object.values(S.bcnt).reduce((a,c)=>a+c,0);S.a0={al:Object.keys(S.fl).filter(i=>S.fl[i].alliance).length,em:Object.keys(S.fl).filter(i=>S.fl[i].embassy).length};
-  try{const G=S.g29||(S.g29={});RANK29.goals().forEach(g=>{if(g.ok)G[g.k]='start'})}catch(e){}
-  const dlg=document.querySelector('.dlg');const txt=dlg?dlg.textContent:'';
-  const off=MCAT().filter(d=>d.when()).sort((a,b)=>a.tier-b.tier);
-  const d=off.find(x=>txt.indexOf(x.t)>=0)||off[0];
-  if(d&&!(S.mAct||[]).some(x=>x.id===d.id)){S.mAct=S.mAct||[];const m={id:d.id,t:d.t,ic:d.ic,tier:d.tier,k:d.k,a:d.a,n:d.n,rw:mrw(d.tier)};m.base=mbase(m);S.mAct.push(m)}
- }catch(e){window.ERRFM=''+e}return r}})();
-/* mails that need the player's attention also show a toast, so a timed decision or border warning never passes silently */
-(function(){const _i=inbox10;inbox10=function(m){const r=_i.apply(this,arguments);try{if(m&&(m.ev||/^(Deadline passed|Tension eased|FINAL warning|Warning:|Decision expired)/.test(m.title||'')))toast('New mail: '+m.title)}catch(e){}return r}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130161434';
+window.BUILD50='20261130161211';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -5519,6 +5500,8 @@ window.realLeft50=function(x){try{const R=rate42();return R.r>0?Math.max(0,Math.
 
 
 
+/* watchdog: when no dialog is open, resume the speed we paused and hide the chip, however the dialog was closed */
+setInterval(()=>{try{if(S&&S.rs50&&!document.querySelector('.dlg')){const s=S.rs50;S.rs50=0;setSpeed(s)}const e=document.getElementById('pz50');if(e&&!(S&&S.rs50)&&e.style.display!=='none')e.style.display='none'}catch(x){}},300);
 
 
 
@@ -5629,7 +5612,7 @@ function svTest(){const out={err:[]};window.addEventListener('error',e=>out.err.
   const d=JSON.parse(await svDec(enc));svRestore(d);out.afterRestore={day:S.day,my:MY,pause:S.speed};
   seed(99);run(120);const B=JSON.stringify(svSnap());const mB={day:S.day,coins:Math.round(S.coins),pop:Math.round(S.pop),army:Math.round(armyPower()),appr:Math.round(S.appr)};
   out.same=A===B;out.mA=mA;out.mB=mB;
-  if(A!==B){const a=JSON.parse(A),b=JSON.parse(B);const diffs=[];(function df(x,y,p){if(diffs.length>12)return;if(typeof x!==typeof y||x===null||typeof x!=='object'){if(x!==y)diffs.push(p+': '+String(JSON.stringify(x)).slice(0,40)+' vs '+String(JSON.stringify(y)).slice(0,40));return}for(const k of new Set([...Object.keys(x),...Object.keys(y)]))df(x[k],y[k],p+'.'+k)})(a,b,'');out.diffs=diffs}
+  if(A!==B){const a=JSON.parse(A),b=JSON.parse(B);const diffs=[];(function df(x,y,p){if(diffs.length>12)return;if(typeof x!==typeof y||x===null||typeof x!=='object'){if(x!==y)diffs.push(p+': '+JSON.stringify(x).slice(0,40)+' vs '+JSON.stringify(y).slice(0,40));return}for(const k of new Set([...Object.keys(x),...Object.keys(y)]))df(x[k],y[k],p+'.'+k)})(a,b,'');out.diffs=diffs}
   // UI checks after restore
   NTABS.forEach(t=>{try{openNation(t[0]);closeModal()}catch(e){out.err.push('tab '+t[0]+' '+e.message)}});openQuests();openGov();econModal();closeModal();
  }catch(e){out.err.push(String(e&&e.stack||e).slice(0,300))}
@@ -5704,6 +5687,29 @@ window.addEventListener('load',function(){
    if(w.state==='installed'&&navigator.serviceWorker.controller)ui(w)})});
  }).catch(function(){})})})();
 </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
