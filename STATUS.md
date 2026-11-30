@@ -174,3 +174,6 @@ Plain-English pass: 12 long lines shortened, no jargon words left in the game te
 
 ## 11:03 final-4-3
 4.3 national character
+
+## 11:08 final-4-4
+4.4 smart AI
