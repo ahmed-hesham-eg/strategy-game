@@ -86,3 +86,7 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
   var el=document.elementFromPoint(r.left+r.width/2,r.top-10);chip.style.display=prev;
   while(el&&el!==document.body){var o=getComputedStyle(el).overflowY;if((o==='auto'||o==='scroll')&&el.scrollHeight>el.clientHeight+4)break;el=el.parentNode}
   if(el&&el!==document.body)el.scrollBy({top:Math.max(60,el.clientHeight*.7),behavior:'smooth'});ev.stopPropagation()},true)}catch(e){}})();
+/* fix10: country dialogs show the flag centred, cropped to a square (was a tall portrait crop) */
+(function(){try{setInterval(function(){document.querySelectorAll('.mdl .char>svg[viewBox="0 0 200 300"]').forEach(function(s){
+  if(s.getAttribute('data-f10')||!s.querySelector('svg.fl'))return;s.setAttribute('data-f10',1);
+  s.setAttribute('viewBox','0 75 200 170');s.setAttribute('preserveAspectRatio','xMidYMid slice')})},250)}catch(e){}})();

@@ -201,3 +201,6 @@ span.btn[onclick*="payArmy410"]{display:block!important;width:max-content;margin
 .mdl .mth.bart{height:104px!important;width:150px!important}.mdl .mth.bart .a13b,.mdl .mth.bart img{height:100%!important}
 html body #toast{top:46px!important;bottom:auto!important}
 }
+/* strength legend sits above the news bar, clear of the tip bar */
+#rlegend{top:auto!important;bottom:62px!important;right:56px!important}
+@media (max-width:480px){#rlegend{right:8px!important;bottom:136px!important;flex-wrap:wrap;max-width:60vw}}
