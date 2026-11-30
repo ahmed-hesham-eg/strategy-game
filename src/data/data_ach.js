@@ -1,9 +1,9 @@
 /* Achievements. Add an entry: id, name, text, test(), prestige reward. */
 const ACH=[
 {id:'a_first_deal',n:'First Deal',t:'Sign a standing trade deal.',f:()=>(S.t15&&S.t15.deals.length>0)||(S.t15&&(S.t15.impV>0||S.t15.expV>0)),p:2},
-{id:'a_ally',n:'Allied',t:'Form an alliance.',f:()=>Object.keys(S.fl).some(i=>S.fl[i].alliance),p:3},
-{id:'a_embassy',n:'Open Doors',t:'Open an embassy.',f:()=>Object.keys(S.fl).some(i=>S.fl[i].embassy),p:1},
-{id:'a_build10',n:'Builder',t:'Own 10 buildings.',f:()=>Object.values(S.bcnt).reduce((a,b)=>a+b,0)>=10,p:2},
+{id:'a_ally',n:'Allied',t:'Form an alliance.',f:()=>{const n=Object.keys(S.fl).filter(i=>S.fl[i].alliance).length;if(S.a0===undefined)S.a0={};if(S.a0.al===undefined)S.a0.al=n;return n>S.a0.al},p:3},
+{id:'a_embassy',n:'Open Doors',t:'Open an embassy.',f:()=>{const n=Object.keys(S.fl).filter(i=>S.fl[i].embassy).length;if(S.a0===undefined)S.a0={};if(S.a0.em===undefined)S.a0.em=n;return n>S.a0.em},p:1},
+{id:'a_build10',n:'Builder',t:'Build 10 new buildings.',f:()=>{const t=Object.values(S.bcnt).reduce((a,b)=>a+b,0);if(S.bstart===undefined)S.bstart=t;return t-S.bstart>=10},p:2},
 {id:'a_power',n:'Lights On',t:'Keep full electricity for 30 days.',f:()=>powerF()>=1&&S.day>=30,p:2},
 {id:'a_conquer',n:'Conqueror',t:'Capture a country.',f:()=>Object.keys(S.cap).length>=1,p:4},
 {id:'a_mood',n:'Beloved Leader',t:'Reach 75% public mood.',f:()=>S.appr>=75,p:3},

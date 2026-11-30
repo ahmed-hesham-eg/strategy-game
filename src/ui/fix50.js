@@ -96,7 +96,7 @@ async function doLoadK50(keys){try{const d=await loadK50(keys);if(!d){toast('Tha
 window.doLoad50=function(n){doLoadK50(mkeys50(n))};
 window.doLoadA50=function(iso){doLoadK50(akeys50(iso))};
 function openLoad50(mode){mode=mode||'load';
-  const row=(title,m,saveN,loadFn)=>{return '<div style="margin:6px 0;padding:6px 8px;border:1px solid #b8912f;border-radius:8px;background:#fff8e0"><b>'+title+'</b><div style="font-size:12px;color:#5a4a30">'+when50(m)+(m?', '+esc50(m.name||m.my)+', treasury '+fmt(m.coins)+' '+ic('coin',14):'')+'</div>'+(saveN?'<div class="btn green" style="margin-top:4px" onclick="svSaveSlot('+saveN+')">Save here</div>':'')+(m&&loadFn?'<div class="btn" style="margin-top:4px" onclick="'+loadFn+'">Load this</div>':'')+'</div>'};
+  const row=(title,m,saveN,loadFn)=>{return '<div style="margin:6px 0;padding:6px 8px;border:1px solid #b8912f;border-radius:8px;background:#fff8e0"><b>'+title+'</b><div style="font-size:12px;color:#5a4a30">'+when50(m)+(m?', '+esc50(m.name||m.my)+', treasury '+fmt(m.coins)+' '+ic('coin',14):'')+'</div>'+(saveN?'<div class="btn green" style="margin-top:4px" onclick="svSaveSlot('+saveN+')">Save here</div>':'')+(m&&loadFn?'<div class="btn green" style="margin-top:4px" onclick="'+loadFn+'">Load this</div>':'')+'</div>'};
   let h='<div id="sv50">';
   for(const n of [1,2,3])h+=row('Slot '+n,meta50(n),mode==='save'?n:0,'doLoad50('+n+')');
   let autos=[];for(const keys of autoKeysAll50()){const m=metaK50(keys);if(m)autos.push(m)}
@@ -150,6 +150,15 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;try{if(F2&&F2
 })();
 /* a paused game must not tick: some code sets S.speed=0 without stopping the timer */
 setInterval(()=>{try{if(S&&S.speed===0&&window._tm){clearInterval(window._tm);window._tm=null}}catch(e){}},200);
+/* new game: Builder counts only buildings the player adds; the announced first mission is accepted for the player */
+(function(){const _b=beginGame;beginGame=function(){const r=_b.apply(this,arguments);try{
+  S.bstart=Object.values(S.bcnt).reduce((a,c)=>a+c,0);S.a0={al:Object.keys(S.fl).filter(i=>S.fl[i].alliance).length,em:Object.keys(S.fl).filter(i=>S.fl[i].embassy).length};
+  try{const G=S.g29||(S.g29={});RANK29.goals().forEach(g=>{if(g.ok)G[g.k]='start'})}catch(e){}
+  const dlg=document.querySelector('.dlg');const txt=dlg?dlg.textContent:'';
+  const off=MCAT().filter(d=>d.when()).sort((a,b)=>a.tier-b.tier);
+  const d=off.find(x=>txt.indexOf(x.t)>=0)||off[0];
+  if(d&&!(S.mAct||[]).some(x=>x.id===d.id)){S.mAct=S.mAct||[];const m={id:d.id,t:d.t,ic:d.ic,tier:d.tier,k:d.k,a:d.a,n:d.n,rw:mrw(d.tier)};m.base=mbase(m);S.mAct.push(m)}
+ }catch(e){window.ERRFM=''+e}return r}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
 window.BUILD50=window.BUILD50||'dev';
 (function(){
