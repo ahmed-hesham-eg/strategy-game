@@ -190,5 +190,6 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
  function live(){return document.querySelector('#f2 .dlg:not(.ghost60),#fl .dlg:not(.ghost60),#f1 .dlg:not(.ghost60)')}
  function empty(d){var b=d&&d.querySelector('.sbody');return !!b&&!(b.innerText||'').trim()}
  openNation=function(tab){var r=_on.apply(this,arguments);try{var tk=tab||(typeof S!=='undefined'&&S.ntab)||'bud';
-  setTimeout(function(){var d=live();if(!d||!empty(d))return;try{_on.call(null,tk)}catch(e){}
+  setTimeout(function(){var d=live();if(!d)return;try{d.scrollTop=0;var sc=d.querySelector('.sbody');if(sc)sc.scrollTop=0}catch(e){}
+   if(!empty(d))return;try{_on.call(null,tk)}catch(e){}
    setTimeout(function(){var d2=live();if(!d2||!empty(d2))return;var t=d2.querySelector('.ntabs .nt[onclick*="\''+tk+'\'"]');if(t)t.click()},160)},120)}catch(e){}return r}}catch(e){}})();
