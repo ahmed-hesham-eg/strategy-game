@@ -19,6 +19,7 @@ function sign44(a,b,kind,days,why){const A=A44();if(kind==='alliance'){const w=W
  if(has44(a,b,kind))return false;A.tr.push({a,b,kind,since:S.day,until:S.day+days,why:why||''});return true}
 function break44(a,b,kind){const A=A44();const w=W();let n=0;if(kind==='alliance'){const k=wrel(w,a,b,'alliance');if(k>=0){w.r.splice(k,1);n=1}}else{const k=A.tr.findIndex(x=>x.kind===kind&&((x.a===a&&x.b===b)||(x.a===b&&x.b===a)));if(k>=0){A.tr.splice(k,1);n=1}}
  if(n){A.rep[a]=Math.max(0,(A.rep[a]===undefined?60:A.rep[a])-12);pers44(b).mem[a]=(pers44(b).mem[a]||0)-2;live44().forEach(x=>{if(x!==a&&x!==b&&Math.random()<.2)pers44(x).mem[a]=(pers44(x).mem[a]||0)-.3})}return n}
+function allianceThreat44(a,b,source){return source&&source!==a&&source!==b?source:null}
 function decide44(i){const A=A44(),c=CD[i],p=pers44(i),k=PERS44[p.k][0],w=W(),T=tiers44(),tr=T[i];
  c.coins=Math.max(0,(c.coins||0)*1.012+c.pop*.0004);p.budget=c.coins*.08;const th=threat44(i);p.thr=th.v;p.thrFrom=th.from;
  const opts=[];
@@ -32,7 +33,7 @@ function decide44(i){const A=A44(),c=CD[i],p=pers44(i),k=PERS44[p.k][0],w=W(),T=
  opts.forEach(o=>{o.s+=Math.random()*6});opts.sort((x,y)=>y.s-x.s);const o=opts[0];if(!o)return;
  const nm=n=>n===MY?'you':CD[n].name,N=c.name;
  if(o.k==='arm'){const s=Math.min(p.budget,c.coins);c.coins-=s;c.army=Math.round(c.army+Math.min(c.army*.04,s/120)+s/400);const why=th.from?'tension with '+(th.from===MY?'you':CD[th.from].name):'its goal: '+p.goal.toLowerCase();plog44(i,'Raised defense spending because of '+why+'.');if(T[i]!=='Small state'&&th.v>.7)news44(N+' raises defense spending because of '+why+'.')}
- else if(o.k==='ally'){if(sign44(i,o.j,'alliance',300+Math.floor(Math.random()*200),N+' sought protection.')){plog44(i,'Allied with '+CD[o.j].name+' for protection'+(th.from?' against '+nm(th.from):'')+'.');news44(N+' and '+CD[o.j].name+' formed a defensive alliance'+(th.from?' because of '+nm(th.from)==='you'?' because of tension with you':' because of tension with '+nm(th.from):'')+'.')}}
+ else if(o.k==='ally'){if(sign44(i,o.j,'alliance',300+Math.floor(Math.random()*200),N+' sought protection.')){const reason=allianceThreat44(i,o.j,th.from);plog44(i,'Allied with '+CD[o.j].name+' for protection'+(reason?' against '+nm(reason):'')+'.');news44(N+' and '+CD[o.j].name+' formed a defensive alliance'+(reason?' because of tension with '+nm(reason):'')+'.')}}
  else if(o.k==='trade'){w.r.push({a:o.j,b:i,res:o.r,kind:'trade',since:S.day,until:S.day+150+Math.floor(Math.random()*100),why:N+' lacks '+RNAME[o.r]+'.'});plog44(i,'Signed a trade deal with '+CD[o.j].name+' for '+RNAME[o.r]+' (a shortage).');news44(N+' buys '+RNAME[o.r]+' from '+CD[o.j].name+' to cover a shortage.')}
  else if(o.k==='grow'){const s=p.budget*.6;c.coins-=s;c.pop=Math.round(c.pop*1.0015);plog44(i,'Invested its surplus in growth.')}
  else if(o.k==='pact'){if(sign44(i,o.j,'pact',200)){plog44(i,'Signed a non-aggression pact with '+CD[o.j].name+'.');if(T[i]!=='Small state')news44(N+' signed a non-aggression pact with '+CD[o.j].name+'.')}}
