@@ -1100,7 +1100,7 @@ measure();buildMap();initUI();setNav(null);updHUD();
 function openResearch(){
   let h='<div class="bn"><span>Research</span></div><div class="sbody"><div class="rgrid">';
   Object.keys(RTREE).forEach(k=>{const t=RTREE[k];const lv=branchLv(k);let nxt='',cost='';outer:for(let c=0;c<5;c++)for(let r=0;r<5;r++){if(nlv(k,r,c)<5&&!nlocked(k,r,c)){nxt=t.rows[r][c];cost=rcost(k,r,c);break outer}}
-    h+='<div class="rcard'+(k==='space'&&lv===0?' gray':'')+'" onclick="openBranch(\''+k+'\')"><div class="rimg">'+researchPhoto(t.art,k)+'</div><div class="rstrip">'+nxt+'<b>'+cost+' d.</b></div><div class="rname">'+t.n+'</div><div class="rcost">'+lv+'/25</div><div class="pbar"><i style="width:'+(lv*4)+'%"></i></div></div>'});
+    h+='<div class="rcard'+(k==='space'&&lv===0?' gray':'')+'" onclick="openBranch(\''+k+'\')"><div class="rimg">'+researchPhoto(t.art,k)+'</div><div class="rstrip">'+nxt+'<b>'+(cost>=120?daysTxt42(cost).replace(' years','y').replace(' months',' mo').replace(' weeks',' wk'):cost+' d.')+'</b></div><div class="rname">'+t.n+'</div><div class="rcost">'+lv+'/25</div><div class="pbar"><i style="width:'+(lv*4)+'%"></i></div></div>'});
   h+='</div><div class="rstat">'+(S.rcur?'Researching: '+RTREE[S.rcur.b].rows[S.rcur.r][S.rcur.c]+' ('+S.rcur.left+' d. left)':'Lab is idle. Pick a branch.')+'</div></div>';
   fshow('research',dlg(h,{cls:'res',w:'min(640px,calc(100% - 16px))'}),{re:openResearch});setNavMain(4)}
 function renderBranch(){const t=RTREE[RB];
@@ -4533,7 +4533,7 @@ renderBranch=function(){ens();const t=RTREE[RB];
  h+='</div>';fshow('branch','<div class="branch">'+h+'</div>',{full:1,re:renderBranch});setNav(null);setTimeout(lines,30)};
 openResearch=function(){ens();let h='<div class="bn"><span>Research</span></div><div class="sbody">@@ST@@<div class="rgrid">';
  Object.keys(RTREE).forEach(k=>{const t=RTREE[k];let done=0,nxt='',cost='';for(let r=0;r<NR;r++)for(let c=0;c<5;c++){if(nlv(k,r,c)>=1)done++;if(!nxt&&nlv(k,r,c)<5&&!nlocked(k,r,c)){nxt=t.rows[r][c];cost=realDays50(k,r,c)}}
-  h+='<div class="rcard'+(k==='space'&&branchLv(k)===0?' gray':'')+'" onclick="openBranch(\''+k+'\')"><div class="rimg">'+researchPhoto(t.art,k)+'</div><div class="rstrip">'+nxt+'<b>'+cost+' d.</b></div><div class="rname">'+t.n+'</div><div class="rcost">'+done+'/'+NR*5+' cards</div><div class="pbar"><i style="width:'+Math.round(done/(NR*5)*100)+'%"></i></div></div>'});
+  h+='<div class="rcard'+(k==='space'&&branchLv(k)===0?' gray':'')+'" onclick="openBranch(\''+k+'\')"><div class="rimg">'+researchPhoto(t.art,k)+'</div><div class="rstrip">'+nxt+'<b>'+(cost>=120?daysTxt42(cost).replace(' years','y').replace(' months',' mo').replace(' weeks',' wk'):cost+' d.')+'</b></div><div class="rname">'+t.n+'</div><div class="rcost">'+done+'/'+NR*5+' cards</div><div class="pbar"><i style="width:'+Math.round(done/(NR*5)*100)+'%"></i></div></div>'});
  const run=x=>RTREE[x.b].rows[x.r][x.c]+' ('+realLeft50(x)+' d.)';
  const stt='<div class="rstat" style="font-size:11px;line-height:1.25;white-space:normal;padding:2px 6px 6px">'+(S.rcur?'Lab 1: '+run(S.rcur):'Lab 1 idle')+(open2()?(S.rcur2?' | Lab 2: '+run(S.rcur2):' | Lab 2 idle'):' | Lab 2 opens after 8 different cards ('+Math.min(8,rcards())+'/8)')+(contracts()?' | Contracts: '+contracts()+' (-'+Math.round(cut()*100)+'% time)':'')+'</div>';h=h.replace('@@ST@@',stt)+'</div></div>';
  fshow('research',dlg(h,{cls:'res',w:'min(640px,calc(100% - 16px))'}),{re:openResearch});setNavMain(4)};
@@ -4912,11 +4912,11 @@ function daysTxt42(d){return d>=360?(Math.round(d/36.5)/10)+' years':d>=60?Math.
 (function(){const _d=doRes;doRes=function(r,c,inst){if(!inst){if(!(S.bcnt.lab>0)){toast('Build a Research Lab first');return}
  const cs=cost42(RB,r,c);if(S.coins<cs){toast('Needs '+fmt(cs)+' coins for the research funding');return}
  const before=[S.rcur,S.rcur2];_d.apply(this,arguments);const o=(S.rcur&&S.rcur!==before[0])?S.rcur:((S.rcur2&&S.rcur2!==before[1])?S.rcur2:null);
- if(o){const d=dur42(RB,r,c);o.left=d;o.total=d;o.cost=cs;S.coins-=cs;updHUD();toast('Research started: '+realDays50(RB,r,c)+' days')}return}
+ if(o){const d=dur42(RB,r,c);o.left=d;o.total=d;o.cost=cs;S.coins-=cs;updHUD();toast('Research started: '+realDays50(RB,r,c)+' days at current speed')}return}
  return _d.apply(this,arguments)}})();
 (function(){const _n=nodeClick;nodeClick=function(r,c){_n.apply(this,arguments);try{const b=RB,nm=RTREE[b].rows[r][c];if(nlocked(b,r,c)||nlv(b,r,c)>=5)return;const d=dur42(b,r,c),R=rate42(),cs=cost42(b,r,c),real=R.r>0?Math.ceil(d/R.r):0;
- const pt=document.querySelector('.mbody .pt');if(!pt)return;let h=pt.innerHTML;h=h.replace(/<b>Time:<\/b>[\s\S]*?(<br>|$)/,'<b>Time:</b> '+(real?daysTxt42(real)+(daysTxt42(real)!==real+' days'?' ('+real+' days)':'')+' at your current speed':'needs a Research Lab')+'.<br><b>Cost:</b> '+fmt(cs)+' coins.<br><b>Speed:</b> '+(R.r?'x'+(Math.round(R.r*100)/100)+' (labs x'+R.lab.toFixed(2)+', scientists x'+R.sci.toFixed(1)+', power x'+R.pw+', funding x'+R.fund.toFixed(1)+')':'0, build a lab')+'.<br>');pt.innerHTML=h;
- document.querySelectorAll('.mfoot .btn.green .sub').forEach(e=>{e.innerHTML=ic('clock',14)+(real?daysTxt42(real):'no lab')})}catch(e){console.log('d42',e)}}})();
+ const pt=document.querySelector('.mbody .pt');if(!pt)return;let h=pt.innerHTML;h=h.replace(/<b>Time:<\/b>[\s\S]*?(<br>|$)/,'<b>Time:</b> '+(real?daysTxt42(real)+(daysTxt42(real)!==real+' days'?' ('+real+' days)':'')+' per level at your current speed':'needs a Research Lab')+'.<br><b>Cost:</b> '+fmt(cs)+' coins.<br><b>Speed:</b> '+(R.r?'x'+(Math.round(R.r*100)/100)+' (labs x'+R.lab.toFixed(2)+', scientists x'+R.sci.toFixed(1)+', power x'+R.pw+', funding x'+R.fund.toFixed(1)+')':'0, build a lab')+'.<br>');pt.innerHTML=h;
+ document.querySelectorAll('.mfoot .btn.green .sub').forEach(e=>{e.innerHTML=ic('clock',14)+(real?daysTxt42(real):'no lab')});try{if(S.rcur&&(!open2()||S.rcur2)){const g=document.querySelector('.mfoot .btn.green');if(g){g.style.opacity='.45';g.style.filter='grayscale(1)';g.style.pointerEvents='none';g.setAttribute('aria-disabled','true')}}}catch(e){}}catch(e){console.log('d42',e)}}})();
 (function(){const _t=tickDay;tickDay=function(){const a=S.rcur,b=S.rcur2;S.rcur=null;S.rcur2=null;let e;try{_t.apply(this,arguments)}catch(x){e=x}
  if(S.over||!MY){S.rcur=S.rcur||a;S.rcur2=S.rcur2||b;if(e)throw e;return}
  S.rcur=a;S.rcur2=b;try{const R=rate42().r;if(a){a.left-=R;if(a.left<=0){a.left=0;finishRes()}}
@@ -5371,7 +5371,7 @@ setInterval(upd,250);document.addEventListener('scroll',upd,true)})();
  function cap(){const yrs=S.day/365;const w=(W().r||[]),war={};w.forEach(x=>{if(x.kind==='war'){war[x.a]=1;war[x.b]=1}});
   for(const i in CD){const c=CD[i];if(!c||!isFinite(c.army))continue;if(c.a0===undefined)c.a0=c.army;
    const lim=c.a0*(2.4+.25*yrs)*(war[i]?2:1);if(c.army>lim)c.army=lim}}
- const _t=tickDay;tickDay=function(){const r=_t.apply(this,arguments);try{if(S.rcur)S.rcur.left=Math.round(S.rcur.left*10)/10;if(S.rcur2)S.rcur2.left=Math.round(S.rcur2.left*10)/10;if(S.day%10===0)watch();if(S.day%5===0)cap()}catch(e){window.ERR50b=''+e}return r}})();
+ const _t=tickDay;tickDay=function(){const r=_t.apply(this,arguments);try{if(S.rcur)S.rcur.left=Math.round(S.rcur.left*1000)/1000;if(S.rcur2)S.rcur2.left=Math.round(S.rcur2.left*1000)/1000;if(S.day%10===0)watch();if(S.day%5===0)cap()}catch(e){window.ERR50b=''+e}return r}})();
 /* ===== SAVE / LOAD rewrite (the old 44k size limit silently dropped every save after about day 100) ===== */
 SV.ver=SV.ver; SV.max=3000000; SV.hist=SV.hist||[];
 function ls50(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);return true}catch(e){SV.err='storage: '+(e&&e.message||e);return false}}
@@ -5503,7 +5503,7 @@ setInterval(()=>{try{if(S&&S.speed===0&&window._tm){clearInterval(window._tm);wi
  const _b=renderBranch;renderBranch=function(){const r=_b.apply(this,arguments);try{const R=rate42();const em=document.querySelector('.bhd em');if(em&&R.r>0&&R.pw<1)em.textContent+=' \u00B7 Labs at half speed: power shortage'}catch(e){}return r}})();
 (function(){const _t=tickDay;tickDay=function(){const d0=S.rdone;const r=_t.apply(this,arguments);try{if(S.rdone!==d0){if(document.querySelector('.branch')&&typeof renderBranch==='function')renderBranch();else if(document.querySelector('.rcard')&&typeof openResearch==='function'&&!document.querySelector('.dlg'))openResearch()}}catch(e){}return r}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130164535';
+window.BUILD50='20261130165208';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6323,6 +6323,7 @@ G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0
 
 </script><!--L4-END-->
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
 
 
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->

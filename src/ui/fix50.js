@@ -44,7 +44,7 @@ setInterval(upd,250);document.addEventListener('scroll',upd,true)})();
  function cap(){const yrs=S.day/365;const w=(W().r||[]),war={};w.forEach(x=>{if(x.kind==='war'){war[x.a]=1;war[x.b]=1}});
   for(const i in CD){const c=CD[i];if(!c||!isFinite(c.army))continue;if(c.a0===undefined)c.a0=c.army;
    const lim=c.a0*(2.4+.25*yrs)*(war[i]?2:1);if(c.army>lim)c.army=lim}}
- const _t=tickDay;tickDay=function(){const r=_t.apply(this,arguments);try{if(S.rcur)S.rcur.left=Math.round(S.rcur.left*10)/10;if(S.rcur2)S.rcur2.left=Math.round(S.rcur2.left*10)/10;if(S.day%10===0)watch();if(S.day%5===0)cap()}catch(e){window.ERR50b=''+e}return r}})();
+ const _t=tickDay;tickDay=function(){const r=_t.apply(this,arguments);try{if(S.rcur)S.rcur.left=Math.round(S.rcur.left*1000)/1000;if(S.rcur2)S.rcur2.left=Math.round(S.rcur2.left*1000)/1000;if(S.day%10===0)watch();if(S.day%5===0)cap()}catch(e){window.ERR50b=''+e}return r}})();
 /* ===== SAVE / LOAD rewrite (the old 44k size limit silently dropped every save after about day 100) ===== */
 SV.ver=SV.ver; SV.max=3000000; SV.hist=SV.hist||[];
 function ls50(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);return true}catch(e){SV.err='storage: '+(e&&e.message||e);return false}}
