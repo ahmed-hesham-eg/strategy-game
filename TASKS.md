@@ -161,3 +161,4 @@ Status values: TODO / DONE. DONE needs: implemented + tested in running game + o
 - Proof: Seychelles population 121,354 (mid-2024 all-resident, Seychelles NBS/Ministry of Health), welcome, CD, S.pop and HUD agree (121.4k).
 - Proof (Arabic): Next chip body, date order (day month year from the right), Trade / Market string; screenshots AWAY_AR (chip and date viewed). Away dialog and inbox titles added as rules, not yet seen rendered.
 - DONE embassy/treaty refusal: coins refunded + refusal mail + odds line in dialog. Proof: tests/refund51.py PASS (refund after 14 ticks, mail present), shot ODDS51.png (Chance they accept: about 95%).
+- DONE espionage on day 0 left army Unknown (spied=0 falsy; knows() now !=null). Proof: tests/spy51.py before Unknown, after 700k. DONE away dialog Arabic sentences+plurals (shot AWAY_AR.png), ticker 'Day N:' + country names + inbox 'D Mon' in Arabic (AR4tu probe).

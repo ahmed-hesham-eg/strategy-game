@@ -1840,7 +1840,7 @@ const _on3=openNation;openNation=function(tab){if(tab!=='vice')return _on3(tab);
   }else h+='<p class="pt">A deputy follows your standing orders: keep power spare, keep food coming, repair damage, and keep stock of key goods. He spends only from his weekly budget, never declares war or sanctions, and you can undo his purchases within a day.</p>';
   fshow('nation',dlg(h+'</div>',{cls:'natdlg',w:'min(700px,calc(100% - 16px))'}),{group:'quest',tab:1,re:()=>openNation('vice')})};
 /* ---- conquest map mode ---- */
-function knows(i){return i===MY||(fl(i)&&fl(i).spied)||ex().spy>=2}
+function knows(i){return i===MY||(fl(i)&&fl(i).spied!=null)||ex().spy>=2}
 function cmColor(i){if(i===MY)return'#3a8bff';const c=CD[i];if(!knows(i))return'#8a8e96';const r=c.army/(armyPower()+1);return r<.5?'#2f9e44':r<.9?'#9acb52':r<1.3?'#e8c93a':r<2?'#f08a2a':'#d03626'}
 function cmIcons(l,x,y){const c=CD[l.iso];if(!c||l.iso===MY)return'';const L=(c.dep||[]).filter(r=>ICONS[r]).slice(0,4);if(!L.length)return'';let o='<g pointer-events="none" transform="translate('+(x-L.length*7).toFixed(1)+' '+y.toFixed(1)+')">';L.forEach((r,i)=>{o+='<circle cx="'+(i*14+7)+'" cy="6" r="6.500" fill="#fff8e0" stroke="#4a3a1a" stroke-width="1"/><svg x="'+(i*14+2)+'" y="1" width="10" height="10" viewBox="0 0 32 32">'+ICONS[r]+'</svg>'});return o+'</g>'}
 function cmInfo(i){const c=CD[i],kn=knows(i),r=c.army/(armyPower()+1);let st=!kn?'Send spies or raise your spy network to level 2 to see it.':(r<.5?'Much weaker than you':r<.9?'Weaker than you':r<1.3?'About equal':r<2?'Stronger than you':'Far stronger than you');
@@ -3937,14 +3937,16 @@ function waits27(){
     if(!(S.q||[]).length)w.push({t:'Nothing is being built',s:'Open Build',go:'openBuild()'});
   }catch(e){}
   return w.slice(0,3)}
-function ago27(ms){const m=Math.round(ms/60000);if(m<2)return 'a moment';if(m<60)return m+' minutes';const h=Math.round(m/60);if(h<48)return h+' hour'+(h>1?'s':'');return Math.round(h/24)+' days'}
+function arp27(n,a,b,c,d){return n===1?a:n===2?b:(n>=3&&n<=10)?c:d}
+function isar27(){try{return window.PREF22&&PREF22.lang==='ar'}catch(e){return false}}
+function ago27(ms){const m=Math.round(ms/60000);if(isar27()){if(m<2)return 'لحظة';if(m<60)return arp27(m,'دقيقة','دقيقتان','%d دقائق','%d دقيقة').replace('%d',m);const h=Math.round(m/60);if(h<48)return arp27(h,'ساعة','ساعتان','%d ساعات','%d ساعة').replace('%d',h);const d=Math.round(h/24);return arp27(d,'يوم','يومان','%d أيام','%d يومًا').replace('%d',d)}if(m<2)return 'a moment';if(m<60)return m+' minutes';const h=Math.round(m/60);if(h<48)return h+' hour'+(h>1?'s':'');return Math.round(h/24)+' days'}
 function showAway27(){
   try{
     const a=S.away27,now=snap27();if(!a||!now||S.pick||evOpen())return 0;
     const w=waits27();const dd=now.day-(a.d0!=null?a.d0:now.day);
     const dc=Math.round(a.coins-a.c0),dp=Math.round(a.pop-a.p0);if(!w.length&&dd<=0&&!dc&&!dp)return 0;
-    let h='<div class="bn"><span>While you were away</span></div><div class="mpad" style="padding:8px 12px"><div class="pt" style="font-size:13px">You were away for <b>'+ago27(now.at-a.at)+'</b>. Your country waited for you, on day '+now.day+'.</div>';
-    if(a.c0!=null&&(dd>0||dc||dp)){const parts=[];if(dc)parts.push('treasury '+(dc>0?'up ':'down ')+fmt(Math.abs(dc))+' '+ic('coin',14));if(dp)parts.push('population '+(dp>0?'up ':'down ')+fmt(Math.abs(dp))+' people');h+='<div class="pt" style="font-size:12px;margin-top:3px">Last session: '+(dd>0?dd+' days played'+(parts.length?'. ':'.'):'')+parts.join(', ')+(parts.length?'.':'')+'</div>'}
+    let h='<div class="bn"><span>While you were away</span></div><div class="mpad" style="padding:8px 12px"><div class="pt" style="font-size:13px">'+(isar27()?'غبت لمدة <b>'+ago27(now.at-a.at)+'</b>. بلدك كان بانتظارك، في اليوم '+now.day+'.':'You were away for <b>'+ago27(now.at-a.at)+'</b>. Your country waited for you, on day '+now.day+'.')+'</div>';
+    if(a.c0!=null&&(dd>0||dc||dp)){const parts=[];if(dc)parts.push('treasury '+(dc>0?'up ':'down ')+fmt(Math.abs(dc))+' '+ic('coin',14));if(dp)parts.push('population '+(dp>0?'up ':'down ')+fmt(Math.abs(dp))+' people');if(isar27()){const pa=[];if(dc)pa.push('الخزينة '+(dc>0?'ارتفعت ':'انخفضت ')+fmt(Math.abs(dc))+' '+ic('coin',14));if(dp)pa.push('عدد السكان '+(dp>0?'ارتفع ':'انخفض ')+fmt(Math.abs(dp))+' نسمة');h+='<div class="pt" style="font-size:12px;margin-top:3px">الجلسة الأخيرة: '+(dd>0?'لُعب '+dd+' '+arp27(dd,'يوم','يومان','أيام','يومًا')+(pa.length?'. ':'.'):'')+pa.join('، ')+(pa.length?'.':'')+'</div>'}else h+='<div class="pt" style="font-size:12px;margin-top:3px">Last session: '+(dd>0?dd+' days played'+(parts.length?'. ':'.'):'')+parts.join(', ')+(parts.length?'.':'')+'</div>'}
     h+='<div style="margin-top:6px;font-size:12px;font-weight:700">'+(w.length?'Waiting for you:':'Nothing urgent. All is calm.')+'</div>';
     w.forEach(function(x){h+='<div class="btn gold aw27" style="margin:4px 0;text-align:left;font-size:12px" onclick="closeModal();'+x.go+'">'+x.t+' <span style="opacity:.8">&middot; '+x.s+'</span></div>'});
     h+='</div><div class="mfoot"><div class="btn green" onclick="closeModal()">Continue</div></div>';
@@ -5728,7 +5730,7 @@ const _ra=runAct;runAct=function(k,off,inst){const a=ACTS.find(x=>x.k===k);let c
 const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arguments);try{const k=typeof a==='string'?a:(a&&a.k);if(!off&&['embassy','pact','alliance','trade','research'].includes(k)){const iso=(typeof c==='string'?c:(c&&c.iso))||SH.iso;const p=Math.round(acceptChance(k,iso)*100);const m=document.querySelector('.dlg .mpad,.mdl .mpad');if(m&&!m.querySelector('.odd51'))m.insertAdjacentHTML('beforeend','<div class="odd51" style="margin-top:4px;font-weight:700">Chance they accept: about '+p+'%. If they refuse, your coins are returned.</div>')}}catch(e){}return r};
 }catch(e){console.log('ra51',e)}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130224247';
+window.BUILD50='20261130224542';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6046,6 +6048,8 @@ window.addEventListener('load',function(){
 
 
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
+
 
 
 
@@ -6586,7 +6590,10 @@ function l4name(full){
  var ws=full.split(' ');
  for(var i=0;i<ws.length;i++)if(!L4WORDS[ws[i]])return null;
  return ws.map(l4trw).join(' ')}
+var _cnre=null;function cnames(s){try{if(!_cnre){var N=names(),ks=Object.keys(N).filter(function(k){return k.length>3&&/^[a-z .'-]+$/.test(k)}).sort(function(a,b){return b.length-a.length});_cnre=[new RegExp('\\b('+ks.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('|')+')\\b','gi'),N]}return s.replace(_cnre[0],function(x){return _cnre[1][x.toLowerCase()]||x})}catch(e){return s}}
 var RULES=[
+[/^Day (\d+): ([\s\S]+)$/,function(m){var r=m[2],q=tu(r);if(q)r=q.trim();else r=cnames(r);return 'يوم '+m[1]+': '+r}],
+[/^(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)$/,function(m){var MA={Jan:'يناير',Feb:'فبراير',Mar:'مارس',Apr:'أبريل',May:'مايو',Jun:'يونيو',Jul:'يوليو',Aug:'أغسطس',Sep:'سبتمبر',Oct:'أكتوبر',Nov:'نوفمبر',Dec:'ديسمبر'};return m[1]+' '+MA[m[2]]}],
  [/^UN vote on (.+): Vetoed by (.+)\. (.+) protects its partner\.$/,function(m){return 'تصويت الأمم المتحدة بشأن '+nameAr(m[1])+': نقض '+nameAr(m[2])+'. '+nameAr(m[3])+' تحمي شريكها.'}],
  [/^(.+) is massing troops near (.+)\.$/,function(m){return nameAr(m[1])+' تحشد قواتها قرب '+nameAr(m[2])+'.'}],
  [/^(.+?)'s economy is (booming|shrinking): (trade deals|high oil prices|strong local demand|sanctions and boycotts)\.$/,function(m){var R={'trade deals':'صفقات التجارة','high oil prices':'ارتفاع أسعار النفط','strong local demand':'طلب محلي قوي','sanctions and boycotts':'العقوبات والمقاطعات'};return 'اقتصاد '+nameAr(m[1])+' '+(m[2]==='booming'?'ينتعش':'يتراجع')+': '+R[m[3]]+'.'}],
@@ -6786,6 +6793,7 @@ function tu(s){var t=s.trim();if(!t)return null;
  if(t.charAt(0)==='\u2022'){var q=tu(t.slice(1).trim());return q?s.replace(t,'\u2022 '+q.trim()):null}var dl=/^(\d+) d left \S (\d+)%$/.exec(t);if(dl)return s.replace(t,'متبقي '+dl[1]+' يوم · '+dl[2]+'%');var r=ROLE[t]||EXTRA[t]||(G.AR4&&AR4.s&&AR4.s[t])||tseg(t)||thead(t)||tlabs(t)||ttpl(t);
  if(!r){var RA=RULES.concat(SEG);for(var i=0;i<RA.length;i++){var m=RA[i][0].exec(t);if(m){var q=RA[i][1](m);if(q){r=q;break}}}}
  if(!r&&/[\d\u0660-\u0669\u06f0-\u06f9]{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) [\d\u0660-\u0669]{4}/.test(t)){var MA={Jan:'يناير',Feb:'فبراير',Mar:'مارس',Apr:'أبريل',May:'مايو',Jun:'يونيو',Jul:'يوليو',Aug:'أغسطس',Sep:'سبتمبر',Oct:'أكتوبر',Nov:'نوفمبر',Dec:'ديسمبر'};r=t.replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/,function(x){return MA[x]});var pi=r.indexOf(' \u00b7 ');if(pi>0){var pq=tu(r.slice(0,pi));if(pq)r=pq.trim()+r.slice(pi)}}
+ if(r&&/[\u0600-\u06ff]/.test(r)&&/[A-Za-z]{4}/.test(r))r=cnames(r);
  return r?s.replace(t,r):null}
 var uo=new WeakMap(),uobs=null;
 function uwalk(n){var w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT),x,L=[];while((x=w.nextNode()))L.push(x);
