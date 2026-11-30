@@ -165,3 +165,6 @@ Plain-English pass: 12 long lines shortened, no jargon words left in the game te
 
 ## 10:50 final-3-8
 3.8 building cards
+
+## 10:54 final-4-1
+4.1 start from zero
