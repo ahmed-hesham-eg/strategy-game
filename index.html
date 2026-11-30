@@ -5595,14 +5595,17 @@ setInterval(function(){try{if(typeof SH==='undefined'||!SH||!SH.iso||SH.iso===MY
  if(atw&&w&&!w._pc50){w._pc50=1;w.textContent='Offer peace to '+CD[SH.iso].name;w.setAttribute('onclick',"openPeace47('"+SH.iso+"')");w.style.background='linear-gradient(#2a7a3a,#175024)'}
  if(atw&&!p.parentNode.querySelector('.atw50'))p.insertAdjacentHTML('beforebegin','<div class="atw50" style="text-align:center;margin:2px 0"><span style="background:#8a0c0c;color:#fff;border-radius:10px;padding:1px 10px;font:700 11px system-ui">At war</span></div>')}catch(e){}},400);
 const _pc=peace47;peace47=function(i,k){try{if(k==='cease'){const r=war47of(i),w=w47();if(r){const strong=r.role==='att'?r.front<10:r.occ>=40;const losing=r.role==='att'?r.front<30:r.occ>=20;
- if(strong&&S.day-r.d0<20){closeModal();toast(CD[i].name+' refuses a ceasefire. They are winning and not tired of war yet.');return}
- if(losing){const fee=Math.round(S.coins*.08);S.coins-=fee;w.rep=Math.max(0,w.rep-5);setTimeout(function(){toast('Ceasefire signed. You paid '+fmt(fee)+' coins and lost 5 reputation.')},300)}}}}catch(e){}const rr=_pc.apply(this,arguments);try{setTimeout(function(){if(typeof SH!=='undefined'&&SH&&SH.iso===i&&document.querySelector('.sheet'))renderSheet()},80)}catch(e){}return rr};
-const _ra2=resolveAttack;resolveAttack=function(it){const r=_ra2.apply(this,arguments);try{if(it&&it.iso&&CD[it.iso]&&!S.pick)centerOn(it.iso,Math.max(V.k,.6))}catch(e){}return r};
+ if(strong&&S.day-r.d0<20){const why=CD[i].name+' refused. They are winning and not tired of war yet. Try after day '+(r.d0+20)+' or when the front moves.';try{const pp=document.querySelector('.mdl .pt');if(pp){pp.innerHTML='<b style="color:#a81818">'+why+'</b>'}}catch(e){}toast(why);return}
+ if(losing){const fee=Math.round(S.coins*.08);S.coins-=fee;w.rep=Math.max(0,w.rep-5);setTimeout(function(){toast('Ceasefire signed. You paid '+fmt(fee)+' coins and lost 5 reputation.')},300)}}}}catch(e){}const rr=_pc.apply(this,arguments);try{if(k==='cease'&&!war47of(i))setTimeout(function(){toast('Ceasefire signed. The war with '+CD[i].name+' is over.')},400)}catch(e){}try{setTimeout(function(){if(typeof SH!=='undefined'&&SH&&SH.iso===i&&document.querySelector('.sheet'))renderSheet()},80)}catch(e){}return rr};
+const _ra2=resolveAttack;resolveAttack=function(it){const r=_ra2.apply(this,arguments);try{if(it&&it.iso&&CD[it.iso]&&!S.pick){centerOn(it.iso,Math.max(V.k,.6));const L=(S.war&&S.war.last)||{},rw=war47of(it.iso),nm=CD[it.iso].name;const sent=Object.keys(it.u||{}).filter(function(k){return it.u[k]}).map(function(k){return fmt(it.u[k])+' '+k}).join(', ');
+ inbox10({cat:'military',title:(L.win?'Battle won at ':'Battle lost at ')+nm,from:'General staff',iso:it.iso,body:'<p class="pt" style="font-size:12px">'+(L.win?'Your troops won.':'Your attack was repelled.')+' Sent: '+sent+'. Front '+(rw?rw.front:0)+'%. Surviving troops return to your army.</p>'});
+ toast((L.win?'Battle won at ':'Battle lost at ')+nm+'. See the report in your inbox.')}}catch(e){}return r};
+setInterval(function(){try{if(!S||S.pick||!S.w47)return;S.w47.wars.forEach(function(r){if(S.day-(r.last||r.d0)>=10&&r._rem50!==r.last){r._rem50=r.last;toast('No battle with '+CD[r.e].name+' for 10 days. Send troops or offer peace.')}})}catch(e){}},3000);
 const _ag=atGo;atGo=function(){const iso=AT&&AT.iso;const r=_ag.apply(this,arguments);try{if(iso&&CD[iso]&&!S.pick)setTimeout(function(){centerOn(iso,Math.max(V.k,.6))},50)}catch(e){}return r};
 }catch(e){window.ERRTS50=''+e}})();
 (function(){try{const st=document.createElement('style');st.textContent='.bcard .lk{right:28px;top:3px;white-space:nowrap;font-size:10px}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130185827';
+window.BUILD50='20261130190341';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6448,6 +6451,8 @@ G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0
 
 </script><!--L4-END-->
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
+
 
 
 
