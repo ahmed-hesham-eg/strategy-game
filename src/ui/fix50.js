@@ -66,7 +66,7 @@ svSave=async function(force,slot){slot=slot||'auto';
   catch(er){SV.err=String(er&&er.message||er);return {ok:false,err:SV.err}}finally{SV.busy=false}};
 async function load50(slot){const t=ls50(SLOT50[slot][0]);if(!t)return null;const d=JSON.parse(await svDec(t));if(!d||d.v!==SV.ver||!CD[d.my])return null;return d}
 svLoad=async function(){let a=null,m=null;try{a=await load50('auto')}catch(e){}try{m=await load50('man')}catch(e){}
-  if(a&&m)return m.S.day>=a.S.day?m:a;return m||a};
+  let r=(a&&m)?(m.S.day>=a.S.day?m:a):(m||a);if(r)r.__slot50=(r===m)?'manual save':'autosave';return r};
 function meta50(slot){try{return JSON.parse(ls50(SLOT50[slot][1])||'null')}catch(e){return null}}
 function when50(m){if(!m)return 'empty';const d=new Date(m.at);return 'Day '+m.day+(m.date?' ('+m.date+')':'')+', saved '+d.toLocaleDateString(undefined,{day:'numeric',month:'short'})+' '+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
 saveNow22=async function(){const r=await svSave(true,'man');if(r&&r.ok)toast('Saved. '+when50(r.meta));else toast('Could not save: '+((r&&r.err)||'unknown error'));
@@ -76,7 +76,7 @@ window.doLoad50=doLoad50;
 function openLoad50(){const row=(slot,t)=>{const m=meta50(slot);return '<div style="margin:6px 0;padding:6px 8px;border:1px solid #b8912f;border-radius:8px;background:#fff8e0"><b>'+t+'</b><div style="font-size:12px;color:#5a4a30">'+when50(m)+(m?', '+fmt(m.coins)+' coins':'')+'</div>'+(m?'<div class="btn green" style="margin-top:4px" onclick="doLoad50(\''+slot+'\')">Load this</div>':'')+'</div>'};
   infoModal('Load game','<div id="sv50">'+row('man','Manual save')+row('auto','Autosave (every 15 seconds)')+'<p class="pt" style="font-size:11px">Loading replaces your current game. Save first if you want to keep it.</p></div>','man')}
 loadNow22=function(){openLoad50()};
-(function(){const _om=openMenu;openMenu=function(){const r=_om.apply(this,arguments);try{const mm=meta50('man');const g=document.querySelector('.dlg [style*="grid-template-columns"]');if(g){[...g.children].forEach(b=>{const o=b.getAttribute('onclick')||'';if(o==='saveNow22()'&&!b.querySelector('small'))b.innerHTML='Save game<br><small style="font-weight:normal">'+(mm?'Last: day '+mm.day:'No manual save yet')+'</small>';if(o==='newGame()')b.setAttribute('onclick','confirmNew50()')})}}catch(e){}return r}})();
+(function(){const _om=openMenu;openMenu=function(){const r=_om.apply(this,arguments);try{const mm=meta50('man');const g=document.querySelector('.dlg [style*="grid-template-columns"]');if(g){[...g.children].forEach(b=>{const o=b.getAttribute('onclick')||'';if(o==='saveNow22()'&&!b.querySelector('small'))b.innerHTML='Save game<br><small style="font-weight:normal">'+(mm?'Manual save: day '+mm.day:'No manual save yet')+(meta50('auto')?'<br>Autosave: day '+meta50('auto').day:'')+'</small>';if(o==='newGame()')b.setAttribute('onclick','confirmNew50()')})}}catch(e){}return r}})();
 window.confirmNew50=function(){infoModal('Start a new game?','<p class="pt">This ends the current game. Save it first with Save game if you want to come back to it. Start a new game anyway?</p>','man',['Yes, new game','newGame()'])};
 setInterval(()=>{try{if(ISTEST&&!/svt/.test(location.hash))return;if(!S||S.pick||!S.missions||S.over)return;svSave(false,'auto')}catch(e){}},15000);
 /* save migration: fill any field that an older save lacks from a fresh state, and clean non-finite numbers */
@@ -110,3 +110,5 @@ new MutationObserver(()=>{if(busy)return;busy=1;requestAnimationFrame(()=>{busy=
 });
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;try{if(F2&&F2.innerHTML){closeModal()}else if(F1&&F1.style.display!=='none'&&F1.innerHTML){closeMain()}else return;e.preventDefault()}catch(x){}});
 })();
+/* a paused game must not tick: some code sets S.speed=0 without stopping the timer */
+setInterval(()=>{try{if(S&&S.speed===0&&window._tm){clearInterval(window._tm);window._tm=null}}catch(e){}},200);
