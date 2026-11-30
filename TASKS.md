@@ -158,3 +158,4 @@ Status values: TODO / DONE. DONE needs: implemented + tested in running game + o
 - Proof: at war the Hostile tile reads Attack (HOST_war shot); standing_deal.py err:[] at head.
 - Proof: flags fixed at their anchor (same x,y after redraw and selection change, 13 flags checked), name below flag; tap 12px off a country opens its sheet (shots FLAGS).
 - Proof: First Deal needed a standing deal only (impV/expV clause removed); tests/standing_deal.py forces impV=5 and 12 ticks, fails on old code, passes now.
+- Proof: Seychelles population 121,354 (mid-2024 all-resident, Seychelles NBS/Ministry of Health), welcome, CD, S.pop and HUD agree (121.4k).
