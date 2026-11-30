@@ -29,6 +29,11 @@ var THEMES=[
  ['refugees_border','terror_aftermath','riot_police'],
  ['school_reform','new_law_signing','parliament']];
 G.L4={THEMES:THEMES};
+/* extra leader portraits: widen the prem60 pools with the lane-4 additions */
+safe(function(){
+ var L26=V('LEAD26');if(typeof G.portrait60!=='function'||!L26)return;
+ G.portrait60=function(iso){var L=L26.leader(iso);var P=L.g==='f'?[2,4,7,9,10,11]:[1,3,5,6,8];return{L:L,n:P[(L.h>>>4)%P.length]}};
+})();
 safe(function(){
  var old=G.evArt13;
  if(typeof old!=='function'||!G.IMG13)return;
@@ -249,9 +254,9 @@ function paperPick(){
 function paperHtml(){
  var S=V('S')||{},it=paperPick(),day=S.day||0,my=(V('CD')&&V('MY')&&V('CD')[V('MY')])?V('CD')[V('MY')].name:'Your country';
  var hl=it[0],kind=hl?hl.k:'Other',
-  pic={War:'moment_war',UN:'moment_treaty',Deals:'moment_treaty',Other:'moment_election'}[kind];
- if(hl&&/won|victory/i.test(hl.t))pic='moment_victory';
- if(hl&&/nuclear|warhead/i.test(hl.t))pic='moment_nuclear';
+  pic={War:'paper_war',UN:'paper_un',Deals:'paper_deals',Other:'paper_other'}[kind];
+ if(hl&&/won|victory/i.test(hl.t))pic='paper_victory';
+ if(hl&&/nuclear|warhead/i.test(hl.t))pic='paper_nuclear';
  var head=hl?hl.t.split(/ Reason:/)[0].replace(/\.$/,''):'Quiet days in '+my+'. Markets wait.';
  var rest=it.slice(1,4);
  var fill=['Treasury stands at '+(G.fmt?G.fmt(Math.round(S.coins||0)):Math.round(S.coins||0))+' coins.','Public mood is '+Math.round(S.appr||0)+' percent.','Army strength: '+(V('CD')&&V('CD')[V('MY')]&&G.fmt?G.fmt(Math.round(V('CD')[V('MY')].army||0)):'n/a')+'.'];
