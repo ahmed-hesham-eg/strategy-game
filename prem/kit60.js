@@ -185,3 +185,10 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
  setInterval(function(){try{fixCap();fixDates();fixNegZero();
   document.querySelectorAll('.dlg *').forEach(function(p){if(p.dataset.pad23)return;var o=getComputedStyle(p).overflowY;if(o!=='auto'&&o!=='scroll')return;if(p.scrollHeight<=p.clientHeight+4)return;p.dataset.pad23=1;p.style.paddingBottom='38px'})}catch(e){}},700);
 }catch(e){}})();
+/* fix24: State affairs always renders the remembered tab instead of opening blank */
+(function(){try{var _on=openNation;
+ function live(){return document.querySelector('#f2 .dlg:not(.ghost60),#fl .dlg:not(.ghost60),#f1 .dlg:not(.ghost60)')}
+ function empty(d){var b=d&&d.querySelector('.sbody');return !!b&&!(b.innerText||'').trim()}
+ openNation=function(tab){var r=_on.apply(this,arguments);try{var tk=tab||(typeof S!=='undefined'&&S.ntab)||'bud';
+  setTimeout(function(){var d=live();if(!d||!empty(d))return;try{_on.call(null,tk)}catch(e){}
+   setTimeout(function(){var d2=live();if(!d2||!empty(d2))return;var t=d2.querySelector('.ntabs .nt[onclick*="\''+tk+'\'"]');if(t)t.click()},160)},120)}catch(e){}return r}}catch(e){}})();
