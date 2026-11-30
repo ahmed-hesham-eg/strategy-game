@@ -8,7 +8,7 @@
 /* 2. start economy never negative */
 (function(){const _b=beginGame;beginGame=function(){const r=_b.apply(this,arguments);try{
   let g=0;while(perDay().coins<45&&g++<12){const net=perDay().coins;S.taxes=Math.round(S.taxes+Math.max(10,(45-net)*1.15))}
-  S.bcnt=S.bcnt||{};if(!S.bcnt.lab)S.bcnt.lab=1;
+  S.savedBy50=2;S.bcnt=S.bcnt||{};if(!S.bcnt.lab)S.bcnt.lab=1;
   S.startNet50=Math.round(perDay().coins);updHUD()}catch(e){window.ERR50=''+e}return r}})();
 /* income and expense tooltip (popover under the money counter) */
 function incomeTip22(){try{
@@ -81,7 +81,15 @@ window.confirmNew50=function(){infoModal('Start a new game?','<p class="pt">This
 setInterval(()=>{try{if(ISTEST&&!/svt/.test(location.hash))return;if(!S||S.pick||!S.missions||S.over)return;svSave(false,'auto')}catch(e){}},15000);
 /* save migration: fill any field that an older save lacks from a fresh state, and clean non-finite numbers */
 (function(){const _r=svRestore;svRestore=function(d){
-  try{if(d&&d.S&&CD[d.my]){const keep=MY;MY=d.my;const fresh=newState();MY=keep;
-    const fill=(a,b,dep)=>{for(const k in b){if(a[k]===undefined||a[k]===null&&b[k]!==null){a[k]=JSON.parse(JSON.stringify(b[k]))}else if(dep<2&&a[k]&&b[k]&&typeof a[k]==='object'&&typeof b[k]==='object'&&!Array.isArray(a[k])&&!Array.isArray(b[k]))fill(a[k],b[k],dep+1);else if(typeof a[k]==='number'&&!isFinite(a[k])&&typeof b[k]==='number')a[k]=b[k]}};
+  try{if(d&&d.S&&CD[d.my]&&!d.S.savedBy50){const keep=MY;MY=d.my;const fresh=newState();MY=keep;
+    const fill=(a,b,dep)=>{for(const k in b){if(a[k]===undefined){a[k]=JSON.parse(JSON.stringify(b[k]))}else if(dep<2&&a[k]&&b[k]&&typeof a[k]==='object'&&typeof b[k]==='object'&&!Array.isArray(a[k])&&!Array.isArray(b[k]))fill(a[k],b[k],dep+1);else if(typeof a[k]==='number'&&!isFinite(a[k])&&typeof b[k]==='number')a[k]=b[k]}};
     fill(d.S,fresh,0)}}catch(e){window.ERRMIG=''+e}
   const r=_r.apply(this,arguments);try{S.savedBy50=2;updHUD()}catch(e){}return r}})();
+/* auto-pause on dialogs, with resume and speed chip */
+(function(){
+const _i=infoModal,_c=closeModal;
+function chip(){let e=document.getElementById('pz50');if(!e){e=document.createElement('div');e.id='pz50';e.style.cssText='position:fixed;left:50%;top:44px;transform:translateX(-50%);z-index:9998;background:#10202ccc;color:#f2c14e;border:1px solid #f2c14e;border-radius:12px;padding:3px 10px;font:600 11px system-ui;pointer-events:none;display:none';document.body.appendChild(e)}
+ const paused=S&&S.speed===0&&S.day>0;e.textContent=S&&S.rs50?'Paused while open':'';e.style.display=S&&S.rs50?'block':'none'}
+infoModal=function(){const r=_i.apply(this,arguments);try{if(S.speed>0&&!window.__noap){S.rs50=S.speed;setSpeed(0)}chip()}catch(e){}return r};
+closeModal=function(){const r=_c.apply(this,arguments);try{setTimeout(()=>{if(!document.querySelector('.dlg,.mdl')&&S.rs50){const s=S.rs50;S.rs50=0;setSpeed(s)}chip()},60)}catch(e){}return r};
+})();
