@@ -115,8 +115,8 @@ const TIPS10=()=>{const pd=perDay(),I=ident9()||{};return[
  ['gem','Prestige','Standing of your government. Earned by playing: missions, good decisions, a stable mood and power. Can speed up building and research. Cannot be bought.'],
  ['iron','Iron','Raw metal for factories and arms. Made by mines, spent by industry and the army. Stock now '+fmt(S.res.iron)+'.'],
  ['wood','Wood','Used in building. Made by lumber camps. Stock now '+fmt(S.res.wood)+'.'],
- ['head','Population','People of your country: '+fmt(S.pop)+'. Grows with food, health and good mood. Supplies workers and soldiers.'],
- ['coin','Treasury','Money: '+fmt(S.coins)+'. Income '+fmt(Math.round(pd.coins))+' per day. Taxes, trade and exports add. Buildings, army and aid spend it.']]};
+ ['head','Population','People of your country: '+fmt(S.pop)+' ('+fc(S.pop)+'). Grows with food, health and good mood. Supplies workers and soldiers.'],
+ ['coin','Treasury','Money: '+fmt(S.coins)+' ('+fc(S.coins)+'). Income '+(pd.coins>=0?'+':'-')+fmt(Math.abs(Math.round(pd.coins)))+' per day. Taxes, trade and exports add. Buildings, army and aid spend it.']]};
 function decor10(){try{const cs=document.querySelectorAll('#topin .cnt'),T=TIPS10(),ch=S.chg10||{};const keys=['gems','iron','wood','pop','coins'];
  cs.forEach((e,i)=>{if(!T[i])return;e.setAttribute('data-tip',i);e.querySelectorAll('.chg').forEach(x=>x.remove());const v=ch[keys[i]];if(v){const m=document.createElement('em');m.className='chg '+(v>0?'up':'dn');m.textContent=v>0?'\u25B2':'\u25BC';e.appendChild(m)}});
  const sc=document.querySelectorAll('#stat .sc'),ST=[['bolt','Electricity','Power made / power used. If use is higher, mines and factories slow down and people get angry.','pw'],['head','Workers','Share of jobs that have workers. Falls when population or health spending is too low.',null],['smile','Mood','Approval among the people. Food, power, jobs, taxes and your decisions move it. Below 40% expect protests.','appr']];

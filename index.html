@@ -279,6 +279,10 @@ body,.sc,#top,#date,.panel{font-variant-numeric:tabular-nums}
 .btn.sm{display:inline-flex;align-items:center;justify-content:center;min-width:44px}
 .row .btn.sm{min-height:0}
 .row .btn.sm,.rfl .btn.sm{min-width:44px}
+/* Fix round: safe area only at real notches, sticky dialog footers */
+#root{padding-top:0!important;padding-bottom:min(env(safe-area-inset-bottom,0px),6px)!important}
+.dlg.mdl{overflow-y:auto}
+.dlg.mdl>.mfoot{position:sticky;bottom:0;z-index:6;background:linear-gradient(#e0cf9f,#d6c096);border-top:1px solid #8a6a2a55;margin-top:0;padding-top:6px}
 
 input{user-select:text;-webkit-user-select:text}
 .layer{display:none}.layer.full{z-index:70}#top,.sq,.gbtn,#nav,#date,#hud{}#l1{z-index:50}#l2{z-index:80}
@@ -683,6 +687,7 @@ function rbonus(k){return (branchLv(k)+S.rbonus)*0.01}
 function note(t){S.log.unshift({d:S.day,t});if(S.log.length>40)S.log.pop();toast(t)}
 /* ================= FORMAT ================= */
 function fmt(n){const a=Math.abs(n),s=n<0?'-':'';if(a>=1e9)return s+(a/1e9).toFixed(1).replace(/\.0$/,'')+'B';if(a>=1e6)return s+(a/1e6).toFixed(1).replace(/\.0$/,'')+'M';if(a>=1e3)return s+(a/1e3).toFixed(1).replace(/\.0$/,'')+'k';return s+(Math.round(a*100)/100).toString()}
+function sgn(n,f){f=f||fmt;const v=Math.round(n);if(!v)return '<span style="color:#8a8a8a">0</span>';return v>0?'<span style="color:#2e9a3a">+'+f(v)+'</span>':'<span style="color:#d04a4a">-'+f(-v)+'</span>'}
 function fc(n){return Math.round(n).toLocaleString('en-US')}
 function dstr(){const d=new Date(Date.UTC(2025,10,24+S.day));return String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0')+'-'+d.getUTCFullYear()}
 function armyPower(){let p=0;UNITS.forEach(u=>p+=S.units[u.id]*u.pw);return p}
@@ -954,7 +959,7 @@ function startQ(id){const d=qdef(id);S.qs[id]={base:d.base?d.base():0};if(id==='
 function claimQ(id){const d=qdef(id);give(d.rw);S.qs[id].done=true;toast('Reward claimed');updHUD();openQuests()}
 /* ================= SIDE BUTTONS ================= */
 function openMenu(){infoModal('Menu','<div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><div class="btn green" onclick="openQuests()">Quests</div><div class="btn green" onclick="popRules()">Population rules</div><div class="btn green" onclick="openRes(0)">Resources</div><div class="btn teal" onclick="newGame()">New Game</div></div>','man')}
-function openTreasury(){const pd=perDay();infoModal('Treasury','<div class="row"><span>Coins</span><span>'+fc(S.coins)+'</span></div><div class="row"><span>Income per day</span><span class="grn">+'+fc(pd.coins)+'</span></div><div class="row"><span>Prestige</span><span>'+S.gems+'</span></div><div class="row"><span>Stars</span><span>'+S.stars+'</span></div><p class="pt">Prestige is earned by playing: missions, good decisions, a stable mood and power. It cannot be bought.</p>','doc')}
+function openTreasury(){const pd=perDay();infoModal('Treasury','<div class="row"><span>Coins</span><span>'+fc(S.coins)+'</span></div><div class="row"><span>Income per day</span><span>'+sgn(pd.coins,fc)+'</span></div><div class="row"><span>Prestige</span><span>'+S.gems+'</span></div><div class="row"><span>Stars</span><span>'+S.stars+'</span></div><p class="pt">Prestige is earned by playing: missions, good decisions, a stable mood and power. It cannot be bought.</p>','doc')}
 function exGem(){if(S.coins<1e5){toast('You need 100k coins');return}S.coins-=1e5;S.gems+=10;toast('+10 gems');updHUD();openTreasury()}
 function openChat(){infoModal('Advisors','<p class="pt"><b>Chief of Staff:</b> Our army is '+fmt(armyPower())+' strong. Egypt, '+CD.EGY.name+', sits at '+Math.round(S.rel.EGY)+' relations.</p><p class="pt"><b>Treasurer:</b> Income is '+fc(perDay().coins)+' coins a day. Food surplus: '+fc(foodSurplus())+' a day.</p><p class="pt"><b>Engineer:</b> Electricity surplus is '+surplus()+'. Every new factory eats power. Keep it above zero or output halves.</p>','man')}
 function openMail(){infoModal('Mail','<p class="pt"><b>Welcome, President.</b> Tap a country on the map to open its sheet. Build in Buildings, research in the lab, train in the Army, and send armies from the Military menu.</p><p class="pt">Play, pause and fast-forward at the bottom right move the calendar. Each day runs production, builds, research and treaties.</p>','man')}
@@ -1010,7 +1015,7 @@ function setNav(g,tab){let h='';
 /* HUD */
 function updHUD(){
   const cnt=(i,v,x,fn)=>'<div class="cnt" '+(fn?'onclick="'+fn+'"':'')+'>'+i+v+(x||'')+'</div>',sep='<i class="sep"></i>';
-  const h=[cnt(ic('gem',20),fc(S.gems)),cnt(tri('iron')+ic('iron',20),fmt(S.res.iron),'','openRes(0)'),cnt(tri('wood')+ic('wood',20),fmt(S.res.wood),'','openRes(0)'),cnt(ic('head',20),fmt(S.pop),'<small>+'+fmt(S.popDelta)+'</small>','popRules()'),cnt(ic('coin',20),fmt(S.coins),'<small>+'+Math.round(perDay().coins)+'</small>')].join(sep);
+  const h=[cnt(ic('gem',20),fc(S.gems)),cnt(tri('iron')+ic('iron',20),fmt(S.res.iron),'','openRes(0)'),cnt(tri('wood')+ic('wood',20),fmt(S.res.wood),'','openRes(0)'),cnt(ic('head',20),fmt(S.pop),'<small>'+sgn(S.popDelta)+'</small>','popRules()'),cnt(ic('coin',20),fmt(S.coins),'<small>'+sgn(perDay().coins)+'</small>')].join(sep);
   $('#topin').innerHTML=h;
   $('#date').textContent=dstr();
   $('#ringlab i').style.width=(S.rcur?Math.round(100*(1-S.rcur.left/S.rcur.total)):0)+'%';
@@ -1147,7 +1152,7 @@ function openVictory(){S.mode='sum';const caps=Object.keys(S.cap).length;
   const planets=[['Venus','#e8c88a',5],['Mars','#c8582a',10],['Mercury','#9a9a9a',15],['Jupiter','#d8b898',20]];const sl=branchLv('space');
   let h='<div class="bn"><span>Victory</span></div><div class="sbody"><div class="vgrid">'+col('Military Victory','Captured countries:',caps,180)+col('Religious Victory','Countries confessing our religion:',S.relig,181)+col('Ideological Victory','Countries with our ideology:',S.ideo,181)+'</div><div class="sub">Space Victory</div><div class="pl">';
   planets.forEach(p=>{h+='<div class="cream plc"><span class="pdot" style="background:radial-gradient(circle at 35% 35%,#fff8,'+p[1]+' 40%,#0006)"></span><span style="flex:1">'+p[0]+'</span><span style="font-size:11px;color:'+(sl>=p[2]?'#2f8a2a':'#8a7a5a')+'">'+(sl>=p[2]?'reached':'Space lv '+sl+'/'+p[2])+'</span></div>'});
-  h+='</div>'+(RANK?'<div class="pt" style="padding:6px 10px">1. You, '+fmt(armyPower())+'<br>2. Imperial Guard, '+fmt(armyPower()*.8)+'<br>3. Steel Wolves, '+fmt(armyPower()*.55)+'</div>':'')+'</div><div class="bonus" style="margin-left:6px" onclick="RANK=!RANK;openVictory()">'+ic(RANK?'tri':'tria',14)+ic('trophy',16)+'Ranking among players</div><div class="mfoot"><div class="btn green" onclick="closeMain()">Close</div></div>';
+  h+='</div><div class="sub">Your record</div><div class="pt" style="padding:4px 10px;font-size:12px">Days in office: '+S.day+'. Army power: '+fmt(armyPower())+'. Achievements: '+(S.h20?Object.keys(S.h20.ach).length:0)+'. Battles won: '+((S.w18&&S.w18.hist||[]).filter(x=>x.win).length)+' of '+((S.w18&&S.w18.hist||[]).length)+'. Score: '+Math.round(S.day*2+caps*500+armyPower()/1e4+S.relig*3+S.ideo*3)+'.</div></div><div class="mfoot"><div class="btn green" onclick="closeMain()">Close</div></div>';
   fshow('victory',dlg(h,{cls:'vdlg',w:'min(560px,calc(100% - 16px))'}),{mode:'sum',group:'quest',tab:1})}
 /* ================= QUESTS ================= */
 /* ================= LIVE ROUTES, EVENTS, START ================= */
@@ -2586,8 +2591,8 @@ const TIPS10=()=>{const pd=perDay(),I=ident9()||{};return[
  ['gem','Prestige','Standing of your government. Earned by playing: missions, good decisions, a stable mood and power. Can speed up building and research. Cannot be bought.'],
  ['iron','Iron','Raw metal for factories and arms. Made by mines, spent by industry and the army. Stock now '+fmt(S.res.iron)+'.'],
  ['wood','Wood','Used in building. Made by lumber camps. Stock now '+fmt(S.res.wood)+'.'],
- ['head','Population','People of your country: '+fmt(S.pop)+'. Grows with food, health and good mood. Supplies workers and soldiers.'],
- ['coin','Treasury','Money: '+fmt(S.coins)+'. Income '+fmt(Math.round(pd.coins))+' per day. Taxes, trade and exports add. Buildings, army and aid spend it.']]};
+ ['head','Population','People of your country: '+fmt(S.pop)+' ('+fc(S.pop)+'). Grows with food, health and good mood. Supplies workers and soldiers.'],
+ ['coin','Treasury','Money: '+fmt(S.coins)+' ('+fc(S.coins)+'). Income '+(pd.coins>=0?'+':'-')+fmt(Math.abs(Math.round(pd.coins)))+' per day. Taxes, trade and exports add. Buildings, army and aid spend it.']]};
 function decor10(){try{const cs=document.querySelectorAll('#topin .cnt'),T=TIPS10(),ch=S.chg10||{};const keys=['gems','iron','wood','pop','coins'];
  cs.forEach((e,i)=>{if(!T[i])return;e.setAttribute('data-tip',i);e.querySelectorAll('.chg').forEach(x=>x.remove());const v=ch[keys[i]];if(v){const m=document.createElement('em');m.className='chg '+(v>0?'up':'dn');m.textContent=v>0?'\u25B2':'\u25BC';e.appendChild(m)}});
  const sc=document.querySelectorAll('#stat .sc'),ST=[['bolt','Electricity','Power made / power used. If use is higher, mines and factories slow down and people get angry.','pw'],['head','Workers','Share of jobs that have workers. Falls when population or health spending is too low.',null],['smile','Mood','Approval among the people. Food, power, jobs, taxes and your decisions move it. Below 40% expect protests.','appr']];
@@ -3021,6 +3026,18 @@ const TRAIT21={def:['Hawk','Urges strength first'],fin:['Prudent','Warns about d
 (function(){const _c=openCabinet16;openCabinet16=function(){_c.apply(this,arguments);try{if(g16().tab!==0)return;document.querySelectorAll('.rfl').forEach((el,i)=>{const p=CABINET[i];if(!p)return;const t=TRAIT21[p.k],b=el.querySelector('b');if(b&&t)b.insertAdjacentHTML('afterend',' <span style="font-size:11px;opacity:.8">('+t[0]+': '+t[1]+')</span>')})}catch(e){}}})();
 function summary21(){const h=h20(),x=x21(),r=rating21();return 'Days in office: '+S.day+'. Countries captured: '+Object.keys(S.cap).length+'. Achievements: '+Object.keys(h.ach).length+'/'+ACH.length+'. Credit rating: '+r.grade+'. Population: '+fc(S.pop)+'.'}
 (function(){const _s=showEnd;showEnd=function(k){_s.apply(this,arguments);try{const ovs=[...document.querySelectorAll('.ov')].filter(o=>o.querySelector('.btn'));const o=ovs[ovs.length-1];if(!o)return;const L=[...o.querySelectorAll('*')].filter(e=>e.children.length===0&&e.textContent.length>40&&!/summary21/.test(e.id||''));const t=L[L.length-1];if(t){const el=document.createElement('div');el.style.cssText='font:12px Georgia,serif;margin:6px 8px;text-align:center';el.textContent=summary21();t.insertAdjacentElement('afterend',el)}}catch(e){}}})();
+/* Fix round: number signs, icons for dialogs, trade picker with stock/price/days, wood icon. */
+(function(){const w=n=>{const nodes=[];const t=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);while(t.nextNode())if(t.currentNode.nodeValue.indexOf('+-')>=0)nodes.push(t.currentNode);nodes.forEach(x=>x.nodeValue=x.nodeValue.replace(/\+-/g,'-'))};
+ let busy=0;new MutationObserver(m=>{if(busy)return;busy=1;try{m.forEach(r=>{if(r.type==='characterData'){if(r.target.nodeValue.indexOf('+-')>=0)r.target.nodeValue=r.target.nodeValue.replace(/\+-/g,'-')}else r.addedNodes.forEach(n=>{if(n.nodeType===1)w(n);else if(n.nodeType===3&&n.nodeValue.indexOf('+-')>=0)n.nodeValue=n.nodeValue.replace(/\+-/g,'-')})})}finally{busy=0}}).observe(document.documentElement,{childList:true,subtree:true,characterData:true})})();
+ICONS.wood='<circle cx="9" cy="22" r="6.5" fill="#d9a35c" stroke="#4a2a0a" stroke-width="1.8"/><circle cx="9" cy="22" r="3.5" fill="none" stroke="#8a5a22" stroke-width="1.2"/><circle cx="22" cy="22" r="6.5" fill="#d9a35c" stroke="#4a2a0a" stroke-width="1.8"/><circle cx="22" cy="22" r="3.5" fill="none" stroke="#8a5a22" stroke-width="1.2"/><circle cx="15.5" cy="12" r="6.5" fill="#e0b070" stroke="#4a2a0a" stroke-width="1.8"/><circle cx="15.5" cy="12" r="3.5" fill="none" stroke="#8a5a22" stroke-width="1.2"/><circle cx="15.5" cy="12" r="1" fill="#8a5a22"/>';
+const IC22=[[/Treasury/,'coin'],[/Trade|Deal/,'tradeship'],[/Victory|Defeat|Battle|War/,'swords'],[/Population/,'head'],[/Resources/,'crate'],[/Mail|Inbox/,'mail'],[/News|History/,'book'],[/Menu/,'cog'],[/Advisor/,'shake'],[/Space/,'rocket'],[/Report|Agent/,'book']];
+(function(){const _i=infoModal;infoModal=function(t,b,k,btn){const r=_i.apply(this,arguments);try{const hit=IC22.find(x=>x[0].test(t));const ch=document.querySelector('.mdl .ibody .char');if(ch&&hit&&ICONS[hit[1]])ch.innerHTML='<svg viewBox="0 0 200 300" style="width:100%;height:100%;display:block"><defs><linearGradient id="cb22" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c6a74"/><stop offset="1" stop-color="#16303a"/></linearGradient></defs><rect width="200" height="300" fill="url(#cb22)"/><g transform="translate(36 86) scale(4.1)">'+ICONS[hit[1]]+'</g></svg>'}catch(e){}return r}})();
+function stock22(c,res){let h=0;for(const ch of c.iso)h=(h*31+ch.charCodeAt(0))%97;const f=.6+h/97*.8;return Math.round((c.dep&&c.dep.includes(res)?c.pop*.05:c.pop*.003)*f)}
+function pickTrade22(){const res=TR.res;const list=Object.values(CD).filter(c=>c.iso!==MY&&!S.cap[c.iso]).map(c=>{const o=TR.iso,q=TR.q;TR.iso=c.iso;TR.q=1;let pr=0,dy=0;try{pr=trPrice();dy=trDays()}catch(e){}TR.iso=o;TR.q=q;return{c,st:stock22(c,res),pr,dy,bl:blocked15(c.iso)}}).sort((a,b)=>b.st-a.st).slice(0,60);
+ window._pk=iso=>{TR.iso=iso;renderTrade()};let h='<div class="bn"><span>Trade partner</span></div><div style="padding:2px 10px;font-size:12px;display:flex;align-items:center;gap:6px">'+ic(res,18)+(RNAME[res]||res)+' &middot; Stock = what the country can sell. Price per unit.</div><div class="sbody">';
+ list.forEach(x=>{h+='<div class="row clk" style="height:auto;min-height:44px;'+(x.bl?'opacity:.5':'')+'" onclick="closeModal();_pk(\''+x.c.iso+'\')"><span style="display:flex;align-items:center;gap:8px">'+flag(x.c.iso,24,16)+x.c.name+'</span><span style="font-size:12px;text-align:right">Stock: <b>'+fmt(x.st)+'</b> &middot; '+x.pr.toFixed(2)+' / unit &middot; '+x.dy+' d.'+(x.bl?'<br><span style="color:#a81818">Blocked</span>':'')+'</span></div>'});
+ fmodal(mdl(h+'</div>','min(420px,calc(100% - 16px))'))}
+pickTrade=pickTrade22;
 function flowTest(){const out={err:[]};window.addEventListener('error',e=>out.err.push(String(e.message)));
  try{const s=$('#start');s.style.display='flex';s.classList.remove('gone');startGame();out.step2=s.classList.contains('s2');
   $('#nm').value='Ahmed';$('#nmgo').click();out.name=S.name;out.picking=S.pick;

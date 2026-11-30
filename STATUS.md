@@ -42,3 +42,6 @@ Tests: headless chrome hashes flow, sim, audit, t7, svt:EGY must print AUDIT {"e
 ## 01:50 Phase 9 (core21.js, CFG17, MODDING.md): credit rating, stock index, global oil shock (trade price and stocks), advisor traits on cabinet, end-of-game summary, modding doc. Fixed negative-height chart console error. NOT built: provinces and cities, migration, pandemic/famine as global crises (existing local disasters/pandemic kept), nuclear escalation steps, unreliable intelligence, living AI coups/map changes beyond existing, scenarios, Arabic/English RTL, full tutorial. Logged in BLOCKERS.md as deferred (not failed).
 
 ## 01:52 Phase 10 UI polish (style.css): 44px touch targets for small buttons (inside fixed-height rows they stay smaller), government menu rows reflowed. NOT done: one design-system file split, text-size setting, color-blind patterns, sound, tablet/desktop QA passes. Final QA: 5 headless tests err:[], shots at 844x390 and 640x360 checked.
+
+## 07:44 fix-a
+Items 1,2,3,5,6: number signs, safe area, trade dialog sticky buttons and picker, victory record, dialog icons. Partial: port rule (no port building exists), Standing spelled correctly so kept.

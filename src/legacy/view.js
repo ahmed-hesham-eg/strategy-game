@@ -18,7 +18,7 @@ function setNav(g,tab){let h='';
 /* HUD */
 function updHUD(){
   const cnt=(i,v,x,fn)=>'<div class="cnt" '+(fn?'onclick="'+fn+'"':'')+'>'+i+v+(x||'')+'</div>',sep='<i class="sep"></i>';
-  const h=[cnt(ic('gem',20),fc(S.gems)),cnt(tri('iron')+ic('iron',20),fmt(S.res.iron),'','openRes(0)'),cnt(tri('wood')+ic('wood',20),fmt(S.res.wood),'','openRes(0)'),cnt(ic('head',20),fmt(S.pop),'<small>+'+fmt(S.popDelta)+'</small>','popRules()'),cnt(ic('coin',20),fmt(S.coins),'<small>+'+Math.round(perDay().coins)+'</small>')].join(sep);
+  const h=[cnt(ic('gem',20),fc(S.gems)),cnt(tri('iron')+ic('iron',20),fmt(S.res.iron),'','openRes(0)'),cnt(tri('wood')+ic('wood',20),fmt(S.res.wood),'','openRes(0)'),cnt(ic('head',20),fmt(S.pop),'<small>'+sgn(S.popDelta)+'</small>','popRules()'),cnt(ic('coin',20),fmt(S.coins),'<small>'+sgn(perDay().coins)+'</small>')].join(sep);
   $('#topin').innerHTML=h;
   $('#date').textContent=dstr();
   $('#ringlab i').style.width=(S.rcur?Math.round(100*(1-S.rcur.left/S.rcur.total)):0)+'%';
@@ -155,6 +155,6 @@ function openVictory(){S.mode='sum';const caps=Object.keys(S.cap).length;
   const planets=[['Venus','#e8c88a',5],['Mars','#c8582a',10],['Mercury','#9a9a9a',15],['Jupiter','#d8b898',20]];const sl=branchLv('space');
   let h='<div class="bn"><span>Victory</span></div><div class="sbody"><div class="vgrid">'+col('Military Victory','Captured countries:',caps,180)+col('Religious Victory','Countries confessing our religion:',S.relig,181)+col('Ideological Victory','Countries with our ideology:',S.ideo,181)+'</div><div class="sub">Space Victory</div><div class="pl">';
   planets.forEach(p=>{h+='<div class="cream plc"><span class="pdot" style="background:radial-gradient(circle at 35% 35%,#fff8,'+p[1]+' 40%,#0006)"></span><span style="flex:1">'+p[0]+'</span><span style="font-size:11px;color:'+(sl>=p[2]?'#2f8a2a':'#8a7a5a')+'">'+(sl>=p[2]?'reached':'Space lv '+sl+'/'+p[2])+'</span></div>'});
-  h+='</div>'+(RANK?'<div class="pt" style="padding:6px 10px">1. You, '+fmt(armyPower())+'<br>2. Imperial Guard, '+fmt(armyPower()*.8)+'<br>3. Steel Wolves, '+fmt(armyPower()*.55)+'</div>':'')+'</div><div class="bonus" style="margin-left:6px" onclick="RANK=!RANK;openVictory()">'+ic(RANK?'tri':'tria',14)+ic('trophy',16)+'Ranking among players</div><div class="mfoot"><div class="btn green" onclick="closeMain()">Close</div></div>';
+  h+='</div><div class="sub">Your record</div><div class="pt" style="padding:4px 10px;font-size:12px">Days in office: '+S.day+'. Army power: '+fmt(armyPower())+'. Achievements: '+(S.h20?Object.keys(S.h20.ach).length:0)+'. Battles won: '+((S.w18&&S.w18.hist||[]).filter(x=>x.win).length)+' of '+((S.w18&&S.w18.hist||[]).length)+'. Score: '+Math.round(S.day*2+caps*500+armyPower()/1e4+S.relig*3+S.ideo*3)+'.</div></div><div class="mfoot"><div class="btn green" onclick="closeMain()">Close</div></div>';
   fshow('victory',dlg(h,{cls:'vdlg',w:'min(560px,calc(100% - 16px))'}),{mode:'sum',group:'quest',tab:1})}
 /* ================= QUESTS ================= */
