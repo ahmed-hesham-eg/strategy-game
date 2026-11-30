@@ -7,7 +7,7 @@ var G=window;
 function V(n){try{return (0,eval)(n)}catch(e){return undefined}}
 function isAr(){return !!(G.PREF22&&G.PREF22.lang==='ar')}
 var NM=null;
-var ALIAS51={'w. sahara':'الصحراء الغربية','s. sudan':'جنوب السودان'};
+var ALIAS51={'w. sahara':'الصحراء الغربية','s. sudan':'جنوب السودان','palestine':'فلسطين'};
 function names(){
  if(NM)return NM;NM=Object.assign({},ALIAS51);
  try{var cd=V('CD'),dn=new Intl.DisplayNames(['ar'],{type:'region'});
@@ -70,6 +70,14 @@ function ru(x){x=String(x).trim();if(x==='coins')return 'عملة';var R={concre
 function mx(x){x=String(x).replace(/[\u2066-\u2069]/g,'');if(/^[\d.,%\-+ kKM]+$/.test(x))return x;var q=nm(x);if(q===x&&/[A-Za-z]/.test(x)){var t2=tu(x);if(t2)return t2.trim()}return q}
 var RULES=[
 /* lane1 treaty, stance, achievements, misc */
+[/^\s*Holds:\s*$/,function(){return 'تملك:'}],
+[/^\s*Army:\s*$/,function(){return 'الجيش:'}],
+[/^\s*People:\s*$/,function(){return 'السكان:'}],
+[/^\s*Relations:\s*$/,function(){return 'العلاقات:'}],
+[/^\s*\(Send spies or raise your spy network to level 2 to see it\.\)\s*$/,function(){return '(أرسل جواسيس أو ارفع شبكة التجسس إلى المستوى 2 لتراه.)'}],
+[/^\s*\((Much weaker than you|Weaker than you|About equal|Stronger than you|Far stronger than you)\)\s*$/,function(m){return '('+({'Much weaker than you':'أضعف منك بكثير','Weaker than you':'أضعف منك','About equal':'متكافئ تقريباً','Stronger than you':'أقوى منك','Far stronger than you':'أقوى منك بكثير'})[m[1]]+')'}],
+[/^\s*(-?\d+)% \((Very friendly|Friendly|Neutral|Tense|Hostile)\)\s*$/,function(m){return '\u2066'+m[1]+'%\u2069 ('+({'Very friendly':'ودي جداً',Friendly:'ودي',Neutral:'محايد',Tense:'متوتر',Hostile:'عدائي'})[m[2]]+')'}],
+[/^\s*(\d+(?:\.\d+)?[kMB]?)\s*$/,function(m){return '\u2066'+m[1]+'\u2069'}],
 [/^No deposit$/,function(){return 'لا توجد رواسب'}],
 [/^(\d+(?:\.\d+)?)y$/,function(m){return '\u2066'+m[1]+'\u2069 سنة'}],
 [/^(\d+) mo$/,function(m){return '\u2066'+m[1]+'\u2069 شهر'}],

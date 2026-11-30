@@ -6261,6 +6261,10 @@ window.addEventListener('load',function(){
 
 
 
+
+
+
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
 <!--L4-BEGIN--><script>/* lane4/art4.js  (Lane 4: art and sound). One self-contained file, injected after the normal build by inject.py.
    Adds: event picture variety, minister portraits, building category pictures, big full-screen moments,
    a newspaper front page, layered synthesized sound (calm and tense music, new effects), and a haptics switch.
@@ -6586,7 +6590,7 @@ var G=window;
 function V(n){try{return (0,eval)(n)}catch(e){return undefined}}
 function isAr(){return !!(G.PREF22&&G.PREF22.lang==='ar')}
 var NM=null;
-var ALIAS51={'w. sahara':'الصحراء الغربية','s. sudan':'جنوب السودان'};
+var ALIAS51={'w. sahara':'الصحراء الغربية','s. sudan':'جنوب السودان','palestine':'فلسطين'};
 function names(){
  if(NM)return NM;NM=Object.assign({},ALIAS51);
  try{var cd=V('CD'),dn=new Intl.DisplayNames(['ar'],{type:'region'});
@@ -6649,6 +6653,14 @@ function ru(x){x=String(x).trim();if(x==='coins')return 'عملة';var R={concre
 function mx(x){x=String(x).replace(/[\u2066-\u2069]/g,'');if(/^[\d.,%\-+ kKM]+$/.test(x))return x;var q=nm(x);if(q===x&&/[A-Za-z]/.test(x)){var t2=tu(x);if(t2)return t2.trim()}return q}
 var RULES=[
 /* lane1 treaty, stance, achievements, misc */
+[/^\s*Holds:\s*$/,function(){return 'تملك:'}],
+[/^\s*Army:\s*$/,function(){return 'الجيش:'}],
+[/^\s*People:\s*$/,function(){return 'السكان:'}],
+[/^\s*Relations:\s*$/,function(){return 'العلاقات:'}],
+[/^\s*\(Send spies or raise your spy network to level 2 to see it\.\)\s*$/,function(){return '(أرسل جواسيس أو ارفع شبكة التجسس إلى المستوى 2 لتراه.)'}],
+[/^\s*\((Much weaker than you|Weaker than you|About equal|Stronger than you|Far stronger than you)\)\s*$/,function(m){return '('+({'Much weaker than you':'أضعف منك بكثير','Weaker than you':'أضعف منك','About equal':'متكافئ تقريباً','Stronger than you':'أقوى منك','Far stronger than you':'أقوى منك بكثير'})[m[1]]+')'}],
+[/^\s*(-?\d+)% \((Very friendly|Friendly|Neutral|Tense|Hostile)\)\s*$/,function(m){return '\u2066'+m[1]+'%\u2069 ('+({'Very friendly':'ودي جداً',Friendly:'ودي',Neutral:'محايد',Tense:'متوتر',Hostile:'عدائي'})[m[2]]+')'}],
+[/^\s*(\d+(?:\.\d+)?[kMB]?)\s*$/,function(m){return '\u2066'+m[1]+'\u2069'}],
 [/^No deposit$/,function(){return 'لا توجد رواسب'}],
 [/^(\d+(?:\.\d+)?)y$/,function(m){return '\u2066'+m[1]+'\u2069 سنة'}],
 [/^(\d+) mo$/,function(m){return '\u2066'+m[1]+'\u2069 شهر'}],
@@ -7502,8 +7514,4 @@ if(isAr()){setTimeout(apply,0);setTimeout(function(){try{ustart()}catch(e){}},0)
 G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0=e._en||{title:e.title,text:e.text,opts:e.opts,adv:e.adv||{}};var L=[o0.title,o0.text];(o0.opts||[]).forEach(function(o){L.push(o.t);if(o.log)L.push(o.log)});Object.keys(o0.adv||{}).forEach(function(k){L.push(o0.adv[k])});L.forEach(function(s){n++;if(!(G.AR4&&AR4.s&&AR4.s[s]))m++})});return{total:n,missing:m}};
 })();
 
-</script><!--L4-END-->
-
-
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
-</body></html>
+</script><!--L4-END--></body></html>
