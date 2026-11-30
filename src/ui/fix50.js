@@ -362,6 +362,8 @@ document.addEventListener('click',function(ev){try{const u=ev.target.closest&&ev
 m.addEventListener('click',function(e){try{if(Math.abs(e.clientX-dx)>6||Math.abs(e.clientY-dy)>6)return;if(e.target.closest&&e.target.closest('[data-i],[data-rt]'))return;
 const pts=[];[8,14,20].forEach(function(r){for(let a=0;a<8;a++)pts.push([e.clientX+r*Math.cos(a*Math.PI/4),e.clientY+r*Math.sin(a*Math.PI/4)])});
 for(const p of pts){const els=document.elementsFromPoint(p[0],p[1]);if(els[0]&&els[0].id!=='map'&&!m.contains(els[0]))continue;const t=els.map(function(x){return x.closest&&x.closest('[data-i]')}).find(Boolean);if(t){e.stopImmediatePropagation();e.preventDefault();onCountry(t.dataset.i);return}}}catch(x){}},true)}catch(e){}})();
+/* fix50 (Arabic): the date reads day, month, year from the right */
+(function(){try{if(document.getElementById('date50css'))return;const st=document.createElement('style');st.id='date50css';st.textContent='html.arfont #date{direction:rtl;unicode-bidi:isolate}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
 window.BUILD50=window.BUILD50||'dev';
 (function(){
