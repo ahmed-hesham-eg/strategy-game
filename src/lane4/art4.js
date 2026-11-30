@@ -81,17 +81,6 @@ safe(function(){
 })();
 
 
-/* ---------- welcome dialog shows the player's own leader portrait (same gender-matched photo as the picker) ---------- */
-safe(function(){
- var o=G.infoModal;if(typeof o!=='function')return;
- G.infoModal=function(t){
-  var r=o.apply(this,arguments);
-  try{if(/^Welcome, /.test(String(t))&&G.portrait60){var p=G.portrait60(V('MY')),c=document.querySelector('.mdl .ibody .char');
-   if(c){c.innerHTML='<img alt="" src="assets/prem/leader'+p.n+'.webp" style="width:100%;height:100%;object-fit:cover;display:block">';c.title=p.L.title+' '+p.L.name;
-    var tx=document.querySelector('.mdl .ibody .itext');if(tx&&!tx.querySelector('.l4ld'))tx.insertAdjacentHTML('afterbegin','<p class="pt l4ld" style="margin:0 0 4px"><b>'+p.L.title+' '+p.L.name+'</b></p>')}}}catch(e){}
-  return r};
-});
-
 /* ---------- 4. haptics (switch in Settings, off by default) ---------- */
 function hapticOn(){return !!(G.PREF22&&G.PREF22.hap==='on')&&!!navigator.vibrate}
 function vib(p){try{if(hapticOn())navigator.vibrate(p)}catch(e){}}
