@@ -71,7 +71,7 @@ const TIERS=[['Priority: Low','#2e7d32'],['Priority: Medium','#c98a12'],['Priori
 function mrw(t){const s=S.s||1,b=Math.round((3000+8000*s)*[1,2.2,4.5,9][t-1]);const r={coins:b,gems:[3,6,12,25][t-1],xp:[1,2,4,8][t-1]*3};if(t===3)r.rare=15;if(t===4){r.rare=40;r.uranium=15;r.gold=60}return r}
 function MCAT(){const k=S.s>.5?4:2,inf=Math.max(500,Math.round(CD[MY].army*.03)),emb=Object.keys(S.fl).filter(i=>S.fl[i].embassy&&!S.cap[i]).length,tr=Object.keys(S.fl).filter(i=>S.fl[i].trade&&!S.cap[i]).length,al=Object.keys(S.fl).filter(i=>S.fl[i].alliance&&!S.cap[i]).length;
  const gv=Object.values(S.min).reduce((x,y)=>x+y,0),L=[];const A=(id,t,ic,tier,m,why,when)=>L.push(Object.assign({id,t,ic,tier,why,when:when||(()=>true)},m));
- A('pow','Build '+k+(((S.bcnt||{}).thermal||0)>0?' more':'')+' Thermal Power Plants','bolt',1,{k:'build',a:'thermal',n:k},'Power runs every factory.');
+ A('pow','Build '+k+' Thermal Power Plants','bolt',1,{k:'build',a:'thermal',n:k},'Power runs every factory.');
  A('farm','Build '+k+' Farms','food',1,{k:'build',a:'farm',n:k},'More food means a calmer people.');
  A('wood','Build '+k+' Sawmills','wood',1,{k:'build',a:'sawmill',n:k},'Wood is needed for most buildings.');
  A('conc','Build '+k+' Concrete Plants','concrete',1,{k:'build',a:'concrete',n:k},'Concrete is needed for almost everything.');
@@ -102,7 +102,7 @@ function mDrop(id){S.mAct=(S.mAct||[]).filter(x=>x.id!==id);openQuests()}
 function mClaim(id){const m=(S.mAct||[]).find(x=>x.id===id);if(!m||mprog(m)<m.n)return;give(m.rw);S.mAct=S.mAct.filter(x=>x.id!==id);if(!S.mDone)S.mDone=[];S.mDone.push(id+':'+S.day);S.mAny=1;note('Mission done: '+m.t);updHUD();openQuests()}
 checkMission=function(){(S.mAct||[]).forEach(m=>{if(!m.rdy&&mprog(m)>=m.n){m.rdy=1;toast('Mission complete: '+m.t+'. Open Missions to claim.')}})};
 openQuests=function(){S._qopen=1;checkMission();const act=S.mAct||[];let h='<div class="bn"><span>Missions &middot; Experience '+S.xp+'</span></div><div class="sbody">';
- const rw=o=>{let r='';for(const x in o)r+='<span class="rwi">'+(x==='xp'?'<b style="color:#d8681a" title="Experience">XP&nbsp;</b>':ic(x==='coins'?'coin':x,16))+fmt(o[x])+'</span>';return r};
+ const rw=o=>{let r='';for(const x in o)r+='<span class="rwi">'+(x==='xp'?'':ic(x==='coins'?'coin':x,16))+fmt(o[x])+(x==='xp'?' XP':x==='coins'?' coins':x==='gems'?' prestige':'')+'</span>';return r};
  const tg=t=>'<span style="font-size:11px;font-weight:700;color:#fff;background:'+TIERS[t-1][1]+';border-radius:5px;padding:1px 6px;margin-left:6px">'+TIERS[t-1][0]+'</span>';
  h+='<div class="sub">Your missions ('+act.length+' of 3)</div>';
  if(!act.length)h+='<p class="pt">Pick a mission below. They match how your country is doing now.</p>';
