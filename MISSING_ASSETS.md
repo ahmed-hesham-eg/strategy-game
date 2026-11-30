@@ -15,3 +15,4 @@ Everything else that used to be listed here is either on a screen now or has no 
 - ui/loading - no loading screen in the single-page build.
 
 Missing files never break the game: every image sits inside a box with a drawn fallback.
+- buildings/spaceport.webp (nice to have, not blocking): the Spaceport building uses the air base picture until a dedicated one exists.
