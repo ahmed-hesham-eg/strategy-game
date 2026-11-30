@@ -162,7 +162,7 @@ function tickDay(){
 }
 function finish(it){
   if(it.t==='build'){S.bcnt[it.id]+=it.qty;S.bq[it.id]=(S.bq[it.id]||0)-it.qty;toast(BYID[it.id].n+' x'+it.qty+' built')}
-  else if(it.t==='train'){S.units[it.id]+=it.qty;if(it.id==='tank')S.trained.tank+=it.qty;toast(it.qty+' '+UBYID[it.id].n+' ready')}
+  else if(it.t==='train'){S.units[it.id]+=it.qty;S.bq['u'+it.id]=(S.bq['u'+it.id]||0)-it.qty;if(it.id==='tank')S.trained.tank+=it.qty;toast(it.qty+' '+UBYID[it.id].n+' ready')}
   else if(it.t==='act'){const a=ACTS.find(x=>x.k===it.k),c=CD[it.iso];if(a.flag)fl(it.iso)[a.flag]=!it.off;
     if(a.eff)a.eff(c);if(a.k==='troops'){}toast(a.n+' done: '+c.name)}
   else if(it.t==='trade'){S.res[it.res]+=it.qty;toast(fc(it.qty)+' '+RNAME[it.res]+' arrived')}
