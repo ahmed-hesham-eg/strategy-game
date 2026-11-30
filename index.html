@@ -5536,7 +5536,7 @@ function gate50(cost,sel){try{const miss=[];for(const r in cost){const have=r===
 window.gateRun50=function(){try{if(document.querySelector('.un50'))return;const b=[...document.querySelectorAll('#f2 .btn.two,#f1 .btn.two')].map(x=>x.getAttribute('onclick')||'').find(x=>/^(runAct|doBuild|doTrade|doTrain)\(/.test(x));if(!b)return;
  if(b[2]==='B'){gate50(bmCost())}else if(/^doBuild/.test(b))gate50(bmCost());else if(/^doTrade/.test(b))gate50({coins:trPrice()});else if(/^doTrain/.test(b))gate50(tuCost());else{const m=/runAct\('([^']+)',(\d)/.exec(b);if(m){const a=ACTS.find(x=>x.k===m[1]),c=CD[SH.iso];gate50(m[2]==='1'?{}:actCost(a,c))}}}catch(e){}};setInterval(function(){gateRun50()},300);(function(){let t=0;const mo=new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){gateRun50()},30)});['f1','f2'].forEach(function(id){const el=document.getElementById(id);if(el)mo.observe(el,{childList:true,subtree:true})})})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130173053';
+window.BUILD50='20261130173200';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6376,6 +6376,7 @@ G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0
 
 </script><!--L4-END-->
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
 
 
 

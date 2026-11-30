@@ -328,3 +328,20 @@ html body #newsbar{bottom:50px!important}
 .btab{height:34px!important;min-height:34px!important;flex:none!important}
 .btab svg{font-size:20px!important}
 }
+
+/* fix33: the bottom-bar icons sit above the news ticker on every screen size (the ticker used to catch clicks on the top edge) */
+#nav{z-index:100!important}
+
+/* fix33: panels with a short text pane (Treasury and others) get room on tall screens instead of cutting a sentence */
+@media (min-height:600px){
+.ibody .itext{max-height:min(62vh,460px)!important}
+}
+/* fix33: "Paused" cue until the first Play press */
+#pz33{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:999px;background:linear-gradient(#2b2531f2,#171320f2);border:2px solid #f2d27a;color:#fff7e0;font:700 14px/1.2 Georgia,serif;box-shadow:0 4px 14px #000b,0 0 0 0 #f2d27a88;cursor:pointer;white-space:nowrap;animation:pz33 1.6s ease-in-out infinite}
+#pz33 i{display:inline-block;width:0;height:0;border-left:11px solid #f2d27a;border-top:7px solid transparent;border-bottom:7px solid transparent}
+#pz33 b{color:#f2d27a}
+@keyframes pz33{0%,100%{box-shadow:0 4px 14px #000b,0 0 0 0 #f2d27a88}50%{box-shadow:0 4px 14px #000b,0 0 0 8px #f2d27a00}}
+.reduce60 #pz33{animation:none}
+@media (max-width:480px){#pz33{bottom:150px;font-size:13px}}
+@media (max-height:520px) and (min-width:481px){#pz33{bottom:78px}}
+body.dlgopen28 #pz33{display:none}
