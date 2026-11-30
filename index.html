@@ -3983,8 +3983,8 @@ function goals29(){
   const al=(function(){try{return allies11(MY).size||[...allies11(MY)].length}catch(e){return 0}})();
   const rs=(S.done10&&Object.keys(S.done10).length)||0;
   return[
-   {k:'e',t:'Economy: reach the top 30',v:Math.max(0,Math.min(1,(R.eco.of-R.eco.rank)/(R.eco.of-30))),s:'Rank '+R.eco.rank+' of '+R.eco.of,ok:R.eco.rank<=30},
-   {k:'a',t:'Army: reach the top 30',v:Math.max(0,Math.min(1,(R.army.of-R.army.rank)/(R.army.of-30))),s:'Rank '+R.army.rank+' of '+R.army.of,ok:R.army.rank<=30},
+   {k:'e',t:'Economy: reach the top 30',v:R.eco.rank<=30?1:Math.min(.9,30/R.eco.rank),s:'Rank '+R.eco.rank+' of '+R.eco.of,ok:R.eco.rank<=30},
+   {k:'a',t:'Army: reach the top 30',v:R.army.rank<=30?1:Math.min(.9,30/R.army.rank),s:'Rank '+R.army.rank+' of '+R.army.of,ok:R.army.rank<=30},
    {k:'p',t:'Prestige: reach 500',v:Math.min(1,(S.gems||0)/500),s:(S.gems||0)+' of 500',ok:(S.gems||0)>=500},
    {k:'f',t:'Friends: have 5 allies',v:Math.min(1,al/5),s:al+' of 5',ok:al>=5},
    {k:'y',t:'Survive 5 years',v:Math.min(1,(S.day||0)/1825),s:'Day '+(S.day||0)+' of 1825',ok:(S.day||0)>=1825}]}
@@ -5488,7 +5488,7 @@ setInterval(()=>{try{if(S&&S.speed===0&&window._tm){clearInterval(window._tm);wi
 /* mails that need the player's attention also show a toast, so a timed decision or border warning never passes silently */
 (function(){const _i=inbox10;inbox10=function(m){const r=_i.apply(this,arguments);try{if(m&&(m.ev||/^(Deadline passed|Tension eased|FINAL warning|Warning:|Decision expired)/.test(m.title||'')))toast('New mail: '+m.title)}catch(e){}return r}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130161211';
+window.BUILD50='20261130161434';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6232,6 +6232,7 @@ G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0
 
 </script><!--L4-END-->
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
 
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
 </body></html>

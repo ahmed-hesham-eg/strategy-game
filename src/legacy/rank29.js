@@ -14,8 +14,8 @@ function goals29(){
   const al=(function(){try{return allies11(MY).size||[...allies11(MY)].length}catch(e){return 0}})();
   const rs=(S.done10&&Object.keys(S.done10).length)||0;
   return[
-   {k:'e',t:'Economy: reach the top 30',v:Math.max(0,Math.min(1,(R.eco.of-R.eco.rank)/(R.eco.of-30))),s:'Rank '+R.eco.rank+' of '+R.eco.of,ok:R.eco.rank<=30},
-   {k:'a',t:'Army: reach the top 30',v:Math.max(0,Math.min(1,(R.army.of-R.army.rank)/(R.army.of-30))),s:'Rank '+R.army.rank+' of '+R.army.of,ok:R.army.rank<=30},
+   {k:'e',t:'Economy: reach the top 30',v:R.eco.rank<=30?1:Math.min(.9,30/R.eco.rank),s:'Rank '+R.eco.rank+' of '+R.eco.of,ok:R.eco.rank<=30},
+   {k:'a',t:'Army: reach the top 30',v:R.army.rank<=30?1:Math.min(.9,30/R.army.rank),s:'Rank '+R.army.rank+' of '+R.army.of,ok:R.army.rank<=30},
    {k:'p',t:'Prestige: reach 500',v:Math.min(1,(S.gems||0)/500),s:(S.gems||0)+' of 500',ok:(S.gems||0)>=500},
    {k:'f',t:'Friends: have 5 allies',v:Math.min(1,al/5),s:al+' of 5',ok:al>=5},
    {k:'y',t:'Survive 5 years',v:Math.min(1,(S.day||0)/1825),s:'Day '+(S.day||0)+' of 1825',ok:(S.day||0)>=1825}]}
