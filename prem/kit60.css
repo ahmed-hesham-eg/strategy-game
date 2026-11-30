@@ -424,3 +424,11 @@ body.dlgopen28 #pz33{display:none}
 .bchip{height:auto!important;min-height:19px;line-height:1.1!important;padding:2px 3px!important;box-sizing:border-box}
 /* fix46: the "Paused while open" pill is hidden on the attack screen so it never covers the cost footer or a unit card */
 body:has(.atk) #pz50,body:has(.atk) #pz33{display:none!important}
+/* fix47: locked law rows stay readable (dark brown text, full-colour level label); the Locked button is dimmed but clear */
+.rfl[style*="opacity:0.55"]{opacity:1!important}
+.rfl[style*="opacity:0.55"] b{color:#3b2a10!important}
+.rfl[style*="opacity:0.55"]>span:first-child{color:#4a3618}
+.rfl[style*="opacity:0.55"]>span:first-child>span:first-of-type{font-weight:700;color:#7a3f10;opacity:1!important}
+.rfl[style*="opacity:0.55"]>span:first-child>span:last-of-type{opacity:.85!important}
+.rfl[style*="opacity:0.55"] .btn{opacity:.8;filter:saturate(.7) brightness(.95)}
+.law47fx{display:block;font-size:11px;font-weight:700;color:#7a2a10;margin-top:1px}
