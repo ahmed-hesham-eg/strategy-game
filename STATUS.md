@@ -171,3 +171,6 @@ Plain-English pass: 12 long lines shortened, no jargon words left in the game te
 
 ## 11:01 final-4-2
 4.2 real development time
+
+## 11:03 final-4-3
+4.3 national character
