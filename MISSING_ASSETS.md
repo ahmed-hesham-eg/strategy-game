@@ -8,3 +8,11 @@ Assets generated but not wired to a screen (no matching screen or game object ye
 Missing files never break the game (SVG placeholder stays).
 - nuke card uses war/missile_launch, capt uses war/occupation (no dedicated nuclear/captured art)
 - Government cards: no dedicated illustrations exist, cards use icon art on a teal panel
+
+## Exact ids to generate (Ahmed, Nov 30). Put each as assets/<folder>/<id>.webp, under 150KB. The game picks them up with no code change.
+- war/captured_territories
+- war/nuclear_program
+- ui/gov_achievements
+- ui/gov_war_room
+- ui/gov_encyclopedia
+- ui/gov_cabinet

@@ -26,7 +26,7 @@ if(location.hash==='#rel22b')setTimeout(()=>{try{S.name='T';S.pick=false;beginGa
  return L};
  const m=document.getElementById('map');if(m)m.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-i]');const nh=t?t.dataset.i:null;if(S.hl22!==nh){S.hl22=nh;if(S.mm10)setTimeout(drawMap,0)}},true)})();
 /* item 8: war/diplomacy illustrations on the military cards */
-(function(){const M={attack:'war/battle_ground',spy:'diplomacy/espionage',sabotage:'diplomacy/sabotage',capt:'war/occupation',nuke:'war/missile_launch'};const _p=poster;poster=function(k,i){const b=_p(k,i);return M[k]?img13box(b,M[k]):b}})();
+(function(){const NW22={capt:'war/captured_territories',nuke:'war/nuclear_program'};const M={attack:'war/battle_ground',spy:'diplomacy/espionage',sabotage:'diplomacy/sabotage',capt:'war/occupation',nuke:'war/missile_launch'};const _p=poster;poster=function(k,i){const b=_p(k,i);return M[k]?(NW22[k]?img13box(img13box(b,M[k]),NW22[k]):img13box(b,M[k])):b}})();
 /* item 9: Menu with Save, Load, Settings */
 window.PREF22=(function(){try{return JSON.parse(localStorage.getItem('ws_pref')||'{}')}catch(e){return{}}})();
 function pref22(k,v){PREF22[k]=v;try{localStorage.setItem('ws_pref',JSON.stringify(PREF22))}catch(e){}apPref22()}
