@@ -8,7 +8,7 @@ const A='assets/prem/';
 function weak(){try{return (navigator.hardwareConcurrency||8)<=C.weakDeviceCores||(navigator.deviceMemory||8)<=C.weakDeviceMemGB}catch(e){return false}}
 function reduced(){try{const v=localStorage.getItem('ws_reduce60');if(v==='1')return true;if(v==='0')return false}catch(e){}return weak()}
 function applyReduce(){document.documentElement.classList.toggle('reduce60',reduced())}
-window.setReduce60=function(on){try{localStorage.setItem('ws_reduce60',on?'1':'0')}catch(e){}applyReduce()};
+window.setReduce60=function(on){try{localStorage.setItem('ws_reduce60',on?'1':'0')}catch(e){}try{if(window.PREF22){PREF22.reduce=!!on;localStorage.setItem('ws_pref',JSON.stringify(PREF22))}}catch(e){}applyReduce()};
 window.reduced60=reduced;applyReduce();
 /* ---------- helpers ---------- */
 function T(s){try{const d=window.AR22&&AR22.D;if(d&&PREF22&&PREF22.lang==='ar'&&d[s])return d[s]}catch(e){}return s}

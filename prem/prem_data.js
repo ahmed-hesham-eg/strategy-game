@@ -31,3 +31,7 @@ window.PDATA={
   diffNote:['A comfortable start.','A fair start.','You will have to work for it.','Few friends and many problems.']
 };
 window.PCFG.kit={winMs:190,closeMs:150,tickEase:.18,tickMinMs:350,flashPct:.012,flashMs:900,parallaxPx:5};
+window.PCFG.score={perDay:1,perMPop:2,perCoin100k:1,perCapture:50,perAlly:20,perResearch:15,winBonus:2000,tickMs:1400,timelineMax:7};
+window.PDATA.end={
+ win:{title:'Victory',sub:'You hold the world. Your name goes into the books.',img:'victory'},
+ revolt:{title:'The Government Has Fallen',sub:'The people rose against you. The game is over.',img:'defeat'}};
