@@ -664,7 +664,7 @@ const ACTS=[
  {k:'sabotage',pg:1,n:'Sabotage',art:'sabotage',coins:25000,days:4,info:'Blow up their arsenals. Costs them 10% of their army. May fail and hurt relations.',need:()=>null,eff:(c)=>{if(Math.random()<.65){c.army=Math.round(c.army*.9);note('Sabotage worked. '+c.name+' lost 10% of its army.');rel(c.iso,-12)}else{note('Sabotage failed. Your agents were caught.');rel(c.iso,-25)}}},
  {k:'nuke',pg:1,n:'Nuclear War',art:'nuke',coins:0,days:6,info:'Fire one warhead. The target is destroyed and the world reacts. Needs a warhead from the Nuclear Program.',need:()=>S.nukes<1?'You need a warhead (Military, Nuclear Program)':null,eff:(c)=>{nuke(c)}},
  {k:'coup',pg:1,n:'Stage Coup',art:'coup',coins:60000,days:5,info:'Topple their government. 40% chance to work. If it does, they adopt your ideology and love you.',need:()=>null,eff:(c)=>{if(Math.random()<.4){c.ide=CD[MY].ide;S.rel[c.iso]=90;note('The coup in '+c.name+' succeeded.');recount()}else{rel(c.iso,-35);note('The coup in '+c.name+' failed.')}}},
- {k:'annex',pg:1,n:'Demand Annexation',art:'annex',coins:0,days:3,info:'Demand their land. If your army is ten times theirs, they give in.',need:()=>null,eff:(c)=>{if(armyPower()>c.army*10&&!S.cap[c.iso]){capture(c,true)}else{rel(c.iso,-30);note(c.name+' refused to give up its land.')}}},
+ {k:'annex',pg:1,n:'Demand Annexation',art:'annex',coins:0,days:3,info:'Demand their land. If your army is ten times theirs, they give in.',need:()=>null,eff:(c)=>{if(armyPower()>c.army*10&&!S.cap[c.iso]){capture(c,true);try{inbox10({cat:'diplomacy',title:'Annexation accepted: '+c.name,from:'Foreign office',body:'<p class="pt" style="font-size:12px">'+c.name+' gave in to your demand because your army is more than ten times theirs. Their land is now yours.</p>'})}catch(e){}}else{const r0=Math.round(S.rel[c.iso]||0);rel(c.iso,-30);note(c.name+' refused to give up its land.');try{inbox10({cat:'diplomacy',title:'Annexation refused: '+c.name,from:'Foreign office',body:'<p class="pt" style="font-size:12px">'+c.name+' refused your demand. They give in only if your army is ten times theirs; yours is '+Math.round(armyPower()/Math.max(1,c.army)*10)/10+' times theirs. Relations fell from '+r0+' to '+Math.round(S.rel[c.iso]||0)+'. No war has started.</p>'})}catch(e){}}}},
  {k:'askatk',pg:1,n:'Ask to Attack a State',art:'askattack',coins:15000,days:4,info:'An ally strikes a state of your choice. Needs an alliance.',need:(c)=>!fl(c.iso).alliance?'Only allies join your wars':null,eff:(c)=>{const e=Object.values(CD).filter(x=>S.rel[x.iso]<25&&!S.cap[x.iso]&&x.iso!==MY);if(e.length){const t=e[hash(S.day+c.iso)%e.length];t.army=Math.round(t.army*.93);note(c.name+' struck '+t.name+'. Its army is down 7%.')}}},
  {k:'insult',pg:1,n:'Insult',art:'insult',coins:0,days:1,info:'Free. Relations drop. Why would you?',need:()=>null,eff:(c)=>{rel(c.iso,-8)}},
  {k:'giftarmy',pg:2,n:'Give Army',art:'giftarmy',coins:0,days:3,info:'Gives them 2% of your infantry. They remember it.',need:()=>null,eff:(c)=>{const n=Math.round(S.units.inf*.02);S.units.inf-=n;c.army+=n*2;rel(c.iso,14)}},
@@ -3524,7 +3524,7 @@ function pick(){
     var u=0;try{u=unemp14()}catch(x){}
     var q=(S.q||[]).filter(function(i){return i.t==='build'});
     if(f<0)return {n:'!',t:'Food is short. Build a farm.',a:'openBuild()'};
-    if(e<Math.max(2,Math.round((function(){try{return elecGen()*.02}catch(x){return 4}})()))&&!q.length)
+    if(e<0&&!q.length)
       return {n:'!',t:'Power is low. Build a power plant.',a:'openBuild()'};
     if(u>12)return {n:'!',t:'Too many people have no job. Build a factory.',a:'openBuild()'};
     var ap=0;try{ap=armyPower()}catch(x){}
@@ -3885,7 +3885,7 @@ tickDay=function(){const r=_td.apply(this,arguments);
     if(t&&!t.done){
       const c=CD[t.iso],age=S.day-t.d0,rel=S.rel[t.iso];
       if(rel>=45){t.done=1;inbox10({cat:'diplomacy',title:'Tension eased with '+c.name,from:'Foreign office',body:'<p class="pt" style="font-size:12px">Talks worked. '+c.name+' pulled its troops back from the border.</p>'});wnews('Tension eased with '+c.name+'.');S.t27next=S.day+40+Math.floor(Math.random()*30)}
-      else if(age>=t.dl){t.done=1;S.rel[t.iso]=Math.max(0,rel-10);S.t27fail=(S.t27fail||0)+1;inbox10({cat:'diplomacy',title:'Deadline passed: '+c.name,from:'Foreign office',body:'<p class="pt" style="font-size:12px">You did not calm things down in time. Relations with '+c.name+' fell. Gifts, a pact or an embassy can still repair them.</p>'});wnews('Deadline passed. Relations with '+c.name+' fell.');S.t27next=S.day+40+Math.floor(Math.random()*30)}
+      else if(age>=t.dl){t.done=1;S.rel[t.iso]=Math.max(0,rel-10);S.t27fail=(S.t27fail||0)+1;inbox10({cat:'diplomacy',title:'Deadline passed: '+c.name,from:'Foreign office',body:'<p class="pt" style="font-size:12px">You did not calm things down in time. Relations with '+c.name+' fell by 10, to '+Math.round(S.rel[c.iso])+'. No war has been declared and no army is moving against you. If relations keep falling, the next crisis can lead to war. Gifts, a pact or an embassy can still repair them.</p>'});wnews('Deadline passed. Relations with '+c.name+' fell.');S.t27next=S.day+40+Math.floor(Math.random()*30)}
       else if(age>=Math.floor(t.dl/2)&&t.st<2){t.st=2;inbox10({cat:'diplomacy',title:'FINAL warning: '+c.name+' ('+(t.dl-age)+' days)',from:'Foreign office',body:'<p class="pt" style="font-size:12px">'+c.name+' is moving forces. You have '+(t.dl-age)+' days. Raise relations above 45 with a gift, a pact or an embassy.</p>'});wnews('Final warning from '+c.name+'.')}
     }else if(S.day>=(S.t27next||(S.t27next=S.day+30))&&!evOpen()){
       const ids=Object.keys(CD).filter(i=>i!==MY&&!(S.cap&&S.cap[i])&&CD[i].army&&S.rel[i]<35).sort((a,b)=>CD[b].army-CD[a].army).slice(0,6);
@@ -5535,8 +5535,12 @@ function gate50(cost,sel){try{const miss=[];for(const r in cost){const have=r===
  const p=bs[0].parentNode;p.insertAdjacentHTML('beforebegin','<div class="un50" style="color:#b01818;font-weight:700;font-size:12px;text-align:center;padding:4px 8px;background:#fbe9e7;border-radius:6px;margin:4px 8px">'+miss.join('. ')+'</div>')}catch(e){}}
 window.gateRun50=function(){try{if(document.querySelector('.un50'))return;const b=[...document.querySelectorAll('#f2 .btn.two,#f1 .btn.two')].map(x=>x.getAttribute('onclick')||'').find(x=>/^(runAct|doBuild|doTrade|doTrain)\(/.test(x));if(!b)return;
  if(b[2]==='B'){gate50(bmCost())}else if(/^doBuild/.test(b))gate50(bmCost());else if(/^doTrade/.test(b))gate50({coins:trPrice()});else if(/^doTrain/.test(b))gate50(tuCost());else{const m=/runAct\('([^']+)',(\d)/.exec(b);if(m){const a=ACTS.find(x=>x.k===m[1]),c=CD[SH.iso];gate50(m[2]==='1'?{}:actCost(a,c))}}}catch(e){}};setInterval(function(){gateRun50()},300);(function(){let t=0;const mo=new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){gateRun50()},30)});['f1','f2'].forEach(function(id){const el=document.getElementById(id);if(el)mo.observe(el,{childList:true,subtree:true})})})();
+/* fix50: build missions count every plant finished after acceptance, even if the building counter was rebased or reset */
+(function(){const _p=mprog;mprog=function(m){let v=_p.apply(this,arguments);try{if(m&&m.k==='build'&&m.got>v)v=m.got}catch(e){}return v};
+ const _f=finish;finish=function(it){const r=_f.apply(this,arguments);try{if(it&&it.t==='build')(S.mAct||[]).forEach(m=>{if(m&&m.k==='build'&&m.a===it.id)m.got=(m.got||0)+(it.qty||0)})}catch(e){}return r};
+ const _b=doBuild;doBuild=function(inst){const id=BM&&BM.id,q=BM&&BM.q,n0=S.bcnt[id]||0;const r=_b.apply(this,arguments);try{if(inst&&(S.bcnt[id]||0)>n0)(S.mAct||[]).forEach(m=>{if(m&&m.k==='build'&&m.a===id)m.got=(m.got||0)+q})}catch(e){}return r}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130173200';
+window.BUILD50='20261130173820';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6376,6 +6380,7 @@ G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0
 
 </script><!--L4-END-->
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
 
 
 
