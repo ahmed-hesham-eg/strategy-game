@@ -290,3 +290,4 @@ body,.sc,#top,#date,.panel{font-variant-numeric:tabular-nums}
 .gcard22 b{font-size:13px}.gcard22 small{font-size:11px;color:#5a4a2a}
 .gcard22 .pbar{width:100%}
 #map{box-shadow:inset 0 0 60px 6px rgba(40,25,10,.38)}
+.rgrid .rimg{height:84px!important;min-height:0}

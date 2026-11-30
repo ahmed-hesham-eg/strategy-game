@@ -60,3 +60,6 @@ New map look (relief, white borders, spaced names, flag pins, brass own country,
 
 ## 08:03 snd-ar
 Sound effects + ambient (muted default), Arabic with RTL text, missing-art ids wired
+
+## 08:09 research-tree
+Real research tree: 7 rows x 5 tiers, prerequisite lines, 2 labs, contracts shorten time, node bonuses
