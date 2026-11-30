@@ -34,11 +34,11 @@ function render(){
  const t=T(),s=STEPS[t.i];if(!s){finish();return}
  const open=screenOpen()&&!s.big,done=s.done?s.done():false,can=s.next||done||s.big;
  let h='';
- if(open){h='<div style="display:flex;gap:8px;align-items:center"><b style="font-size:11px;color:#7a4a00">Guide '+(t.i)+'/'+(STEPS.length-1)+'</b><span style="flex:1;font-size:12px">'+s.t()+'</span>'+(can?P3.btn('Next','P3TUT.next()','green'):'')+'<span style="font-size:11px;text-decoration:underline;cursor:pointer" onclick="P3TUT.skip()">Skip guide</span></div>'}
+ if(open){h='<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><b style="font-size:11px;color:#7a4a00">Guide '+(t.i)+'/'+(STEPS.length-1)+'</b><span style="flex:1;font-size:11px;line-height:1.2"><b>'+s.t()+'</b>: '+s.txt().replace(/<[^>]+>/g,'').slice(0,110)+'...</span>'+(can?P3.btn('Next','P3TUT.next()','green'):'')+'<span style="font-size:11px;text-decoration:underline;cursor:pointer" onclick="P3TUT.skip()">Skip guide</span></div>'}
  else{h='<div style="font-size:11px;color:#7a4a00;font-weight:700">'+(s.big?'WELCOME':'GUIDE '+t.i+'/'+(STEPS.length-1))+'</div><div style="font-size:'+(s.big?15:13)+'px;font-weight:700;margin:1px 0">'+s.t()+'</div><div style="font-size:12px">'+s.txt()+'</div><div style="display:flex;gap:6px;justify-content:flex-end;align-items:center;margin-top:5px">'
   +(done?'<span style="color:#2a8a3a;font-weight:700;font-size:12px;margin-right:auto">&#10003; Done</span>':'')+'<span style="font-size:11px;text-decoration:underline;cursor:pointer;margin-right:auto" onclick="P3TUT.skip()">Skip guide</span>'+(s.big&&t.i===0?'<span style="font-size:11px;text-decoration:underline;cursor:pointer" onclick="P3TUT.never()">Never show</span>':'')+(!s.big&&!can?'<span style="font-size:11px;text-decoration:underline;cursor:pointer" onclick="P3TUT.next()">Skip step</span>':'')
   +(can?P3.btn(s.btn||'Next','P3TUT.next()','gold'):'')+'</div>'}
- if(u.c._h!==h){u.c.innerHTML=h;u.c._h=h}u.c.style.display='block';
+ {const side=open&&innerWidth>innerHeight*1.5;u.c.style.top=side?'44px':open?'2px':'40px';u.c.style.left=side?'8px':'50%';u.c.style.transform=side?'none':'translateX(-50%)';u.c.style.maxWidth=side?'232px':'min(520px,calc(100% - 16px))';u.c.style.minWidth=side?'0':'260px';u.c.style.width=side?'232px':'';}if(u.c._h!==h){u.c.innerHTML=h;u.c._h=h}u.c.style.display='block';
  /* ring on the target */
  let el=null;if(s.tgt&&!open){try{el=document.querySelector(s.tgt)}catch(e){}}
  if(el){const b=el.getBoundingClientRect();if(b.width>0){u.r.style.display='block';u.r.style.left=(b.left-4)+'px';u.r.style.top=(b.top-4)+'px';u.r.style.width=(b.width+2)+'px';u.r.style.height=(b.height+2)+'px'}else u.r.style.display='none'}else u.r.style.display='none'}
