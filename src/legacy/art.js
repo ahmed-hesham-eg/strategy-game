@@ -80,7 +80,17 @@ function ic(n,s,st){return '<svg class="ic" viewBox="0 0 32 32"'+(s?' style="fon
 
 /* ---------- FLAGS ---------- */
 const FC={R:'#c8102e',W:'#ffffff',B:'#1d3f93',G:'#0b8a3c',K:'#111111',Y:'#f5c400',O:'#f28a1c',L:'#5fb0e8'};
+function stP(x,y,r){let d='';for(let j=0;j<10;j++){const a=-Math.PI/2+j*Math.PI/5,rr=j%2?r*.4:r;d+=(j?'L':'M')+(x+rr*Math.cos(a)).toFixed(1)+' '+(y+rr*Math.sin(a)).toFixed(1)}return d+'z'}
 function flagInner(spec){ // 90x60
+  if(spec==='KR'){return '<rect width="90" height="60" fill="#fff"/><path d="M32 30a13 13 0 0 1 26 0z" fill="#cd2e3a"/><path d="M32 30a13 13 0 0 0 26 0z" fill="#0047a0"/>'}
+  if(spec==='AU'){let s='<rect width="90" height="60" fill="#00247d"/><g transform="scale(0.5)">'+flagInner('GB')+'</g>';
+    s+='<path d="'+stP(22.5,46,7)+'" fill="#fff"/>';
+    [[70,12,3.4],[70,44,3.4],[61,25,3.4],[79,28,3.4],[74,34,2.2]].forEach(function(q){s+='<path d="'+stP(q[0],q[1],q[2])+'" fill="#fff"/>'});
+    return s}
+  if(spec==='NZ'){let s='<rect width="90" height="60" fill="#00247d"/><g transform="scale(0.5)">'+flagInner('GB')+'</g>';
+    [[70,12],[70,44],[61,25],[79,28]].forEach(function(q){s+='<path d="'+stP(q[0],q[1],3.4)+'" fill="#cc142b" stroke="#fff" stroke-width="0.8"/>'});
+    return s}
+  if(spec==='FJ'){return '<rect width="90" height="60" fill="#68bfe8"/><g transform="scale(0.5)">'+flagInner('GB')+'</g>'}
   if(spec==='US'){let s='<rect width="90" height="60" fill="#fff"/>';for(let i=0;i<7;i++)s+='<rect y="'+(i*60/7*2*1)+'" width="90" height="'+(60/13*1)+'" fill="#b22234"/>';
     s=''; s='<rect width="90" height="60" fill="#fff"/>';for(let i=0;i<7;i++)s+='<rect y="'+(i*2*60/13)+'" width="90" height="'+(60/13)+'" fill="#b22234"/>';
     s+='<rect width="40" height="32.3" fill="#3c3b6e"/>';for(let r=0;r<4;r++)for(let c=0;c<5;c++)s+='<circle cx="'+(6+c*7)+'" cy="'+(5+r*7.5)+'" r="1.7" fill="#fff"/>';return s}
