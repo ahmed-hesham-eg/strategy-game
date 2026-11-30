@@ -244,6 +244,7 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
   if(!hit)return;ev.stopPropagation();ev.preventDefault();try{closeModal()}catch(e){}setTimeout(function(){hit.click()},30)},true)}catch(e){}})();
 /* fix33/fix57: the "Paused, press Play" cue shows whenever the game is paused (new game, or Play then Pause); wording says start before the first Play and continue after it. Dialogs hide it by CSS (dlgopen28). */
 (function(){try{var played=false;
+ try{var _bg60=beginGame;beginGame=function(){played=false;return _bg60.apply(this,arguments)}}catch(e){}
  setInterval(function(){var e=document.getElementById('pz33');
   var ok=false;try{ok=!!(S&&!S.pick&&!S.over&&S.missions&&document.getElementById('bplay')&&document.getElementById('top').getClientRects().length&&!document.getElementById('app').classList.contains('picking')&&!document.getElementById('app').classList.contains('pick60'))}catch(x){}
   if(ok&&S.speed>0)played=true;
