@@ -179,3 +179,4 @@ Status values: TODO / DONE. DONE needs: implemented + tested in running game + o
 - Lane1 fix51m DONE: newspaper request/offer lead template, power-shortage grid template and trade shortage reasons translated. Removed nested New Game confirmation by taking the existing approved Yes directly to enterPick. Proof: tests/papernw51.py opens a request-headline newspaper with 93% power kicker, then day-46 New Game and one Yes yields S.pick=true with empty modal. Actual 1280x720 pixels inspected in request-paper-ar.png and newgame-picker-ar.png.
 
 QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unverified after 100s and 113s timeouts.
+- FIX53f DONE: Spies tab '0 / 5' order and 'ترقية الشبكة 2k' bidi. Proof tests/spy53.py spy53.png.
