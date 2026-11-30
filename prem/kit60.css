@@ -113,3 +113,20 @@
   background:radial-gradient(ellipse at 50% 35%,#6f5a38 0%,#3b2e1a 75%,#241a0d 100%)!important;
   box-shadow:inset 0 0 0 1px #f6d98a66,inset 0 0 14px #000b,0 2px 4px #0006!important}
 .mdl .ibody .char svg{filter:drop-shadow(0 2px 3px #000a)}
+
+/* fix5: HUD readability on short phone screens */
+#top .cnt{font-size:16.5px}#top .cnt small{font-size:13px}
+@media (max-height:460px){
+.rb22{width:38px!important;height:38px!important}.rb22 svg{width:24px!important;height:24px!important}
+.fb{width:36px;height:36px}
+}
+/* each ribbon button gets its own rim colour so they are easy to tell apart */
+nav .rb22:nth-child(1){box-shadow:0 0 0 2px #d9a441,0 2px 3px #0008!important}
+nav .rb22:nth-child(2){box-shadow:0 0 0 2px #6fb86a,0 2px 3px #0008!important}
+nav .rb22:nth-child(3){box-shadow:0 0 0 2px #e7e1cf,0 2px 3px #0008!important}
+nav .rb22:nth-child(4){box-shadow:0 0 0 2px #d0743c,0 2px 3px #0008!important}
+nav .rb22:nth-child(5){box-shadow:0 0 0 2px #c24a4a,0 2px 3px #0008!important}
+nav .rb22:nth-child(6){box-shadow:0 0 0 2px #4f95d6,0 2px 3px #0008!important}
+/* "Scroll for more" pill: smaller, see-through, no heavy fade over content */
+.sh50{background:linear-gradient(transparent,#3a2a0c66)!important}
+.sh50 span{font-size:10px!important;padding:0 8px!important;opacity:.85;margin-bottom:2px!important}
