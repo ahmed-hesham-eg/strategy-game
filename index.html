@@ -3806,7 +3806,7 @@ function openLeader26(iso){
   try{
     const L=leader(iso),m=mood(iso),c=CD[iso];
     const likes={army:'Likes a strong army.',trade:'Likes trade and open ports.',gift:'Likes gifts and respect.',research:'Likes research and peace.',any:'Hard to read.'}[L.p.up];
-    const msg=m.r<40?L.p.ch:(m.r>=55?L.p.fr:'We are watching. Nothing more to say for now.');
+    const fl0=(S.fl&&S.fl[iso])||{},met=Object.keys(fl0).some(k=>fl0[k])||(S.q||[]).some(q=>q&&q.iso===iso)||!!(S.mact&&Object.keys(S.mact).length&&false);const msg=!met?(m.r>=55?'We have heard good things about you. Let us get to know each other.':'We have not dealt with you before. Show us what kind of neighbour you will be.'):m.r<40?L.p.ch:(m.r>=55?L.p.fr:'We are watching. Nothing more to say for now.');
     const h='<div class="bn">'+flag(iso,22,15)+'<span>'+L.title+' '+L.name+'</span></div>'
      +'<div class="mbody" style="display:flex;gap:10px;align-items:flex-start;padding:8px">'
      +'<div style="flex:none;width:96px;height:96px;border:2px solid #b8912f;border-radius:6px;overflow:hidden">'+(window.portrait60?'<img src="assets/prem/leader'+portrait60(iso).n+'.webp" alt="" style="width:100%;height:100%;object-fit:cover">':face(L,96))+'</div>'
@@ -5549,8 +5549,11 @@ window.resume50=function(n){S.speed=n;clearInterval(window._tm);if(n)window._tm=
   const m=r&&/^Relations must be at least (\d+)/.exec(r);if(m)return 'Relations must be at least '+m[1]+' (now '+Math.round(v)+'). Try Send Gift or Improve Relations, or a Send Troops visit.';return r}})})();
 /* fix50: tapping the red border-crisis chip explains the warning */
 document.addEventListener('click',function(e){const t=e.target&&e.target.closest&&e.target.closest('#ten27');if(!t||!t._x||t._x.k!=='ten')return;e.stopImmediatePropagation();e.preventDefault();try{const y=t._x,c=CD[y.iso];infoModal('Border crisis: '+c.name,'<p class="pt">'+c.name+' has moved troops near your border and is warning you. Relations are '+Math.round(S.rel[y.iso])+'. Raise them to 45 or more within '+y.l+' days (gifts, Improve Relations, a pact or an embassy) and the crisis ends.</p><p class="pt">If the days run out with relations still low, relations fall by 10 and a later crisis can lead to war.</p><div class="btn green" style="margin:6px auto;width:60%;text-align:center" onclick="closeModal();openLeader26(\''+y.iso+'\')">Talk to their leader</div>','doc')}catch(x){}},true);
+/* fix50: Declare war is reachable from the first page of every country sheet, next to the Trade button */
+setInterval(function(){try{if(typeof SH==='undefined'||!SH||!SH.iso||SH.iso===MY||S.cap[SH.iso])return;const t=[...document.querySelectorAll('.btn.gold')].find(x=>/^Trade with /.test(x.textContent||''));if(!t||t.parentNode.querySelector('.war50'))return;const p=t.parentNode;p.style.display='flex';p.style.gap='6px';t.style.flex='1';
+ p.insertAdjacentHTML('beforeend','<div class="btn war50" style="flex:1;text-align:center;background:linear-gradient(#b02a2a,#7a1414);color:#fff" onclick="actClick(\'attack\')">Declare war on '+CD[SH.iso].name+'</div>')}catch(e){}},400);
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130175157';
+window.BUILD50='20261130175402';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6317,6 +6320,9 @@ var SEG=[
  [/^Tax rate (\d+)% \(tax income x([\d.]+)\)$/,function(m){return 'معدل الضريبة '+m[1]+'% (دخل الضرائب ×'+m[2]+')'}],
  [/^Tax collected per day$/,function(){return 'الضرائب المحصلة يومياً'}],
  [/^Net income per day \(after all costs\)$/,function(){return 'صافي الدخل اليومي (بعد كل التكاليف)'}],
+ [/^Declare war on (.+)$/,function(m){return 'إعلان الحرب على '+nm(m[1])}],
+ [/^We have not dealt with you before\. Show us what kind of neighbour you will be\.$/,function(){return 'لم نتعامل معكم من قبل. أرونا أي نوع من الجيران ستكونون.'}],
+ [/^We have heard good things about you\. Let us get to know each other\.$/,function(){return 'سمعنا عنكم كلاماً طيباً. دعونا نتعارف.'}],
  [/^Delivery:$/,function(){return 'التسليم:'}],
  [/^Your stock of (.+):$/,function(m){return 'مخزونك من '+nm(m[1])+':'}],
  [/^(.+) \u2192 (.+) after delivery$/,function(m){return m[1]+' \u2190 '+m[2]+' بعد التسليم'}],
@@ -6393,6 +6399,7 @@ G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0
 
 </script><!--L4-END-->
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
 
 
 
