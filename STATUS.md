@@ -54,3 +54,6 @@ Fix round C: war cards use illustrations, Menu with Save/Load/Settings
 
 ## 07:51 fix-d
 Fix round D: research node needs/unlocks, Government illustrated cards, map vignette
+
+## 08:01 map-a
+New map look (relief, white borders, spaced names, flag pins, brass own country, icon-only mode switcher)

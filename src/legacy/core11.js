@@ -50,7 +50,7 @@ function colOf11(i){const m=S.mm10;if(i===MY)return'#3a8bff';
  if(m==='res')return'#d9cfa6';
  if(m==='war'){const mine=wars11(MY).some(x=>x.a===i||x.b===i);if(mine)return'#c8281e';if(allies11(MY).has(i))return'#2f9e44';if(wars11(i).length)return'#f09a3a';return'#8a8f96'}
  if(m==='bloc'){const b=blocs11().find(b=>b.m.includes(i));return b?b.col:IDC11[CD[i].ide]||'#8a8f96'}return'#888'}
-const _pm11=paintMap;paintMap=function(){_pm11();if(!S.mm10||S.pick)return;try{const bl=S.mm10==='bloc'?blocs11():null;document.querySelectorAll('.cp').forEach(p=>{const i=p.dataset.i,me=i===MY;p.setAttribute('fill',colOf11(i));p.setAttribute('fill-opacity',me?'.4':S.mm10==='res'?'.5':'.68');p.setAttribute('stroke',me?'#1f5fe0':'#4a3826');p.setAttribute('stroke-width',me?3:1.8)});
+const _pm11=paintMap;paintMap=function(){_pm11();if(!S.mm10||S.pick)return;try{const bl=S.mm10==='bloc'?blocs11():null;document.querySelectorAll('.cp').forEach(p=>{const i=p.dataset.i,me=i===MY;p.setAttribute('fill',colOf11(i));p.setAttribute('fill-opacity',me?'.4':S.mm10==='res'?'.4':'.42');p.setAttribute('stroke',me?'#d9b45a':'#fff');p.setAttribute('stroke-opacity',me?1:.8);p.setAttribute('stroke-width',me?2.6:1)});
  const k=V.k,ov=$('#ov');let ex='';const P=i=>[V.x+CD[i].m.cx*k,V.y+CD[i].m.cy*k];
  if(S.mm10==='rel'||S.mm10==='war'){const O=(S.hl22&&CD[S.hl22]&&!S.cap[S.hl22])?S.hl22:MY;const A=allies11(O),E=new Set([...enemiesOf11(O)]);
   const fade=k>1.4?Math.max(.2,1.4/k*.5):.6,me=P(O),cnt={a:0,e:0};
@@ -70,7 +70,7 @@ const _l611=labels6;labels6=function(k){let o=_l611(k);if(!S.mm10||S.pick)return
  return o+b};
 /* mode picker flyout on the globe button; tap a country in a mode = why/info card */
 (function(){const hr=document.getElementById('hudr');const fl=document.createElement('div');fl.id='mm11';fl.style.cssText='position:fixed;z-index:60;right:46px;top:40px;display:none;background:#e8d7b0;border:2px solid #b8912f;border-radius:8px;padding:4px;box-shadow:0 4px 12px #0008';
- fl.innerHTML=MM11.map(m=>'<div class="mmi" data-m="'+m[0]+'" style="display:flex;align-items:center;gap:7px;padding:3px 8px;font:12px/1.2 Georgia,serif;color:#2a2418;cursor:pointer;border-radius:5px;min-height:28px"><svg viewBox="0 0 32 32" width="22" height="22">'+(m[0]==='pol'?'<rect x="4" y="8" width="24" height="16" fill="#e8c24a" stroke="#2a2a30" stroke-width="2"/>':(ICONS[m[2]]||ICONS.coin))+'</svg>'+m[1]+'</div>').join('');document.body.appendChild(fl);
+ fl.innerHTML=MM11.map(m=>'<div class="mmi" title="'+m[1]+'" data-m="'+m[0]+'" style="display:flex;align-items:center;justify-content:center;gap:7px;padding:3px 8px;font:12px/1.2 Georgia,serif;color:#2a2418;cursor:pointer;border-radius:5px;min-height:28px"><svg viewBox="0 0 32 32" width="26" height="26">'+(m[0]==='pol'?'<rect x="4" y="8" width="24" height="16" fill="#e8c24a" stroke="#2a2a30" stroke-width="2"/>':(ICONS[m[2]]||ICONS.coin))+'</svg></div>').join('');document.body.appendChild(fl);
  fl.addEventListener('click',e=>{const t=e.target.closest('.mmi');if(t)setMode11(t.dataset.m)});
  const rb=document.getElementById('rmbtn');if(rb){rb.setAttribute('onclick','');rb.onclick=()=>{const o=fl.style.display==='block';fl.style.display=o?'none':'block';legend11();if(!o)$('#rlegend').style.display='none'}}})();
 toggleRel=function(){document.getElementById('rmbtn').onclick()};

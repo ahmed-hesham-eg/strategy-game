@@ -250,31 +250,25 @@ const _ie=innerEvents;innerEvents=function(){_ie();(S.retal||[]).filter(r=>r.day
 
 /* ---------- labels: every country gets its flag and name, collision managed ---------- */
 const SHORTN={ARE:'UAE',ATF:'French Lands',BIH:'Bosnia',CAF:'C. African Rep.',COD:'DR Congo',COG:'Congo',DOM:'Dominican Rep.',FLK:'Falklands',GNQ:'Eq. Guinea',PNG:'Papua N. Guinea',SRB:'Serbia',TTO:'Trinidad',TZA:'Tanzania',USA:'USA',GBR:'UK',CIV:'Ivory Coast',MKD:'N. Macedonia',SAU:'Saudi Arabia',PRK:'North Korea',KOR:'South Korea',SSD:'South Sudan',ZAF:'South Africa',VCT:'St Vincent',KNA:'St Kitts',ATG:'Antigua',STP:'Sao Tome'};
-function labels6(k){const fp=11,out=[],rects=[];const hit=r=>rects.some(q=>r[0]<q[0]+q[2]&&r[0]+r[2]>q[0]&&r[1]<q[1]+q[3]&&r[1]+r[3]>q[1]);
+function labels6(k){const rects=[];const hit=r=>rects.some(q=>r[0]<q[0]+q[2]&&r[0]+r[2]>q[0]&&r[1]<q[1]+q[3]&&r[1]+r[3]>q[1]);
  const vis=MAP.filter(m=>m.c&&CD[m.id]).map(m=>({m,x:V.x+m.cx*k,y:V.y+m.cy*k})).filter(p=>p.x>-30&&p.x<MW+30&&p.y>-10&&p.y<MH+10);
  vis.sort((p,q)=>(q.m.id===MY)-(p.m.id===MY)||(q.m.id===S.sel)-(p.m.id===S.sel)||q.m.a-p.m.a);
- const pending=[];
  try{const mr=document.getElementById('map').getBoundingClientRect();document.querySelectorAll('#hudl>*,#hudr>*,#stat>*,#stat,#avatarw,#flagbtn,#rlegend,#alert10,#hint.on,#xchg').forEach(e=>{const r=e.getBoundingClientRect();if(r.width>0&&r.height>0)rects.push([r.left-mr.left-3,r.top-mr.top-3,r.width+6,r.height+6])})}catch(e){}
  if(!window.P2D)window.P2D={};const cvx=window.CVX||(window.CVX=document.createElement('canvas').getContext('2d'));
  const inside=(m,sx,sy)=>{let P=window.P2D[m.id];if(!P)P=window.P2D[m.id]=new Path2D(m.d);return cvx.isPointInPath(P,(sx-V.x)/k,(sy-V.y)/k,'evenodd')};
- const boxIn=(m,r)=>{const e=2,x0=r[0]-e,y0=r[1]-e,x1=r[0]+r[2]+e,y1=r[1]+r[3]+e;for(let i=0;i<=6;i++){const x=x0+(x1-x0)*i/6;if(!inside(m,x,y0)||!inside(m,x,y1))return false}for(let i=1;i<6;i++){const y=y0+(y1-y0)*i/5;if(!inside(m,x0,y)||!inside(m,x1,y)||!inside(m,(x0+x1)/2,y))return false}return true};
- const fsMax=Math.round(Math.max(11,Math.min(15,8+k*5)));
- vis.forEach(p=>{const id=p.m.id,c=CD[id],mine=id===MY,sel=id===S.sel,fw=mine?24:17,fh=Math.round(fw*.64),nm=(SHORTN[id]||c.name).toUpperCase();const m=p.m;
-  const ok=r=>!(r[0]<2||r[1]<36||r[0]+r[2]>MW-2||r[1]+r[3]>MH-2)&&!hit(r);
-  const pw=m.w*k,ph=m.h*k;
-  for(let fs=fsMax;fs>=11;fs--){const tw=nm.length*fs*.74+nm.length*.4+4,bh=Math.max(fh,fs)+2;
-   const cands=[];const bw=fw+4+tw;
-   [0,-.5,.5,-1,1].forEach(a=>cands.push({st:0,dx:a*(bw*.5),dy:0}));
-   [0,-.5,.5].forEach(a=>cands.push({st:1,dx:a*tw*.4,dy:0}));
-   for(const q of cands){const cx=p.x+q.dx,cy=p.y+q.dy;let r;
-    if(!q.st)r=[cx-fw/2-1,cy-bh/2,bw+2,bh];else{const w=Math.max(fw,tw);r=[cx-w/2-1,cy-fh/2-1,w+2,fh+fs+4]}
-    if(!ok(r)||!boxIn(m,r))continue;rects.push(r);out.push({id,cx,cy,fw,fh,tw,bw:q.st?Math.max(fw,tw):bw,name:nm,full:1,st:q.st,fs,mine});return}}
+ const boxIn=(m,r)=>{for(let i=0;i<=4;i++)for(let j=0;j<=2;j++)if(!inside(m,r[0]+r[2]*i/4,r[1]+r[3]*j/2))return false;return true};
+ const ok=r=>!(r[0]<2||r[1]<36||r[0]+r[2]>MW-2||r[1]+r[3]>MH-2)&&!hit(r);
+ const out=[];
+ vis.forEach(p=>{const id=p.m.id,mine=id===MY,sel=id===S.sel,m=p.m,nm=(SHORTN[id]||CD[id].name).toUpperCase();const pw=m.w*k,ph=m.h*k;
+  const fw=mine?20:13,fh=Math.round(fw*.64);
+  const fsT=Math.min(mine?24:22,Math.max(11,pw*.8/(nm.length*1.05)));
+  for(let fs=Math.floor(fsT);fs>=11;fs--){const sp=fs*.22,tw=nm.length*(fs*.7+sp);const r=[p.x-tw/2,p.y-fh-3,tw,fh+fs+6];
+   if(ok(r)&&boxIn(m,r)){rects.push(r);out.push({id,cx:p.x,cy:p.y,fw,fh,tw,name:nm,fs,sp,mine,full:1});return}}
   const fr=[p.x-fw/2-1,p.y-fh/2-1,fw+2,fh+2];
-  if((mine||sel||Math.max(pw,ph)>=7)&&ok(fr)&&(mine||sel||boxIn(m,fr))){rects.push(fr);out.push({id,cx:p.x,cy:p.y,fw,fh,tw:0,bw:fw,name:nm,full:0,mine,tiny:1});return}
-  if(mine||sel){for(let rr=0;rr<=3;rr++)for(const d of (rr?[[0,-1],[0,1],[-1,0],[1,0],[-1,-1],[1,-1],[-1,1],[1,1]]:[[0,0]])){const cx=p.x+d[0]*rr*(fw+3),cy=p.y+d[1]*rr*(fh+3),r=[cx-fw/2-1,cy-fh/2-1,fw+2,fh+2];if(ok(r)){rects.push(r);out.push({id,cx,cy,fw,fh,tw:0,bw:fw,name:nm,full:0,mine});return}}}
+  if((mine||sel||Math.max(pw,ph)>=7)&&ok(fr)&&(mine||sel||boxIn(m,fr))){rects.push(fr);out.push({id,cx:p.x,cy:p.y,fw,fh,tw:0,name:nm,mine,full:0})}
  });
- let o='';out.forEach(l=>{const c=CD[l.id],cap=S.cap[l.id],fx=l.cx-l.fw/2,fy=l.cy-l.fh/2;
-  o+='<g data-i="'+l.id+'" style="cursor:pointer"><svg x="'+fx.toFixed(1)+'" y="'+fy.toFixed(1)+'" width="'+l.fw+'" height="'+l.fh+'" viewBox="0 0 90 60" preserveAspectRatio="none">'+(cap?flagInner(CD[MY].flag):flagInner(c.flag))+'</svg><rect x="'+(fx-.5).toFixed(1)+'" y="'+(fy-.5).toFixed(1)+'" width="'+(l.fw+1)+'" height="'+(l.fh+1)+'" fill="none" stroke="'+(l.mine?'#1f5fe0':'#1d2a1c')+'" stroke-width="'+(l.mine?2:1)+'"/>';
-  if(l.full){const fs=l.fs||fp;const tx=l.st?l.cx:fx+l.fw+4,ty=l.st?l.cy+l.fh/2+fs:l.cy+fs*.36;o+='<text x="'+tx.toFixed(1)+'" y="'+ty.toFixed(1)+'"'+(l.st?' text-anchor="middle"':'')+' font-size="'+fs+'" fill="#fff" stroke="#1d2a1c" stroke-width="'+(fs*.2).toFixed(1)+'" paint-order="stroke" stroke-linejoin="round" font-family="Georgia,serif" font-weight="700" letter-spacing=".4" pointer-events="none">'+l.name+'</text>'}
-  o+='</g>';if(S.cmode&&k>=.46&&l.full)o+=cmIcons({iso:l.id},l.cx,l.cy+fp+4)});
+ let o='';out.forEach(l=>{const c=CD[l.id],cap=S.cap[l.id];const fx=l.cx-l.fw/2,fy=l.full?l.cy-l.fh-3:l.cy-l.fh/2;
+  o+='<g data-i="'+l.id+'" style="cursor:pointer"><svg x="'+fx.toFixed(1)+'" y="'+fy.toFixed(1)+'" width="'+l.fw+'" height="'+l.fh+'" viewBox="0 0 90 60" preserveAspectRatio="none">'+(cap?flagInner(CD[MY].flag):flagInner(c.flag))+'</svg><rect x="'+(fx-.5).toFixed(1)+'" y="'+(fy-.5).toFixed(1)+'" width="'+(l.fw+1)+'" height="'+(l.fh+1)+'" rx="1.5" fill="none" stroke="'+(l.mine?'#d9b45a':'#ffffffcc')+'" stroke-width="'+(l.mine?1.8:1)+'"/>';
+  if(l.full)o+='<text x="'+(l.cx+l.sp/2).toFixed(1)+'" y="'+(l.cy+l.fs*.8).toFixed(1)+'" text-anchor="middle" font-size="'+l.fs+'" fill="'+(l.mine?'#fff0b8':'#fff')+'" fill-opacity=".95" stroke="#2a1c0e" stroke-opacity=".55" stroke-width="'+(l.fs*.16).toFixed(1)+'" paint-order="stroke" stroke-linejoin="round" font-family="Georgia,serif" font-weight="600" letter-spacing="'+l.sp.toFixed(1)+'" pointer-events="none">'+l.name+'</text>';
+  o+='</g>';if(S.cmode&&k>=.46&&l.full)o+=cmIcons({iso:l.id},l.cx,l.cy+l.fs+6)});
  return o}
