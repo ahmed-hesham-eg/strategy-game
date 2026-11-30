@@ -123,12 +123,14 @@ function titleUp(){try{const vis=e=>{if(!e)return false;const c=getComputedStyle
 function overlayOpen(){try{
   if(titleUp())return false;
   if(document.querySelector('.dlg,.mdl'))return true;
-  if(window.F1&&F1.style.display!=='none'&&F1.innerHTML)return true;
+  if(typeof F1!=='undefined'&&F1.style.display!=='none'&&F1.innerHTML)return true;
+  if(typeof FL!=='undefined'&&FL.style.display!=='none'&&FL.innerHTML)return true;
   return false}catch(e){return false}}
 setInterval(()=>{try{
   if(!S||S.pick||!S.missions||S.over||titleUp()){if(S&&S.rs50&&titleUp()){const s=S.rs50;S.rs50=0;resume50(s)}chip();return}
   if(overlayOpen()){if(S.speed>0&&!window.__noap){const again=!!S.rs50;S.rs50=S.speed;setSpeed(0);if(again)toast('Time is paused while a window is open. Close it to resume.')}}
-  else if(S.rs50){const s=S.rs50;S.rs50=0;resume50(s)}
+  else if(S.rs50){window._free50=(window._free50||0)+1;if(window._free50>=2){window._free50=0;const s=S.rs50;S.rs50=0;resume50(s)}}
+  if(overlayOpen())window._free50=0;
   chip()}catch(e){}},250);
 })();
 /* keep scroll position when an open panel is re-rendered by a game tick */
@@ -224,6 +226,8 @@ function depList50(){const l=[];try{l.push(CD[MY].cap)}catch(e){}try{Object.keys
 chDep=function(){const o=depList50();if(o.length<2){toast('Your capital is the only gathering point. Capture a state to add more.');return}S.dep=o[(o.indexOf(S.dep)+1)%o.length];toast('Troops now gather in '+S.dep);renderArmy()};
 const _ra=renderArmy;renderArmy=function(){try{const o=depList50();if(o.length&&o.indexOf(S.dep)<0)S.dep=o[0]}catch(e){}const r=_ra.apply(this,arguments);try{const d=document.querySelector('.dep');if(d){const b=d.querySelectorAll('.btn');if(b[1])b[1].remove();if(depList50().length<2&&b[0])b[0].style.display='none'}}catch(e){}return r};
 }catch(e){window.ERRDEP50=''+e}})();
+/* fix50: war unit screen: Cancel returns to the country sheet, says nothing was declared, and clears the reputation OK flag */
+(function(){try{const _ra=renderAttack;renderAttack=function(){const r=_ra.apply(this,arguments);try{const iso=AT.iso;document.querySelectorAll('.afoot .btn').forEach(b=>{if(b.textContent.trim()==='Cancel'){b.setAttribute('onclick',"S.cbok47=0;S._atpass47=0;closeMain();openSheet('"+iso+"',0);toast('War not declared. No reputation or relations penalty applied.')")}})}catch(e){}return r}}catch(e){window.ERRATK50=''+e}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
 window.BUILD50=window.BUILD50||'dev';
 (function(){
