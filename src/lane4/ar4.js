@@ -900,6 +900,7 @@ function tlabs(t){if(!/^Lab [12]/.test(t)||t.indexOf(' | ')<0)return null;
   if((m=/^Contracts: (\d+) \(-(\d+)% time\)$/.exec(p)))return 'العقود: '+m[1]+' (\u2212'+m[2]+'% من الوقت)';
   return p}).join(' | ')}
 function tu(s){var t=s.trim();if(!t)return null;
+ var sf=/^Sent force (\S+) vs defending force (\S+) \(each swings (\d+)% by luck\)$/.exec(t);if(sf)return s.replace(t,'القوة المرسلة \u2066'+sf[1]+'\u2069 مقابل القوة المدافعة \u2066'+sf[2]+'\u2069 (يتأرجح كل جانب \u2066'+sf[3]+'%\u2069 بالحظ)');
  if(/[\u0600-\u06ff]/.test(t)&&/Occupied \d+%/.test(t))return s.replace(/Occupied (\d+)%/g,function(_,n){return 'المحتل '+sg(n+'%')});
 
  if(t.charAt(0)==='\u2022'){var q=tu(t.slice(1).trim());return q?s.replace(t,'\u2022 '+q.trim()):null}var dl=/^(\d+) d left \S (\d+)%$/.exec(t);if(dl)return s.replace(t,'متبقي '+dl[1]+' يوم · '+dl[2]+'%');var r=ROLE[t]||EXTRA[t]||(G.AR4&&AR4.s&&AR4.s[t])||tseg(t)||thead(t)||tlabs(t)||ttpl(t);
@@ -908,6 +909,7 @@ function tu(s){var t=s.trim();if(!t)return null;
  if((!r||r===t)&&G.NX51)r=G.NX51(t)||r;
  if(!r&&t.length>30&&/[.!?] [A-Z]/.test(t)){var pr=t.split(/([.!?]) (?=[A-Z])/),ps=[];for(var pz=0;pz<pr.length;pz+=2)ps.push(pr[pz]+(pr[pz+1]||''));var outp=[],okp=true;for(var pi=0;pi<ps.length&&okp;pi++){var q2=tu(ps[pi]);if(q2)outp.push(q2.trim());else okp=false}if(okp&&outp.length>1)r=outp.join(' ')}
  if(!r&&!/[.!?:]$/.test(t)&&t.length>12){var qq=tu(t+'.');if(qq)r=qq.trim().replace(/\.$/,'')}
+ if(!r&&G.CAP51&&Object.prototype.hasOwnProperty.call(G.CAP51,t))r=G.CAP51[t];
  if(r&&/^Day [\d\u0660-\u0669]/.test(r))r=r.replace(/^Day /,'يوم ');
  if(r&&/[\u0600-\u06ff]/.test(r)&&/[A-Za-z]{4}/.test(r))r=cnames(r);
  if(r&&G.CAP51&&/ \u00b7 /.test(r)&&/[\u0600-\u06ff]/.test(r)){r=r.replace(/ \u00b7 ([A-Za-z' ]+)$/,function(x,c){return G.CAP51[c]?' \u00b7 '+G.CAP51[c]:x})}
