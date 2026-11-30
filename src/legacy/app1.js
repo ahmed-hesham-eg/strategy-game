@@ -132,7 +132,7 @@ function sgn(n,f){f=f||fmt;const v=Math.round(n);if(!v)return '<span style="colo
 function fc(n){return Math.round(n).toLocaleString('en-US')}
 function dstr(){const d=new Date(Date.UTC(2025,10,24+S.day));const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return d.getUTCDate()+' '+M[d.getUTCMonth()]+' '+d.getUTCFullYear()}
 function armyPower(){let p=0;UNITS.forEach(u=>p+=S.units[u.id]*u.pw);return p}
-function relFace(v){return v>=60?['smile','friendship']:v>=30?['angry','neutrality']:['rage','hostility']}
+function relFace(v){const w=relBand(v)[1];return v>=60?['smile',w]:v>=25?['angry',w]:['rage',w]}
 /* ================= ECONOMY ================= */
 S.baseLoad=0;S.baseLoad=elecGen()-19-BLD.filter(b=>b.cat!=='p').reduce((a,b)=>a+b.start*b.use,0);
 function foodSurplus(){return Math.round(perDay().food)}
