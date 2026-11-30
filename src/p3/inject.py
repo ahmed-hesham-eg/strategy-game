@@ -13,6 +13,7 @@ h=h.replace("Egypt, '+CD.EGY.name+', sits at '+Math.round(S.rel.EGY)+' relations
 h=h.replace("Sends 5% of your infantry as a show of strength. They come back after the visit.","A show of strength. When the visit ends, relations with this country rise by 8. Your army stays at home at full strength.")
 h=h.replace("for:'{patron} is watching what we choose.'}","for:(JSON.stringify(e).indexOf('{patron}')>=0?'{patron} is watching what we choose.':'Other governments will watch how we handle this.')}")
 h=h.replace("t:'Decision: '+l+' days left'","t:'Decision: '+(function(){try{var c=card10(S.scene9);return c&&c.title?c.title+', ':''}catch(e){return ''}})()+l+' days left'")
+h=h.replace("Math.round(u.start*Math.pow(s,.9)*Math.pow(armyRel,.8))","Math.round(u.start*(armyRel<1?Math.min(Math.pow(s,.9)*Math.pow(armyRel,.8),c.army/6.5e6):Math.pow(s,.9)*Math.pow(armyRel,.8)))")
 js=''.join(open(f,encoding='utf-8').read()+'\n' for f in sorted(glob.glob(os.path.join(here,'p3_*.js'))))
 assert '</script>' not in js
 i=h.rindex('</body>')
