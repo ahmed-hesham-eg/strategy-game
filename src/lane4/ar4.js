@@ -65,6 +65,7 @@ function l4name(full){
  for(var i=0;i<ws.length;i++)if(!L4WORDS[ws[i]])return null;
  return ws.map(l4trw).join(' ')}
 var RULES=[
+ [/^(.+), day ([\d٠-٩]+)( \(.+\))?$/,function(m){return nameAr(m[1])+'، اليوم '+m[2]+(m[3]||'')}],
  [/^(.+) \u00b7 (.+)$/,function(m){var a=tu(m[1])||nm(m[1]),b=tu(m[2]);return a?a+' \u00b7 '+(b||m[2]):null}],
  [/^Embassy: (\d+) days left$/,function(m){return '\u0627\u0644\u0633\u0641\u0627\u0631\u0629: \u2066'+m[1]+'\u2069 \u064a\u0648\u0645\u0627\u064b \u0645\u062a\u0628\u0642\u064a\u0629'}],
  [/^(\d+) days left$/,function(m){return '\u2066'+m[1]+'\u2069 \u064a\u0648\u0645 \u0645\u062a\u0628\u0642\u064d'}],
@@ -150,7 +151,7 @@ var SEG=[
  [/^Country under threat$/,function(){return 'دولة تحت التهديد'}],
  [/^Russia masses troops on your border\. Allies send aid, but your factories and power grid are under pressure\.$/,function(){return 'روسيا تحشد قواتها على حدودكم. الحلفاء يرسلون المساعدات، لكن مصانعكم وشبكة الكهرباء تحت الضغط.'}],
  [/^Next, people need food\. Build (\d+) Farms the same way\.$/,function(m){return 'بعد ذلك، يحتاج الناس إلى الغذاء. ابنوا '+m[1]+' مزارع بالطريقة نفسها.'}],
- [/^Open Build, Power: build (\d+) Thermal Power Plants\.$/,function(m){return 'افتح البناء، الطاقة: ابنِ '+m[1]+' محطات طاقة حرارية.'}],
+ [/^Open Build, Power: build ([\d٠-٩]+) Thermal Power Plants\.$/,function(m){return 'افتح البناء، الطاقة: ابنِ '+m[1]+' محطات طاقة حرارية.'}],
  [/^Electricity deficit: ([\d.,]+)$/,function(m){return 'عجز الكهرباء: '+m[1]}],
  [/^Electricity surplus: (-?[\d.,]+)$/,function(m){return 'فائض الكهرباء: '+m[1]}],
  [/^Delivery:$/,function(){return 'التسليم:'}],
