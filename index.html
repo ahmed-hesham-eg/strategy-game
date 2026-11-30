@@ -5714,7 +5714,7 @@ if(typeof openWar18==='function'){const _o=openWar18;openWar18=function(){_o.app
 /* fix50: long names in the trade dropdowns wrap instead of clipping */
 (function(){const s=document.createElement('style');s.textContent='.mdl .sel{height:auto!important;min-height:30px;padding-top:3px!important;padding-bottom:3px!important;line-height:1.15!important;overflow:visible!important}';document.head.appendChild(s)})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130221510';
+window.BUILD50='20261130222121';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6032,6 +6032,8 @@ window.addEventListener('load',function(){
 
 
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
+
 
 
 
@@ -6566,6 +6568,22 @@ function l4name(full){
  for(var i=0;i<ws.length;i++)if(!L4WORDS[ws[i]])return null;
  return ws.map(l4trw).join(' ')}
 var RULES=[
+ [/^No autosaves yet\. The game autosaves every (\d+) seconds per country\.$/,function(m){return 'لا حفظ تلقائي بعد. تحفظ اللعبة تلقائياً كل '+m[1]+' ثانية لكل بلد.'}],
+ [/^Loading replaces your current game\. Save first if you want to keep it\.$/,function(){return 'التحميل يستبدل لعبتك الحالية. احفظ أولاً إذا أردت الاحتفاظ بها.'}],
+ [/^Saved to slot (\d+) \(day (\d+)\)$/,function(m){return 'تم الحفظ في الخانة '+m[1]+' (اليوم '+m[2]+')'}],
+ [/^Day (\d+) \((\d+) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})\), saved (\d+) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4}), (\d\d:\d\d)(?:, (.+?), treasury (.+))?$/,function(m){var MA={Jan:'يناير',Feb:'فبراير',Mar:'مارس',Apr:'أبريل',May:'مايو',Jun:'يونيو',Jul:'يوليو',Aug:'أغسطس',Sep:'سبتمبر',Oct:'أكتوبر',Nov:'نوفمبر',Dec:'ديسمبر'};return 'اليوم \u2066'+m[1]+'\u2069 ('+m[2]+' '+MA[m[3]]+' '+m[4]+')، حُفظت في '+m[5]+' '+MA[m[6]]+' '+m[7]+'، \u2066'+m[8]+'\u2069'+(m[9]?'، '+nameAr(m[9])+'، الخزينة \u2066'+m[10].trim()+'\u2069':'')}],
+ [/^Day (\d+) \((\d+) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})\)$/,function(m){return null}],
+ [/^Slot (\d)$/,function(m){return 'الخانة '+m[1]}],
+ [/^Autosave: (.+)$/,function(m){return 'حفظ تلقائي: '+nameAr(m[1])}],
+ [/^Load this$/,function(){return 'تحميل هذا'}],
+ [/^Save here$/,function(){return 'احفظ هنا'}],
+ [/^empty$/,function(){return 'فارغ'}],
+ [/^Open an embassy first\s*[\u2039\u203a>]?$/,function(){return 'افتح سفارة أولاً'}],
+ [/^Game loaded\. Press play to continue\.$/,function(){return 'تم تحميل اللعبة. اضغط تشغيل للمتابعة.'}],
+ [/^(\d+) of 3 manual slots used\s+\|\s+(.+)$/,function(m){var r=tu(m[2]);return '\u2066'+m[1]+'/3\u2069 خانات يدوية مستخدمة | '+(r?r.trim():m[2])}],
+ [/^No manual saves yet\s+\|\s+(.+)$/,function(m){var r=tu(m[1]);return 'لا حفظ يدوي بعد | '+(r?r.trim():m[1])}],
+ [/^Autosaves: (\d+) \(latest day (\d+)\)$/,function(m){return 'حفظ تلقائي: \u2066'+m[1]+'\u2069 (آخر يوم \u2066'+m[2]+'\u2069)'}],
+ [/^No autosave yet$/,function(){return 'لا حفظ تلقائي بعد'}],
  [/^([\d.,]+) (day|days|month|months|year|years)(?: \((\d+) days\))? per level at your current speed\.$/,function(m){var u={day:'يوم',days:'أيام',month:'شهر',months:'أشهر',year:'سنة',years:'سنوات'}[m[2]];return m[1]+' '+u+(m[3]?' ('+m[3]+' يوماً)':'')+' لكل مستوى بسرعتك الحالية.'}],
  [/^(\d+) prestige$/,function(m){return m[1]+' مكانة'}],
  [/^\(([\d.,kM]+) per unit\)$/,function(m){return '('+m[1]+' للوحدة)'}],
@@ -6596,7 +6614,7 @@ var RULES=[
  [/^(President|Prime Minister|Chancellor|Premier|Sovereign) (.+)$/,function(m){var q=tu(m[1]);return q?q+' '+(l4name(m[2])||m[2]):null}],
  [/^Welcome, (.+)$/,function(m){return 'أهلاً، '+m[1]}],
  [/^\(([^()]+)\)\. (.+)$/,function(m){var a=tu(m[1]),b=tu(m[2]);return a&&b?'('+a+'). '+b:null}],
- [/^Population ([\d.,kKMB]+), (a large army for its size|a small army|a modest army)(?:, resources: (.+))?\. Little industry to start\. Build power, lumber and factories first\.$/,function(m){var A={'a large army for its size':'جيش كبير بالنسبة لحجمها','a small army':'جيش صغير','a modest army':'جيش متواضع'}[m[2]];var rs=m[3]?'، الموارد: '+m[3].split(', ').map(nm).join('، '):'';return 'السكان \u2066'+m[1]+'\u2069، '+A+rs+'. صناعة قليلة في البداية. ابنِ الكهرباء والأخشاب والمصانع أولاً.'}],
+ [/^(?:\(([^)]+)\)\. )?Population ([\d.,kKMB]+), (a large army for its size|a small army|a modest army|an elite army|a strong army|a token army)(?:, resources: (.+))?\. Little industry to start\. Build power, lumber and factories first\.$/,function(m){var A={'a large army for its size':'جيش كبير بالنسبة لحجمها','a small army':'جيش صغير','a modest army':'جيش متواضع','an elite army':'جيش نخبة','a strong army':'جيش قوي','a token army':'جيش رمزي'}[m[3]];var rs=m[4]?'، الموارد: '+m[4].split(', ').map(nm).join('، '):'';var cl=m[1]?'('+(nm(m[1])||m[1])+'). ':'';return cl+'السكان \u2066'+m[2]+'\u2069، '+A+rs+'. صناعة قليلة في البداية. ابنِ الكهرباء والأخشاب والمصانع أولاً.'}],
  [/^(.+)$/,function(m){var cs=[],r=cre();if(!r)return null;var k=m[1].replace(r,function(x){cs.push(x);return '{c}'});if(!/^\{c\}(?:, \{c\})*\.?$/.test(k))return null;return cs.map(nm).join('، ')+(k.slice(-1)==='.'?'.':'')}],
  [/^First 30 days (\d)\/5: (.+)$/,function(m){var q=tu(m[2]);return q?'أول 30 يوماً '+m[1]+'/5: '+q:null}],
  [/^Decision waiting: (.+)$/,function(m){var q=tu(m[1]);return q?'قرار ينتظر: '+q:null}],
