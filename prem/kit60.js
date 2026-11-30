@@ -245,3 +245,10 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
   if(t.closest('#dos60,#pickbar,.btn,#top,#bot'))return;
   var best=null;for(var r=6;r<=22&&!best;r+=4){for(var a=0;a<8;a++){var x=ev.clientX+Math.cos(a*Math.PI/4)*r,y=ev.clientY+Math.sin(a*Math.PI/4)*r;var e=document.elementFromPoint(x,y);if(e&&e.classList&&e.classList.contains('cp')&&e.dataset.i){best=e;break}}}
   if(best){ev.stopPropagation();ev.preventDefault();try{onCountry(best.dataset.i)}catch(e){}}},true)}catch(e){}})();
+/* fix35: the picture on a power plant popup shows that plant (it showed one shared "energy" picture with a dam on every plant) */
+(function(){try{var SP={thermal:'thermal_plant',hydro:'hydro_plant',nuclear:'nuclear_plant',alt:'solar_farm'};var _o=renderBM;
+ renderBM=function(){var r=_o.apply(this,arguments);try{var id=BM&&BM.id,f=SP[id];if(!f)return r;var d=document.querySelector('#f2 .mdl .l4cat');if(!d)return r;var im=d.querySelector('img');if(!im)return r;
+  d.style.background='radial-gradient(ellipse at 50% 60%,#6b5230,#2a1f12)';im.style.cssText='width:100%;height:100%;object-fit:contain;display:block';im.src='assets/buildings/'+f+'.webp'}catch(e){}return r}}catch(e){}})();
+/* fix35: Build tab captions + tooltips */
+(function(){try{var _rb=renderBuild;var L=['Power','Industry','Food','Military','Trade','Chains'];
+renderBuild=function(){var r=_rb.apply(this,arguments);try{document.querySelectorAll('.bdlg .btab').forEach(function(t,i){if(t.dataset.cap35||!L[i])return;t.dataset.cap35=1;t.title=L[i];t.setAttribute('aria-label',L[i]);var s=document.createElement('span');s.className='cap35';s.textContent=L[i];t.appendChild(s)})}catch(e){}return r}}catch(e){}})();

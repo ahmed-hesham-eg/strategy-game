@@ -353,3 +353,18 @@ body.dlgopen28 #pz33{display:none}
 #nav .rb22::after{content:attr(data-l60);position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:2px;font:700 9.5px/11px system-ui,sans-serif;color:#f1dc8c;text-shadow:0 1px 1px #000;white-space:nowrap}
 #nav .rb22:first-child::after{content:attr(data-l60)}
 }
+
+/* fix35: building popup on phones and short screens: no banner picture (the plant sprite is already in the card), no sideways scroll, and room for Cost, Balance and the buttons */
+@media (max-width:480px),(max-height:520px){
+#f2 .dlg.mdl .l4cat{display:none!important}
+}
+@media (max-width:480px){
+#f2 .dlg.mdl{max-height:min(calc(100vh - 140px),640px)!important}
+}
+.dlg.mdl .sbody,.dlg.mdl .mbody,.dlg.mdl .qrow,.dlg.mdl .mrows{overflow-x:hidden!important}
+/* fix35: Build tab captions, panel fits content */
+.btab{flex-direction:column!important;gap:0!important}
+.btab .cap35{font:700 9px/1 sans-serif;color:#5a3d1a;margin-top:1px;letter-spacing:-.2px}
+.btab.on .cap35{color:#2a1a06}
+@media (min-width:481px) and (min-height:521px){.btab{height:44px!important;min-height:44px!important}.bdlg{height:auto!important;min-height:0}}
+@media (max-height:520px),(max-width:480px){.btab .cap35{display:none}}
