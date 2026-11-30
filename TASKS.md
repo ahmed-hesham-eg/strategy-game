@@ -212,3 +212,5 @@ QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unv
 ## Lane 1 flag info card and Palestine
 - DONE: Foreign flag card (Holds, Army, spy-network hint, People, Relations band) Arabic; Palestine name Arabic (فلسطين) in picker/card path. Running-game pixel proof flagcard-ar.png inspected. tests/flagcard52.py.
 - FIX53 DONE: Army footer capital names (Abuja, Tripoli...) and troop-select banner now Arabic. Proof tests/cap53.py, shot dep53.png pixel-checked (طرابلس), atk53 banner Arabic.
+
+QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unverified after 100s and 113s timeouts.
