@@ -137,3 +137,8 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
 
 /* fix13: spell out the trade unit beside the price */
 (function(){try{var _rt=renderTrade;renderTrade=function(){var r=_rt.apply(this,arguments);document.querySelectorAll('.mrows .rv>span').forEach(function(e){if(/\/ unit\)/.test(e.textContent))e.textContent=e.textContent.replace(' / unit)',' per unit)')});return r}}catch(e){}})();
+/* fix15: country flag art has no portrait padding; keep treasury amount and coin together */
+(function(){try{setInterval(function(){
+ document.querySelectorAll('.mdl .char>svg:not(.flag15)').forEach(function(s){var f=s.querySelector('svg.fl');if(!f)return;var n=f.cloneNode(true);n.classList.add('flag15');n.style.cssText='width:100%;height:100%;display:block';n.setAttribute('preserveAspectRatio','xMidYMid meet');s.replaceWith(n)});
+ document.querySelectorAll('#sv50>div>div').forEach(function(e){if(e.dataset.inline15)return;var icon=e.querySelector('svg.ic');if(!icon)return;var t=icon.previousSibling;if(!t||t.nodeType!==3)return;var match=/treasury\s+[^,]+$/i.exec(t.nodeValue);if(!match)return;var span=document.createElement('span');span.style.whiteSpace='nowrap';span.textContent=match[0];t.nodeValue=t.nodeValue.slice(0,match.index);e.insertBefore(span,icon);span.appendChild(icon);e.dataset.inline15=1})
+},200)}catch(e){}})();
