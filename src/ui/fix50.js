@@ -218,6 +218,12 @@ document.addEventListener('click',function(e){const t=e.target&&e.target.closest
 /* fix50: Declare war is reachable from the first page of every country sheet, next to the Trade button */
 setInterval(function(){try{if(typeof SH==='undefined'||!SH||!SH.iso||SH.iso===MY||S.cap[SH.iso])return;const t=[...document.querySelectorAll('.btn.gold')].find(x=>/^Trade with /.test(x.textContent||''));if(!t||t.parentNode.querySelector('.war50'))return;const p=t.parentNode;p.style.display='flex';p.style.gap='6px';t.style.flex='1';
  p.insertAdjacentHTML('beforeend','<div class="btn war50" style="flex:1;text-align:center;background:linear-gradient(#b02a2a,#7a1414);color:#fff" onclick="actClick(\'attack\')">Declare war on '+CD[SH.iso].name+'</div>')}catch(e){}},400);
+/* fix50: deployment point only offers the player's own capital and captured capitals; no US list, no stray hammer button */
+(function(){try{
+function depList50(){const l=[];try{l.push(CD[MY].cap)}catch(e){}try{Object.keys(S.cap||{}).forEach(i=>{if(S.cap[i]&&CD[i]&&CD[i].cap&&l.indexOf(CD[i].cap)<0)l.push(CD[i].cap)})}catch(e){}return l}
+chDep=function(){const o=depList50();if(o.length<2){toast('Your capital is the only gathering point. Capture a state to add more.');return}S.dep=o[(o.indexOf(S.dep)+1)%o.length];toast('Troops now gather in '+S.dep);renderArmy()};
+const _ra=renderArmy;renderArmy=function(){try{const o=depList50();if(o.length&&o.indexOf(S.dep)<0)S.dep=o[0]}catch(e){}const r=_ra.apply(this,arguments);try{const d=document.querySelector('.dep');if(d){const b=d.querySelectorAll('.btn');if(b[1])b[1].remove();if(depList50().length<2&&b[0])b[0].style.display='none'}}catch(e){}return r};
+}catch(e){window.ERRDEP50=''+e}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
 window.BUILD50=window.BUILD50||'dev';
 (function(){

@@ -130,8 +130,8 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
   costRows=function(cost){var h='';for(var r in cost){var c=cost[r],have=hv(r),short=c>have;
     var icon=ic(r==='coins'?'coin':r==='gems'?'gem':r,20);
     h+='<div class="crow"><span class="ci">'+icon+'</span><span class="cv">'
-      +'<span class="cl60'+(short?' short':'')+'">Cost: '+fmt(c)+'</span>'
-      +'<span class="cb60'+(short?' short':'')+'">'+'Balance: '+fmt(have)+'</span>'
+      +'<span class="cl60'+(short?' short':'')+'">Cost: '+fmt(c)+' '+(window.RNAME&&RNAME[r]||r)+'</span>'
+      +'<span class="cb60'+(short?' short':'')+'">'+'Balance: '+fmt(have)+' '+(window.RNAME&&RNAME[r]||r)+'</span>'
       +'</span></div>'}
     return h}}catch(e){}})();
 
