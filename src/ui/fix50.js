@@ -228,6 +228,10 @@ const _ra=renderArmy;renderArmy=function(){try{const o=depList50();if(o.length&&
 }catch(e){window.ERRDEP50=''+e}})();
 /* fix50: war unit screen: Cancel returns to the country sheet, says nothing was declared, and clears the reputation OK flag */
 (function(){try{const _ra=renderAttack;renderAttack=function(){const r=_ra.apply(this,arguments);try{const iso=AT.iso;document.querySelectorAll('.afoot .btn').forEach(b=>{if(b.textContent.trim()==='Cancel'){b.setAttribute('onclick',"S.cbok47=0;S._atpass47=0;closeMain();openSheet('"+iso+"',0);toast('War not declared. No reputation or relations penalty applied.')")}})}catch(e){}return r}}catch(e){window.ERRATK50=''+e}})();
+/* fix50: country-select map fits every playable country (Japan, New Zealand) on wide screens */
+(function(){try{const _ep=enterPick;enterPick=function(){const r=_ep.apply(this,arguments);try{measure();if(MW>=800){const k=Math.max(.125,Math.min(.2,(MW-50)/6060));V.k=k;V.x=MW/2-mproj(26,20)[0]*k;V.y=MH/2-mproj(10,20)[1]*k;clampV();drawMap()}}catch(e){}return r}}catch(e){window.ERRPK50=''+e}})();
+/* fix50: the flag badge shows the whole flag (stars, canton) instead of cropping its sides */
+setInterval(function(){try{const s=document.querySelector('#flagw svg');if(s&&s.getAttribute('preserveAspectRatio')!=='xMidYMid meet'){s.setAttribute('preserveAspectRatio','xMidYMid meet');s.style.transform='scale(.92)'}}catch(e){}},500);
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
 window.BUILD50=window.BUILD50||'dev';
 (function(){
