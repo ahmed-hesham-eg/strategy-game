@@ -43,7 +43,7 @@ X.clean=function(c){var m=(c||'').replace(/\bi\d+/g,' ').replace(/\d[\d.,]*\s?[k
 function rn(o){return Object.keys(o||{}).map(function(k){return n(o[k])+' '+((RNAME&&RNAME[k])||k)}).join(', ')}
 X.named=function(c,el){
  try{
- const dt=((document.querySelector('.dlg .bn span')||{}).textContent||'');
+ const dts=document.querySelectorAll('.dlg .bn span');const dt=((dts[dts.length-1]||{}).textContent||'');
  if(/World ranking/i.test(dt)&&el){
   const G=RANK29.goals(),g=G.find(function(g){const w=g.t.split(':')[1]||g.t;return c.indexOf(g.t)>=0||c.indexOf(w.trim().split(' ').slice(0,2).join(' '))>=0&&/have|reach|survive/i.test(c)});
   if(g)return{key:'goal',label:g.t,title:'Long-term goal',how:'Each goal pays +10 prestige once. The bar shows how far you are.',lines:['Goal: '+g.t,'Progress: '+g.s+' ('+Math.round(g.v*100)+'%)',g.ok?'Done.':'Not done yet.'],go:'',btn:''};
@@ -58,6 +58,12 @@ X.named=function(c,el){
   return{key:'instant',label:'Instantly',title:'Instantly',how:'Instantly finishes the job at once and pays in prestige (the gem icon). The other button takes the days shown and costs no prestige. Prestige comes from goals and wins and cannot be bought, so spend it only when time matters.',lines:['Cost: '+(isFinite(g)?g+' prestige':'prestige'),'You have: '+n(S.gems||0)+' prestige',(isFinite(g)&&(S.gems||0)<g)?'You do not have enough prestige for this.':'You can afford it.'],go:'',btn:''}}
  if(el&&el.closest&&el.closest('.row.clk')&&/\d/.test(c)){const ci=Object.keys(CD).find(function(i){return c.indexOf(CD[i].name)>=0});
   if(ci&&CD[ci].army!=null){let mine='?';try{mine=n(RANK29.ranks().army.mine)}catch(e){}return{key:'countryarmy',label:CD[ci].name+' army',title:'Army power',how:'The number next to each country is its army power (the same measure as the Army rank). A bigger number means a stronger army.',lines:[CD[ci].name+': '+n(CD[ci].army),'Your army power: '+mine,'Relations with them: '+Math.round((S.rel&&S.rel[ci])||0)],go:'',btn:''}}}
+
+ {const act=ACTS.find(function(a){return dt.indexOf(a.n+' \u00b7')===0||(a.off&&dt.indexOf(a.off+' \u00b7')===0)});
+  if(act&&el&&!/Instantly/.test(c)){const ci=(typeof SH!=='undefined'&&SH.iso)?SH.iso:null,cc=ci&&CD[ci],cost=actCost(act,cc||{}).coins||0,days=cc?actDays(act,cc):act.days;
+   const eff={troops:'Relations with '+(cc?cc.name:'them')+' rise by 8 when the visit ends. Your army stays home at full strength, no troops are lost.',embassy:'Relations grow slowly every day once it is open.',pact:'Neither side may attack the other.',alliance:'They help in war and answer your call to arms.',trade:'You buy their resources 15% cheaper.',research:'+1% to every research branch for good.',call:'Your next attack gets +15%.'}[act.k]||act.info;
+   const isc=/^[\s\-+]*\d[\d.,]*\s?[kKmMbB]?\s*$/.test((el.textContent||'').trim());
+   return{key:'act',label:act.n+(cc?' with '+cc.name:''),title:act.n,how:act.info,lines:['Cost: '+(cost?n(cost)+' coins':'free')+' (you have '+n(S.coins)+')','Time: '+days+' days'+(act.k==='troops'?' (distance adds days, diplomacy research cuts them)':''),'Result: '+eff,'Other countries can refuse: embassy, pact, alliance, trade and research deals depend on relations.'].filter(function(x){return!(/refuse/.test(x)&&['troops','call'].indexOf(act.k)>=0)}),go:'',btn:''}}}
  const bs=BLD.filter(function(b){return b.n&&c.indexOf(b.n)>=0}).sort(function(a,b){return b.n.length-a.n.length});
  if(bs.length){const b=bs[0],own=(S.bcnt&&S.bcnt[b.id])||0,cost=b.cost?rn(b.cost):(b.coin?n(b.coin)+' coins'+(b.eq?', '+rn(b.eq):''):'free'),ok=b.cost?Object.keys(b.cost).every(function(k){return(S.res[k]||0)>=b.cost[k]}):true;
   const L=['You own: '+own,'Cost: '+cost,'Build time: '+(b.days||b.d||'?')+' days'];
