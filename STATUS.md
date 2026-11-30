@@ -72,3 +72,6 @@ Stage 1.8 art: 6 generated images wired, TASKS.md, MISSING_ASSETS emptied
 
 ## 08:35 final-1-5
 1.5 start economy fix and money tooltip
+
+## 08:37 final-1-6
+1.6 settings v2 and color-blind patterns
