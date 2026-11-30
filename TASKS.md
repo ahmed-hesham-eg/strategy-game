@@ -226,3 +226,4 @@ QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unv
 - FIX53g DONE: Settings default selection mark for Text size, Digits, Color-blind. Proof tests/set53.py set53.png.
 
 QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unverified after 100s and 113s timeouts.
+- FIX53h: war-confirm title uses Arabic alias (البوسنة والهرسك؟), attack Need label, battle mail force line + loss basis unified. Proof tests/war53.py, tests/loss53.py, shots war53.png pick53c.png mail53.png

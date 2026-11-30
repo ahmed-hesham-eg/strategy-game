@@ -107,6 +107,7 @@ var RULES=[
 [/^([\d,.]+[kM]?) km\u00b2$/,function(m){return '\u2066'+m[1]+'\u2069 كم\u00b2'}],
 [/^(Amir|Karim|Laila|Omar|Nadia|Yusuf|John|Maria|Chen|Ivan|Sara|Pedro|Anna|Hans|Kenji|Fatima|Diego|Elena|Tariq|Mei) (Hassan|Smith|Wang|Petrov|Silva|Khan|Garcia|Mueller|Sato|Nasser|Ibrahim|Rossi|Okafor|Costa|Novak)$/,function(m){var F={Amir:'أمير',Karim:'كريم',Laila:'ليلى',Omar:'عمر',Nadia:'نادية',Yusuf:'يوسف',John:'جون',Maria:'ماريا',Chen:'تشن',Ivan:'إيفان',Sara:'سارة',Pedro:'بيدرو',Anna:'آنا',Hans:'هانس',Kenji:'كينجي',Fatima:'فاطمة',Diego:'دييغو',Elena:'إيلينا',Tariq:'طارق',Mei:'ماي'},L={Hassan:'حسن',Smith:'سميث',Wang:'وانغ',Petrov:'بيتروف',Silva:'سيلفا',Khan:'خان',Garcia:'غارسيا',Mueller:'مولر',Sato:'ساتو',Nasser:'ناصر',Ibrahim:'إبراهيم',Rossi:'روسي',Okafor:'أوكافور',Costa:'كوستا',Novak:'نوفاك'};return F[m[1]]+' '+L[m[2]]}],
 [/^(\d+) \/ (\d+)$/,function(m){return '\u2066'+m[1]+' / '+m[2]+'\u2069'}],
+[/^Need$/,function(){return 'يلزم'}],
 /* hand ui rules (lane1) */
 [/^(.+) (iron|food|oil)(?: \(have (.+)\))?$/,function(m){return sg(m[1])+' '+ru(m[2])+(m[3]?' (المتوفر '+sg(m[3])+')':'')}],
 [/^Occupied (\d+)%$/,function(m){return 'المحتل '+sg(m[1]+'%')}],
@@ -842,7 +843,7 @@ var SEG=[
  [/^Tax rate (\d+)% \(tax income x([\d.]+)\)$/,function(m){return 'معدل الضريبة '+m[1]+'% (دخل الضرائب ×'+m[2]+')'}],
  [/^Tax collected per day$/,function(){return 'الضرائب المحصلة يومياً'}],
  [/^Net income per day \(after all costs\)$/,function(){return 'صافي الدخل اليومي (بعد كل التكاليف)'}],
- [/^Declare war on (.+)$/,function(m){return 'إعلان الحرب على '+nm(m[1])}],
+ [/^Declare war on (.+?)(\?)?$/,function(m){return 'إعلان الحرب على '+nm(m[1])+(m[2]?'\u061f':'')}],
  [/^We have not dealt with you before\. Show us what kind of neighbour you will be\.$/,function(){return 'لم نتعامل معكم من قبل. أرونا أي نوع من الجيران ستكونون.'}],
  [/^We have heard good things about you\. Let us get to know each other\.$/,function(){return 'سمعنا عنكم كلاماً طيباً. دعونا نتعارف.'}],
  [/^Friendly states:$/,function(){return 'دول صديقة:'}],
@@ -915,6 +916,8 @@ function tlabs(t){if(!/^Lab [12]/.test(t)||t.indexOf(' | ')<0)return null;
   return p}).join(' | ')}
 function tu(s){var t=s.trim();if(!t)return null;
  if(G.CAP51&&G.CAPAR53&&!G._cm53){for(var ck in G.CAPAR53)if(!G.CAP51[ck])G.CAP51[ck]=G.CAPAR53[ck];G._cm53=1}
+ if(/^Your force: \S+ vs their defence: /.test(t)){var q9=tu(s.replace(' vs ',' \u0645\u0642\u0627\u0628\u0644 '));if(q9)return q9}
+ var nd=/^Need ([a-z]+(?:, [a-z]+)*)$/.exec(t);if(nd){return s.replace(t,'يلزم '+nd[1].split(', ').map(function(x){return ru(x)}).join('، '))}
  var un=/^Upgrade network (\S+)$/.exec(t);if(un)return s.replace(t,'ترقية الشبكة \u2066'+un[1]+'\u2069');
  var rj=/^(.+?) refused your ([^.]+)\. (.+)$/.exec(t);if(rj&&!/Demand|demand/.test(rj[2])){var r2=tu(rj[3]);if(r2)return s.replace(t,nameAr(rj[1])+' رفضت '+(tu(rj[2])||rj[2])+'. '+r2)}
  var sf=/^Sent force (\S+) vs defending force (\S+) \(each swings (\d+)% by luck\)$/.exec(t);if(sf)return s.replace(t,'القوة المرسلة \u2066'+sf[1]+'\u2069 مقابل القوة المدافعة \u2066'+sf[2]+'\u2069 (يتأرجح كل جانب \u2066'+sf[3]+'%\u2069 بالحظ)');
