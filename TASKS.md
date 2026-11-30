@@ -157,3 +157,4 @@ Status values: TODO / DONE. DONE needs: implemented + tested in running game + o
 - Proof: country card header keeps relations chip on the same row with an embassy (CARD1 shot, Tense (26) beside 332.6M).
 - Proof: at war the Hostile tile reads Attack (HOST_war shot); standing_deal.py err:[] at head.
 - Proof: flags fixed at their anchor (same x,y after redraw and selection change, 13 flags checked), name below flag; tap 12px off a country opens its sheet (shots FLAGS).
+- Proof: First Deal needed a standing deal only (impV/expV clause removed); tests/standing_deal.py forces impV=5 and 12 ticks, fails on old code, passes now.
