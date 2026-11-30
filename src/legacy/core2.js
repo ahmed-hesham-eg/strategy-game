@@ -26,7 +26,7 @@ const STORY={
  BRA:['Latin giant','Food, wood and iron in abundance. Few rivals, a modest army and a young industry.'],
  GBR:['Island power','Nuclear navy and strong allies. Hostile to Russia, close to the US, France and Ukraine.'],
  PRK:['Hermit state','Poor, isolated and armed with nuclear warheads. Only China and Russia talk to you. South Korea, Japan and the US are hostile.'],
- UKR:['Country at war','Fighting Russia. Allies send aid, but your factories and power grid are under pressure.'],
+ UKR:['Country under threat','Russia masses troops on your border. Allies send aid, but your factories and power grid are under pressure.'],
  SAU:['Oil kingdom','Huge oil reserves and Gulf allies. Iran is the rival, and the US and Egypt are partners.'],
  TUR:['Bridge power','NATO member with big army and independent politics. Greece, Cyprus and Armenia are tense, Azerbaijan and Qatar close.'],
  IRN:['Sanctioned republic','Isolated by sanctions, backed by Russia and China. Israel, the US and the Gulf are hostile.'],

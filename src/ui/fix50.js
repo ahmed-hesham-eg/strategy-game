@@ -248,6 +248,8 @@ const _au=atUpd;atUpd=function(){_au.apply(this,arguments);try{const n=need50w()
  }catch(e){}};
 const _ra2=renderAttack;renderAttack=function(){const r=_ra2.apply(this,arguments);try{document.querySelectorAll('.upbtn').forEach(b=>{const m=/atSet\('(\w+)',/.exec(b.getAttribute('onclick')||'');if(m){const id=m[1];b.setAttribute('onclick',"atSet('"+id+"',Math.min(S.units['"+id+"'],(AT.u['"+id+"']||0)+Math.max(1,Math.ceil(S.units['"+id+"']*.1))))")}});atUpd()}catch(e){}return r};
 }catch(e){window.ERRWAR50=''+e}})();
+try{if(window.AR4&&AR4.s){AR4.s['Country under threat']='\u062f\u0648\u0644\u0629 \u062a\u062d\u062a \u0627\u0644\u062a\u0647\u062f\u064a\u062f';AR4.s['Russia masses troops on your border. Allies send aid, but your factories and power grid are under pressure.']='\u0631\u0648\u0633\u064a\u0627 \u062a\u062d\u0634\u062f \u0642\u0648\u0627\u062a\u0647\u0627 \u0639\u0644\u0649 \u062d\u062f\u0648\u062f\u0643. \u0627\u0644\u062d\u0644\u0641\u0627\u0621 \u064a\u0631\u0633\u0644\u0648\u0646 \u0627\u0644\u0645\u0633\u0627\u0639\u062f\u0627\u062a \u0644\u0643\u0646 \u0645\u0635\u0627\u0646\u0639\u0643 \u0648\u0634\u0628\u0643\u0629 \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0621 \u062a\u062d\u062a \u0627\u0644\u0636\u063a\u0637.'}}catch(e){}
+(function(){try{const st=document.createElement('style');st.textContent='body:has(.atk) #toast{top:8px!important;bottom:auto!important;max-width:70%!important;white-space:normal!important}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
 window.BUILD50=window.BUILD50||'dev';
 (function(){
