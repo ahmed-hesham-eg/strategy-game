@@ -96,3 +96,6 @@ Stage 1.8 art: 6 generated images wired, TASKS.md, MISSING_ASSETS emptied
 
 ## 09:04 final-1-12
 1.12 research unlocks 16 buildings, 8 units, 3 actions; save v2 migration keeps old saves fully unlocked; Lab 2 counts 8 different cards; 12 extra cards per branch in data_research.js
+
+## 09:06 final-1-13
+1.13 events: 156 distinct events from real game state, cooldowns, 9 chains, plain English
