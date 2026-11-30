@@ -127,7 +127,7 @@ function overlayOpen(){try{
   return false}catch(e){return false}}
 setInterval(()=>{try{
   if(!S||S.pick||!S.missions||S.over||titleUp()){if(S&&S.rs50&&titleUp()){const s=S.rs50;S.rs50=0;setSpeed(s)}chip();return}
-  if(overlayOpen()){if(S.speed>0&&!S.rs50&&!window.__noap){S.rs50=S.speed;setSpeed(0)}}
+  if(overlayOpen()){if(S.speed>0&&!window.__noap){const again=!!S.rs50;S.rs50=S.speed;setSpeed(0);if(again)toast('Time is paused while a window is open. Close it to resume.')}}
   else if(S.rs50){const s=S.rs50;S.rs50=0;setSpeed(s)}
   chip()}catch(e){}},250);
 })();
@@ -170,6 +170,10 @@ setInterval(()=>{try{if(S&&S.speed===0&&window._tm){clearInterval(window._tm);wi
  (S.q||[]).filter(x=>x.t==='act'&&x.k==='troops').forEach(x=>{h+='<div style="border:1px solid #9a7a2a;border-radius:8px;padding:6px;margin:6px 0;font-size:12px"><b>Troops marching to '+CD[x.iso].name+'</b> (show of strength): arrives in '+Math.max(1,Math.ceil(x.left))+' days</div>'});
  if(S.lastTr50)h+='<div style="font-size:12px;margin:6px 0"><b>Last event, day '+S.lastTr50.d+':</b> '+S.lastTr50.txt+'</div>';
  if(h)it.insertAdjacentHTML('beforeend',h)}catch(e){}return r}})();
+/* research: the tree header refreshes the moment a research starts, and says when a power shortage slows the labs */
+(function(){const _d=doRes;doRes=function(){const r=_d.apply(this,arguments);try{if(document.querySelector('.branch')&&typeof renderBranch==='function')setTimeout(renderBranch,0)}catch(e){}return r};
+ const _b=renderBranch;renderBranch=function(){const r=_b.apply(this,arguments);try{const R=rate42();const em=document.querySelector('.bhd em');if(em&&R.r>0&&R.pw<1)em.textContent+=' \u00B7 Labs at half speed: power shortage'}catch(e){}return r}})();
+(function(){const _t=tickDay;tickDay=function(){const d0=S.rdone;const r=_t.apply(this,arguments);try{if(S.rdone!==d0){if(document.querySelector('.branch')&&typeof renderBranch==='function')renderBranch();else if(document.querySelector('.rcard')&&typeof openResearch==='function'&&!document.querySelector('.dlg'))openResearch()}}catch(e){}return r}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
 window.BUILD50=window.BUILD50||'dev';
 (function(){

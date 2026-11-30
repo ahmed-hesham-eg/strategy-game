@@ -834,8 +834,8 @@ function relBase(a,b){if(a===b)return 100;const key=pairKey(a,b);if(PAIRIDX[key]
 function relBand(v){return v>=75?['ally','Allied']:v>=60?['friend','Friendly']:v>=42?['neutral','Neutral']:v>=25?['tense','Tense']:['hostile','Hostile']}
 /* start-of-game realism: who are the allies, rivals, tensions of a country */
 function relTable(iso){const L=Object.values(CD).filter(c=>c.iso!==iso).map(c=>({iso:c.iso,name:c.name,v:relBase(iso,c.iso),d:Math.hypot(c.m.cx-CD[iso].m.cx,c.m.cy-CD[iso].m.cy),pop:c.pop}));
-  const big=L.filter(x=>x.pop>8e6||x.d<900);const ex=x=>PAIRIDX[pairKey(iso,x.iso)]!==undefined||x.d<900;
-  return{allies:big.filter(x=>x.v>=72).sort((a,b)=>b.v-a.v).slice(0,5),rivals:big.filter(x=>x.v<=24&&PAIRIDX[pairKey(iso,x.iso)]!==undefined).sort((a,b)=>a.v-b.v).slice(0,5),tense:big.filter(x=>x.v>24&&x.v<42&&ex(x)).sort((a,b)=>a.v-b.v).slice(0,5),near:L.filter(x=>x.d<900).sort((a,b)=>a.d-b.d).slice(0,6)}}
+  const big=L.filter(x=>x.pop>8e6||x.d<900);const ex=x=>x.d<1400;
+  return{allies:big.filter(x=>x.v>=72).sort((a,b)=>b.v-a.v).slice(0,5),rivals:big.filter(x=>x.v<=24&&x.d<1800&&PAIRIDX[pairKey(iso,x.iso)]!==undefined).sort((a,b)=>a.v-b.v).slice(0,5),tense:big.filter(x=>x.v>24&&x.v<42&&ex(x)).sort((a,b)=>a.v-b.v).slice(0,5),near:L.filter(x=>x.d<900).sort((a,b)=>a.d-b.d).slice(0,6)}}
 /* ================= SHELL ================= */
 
 let CUR=null;
@@ -4509,7 +4509,7 @@ const _td=tickDay;tickDay=function(){_td.apply(this,arguments);try{if(S.rcur2){S
 doRes=function(r,c,inst){const b=RB,cs=rcost(b,r,c),gm=Math.max(1,Math.ceil(cs*.5));
  if(nlv(b,r,c)>=5){return}
  if(!inst&&S.rcur&&(!open2()||S.rcur2)){toast(open2()?'Both labs are busy':'The lab is busy');return}
- if(inst){if(S.gems<gm){toast('Not enough prestige');return}S.gems-=gm;S.rs[b][r][c]++;S.rdone++;toast('Researched '+RTREE[b].rows[r][c])}
+ if(inst){if(S.gems<gm){toast('Not enough prestige: Instantly needs '+gm+', you have '+Math.floor(S.gems));return}S.gems-=gm;S.rs[b][r][c]++;S.rdone++;toast('Researched '+RTREE[b].rows[r][c])}
  else{const dur=Math.max(1,Math.round(cs*(1-cut())));const o={b,r,c,left:dur,total:dur};if(!S.rcur)S.rcur=o;else S.rcur2=o;void 0}
  closeModal();updHUD();renderBranch()};
 function busyAt(b,r,c){return[S.rcur,S.rcur2].some(x=>x&&x.b===b&&x.r===r&&x.c===c)}
@@ -4527,7 +4527,7 @@ function lines(){const g=document.querySelector('.ngrid');if(!g)return;let sv=g.
  for(let r=0;r<NR;r++)for(let c=1;c<5;c++){const to=P(r,c);if(!to)continue;pre(RB,r,c).forEach(p=>{const fr=P(p[0],p[1]);if(!fr)return;const ok=nlv(RB,p[0],p[1])>=1;const mx=(fr.r+to.l)/2;d+='<path d="M'+fr.r+' '+fr.y+'C'+mx+' '+fr.y+' '+mx+' '+to.y+' '+to.l+' '+to.y+'" fill="none" stroke="'+(ok?'#3f9a3a':'#8a7a5a')+'" stroke-width="'+(ok?2.5:2)+'" '+(ok?'':'stroke-dasharray="4 3" ')+'stroke-linecap="round"/>'})}
  g.insertAdjacentHTML('afterbegin','<svg class="pl22" width="'+w+'" height="'+h+'" style="position:absolute;left:0;top:0;pointer-events:none;z-index:0">'+d+'</svg>')}
 renderBranch=function(){ens();const t=RTREE[RB];
- let h='<div class="bhd"><div class="back" onclick="openResearch()">'+ic('back',18)+'</div><span>'+t.n+'</span><em>Bonus +'+Math.round(rbonus(RB)*100)+'% &middot; Labs '+((S.rcur?1:0)+(S.rcur2?1:0))+'/'+(open2()?2:1)+(open2()?'':' (2nd lab after 8 researches)')+' &middot; Contracts '+contracts()+' (-'+Math.round(cut()*100)+'% time)</em></div><div class="ngrid n22">';
+ let h='<div class="bhd"><div class="back" onclick="openResearch()">'+ic('back',18)+'</div><span>'+t.n+'</span><em>Bonus +'+Math.round(rbonus(RB)*100)+'% &middot; Labs busy: '+((S.rcur?1:0)+(S.rcur2?1:0))+' of '+(open2()?2:1)+(open2()?'':' &middot; Lab 2 opens after 8 different cards ('+Math.min(8,rcards())+'/8)')+(contracts()?' &middot; Contracts '+contracts()+' (-'+Math.round(cut()*100)+'% time)':'')+'</em></div><div class="ngrid n22">';
  for(let r=0;r<NR;r++)for(let c=0;c<5;c++){const lv=nlv(RB,r,c),lk=nlocked(RB,r,c),run=busyAt(RB,r,c);const nm=t.rows[r][c];if(!nm)continue;const cs=Math.max(1,Math.round(rcost(RB,r,c)*(1-cut())));const rc=run?(S.rcur&&S.rcur.b===RB&&S.rcur.r===r&&S.rcur.c===c?S.rcur:S.rcur2):null;
   h+='<div class="ncell" data-n="'+r+'-'+c+'"><div class="node2'+(lk?' lock':'')+(lv>=5?' max':'')+(run?' run':'')+'" onclick="nodeClick('+r+','+c+')"><div class="ni2">'+ic(nodeIcon(RB,nm),22)+'</div><div class="nm2">'+nm+'</div><div class="tr2" style="background:'+TCOL[c]+'">'+ROM[c]+'</div><div class="nb">'+ic('clock',12)+(run?'<b style="color:#17701f">'+realLeft50(rc)+' d left</b>':cs)+'<div class="pb2"><i style="width:'+(run?Math.max(10,Math.round((lv+(1-rc.left/rc.total))*20)):lv*20)+'%"'+(run?' title="Researching now"':'')+'></i></div>'+lv+'/5</div></div></div>'}
  h+='</div>';fshow('branch','<div class="branch">'+h+'</div>',{full:1,re:renderBranch});setNav(null);setTimeout(lines,30)};
@@ -4535,7 +4535,7 @@ openResearch=function(){ens();let h='<div class="bn"><span>Research</span></div>
  Object.keys(RTREE).forEach(k=>{const t=RTREE[k];let done=0,nxt='',cost='';for(let r=0;r<NR;r++)for(let c=0;c<5;c++){if(nlv(k,r,c)>=1)done++;if(!nxt&&nlv(k,r,c)<5&&!nlocked(k,r,c)){nxt=t.rows[r][c];cost=realDays50(k,r,c)}}
   h+='<div class="rcard'+(k==='space'&&branchLv(k)===0?' gray':'')+'" onclick="openBranch(\''+k+'\')"><div class="rimg">'+researchPhoto(t.art,k)+'</div><div class="rstrip">'+nxt+'<b>'+cost+' d.</b></div><div class="rname">'+t.n+'</div><div class="rcost">'+done+'/'+NR*5+' cards</div><div class="pbar"><i style="width:'+Math.round(done/(NR*5)*100)+'%"></i></div></div>'});
  const run=x=>RTREE[x.b].rows[x.r][x.c]+' ('+realLeft50(x)+' d.)';
- const stt='<div class="rstat" style="font-size:11px;line-height:1.25;white-space:normal;padding:2px 6px 6px">'+(S.rcur?'Lab 1: '+run(S.rcur):'Lab 1 idle')+(open2()?(S.rcur2?' | Lab 2: '+run(S.rcur2):' | Lab 2 idle'):' | Lab 2 opens at 8 researches ('+S.rdone+'/8)')+' | Contracts: '+contracts()+' (-'+Math.round(cut()*100)+'% time)</div>';h=h.replace('@@ST@@',stt)+'</div></div>';
+ const stt='<div class="rstat" style="font-size:11px;line-height:1.25;white-space:normal;padding:2px 6px 6px">'+(S.rcur?'Lab 1: '+run(S.rcur):'Lab 1 idle')+(open2()?(S.rcur2?' | Lab 2: '+run(S.rcur2):' | Lab 2 idle'):' | Lab 2 opens after 8 different cards ('+Math.min(8,rcards())+'/8)')+(contracts()?' | Contracts: '+contracts()+' (-'+Math.round(cut()*100)+'% time)':'')+'</div>';h=h.replace('@@ST@@',stt)+'</div></div>';
  fshow('research',dlg(h,{cls:'res',w:'min(640px,calc(100% - 16px))'}),{re:openResearch});setNavMain(4)};
 const st=document.createElement('style');st.textContent='.branch .n22{position:relative;overflow:auto;display:grid;grid-template-rows:repeat(8,62px);grid-auto-rows:62px;align-content:start}.n22 .ncell{z-index:1}.n22 .ncell:after,.n22 .ncell:before{display:none!important}.n22 .node2{min-height:54px}.branch .n22{column-gap:22px;padding:6px 12px 10px}.bhd em{font-size:11px}';document.head.appendChild(st);
 })();
@@ -4789,11 +4789,11 @@ openResearch=function(){const r=_or.apply(this,arguments);
      const runs=[S.rcur,S.rcur2].filter(function(x){return x&&x.b===k});
      let st='';
      if(runs.length){const x=runs[0],nm=RTREE[k].rows[x.r][x.c],pg=x.total?Math.round((1-x.left/x.total)*100):0;
-       st='<div style="font-size:11px;font-weight:700;color:#0b5a2a;line-height:1.2">Researching: '+nm+'<br>'+Math.max(0,Math.ceil(x.left/(rate42().r||1)))+' days left &middot; '+pg+'%</div><div style="height:6px;border-radius:3px;background:rgba(0,0,0,.2);overflow:hidden"><div style="height:100%;width:'+pg+'%;background:#2a8a3a"></div></div>'}
+       st='<div style="font-size:10px;font-weight:700;color:#0b5a2a;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+Math.max(0,Math.ceil(x.left/(rate42().r||1)))+' d left &middot; '+pg+'%</div><div style="height:5px;border-radius:3px;background:rgba(0,0,0,.2);overflow:hidden"><div style="height:100%;width:'+pg+'%;background:#2a8a3a"></div></div>'}
      else st='<div style="font-size:11px;opacity:.75">Nothing running here</div>';
      const dots=[0,1].map(function(n){const used=n===0?S.rcur:S.rcur2,open=n===0||two;const mine=used&&used.b===k;return'<i title="Lab '+(n+1)+(open?'':' (locked)')+'" style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:3px;border:2px solid #fff;background:'+(!open?'#777':mine?'#2ecc40':used?'#e0a020':'#cfd8dc')+'"></i>'}).join('');
      el.style.position='relative';
-     el.insertAdjacentHTML('beforeend','<div class="rs36" style="position:absolute;left:0;right:44px;top:0;padding:3px 6px;background:rgba(243,230,191,.95);border-radius:8px 0 8px 0'+(runs.length?'':';display:none')+'">'+st+'</div><div class="rd36" style="position:absolute;right:5px;top:5px;background:rgba(0,0,0,.45);border-radius:8px;padding:2px 4px;line-height:0">'+dots+'</div>')});
+     el.insertAdjacentHTML('beforeend','<div class="rs36" style="position:absolute;left:0;right:0;bottom:0;padding:2px 6px 3px;background:rgba(243,230,191,.95);border-radius:0 0 8px 8px;box-sizing:border-box'+(runs.length?'':';display:none')+'">'+st+'</div><div class="rd36" style="position:absolute;right:5px;top:5px;background:rgba(0,0,0,.45);border-radius:8px;padding:2px 4px;line-height:0">'+dots+'</div>')});
   }catch(e){console.log('res36 card',e)}
   return r};
 /* ---- unlock text in the card dialog ---- */
@@ -5446,9 +5446,18 @@ setInterval(()=>{try{if(ISTEST&&!/svt/.test(location.hash))return;if(!S||S.pick|
 (function(){
 const _i=infoModal,_c=closeModal;
 function chip(){let e=document.getElementById('pz50');if(!e){e=document.createElement('div');e.id='pz50';e.style.cssText='position:fixed;left:50%;top:44px;transform:translateX(-50%);z-index:9998;background:#10202ccc;color:#f2c14e;border:1px solid #f2c14e;border-radius:12px;padding:3px 10px;font:600 11px system-ui;pointer-events:none;display:none';document.body.appendChild(e)}
- const paused=S&&S.speed===0&&S.day>0;e.textContent=S&&S.rs50?'Paused while open':'';e.style.display=S&&S.rs50?'block':'none'}
-infoModal=function(){const r=_i.apply(this,arguments);try{if(S.speed>0&&!window.__noap){S.rs50=S.speed;setSpeed(0)}chip()}catch(e){}return r};
-closeModal=function(){const r=_c.apply(this,arguments);try{setTimeout(()=>{if(!document.querySelector('.dlg,.mdl')&&S.rs50){const s=S.rs50;S.rs50=0;setSpeed(s)}chip()},60)}catch(e){}return r};
+ const on=S&&S.rs50&&!titleUp();e.textContent=on?'Paused while open':'';e.style.display=on?'block':'none'}
+function titleUp(){try{const vis=e=>{if(!e)return false;const c=getComputedStyle(e),r=e.getBoundingClientRect();return c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>.05&&r.width>200&&r.height>150&&!e.classList.contains('gone')};return vis(document.getElementById('start'))||vis(document.getElementById('menu60'))||vis(document.getElementById('intro60'))}catch(e){return false}}
+function overlayOpen(){try{
+  if(titleUp())return false;
+  if(document.querySelector('.dlg,.mdl'))return true;
+  if(window.F1&&F1.style.display!=='none'&&F1.innerHTML)return true;
+  return false}catch(e){return false}}
+setInterval(()=>{try{
+  if(!S||S.pick||!S.missions||S.over||titleUp()){if(S&&S.rs50&&titleUp()){const s=S.rs50;S.rs50=0;setSpeed(s)}chip();return}
+  if(overlayOpen()){if(S.speed>0&&!window.__noap){const again=!!S.rs50;S.rs50=S.speed;setSpeed(0);if(again)toast('Time is paused while a window is open. Close it to resume.')}}
+  else if(S.rs50){const s=S.rs50;S.rs50=0;setSpeed(s)}
+  chip()}catch(e){}},250);
 })();
 /* keep scroll position when an open panel is re-rendered by a game tick */
 (function(){
@@ -5489,8 +5498,12 @@ setInterval(()=>{try{if(S&&S.speed===0&&window._tm){clearInterval(window._tm);wi
  (S.q||[]).filter(x=>x.t==='act'&&x.k==='troops').forEach(x=>{h+='<div style="border:1px solid #9a7a2a;border-radius:8px;padding:6px;margin:6px 0;font-size:12px"><b>Troops marching to '+CD[x.iso].name+'</b> (show of strength): arrives in '+Math.max(1,Math.ceil(x.left))+' days</div>'});
  if(S.lastTr50)h+='<div style="font-size:12px;margin:6px 0"><b>Last event, day '+S.lastTr50.d+':</b> '+S.lastTr50.txt+'</div>';
  if(h)it.insertAdjacentHTML('beforeend',h)}catch(e){}return r}})();
+/* research: the tree header refreshes the moment a research starts, and says when a power shortage slows the labs */
+(function(){const _d=doRes;doRes=function(){const r=_d.apply(this,arguments);try{if(document.querySelector('.branch')&&typeof renderBranch==='function')setTimeout(renderBranch,0)}catch(e){}return r};
+ const _b=renderBranch;renderBranch=function(){const r=_b.apply(this,arguments);try{const R=rate42();const em=document.querySelector('.bhd em');if(em&&R.r>0&&R.pw<1)em.textContent+=' \u00B7 Labs at half speed: power shortage'}catch(e){}return r}})();
+(function(){const _t=tickDay;tickDay=function(){const d0=S.rdone;const r=_t.apply(this,arguments);try{if(S.rdone!==d0){if(document.querySelector('.branch')&&typeof renderBranch==='function')renderBranch();else if(document.querySelector('.rcard')&&typeof openResearch==='function'&&!document.querySelector('.dlg'))openResearch()}}catch(e){}return r}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130163234';
+window.BUILD50='20261130164535';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -5804,7 +5817,6 @@ window.addEventListener('load',function(){
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
 <!--L4-BEGIN--><script>/* lane4/art4.js  (Lane 4: art and sound). One self-contained file, injected after the normal build by inject.py.
    Adds: event picture variety, minister portraits, building category pictures, big full-screen moments,
    a newspaper front page, layered synthesized sound (calm and tense music, new effects), and a haptics switch.
@@ -6311,4 +6323,7 @@ G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0
 
 </script><!--L4-END-->
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
+
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
 </body></html>
