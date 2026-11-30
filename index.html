@@ -1142,8 +1142,8 @@ function renderBuild(){
   CATS.forEach(c=>{b+='<div class="btab'+(BC===c[0]?' on':'')+'" onclick="BC=\''+c[0]+'\';renderBuild()">'+ic(c[1],22)+'</div>'});
   b+='<div class="btab" onclick="openChain()">'+ic('bulb',22)+'</div></div><div class="sbody"><div class="bgrid">';
   BLD.filter(x=>x.cat===BC).forEach(x=>{const n=S.bcnt[x.id];const q=S.bq[x.id]||0;
-    const chipT=x.cat==='p'?ic('bolt',16)+' '+fc((n+q)*x.elec):(function(){const r=Object.keys(x.cost)[0];return ic(r,16)+' '+fmt(x.cost[r])})();
-    b+='<div class="bcard" onclick="openBuildModal(\''+x.id+'\')"><div class="pcard2"><div class="tip" onclick="event.stopPropagation();infoBld(\''+x.id+'\')">i</div><div class="bcnt">'+fmt(n)+(q?' <span class="grn">+'+q+'</span>':'')+'</div><div class="bart">'+bArt(x.id,100,70)+'</div><div class="bchip">'+chipT+'</div></div><div class="bname">'+x.n+'</div></div>'});
+    const chipT=x.cat==='p'?ic('bolt',16)+' '+fc(n*x.elec):(function(){const r=Object.keys(x.cost)[0];return ic(r,16)+' '+fmt(x.cost[r])})();
+    b+='<div class="bcard" onclick="openBuildModal(\''+x.id+'\')"><div class="pcard2"><div class="tip" onclick="event.stopPropagation();infoBld(\''+x.id+'\')">i</div><div class="bcnt">'+fmt(n)+(q?' <span class="grn">+'+q+'</span>':'')+'</div><div class="bart">'+bArt(x.id,100,70)+'</div><div class="bchip">'+chipT+'</div></div><div class="bname">'+x.n+(x.cat==='p'?'<div style="font-size:10px;opacity:.85">Cost '+(function(){const r=Object.keys(x.cost).filter(k=>k!=='coins')[0]||'coins';return ic(r==='coins'?'coin':r,11)+' '+fmt(x.cost[r])})()+' each</div>':'')+'</div></div>'});
   b+='</div></div></div><div class="bonus" onclick="openBonus()">'+ic('tria',14)+ic('info',16)+'Bonuses</div>';
   fshow('build',dlg(b,{cls:'bdlg',w:'min(720px,calc(100% - 16px))'}),{re:renderBuild});setNavMain(3)}
 function infoBld(id){const b=BYID[id];fmodal(mdl('<div class="bn"><span>'+b.n+'</span></div><div class="mbody"><div class="mth bart">'+bArt(id,160,120)+'</div><div class="pt">'+b.info+'<br><br>'+(b.elec?'Gives '+b.elec+' electricity each.':'Uses '+b.use+' electricity each.')+'<br>Builds in '+b.days+' days.</div></div><div class="mfoot"><div class="btn green" onclick="closeModal()">Close</div></div>','min(520px,calc(100% - 16px))'))}
@@ -3535,6 +3535,7 @@ function pick(){
     if(ap<400)return {n:'>',t:'Your army is small. Train soldiers.',a:'openArmy()'};
     var m=null;try{m=(S.missions||[])[S.mi]}catch(x){}
     if(m&&S.mReady)return {n:'>',t:'A mission is ready to claim. Open missions.',a:'openQuests()'};
+    var am=(S.mAct||[]).find(function(x){return x&&x.id==='pow'&&x.a==='thermal'});if(am&&(am.got||0)+((S.bq&&S.bq.thermal)||0)<am.n)return {n:'>',t:'Open Build, Power: build '+am.n+' Thermal Power Plants.',a:'openBuild()'};
     if(!(S.rdone||[]).length)return {n:'>',t:'Start your first research.',a:'openResearch()'};
     return {n:'>',t:'All calm. Grow your economy.',a:'openTreasury()'};
   }catch(x){return null}
@@ -3554,7 +3555,7 @@ function paint(){
 }
 const _uh=updHUD;
 updHUD=function(){var r=_uh.apply(this,arguments);try{paint()}catch(x){}return r};
-setTimeout(paint,600);
+setTimeout(paint,600);setInterval(paint,2000);
 window.NEXT23={pick:pick,paint:paint};
 if(location.hash==='#next23'){setTimeout(function(){
   var out={err:[],shown:0,text:'',tap:''};
@@ -5599,8 +5600,9 @@ const _pc=peace47;peace47=function(i,k){try{if(k==='cease'){const r=war47of(i),w
 const _ra2=resolveAttack;resolveAttack=function(it){const r=_ra2.apply(this,arguments);try{if(it&&it.iso&&CD[it.iso]&&!S.pick)centerOn(it.iso,Math.max(V.k,.6))}catch(e){}return r};
 const _ag=atGo;atGo=function(){const iso=AT&&AT.iso;const r=_ag.apply(this,arguments);try{if(iso&&CD[iso]&&!S.pick)setTimeout(function(){centerOn(iso,Math.max(V.k,.6))},50)}catch(e){}return r};
 }catch(e){window.ERRTS50=''+e}})();
+(function(){try{const st=document.createElement('style');st.textContent='.bcard .lk{right:28px;top:3px;white-space:nowrap;font-size:10px}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130185101';
+window.BUILD50='20261130185827';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6446,6 +6448,7 @@ G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0
 
 </script><!--L4-END-->
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
 
 
 

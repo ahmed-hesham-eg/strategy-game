@@ -33,6 +33,7 @@ function pick(){
     if(ap<400)return {n:'>',t:'Your army is small. Train soldiers.',a:'openArmy()'};
     var m=null;try{m=(S.missions||[])[S.mi]}catch(x){}
     if(m&&S.mReady)return {n:'>',t:'A mission is ready to claim. Open missions.',a:'openQuests()'};
+    var am=(S.mAct||[]).find(function(x){return x&&x.id==='pow'&&x.a==='thermal'});if(am&&(am.got||0)+((S.bq&&S.bq.thermal)||0)<am.n)return {n:'>',t:'Open Build, Power: build '+am.n+' Thermal Power Plants.',a:'openBuild()'};
     if(!(S.rdone||[]).length)return {n:'>',t:'Start your first research.',a:'openResearch()'};
     return {n:'>',t:'All calm. Grow your economy.',a:'openTreasury()'};
   }catch(x){return null}
@@ -52,7 +53,7 @@ function paint(){
 }
 const _uh=updHUD;
 updHUD=function(){var r=_uh.apply(this,arguments);try{paint()}catch(x){}return r};
-setTimeout(paint,600);
+setTimeout(paint,600);setInterval(paint,2000);
 window.NEXT23={pick:pick,paint:paint};
 if(location.hash==='#next23'){setTimeout(function(){
   var out={err:[],shown:0,text:'',tap:''};

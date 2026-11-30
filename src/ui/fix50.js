@@ -264,6 +264,7 @@ const _pc=peace47;peace47=function(i,k){try{if(k==='cease'){const r=war47of(i),w
 const _ra2=resolveAttack;resolveAttack=function(it){const r=_ra2.apply(this,arguments);try{if(it&&it.iso&&CD[it.iso]&&!S.pick)centerOn(it.iso,Math.max(V.k,.6))}catch(e){}return r};
 const _ag=atGo;atGo=function(){const iso=AT&&AT.iso;const r=_ag.apply(this,arguments);try{if(iso&&CD[iso]&&!S.pick)setTimeout(function(){centerOn(iso,Math.max(V.k,.6))},50)}catch(e){}return r};
 }catch(e){window.ERRTS50=''+e}})();
+(function(){try{const st=document.createElement('style');st.textContent='.bcard .lk{right:28px;top:3px;white-space:nowrap;font-size:10px}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
 window.BUILD50=window.BUILD50||'dev';
 (function(){
