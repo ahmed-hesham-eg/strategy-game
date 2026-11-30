@@ -1410,7 +1410,7 @@ function govSet(k,d){const v=S.min[k]+d;if(v<0||v>3){toast(v<0?'Already at zero'
 function taxSet(d){S.taxr=Math.max(8,Math.min(45,S.taxr+d));updHUD();openGov()}
 function giveSpeech(){if(S.cd.speech&&S.day-S.cd.speech<10){toast('You gave a speech recently. Try again in '+(10-(S.day-S.cd.speech))+' days')}else if(S.coins<S.mu*3){toast('A speech costs '+fmt(S.mu*3)+' coins')}else{S.coins-=S.mu*3;S.cd.speech=S.day;S.appr=Math.min(100,S.appr+4);note('Your speech lifted approval by 4 points.')}updHUD();openGov()}
 function openGov(){let h='<div class="bn"><span>Government of '+CD[MY].name+'</span></div><div class="sbody"><div class="row"><span>'+ic('smile',16)+' Approval '+Math.round(S.appr)+'%</span><span class="rv">Opposition '+S.opp+'% of seats</span></div>'
-  +'<div class="row"><span>Tax rate '+S.taxr+'% (income x'+(S.taxr/20).toFixed(2)+')</span><span class="rv"><div class="btn sm green" onclick="taxSet(-2)">-</div> <div class="btn sm green" onclick="taxSet(2)">+</div></span></div>';
+  +'<div class="row"><span>Tax rate '+S.taxr+'% (tax income x'+(S.taxr/20).toFixed(2)+')</span><span class="rv"><div class="btn sm green" onclick="taxSet(-2)">-</div> <div class="btn sm green" onclick="taxSet(2)">+</div></span></div>';
   MIN.forEach(m=>{const k=m[0],lv=S.min[k];h+='<div class="row govrow"><span style="display:flex;align-items:center;gap:8px">'+ic(m[2],26)+'<span><b>'+m[1]+'</b> level '+lv+'<br><small>Minister '+minName(k,0)+', deputy '+minName(k,1)+'<br>'+m[3]+' &middot; '+fmt(S.mu)+'/day per level</small></span></span><span class="rv"><div class="btn sm green" onclick="govSet(\''+k+'\',-1)">-</div> <div class="btn sm gold" onclick="govSet(\''+k+'\',1)">+</div></span></div>'});
   h+='<div class="row"><span>Give a speech (+4 approval)</span><span class="rv"><div class="btn sm teal" onclick="giveSpeech()">'+ic('coin',14)+' '+fmt(S.mu*3)+'</div></span></div></div>';
   fshow('gov',dlg(h,{cls:'govdlg',w:'min(640px,calc(100% - 16px))'}),{group:'quest',tab:2,re:openGov})}
@@ -1552,7 +1552,7 @@ function openNation(tab){tab=tab||S.ntab||'bud';S.ntab=tab;const X=ex(),U=UNIT()
   NTABS.forEach(t=>{h+='<div class="nt'+(t[0]===tab?' on':'')+'" onclick="openNation(\''+t[0]+'\')">'+ic(t[2],22)+'<span>'+t[1]+'</span></div>'});h+='</div><div class="sbody">';
   const pd=perDay(),inc=pd.coins;
   if(tab==='bud'){const mc=S.mu*Object.values(S.min).reduce((a,b)=>a+b,0),ip=Math.round(X.debt*.0004*(1+X.rate/10));
-    h+=nrow('Net income per day',(inc>=0?'+':'')+fmt(inc),inc<0?'#c0392b':'#2e7d32')+nrow('Tax rate '+S.taxr+'%','<span>'+nbtn('-','taxSet(-2);openNation()')+' '+nbtn('+','taxSet(2);openNation()')+'</span>')+nrow('Ministries cost per day',fmt(mc))+nrow('Debt',fmt(X.debt),X.debt>S.taxes*400?'#c0392b':'')+nrow('Interest per day',fmt(ip))
+    h+=nrow('Tax collected per day','+'+fmt(Math.round(S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1))))+nrow('Net income per day (after all costs)',(inc>=0?'+':'')+fmt(inc),inc<0?'#c0392b':'#2e7d32')+nrow('Tax rate '+S.taxr+'% (tax income x'+(S.taxr/20).toFixed(2)+')','<span>'+nbtn('-','taxSet(-2);openNation()')+' '+nbtn('+','taxSet(2);openNation()')+'</span>')+nrow('Ministries cost per day',fmt(mc))+nrow('Debt',fmt(X.debt),X.debt>S.taxes*400?'#c0392b':'')+nrow('Interest per day',fmt(ip))
     +nrow('Borrow '+fmt(U*3)+' coins',nbtn('Borrow','borrow('+U*3+')','gold'))+nrow('Repay '+fmt(U*3),nbtn('Repay','repay('+U*3+')'))+nrow('Trade / Market',nbtn('Open','openTrade()','gold'))
     +'<p class="pt">High taxes bring money but cut approval. Debt costs interest every day and drags approval when it grows beyond 400 days of tax income.</p>'}
   if(tab==='bank'){h+=nrow('Inflation',X.infl.toFixed(1)+'%',X.infl>6?'#c0392b':'#2e7d32')+nrow('Price level (trade costs)','x'+X.pidx.toFixed(2))+nrow('Policy interest rate',X.rate.toFixed(1)+'%<span> '+nbtn('-','setRate(-.5)')+' '+nbtn('+','setRate(.5)')+'</span>')
@@ -5460,9 +5460,9 @@ function overlayOpen(){try{
   if(window.F1&&F1.style.display!=='none'&&F1.innerHTML)return true;
   return false}catch(e){return false}}
 setInterval(()=>{try{
-  if(!S||S.pick||!S.missions||S.over||titleUp()){if(S&&S.rs50&&titleUp()){const s=S.rs50;S.rs50=0;setSpeed(s)}chip();return}
+  if(!S||S.pick||!S.missions||S.over||titleUp()){if(S&&S.rs50&&titleUp()){const s=S.rs50;S.rs50=0;resume50(s)}chip();return}
   if(overlayOpen()){if(S.speed>0&&!window.__noap){const again=!!S.rs50;S.rs50=S.speed;setSpeed(0);if(again)toast('Time is paused while a window is open. Close it to resume.')}}
-  else if(S.rs50){const s=S.rs50;S.rs50=0;setSpeed(s)}
+  else if(S.rs50){const s=S.rs50;S.rs50=0;resume50(s)}
   chip()}catch(e){}},250);
 })();
 /* keep scroll position when an open panel is re-rendered by a game tick */
@@ -5542,8 +5542,10 @@ window.gateRun50=function(){try{if(document.querySelector('.un50'))return;const 
  const _b=doBuild;doBuild=function(inst){const id=BM&&BM.id,q=BM&&BM.q,n0=S.bcnt[id]||0;const r=_b.apply(this,arguments);try{if(inst&&(S.bcnt[id]||0)>n0)(S.mAct||[]).forEach(m=>{if(m&&m.k==='build'&&m.a===id)m.got=(m.got||0)+q})}catch(e){}return r}})();
 /* fix50: the first two tutorial builds (power plants, farms) must be affordable from the starting stock in every country */
 (function(){const _b=beginGame;beginGame=function(){const r=_b.apply(this,arguments);try{if(S&&!S._st50&&(S.day||0)<=1){S._st50=1;const need={};['thermal','farm'].forEach(id=>{const n=hn(id),c=BYID[id].cost;for(const x in c)need[x]=(need[x]||0)+c[x]*n});for(const x in need)if(x!=='coins'&&(S.res[x]||0)<need[x])S.res[x]=need[x]}}catch(e){}return r}})();
+/* fix50: resuming after a panel closes must not tick an extra day (setSpeed ticks once) */
+window.resume50=function(n){S.speed=n;clearInterval(window._tm);if(n)window._tm=setInterval(tickDay,n===1?2600:900);updHUD()};
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130174325';
+window.BUILD50='20261130174627';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6307,6 +6309,9 @@ var RULES=[
 var SEG=[
  [/^(\d+) d left [·\u00b7] (\d+)%$/,function(m){return 'متبقي '+m[1]+' يوم · '+m[2]+'%'}],
  [/^Not enough (.+) \(need (.+), have (.+)\)(?:\. Not enough .+)?$/,function(m){return 'لا يوجد ما يكفي من '+(m[1]==='coins'?'العملات':nm(m[1]))+' (المطلوب '+m[2]+'، المتاح '+m[3]+')'}],
+ [/^Tax rate (\d+)% \(tax income x([\d.]+)\)$/,function(m){return 'معدل الضريبة '+m[1]+'% (دخل الضرائب ×'+m[2]+')'}],
+ [/^Tax collected per day$/,function(){return 'الضرائب المحصلة يومياً'}],
+ [/^Net income per day \(after all costs\)$/,function(){return 'صافي الدخل اليومي (بعد كل التكاليف)'}],
  [/^Delivery:$/,function(){return 'التسليم:'}],
  [/^Your stock of (.+):$/,function(m){return 'مخزونك من '+nm(m[1])+':'}],
  [/^(.+) \u2192 (.+) after delivery$/,function(m){return m[1]+' \u2190 '+m[2]+' بعد التسليم'}],
@@ -6383,6 +6388,7 @@ G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0
 
 </script><!--L4-END-->
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
 
 
 
