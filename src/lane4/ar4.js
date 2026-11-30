@@ -151,6 +151,8 @@ var SEG=[
  [/^Russia masses troops on your border\. Allies send aid, but your factories and power grid are under pressure\.$/,function(){return 'روسيا تحشد قواتها على حدودكم. الحلفاء يرسلون المساعدات، لكن مصانعكم وشبكة الكهرباء تحت الضغط.'}],
  [/^Next, people need food\. Build (\d+) Farms the same way\.$/,function(m){return 'بعد ذلك، يحتاج الناس إلى الغذاء. ابنوا '+m[1]+' مزارع بالطريقة نفسها.'}],
  [/^Open Build, Power: build (\d+) Thermal Power Plants\.$/,function(m){return 'افتح البناء، الطاقة: ابنِ '+m[1]+' محطات طاقة حرارية.'}],
+ [/^Electricity deficit: ([\d.,]+)$/,function(m){return 'عجز الكهرباء: '+m[1]}],
+ [/^Electricity surplus: (-?[\d.,]+)$/,function(m){return 'فائض الكهرباء: '+m[1]}],
  [/^Delivery:$/,function(){return 'التسليم:'}],
  [/^Your stock of (.+):$/,function(m){return 'مخزونك من '+nm(m[1])+':'}],
  [/^(.+) \u2192 (.+) after delivery$/,function(m){return m[1]+' \u2190 '+m[2]+' بعد التسليم'}],

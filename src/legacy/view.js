@@ -113,7 +113,7 @@ function openRes(full,sel){
 /* buildings */
 function setNavMain(i){setNav(null);const h=$('#nav').children[i];if(h){h.classList.add('on')}}
 function renderBuild(){
-  let b='<div class="bn"><span>'+(BC==='p'?'Electricity surplus: '+surplus()+' '+ic('bolts',16):'Production per day: '+prodLine(BC))+'</span></div><div class="bwrap"><div class="btabs">';
+  let b='<div class="bn"><span>'+(BC==='p'?(surplus()<0?'<span style="color:#b01818">Electricity deficit: '+(-surplus())+'</span>':'Electricity surplus: '+surplus())+' '+ic('bolts',16):'Production per day: '+prodLine(BC))+'</span></div><div class="bwrap"><div class="btabs">';
   CATS.forEach(c=>{b+='<div class="btab'+(BC===c[0]?' on':'')+'" onclick="BC=\''+c[0]+'\';renderBuild()">'+ic(c[1],22)+'</div>'});
   b+='<div class="btab" onclick="openChain()">'+ic('bulb',22)+'</div></div><div class="sbody"><div class="bgrid">';
   BLD.filter(x=>x.cat===BC).forEach(x=>{const n=S.bcnt[x.id];const q=S.bq[x.id]||0;
