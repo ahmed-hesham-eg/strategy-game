@@ -6299,6 +6299,11 @@ var THEMES=[
  ['refugees_border','terror_aftermath','riot_police'],
  ['school_reform','new_law_signing','parliament']];
 G.L4={THEMES:THEMES};
+/* extra leader portraits: widen the prem60 pools with the lane-4 additions */
+safe(function(){
+ var L26=V('LEAD26');if(typeof G.portrait60!=='function'||!L26)return;
+ G.portrait60=function(iso){var L=L26.leader(iso);var P=L.g==='f'?[2,4,7,9,10,11]:[1,3,5,6,8];return{L:L,n:P[(L.h>>>4)%P.length]}};
+})();
 safe(function(){
  var old=G.evArt13;
  if(typeof old!=='function'||!G.IMG13)return;
