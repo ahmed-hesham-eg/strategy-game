@@ -369,3 +369,7 @@ body.dlgopen28 #pz33{display:none}
 @media (min-width:481px) and (min-height:521px){.btab{height:44px!important;min-height:44px!important}.bdlg{height:auto!important;min-height:0}}
 @media (max-height:520px),(max-width:480px){.btab .cap35{display:none}}
 .max35{font-weight:800!important;font-size:15px!important;letter-spacing:0}
+/* fix37: clearer research header lines */
+.bhd{height:auto!important;min-height:30px;padding-top:3px!important;padding-bottom:3px!important}
+.bhd em{font-style:normal!important;font-size:14px!important;font-weight:600;opacity:1!important;text-align:right;line-height:1.2;max-width:66%}
+.rstat{font-size:13px!important;font-weight:600;color:#3b2a10}
