@@ -151,3 +151,4 @@ Status values: TODO / DONE. DONE needs: implemented + tested in running game + o
   - Pact locked for allies, small red badge on Destroy/Leave tiles, Declare-war click guard. Proof: CE_pact.
   - Politics and order: Pay the army shows cost and toast, section headings with icons, live corruption preview. Proof: CF_pol, CF_pol_paid.
   - Arabic Build chips and tabs. Proof: CA_build_ar.
+  - Tutorial chain follows the mission: hint and Next chip both use the mission's Thermal count (2/2), Farms chip after power, 'more' dropped from mission title, mission reward reads '3.4k coins, 3 prestige, 3 XP', locked-act reason on the Gifts tab says 'here'. Proof: CHIP_a, RW_q, RW_g.

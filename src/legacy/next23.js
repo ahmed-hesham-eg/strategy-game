@@ -33,7 +33,8 @@ function pick(){
     if(ap<400)return {n:'>',t:'Your army is small. Train soldiers.',a:'openArmy()'};
     var m=null;try{m=(S.missions||[])[S.mi]}catch(x){}
     if(m&&S.mReady)return {n:'>',t:'A mission is ready to claim. Open missions.',a:'openQuests()'};
-    var am=(S.mAct||[]).find(function(x){return x&&x.id==='pow'&&x.a==='thermal'});if(am&&pwNeed()>0&&(am.got||0)+((S.bq&&S.bq.thermal)||0)<am.n)return {n:'>',t:'Open Build, Power: build '+pwNeed()+' Thermal Power Plants.',a:'openBuild()'};
+    var am=(S.mAct||[]).find(function(x){return x&&x.id==='pow'&&x.a==='thermal'});var pg=0;try{pg=mprog(am)||0}catch(x){pg=am?(am.got||0):0}if(am&&pg+((S.bq&&S.bq.thermal)||0)<am.n)return {n:'>',t:'Open Build, Power: build '+(am.n-pg-((S.bq&&S.bq.thermal)||0))+' Thermal Power Plants.',a:'openBuild()'};
+    try{if((S.hi||0)===1&&(S.day||0)<=14&&!S.hoff&&hn('farm')>hb('farm'))return {n:'>',t:'Open Build, Food: build '+(hn('farm')-hb('farm'))+' Farms.',a:'openBuild()'}}catch(x){}
     if(!(S.rdone>0)&&!S.rcur&&!S.rcur2)return {n:'>',t:'Start your first research.',a:'openResearch()'};
     return {n:'>',t:'All calm. Grow your economy.',a:'openTreasury()'};
   }catch(x){return null}
