@@ -366,6 +366,8 @@ for(const p of pts){const els=document.elementsFromPoint(p[0],p[1]);if(els[0]&&e
 (function(){try{if(document.getElementById('date50css'))return;const st=document.createElement('style');st.id='date50css';st.textContent='html.arfont #date{direction:rtl;unicode-bidi:isolate}';document.head.appendChild(st)}catch(e){}})();
 /* fix50: on a tall screen the welcome dialog covers the map centre, so the country sits in the upper part of the map after start */
 (function(){try{const _bg7=beginGame;beginGame=function(){const r=_bg7.apply(this,arguments);const up=function(){try{if(window.innerHeight>window.innerWidth*1.2&&typeof MY!=='undefined'&&CD[MY]&&CD[MY].m&&!S.pick&&document.querySelector('.dlg,.mdl')){const m=CD[MY].m;V.y=MH*.2-m.cy*V.k;clampV();drawMap()}}catch(e){}};[100,700,1500].forEach(function(t){setTimeout(up,t)});return r}}catch(e){}})();
+/* fix50: Next chip wraps to two lines on portrait instead of ellipsis */
+(function(){const s=document.createElement('style');s.textContent='@media (max-width:600px) and (orientation:portrait){#next23{width:max-content;max-width:74vw;height:auto;min-height:21px;padding:3px 9px 3px 5px;white-space:normal;border-radius:12px}#next23 span{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2;display:block}}';document.head.appendChild(s)})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
 window.BUILD50=window.BUILD50||'dev';
 (function(){

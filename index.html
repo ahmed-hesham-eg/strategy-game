@@ -1527,9 +1527,9 @@ function labels6(k){const rects=[];const hit=r=>rects.some(q=>r[0]<q[0]+q[2]&&r[
   const fr=[p.x-fw/2-1,p.y-fh/2-1,fw+2,fh+2];
   if((mine||sel||S.pick||Math.max(pw,ph)>=7)&&ok(fr)&&(mine||sel||S.pick||boxIn(m,fr))){rects.push(fr);out.push({id,cx:p.x,cy:p.y,fw,fh,tw:0,name:nm,mine,full:0})}
  });
- let o='';out.forEach(l=>{const c=CD[l.id],cap=S.cap[l.id];const fx=l.cx-l.fw/2,fy=(l.full&&l.vert)?l.cy-l.fh-3:l.cy-l.fh/2;
+ let o='';out.forEach(l=>{const c=CD[l.id],cap=S.cap[l.id];const fx=l.cx-l.fw/2,fy=l.cy-l.fh/2;const vpy=l.cy+l.fh/2+3;
   o+='<g data-i="'+l.id+'" style="cursor:pointer"><svg x="'+fx.toFixed(1)+'" y="'+fy.toFixed(1)+'" width="'+l.fw+'" height="'+l.fh+'" viewBox="0 0 90 60" preserveAspectRatio="none" style="filter:drop-shadow(0 1.2px 1.6px rgba(20,12,0,.55))">'+(cap?flagInner(CD[MY].flag):flagInner(c.flag))+'</svg><rect x="'+(fx-.5).toFixed(1)+'" y="'+(fy-.5).toFixed(1)+'" width="'+(l.fw+1)+'" height="'+(l.fh+1)+'" rx="1.5" fill="none" stroke="'+(l.mine?'#d9b45a':'#ffffffcc')+'" stroke-width="'+(l.mine?1.8:1)+'"/>';
-  if(l.full)o+='<text '+(l.vert?'transform="rotate(-90 '+l.cx.toFixed(1)+' '+l.cy.toFixed(1)+')" ':'')+'x="'+(l.cx+l.sp/2).toFixed(1)+'" y="'+(l.cy+(l.vert?0:l.fh/2+1)+l.fs*.8).toFixed(1)+'" text-anchor="middle" font-size="'+l.fs+'" fill="'+(l.mine?'#fff0b8':'#fff')+'" fill-opacity=".95" stroke="#2a1c0e" stroke-opacity=".55" stroke-width="'+(l.fs*.16).toFixed(1)+'" paint-order="stroke" stroke-linejoin="round" font-family="Georgia,serif" font-weight="600" letter-spacing="'+l.sp.toFixed(1)+'" pointer-events="none">'+l.name+'</text>';
+  if(l.full)o+='<text '+(l.vert?'transform="rotate(-90 '+l.cx.toFixed(1)+' '+vpy.toFixed(1)+')" ':'')+'x="'+(l.vert?l.cx:l.cx+l.sp/2).toFixed(1)+'" y="'+(l.vert?vpy+l.fs*.35:l.cy+l.fh/2+1+l.fs*.8).toFixed(1)+'" text-anchor="'+(l.vert?'end':'middle')+'" font-size="'+l.fs+'" fill="'+(l.mine?'#fff0b8':'#fff')+'" fill-opacity=".95" stroke="#2a1c0e" stroke-opacity=".55" stroke-width="'+(l.fs*.16).toFixed(1)+'" paint-order="stroke" stroke-linejoin="round" font-family="Georgia,serif" font-weight="600" letter-spacing="'+l.sp.toFixed(1)+'" pointer-events="none">'+l.name+'</text>';
   o+='</g>';if(S.cmode&&k>=.46&&l.full)o+=cmIcons({iso:l.id},l.cx,l.cy+l.fs+6)});
  return o}
 /* ================= EXTRAS: budget, central bank, elections, spies, refugees, UN, disasters, black market ================= */
@@ -5706,8 +5706,10 @@ for(const p of pts){const els=document.elementsFromPoint(p[0],p[1]);if(els[0]&&e
 (function(){try{if(document.getElementById('date50css'))return;const st=document.createElement('style');st.id='date50css';st.textContent='html.arfont #date{direction:rtl;unicode-bidi:isolate}';document.head.appendChild(st)}catch(e){}})();
 /* fix50: on a tall screen the welcome dialog covers the map centre, so the country sits in the upper part of the map after start */
 (function(){try{const _bg7=beginGame;beginGame=function(){const r=_bg7.apply(this,arguments);const up=function(){try{if(window.innerHeight>window.innerWidth*1.2&&typeof MY!=='undefined'&&CD[MY]&&CD[MY].m&&!S.pick&&document.querySelector('.dlg,.mdl')){const m=CD[MY].m;V.y=MH*.2-m.cy*V.k;clampV();drawMap()}}catch(e){}};[100,700,1500].forEach(function(t){setTimeout(up,t)});return r}}catch(e){}})();
+/* fix50: Next chip wraps to two lines on portrait instead of ellipsis */
+(function(){const s=document.createElement('style');s.textContent='@media (max-width:600px) and (orientation:portrait){#next23{width:max-content;max-width:74vw;height:auto;min-height:21px;padding:3px 9px 3px 5px;white-space:normal;border-radius:12px}#next23 span{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2;display:block}}';document.head.appendChild(s)})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130215511';
+window.BUILD50='20261130220618';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6025,6 +6027,10 @@ window.addEventListener('load',function(){
 
 
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
+
+
+
 
 
 
