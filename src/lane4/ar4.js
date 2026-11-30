@@ -69,6 +69,8 @@ function ru(x){x=String(x).trim();if(x==='coins')return 'عملة';var R={concre
 function mx(x){x=String(x).replace(/[\u2066-\u2069]/g,'');if(/^[\d.,%\-+ kKM]+$/.test(x))return x;var q=nm(x);if(q===x&&/[A-Za-z]/.test(x)){var t2=tu(x);if(t2)return t2.trim()}return q}
 var RULES=[
 /* hand ui rules (lane1) */
+[/^(Allied|Friendly|Neutral|Tense|Hostile|At war)\s+(-?\d+)$/,function(m){return ({Allied:'متحالف',Friendly:'ودي',Neutral:'محايد',Tense:'متوتر',Hostile:'عدائي','At war':'في حالة حرب'})[m[1]]+' '+sg(m[2])}],
+
 [/^Their army (?:vs|مقابل) yours:$/,function(){return 'جيشهم مقابل جيشك:'}],
 
 [/^Overwrite slot (\d+) \(Day (\d+), (.+)\)\?$/,function(m){return 'هل تستبدل الخانة '+m[1]+' (اليوم '+m[2]+'، '+nameAr(m[3])+')؟'}],
