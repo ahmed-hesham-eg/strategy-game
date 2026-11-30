@@ -93,3 +93,11 @@ function chip(){let e=document.getElementById('pz50');if(!e){e=document.createEl
 infoModal=function(){const r=_i.apply(this,arguments);try{if(S.speed>0&&!window.__noap){S.rs50=S.speed;setSpeed(0)}chip()}catch(e){}return r};
 closeModal=function(){const r=_c.apply(this,arguments);try{setTimeout(()=>{if(!document.querySelector('.dlg,.mdl')&&S.rs50){const s=S.rs50;S.rs50=0;setSpeed(s)}chip()},60)}catch(e){}return r};
 })();
+/* keep scroll position when an open panel is re-rendered by a game tick */
+(function(){
+const saved={};
+const keyOf=sb=>{const m=sb.closest('.mdl,.dlg,.layer,.flr')||document.body;const t=m.querySelector('.bn,.ttl,h2,h3');return (m.id||m.className)+'|'+(t?t.textContent.slice(0,40):'')};
+document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('sbody')&&t.scrollTop>0){saved[keyOf(t)]=t.scrollTop;saved.last=t.scrollTop}else if(t&&t.classList&&t.classList.contains('sbody')){saved[keyOf(t)]=0}},true);
+let busy=0;
+new MutationObserver(()=>{if(busy)return;busy=1;requestAnimationFrame(()=>{busy=0;try{document.querySelectorAll('.sbody').forEach(sb=>{const v=saved[keyOf(sb)];if(v>0&&sb.scrollTop===0&&!sb.__rs50){sb.__rs50=1;sb.scrollTop=v}})}catch(e){}})}).observe(document.body,{childList:true,subtree:true});
+})();
