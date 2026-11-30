@@ -66,3 +66,6 @@ Real research tree: 7 rows x 5 tiers, prerequisite lines, 2 labs, contracts shor
 
 ## 08:14 final-s1a
 Stage 1.8 art: 6 generated images wired, TASKS.md, MISSING_ASSETS emptied
+
+## 08:26 final-1-4
+1.4 flag pins audit and fixes
