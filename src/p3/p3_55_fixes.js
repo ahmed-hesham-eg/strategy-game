@@ -16,7 +16,7 @@ const _mb=mbase;
 mbase=function(m){try{const b=S.p3&&S.p3.b0;if(b&&m.k==='build')return b.bcnt[m.a]||0;if(b&&m.k==='unit')return b.units[m.a]||0}catch(e){}return _mb.apply(this,arguments)};
 const _bg=beginGame;
 beginGame=function(){const r=_bg.apply(this,arguments);try{P3.st().b0={bcnt:Object.assign({},S.bcnt),units:Object.assign({},S.units)}}catch(e){}return r};
-const st2=document.createElement('style');st2.textContent='body.p3modal #ten27{display:none!important}#ten27{max-width:236px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}';document.head.appendChild(st2);
+const st2=document.createElement('style');st2.textContent='body.p3modal #ten27{display:none!important}';document.head.appendChild(st2);
 setInterval(function(){try{const d=document.querySelector('.dlg');document.body.classList.toggle('p3modal',!!(d&&d.offsetWidth>0))}catch(e){}},300);
 if(/^#p3t55/.test(location.hash)){setTimeout(function(){const out={err:[]};window.addEventListener('error',function(e){out.err.push(String(e.message))});
  try{P3.testGame('EGY');P3.st().tut={i:0,done:1};closeModal();
