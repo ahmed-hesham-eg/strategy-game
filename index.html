@@ -5666,6 +5666,8 @@ window.addEventListener('load',function(){
 
 
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
+
+<!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
 <!--L4-BEGIN--><script>/* lane4/art4.js  (Lane 4: art and sound). One self-contained file, injected after the normal build by inject.py.
    Adds: event picture variety, minister portraits, building category pictures, big full-screen moments,
    a newspaper front page, layered synthesized sound (calm and tense music, new effects), and a haptics switch.
@@ -5747,6 +5749,18 @@ safe(function(){
   }catch(e){}
  };
 })();
+
+
+/* ---------- welcome dialog shows the player's own leader portrait (same gender-matched photo as the picker) ---------- */
+safe(function(){
+ var o=G.infoModal;if(typeof o!=='function')return;
+ G.infoModal=function(t){
+  var r=o.apply(this,arguments);
+  try{if(/^Welcome, /.test(String(t))&&G.portrait60){var p=G.portrait60(V('MY')),c=document.querySelector('.mdl .ibody .char');
+   if(c){c.innerHTML='<img alt="" src="assets/prem/leader'+p.n+'.webp" style="width:100%;height:100%;object-fit:cover;display:block">';c.title=p.L.title+' '+p.L.name;
+    var tx=document.querySelector('.mdl .ibody .itext');if(tx&&!tx.querySelector('.l4ld'))tx.insertAdjacentHTML('afterbegin','<p class="pt l4ld" style="margin:0 0 4px"><b>'+p.L.title+' '+p.L.name+'</b></p>')}}}catch(e){}
+  return r};
+});
 
 /* ---------- 4. haptics (switch in Settings, off by default) ---------- */
 function hapticOn(){return !!(G.PREF22&&G.PREF22.hap==='on')&&!!navigator.vibrate}
@@ -6135,6 +6149,4 @@ if(isAr())setTimeout(apply,0);
 G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0=e._en||{title:e.title,text:e.text,opts:e.opts,adv:e.adv||{}};var L=[o0.title,o0.text];(o0.opts||[]).forEach(function(o){L.push(o.t);if(o.log)L.push(o.log)});Object.keys(o0.adv||{}).forEach(function(k){L.push(o0.adv[k])});L.forEach(function(s){n++;if(!(G.AR4&&AR4.s&&AR4.s[s]))m++})});return{total:n,missing:m}};
 })();
 
-</script><!--L4-END-->
-<!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
-</body></html>
+</script><!--L4-END--></body></html>
