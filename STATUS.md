@@ -150,3 +150,6 @@ Plain-English pass: 12 long lines shortened, no jargon words left in the game te
 
 ## 10:32 final-3-3
 3.3 embassy rule
+
+## 10:36 final-3-4
+3.4 country identity and stats
