@@ -39,7 +39,7 @@ const AIC={embassy:'embassy',pact:'book',alliance:'shake',trade:'tradeship',rese
 function renderSheet(){
   const c=CD[SH.iso],r=Math.round(S.rel[SH.iso]),f=relFace(r),fg=fl(SH.iso);let b='';
   b+='<div class="bn">'+flag(SH.iso,22,15)+'<span>'+c.name+' · '+c.cap+'</span></div>';
-  b+='<div class="stats">'+chip('coin',fmt(c.coins))+chip('arm',knows(c.iso)?fmt(c.army):'Unknown')+chip('head',fmt(c.pop))+'<span class="rl">'+ic(f[0],18)+f[1]+' ('+r+')</span></div>';
+  b+='<div class="stats">'+chip('coin',fmt(c.coins))+chip('arm',knows(c.iso)?fmt(c.iso===MY?armyPower():c.army):'Unknown')+chip('head',fmt(c.pop))+'<span class="rl">'+ic(f[0],18)+f[1]+' ('+r+')</span></div>';
   b+='<div style="padding:6px 10px 0"><div class="btn gold" style="text-align:center" onclick="tradeWith50(SH.iso)">Trade with '+c.name+'</div></div>';
   b+='<div class="sbody">';
   if(SH.pg<=2){b+='<div class="agrid">';ACTS.filter(a=>a.pg===SH.pg).forEach(a=>{const dead=a.flag&&fg[a.flag];
