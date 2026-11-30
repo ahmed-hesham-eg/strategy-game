@@ -110,13 +110,13 @@ function difficulty(c,t){lists();const F=C.diff,w=resWords(c);let s=F.base;
   const lv=s<F.easy?0:s<F.normal?1:s<F.hard?2:3;return{score:s,lv}}
 function resLine(c){const d=(c.dep||[]).map(x=>T(RNAME[x]||(x.charAt(0).toUpperCase()+x.slice(1))));return d.length?d.slice(0,5).join(ar60()?'، ':', '):T('No major deposits')}
 const _profile60=profile;profile=function(iso){const p=_profile60(iso),c=CD[iso];
-  if(c&&!(typeof STORY!=='undefined'&&STORY[iso])){lists();const aw=word(C.army,pct(RAT,c.army/Math.max(1,c.pop)));
+  if(c&&!(typeof STORY!=='undefined'&&STORY[iso])){lists();const aw=word(C.army,(pct(ARM,c.army)*.7+pct(RAT,c.army/Math.max(1,c.pop))*.3));
     const ph={Elite:'an elite army',Strong:'a strong army',Average:'a modest army',Weak:'a small army',Token:'a token army'}[aw];
     if(ph)p.text=p.text.replace(/a (?:large|small|modest) army(?: for its size)?/,ph)}
   return p};
 function portrait(iso){const L=LEAD26.leader(iso);const P=L.g==='f'?[2,4,7]:[1,3,5,6,8];return{L,n:P[(L.h>>>4)%P.length]}}window.portrait60=portrait;
 function dossier(i){const c=CD[i];if(!c)return;lists();const p=profile(i),t=p.t,df=difficulty(c,t),{L,n}=portrait(i);
-  const econ=word(C.econ,c.pop),arm=word(C.army,pct(RAT,c.army/Math.max(1,c.pop)));
+  const econ=word(C.econ,c.pop),arm=word(C.army,(pct(ARM,c.army)*.7+pct(RAT,c.army/Math.max(1,c.pop))*.3));
   const stars=[0,1,2,3].map(k=>'<u class="'+(k<=df.lv?'on':'')+'"></u>').join('');
   dos.innerHTML='<div class="pn"><div class="hd"><div class="fl">'+flag(i,44,29)+'</div><div><b>'+c.name+'</b><span>'+p.title+'</span></div></div>'+
    '<div class="sc"><div class="ld"><div class="pt" style="background-image:url('+A+'leader'+n+'.webp)"></div><div class="lt"><b>'+L.name+'</b>'+L.title+'<br><span style="color:#7a5a1a">'+L.p.n+': '+L.p.d+'</span></div></div>'+
