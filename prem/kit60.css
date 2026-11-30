@@ -441,3 +441,7 @@ body:has(.atk) #pz50,body:has(.atk) #pz33{display:none!important}
 .rfl:has(>b[style*="17701f"])>span:first-child>b::before{content:"\2713  ";color:#17701f}
 .rfl:has(>b[style*="17701f"])>span:first-child>span{color:#3b2a10;opacity:1!important}
 .mdl .sbody>.sub{color:#3b2a10}
+/* fix49: Settings: one scroll area holds every row (Haptics and Visual effects too); bottom padding keeps the last row clear of the scroll hint */
+#setsc{max-height:none!important;overflow:visible!important}
+.ibody:has(>#setsc){max-height:min(620px,calc(100vh - 215px))!important;overflow-y:auto!important;flex-direction:column;flex-wrap:nowrap;padding-bottom:36px;box-sizing:border-box}.ibody:has(>#setsc)>*{flex:none}
+#setsc b[style*="opacity: 0.5"],#setsc b[style*="opacity:0.5"]{opacity:1!important;color:#3b2a10}
