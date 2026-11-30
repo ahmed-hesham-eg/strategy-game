@@ -233,11 +233,21 @@ html body #toast{bottom:154px!important}
 /* fix14: generous close target without covering more of the title */
 .dlg>.xb:before{content:"";position:absolute;inset:-9px;min-width:40px;min-height:40px}
 #nav .rb22:first-child{margin-bottom:12px}
-#nav .rb22:first-child:after{content:"Missions";position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;font:700 9.5px system-ui,sans-serif;color:#f1dc8c;text-shadow:0 1px 1px #000;white-space:nowrap}
+#nav .rb22:first-child:after{content:"Leader";position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;font:700 9.5px system-ui,sans-serif;color:#f1dc8c;text-shadow:0 1px 1px #000;white-space:nowrap}
 /* fix14: lock reasons remain legible, rather than dimming the whole tile */
 .acard[style*="opacity"]{opacity:1!important}
 .acard>.cap+div{font-size:13px!important;line-height:1.25!important;font-weight:700!important;color:#6b1710!important;background:#fff4d3;padding:4px 5px;border-radius:4px;margin:2px 0;white-space:normal!important}
 /* fix15: dialog footer never covers the last rows on narrow screens */
 @media (max-width:560px){
 .dlg.mdl>.mfoot{position:sticky!important;bottom:0;z-index:7;background:linear-gradient(#d9c49a,#cbb389)!important;box-shadow:0 -4px 8px #0002}
+}
+/* fix16: mission cards stack cleanly on phones; the priority badge gets its own line */
+@media (max-width:560px){
+.qcard{flex-wrap:wrap!important;gap:6px!important}
+.qcard .qic{flex:0 0 26px!important}
+.qcard .qmid{flex:1 1 180px!important;min-width:0!important}
+.qcard>.btn{flex:1 1 100%!important;text-align:center;margin-top:2px}
+.qcard .qt{white-space:normal!important;line-height:1.25!important}
+.qcard .qt>span{display:block!important;width:max-content;margin:3px 0 0!important}
+.qcard .qrw{white-space:normal!important;line-height:1.35!important}
 }
