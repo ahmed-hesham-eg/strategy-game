@@ -111,7 +111,7 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
   pickCountry=function(title,cb,filter){try{
     window._pk=cb;st={q:'',f:''};var SS=sets();
     var base=Object.values(CD).filter(function(c){return c.iso!==MY&&!S.cap[c.iso]&&(!filter||filter(c))});
-    function list(){var q=st.q.trim().toLowerCase();var l=base.filter(function(c){return(!q||c.name.toLowerCase().indexOf(q)>=0)&&(!st.f||(st.f==='near'?SS.near[c.iso]!==undefined:st.f==='riv'?SS.riv[c.iso]:SS.ally[c.iso]))});
+    if(base.some(function(c){return SS.near[c.iso]!==undefined}))st.f='near';function list(){var q=st.q.trim().toLowerCase();var l=base.filter(function(c){return(!q||c.name.toLowerCase().indexOf(q)>=0)&&(!st.f||(st.f==='near'?SS.near[c.iso]!==undefined:st.f==='riv'?SS.riv[c.iso]:SS.ally[c.iso]))});
       if(st.f==='near')l.sort(function(a,b){return SS.near[a.iso]-SS.near[b.iso]});else if(st.f==='riv')l.sort(function(a,b){return(S.rel[a.iso]||0)-(S.rel[b.iso]||0)});else l.sort(function(a,b){return b.pop-a.pop});
       return l.slice(0,60)}
     var chips=[['near','Neighbours'],['riv','Rivals'],['ally','Allies']];
