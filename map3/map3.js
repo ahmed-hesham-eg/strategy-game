@@ -94,11 +94,13 @@ function draw(now){
   for(var p=parts.length-1;p>=0;p--){var pt=parts[p];pt.l+=dt;if(pt.l>pt.life){parts.splice(p,1);continue}pt.y-=dt*14;pt.x+=pt.dx*dt*10;var u=pt.l/pt.life;
     var px=V.x+pt.x*k,py=V.y+pt.y*k,rr=(pt.sz+u*10)*Math.max(.7,Math.min(1.8,k*1.5));var g3=cx.createRadialGradient(px,py,0,px,py,rr);
     g3.addColorStop(0,'rgba(60,50,45,'+(.5*(1-u)).toFixed(3)+')');g3.addColorStop(1,'rgba(60,50,45,0)');cx.fillStyle=g3;cx.fillRect(px-rr,py-rr,rr*2,rr*2)}
-  for(var e=pulses.length-1;e>=0;e--){var ev=pulses[e];var age=(now-ev.t)/1000;if(age>6){pulses.splice(e,1);continue}
+  if(S.pick)pulses.length=0;
+  var placed=[];
+  for(var e=0;e<pulses.length;e++){var ev=pulses[e];var age=(now-ev.t)/1000;if(age>6){pulses.splice(e,1);e--;continue}
     var ex=V.x+ev.x*k,ey=V.y+ev.y*k;if(ex<-40||ex>W+40||ey<-40||ey>H+40)continue;
     for(var ring=0;ring<3;ring++){var u2=((age*.55+ring/3)%1);cx.strokeStyle=ev.c;cx.globalAlpha=(1-u2)*Math.min(1,(6-age))*.9;cx.lineWidth=2;cx.beginPath();cx.arc(ex,ey,6+u2*26,0,7);cx.stroke()}
     cx.globalAlpha=Math.min(1,6-age);cx.fillStyle=ev.c;cx.beginPath();cx.arc(ex,ey,4,0,7);cx.fill();cx.strokeStyle='#fff';cx.lineWidth=1.2;cx.stroke();
-    cx.font='700 11px system-ui,sans-serif';cx.textAlign='center';cx.lineWidth=3;cx.strokeStyle='rgba(0,0,0,.7)';cx.strokeText(ev.l,ex,ey-14);cx.fillStyle='#fff';cx.fillText(ev.l,ex,ey-14);cx.globalAlpha=1}
+    cx.font='700 11px system-ui,sans-serif';cx.textAlign='center';var lw=cx.measureText(ev.l).width,ly=ey-14;for(var tr=0;tr<6;tr++){var hit=0;for(var pl=0;pl<placed.length;pl++){var o=placed[pl];if(Math.abs(o.x-ex)<(o.w+lw)/2+4&&Math.abs(o.y-ly)<13){hit=1;break}}if(!hit)break;ly-=13}placed.push({x:ex,y:ly,w:lw});if(ly<44)ly=44;cx.lineWidth=3;cx.strokeStyle='rgba(0,0,0,.7)';cx.strokeText(ev.l,ex,ly);cx.fillStyle='#fff';cx.fillText(ev.l,ex,ly);cx.globalAlpha=1}
 }
 var NAMES=null;
 function names(){if(NAMES)return NAMES;NAMES=[];for(var i in CD){var n=CD[i].name;if(n&&n.length>3)NAMES.push([n,i])}NAMES.sort(function(a,b){return b[0].length-a[0].length});return NAMES}
