@@ -38,6 +38,7 @@ window.PDATA.end={
 /* Arabic for every premium string (optional language). T60(s) returns the Arabic text only when the game language is Arabic. */
 window.PDATA.ar={
 'Paused. Press <b>Play</b> to start.':'متوقفة. اضغط <b>تشغيل</b> للبدء.','Paused. Press <b>Play</b> to continue.':'متوقفة. اضغط <b>تشغيل</b> للمتابعة.',
+'autosave':'حفظ تلقائي','manual slot':'حفظ يدوي في الخانة',
 'The Grand Game of Nations':'لعبة الأمم الكبرى','WORLD STRATEGY':'استراتيجية العالم','Lead a nation. Write its history.':'قُد أمة. واكتب تاريخها.',
 'New Game':'لعبة جديدة','Continue':'متابعة','Settings':'الإعدادات','Your name':'اسمك','Begin':'ابدأ','Back':'رجوع','Skip':'تخطي','Loading':'جارٍ التحميل','Build':'الإصدار','Commander':'القائد',
 'The world is waiting for a new leader.':'العالم ينتظر قائدًا جديدًا.','Every decision has a price, and every ally has a limit.':'لكل قرار ثمن، ولكل حليف حدود.','Build. Trade. Negotiate. Endure.':'ابنِ. تاجر. فاوض. اصمد.','Choose your country. Write its story.':'اختر بلدك. واكتب قصته.',
@@ -46,7 +47,7 @@ window.PDATA.ar={
 'Economy':'الاقتصاد','Army':'الجيش','Resources':'الموارد','Difficulty':'الصعوبة','Allies':'الحلفاء','Rivals':'الخصوم','people':'نسمة','soldiers':'جندي','coins':'عملة','Country budget':'ميزانية الدولة','Start coins':'عملات البداية','Your coins':'عملاتك','Gold':'الذهب','Leader':'القائد','Govt':'الحكومة','Build':'بناء','World':'العالم','none':'لا أحد','No major deposits':'لا خامات كبيرة','Balanced resources, no big strengths.':'موارد متوازنة، بلا نقاط قوة كبيرة.',
 'Giant':'عملاق','Very large':'كبير جدًا','Large':'كبير','Medium':'متوسط','Small':'صغير','Tiny':'صغير جدًا','Elite':'نخبة','Strong':'قوي','Average':'متوسط','Weak':'ضعيف','Token':'رمزي',
 'oil':'النفط','food':'الغذاء','wood':'الأخشاب','iron':'الحديد','rare earths':'المعادن النادرة','uranium':'اليورانيوم','gold':'الذهب','Rich in':'غنية بـ','Short of':'تحتاج إلى','and':'و',
-'Key moments':'أهم اللحظات','SCORE':'النتيجة','Days in office':'أيام الحكم','Population':'السكان','Treasury':'الخزينة','Countries captured':'دول محتلة','Research cards':'بطاقات البحث','Keep looking':'استمر في المشاهدة','Your rule was short and quiet.':'كان حكمك قصيرًا وهادئًا.','Day':'يوم',
+'Key moments':'أهم اللحظات','SCORE':'النتيجة','Days in office':'أيام الحكم','Population':'السكان','Treasury':'الخزينة','Countries captured':'دول محتلة','Research cards':'بطاقات البحث','Keep looking':'استمر في المشاهدة','Your rule was short and quiet.':'كان حكمك قصيرًا وهادئًا.','Day':'اليوم',
 'Victory':'النصر','You hold the world. Your name goes into the books.':'العالم بين يديك. اسمك يدخل كتب التاريخ.','The Government Has Fallen':'سقطت الحكومة','The people rose against you. The game is over.':'ثار الشعب ضدك. انتهت اللعبة.',
 'Oil':'النفط','Rubber':'المطاط','Wood':'الأخشاب','Concrete':'الخرسانة','Iron':'الحديد','Rare Earth Metals':'المعادن النادرة','Uranium':'اليورانيوم','Water':'المياه','Salt':'الملح','Food':'الغذاء',
 'Visual effects':'المؤثرات البصرية','Full':'كاملة','Reduced':'مخفّضة','Reduced turns off slow camera drift and heavy animation. Recommended for older phones.':'الوضع المخفّض يوقف حركة الكاميرا البطيئة والحركات الثقيلة. يُنصح به للهواتف القديمة.'};
