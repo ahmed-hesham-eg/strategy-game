@@ -1138,7 +1138,7 @@ function openRes(full,sel){
 /* buildings */
 function setNavMain(i){setNav(null);const h=$('#nav').children[i];if(h){h.classList.add('on')}}
 function renderBuild(){
-  let b='<div class="bn"><span>'+(BC==='p'?'Electricity surplus: '+surplus()+' '+ic('bolts',16):'Production per day: '+prodLine(BC))+'</span></div><div class="bwrap"><div class="btabs">';
+  let b='<div class="bn"><span>'+(BC==='p'?(surplus()<0?'<span style="color:#b01818">Electricity deficit: '+(-surplus())+'</span>':'Electricity surplus: '+surplus())+' '+ic('bolts',16):'Production per day: '+prodLine(BC))+'</span></div><div class="bwrap"><div class="btabs">';
   CATS.forEach(c=>{b+='<div class="btab'+(BC===c[0]?' on':'')+'" onclick="BC=\''+c[0]+'\';renderBuild()">'+ic(c[1],22)+'</div>'});
   b+='<div class="btab" onclick="openChain()">'+ic('bulb',22)+'</div></div><div class="sbody"><div class="bgrid">';
   BLD.filter(x=>x.cat===BC).forEach(x=>{const n=S.bcnt[x.id];const q=S.bq[x.id]||0;
@@ -5639,7 +5639,7 @@ const _ag=atGo;atGo=function(){const iso=AT&&AT.iso;const r=_ag.apply(this,argum
 (function(){try{
  let busy=0;const RX=/([+\-\u2212]\d[\d.,]*%?|\d[\d.,]*%)/g;
  function iso(){if(busy)return;try{if(!(window.PREF22&&PREF22.lang==='ar'))return;busy=1;
-  document.querySelectorAll('.dlg,#f1,#f2,#hint50,.hint50,[id*=hint]').forEach(root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const L=[];while(n=w.nextNode()){let v=n.nodeValue;const hm=(v||'').match(/^Next, people need food\. Build (\d+) Farms the same way\./);if(hm)n.nodeValue=v='بعد ذلك، يحتاج الناس إلى الغذاء. ابنوا '+hm[1]+' مزارع بالطريقة نفسها.'+(v.slice(hm[0].length));const pm=(v||'').match(/^Start with power\. Open Build \(factory icon, bottom bar\) and build (\d+) Thermal Power Plants\./);if(pm)n.nodeValue=v='ابدأ بالطاقة. افتح البناء (أيقونة المصنع في الشريط السفلي) وابنِ '+pm[1]+' محطات طاقة حرارية.'+(v.slice(pm[0].length));const tm=/^Tax rate (\d+)% \(tax income x([\d.]+)\)$/.exec(v||'');if(tm){n.nodeValue=v='معدل الضريبة '+tm[1]+'% (دخل الضرائب ×'+tm[2]+')'}if(v&&v.indexOf('معدل الضريبة')===0&&n.parentNode&&n.parentNode.parentNode){n.parentNode.parentNode.style.flexDirection='row-reverse'}if(v&&v.indexOf('\u2066')<0&&RX.test(v))L.push(n);RX.lastIndex=0}
+  document.querySelectorAll('.dlg,#f1,#f2,#hint50,.hint50,[id*=hint]').forEach(root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const L=[];while(n=w.nextNode()){let v=n.nodeValue;const em=(v||'').match(/^Electricity (deficit|surplus): (-?[\d.,]+)$/);if(em)n.nodeValue=v=(em[1]==='deficit'?'عجز الكهرباء: ':'فائض الكهرباء: ')+em[2];const hm=(v||'').match(/^Next, people need food\. Build (\d+) Farms the same way\./);if(hm)n.nodeValue=v='بعد ذلك، يحتاج الناس إلى الغذاء. ابنوا '+hm[1]+' مزارع بالطريقة نفسها.'+(v.slice(hm[0].length));const pm=(v||'').match(/^Start with power\. Open Build \(factory icon, bottom bar\) and build (\d+) Thermal Power Plants\./);if(pm)n.nodeValue=v='ابدأ بالطاقة. افتح البناء (أيقونة المصنع في الشريط السفلي) وابنِ '+pm[1]+' محطات طاقة حرارية.'+(v.slice(pm[0].length));const tm=/^Tax rate (\d+)% \(tax income x([\d.]+)\)$/.exec(v||'');if(tm){n.nodeValue=v='معدل الضريبة '+tm[1]+'% (دخل الضرائب ×'+tm[2]+')'}if(v&&v.indexOf('معدل الضريبة')===0&&n.parentNode&&n.parentNode.parentNode){n.parentNode.parentNode.style.flexDirection='row-reverse'}if(v&&v.indexOf('\u2066')<0&&RX.test(v))L.push(n);RX.lastIndex=0}
    L.forEach(n=>{const p=n.parentNode;if(p&&/^(SCRIPT|STYLE|INPUT|TEXTAREA)$/.test(p.tagName))return;n.nodeValue=n.nodeValue.replace(RX,'\u2066$1\u2069')})})}catch(e){}busy=0}
  new MutationObserver(()=>{clearTimeout(iso.t);iso.t=setTimeout(iso,120)}).observe(document.body,{childList:true,subtree:true,characterData:true});
 }catch(e){window.ERRBIDI50=''+e}})();
@@ -5650,6 +5650,19 @@ const _ag=atGo;atGo=function(){const iso=AT&&AT.iso;const r=_ag.apply(this,argum
  const _cm=closeModal;closeModal=function(){un();return _cm.apply(this,arguments)};
  const _fs=fshow;fshow=function(){un();return _fs.apply(this,arguments)};
 }catch(e){window.ERRWR50=''+e}})();
+/* fix50 (tester 7 Namibia): Treasury popup lists where the daily income comes from and goes to; Stars explained */
+(function(){try{
+ const _ot=openTreasury;openTreasury=function(){const r=_ot.apply(this,arguments);try{
+  const rows=[].slice.call(document.querySelectorAll('.dlg .row')),ri=rows.find(x=>/^Income per day/.test(x.textContent));if(!ri)return r;
+  const X=ex(),net=Math.round(perDay().coins),tax=Math.round(S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1)),mc=Math.round(S.mu*Object.values(S.min).reduce((a,b)=>a+b,0)),ip=Math.round(X.debt*.0004*(1+X.rate/10)),up=Math.round(typeof upkeep18==='function'?upkeep18():0),oth=net+mc+up+ip-tax;
+  let at=ri;[['Taxes',tax],['Other income and modifiers',oth],['Ministries',-mc],['Army upkeep',-up],['Debt interest',-ip]].forEach(a=>{const d=document.createElement('div');d.className='row';d.style.cssText='opacity:.9;height:26px;min-height:0;margin-bottom:3px';d.innerHTML='<span style="padding-left:12px;font-size:12px">'+a[0]+'</span><span style="font-size:12px;color:'+(a[1]<0?'#a81818':'#2e7d32')+'">'+(a[1]>0?'+':'')+fmt(a[1])+'</span>';at.after(d);at=d});
+  document.querySelectorAll('.dlg p.pt').forEach(p=>{if(/^Stars grow by 3/.test(p.textContent))p.textContent='Stars are your conquest score. You start with '+49+' and gain 3 for every country you take. Countries taken so far: '+Object.keys(S.cap||{}).length+'.'});
+ }catch(e){window.ERRTRE50=''+e}return r};
+}catch(e){window.ERRTRE50=''+e}})();
+/* fix50 (tester 8): ministers say what a level change costs (upkeep per day, no one-off price) */
+(function(){try{
+ const _g=govSet;govSet=function(k,d){const b=S.min[k];const r=_g.apply(this,arguments);try{if(S.min[k]!==b){const m=MIN.find(x=>x[0]===k);toast(m[1]+' level '+S.min[k]+'. No one-off price; upkeep '+(d>0?'rises':'falls')+' by '+fmt(S.mu)+' coins a day (ministries now cost '+fmt(S.mu*Object.values(S.min).reduce((a,c)=>a+c,0))+' a day).')}}catch(e){}return r};
+}catch(e){window.ERRMIN50=''+e}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
 window.BUILD50='20261130193730';
 (function(){
@@ -6435,6 +6448,8 @@ var SEG=[
  [/^Russia masses troops on your border\. Allies send aid, but your factories and power grid are under pressure\.$/,function(){return 'روسيا تحشد قواتها على حدودكم. الحلفاء يرسلون المساعدات، لكن مصانعكم وشبكة الكهرباء تحت الضغط.'}],
  [/^Next, people need food\. Build (\d+) Farms the same way\.$/,function(m){return 'بعد ذلك، يحتاج الناس إلى الغذاء. ابنوا '+m[1]+' مزارع بالطريقة نفسها.'}],
  [/^Open Build, Power: build (\d+) Thermal Power Plants\.$/,function(m){return 'افتح البناء، الطاقة: ابنِ '+m[1]+' محطات طاقة حرارية.'}],
+ [/^Electricity deficit: ([\d.,]+)$/,function(m){return 'عجز الكهرباء: '+m[1]}],
+ [/^Electricity surplus: (-?[\d.,]+)$/,function(m){return 'فائض الكهرباء: '+m[1]}],
  [/^Delivery:$/,function(){return 'التسليم:'}],
  [/^Your stock of (.+):$/,function(m){return 'مخزونك من '+nm(m[1])+':'}],
  [/^(.+) \u2192 (.+) after delivery$/,function(m){return m[1]+' \u2190 '+m[2]+' بعد التسليم'}],
