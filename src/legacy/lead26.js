@@ -101,7 +101,7 @@ function openLeader26(iso){
   try{
     const L=leader(iso),m=mood(iso),c=CD[iso];
     const likes={army:'Likes a strong army.',trade:'Likes trade and open ports.',gift:'Likes gifts and respect.',research:'Likes research and peace.',any:'Hard to read.'}[L.p.up];
-    const msg=m.r<40?L.p.ch:(m.r>=55?L.p.fr:'We are watching. Nothing more to say for now.');
+    const fl0=(S.fl&&S.fl[iso])||{},met=Object.keys(fl0).some(k=>fl0[k])||(S.q||[]).some(q=>q&&q.iso===iso)||!!(S.mact&&Object.keys(S.mact).length&&false);const msg=!met?(m.r>=55?'We have heard good things about you. Let us get to know each other.':'We have not dealt with you before. Show us what kind of neighbour you will be.'):m.r<40?L.p.ch:(m.r>=55?L.p.fr:'We are watching. Nothing more to say for now.');
     const h='<div class="bn">'+flag(iso,22,15)+'<span>'+L.title+' '+L.name+'</span></div>'
      +'<div class="mbody" style="display:flex;gap:10px;align-items:flex-start;padding:8px">'
      +'<div style="flex:none;width:96px;height:96px;border:2px solid #b8912f;border-radius:6px;overflow:hidden">'+(window.portrait60?'<img src="assets/prem/leader'+portrait60(iso).n+'.webp" alt="" style="width:100%;height:100%;object-fit:cover">':face(L,96))+'</div>'
