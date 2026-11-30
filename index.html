@@ -3939,8 +3939,9 @@ function showAway27(){
   try{
     const a=S.away27,now=snap27();if(!a||!now||S.pick||evOpen())return 0;
     const w=waits27();const dd=now.day-(a.d0!=null?a.d0:now.day);
+    const dc=Math.round(a.coins-a.c0),dp=Math.round(a.pop-a.p0);if(!w.length&&dd<=0&&!dc&&!dp)return 0;
     let h='<div class="bn"><span>While you were away</span></div><div class="mpad" style="padding:8px 12px"><div class="pt" style="font-size:13px">You were away for <b>'+ago27(now.at-a.at)+'</b>. Your country waited for you, on day '+now.day+'.</div>';
-    if(a.c0!=null)h+='<div class="pt" style="font-size:12px;margin-top:3px">Last session: '+(dd>0?dd+' days played. ':'')+'Treasury '+(a.coins>=a.c0?'up ':'down ')+fmt(Math.abs(Math.round(a.coins-a.c0)))+' '+ic('coin',14)+', population '+(a.pop>=a.p0?'up ':'down ')+fmt(Math.abs(Math.round(a.pop-a.p0)))+' people.</div>';
+    if(a.c0!=null&&(dd>0||dc||dp)){const parts=[];if(dc)parts.push('treasury '+(dc>0?'up ':'down ')+fmt(Math.abs(dc))+' '+ic('coin',14));if(dp)parts.push('population '+(dp>0?'up ':'down ')+fmt(Math.abs(dp))+' people');h+='<div class="pt" style="font-size:12px;margin-top:3px">Last session: '+(dd>0?dd+' days played'+(parts.length?'. ':'.'):'')+parts.join(', ')+(parts.length?'.':'')+'</div>'}
     h+='<div style="margin-top:6px;font-size:12px;font-weight:700">'+(w.length?'Waiting for you:':'Nothing urgent. All is calm.')+'</div>';
     w.forEach(function(x){h+='<div class="btn gold aw27" style="margin:4px 0;text-align:left;font-size:12px" onclick="closeModal();'+x.go+'">'+x.t+' <span style="opacity:.8">&middot; '+x.s+'</span></div>'});
     h+='</div><div class="mfoot"><div class="btn green" onclick="closeModal()">Continue</div></div>';
@@ -5420,10 +5421,10 @@ function metaK50(keys){try{return JSON.parse(ls50(keys[1])||'null')}catch(e){ret
 function meta50(slot){const keys=keys50(slot);return keys?metaK50(keys):null}
 function when50(m){if(!m)return 'empty';const d=new Date(m.at);let dt=m.date;try{dt=dd10(m.day)}catch(e){}return 'Day '+m.day+(dt?' ('+dt+')':'')+', saved '+d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+' '+d.getFullYear()+', '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 window.svSaveSlot=function(n){const m=meta50(n);
-  if(m&&m.my!==MY){infoModal('Overwrite slot '+n+'?','<p class="pt">Slot '+n+' holds '+esc50(m.name||m.my)+', day '+m.day+'. Overwrite it with '+esc50(CD[MY].name)+', day '+S.day+'?</p>','man',['Overwrite','svSaveSlot2('+n+')']);return}
+  if(m){infoModal('Overwrite slot '+n+' (Day '+m.day+', '+esc50(m.name||m.my)+')?','<p class="pt">Slot '+n+' holds '+esc50(m.name||m.my)+', day '+m.day+'. Overwrite it with '+esc50(CD[MY].name)+', day '+S.day+'?</p>','man',['Overwrite','svSaveSlot2('+n+')']);try{const cb=document.querySelector('.mdl .mfoot .btn');if(cb&&/Close/.test(cb.textContent))cb.textContent='Cancel'}catch(e){}return}
   svSaveSlot2(n)};
 window.svSaveSlot2=async function(n){const r=await svSave(true,n);
-  if(r&&r.ok){toast('Game saved, day '+S.day+' (slot '+n+')');setTimeout(()=>{try{const m=meta50(n);if(!m||m.at!==r.meta.at)toast('Slot '+n+' was changed by another window after saving. Save again.')}catch(e){}},1500)}else toast('Could not save: '+((r&&r.err)||'unknown error'));
+  if(r&&r.ok){setTimeout(()=>toast('Saved to slot '+n+' (day '+S.day+')'),350);setTimeout(()=>{try{const m=meta50(n);if(!m||m.at!==r.meta.at)toast('Slot '+n+' was changed by another window after saving. Save again.')}catch(e){}},1500)}else toast('Could not save: '+((r&&r.err)||'unknown error'));
   try{if(document.getElementById('sv50'))openLoad50('save')}catch(e){}};
 saveNow22=async function(){openLoad50('save')};
 async function doLoadK50(keys){try{const d=await loadK50(keys);if(!d){toast('That slot is empty.');return}SV.pending=d;closeModal();svContinue();try{S.away27=null}catch(e){}}catch(e){toast('Could not load: '+(e&&e.message||e))}}

@@ -86,10 +86,10 @@ function metaK50(keys){try{return JSON.parse(ls50(keys[1])||'null')}catch(e){ret
 function meta50(slot){const keys=keys50(slot);return keys?metaK50(keys):null}
 function when50(m){if(!m)return 'empty';const d=new Date(m.at);let dt=m.date;try{dt=dd10(m.day)}catch(e){}return 'Day '+m.day+(dt?' ('+dt+')':'')+', saved '+d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+' '+d.getFullYear()+', '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 window.svSaveSlot=function(n){const m=meta50(n);
-  if(m&&m.my!==MY){infoModal('Overwrite slot '+n+'?','<p class="pt">Slot '+n+' holds '+esc50(m.name||m.my)+', day '+m.day+'. Overwrite it with '+esc50(CD[MY].name)+', day '+S.day+'?</p>','man',['Overwrite','svSaveSlot2('+n+')']);return}
+  if(m){infoModal('Overwrite slot '+n+' (Day '+m.day+', '+esc50(m.name||m.my)+')?','<p class="pt">Slot '+n+' holds '+esc50(m.name||m.my)+', day '+m.day+'. Overwrite it with '+esc50(CD[MY].name)+', day '+S.day+'?</p>','man',['Overwrite','svSaveSlot2('+n+')']);try{const cb=document.querySelector('.mdl .mfoot .btn');if(cb&&/Close/.test(cb.textContent))cb.textContent='Cancel'}catch(e){}return}
   svSaveSlot2(n)};
 window.svSaveSlot2=async function(n){const r=await svSave(true,n);
-  if(r&&r.ok){toast('Game saved, day '+S.day+' (slot '+n+')');setTimeout(()=>{try{const m=meta50(n);if(!m||m.at!==r.meta.at)toast('Slot '+n+' was changed by another window after saving. Save again.')}catch(e){}},1500)}else toast('Could not save: '+((r&&r.err)||'unknown error'));
+  if(r&&r.ok){setTimeout(()=>toast('Saved to slot '+n+' (day '+S.day+')'),350);setTimeout(()=>{try{const m=meta50(n);if(!m||m.at!==r.meta.at)toast('Slot '+n+' was changed by another window after saving. Save again.')}catch(e){}},1500)}else toast('Could not save: '+((r&&r.err)||'unknown error'));
   try{if(document.getElementById('sv50'))openLoad50('save')}catch(e){}};
 saveNow22=async function(){openLoad50('save')};
 async function doLoadK50(keys){try{const d=await loadK50(keys);if(!d){toast('That slot is empty.');return}SV.pending=d;closeModal();svContinue();try{S.away27=null}catch(e){}}catch(e){toast('Could not load: '+(e&&e.message||e))}}
