@@ -1102,7 +1102,7 @@ function renderBranch(){const t=RTREE[RB];
 function nodeClick(r,c){const nm=RTREE[RB].rows[r][c],lv=nlv(RB,r,c);if(nlocked(RB,r,c)){toast('Research the previous card in the row first');return}
   const cs=rcost(RB,r,c),gm=Math.max(1,Math.ceil(cs*.5));const bonus=Math.round(rbonus(RB)*100);
   const h='<div class="bn"><span>'+nm+'</span></div><div class="mbody"><div class="mic">'+ic(nodeIcon(RB,nm),56)+'</div><div class="pt">Tier '+ROM[c]+'. Level '+lv+'/5.<br>Each level adds 1% to the '+RTREE[RB].n+' branch bonus ('+RTREE[RB].eff+'). Branch bonus now: +'+bonus+'%.<br>'+(S.rcur?'<span class="red">The lab is busy with another card.</span>':'')+'</div></div>'
-   +(lv>=5?'<div class="mfoot grn">Fully researched</div>':'<div class="mfoot"><div class="btn gold two" onclick="doRes('+r+','+c+',1)">Instantly<span class="sub">'+ic('gem',14)+gm+'</span></div><div class="btn green two" onclick="doRes('+r+','+c+',0)">Research<span class="sub">'+ic('clock',14)+cs+' d.</span></div></div>');
+   +(lv>=5?'<div class="mfoot grn">Fully researched</div>':'<div class="mfoot"><div class="btn gold two" onclick="doRes('+r+','+c+',1)">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div><div class="btn green two" onclick="doRes('+r+','+c+',0)">Research<span class="sub">'+ic('clock',14)+cs+' d.</span></div></div>');
   fmodal(mdl(h,'min(420px,calc(100% - 16px))'))}
 
 /* ================= MODAL KIT ================= */
@@ -1114,7 +1114,7 @@ function costRows(cost){let h='';for(const r in cost){const have=r==='coins'?S.c
 function infoModal(title,body,kind,btn){fmodal(mdl('<div class="bn"><span>'+title+'</span></div><div class="ibody"><div class="char">'+charSVG(kind)+'</div><div class="itext">'+body+'</div></div><div class="mfoot"><div class="btn green" onclick="closeModal()">Close</div>'+(btn?'<div class="btn gold" onclick="closeModal();'+btn[1]+'">'+btn[0]+'</div>':'')+'</div>','min(560px,calc(100% - 16px))'))}
 function openActModal(a,c,off){const cost=off?{}:actCost(a,c),dd=actDays(a,c),gm=Math.max(1,Math.ceil(dd*.7));
   const h='<div class="bn"><span>'+(off?a.off:a.n)+' · '+c.name+'</span></div><div class="mbody"><div class="mth">'+actThumb(a.art,'m'+a.k)+'</div><div class="mcol">'+costRows(cost)+(Object.keys(cost).length?'':'<div class="pt">Costs nothing.</div>')+'</div></div><div class="pt mpad">'+a.info+'</div>'
-  +twoBtn('<div class="btn gold two" onclick="runAct(\''+a.k+'\','+(off?1:0)+',1)">Instantly<span class="sub">'+ic('gem',14)+gm+'</span></div>','<div class="btn green two" onclick="runAct(\''+a.k+'\','+(off?1:0)+',0)">Start<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
+  +twoBtn('<div class="btn gold two" onclick="runAct(\''+a.k+'\','+(off?1:0)+',1)">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div>','<div class="btn green two" onclick="runAct(\''+a.k+'\','+(off?1:0)+',0)">Start<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
   fmodal(mdl(h))}
 function pickCountry(title,cb,filter){window._pk=cb;const list=Object.values(CD).filter(c=>c.iso!==MY&&!S.cap[c.iso]&&(!filter||filter(c))).sort((a,b)=>b.pop-a.pop).slice(0,60);
   let h='<div class="bn"><span>'+title+'</span></div><div class="sbody">';
@@ -1140,7 +1140,7 @@ function renderBM(){const b=BYID[BM.id],cost=bmCost();const gm=bgems(b,BM.q);
   const h='<div class="bn"><span>'+b.n+'</span></div><div class="mbody"><div class="mth bart">'+bArt(b.id,160,120)+'</div><div class="mcol">'+costRows(cost)+'</div></div>'
    +bar2(0,BM.q,'bmq','BM.q=Math.max(1,Math.floor(+this.value||1));bmUpd()','bmMax()','+10','BM.q+=10;renderBM()')
    +'<div class="mrows"><div class="row"><span>Production per day:</span><span class="rv">'+bmProd()+'</span></div>'+(b.use?'<div class="row"><span>Electricity consumption:</span><span class="rv">'+Math.round(b.use*BM.q*100)/100+' '+ic('bolts',16)+'</span></div>':'')+'</div>'
-   +twoBtn('<div class="btn gold two" onclick="doBuild(1)">Instantly<span class="sub">'+ic('gem',14)+gm+'</span></div>','<div class="btn green two" onclick="doBuild(0)">Build<span class="sub">'+ic('clock',14)+b.days+' d.</span></div>');
+   +twoBtn('<div class="btn gold two" onclick="doBuild(1)">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div>','<div class="btn green two" onclick="doBuild(0)">Build<span class="sub">'+ic('clock',14)+b.days+' d.</span></div>');
   fmodal(mdl(h,'min(540px,calc(100% - 16px))'))}
 function bmProd(){const b=BYID[BM.id],m=1+rbonus('eco');if(b.out){const r=Object.keys(b.out)[0];return fmt(b.out[r]*BM.q*m)+' '+ic(r==='coins'?'coin':r,18)}return fmt(b.elec*BM.q)+' '+ic('bolts',18)}
 /* trade */
@@ -1148,7 +1148,7 @@ function renderTrade(){if(!CD[TR.iso]){TR.iso='CAN'}const c=CD[TR.iso];const pri
   const h='<div class="bn"><span>Trade</span></div><div class="trsel"><div><label>Product:</label><div class="sel" onclick="openRes(1,1)">'+ic('tri',10)+ic(TR.res,20)+RNAME[TR.res]+'</div></div><div><label>State:</label><div class="sel" onclick="pickTrade()">'+ic('tri',10)+flag(TR.iso,24,16)+c.name+'</div></div></div>'
    +bar2(0,TR.q,'trq','TR.q=Math.max(1,Math.floor(+this.value||1));trUpd()','trMax()','+1k','TR.q+=1000;renderTrade()')
    +'<div class="mrows"><div class="row"><span>Contract price:</span><span class="rv">'+fmt(price)+' '+ic('coin',20)+' <span style="font-size:11px;opacity:.7">('+fmt(Math.round(price/TR.q*100)/100)+' / unit)</span></span></div></div>'
-   +twoBtn('<div class="btn gold two" onclick="doTrade(1)">Instantly<span class="sub">'+ic('gem',14)+gm+'</span></div>','<div class="btn green two" onclick="doTrade(0)">Buy<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
+   +twoBtn('<div class="btn gold two" onclick="doTrade(1)">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div>','<div class="btn green two" onclick="doTrade(0)">Buy<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
   fmodal(mdl(h,'min(500px,calc(100% - 16px))'));S.mode='res'}
 /* ================= MILITARY / ARMY ================= */
 function openMil(){const P=[['attack','Attack Country'],['spy','Espionage'],['sabotage','Sabotage'],['capt','Captured Territories'],['nuke','Nuclear Program']];let h='<div class="pgrid">';
@@ -1162,7 +1162,7 @@ function renderTrain(){const u=UBYID[TU.id],cost=tuCost(),dd=tuDays(),gm=Math.ma
   const h='<div class="bn"><span>'+u.n+'</span></div><div class="mbody"><div class="mth bart" style="aspect-ratio:16/10">'+unitArt(u.art,160,100)+'</div><div class="mcol">'+costRows(cost)+'</div></div>'
    +bar2(0,TU.q,'tuq','TU.q=Math.max(1,Math.floor(+this.value||1));tuUpd()','tuMax()','+10','TU.q+=10;renderTrain()')
    +'<div class="mrows"><div class="row"><span>Power added:</span><span class="rv">'+fc(u.pw*TU.q)+' '+ic('arm',16)+'</span></div><div class="row"><span>In service now:</span><span>'+fc(S.units[u.id])+'</span></div></div>'
-   +twoBtn('<div class="btn gold two" onclick="doTrain(1)">Instantly<span class="sub">'+ic('gem',14)+gm+'</span></div>','<div class="btn green two" onclick="doTrain(0)">Train<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
+   +twoBtn('<div class="btn gold two" onclick="doTrain(1)">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div>','<div class="btn green two" onclick="doTrain(0)">Train<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
   fmodal(mdl(h,'min(540px,calc(100% - 16px))'))}
 function showEnd(k){const w=k==='win';fmodal(mdl('<div class="bn" style="background:linear-gradient(#'+(w?'4a9b98,#1b5352':'b85a4a,#6a2a20')+')"><span>'+(w?'Victory':'Revolt')+'</span></div><div class="pt" style="padding:14px 20px;text-align:center;font-size:15px">'+(w?'You hold the world. Your name goes into the books of '+dstr()+'.':'The people fell below a tenth of what they were. They rose against you and the government is gone. The game is over.')+'</div><div class="mfoot"><div class="btn green" onclick="newGame()">New Game</div><div class="btn gold" onclick="closeModal()">Close</div></div>','min(480px,calc(100% - 16px))'))}
 /* ================= VICTORY ================= */
@@ -2720,7 +2720,7 @@ function pick9(i){const it=S.scene9;if(!it)return;const c=card10(it);const o=c&&
  wnews(tok10(o.log||c.title,it.tk));S.scene9=null;closeModal();S.agenda9=null;agenda9();badge10();if(o.go&&S.res)setTimeout(()=>openTrade(it.tk.res||(ident9()||{}).need),60);updHUD()}
 /* ---- weekly director + treasurer report ---- */
 const _td10=tickDay;tickDay=function(){snap10();_td10();if(S.over||!MY)return;try{
- if(S.scene9&&S.day-S.scene9.d0>=CFG10.expireDays){const c=card10(S.scene9);if(c)chron9('You let the matter of "'+c.title+'" pass.');const ib=(S.inbox10||[]).find(m=>m.ev===S.scene9.id);if(ib){ib.ev=null;ib.body='<p class="pt">No answer was given. The matter passed.</p>'}S.scene9=null}
+ if(S.scene9&&S.day-S.scene9.d0>=CFG10.expireDays){const c=card10(S.scene9);if(c)chron9('You let the matter of "'+c.title+'" pass.');const ib=(S.inbox10||[]).find(m=>m.ev===S.scene9.id);if(ib){ib.ev=null;ib.body='<p class="pt">No answer was given. The matter passed.</p>'}if(c)inbox10({cat:'politics',title:'Decision expired: '+c.title,from:'Your office',body:'<p class="pt" style="font-size:12px">You did not answer in time, so the matter passed. No option was applied and nothing changed.</p>'});S.scene9=null}
  if(S.day>=7&&S.day>=(S.d24next||0)&&!S.scene9){const it=pickEvent10();if(it){const c=card10(it);S.scene9=it;S.lastWk9=S.day;try{S.d24next=S.day+(23+(hash('d24'+S.day)%24))}catch(e){}inbox10({cat:c.cat,title:c.title,from:CATNAME10[c.cat],ev:it.id});wnews(c.title+'. Tap this bar or open the Inbox.')}else{try{S.d24next=S.day+5}catch(e){}}}
  if(S.day>=CFG10.reportEveryDays&&S.day%CFG10.reportEveryDays===0&&S.lastRp10!==S.day){S.lastRp10=S.day;const pd=perDay(),g=Math.round(elecGen()),u=Math.round(elecUse());
   inbox10({cat:'economy',title:'Treasurer: monthly report',from:'Treasurer',body:'<p class="pt" style="font-size:12px">Treasury: <b>'+fmt(S.coins)+'</b>. Income per day: <b>'+fmt(Math.round(pd.coins))+'</b>.</p><p class="pt" style="font-size:12px">Power: '+g+' made, '+u+' used'+(u>g?' (<b style="color:#b02020">short</b>)':'')+'. Mood: '+Math.round(S.appr)+'%. Tax rate: '+(S.taxr||20)+'.</p>'+((ctx10()||{short:[]}).short.length?'<p class="pt" style="font-size:12px;color:#b02020">Short of: '+ctx10().short.map(r=>RESN9[r]||r).join(', ')+'.</p>':'')})}
@@ -3135,9 +3135,9 @@ function reply19(yes){const A=a19(),q=A.req;if(!q)return;if(yes){if(q.kind==='st
 /* Achievements. Add an entry: id, name, text, test(), prestige reward. */
 const ACH=[
 {id:'a_first_deal',n:'First Deal',t:'Sign a standing trade deal.',f:()=>(S.t15&&S.t15.deals.length>0)||(S.t15&&(S.t15.impV>0||S.t15.expV>0)),p:2},
-{id:'a_ally',n:'Allied',t:'Form an alliance.',f:()=>Object.keys(S.fl).some(i=>S.fl[i].alliance),p:3},
-{id:'a_embassy',n:'Open Doors',t:'Open an embassy.',f:()=>Object.keys(S.fl).some(i=>S.fl[i].embassy),p:1},
-{id:'a_build10',n:'Builder',t:'Own 10 buildings.',f:()=>Object.values(S.bcnt).reduce((a,b)=>a+b,0)>=10,p:2},
+{id:'a_ally',n:'Allied',t:'Form an alliance.',f:()=>{const n=Object.keys(S.fl).filter(i=>S.fl[i].alliance).length;if(S.a0===undefined)S.a0={};if(S.a0.al===undefined)S.a0.al=n;return n>S.a0.al},p:3},
+{id:'a_embassy',n:'Open Doors',t:'Open an embassy.',f:()=>{const n=Object.keys(S.fl).filter(i=>S.fl[i].embassy).length;if(S.a0===undefined)S.a0={};if(S.a0.em===undefined)S.a0.em=n;return n>S.a0.em},p:1},
+{id:'a_build10',n:'Builder',t:'Build 10 new buildings.',f:()=>{const t=Object.values(S.bcnt).reduce((a,b)=>a+b,0);if(S.bstart===undefined)S.bstart=t;return t-S.bstart>=10},p:2},
 {id:'a_power',n:'Lights On',t:'Keep full electricity for 30 days.',f:()=>powerF()>=1&&S.day>=30,p:2},
 {id:'a_conquer',n:'Conqueror',t:'Capture a country.',f:()=>Object.keys(S.cap).length>=1,p:4},
 {id:'a_mood',n:'Beloved Leader',t:'Reach 75% public mood.',f:()=>S.appr>=75,p:3},
@@ -3697,51 +3697,8 @@ if(location.hash==='#grow25'){setTimeout(function(){
    (no real person), a personality, and an attitude that follows the relation score. Rivals send
    short inbox messages and challenges. All made from the country code, so it is stable. */
 (function(){
-const NAM={
-intl:{f:[['Aren','m'],['Belor','m'],['Cadan','m'],['Edric','m'],['Galen','m'],['Ilar','m'],['Joren','m'],['Lucan','m'],['Orin','m'],['Ruvan','m'],['Soren','m'],['Ulric','m'],['Yoran','m'],['Amara','f'],['Britta','f'],['Calla','f'],['Dalia','f'],['Elin','f'],['Greta','f'],['Isra','f'],['Jana','f'],['Kira','f'],['Lena','f'],['Mira','f'],['Nora','f']],l:['Valdis','Marrow','Ostrand','Kessel','Darrow','Halvane','Brecken','Ismar','Tolven','Corvane','Medrin','Sarkov','Lunden','Averin','Pellor','Draven','Quill','Rosmer','Telmar','Wexler']},
-arab:{f:[['Ahmed','m'],['Omar','m'],['Khalid','m'],['Tariq','m'],['Samir','m'],['Faisal','m'],['Nasser','m'],['Youssef','m'],['Layla','f'],['Amira','f'],['Nadia','f'],['Fatima','f'],['Rania','f'],['Salma','f']],l:['Al-Rashid','Mansour','Haddad','El-Amin','Khalifa','Barakat','Sayed','Aziz','Hamdan','Saleh']},
-ir:{f:[['Reza','m'],['Arash','m'],['Dariush','m'],['Kian','m'],['Farhad','m'],['Behrouz','m'],['Shirin','f'],['Leila','f'],['Nasrin','f'],['Parisa','f'],['Yasamin','f']],l:['Tehrani','Parsa','Karimi','Hosseini','Ahmadi','Shirazi','Rahimi','Naderi']},
-tr:{f:[['Mehmet','m'],['Emre','m'],['Kerem','m'],['Deniz','m'],['Selim','m'],['Arda','m'],['Elif','f'],['Zeynep','f'],['Aylin','f'],['Merve','f'],['Selin','f']],l:['Yilmaz','Kaya','Demir','Sahin','Celik','Aydin','Ozturk','Arslan']},
-il:{f:[['Yosef','m'],['Daniel','m'],['Eli','m'],['Noam','m'],['Moshe','m'],['Avi','m'],['Miriam','f'],['Talia','f'],['Noa','f'],['Yael','f'],['Shira','f']],l:['Cohen','Levi','Ben-David','Katz','Shapiro','Mizrahi','Peretz','Adler']},
-ru:{f:[['Dmitri','m'],['Sergei','m'],['Alexei','m'],['Viktor','m'],['Nikolai','m'],['Igor','m'],['Natasha','f'],['Irina','f'],['Olga','f'],['Svetlana','f'],['Katya','f']],l:['Volkov','Sokolov','Petrov','Ivanov','Morozov','Orlov','Zakharov','Lebedev']},
-uk:{f:[['Bohdan','m'],['Taras','m'],['Oleksandr','m'],['Mykola','m'],['Ivan','m'],['Petro','m'],['Oksana','f'],['Kateryna','f'],['Iryna','f'],['Solomiya','f'],['Marta','f']],l:['Shevchenko','Boyko','Kovalenko','Melnyk','Savchenko','Hrytsenko','Lysenko','Bondar']},
-cas:{f:[['Timur','m'],['Azamat','m'],['Ruslan','m'],['Daniyar','m'],['Nurlan','m'],['Bekzat','m'],['Aigerim','f'],['Gulnara','f'],['Zarina','f'],['Madina','f'],['Ainur','f']],l:['Sultanov','Bekov','Alimov','Rakhimov','Yusupov','Tursunov','Nurjanov']},
-cauc:{f:[['Giorgi','m'],['Levon','m'],['Rashid','m'],['Vahagn','m'],['Tornike','m'],['Nino','f'],['Anahit','f'],['Sevda','f'],['Tamar','f'],['Lusine','f']],l:['Beridze','Kapanadze','Petrosyan','Grigoryan','Mammadov','Huseynov']},
-eeu:{f:[['Marek','m'],['Tomasz','m'],['Zoltan','m'],['Stefan','m'],['Dragan','m'],['Jakub','m'],['Katarina','f'],['Milena','f'],['Agnieszka','f'],['Ivana','f'],['Elena','f']],l:['Kowalski','Novak','Horvat','Popescu','Dimitrov','Jankovic','Szabo','Nowak']},
-balt:{f:[['Mart','m'],['Juris','m'],['Mindaugas','m'],['Arvydas','m'],['Tarmo','m'],['Liisa','f'],['Inese','f'],['Ruta','f'],['Egle','f'],['Kadri','f']],l:['Tamm','Ozols','Kazlauskas','Petrauskas','Rebane','Kalnins']},
-gre:{f:[['Nikos','m'],['Giorgos','m'],['Dimitris','m'],['Kostas','m'],['Andreas','m'],['Eleni','f'],['Sofia','f'],['Katerina','f'],['Despina','f'],['Maria','f']],l:['Papadopoulos','Konstantinou','Georgiou','Nikolaidis','Stavrou','Antoniou']},
-zh:{rev:1,f:[['Wei','m'],['Jun','m'],['Hao','m'],['Long','m'],['Feng','m'],['Gang','m'],['Mei','f'],['Lin','f'],['Xiu','f'],['Yan','f'],['Hua','f'],['Ting','f']],l:['Chen','Wang','Li','Zhang','Liu','Huang','Zhao','Wu']},
-ja:{rev:1,f:[['Hiroshi','m'],['Kenji','m'],['Takeshi','m'],['Daichi','m'],['Satoshi','m'],['Ryo','m'],['Sakura','f'],['Aiko','f'],['Hana','f'],['Yui','f'],['Emi','f']],l:['Tanaka','Suzuki','Sato','Takahashi','Watanabe','Yamamoto','Nakamura','Kobayashi']},
-ko:{rev:1,f:[['Min-jun','m'],['Ji-hoon','m'],['Seok','m'],['Hyun','m'],['Dae','m'],['Jae-sung','m'],['Ji-yeon','f'],['Soo-min','f'],['Hana','f'],['Eun-ji','f'],['Mi-rae','f']],l:['Kim','Park','Lee','Choi','Jung','Kang','Cho','Yoon']},
-mn:{f:[['Bat-Erdene','m'],['Temur','m'],['Ganbold','m'],['Ochir','m'],['Enkh','m'],['Sarnai','f'],['Oyun','f'],['Naran','f'],['Khulan','f'],['Altai','f']],l:['Bold','Dorj','Ganbaatar','Tseren','Erdene']},
-ind:{f:[['Arjun','m'],['Vikram','m'],['Rohan','m'],['Aditya','m'],['Raj','m'],['Nikhil','m'],['Priya','f'],['Ananya','f'],['Lakshmi','f'],['Deepa','f'],['Kavita','f']],l:['Sharma','Patel','Singh','Mehta','Rao','Gupta','Iyer','Chatterjee']},
-lk:{f:[['Nuwan','m'],['Chaminda','m'],['Ruwan','m'],['Sanath','m'],['Nadeesha','f'],['Kumari','f'],['Sanduni','f'],['Hashini','f']],l:['Perera','Fernando','Silva','Jayawardena','Wickramasinghe','Gunaratne']},
-pkaf:{f:[['Imran','m'],['Hamza','m'],['Zafar','m'],['Wahid','m'],['Babar','m'],['Ayesha','f'],['Maryam','f'],['Zara','f'],['Farzana','f'],['Gul','f']],l:['Khan','Ahmadzai','Siddiqui','Rauf','Durrani','Baloch','Afridi','Iqbal']},
-bd:{f:[['Arif','m'],['Tanvir','m'],['Sabbir','m'],['Mahmud','m'],['Rafiq','m'],['Farhana','f'],['Nusrat','f'],['Sharmin','f'],['Rima','f']],l:['Rahman','Chowdhury','Hossain','Islam','Ahmed','Bhuiyan']},
-idn:{f:[['Budi','m'],['Rizal','m'],['Amir','m'],['Hafiz','m'],['Agus','m'],['Dani','m'],['Siti','f'],['Dewi','f'],['Nur','f'],['Aisyah','f'],['Intan','f']],l:['Wijaya','Hidayat','Iskandar','Razak','Prasetyo','Abdullah','Nasution']},
-th:{f:[['Somchai','m'],['Anan','m'],['Krit','m'],['Chai','m'],['Nattapong','m'],['Malee','f'],['Siri','f'],['Waranya','f'],['Pim','f']],l:['Chaiyaporn','Wattana','Suwan','Thongchai','Phanich','Rattana']},
-vi:{rev:1,f:[['Minh','m'],['Duc','m'],['Hung','m'],['Tuan','m'],['Khoa','m'],['Linh','f'],['Mai','f'],['Hoa','f'],['Thu','f'],['Ngoc','f']],l:['Nguyen','Tran','Le','Pham','Hoang','Vu','Do','Bui']},
-ph:{f:[['Jose','m'],['Miguel','m'],['Ramon','m'],['Enrique','m'],['Paolo','m'],['Maria','f'],['Luz','f'],['Corazon','f'],['Angel','f'],['Bea','f']],l:['Santos','Reyes','Cruz','Garcia','Mendoza','Torres','Ramos']},
-sea:{f:[['Sokha','m'],['Bounmy','m'],['Aung','m'],['Kyaw','m'],['Rith','m'],['Srey','f'],['Mani','f'],['Thida','f'],['Nanda','f'],['Chantou','f']],l:['Vong','Sisouk','Win','Hlaing','Chan','Keo','Thao']},
-en:{f:[['James','m'],['Oliver','m'],['Henry','m'],['Jack','m'],['William','m'],['Liam','m'],['Emma','f'],['Charlotte','f'],['Amelia','f'],['Grace','f'],['Sophie','f']],l:['Whitfield','Harrington','Bennett','Clarke','Sullivan','Morgan','Hayes','Palmer']},
-fr:{f:[['Julien','m'],['Antoine','m'],['Hugo','m'],['Louis','m'],['Mathis','m'],['Camille','f'],['Chloe','f'],['Lea','f'],['Manon','f'],['Elise','f']],l:['Dubois','Moreau','Laurent','Fontaine','Roche','Lambert','Girard','Perrin']},
-de:{f:[['Lukas','m'],['Jonas','m'],['Felix','m'],['Maximilian','m'],['Niklas','m'],['Lena','f'],['Hannah','f'],['Marie','f'],['Anna','f'],['Johanna','f']],l:['Muller','Schneider','Fischer','Weber','Wagner','Braun','Hoffmann','Richter']},
-nl:{f:[['Daan','m'],['Bram','m'],['Lars','m'],['Thijs','m'],['Wout','m'],['Fleur','f'],['Anouk','f'],['Lotte','f'],['Saar','f'],['Emma','f']],l:['de Vries','van den Berg','Jansen','Bakker','Vermeulen','Peeters','Smit']},
-sca:{f:[['Erik','m'],['Lars','m'],['Sven','m'],['Mikkel','m'],['Joonas','m'],['Astrid','f'],['Ingrid','f'],['Freja','f'],['Sanna','f'],['Elin','f']],l:['Johansson','Bergstrom','Hansen','Nilsen','Virtanen','Lund','Sorensen','Thorsson']},
-it:{f:[['Marco','m'],['Luca','m'],['Alessandro','m'],['Matteo','m'],['Giovanni','m'],['Giulia','f'],['Aurora','f'],['Chiara','f'],['Elena','f'],['Francesca','f']],l:['Rossi','Bianchi','Moretti','Conti','Rizzo','Marino','Gallo','Ferrara']},
-es:{f:[['Alejandro','m'],['Diego','m'],['Javier','m'],['Pablo','m'],['Sergio','m'],['Lucia','f'],['Carmen','f'],['Marta','f'],['Alba','f'],['Elena','f']],l:['Garcia','Fernandez','Lopez','Ruiz','Navarro','Ortega','Delgado','Vargas']},
-pt:{f:[['Joao','m'],['Tiago','m'],['Rafael','m'],['Diogo','m'],['Andre','m'],['Ines','f'],['Beatriz','f'],['Mariana','f'],['Catarina','f'],['Ana','f']],l:['Silva','Ferreira','Oliveira','Costa','Pereira','Rodrigues','Almeida']},
-br:{f:[['Lucas','m'],['Gabriel','m'],['Mateus','m'],['Rafael','m'],['Bruno','m'],['Juliana','f'],['Larissa','f'],['Camila','f'],['Fernanda','f'],['Beatriz','f']],l:['Souza','Ribeiro','Cardoso','Nogueira','Barros','Teixeira','Moraes']},
-lat:{f:[['Diego','m'],['Mateo','m'],['Santiago','m'],['Emiliano','m'],['Joaquin','m'],['Valentina','f'],['Isabella','f'],['Ximena','f'],['Renata','f'],['Sofia','f']],l:['Herrera','Morales','Castillo','Vega','Fuentes','Rojas','Medina','Salazar']},
-waf:{f:[['Kwame','m'],['Adebayo','m'],['Mamadou','m'],['Kofi','m'],['Chidi','m'],['Ibrahim','m'],['Amina','f'],['Fatou','f'],['Ngozi','f'],['Abena','f'],['Zainab','f']],l:['Okafor','Mensah','Diallo','Traore','Adeyemi','Kamara','Ndiaye','Boateng']},
-eth:{f:[['Tesfaye','m'],['Haile','m'],['Dawit','m'],['Samuel','m'],['Yonas','m'],['Selam','f'],['Hiwot','f'],['Meron','f'],['Frehiwot','f'],['Tirhas','f']],l:['Bekele','Tadesse','Gebre','Wolde','Alemu','Kebede','Desta']},
-eaf:{f:[['Jomo','m'],['Kiprop','m'],['Emmanuel','m'],['David','m'],['Brian','m'],['Njeri','f'],['Aisha','f'],['Neema','f'],['Zawadi','f'],['Faith','f']],l:['Mwangi','Ochieng','Kiptoo','Njoroge','Waweru','Barasa','Odhiambo']},
-caf:{f:[['Patrice','m'],['Junior','m'],['Ghislain','m'],['Armel','m'],['Rodrigue','m'],['Divine','f'],['Nadine','f'],['Prisca','f'],['Laure','f'],['Gracia','f']],l:['Ilunga','Kambale','Mbuyi','Ngalula','Okondjo','Bope','Mabiala']},
-saf:{f:[['Thabo','m'],['Sipho','m'],['Kagiso','m'],['Farai','m'],['Tendai','m'],['Thandiwe','f'],['Naledi','f'],['Rudo','f'],['Chipo','f'],['Lerato','f']],l:['Dube','Nkosi','Moyo','Banda','Phiri','Chirwa','Khumalo','Tembo']},
-mdg:{f:[['Rado','m'],['Toky','m'],['Hery','m'],['Njaka','m'],['Voahangy','f'],['Miora','f'],['Hasina','f'],['Fanja','f']],l:['Rakotomalala','Razafy','Andriam','Rabe','Randria']},
-pac:{f:[['Kele','m'],['Ratu','m'],['Sione','m'],['Alipate','m'],['Manu','m'],['Litia','f'],['Salote','f'],['Ana','f'],['Mere','f'],['Kesa','f']],l:['Vakauta','Tuilagi','Narube','Waqa','Kama','Faletau','Iro']}};
-const REG={};[['arab','DZA BHR COM DJI EGY IRQ JOR KWT LBN LBY MRT MAR OMN PSE QAT SAU SOM SDN SYR TUN ARE YEM'],['ir','IRN'],['tr','TUR'],['il','ISR'],['ru','RUS BLR'],['uk','UKR'],['cas','KAZ UZB TKM KGZ TJK'],['cauc','GEO ARM AZE'],['eeu','POL CZE SVK HUN ROU BGR SRB HRV BIH MNE MKD ALB MDA'],['balt','EST LVA LTU'],['gre','GRC CYP'],['zh','CHN TWN HKG MAC SGP'],['ja','JPN'],['ko','KOR PRK'],['mn','MNG'],['ind','IND NPL BTN MDV'],['lk','LKA'],['pkaf','PAK AFG'],['bd','BGD'],['idn','IDN MYS BRN'],['th','THA'],['vi','VNM'],['ph','PHL'],['sea','KHM LAO MMR TLS'],['en','GBR IRL USA CAN AUS NZL JEY GGY IMN'],['fr','FRA MCO'],['de','DEU AUT LIE'],['nl','NLD BEL LUX'],['sca','SWE NOR DNK FIN ISL FRO GRL'],['it','ITA SMR VAT'],['es','ESP AND GIB'],['pt','PRT'],['br','BRA'],['lat','MEX ARG CHL COL PER VEN ECU BOL PRY URY CRI PAN CUB DOM GTM HND SLV NIC HTI GUY SUR BLZ PRI JAM TTO BHS BRB GRD ATG DMA KNA LCA VCT'],['waf','NGA GHA SEN CIV MLI BFA NER TGO BEN GIN SLE LBR GMB CMR TCD GNB CPV STP'],['eth','ETH ERI'],['eaf','KEN TZA UGA RWA BDI SSD'],['caf','COD COG CAF GAB GNQ'],['saf','ZAF ZWE ZMB NAM BWA MOZ AGO MWI LSO SWZ'],['mdg','MDG'],['pac','PNG FJI SLB VUT WSM TON KIR PLW FSM MHL NRU TUV']].forEach(function(x){x[1].split(' ').forEach(function(i){REG[i]=x[0]})});
-
+const FIRST=['Aren','Belor','Cadan','Dura','Edric','Farid','Galen','Hasan','Ilar','Joren','Kavi','Lucan','Marek','Nadir','Orin','Pavel','Qasim','Ruvan','Soren','Tarek','Ulric','Vasil','Wen','Xander','Yoran','Zahir','Amara','Britta','Calla','Dalia','Elin','Farah','Greta','Hana','Isra','Jana','Kira','Lena','Mira','Nora'];
+const LAST=['Valdis','Marrow','Ostrand','Kessel','Darrow','Halvane','Brecken','Ismar','Tolven','Corvane','Medrin','Sarkov','Lunden','Averin','Pellor','Draven','Quill','Rosmer','Telmar','Wexler'];
 const TITLE=['President','Prime Minister','Chancellor','Premier','Sovereign'];
 const PERS=[
  {k:'hawk',n:'Hawk',d:'Respects strength. Tests the weak.',up:'army',ch:'Your army is small. We may test your border.',fr:'A strong neighbour is a fair neighbour. Our armies could train together.'},
@@ -3751,8 +3708,8 @@ const PERS=[
  {k:'fox',n:'Fox',d:'Plays both sides. Hard to read.',up:'any',ch:'Friends can change. Be careful whom you trust.',fr:'We would like to keep you close. For now.'}];
 function H(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822507);h^=h>>>13;h=Math.imul(h,3266489909);h^=h>>>16;return h>>>0}
 function leader(iso){
-  const h=H('L26'+iso),p=PERS[h%PERS.length],r=NAM[REG[iso]||'intl'],f=r.f[(h>>>3)%r.f.length],l=r.l[(h>>>7)%r.l.length];
-  return {iso:iso,g:f[1],name:r.rev?l+' '+f[0]:f[0]+' '+l,title:TITLE[((h>>>11)%TITLE.length)],p:p,h:h};
+  const h=H('L26'+iso),p=PERS[h%PERS.length],f=FIRST[((h>>>3)%FIRST.length)],l=LAST[((h>>>7)%LAST.length)];
+  return {iso:iso,name:f+' '+l,title:TITLE[((h>>>11)%TITLE.length)],p:p,h:h};
 }
 /* a drawn bust: skin, hair and suit colours come from the hash. No real face. */
 function face(L,sz){
@@ -3796,7 +3753,7 @@ function openLeader26(iso){
     const msg=m.r<40?L.p.ch:(m.r>=55?L.p.fr:'We are watching. Nothing more to say for now.');
     const h='<div class="bn">'+flag(iso,22,15)+'<span>'+L.title+' '+L.name+'</span></div>'
      +'<div class="mbody" style="display:flex;gap:10px;align-items:flex-start;padding:8px">'
-     +'<div style="flex:none;width:96px;height:96px;border:2px solid #b8912f;border-radius:6px;overflow:hidden">'+(window.portrait60?'<img src="assets/prem/leader'+portrait60(iso).n+'.webp" alt="" style="width:100%;height:100%;object-fit:cover">':face(L,96))+'</div>'
+     +'<div style="flex:none;width:96px;height:96px;border:2px solid #b8912f;border-radius:6px;overflow:hidden">'+face(L,96)+'</div>'
      +'<div style="flex:1;font-size:12px;line-height:1.35">'
      +'<div><b>'+c.name+'</b> &middot; '+L.p.n+'</div><div>'+L.p.d+'</div><div>'+likes+'</div>'
      +'<div style="margin:5px 0"><b>Attitude:</b> <span style="color:'+m.c+';font-weight:700">'+m.t+' ('+m.r+')</span></div>'
@@ -3854,7 +3811,7 @@ if(location.hash==='#lead26'){setTimeout(function(){
    Calm: inbox messages only, no popups. If the deadline passes with relations still bad, relations fall. */
 (function(){
 function left27(){try{if(S.scene9){const l=Math.max(0,CFG10.expireDays-(S.day-S.scene9.d0));const c=(typeof card10==='function')?card10(S.scene9):null;return{k:'dec',l:l,t:(c?c.title:'Decision')+': '+l+' day'+(l===1?'':'s')+' left'}}}catch(e){}return null}
-function ten27(){const t=S.t27;if(!t||t.done)return null;const l=Math.max(0,t.d0+t.dl-S.day);return{k:'ten',l:l,iso:t.iso,t:CD[t.iso].name+': '+(t.st>=2?'final warning, ':'warning, ')+l+' days'}}
+function ten27(){const t=S.t27;if(!t||t.done)return null;const l=Math.max(0,t.d0+t.dl-S.day);return{k:'ten',l:l,iso:t.iso,t:CD[t.iso].name+': '+(t.st>=2?'final warning, ':'warning, ')+l+(l===1?' day':' days')}}
 function chip27(){
   try{
     const w=document.getElementById('mapw');if(!w)return;let e=document.getElementById('ten27');
@@ -3927,7 +3884,7 @@ function showAway27(){
     const a=S.away27,now=snap27();if(!a||!now||S.pick||evOpen())return 0;
     const w=waits27();const dd=now.day-(a.d0!=null?a.d0:now.day);
     let h='<div class="bn"><span>While you were away</span></div><div class="mpad" style="padding:8px 12px"><div class="pt" style="font-size:13px">You were away for <b>'+ago27(now.at-a.at)+'</b>. Your country waited for you, on day '+now.day+'.</div>';
-    if(a.c0!=null)h+='<div class="pt" style="font-size:12px;margin-top:3px">Last session: '+(dd>0?dd+' days played. ':'')+'Treasury '+(a.coins>=a.c0?'up ':'down ')+fmt(Math.abs(Math.round(a.coins-a.c0)))+', population '+(a.pop>=a.p0?'up ':'down ')+fmt(Math.abs(Math.round(a.pop-a.p0)))+'.</div>';
+    if(a.c0!=null)h+='<div class="pt" style="font-size:12px;margin-top:3px">Last session: '+(dd>0?dd+' days played. ':'')+'Treasury '+(a.coins>=a.c0?'up ':'down ')+fmt(Math.abs(Math.round(a.coins-a.c0)))+' '+ic('coin',14)+', population '+(a.pop>=a.p0?'up ':'down ')+fmt(Math.abs(Math.round(a.pop-a.p0)))+' people.</div>';
     h+='<div style="margin-top:6px;font-size:12px;font-weight:700">'+(w.length?'Waiting for you:':'Nothing urgent. All is calm.')+'</div>';
     w.forEach(function(x){h+='<div class="btn gold aw27" style="margin:4px 0;text-align:left;font-size:12px" onclick="closeModal();'+x.go+'">'+x.t+' <span style="opacity:.8">&middot; '+x.s+'</span></div>'});
     h+='</div><div class="mfoot"><div class="btn green" onclick="closeModal()">Continue</div></div>';
@@ -4178,7 +4135,7 @@ openActModal=function(a,c,off){
      +'<div style="margin:0 10px;height:84px;border-radius:8px;overflow:hidden;border:2px solid #b8912f;position:relative">'+actThumb(a.art,'w'+a.k)+'</div>'
      +'<div class="mbody"><div class="mcol" style="flex:1">'+costRows(cost)+(Object.keys(cost).length?'':'<div class="pt">Costs nothing.</div>')+'</div></div>'
      +'<div class="pt mpad" style="font-size:12px">'+(off?'Closing the embassy ends these treaties: '+(lost.length?lost.join(', '):'none yet')+'. Relations with '+c.name+' fall.':'Distance about '+fmt(dk)+' km, so it takes <b>'+dd+' days</b> to build. An embassy raises relations every day and is needed for trade, research contracts, pacts and alliances.')+'</div>'
-     +twoBtn(off?'<div class="btn red two" onclick="runAct(\'embassy\',1,0)">Destroy<span class="sub">'+ic('clock',14)+dd+' d.</span></div>':'<div class="btn gold two" onclick="runAct(\'embassy\',0,1)">Instantly<span class="sub">'+ic('gem',14)+gm+'</span></div>',off?'<div class="btn green two" onclick="closeModal()">Keep it</div>':'<div class="btn green two" onclick="runAct(\'embassy\',0,0)">Start<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
+     +twoBtn(off?'<div class="btn red two" onclick="runAct(\'embassy\',1,0)">Destroy<span class="sub">'+ic('clock',14)+dd+' d.</span></div>':'<div class="btn gold two" onclick="runAct(\'embassy\',0,1)">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div>',off?'<div class="btn green two" onclick="closeModal()">Keep it</div>':'<div class="btn green two" onclick="runAct(\'embassy\',0,0)">Start<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
     fmodal(mdl(h))}catch(e){console.log('emb33',e);return _oa.apply(this,arguments)}};
 const _fi=finish;
 finish=function(it){const was=it&&it.t==='act'&&it.k==='embassy'&&it.off;const r=_fi.apply(this,arguments);
@@ -4509,7 +4466,7 @@ nodeClick=function(r,c){const b=RB,t=RTREE[b],nm=t.rows[r][c],lv=nlv(b,r,c),e=ef
  const nx=[];if(c<4)nx.push(t.rows[r][c+1]);if(c>=1&&r<NR-1)nx.push(t.rows[r+1][c+1]||'');const nxt=nx.filter(Boolean).join(', ')||'nothing, last tier';
  const busy=S.rcur&&(!open2()||S.rcur2);
  const h='<div class="bn"><span>'+nm+'</span></div><div class="mbody"><div class="mic">'+ic(nodeIcon(b,nm),56)+'</div><div class="pt"><b>Tier '+ROM[c]+'. Level '+lv+'/5.</b><br><b>Effect:</b> '+e.txt+'. Now: +'+e.pct*lv+'%.<br><b>Needs:</b> '+pr+'.<br><b>Opens:</b> '+nxt+'.<br><b>Time:</b> '+dur+' days'+(cut()?' ('+Math.round(cut()*100)+'% shorter from '+contracts()+' research contracts)':'. Research contracts with other countries make it shorter')+'.<br>'+(busy?'<span class="red">Labs are busy.</span>':'')+'</div></div>'
-  +(lv>=5?'<div class="mfoot grn">Fully researched</div>':'<div class="mfoot"><div class="btn gold two" onclick="doRes('+r+','+c+',1)">Instantly<span class="sub">'+ic('gem',14)+gm+'</span></div><div class="btn green two" onclick="doRes('+r+','+c+',0)">Research<span class="sub">'+ic('clock',14)+dur+' d.</span></div></div>');
+  +(lv>=5?'<div class="mfoot grn">Fully researched</div>':'<div class="mfoot"><div class="btn gold two" onclick="doRes('+r+','+c+',1)">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div><div class="btn green two" onclick="doRes('+r+','+c+',0)">Research<span class="sub">'+ic('clock',14)+dur+' d.</span></div></div>');
  fmodal(mdl(h,'min(460px,calc(100% - 16px))'))};
 function lines(){const g=document.querySelector('.ngrid');if(!g)return;let sv=g.querySelector('svg.pl22');if(sv)sv.remove();const gr=g.getBoundingClientRect(),w=g.scrollWidth,h=g.scrollHeight;let d='';
  const P=(r,c)=>{const e=g.querySelector('[data-n="'+r+'-'+c+'"]');if(!e)return null;const q=e.getBoundingClientRect();return{l:q.left-gr.left+g.scrollLeft,r:q.right-gr.left+g.scrollLeft,y:q.top-gr.top+g.scrollTop+q.height/2}};
@@ -4904,7 +4861,7 @@ function daysTxt42(d){return d>=360?(Math.round(d/36.5)/10)+' years':d>=60?Math.
  if(o){const d=dur42(RB,r,c);o.left=d;o.total=d;o.cost=cs;S.coins-=cs;updHUD();toast('Research started: '+realDays50(RB,r,c)+' days')}return}
  return _d.apply(this,arguments)}})();
 (function(){const _n=nodeClick;nodeClick=function(r,c){_n.apply(this,arguments);try{const b=RB,nm=RTREE[b].rows[r][c];if(nlocked(b,r,c)||nlv(b,r,c)>=5)return;const d=dur42(b,r,c),R=rate42(),cs=cost42(b,r,c),real=R.r>0?Math.ceil(d/R.r):0;
- const pt=document.querySelector('.mbody .pt');if(!pt)return;let h=pt.innerHTML;h=h.replace(/<b>Time:<\/b>[\s\S]*?(<br>|$)/,'<b>Time:</b> '+(real?daysTxt42(real)+(daysTxt42(real)!==real+' days'?' ('+real+' days)':'')+' at your current speed':'needs a Research Lab')+'.<br><b>Cost:</b> '+fmt(cs)+' coins.<br><b>Speed:</b> '+(R.r?'x'+(Math.round(R.r*100)/100)+' (labs x'+R.lab.toFixed(2)+', scientists x'+R.sci.toFixed(1)+', power x'+R.pw+', funding x'+R.fund.toFixed(1)+')':'0, build a lab')+'.<br>');pt.innerHTML=h;
+ const pt=document.querySelector('.mbody .pt');if(!pt)return;let h=pt.innerHTML;h=h.replace(/<b>Time:<\/b>[\s\S]*?(<br>|$)/,'<b>Time:</b> '+(real?daysTxt42(real)+(daysTxt42(real)!==real+' days'?' ('+real+' days)':'')+' at your current speed':'needs a Research Lab')+'.<br><b>Cost:</b> '+fmt(cs)+' coins.<br><b>Speed:</b> '+(R.r?'x'+(Math.round(R.r*100)/100)+' (labs x'+R.lab.toFixed(2)+', scientists x'+R.sci.toFixed(1)+', power x'+(+R.pw).toFixed(2)+', funding x'+R.fund.toFixed(1)+')':'0, build a lab')+'.<br>');pt.innerHTML=h;
  document.querySelectorAll('.mfoot .btn.green .sub').forEach(e=>{e.innerHTML=ic('clock',14)+(real?daysTxt42(real):'no lab')})}catch(e){console.log('d42',e)}}})();
 (function(){const _t=tickDay;tickDay=function(){const a=S.rcur,b=S.rcur2;S.rcur=null;S.rcur2=null;let e;try{_t.apply(this,arguments)}catch(x){e=x}
  if(S.over||!MY){S.rcur=S.rcur||a;S.rcur2=S.rcur2||b;if(e)throw e;return}
@@ -5400,7 +5357,7 @@ svLoad=async function(){let best=null,lab='';
   if(best)best.__slot50=lab;return best};
 function metaK50(keys){try{return JSON.parse(ls50(keys[1])||'null')}catch(e){return null}}
 function meta50(slot){const keys=keys50(slot);return keys?metaK50(keys):null}
-function when50(m){if(!m)return 'empty';const d=new Date(m.at);return 'Day '+m.day+(m.date?' ('+m.date+')':'')+', saved '+d.toLocaleDateString(undefined,{day:'numeric',month:'short'})+' '+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
+function when50(m){if(!m)return 'empty';const d=new Date(m.at);let dt=m.date;try{dt=dd10(m.day)}catch(e){}return 'Day '+m.day+(dt?' ('+dt+')':'')+', saved '+d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+' '+d.getFullYear()+', '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 window.svSaveSlot=function(n){const m=meta50(n);
   if(m&&m.my!==MY){infoModal('Overwrite slot '+n+'?','<p class="pt">Slot '+n+' holds '+esc50(m.name||m.my)+', day '+m.day+'. Overwrite it with '+esc50(CD[MY].name)+', day '+S.day+'?</p>','man',['Overwrite','svSaveSlot2('+n+')']);return}
   svSaveSlot2(n)};
@@ -5412,7 +5369,7 @@ async function doLoadK50(keys){try{const d=await loadK50(keys);if(!d){toast('Tha
 window.doLoad50=function(n){doLoadK50(mkeys50(n))};
 window.doLoadA50=function(iso){doLoadK50(akeys50(iso))};
 function openLoad50(mode){mode=mode||'load';
-  const row=(title,m,saveN,loadFn)=>{return '<div style="margin:6px 0;padding:6px 8px;border:1px solid #b8912f;border-radius:8px;background:#fff8e0"><b>'+title+'</b><div style="font-size:12px;color:#5a4a30">'+when50(m)+(m?', '+esc50(m.name||m.my)+', treasury '+fmt(m.coins)+' '+ic('coin',14):'')+'</div>'+(saveN?'<div class="btn green" style="margin-top:4px" onclick="svSaveSlot('+saveN+')">Save here</div>':'')+(m&&loadFn?'<div class="btn" style="margin-top:4px" onclick="'+loadFn+'">Load this</div>':'')+'</div>'};
+  const row=(title,m,saveN,loadFn)=>{return '<div style="margin:6px 0;padding:6px 8px;border:1px solid #b8912f;border-radius:8px;background:#fff8e0"><b>'+title+'</b><div style="font-size:12px;color:#5a4a30">'+when50(m)+(m?', '+esc50(m.name||m.my)+', treasury '+fmt(m.coins)+' '+ic('coin',14):'')+'</div>'+(saveN?'<div class="btn green" style="margin-top:4px" onclick="svSaveSlot('+saveN+')">Save here</div>':'')+(m&&loadFn?'<div class="btn green" style="margin-top:4px" onclick="'+loadFn+'">Load this</div>':'')+'</div>'};
   let h='<div id="sv50">';
   for(const n of [1,2,3])h+=row('Slot '+n,meta50(n),mode==='save'?n:0,'doLoad50('+n+')');
   let autos=[];for(const keys of autoKeysAll50()){const m=metaK50(keys);if(m)autos.push(m)}
@@ -5430,14 +5387,22 @@ setInterval(()=>{try{if(ISTEST&&!/svt/.test(location.hash))return;if(!S||S.pick|
   try{if(d&&d.S&&CD[d.my]&&!d.S.savedBy50){const keep=MY;MY=d.my;const fresh=newState();MY=keep;
     const fill=(a,b,dep)=>{for(const k in b){if(a[k]===undefined){a[k]=JSON.parse(JSON.stringify(b[k]))}else if(dep<2&&a[k]&&b[k]&&typeof a[k]==='object'&&typeof b[k]==='object'&&!Array.isArray(a[k])&&!Array.isArray(b[k]))fill(a[k],b[k],dep+1);else if(typeof a[k]==='number'&&!isFinite(a[k])&&typeof b[k]==='number')a[k]=b[k]}};
     fill(d.S,fresh,0)}}catch(e){window.ERRMIG=''+e}
-  const r=_r.apply(this,arguments);try{S.savedBy50=2;updHUD()}catch(e){}return r}})();
-/* auto-pause on dialogs, with resume and speed chip */
+  const r=_r.apply(this,arguments);try{S.savedBy50=2;S.rs50=0;setSpeed(0);updHUD()}catch(e){}return r}})();
+/* auto-pause while any dialog or full panel is open; resume the saved speed when all are closed */
 (function(){
-const _i=infoModal,_c=closeModal;
 function chip(){let e=document.getElementById('pz50');if(!e){e=document.createElement('div');e.id='pz50';e.style.cssText='position:fixed;left:50%;top:44px;transform:translateX(-50%);z-index:9998;background:#10202ccc;color:#f2c14e;border:1px solid #f2c14e;border-radius:12px;padding:3px 10px;font:600 11px system-ui;pointer-events:none;display:none';document.body.appendChild(e)}
- const paused=S&&S.speed===0&&S.day>0;e.textContent=S&&S.rs50?'Paused while open':'';e.style.display=S&&S.rs50?'block':'none'}
-infoModal=function(){const r=_i.apply(this,arguments);try{if(S.speed>0&&!window.__noap){S.rs50=S.speed;setSpeed(0)}chip()}catch(e){}return r};
-closeModal=function(){const r=_c.apply(this,arguments);try{setTimeout(()=>{if(!document.querySelector('.dlg,.mdl')&&S.rs50){const s=S.rs50;S.rs50=0;setSpeed(s)}chip()},60)}catch(e){}return r};
+ const on=S&&S.rs50&&!titleUp();e.textContent=on?'Paused while open':'';e.style.display=on?'block':'none'}
+function titleUp(){try{const vis=e=>{if(!e)return false;const c=getComputedStyle(e),r=e.getBoundingClientRect();return c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>.05&&r.width>200&&r.height>150&&!e.classList.contains('gone')};return vis(document.getElementById('start'))||vis(document.getElementById('menu60'))||vis(document.getElementById('intro60'))}catch(e){return false}}
+function overlayOpen(){try{
+  if(titleUp())return false;
+  if(document.querySelector('.dlg,.mdl'))return true;
+  if(window.F1&&F1.style.display!=='none'&&F1.innerHTML)return true;
+  return false}catch(e){return false}}
+setInterval(()=>{try{
+  if(!S||S.pick||!S.missions||S.over||titleUp()){if(S&&S.rs50&&titleUp()){const s=S.rs50;S.rs50=0;setSpeed(s)}chip();return}
+  if(overlayOpen()){if(S.speed>0&&!S.rs50&&!window.__noap){S.rs50=S.speed;setSpeed(0)}}
+  else if(S.rs50){const s=S.rs50;S.rs50=0;setSpeed(s)}
+  chip()}catch(e){}},250);
 })();
 /* keep scroll position when an open panel is re-rendered by a game tick */
 (function(){
@@ -5458,8 +5423,19 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;try{if(F2&&F2
 })();
 /* a paused game must not tick: some code sets S.speed=0 without stopping the timer */
 setInterval(()=>{try{if(S&&S.speed===0&&window._tm){clearInterval(window._tm);window._tm=null}}catch(e){}},200);
+/* new game: Builder counts only buildings the player adds; the announced first mission is accepted for the player */
+(function(){const _b=beginGame;beginGame=function(){const r=_b.apply(this,arguments);try{
+  S.bstart=Object.values(S.bcnt).reduce((a,c)=>a+c,0);S.a0={al:Object.keys(S.fl).filter(i=>S.fl[i].alliance).length,em:Object.keys(S.fl).filter(i=>S.fl[i].embassy).length};
+  try{const G=S.g29||(S.g29={});RANK29.goals().forEach(g=>{if(g.ok)G[g.k]='start'})}catch(e){}
+  const dlg=document.querySelector('.dlg');const txt=dlg?dlg.textContent:'';
+  const off=MCAT().filter(d=>d.when()).sort((a,b)=>a.tier-b.tier);
+  const d=off.find(x=>txt.indexOf(x.t)>=0)||off[0];
+  if(d&&!(S.mAct||[]).some(x=>x.id===d.id)){S.mAct=S.mAct||[];const m={id:d.id,t:d.t,ic:d.ic,tier:d.tier,k:d.k,a:d.a,n:d.n,rw:mrw(d.tier)};m.base=mbase(m);S.mAct.push(m)}
+ }catch(e){window.ERRFM=''+e}return r}})();
+/* mails that need the player's attention also show a toast, so a timed decision or border warning never passes silently */
+(function(){const _i=inbox10;inbox10=function(m){const r=_i.apply(this,arguments);try{if(m&&(m.ev||/^(Deadline passed|Tension eased|FINAL warning|Warning:|Decision expired)/.test(m.title||'')))toast('New mail: '+m.title)}catch(e){}return r}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130150331';
+window.BUILD50='20261130153637';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -5490,8 +5466,6 @@ window.realLeft50=function(x){try{const R=rate42();return R.r>0?Math.max(0,Math.
 
 
 
-/* watchdog: when no dialog is open, resume the speed we paused and hide the chip, however the dialog was closed */
-setInterval(()=>{try{if(S&&S.rs50&&!document.querySelector('.dlg')){const s=S.rs50;S.rs50=0;setSpeed(s)}const e=document.getElementById('pz50');if(e&&!(S&&S.rs50)&&e.style.display!=='none')e.style.display='none'}catch(x){}},300);
 
 
 
@@ -5602,7 +5576,7 @@ function svTest(){const out={err:[]};window.addEventListener('error',e=>out.err.
   const d=JSON.parse(await svDec(enc));svRestore(d);out.afterRestore={day:S.day,my:MY,pause:S.speed};
   seed(99);run(120);const B=JSON.stringify(svSnap());const mB={day:S.day,coins:Math.round(S.coins),pop:Math.round(S.pop),army:Math.round(armyPower()),appr:Math.round(S.appr)};
   out.same=A===B;out.mA=mA;out.mB=mB;
-  if(A!==B){const a=JSON.parse(A),b=JSON.parse(B);const diffs=[];(function df(x,y,p){if(diffs.length>12)return;if(typeof x!==typeof y||x===null||typeof x!=='object'){if(x!==y)diffs.push(p+': '+JSON.stringify(x).slice(0,40)+' vs '+JSON.stringify(y).slice(0,40));return}for(const k of new Set([...Object.keys(x),...Object.keys(y)]))df(x[k],y[k],p+'.'+k)})(a,b,'');out.diffs=diffs}
+  if(A!==B){const a=JSON.parse(A),b=JSON.parse(B);const diffs=[];(function df(x,y,p){if(diffs.length>12)return;if(typeof x!==typeof y||x===null||typeof x!=='object'){if(x!==y)diffs.push(p+': '+String(JSON.stringify(x)).slice(0,40)+' vs '+String(JSON.stringify(y)).slice(0,40));return}for(const k of new Set([...Object.keys(x),...Object.keys(y)]))df(x[k],y[k],p+'.'+k)})(a,b,'');out.diffs=diffs}
   // UI checks after restore
   NTABS.forEach(t=>{try{openNation(t[0]);closeModal()}catch(e){out.err.push('tab '+t[0]+' '+e.message)}});openQuests();openGov();econModal();closeModal();
  }catch(e){out.err.push(String(e&&e.stack||e).slice(0,300))}
@@ -5677,6 +5651,13 @@ window.addEventListener('load',function(){
    if(w.state==='installed'&&navigator.serviceWorker.controller)ui(w)})});
  }).catch(function(){})})})();
 </script>
+
+
+
+
+
+
+
 
 
 

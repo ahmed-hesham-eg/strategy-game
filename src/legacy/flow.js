@@ -104,7 +104,7 @@ function svTest(){const out={err:[]};window.addEventListener('error',e=>out.err.
   const d=JSON.parse(await svDec(enc));svRestore(d);out.afterRestore={day:S.day,my:MY,pause:S.speed};
   seed(99);run(120);const B=JSON.stringify(svSnap());const mB={day:S.day,coins:Math.round(S.coins),pop:Math.round(S.pop),army:Math.round(armyPower()),appr:Math.round(S.appr)};
   out.same=A===B;out.mA=mA;out.mB=mB;
-  if(A!==B){const a=JSON.parse(A),b=JSON.parse(B);const diffs=[];(function df(x,y,p){if(diffs.length>12)return;if(typeof x!==typeof y||x===null||typeof x!=='object'){if(x!==y)diffs.push(p+': '+JSON.stringify(x).slice(0,40)+' vs '+JSON.stringify(y).slice(0,40));return}for(const k of new Set([...Object.keys(x),...Object.keys(y)]))df(x[k],y[k],p+'.'+k)})(a,b,'');out.diffs=diffs}
+  if(A!==B){const a=JSON.parse(A),b=JSON.parse(B);const diffs=[];(function df(x,y,p){if(diffs.length>12)return;if(typeof x!==typeof y||x===null||typeof x!=='object'){if(x!==y)diffs.push(p+': '+String(JSON.stringify(x)).slice(0,40)+' vs '+String(JSON.stringify(y)).slice(0,40));return}for(const k of new Set([...Object.keys(x),...Object.keys(y)]))df(x[k],y[k],p+'.'+k)})(a,b,'');out.diffs=diffs}
   // UI checks after restore
   NTABS.forEach(t=>{try{openNation(t[0]);closeModal()}catch(e){out.err.push('tab '+t[0]+' '+e.message)}});openQuests();openGov();econModal();closeModal();
  }catch(e){out.err.push(String(e&&e.stack||e).slice(0,300))}
