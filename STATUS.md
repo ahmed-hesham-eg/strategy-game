@@ -147,3 +147,6 @@ Plain-English pass: 12 long lines shortened, no jargon words left in the game te
 
 ## 10:30 final-3-2
 3.2 population screen and loss
+
+## 10:32 final-3-3
+3.3 embassy rule
