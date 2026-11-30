@@ -11,7 +11,7 @@ function applyReduce(){document.documentElement.classList.toggle('reduce60',redu
 window.setReduce60=function(on){try{localStorage.setItem('ws_reduce60',on?'1':'0')}catch(e){}try{if(window.PREF22){PREF22.reduce=!!on;localStorage.setItem('ws_pref',JSON.stringify(PREF22))}}catch(e){}applyReduce()};
 window.reduced60=reduced;applyReduce();
 /* ---------- helpers ---------- */
-function T(s){try{const d=window.AR22&&AR22.D;if(d&&PREF22&&PREF22.lang==='ar'&&d[s])return d[s]}catch(e){}return s}
+const T=window.T60;
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 function preload(list){list.forEach(u=>{const i=new Image();i.src=u})}
 /* ================= MAIN MENU ================= */
@@ -19,28 +19,30 @@ const start=$('#start');
 if(!start||typeof ISTEST!=='undefined'&&ISTEST&&!/prem60/.test(location.hash))return;
 const menu=el('div','',
  '<div class="bg" style="background-image:url('+A+'menu_bg.webp);--drift:'+C.menuDriftSec+'s;--ds:'+C.menuDriftScale+'"></div><div class="shade"></div>'+
- '<div class="col"><div class="logo"><div class="l1">The Grand Game of Nations</div><div class="l2">'+D.title+'</div><div class="orn"></div><div class="tag">'+D.tag+'</div></div>'+
- '<div class="btns"><div class="pb60 off" id="pbCont"></div><div class="pb60" id="pbNew">New Game</div><div class="pb60 dk" id="pbSet">Settings</div></div>'+
- '<div class="nameBox"><label for="nm60">Your name</label><input id="nm60" maxlength="20" placeholder="Commander" autocomplete="off"><div class="pb60" id="pbGo">Begin</div><div class="pb60 dk" id="pbBack">Back</div></div></div>'+
+ '<div class="col"><div class="logo"><div class="l1" data-t="The Grand Game of Nations">The Grand Game of Nations</div><div class="l2" data-t="WORLD STRATEGY">'+D.title+'</div><div class="orn"></div><div class="tag" data-t="Lead a nation. Write its history.">'+D.tag+'</div></div>'+
+ '<div class="btns"><div class="pb60 off" id="pbCont"></div><div class="pb60" id="pbNew" data-t="New Game">New Game</div><div class="pb60 dk" id="pbSet" data-t="Settings">Settings</div></div>'+
+ '<div class="nameBox"><label for="nm60" data-t="Your name">Your name</label><input id="nm60" maxlength="20" placeholder="Commander" autocomplete="off"><div class="pb60" id="pbGo" data-t="Begin">Begin</div><div class="pb60 dk" id="pbBack" data-t="Back">Back</div></div></div>'+
  '<div class="ver" id="ver60"></div>');
 menu.id='menu60';start.appendChild(menu);
+function lang60(){menu.querySelectorAll('[data-t]').forEach(e=>{e.textContent=T(e.dataset.t)});menu.classList.toggle('rtl60',ar60());const i=menu.querySelector('#nm60');if(i)i.placeholder=T('Commander');const v=$('#ver60');if(v&&v.dataset.b)v.textContent=T('Build')+' '+v.dataset.b;const c=$('#pbCont');if(c&&c.dataset.n)c.innerHTML=T('Continue')+'<small>'+c.dataset.n+'</small>'}
+window.lang60=lang60;setTimeout(lang60,900);
 preload([A+'intro1.webp']);
 try{const m=/VERSION="?(\d+)/.exec('');$('#ver60').textContent='v'+(window.GAME_VER||'')}catch(e){}
-fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/VERSION="(\d+)"/.exec(t);if(m)$('#ver60').textContent='Build '+m[1]}).catch(()=>{});
+fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=/VERSION="(\d+)"/.exec(t);if(m){$('#ver60').dataset.b=m[1];$('#ver60').textContent=T('Build')+' '+m[1]}}).catch(()=>{});
 function fs(){try{startGame&&0}catch(e){}const de=document.documentElement;try{const rq=de.requestFullscreen||de.webkitRequestFullscreen;if(rq){const p=rq.call(de,{navigationUI:'hide'});if(p&&p.then)p.then(lockLand,lockLand);else lockLand()}else lockLand()}catch(e){try{lockLand()}catch(_){}}}
 $('#pbNew').addEventListener('click',()=>{fs();menu.classList.add('nm');setTimeout(()=>{const i=$('#nm60');try{i.value=localStorage.getItem('ws_name')||''}catch(e){}i.focus()},60)});
 $('#pbBack').addEventListener('click',()=>menu.classList.remove('nm'));
 function go(){const v=($('#nm60').value||'').trim().slice(0,20)||'Commander';$('#nm').value=v;menu.classList.remove('nm');intro(()=>{nameDone()})}
 $('#pbGo').addEventListener('click',go);$('#nm60').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
 $('#pbSet').addEventListener('click',()=>{start.classList.add('mod');try{openSet22()}catch(e){}watchModal()});
-function watchModal(){const f=document.getElementById('f2');if(!f)return;const t=setInterval(()=>{if(!f.querySelector('.dlg')){start.classList.remove('mod');clearInterval(t)}},250)}
+function watchModal(){const f=document.getElementById('f2');if(!f)return;const t=setInterval(()=>{if(!f.querySelector('.dlg')){start.classList.remove('mod');lang60();clearInterval(t)}},250)}
 /* continue button appears when a save exists */
-(function(){let n=0;const t=setInterval(()=>{n++;try{if(typeof SV!=="undefined"&&SV.pending){const d=SV.pending,b=$('#pbCont');b.innerHTML='Continue<small>'+CD[d.my].name+', day '+d.S.day+'</small>';b.classList.remove('off');b.onclick=()=>{loadFx(()=>svContinue(),true)};clearInterval(t)}}catch(e){}if(n>40)clearInterval(t)},150)})();
+(function(){let n=0;const t=setInterval(()=>{n++;try{if(typeof SV!=="undefined"&&SV.pending){const d=SV.pending,b=$('#pbCont');b.dataset.n=CD[d.my].name+', '+T('Day').toLowerCase()+' '+d.S.day;b.innerHTML=T('Continue')+'<small>'+b.dataset.n+'</small>';b.classList.remove('off');b.onclick=()=>{loadFx(()=>svContinue(),true)};clearInterval(t)}}catch(e){}if(n>40)clearInterval(t)},150)})();
 /* ================= INTRO ================= */
 function intro(done){
   const root=el('div','');root.id='intro60';root.style.setProperty('--fade',C.introFadeSec+'s');root.style.setProperty('--kb',(C.introSceneSec+C.introFadeSec)+'s');root.style.setProperty('--ks',C.introKenBurns);
   const sc=D.intro.map(x=>{const d=el('div','sc');d.style.backgroundImage='url('+A+x[0]+'.webp)';root.appendChild(d);return d});
-  const tx=el('div','tx');root.appendChild(tx);const bar=el('div','bar');root.appendChild(bar);const sk=el('div','sk','Skip');root.appendChild(sk);
+  const tx=el('div','tx');root.appendChild(tx);const bar=el('div','bar');root.appendChild(bar);const sk=el('div','sk',T('Skip'));root.appendChild(sk);
   start.appendChild(root);preload(D.intro.map(x=>A+x[0]+'.webp'));
   const total=D.intro.length*C.introSceneSec*1000;let i=-1,tm=0,fin=false,t0=0;
   function end(){if(fin)return;fin=true;clearTimeout(tm);root.classList.remove('on');setTimeout(()=>{root.remove()},500);done()}
@@ -55,8 +57,8 @@ function intro(done){
 }
 /* ================= LOADING ================= */
 function loadFx(fn,keepStart){
-  let L=$('#load60');if(!L){L=el('div','','<div class="im"></div><div class="bx"><div class="ld">Loading</div><div class="tp"></div><div class="pg"><i></i></div></div>');L.id='load60';document.body.appendChild(L)}
-  const img=D.loadImgs[Math.floor(Math.random()*D.loadImgs.length)];L.querySelector('.im').style.backgroundImage='url('+A+img+'.webp)';
+  let L=$('#load60');if(!L){L=el('div','','<div class="im"></div><div class="bx"><div class="ld">'+T('Loading')+'</div><div class="tp"></div><div class="pg"><i></i></div></div>');L.id='load60';document.body.appendChild(L)}
+  L.querySelector('.ld').textContent=T('Loading');const img=D.loadImgs[Math.floor(Math.random()*D.loadImgs.length)];L.querySelector('.im').style.backgroundImage='url('+A+img+'.webp)';
   const tp=L.querySelector('.tp'),bar=L.querySelector('.pg i');let ti=Math.floor(Math.random()*D.tips.length);
   const show=()=>{tp.style.opacity=0;setTimeout(()=>{tp.textContent=T(D.tips[ti%D.tips.length]);tp.style.opacity=1;ti++},300)};show();
   const tt=setInterval(show,C.loadTipMs);bar.style.width='4%';L.classList.add('on');
@@ -94,15 +96,18 @@ function resWords(c){const R=C.res,st=(window.STOCK22||{})[c.iso]||{},pop=c.pop/
   if(st.woodP!=null){const pc=st.woodP/Math.max(1,c.pop);if(pc>=R.woodRichT)rich.push('wood');else if(pc<R.woodShortT&&c.pop>5e6)short.push('wood')}
   ['iron','rare','uranium','gold'].forEach(k=>{if(dep.includes(k)&&rich.length<4)rich.push({iron:'iron',rare:'rare earths',uranium:'uranium',gold:'gold'}[k])});
   return{rich:rich.slice(0,3),short:short.slice(0,2)}}
-function plain(c){const w=resWords(c);const j=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0];
-  if(w.rich.length&&w.short.length)return'Rich in '+j(w.rich)+', short of '+j(w.short)+'.';
-  if(w.rich.length)return'Rich in '+j(w.rich)+'.';if(w.short.length)return'Short of '+j(w.short)+'.';return'Balanced resources, no big strengths.'}
+function arName(i){try{if(ar60()&&AR22&&AR22.I3&&AR22.I3[i]){const r=new Intl.DisplayNames(['ar'],{type:'region'}).of(AR22.I3[i]);if(r&&r!==AR22.I3[i])return r}}catch(e){}return CD[i].name}
+function nl(L){return (L||[]).map(x=>x.iso?arName(x.iso):x.name).join(ar60()?'، ':', ')}
+function plain(c){const w=resWords(c);const AND=' '+T('and')+' ';const nm=x=>T(x);const j=a=>a.length>1?a.slice(0,-1).map(nm).join(ar60()?'، ':', ')+AND+nm(a[a.length-1]):nm(a[0]);
+  const sep=ar60()?'، ':', ',end='.';
+  if(w.rich.length&&w.short.length)return T('Rich in')+' '+j(w.rich)+sep+T('Short of').toLowerCase()+' '+j(w.short)+end;
+  if(w.rich.length)return T('Rich in')+' '+j(w.rich)+end;if(w.short.length)return T('Short of')+' '+j(w.short)+end;return T('Balanced resources, no big strengths.')}
 function difficulty(c,t){lists();const F=C.diff,w=resWords(c);let s=F.base;
   s+=Math.min(F.hostileMax,t.rivals.length)*F.rival+Math.min(5,t.allies.length)*F.ally;
   s+=pct(ARM,c.army)*F.armyPct+pct(POP,c.pop)*F.econPct;
   if(w.short.includes('food'))s+=F.foodShort;if(w.short.includes('oil'))s+=F.oilShort;
   const lv=s<F.easy?0:s<F.normal?1:s<F.hard?2:3;return{score:s,lv}}
-function resLine(c){const d=(c.dep||[]).filter(x=>x!=='gold').map(x=>(RNAME[x]||x));return d.length?d.slice(0,4).join(', '):'No major deposits'}
+function resLine(c){const d=(c.dep||[]).filter(x=>x!=='gold').map(x=>T(RNAME[x]||x));return d.length?d.slice(0,4).join(ar60()?'، ':', '):T('No major deposits')}
 function portrait(iso){const L=LEAD26.leader(iso);return{L,n:(L.h%8)+1}}
 function dossier(i){const c=CD[i];if(!c)return;lists();const p=profile(i),t=p.t,df=difficulty(c,t),{L,n}=portrait(i);
   const econ=word(C.econ,c.pop),arm=word(C.army,pct(RAT,c.army/Math.max(1,c.pop)));
@@ -110,10 +115,10 @@ function dossier(i){const c=CD[i];if(!c)return;lists();const p=profile(i),t=p.t,
   dos.innerHTML='<div class="pn"><div class="hd"><div class="fl">'+flag(i,44,29)+'</div><div><b>'+c.name+'</b><span>'+p.title+'</span></div></div>'+
    '<div class="sc"><div class="ld"><div class="pt" style="background-image:url('+A+'leader'+n+'.webp)"></div><div class="lt"><b>'+L.name+'</b>'+L.title+'<br><span style="color:#7a5a1a">'+L.p.n+': '+L.p.d+'</span></div></div>'+
    '<div class="tagl">'+plain(c)+'</div>'+
-   '<div class="ds"><i>Economy</i><span>'+econ+', '+fmt(c.pop)+' people, '+fc(c.coins)+' coins</span><i>Army</i><span>'+arm+', '+fmt(c.army)+' soldiers</span><i>Resources</i><span>'+resLine(c)+'</span></div>'+
-   '<div class="df d'+df.lv+'"><b>Difficulty: '+D.diffName[df.lv]+'</b><span class="st">'+stars+'</span></div><div style="font-size:11px;opacity:.85">'+D.diffNote[df.lv]+'</div>'+
-   '<div class="rl"><b>Allies:</b> '+relNames(t.allies.slice(0,3))+'. <b>Rivals:</b> '+relNames(t.rivals.slice(0,3))+'.</div></div>'+
-   '<div class="go"><div class="pb60" id="pbStart">Start as '+c.name+'</div></div></div>';
+   '<div class="ds"><i>'+T('Economy')+'</i><span>'+T(econ)+(ar60()?'، ':', ')+fmt(c.pop)+' '+T('people')+(ar60()?'، ':', ')+fc(c.coins)+' '+T('coins')+'</span><i>'+T('Army')+'</i><span>'+T(arm)+(ar60()?'، ':', ')+fmt(c.army)+' '+T('soldiers')+'</span><i>'+T('Resources')+'</i><span>'+resLine(c)+'</span></div>'+
+   '<div class="df d'+df.lv+'"><b>'+T('Difficulty')+': '+T(D.diffName[df.lv])+'</b><span class="st">'+stars+'</span></div><div style="font-size:11px;opacity:.85">'+T(D.diffNote[df.lv])+'</div>'+
+   '<div class="rl"><b>'+T('Allies')+':</b> '+(nl(t.allies.slice(0,3))||T('none'))+'. <b>'+T('Rivals')+':</b> '+(nl(t.rivals.slice(0,3))||T('none'))+'.</div></div>'+
+   '<div class="go"><div class="pb60" id="pbStart">'+(ar60()?'ابدأ بدور ':'Start as ')+arName(i)+'</div></div></div>';
   dos.classList.add('on');$('#app').classList.add('pick60');
   const b=dos.querySelector('#pbStart');if(b)b.addEventListener('click',()=>loadFx(()=>{dos.classList.remove('on');$('#app').classList.remove('pick60');beginGame(i)}));
   const pb=$('#pickbar');pb.classList.add('hold60')}
@@ -129,6 +134,6 @@ window.paintMap=paintMap=function(){_pm();try{document.querySelectorAll('path.cp
 /* settings: reduced effects switch */
 const _os=window.openSet22;
 window.openSet22=function(){_os.apply(this,arguments);try{const body=document.querySelector('#f2 .dlg');if(!body||body.querySelector('#rf60'))return;
-  const on=reduced();const w=el('div','','<div style="margin:10px 0 4px"><b>Visual effects</b></div><div id="rf60" style="display:flex;gap:8px"><div class="btn '+(on?'teal':'green')+'" onclick="setReduce60(false);openSet22()">Full</div><div class="btn '+(on?'green':'teal')+'" onclick="setReduce60(true);openSet22()">Reduced</div></div><div style="font-size:11px;opacity:.75;margin-top:3px">Reduced turns off slow camera drift and heavy animation. Recommended for older phones.</div>');
+  const on=reduced();const w=el('div','','<div style="margin:10px 0 4px"><b>'+T('Visual effects')+'</b></div><div id="rf60" style="display:flex;gap:8px"><div class="btn '+(on?'teal':'green')+'" onclick="setReduce60(false);openSet22()">'+T('Full')+'</div><div class="btn '+(on?'green':'teal')+'" onclick="setReduce60(true);openSet22()">'+T('Reduced')+'</div></div><div style="font-size:11px;opacity:.75;margin-top:3px">'+T('Reduced turns off slow camera drift and heavy animation. Recommended for older phones.')+'</div>');
   const host=body.querySelector('.ibody,.itext,.sbody')||body;host.appendChild(w)}catch(e){}};
 })();

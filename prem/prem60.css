@@ -84,3 +84,7 @@ path.cp.sel60{filter:drop-shadow(0 0 5px #ffd24a) drop-shadow(0 0 12px #ffb52a);
 #load60 .pg i:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#fff0 30%,#fff8 50%,#fff0 70%);animation:shine60 1.1s linear infinite}
 @keyframes shine60{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 #pbCont{flex-direction:column;gap:0}
+html.ar #dos60 .sc,html.ar #end60 .pn,html.ar #end60 .tl{direction:rtl;text-align:right}
+html.ar #dos60 .hd{direction:rtl}html.ar #menu60 .col{direction:rtl;text-align:right}
+html.ar #menu60 .l1{letter-spacing:0}html.ar #menu60 .l2{letter-spacing:0}
+html.ar #intro60 .tx,html.ar #load60 .bx,html.ar #end60 .su,html.ar #end60 .ti{direction:rtl}
