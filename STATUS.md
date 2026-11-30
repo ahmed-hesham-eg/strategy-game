@@ -87,3 +87,6 @@ Stage 1.8 art: 6 generated images wired, TASKS.md, MISSING_ASSETS emptied
 
 ## 08:47 final-1-9
 1.9 new buildings and trade rule, 1.7 closed under Arabic-optional rule
+
+## 08:53 final-1-10
+1.10 real stock data
