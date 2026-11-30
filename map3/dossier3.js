@@ -103,7 +103,7 @@ function foreign(iso){
   fmodal(mdl(h,'min(560px,calc(100% - 16px))'))}
 window.openForeign3=foreign;
 function hookSheet(){if(typeof renderSheet==='function'&&!renderSheet.d3){var _r=renderSheet;renderSheet=function(){var r=_r.apply(this,arguments);try{
-  var iso=SH.iso;if(iso&&iso!==MY){var st=document.querySelector('.stats');if(st&&!st.querySelector('.d3btn')){var b=document.createElement('span');b.className='btn teal sm d3btn';b.style.cssText='margin-left:6px;cursor:pointer';b.textContent='Dossier';b.onclick=function(e){e.stopPropagation();foreign(iso)};st.appendChild(b)}}}catch(e){window.ERR3d=''+e}return r};renderSheet.d3=1}}
+  var iso=SH.iso;if(iso&&iso!==MY){var bn=document.querySelector('.mdl .bn,.dlg .bn');if(bn&&!bn.querySelector('.d3btn')){if(getComputedStyle(bn).position==='static')bn.style.position='relative';var b=document.createElement('span');b.className='btn teal sm d3btn';b.style.cssText='position:absolute;right:52px;top:50%;transform:translateY(-50%);height:24px;line-height:22px;min-height:0;padding:0 10px;font-size:12px;cursor:pointer;z-index:3';b.textContent='Dossier';b.onclick=function(e){e.stopPropagation();foreign(iso)};bn.appendChild(b)}}}catch(e){window.ERR3d=''+e}return r};renderSheet.d3=1}}
 function basics(){var me=CD[MY];return row('Country',esc(me.name))+row('Capital',esc(me.cap||'-'))+row('People',Math.round(S.pop).toLocaleString('en-US'))+row('Army',fmt(Math.round(me.army||0)))+row('Religion',esc(me.rel))+row('Ideology',esc(me.ide))}
 function guard(tab){
   /* never leave the right pane empty: if it has no text, fill the Country basics + overview */
