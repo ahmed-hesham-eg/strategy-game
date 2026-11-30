@@ -45,3 +45,6 @@ Tests: headless chrome hashes flow, sim, audit, t7, svt:EGY must print AUDIT {"e
 
 ## 07:44 fix-a
 Items 1,2,3,5,6: number signs, safe area, trade dialog sticky buttons and picker, victory record, dialog icons. Partial: port rule (no port building exists), Standing spelled correctly so kept.
+
+## 07:47 fix-b
+Fix round B: relations drift/cause log, map lines cleanup (no lines in Political, max 8 thin lines in Relations, tap to isolate)

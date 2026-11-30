@@ -74,7 +74,7 @@ function fx10(o,it){const f=o.fx||{},tk=it.tk||{};
  if(f.appr)S.appr=Math.max(0,Math.min(100,S.appr+f.appr));
  if(f.army){const me=CD[MY];me.army=Math.max(1000,Math.round(me.army*(1+f.army)))}
  if(f.taxr)S.taxr=Math.max(5,Math.min(40,(S.taxr||20)+f.taxr));
- if(f.rel)for(const k in f.rel){const v=f.rel[k];if(k==='region'){(ident9().near||[]).forEach(c=>S.rel[c.iso]=Math.max(0,Math.min(100,(S.rel[c.iso]!==undefined?S.rel[c.iso]:relBase(MY,c.iso))+v)))}else if(CD[tk[k]]){const i=tk[k];S.rel[i]=Math.max(0,Math.min(100,(S.rel[i]!==undefined?S.rel[i]:relBase(MY,i))+v))}}
+ if(f.rel)for(const k in f.rel){const v=f.rel[k];if(k==='region'){(ident9().near||[]).forEach(c=>relEv22(c.iso,v))}else if(CD[tk[k]]){const i=tk[k];relEv22(i,v)}}
  if(f.min&&S.min)for(const k in f.min)S.min[k]=Math.max(0,Math.min(10,(S.min[k]||0)+f.min[k]));
  if(f.res){const pk=S.peak10||{};for(const k in f.res)S.res[k]=Math.max(0,S.res[k]+Math.round((pk[k]||1000)*f.res[k]))}
  if(f.flag){(S.fl10||(S.fl10={}))[f.flag]=S.day}if(f.clearflag&&S.fl10)delete S.fl10[f.clearflag];

@@ -52,9 +52,11 @@ function colOf11(i){const m=S.mm10;if(i===MY)return'#3a8bff';
  if(m==='bloc'){const b=blocs11().find(b=>b.m.includes(i));return b?b.col:IDC11[CD[i].ide]||'#8a8f96'}return'#888'}
 const _pm11=paintMap;paintMap=function(){_pm11();if(!S.mm10||S.pick)return;try{const bl=S.mm10==='bloc'?blocs11():null;document.querySelectorAll('.cp').forEach(p=>{const i=p.dataset.i,me=i===MY;p.setAttribute('fill',colOf11(i));p.setAttribute('fill-opacity',me?'.4':S.mm10==='res'?'.5':'.68');p.setAttribute('stroke',me?'#1f5fe0':'#4a3826');p.setAttribute('stroke-width',me?3:1.8)});
  const k=V.k,ov=$('#ov');let ex='';const P=i=>[V.x+CD[i].m.cx*k,V.y+CD[i].m.cy*k];
- if(S.mm10==='rel'||S.mm10==='war'){const A=allies11(MY),E=new Set([...enemiesOf11(MY)]);if(S.mm10==='rel')Object.keys(CD).forEach(i=>{if(i!==MY&&!S.cap[i]&&relBadge11(i)<=20)E.add(i)});
-  const me=P(MY),ln=(i,col,dash)=>{const q=P(i);if(q[0]<-50||q[0]>MW+50||q[1]<-50||q[1]>MH+50)return;const mx=(me[0]+q[0])/2,my=(me[1]+q[1])/2-Math.hypot(q[0]-me[0],q[1]-me[1])*.12;ex+='<path d="M'+me[0].toFixed(1)+' '+me[1].toFixed(1)+' Q'+mx.toFixed(1)+' '+my.toFixed(1)+' '+q[0].toFixed(1)+' '+q[1].toFixed(1)+'" fill="none" stroke="'+col+'" stroke-width="'+(dash?2:1.6)+'"'+(dash?' stroke-dasharray="7 5"':'')+' opacity=".9" pointer-events="none"/>'};
-  A.forEach(i=>CD[i]&&ln(i,'#1f8f3a',0));E.forEach(i=>CD[i]&&ln(i,'#c01c1c',1))}
+ if(S.mm10==='rel'||S.mm10==='war'){const O=(S.hl22&&CD[S.hl22]&&!S.cap[S.hl22])?S.hl22:MY;const A=allies11(O),E=new Set([...enemiesOf11(O)]);
+  const fade=k>1.4?Math.max(.2,1.4/k*.5):.6,me=P(O),cnt={a:0,e:0};
+  const ln=(i,col,dash)=>{const q=P(i);if(q[0]<-50||q[0]>MW+50||q[1]<-50||q[1]>MH+50)return;const mx=(me[0]+q[0])/2,my=(me[1]+q[1])/2-Math.hypot(q[0]-me[0],q[1]-me[1])*.16;ex+='<path d="M'+me[0].toFixed(1)+' '+me[1].toFixed(1)+' Q'+mx.toFixed(1)+' '+my.toFixed(1)+' '+q[0].toFixed(1)+' '+q[1].toFixed(1)+'" fill="none" stroke="'+col+'" stroke-width="1" stroke-linecap="round"'+(dash?' stroke-dasharray="6 5"':'')+' opacity="'+fade.toFixed(2)+'" pointer-events="none"/>'};
+  const al=[...A].filter(i=>CD[i]&&i!==O).slice(0,4),en=[...E].filter(i=>CD[i]&&i!==O&&(S.mm10==='war'||(S.war&&0)||true)).slice(0,4);
+  al.forEach(i=>ln(i,'#2f9e44',0));en.forEach(i=>ln(i,'#c01c1c',1));S.more22=Math.max(0,A.size+E.size-al.length-en.length)}
  ov.insertAdjacentHTML('afterbegin',ex)}catch(e){console.log('pm11',e)}};
 const _l611=labels6;labels6=function(k){let o=_l611(k);if(!S.mm10||S.pick)return o;let b='';const RP=[];const re=/<g data-i="(\w+)"[^>]*><svg x="([\d.-]+)" y="([\d.-]+)" width="(\d+)" height="(\d+)"/g;let m;
  while((m=re.exec(o))){const i=m[1],x=+m[2],y=+m[3],w=+m[4],h=+m[5],cx=x+w/2;if(y<42)continue;
