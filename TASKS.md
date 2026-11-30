@@ -195,3 +195,6 @@ Status values: TODO / DONE. DONE needs: implemented + tested in running game + o
 - DONE: AI alliance reason excludes either alliance member and fixes reason-expression precedence. Running-game decide44 forced Argentina/Brazil threat case emits alliance without Brazil-as-own-threat; helper also excludes Argentina and retains third-party USA. Rendered newspaper proof has no self-reason. tests/alliance51.py.
 
 QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unverified after 100s and 113s timeouts.
+
+## Lane 1 espionage copy
+- DONE: Espionage description, action-under-way notices (including Embassy), In progress countdown and standalone d-left format translated. Running-game portrait starts timed espionage, then Embassy: dialog description and tile countdown pixels inspected in spy-description-ar.png and spy-progress-ar.png; Embassy notice DOM Arabic and header countdown Arabic in embassy-underway-ar.png. tests/spycopy51.py checks exact six-day Embassy variant too.
