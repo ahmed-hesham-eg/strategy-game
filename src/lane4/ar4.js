@@ -129,6 +129,9 @@ var RULES=[
 ];
 
 var SEG=[
+ [/^Lab (\d): idle$/,function(m){return 'المختبر '+m[1]+': متاح'}],
+ [/^Lab (\d): busy, (.+) \((\d+) d\.\)$/,function(m){var q=tu(m[2]);return 'المختبر '+m[1]+': مشغول، '+(q&&q.trim()||m[2])+' ('+m[3]+' يوم)'}],
+ [/^Lab 2 opens after 8 different cards \((\d)\/8\)$/,function(m){return 'المختبر الثاني يفتح بعد 8 بطاقات مختلفة ('+m[1]+'/8)'}],
  [/^Lab (\d) idle$/,function(m){return 'المختبر '+m[1]+' متاح'}],
  [/^Lab (\d): (.+)$/,function(m){return 'المختبر '+m[1]+': '+m[2]}],
  [/^Lab 2 opens at (\d+) researches \((\d+)\/(\d+)\)$/,function(m){return 'المختبر 2 يفتح بعد '+m[1]+' أبحاث ('+m[2]+'/'+m[3]+')'}],
@@ -168,8 +171,15 @@ function thead(t){if(!/^(Branch b|B)onus /.test(t)||t.indexOf(' \u00b7 ')<0)retu
   if((m=/^Labs at half speed: power shortage$/.exec(p)))return 'المختبرات بنصف السرعة: نقص الكهرباء';
   if((m=/^Contracts (\d+) \(-(\d+)% time\)$/.exec(p)))return 'العقود '+m[1]+' (\u2212'+m[2]+'% من الوقت)';
   return p}).join(' \u00b7 ')}
+function tlabs(t){if(!/^Lab [12]/.test(t)||t.indexOf(' | ')<0)return null;
+ return t.split(' | ').map(function(p){var m;
+  if((m=/^Lab ([12]):? idle$/.exec(p)))return 'المختبر '+m[1]+': فارغ';
+  if((m=/^Lab ([12]): (.+) \((\d+) d\.\)$/.exec(p))){var nm=tu(m[2]);return 'المختبر '+m[1]+': '+(nm&&nm.trim()||m[2])+' ('+m[3]+' يوم)'}
+  if((m=/^Lab 2 opens after 8 different cards \((\d)\/8\)$/.exec(p)))return 'المختبر الثاني يفتح بعد 8 بطاقات مختلفة ('+m[1]+'/8)';
+  if((m=/^Contracts: (\d+) \(-(\d+)% time\)$/.exec(p)))return 'العقود: '+m[1]+' (\u2212'+m[2]+'% من الوقت)';
+  return p}).join(' | ')}
 function tu(s){var t=s.trim();if(!t)return null;
- if(t.charAt(0)==='\u2022'){var q=tu(t.slice(1).trim());return q?s.replace(t,'\u2022 '+q.trim()):null}var r=ROLE[t]||EXTRA[t]||(G.AR4&&AR4.s&&AR4.s[t])||tseg(t)||thead(t)||ttpl(t);
+ if(t.charAt(0)==='\u2022'){var q=tu(t.slice(1).trim());return q?s.replace(t,'\u2022 '+q.trim()):null}var r=ROLE[t]||EXTRA[t]||(G.AR4&&AR4.s&&AR4.s[t])||tseg(t)||thead(t)||tlabs(t)||ttpl(t);
  if(!r)for(var i=0;i<RULES.length;i++){var m=RULES[i][0].exec(t);if(m){var q=RULES[i][1](m);if(q){r=q;break}}}
  return r?s.replace(t,r):null}
 var uo=new WeakMap(),uobs=null;
