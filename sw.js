@@ -1,4 +1,4 @@
-const VERSION="20261130101904";
+const VERSION="20261130102148";
 const CACHE="ws-"+VERSION;
 const FILES=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:"reload"})))))});
