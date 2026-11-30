@@ -89,7 +89,7 @@ function extraTick(){const X=ex(),d=S.day;if(S.over)return;
   if(S.cap&&Object.keys(S.cap).length>(X.caps||0)){X.caps=Object.keys(S.cap).length;if(Math.random()<.6){X.sanc=40;popup('UN sanctions','<p class="pt">The world condemns your conquest. Trade costs rise 25% and income falls 15% for 40 days.</p>')}}
   // elections
   if(d>=X.nextElec){X.elecs++;X.nextElec=d+120;const sc=S.appr+X.camp;X.camp=0;if(sc>=50){X.wins++;S.appr=Math.min(100,S.appr+4);popup('Election won','<p class="pt">You won with a score of '+Math.round(sc)+'. Opposition: '+Math.max(5,100-Math.round(sc))+'% of seats.</p>')}else{Object.keys(S.min).forEach(k=>S.min[k]=Math.max(0,S.min[k]-1));S.appr=45;popup('Election lost','<p class="pt">Your coalition fell. Every ministry loses one level and approval resets to 45. Rebuild trust.</p>')}}
-  if(S.appr<5&&S.day>60){S.over='coup';showEnd('revolt')}}
+  }
 /* ---- econ modal extras and HUD button ---- */
 const _em0=econModal;econModal=function(){_em0();const X=ex();const el=document.querySelector('#f2 .sbody');if(el){const add='<div class="sub">Macro</div>'+nrow('Inflation',X.infl.toFixed(1)+'%')+nrow('Debt',fmt(X.debt))+nrow('Refugees',fmt(X.ref*1000))+(X.pan&&X.pan.left>0?nrow('Pandemic','labor -'+Math.round(X.pan.sev*100)+'%','#c0392b'):'')+(X.dis&&X.dis.left>0?nrow('Disaster',X.dis.n,'#c0392b'):'')+(X.sanc>0?nrow('UN sanctions',X.sanc+' d.','#c0392b'):'');el.insertAdjacentHTML('beforeend',add)}};
 (function(){const hl=$('#hudl');if(hl)hl.insertAdjacentHTML('beforeend','<div class="fb" onclick="openNation()">'+ic('state',28)+'</div>')})();
