@@ -69,6 +69,22 @@ var _cnre=null;function cnames(s){try{if(!_cnre){var N=names(),ks=Object.keys(N)
 function ru(x){x=String(x).trim();if(x==='coins')return 'عملة';var R={concrete:'الخرسانة',wood:'الخشب',iron:'الحديد',oil:'النفط',coal:'الفحم',steel:'الصلب',rubber:'المطاط',water:'المياه',salt:'الملح',food:'الغذاء',gold:'الذهب',copper:'النحاس',stone:'الحجر',sand:'الرمل',uranium:'اليورانيوم',gas:'الغاز',silver:'الفضة',sulfur:'الكبريت',wheat:'القمح',cotton:'القطن',lumber:'الأخشاب',bricks:'الطوب',cement:'الإسمنت',glass:'الزجاج',fuel:'الوقود',electronics:'الإلكترونيات','rare earths':'المعادن النادرة'};if(R[x.toLowerCase()])return R[x.toLowerCase()];var q=tu(x.charAt(0).toUpperCase()+x.slice(1));return q?q.trim():x}
 function mx(x){x=String(x).replace(/[\u2066-\u2069]/g,'');if(/^[\d.,%\-+ kKM]+$/.test(x))return x;var q=nm(x);if(q===x&&/[A-Za-z]/.test(x)){var t2=tu(x);if(t2)return t2.trim()}return q}
 var RULES=[
+/* lane1 treaty, stance, achievements, misc */
+[/^No deposit$/,function(){return 'لا توجد رواسب'}],
+[/^(\d+(?:\.\d+)?)y$/,function(m){return '\u2066'+m[1]+'\u2069 سنة'}],
+[/^(\d+) mo$/,function(m){return '\u2066'+m[1]+'\u2069 شهر'}],
+[/^(\d+) wk$/,function(m){return '\u2066'+m[1]+'\u2069 أسبوع'}],
+[/^(?:\u0628\u062d\u062b:|Research:) ([A-Za-z].+)$/,function(m){var t=tu(m[1]);return '\u0628\u062d\u062b: '+(t?t.trim():m[1])}],
+[/^Stock (.+)$/,function(m){return 'المخزون '+sg(m[1])}],
+[/^Deposits:\s*$/,function(){return 'الرواسب: '}],
+[/^(Friendly|Warm|Neutral|Cold|Defeated)$/,function(m){return ({Friendly:'ودي',Warm:'دافئ',Neutral:'محايد',Cold:'بارد',Defeated:'مهزوم'})[m[1]]}],
+[/^Sign a non-aggression pact first$/,function(){return 'وقّع معاهدة عدم اعتداء أولاً'}],
+[/^No battle with (.+) for (\d+) days\. Send troops or offer peace\.$/,function(m){return 'لا معارك مع '+nameAr(m[1])+' منذ '+sg(m[2])+' أيام. أرسل قوات أو اعرض السلام.'}],
+[/^Achievement: (.+) \(\+(\d+) Prestige\)\.?$/,function(m){var A={'First Deal':'الصفقة الأولى',Allied:'متحالف','Open Doors':'أبواب مفتوحة',Builder:'البنّاء','Lights On':'الأنوار مضاءة',Conqueror:'الفاتح','Beloved Leader':'القائد المحبوب','One Year in Office':'عام في الحكم',Experienced:'ذو خبرة','Steady Hands':'أيادٍ ثابتة','In the Black':'في المنطقة الخضراء','First Battle':'المعركة الأولى'};return 'إنجاز: '+(A[m[1]]||m[1])+' (+'+sg(m[2])+' مكانة)'}],
+[/^(Embassy opened|Trade agreement signed|Non-aggression pact signed|Defensive alliance signed|Research contract signed): (.+)$/,function(m){return ({'Embassy opened':'افتُتحت السفارة','Trade agreement signed':'تم توقيع اتفاقية تجارة','Non-aggression pact signed':'تم توقيع معاهدة عدم اعتداء','Defensive alliance signed':'تم توقيع تحالف دفاعي','Research contract signed':'تم توقيع عقد بحث'})[m[1]]+': '+nameAr(m[2])}],
+[/^(Embassy opened|Trade agreement signed|Non-aggression pact signed|Defensive alliance signed|Research contract signed) with (.+)\.$/,function(m){return ({'Embassy opened':'افتُتحت السفارة','Trade agreement signed':'تم توقيع اتفاقية تجارة','Non-aggression pact signed':'تم توقيع معاهدة عدم اعتداء','Defensive alliance signed':'تم توقيع تحالف دفاعي','Research contract signed':'تم توقيع عقد بحث'})[m[1]]+' مع '+nameAr(m[2])+'.'}],
+[/^Bonus: (.+)$/,function(m){var B={'Better relations and new options with this country.':'علاقات أفضل وخيارات جديدة مع هذا البلد.','Buy their goods at a 15% discount.':'اشترِ بضائعهم بخصم \u206615%\u2069.','Neither side will attack the other.':'لن يهاجم أي طرف الآخر.','Allies send troops if you are attacked. Relations with them rise.':'يرسل الحلفاء قوات إذا تعرضت للهجوم. وترتفع العلاقات معهم.','Adds 1% to every research branch.':'يضيف \u20661%\u2069 إلى كل فرع بحثي.'};return 'المكافأة: '+(B[m[1]]||m[1])}],
+[/^Your government earned (\d+) prestige this month for (.+)\.$/,function(m){var R={'mood above 60%':'مزاج الشعب فوق \u206660%\u2069','power covers demand':'الطاقة تغطي الطلب','a healthy treasury':'خزينة سليمة'};return 'حصلت حكومتك على \u2066'+m[1]+'\u2069 مكانة هذا الشهر بسبب: '+m[2].split(', ').map(function(x){return R[x]||x}).join('، ')+'.'}],
 /* hand ui rules (lane1) */
 [/^(.+) (iron|food|oil)(?: \(have (.+)\))?$/,function(m){return sg(m[1])+' '+ru(m[2])+(m[3]?' (المتوفر '+sg(m[3])+')':'')}],
 [/^Occupied (\d+)%$/,function(m){return 'المحتل '+sg(m[1]+'%')}],
@@ -85,7 +101,7 @@ var RULES=[
 
 [/^(Reason: )?Tension with (.+)\.?$/,function(m){return (m[1]?'السبب: ':'')+'التوتر مع '+nameAr(m[2].replace(/\.$/,''))}],
 
-[/^(Allied|Friendly|Neutral|Tense|Hostile|At war)\s+(-?\d+)$/,function(m){return ({Allied:'متحالف',Friendly:'ودي',Neutral:'محايد',Tense:'متوتر',Hostile:'عدائي','At war':'في حالة حرب'})[m[1]]+' '+sg(m[2])}],
+[/^(Allied|Friendly|Warm|Neutral|Cold|Tense|Hostile|Defeated|At war)\s+(-?\d+)$/,function(m){return ({Allied:'متحالف',Friendly:'ودي',Neutral:'محايد',Tense:'متوتر',Hostile:'عدائي',Warm:'دافئ',Cold:'بارد',Defeated:'مهزوم','At war':'في حالة حرب'})[m[1]]+' '+sg(m[2])}],
 
 [/^Their army (?:vs|مقابل) yours:$/,function(){return 'جيشهم مقابل جيشك:'}],
 
@@ -121,7 +137,7 @@ var RULES=[
 [/^Power shortage: grid at (\d+)%, factories run at that rate\.?$/,function(m){return 'نقص الكهرباء: الشبكة تعمل بنسبة '+m[1]+'%، وتعمل المصانع بهذه النسبة.'}],
 
 [/^Friendly$/,function(){return 'ودود'}],
-[/^Sent: (.+)\.$/,function(m){var U={inf:'مشاة',can:'مدافع',apc:'ناقلات جنود',tank:'دبابات',heli:'مروحيات',bomb:'قاذفات',sub:'غواصات',ship:'سفن',carr:'حاملات طائرات'};return 'المُرسَل: '+m[1].replace(/\b(inf|can|apc|tank|heli|bomb|sub|ship|carr)\b/g,function(k){return U[k]})+'.'}],
+[/^Sent: (.+)\.$/,function(m){var U={inf:'مشاة',can:'مدافع',apc:'ناقلات جنود',tank:'دبابات',heli:'مروحيات',bomb:'قاذفات',sub:'غواصات',ship:'سفن',carr:'حاملات طائرات'};return 'المرسل: '+m[1].replace(/\b(inf|can|apc|tank|heli|bomb|sub|ship|carr)\b/g,function(k){return U[k]})+'.'}],
 [/^(.+) refused\. They are winning and not tired of war yet\. Try after (\d+) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) or when the front moves\.$/,function(m){var M={Jan:'يناير',Feb:'فبراير',Mar:'مارس',Apr:'أبريل',May:'مايو',Jun:'يونيو',Jul:'يوليو',Aug:'أغسطس',Sep:'سبتمبر',Oct:'أكتوبر',Nov:'نوفمبر',Dec:'ديسمبر'};return nameAr(m[1])+' رفضت. إنها تتقدم ولم ترهقها الحرب بعد. حاول بعد '+m[2]+' '+M[m[3]]+' أو عندما تتحرك الجبهة.'}],
 [/^\.?\s*Open their country to answer\.$/,function(){return '. افتح صفحة الدولة للرد.'}],
 [/^Attitude:\s*$/,function(){return 'الموقف: '}],
@@ -469,7 +485,7 @@ var RULES=[
 [/^Battle\ lost\ at\ ((?:(?!\. [A-Z]).)+?)$/,function(m){return "خسارة في معركة "+mx(m[1])}],
 [/^Your\ troops\ won\.$/,function(m){return "انتصرت قواتك."}],
 [/^Your\ attack\ was\ repelled\.$/,function(m){return "تم صد هجومك."}],
-[/^Sent:\ ((?:(?!\. [A-Z]).)+?)\.$/,function(m){return "المُرسَل: "+mx(m[1])+"."}],
+[/^Sent:\ ((?:(?!\. [A-Z]).)+?)\.$/,function(m){return "المرسل: "+mx(m[1])+"."}],
 [/^Front\ ((?:(?!\. [A-Z]).)+?)%\.$/,function(m){return "الجبهة "+mx(m[1])+"%."}],
 [/^Surviving\ troops\ return\ to\ your\ army\.$/,function(m){return "القوات الناجية تعود إلى جيشك."}],
 [/^Aid\ received\ from\ ((?:(?!\. [A-Z]).)+?)$/,function(m){return "مساعدات واردة من "+mx(m[1])}],
@@ -810,7 +826,7 @@ var SEG=[
  [/^Friendly states:$/,function(){return 'دول صديقة:'}],
  [/^We remember the war\. Do not expect warm words from us yet\.$/,function(){return 'نتذكر الحرب. لا تتوقعوا منا كلمات دافئة بعد.'}],
  [/^We have not dealt with you before\. Let us see what kind of partner you will be\.$/,function(){return 'لم نتعامل معكم من قبل. لنرَ أي نوع من الشركاء ستكونون.'}],
- [/^Research: (.+)$/,function(m){return 'بحث: '+m[1]}],
+ [/^Research: (.+)$/,function(m){return 'بحث: '+(tu(m[1])||m[1])}],
  [/^Aid received from (.+)$/,function(m){return 'وصلت مساعدة من '+m[1]}],
  [/^Other income and modifiers$/,function(){return 'دخل آخر وتعديلات'}],
  [/^Army upkeep$/,function(){return 'تكلفة الجيش'}],
