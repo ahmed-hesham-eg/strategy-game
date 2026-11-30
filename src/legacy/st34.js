@@ -21,7 +21,7 @@ function area34(iso){
 /* ---------- environment and crime ---------- */
 function load34(){let l=0;try{const b=S.bcnt||{};l=(b.thermal||0)*1+(b.nuclear||0)*.25;let o=0;for(const k in b){if(k!=='thermal'&&k!=='nuclear'&&k!=='hydro'&&k!=='alt')o+=b[k]||0}l+=o*.04}catch(e){}return l/Math.max(1,(CD[MY].pop||1e7)/1e6)}
 function envTarget(){return Math.max(10,Math.min(95,90-load34()*8+((S.min&&S.min.hea)||0)*1.2))}
-function crimeTarget(){return Math.max(5,Math.min(90,22+(45-(S.appr||50))*.5+((S.taxr||20)-20)*.4-((S.min&&S.min.sec)||0)*3))}
+function crimeTarget(){return Math.max(5,Math.min(90,22+(45-(S.appr||50))*.5+((S.taxr||20)-20)*.4-((S.min&&S.min.sec)||0)*3-(window.RL36?RL36():0)))}
 function ensure(){if(S.env31==null)S.env31=Math.round(envTarget());if(S.crm34==null)S.crm34=Math.round(crimeTarget());if(!S.cf34)S.cf34={cul:0,spo:0}}
 window.area34=area34;window.ENV31={idx:function(){ensure();return S.env31}};
 function cost34(){ensure();return(S.cf34.cul+S.cf34.spo)*Math.round(UNIT()/30)}
