@@ -57,3 +57,6 @@ Fix round D: research node needs/unlocks, Government illustrated cards, map vign
 
 ## 08:01 map-a
 New map look (relief, white borders, spaced names, flag pins, brass own country, icon-only mode switcher)
+
+## 08:03 snd-ar
+Sound effects + ambient (muted default), Arabic with RTL text, missing-art ids wired
