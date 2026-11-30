@@ -81,7 +81,7 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
   if(l.length<2)return;l.sort(function(a,b){return a.getBoundingClientRect().bottom-b.getBoundingClientRect().bottom});
   for(var i=1;i<l.length;i++)l[i].setAttribute("data-h60",1)},120)}catch(e){}})();
 /* fix7: the "Scroll for more" pill is tappable and scrolls the pane under it */
-(function(){try{document.addEventListener('click',function(ev){var sp=ev.target&&ev.target.closest&&ev.target.closest('.sh50 span');if(!sp)return;
+(function(){try{document.addEventListener('click',function(ev){var sp=ev.target&&ev.target.closest&&ev.target.closest('.sh50 span');if(!sp)return;if(Date.now()-(window.__c31||0)<800){ev.stopPropagation();return}
   var chip=sp.parentNode,r=chip.getBoundingClientRect(),prev=chip.style.display;chip.style.display='none';
   var el=document.elementFromPoint(r.left+r.width/2,r.top-10);chip.style.display=prev;
   while(el&&el!==document.body){var o=getComputedStyle(el).overflowY;if((o==='auto'||o==='scroll')&&el.scrollHeight>el.clientHeight+4)break;el=el.parentNode}
@@ -146,7 +146,7 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
 (function(){try{function fix(){var n=document.querySelector('#nav .rb22');if(!n||n.dataset.lb16)return;n.dataset.lb16=1;n.setAttribute('onclick','openNation()');n.title=window.T60?T60('Leader and politics'):'Leader and politics'}
  setInterval(fix,300);new MutationObserver(fix).observe(document.body,{childList:true,subtree:true})}catch(e){}})();
 /* fix16: tapping the Scroll-for-more pill scrolls its panel instead of hitting the button under it */
-(function(){try{document.addEventListener('pointerdown',function(e){var c=e.target&&e.target.closest&&e.target.closest('.sh50');if(!c)return;e.preventDefault();e.stopPropagation();
+(function(){try{document.addEventListener('pointerdown',function(e){var c=e.target&&e.target.closest&&e.target.closest('.sh50');if(!c)return;e.preventDefault();e.stopPropagation();window.__c31=Date.now();
   var r=c.getBoundingClientRect(),under=document.elementsFromPoint(r.left+r.width/2,r.top-6);
   for(var i=0;i<under.length;i++){var n=under[i];while(n&&n!==document.body){var o=getComputedStyle(n).overflowY;if((o==='auto'||o==='scroll')&&n.scrollHeight>n.clientHeight+4){n.scrollBy({top:Math.max(60,n.clientHeight*.75),behavior:'smooth'});return}n=n.parentNode}}},{capture:true})}catch(e){}})();
 /* fix17: Menu gets a Trade row (market and country picker in one tap) */
@@ -213,3 +213,15 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
  setInterval(function(){var open=!!document.querySelector('#f2 .dlg,#fl .dlg,#f1 .dlg');document.body.classList.toggle('dlgopen28',open)},300);
  setInterval(function(){var bs=document.querySelectorAll('#nav .rb22');if(bs.length<2)return;var b=bs[1];if(b.dataset.coin28)return;b.dataset.coin28=1;var sv=b.querySelector('svg');var ico=null;try{ico=(typeof ICONS!=='undefined'&&ICONS.coin)||null}catch(e){}if(sv&&ico)sv.innerHTML=ico;b.title='Treasury';b.setAttribute('aria-label','Treasury')},500);
 }catch(e){}})();
+/* fix31: a mouse/pen drag that starts on a button still scrolls the panel (the click is dropped only if the pointer really moved) */
+(function(){try{var g=null,swallow=0;
+ document.addEventListener('pointerdown',function(e){g=null;if(e.button!==0||e.pointerType==='touch'||!e.target.closest)return;var b=e.target.closest('.btn,.cap,.acard,.crow');if(!b||e.target.closest('.xb,input,select,textarea,.sh50'))return;var d=b.closest('.dlg');if(!d)return;var n=b.parentNode;while(n&&n!==d.parentNode){var o=getComputedStyle(n).overflowY;if((o==='auto'||o==='scroll')&&n.scrollHeight>n.clientHeight+4){g={el:n,y:e.clientY,top:n.scrollTop,moved:0};return}n=n.parentNode}},true);
+ document.addEventListener('pointermove',function(e){if(!g)return;var dy=e.clientY-g.y;if(g.moved||Math.abs(dy)>8){g.moved=1;g.el.scrollTop=g.top-dy;e.preventDefault()}},true);
+ document.addEventListener('pointerup',function(){if(g&&g.moved){swallow=Date.now()}g=null},true);
+ document.addEventListener('click',function(e){if(swallow&&Date.now()-swallow<400){swallow=0;e.stopPropagation();e.preventDefault()}},true);
+}catch(e){}})();
+/* fix31: reserve the strip under a scrolling pane for its pill */
+(function(){try{
+ function paneUnder(c){var r=c.getBoundingClientRect();var els=document.elementsFromPoint(r.left+r.width/2,r.top-6)||[];
+  for(var i=0;i<els.length;i++){var n=els[i];while(n&&n.nodeType===1&&n!==document.body){var o=getComputedStyle(n).overflowY;if((o==='auto'||o==='scroll')&&n.scrollHeight>n.clientHeight+2)return n;n=n.parentNode}}return null}
+ setInterval(function(){document.querySelectorAll('.sh50').forEach(function(c){if(!c.getClientRects().length)return;var p=paneUnder(c);if(!p||p.dataset.r31)return;if(!p.closest('.dlg'))return;p.dataset.r31=1;p.style.marginBottom='32px'})},200)}catch(e){}})();
