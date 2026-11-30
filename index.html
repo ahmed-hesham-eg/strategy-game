@@ -5045,7 +5045,7 @@ function cb47(i){if(war47of(i)||wars11(MY).some(x=>x.a===i||x.b===i))return'You 
  const foe=[...allies11(MY)].find(a=>a!==MY&&wars11(a).some(x=>x.a===i||x.b===i));if(foe)return'They are at war with your ally '+CD[foe].name+'.';return null}
 function newWar47(i,role,why){const w=w47();let r=war47of(i);if(r)return r;try{const em=ACTS.find(x=>x.k==='embassy'),lost=S.q.filter(x=>x.t==='act'&&x.k==='embassy'&&x.iso===i&&!x.off);if(lost.length&&em){const rf=(actCost(em,CD[i]).coins||0)*lost.length;S.q=S.q.filter(x=>lost.indexOf(x)<0);S.coins+=rf;toast('Embassy plan cancelled by war, '+fmt(rf)+' coins refunded');updHUD()}}catch(e){}const eb=allies44(i).filter(a=>a!==MY&&CD[a]&&!S.cap[a]);
  r={e:i,role,d0:S.day,front:0,occ:0,why:why||'',al:[...allies11(MY)].filter(a=>a!==MY&&CD[a]&&!S.cap[a]&&a!==i).slice(0,4),eb:eb.slice(0,5),last:S.day};w.wars.push(r);const W_=W();if(wrel(W_,MY,i,'war')<0)W_.r.push({a:role==='att'?MY:i,b:role==='att'?i:MY,kind:'war',since:S.day,left:9999,why:why||''});return r}
-function end47(i,how){const w=w47(),k=w.wars.findIndex(x=>x.e===i);if(k<0)return;w.wars.splice(k,1);const W_=W();for(let n=W_.r.length-1;n>=0;n--){const x=W_.r[n];if(x.kind==='war'&&((x.a===MY&&x.b===i)||(x.b===MY&&x.a===i)))W_.r.splice(n,1)}w.exh=Math.max(0,w.exh-18);w.hist++;S._wd=S._wd||{};S._wd[i]=S.day;wnews('Peace with '+CD[i].name+' ('+String(how).replace('ceasefire','truce')+').');try{if(typeof paintMap==='function')paintMap();if(typeof drawMap==='function')drawMap()}catch(e){}}
+function end47(i,how){const w=w47(),k=w.wars.findIndex(x=>x.e===i);if(k<0)return;w.wars.splice(k,1);const W_=W();for(let n=W_.r.length-1;n>=0;n--){const x=W_.r[n];if(x.kind==='war'&&((x.a===MY&&x.b===i)||(x.b===MY&&x.a===i)))W_.r.splice(n,1)}w.exh=Math.max(0,w.exh-18);w.hist++;S._wd=S._wd||{};S._wd[i]=S.day;wnews('Peace with '+CD[i].name+' ('+String(how).replace('ceasefire','truce')+').');try{if(S.al11&&/War declared/.test(S.al11.t)){S.al11=null;if(typeof updHUD==='function')updHUD()}}catch(e){}try{if(typeof paintMap==='function')paintMap();if(typeof drawMap==='function')drawMap()}catch(e){}}
 /* ---- attack flow: reasons, penalties, supply, mobilization ---- */
 (function(){const _g=atGo;atGo=function(){const iso=AT.iso,c=CD[iso];if(!iso||!c)return _g.apply(this,arguments);const p=atPower();if(!p){toast('Send at least one unit');return}
  if(NUCL44(iso)&&!war47of(iso)&&!cb47(iso)){infoModal('Too dangerous',"<p class=\"pt\" style=\"font-size:12px\">"+c.name+' has nuclear weapons. Attacking without a reason would risk a nuclear answer. A reason comes from them: they threaten you, put sanctions on you, are at war with your ally, or relations fall to 12 or less. Or choose another target.</p>','man');return}
@@ -5688,7 +5688,7 @@ const _ag=atGo;atGo=function(){const iso=AT&&AT.iso;const r=_ag.apply(this,argum
 /* lane1: no new pact or alliance while at war with that country */
 (function(){try{ACTS.forEach(function(a){if((a.k!=='pact'&&a.k!=='alliance')||typeof a.need!=='function'||a._w50)return;a._w50=1;var o=a.need;a.need=function(c){try{if(typeof war47of==='function'&&war47of(c.iso)&&!(fl(c.iso)||{})[a.flag])return 'Not while at war'}catch(e){}return o.apply(this,arguments)}})}catch(e){}})();
 /* fix50: attack screen warns when the sent force is under about half of the defence */
-(function(){try{const _au9=atUpd;atUpd=function(){const r=_au9.apply(this,arguments);try{const c=CD[AT.iso],p=atPower()*(1+rbonus('war')+S.callBonus),d=c.army*1.25,e=document.getElementById('atodds');if(e&&p>0&&p<d*.5){e.textContent=e.textContent+'. Likely to lose: your force is under half of theirs.';e.style.color='#ff6a5a'}else if(e)e.style.color=''}catch(x){}return r}}catch(e){}})();
+(function(){try{const _au9=atUpd;atUpd=function(){const r=_au9.apply(this,arguments);try{const c=CD[AT.iso],p=atPower()*(1+rbonus('war')+S.callBonus),d=c.army*1.25,e=document.getElementById('atodds');if(e&&p>0&&p<d*.5){e.style.color='#ff6a5a'}else if(e)e.style.color=''}catch(x){}return r}}catch(e){}})();
 /* fix50: attack screen, force vs defence next to the Attack button (red under half), arrow adds 10% of stock */
 (function(){try{const _au8=atUpd;atUpd=function(){const r=_au8.apply(this,arguments);try{const od=document.getElementById('atodds'),ft=document.querySelector('.afoot'),go=document.getElementById('atgo');if(od&&ft&&go){let e=document.getElementById('atf50');if(!e){e=document.createElement('div');e.id='atf50';e.style.cssText='flex:1;font:700 13px system-ui,sans-serif;text-align:center;padding:0 6px;line-height:1.25';ft.insertBefore(e,ft.querySelector('.btn.teal')||go)}
 const m=/Sent force (\S+) vs defending force (\S+)/.exec(od.textContent);const p=atPower();if(!p||!m){e.textContent='Pick units to send';e.style.color=''}else{const c=CD[AT.iso],pw=p*(1+rbonus('war')+S.callBonus),d=c.army*1.25,low=pw<d*.5;e.textContent='Your force: '+m[1]+' vs their defence: '+m[2]+(low?'. Likely to lose.':'');e.style.color=low?'#c0291a':'#1f5a2a'}}}catch(x){}return r};
@@ -5696,7 +5696,7 @@ document.addEventListener('click',function(ev){try{const u=ev.target.closest&&ev
 /* fix50: country card header keeps the relations chip on the same row (no wrap, no 9px jump), army stat explains itself */
 (function(){try{const _rs9=renderSheet;renderSheet=function(){const r=_rs9.apply(this,arguments);try{const st=document.querySelector('.sheet .stats,.mdl .stats');if(st&&st.querySelector('.emb33')){st.style.flexWrap='nowrap';st.style.gap='6px';st.style.justifyContent='center';[...st.children].forEach(function(x){x.style.marginRight='0';x.style.flex='0 1 auto';x.style.whiteSpace='nowrap'});const el=st.querySelector('.emb33');if(el)el.style.padding='0 6px'}}catch(e){}return r}}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130211904';
+window.BUILD50='20261130212321';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6689,6 +6689,7 @@ G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0
 })();
 
 </script><!--L4-END-->
+
 
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
 </body></html>
