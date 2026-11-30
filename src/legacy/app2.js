@@ -79,17 +79,17 @@ function doBuild(inst){const b=BYID[BM.id],cost=bmCost(),gm=bgems(b,BM.q);if(!ca
   pay(cost);if(inst){S.gems-=gm;S.bcnt[b.id]+=BM.q;toast(b.n+' x'+BM.q+' built')}else{S.q.push({t:'build',id:b.id,qty:BM.q,left:b.days});S.bq[b.id]=(S.bq[b.id]||0)+BM.q;toast(b.n+' started: '+b.days+' days')}
   closeModal();updHUD();refreshOpen()}
 /* ================= TRADE ================= */
-let TR={res:'wood',iso:'PAN',q:1};
-function openTrade(r){if(r&&RPRICE[r])TR.res=r;if(!CD[TR.iso]||S.cap[TR.iso])TR.iso='CAN';renderTrade()}
+let TR={res:'wood',iso:null,q:1};
+function openTrade(r){if(r&&RPRICE[r])TR.res=r;if(!TR.iso||!CD[TR.iso]||S.cap[TR.iso]){const nb=Object.keys(CD).filter(i=>i!==MY&&!S.cap[i]).sort((a,b)=>dist(a)-dist(b));TR.iso=nb[0]||'CAN'}renderTrade()}
 function trPrice(){let p=RPRICE[TR.res]*(1.08/1.08);const f=fl(TR.iso);if(f.trade)p*=.85;p*=1+(50-S.rel[TR.iso])/500;return Math.round(p*TR.q*100)/100}
 function trDays(){return Math.max(2,Math.round(dist(TR.iso)/45))}
 function trUpd(){renderTrade();const e=$('#trq');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}}
 function trMax(){TR.q=Math.max(1,Math.floor(S.coins/(trPrice()/TR.q)));renderTrade()}
 function pickTrade(){pickCountry('Trade partner',i=>{TR.iso=i;renderTrade()},c=>fl(c.iso).embassy||true)}
-function doTrade(inst){const p=trPrice(),dd=trDays(),gm=Math.round(dd*.55);if(S.coins<p){toast('Not enough coins');return}if(inst&&S.gems<gm){toast('Not enough prestige');return}S.coins-=p;
+function doTrade(inst){const p=trPrice(),dd=trDays(),gm=Math.max(2,Math.round(p/250));if(S.coins<p){toast('Not enough coins');return}if(inst&&S.gems<gm){toast('Not enough prestige');return}S.coins-=p;
   if(inst){S.gems-=gm;S.res[TR.res]+=TR.q;toast(fc(TR.q)+' '+RNAME[TR.res]+' bought')}else{S.q.push({t:'trade',res:TR.res,qty:TR.q,left:dd,iso:TR.iso});toast('Contract signed: delivery in '+dd+' days')}closeModal();updHUD();refreshOpen()}
 /* ================= INFO MODAL ================= */
-function popRules(){infoModal('Population','<p class="pt">If the population declines by more than ten times, the game ends with a revolt.</p><p class="pt">To increase the birth rate: keep taxes low, keep a food surplus, and raise funding for healthcare, law enforcement and environmental safety.</p><p class="pt">Annexing territory is the fastest way to grow your population.</p><p class="pt">Now: '+fc(S.pop)+' people, '+(S.popDelta>=0?'+':'')+fc(S.popDelta)+' a day. Food surplus: '+fc(foodSurplus())+' a day.</p>','man',['Resources','openRes(0)'])}
+function popRules(){infoModal('Population','<p class="pt">If the population declines by more than ten times, the game ends with a revolt.</p><p class="pt">To increase the birth rate: keep taxes low, keep a food surplus, and raise funding for healthcare, law enforcement and environmental safety.</p><p class="pt">Annexing territory is the fastest way to grow your population.</p><p class="pt">Now: '+fc(S.pop)+' people, '+(S.popDelta>=0?'+':'')+fc(S.popDelta)+' a day. '+(foodSurplus()>=0?'Food surplus: ':'Food deficit: ')+fc(Math.abs(foodSurplus()))+' a day.</p>','man',['Resources','openRes(0)'])}
 /* relief detail tiles: finer terrain loads as you zoom in */
 (function(){const T={2:{c:4,r:3,w:1800,h:1545,u:1},3:{c:6,r:4,w:1200,h:1158.667,u:1.5},4:{c:8,r:6,w:900,h:900,u:2.5}},Y0=-501.94,H=4633.37;
  function lvl(){const e=V.k*(window.devicePixelRatio||1);return e>1.7?4:e>.9?3:e>.42?2:1}

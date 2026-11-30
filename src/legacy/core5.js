@@ -102,7 +102,7 @@ function mDrop(id){S.mAct=(S.mAct||[]).filter(x=>x.id!==id);openQuests()}
 function mClaim(id){const m=(S.mAct||[]).find(x=>x.id===id);if(!m||mprog(m)<m.n)return;give(m.rw);S.mAct=S.mAct.filter(x=>x.id!==id);if(!S.mDone)S.mDone=[];S.mDone.push(id+':'+S.day);S.mAny=1;note('Mission done: '+m.t);updHUD();openQuests()}
 checkMission=function(){(S.mAct||[]).forEach(m=>{if(!m.rdy&&mprog(m)>=m.n){m.rdy=1;toast('Mission complete: '+m.t+'. Open Missions to claim.')}})};
 openQuests=function(){S._qopen=1;checkMission();const act=S.mAct||[];let h='<div class="bn"><span>Missions &middot; Experience '+S.xp+'</span></div><div class="sbody">';
- const rw=o=>{let r='';for(const x in o)r+='<span class="rwi">'+(x==='xp'?'<b style="color:#d8681a">Ex</b>':ic(x==='coins'?'coin':x,16))+fmt(o[x])+'</span>';return r};
+ const rw=o=>{let r='';for(const x in o)r+='<span class="rwi">'+(x==='xp'?'<b style="color:#d8681a" title="Experience">XP&nbsp;</b>':ic(x==='coins'?'coin':x,16))+fmt(o[x])+'</span>';return r};
  const tg=t=>'<span style="font-size:11px;font-weight:700;color:#fff;background:'+TIERS[t-1][1]+';border-radius:5px;padding:1px 6px;margin-left:6px">'+TIERS[t-1][0]+'</span>';
  h+='<div class="sub">Your missions ('+act.length+' of 3)</div>';
  if(!act.length)h+='<p class="pt">Pick a mission below. They match how your country is doing now.</p>';

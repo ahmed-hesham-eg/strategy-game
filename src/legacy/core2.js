@@ -34,10 +34,10 @@ const STORY={
  KOR:['Tech tiger','Strong industry and a US alliance. North Korea next door is the constant threat.'],
  FRA:['Nuclear republic','Nuclear power, strong EU and NATO ties. Tension in the Sahel and with Algeria.']};
 function profile(iso){const c=CD[iso],t=relTable(iso);let title,text;
-  const cls=c.pop>2e8?'Superpower':c.pop>6e7?'Major power':c.pop>1.5e7?'Regional power':c.pop>3e6?'Small state':'Micro state';
+  const cls=c.pop>2e8&&c.army>=1e6?'Superpower':c.pop>6e7?'Major power':c.pop>1.5e7?'Regional power':c.pop>3e6?'Small state':'Micro state';
   if(STORY[iso]){title=STORY[iso][0];text=STORY[iso][1]}
-  else{title=cls;const dep=(c.dep||[]).filter(x=>x!=='gold');const arm=c.army/c.pop>.012?'a large army for its size':c.army/c.pop<.003?'a small army':'a modest army';
-    text='Population '+fmt(c.pop)+', '+arm+(dep.length?', resources: '+dep.slice(0,3).map(d=>RNAME[d]||d).join(', '):'')+'. Little industry to start. Build power, lumber and factories first.'}
+  else{title=cls;const dep=(c.dep||[]);const arm=c.army/c.pop>.012?'a large army for its size':c.army/c.pop<.003?'a small army':'a modest army';
+    text='Population '+fmt(c.pop)+', '+arm+(dep.length?', resources: '+dep.map(d=>RNAME[d]||d).join(', '):'')+'. Little industry to start. Build power, lumber and factories first.'}
   return{title,text,t}}
 function relNames(L){return L.map(x=>x.name).join(', ')||'none'}
 /* ---------- start flow: name, pick a country ---------- */
@@ -184,7 +184,7 @@ function startMission(){const m=S.missions[S.mi];if(!m)return;m.base=mbase(m);S.
 function checkMission(){const m=S.missions&&S.missions[S.mi];if(!m||S.mReady)return;if(mprog(m)>=m.n){S.mReady=true;toast('Mission complete: '+m.t+'. Claim your reward.');updStat()}}
 function claimMission(){const m=S.missions[S.mi];if(!m||!S.mReady)return;give(m.rw);S.mReady=false;m.done=true;S.mi++;if(S.mi<S.missions.length){startMission();note('New mission: '+S.missions[S.mi].t)}else note('All missions complete. Keep ruling.');updHUD();openQuests()}
 function openQuests(){checkMission();const M=S.missions||[],m=M[S.mi];let h='<div class="bn"><span>Missions '+Math.min(S.mi+1,M.length)+' of '+M.length+' &middot; Experience '+S.xp+'</span></div><div class="sbody">';
-  const rw=o=>{let r='';for(const x in o)r+='<span class="rwi">'+(x==='xp'?'<b style="color:#d8681a">Ex</b>':ic(x==='coins'?'coin':x,16))+fmt(o[x])+'</span>';return r};
+  const rw=o=>{let r='';for(const x in o)r+='<span class="rwi">'+(x==='xp'?'<b style="color:#d8681a" title="Experience">XP&nbsp;</b>':ic(x==='coins'?'coin':x,16))+fmt(o[x])+'</span>';return r};
   if(m){const p=Math.min(mprog(m),m.n),pc=m.k==='rel'||m.k==='appr'||m.k==='gov'||m.k==='agree'||m.k==='cap'?Math.min(100,Math.round(100*p/m.n)):Math.min(100,Math.round(100*p/m.n));
     h+='<div class="qcard cur"><div class="qic">'+ic(m.ic,40)+'</div><div class="qmid"><div class="qt" style="background:linear-gradient(#4a8f8d,#2f6f6f)">'+m.t+'</div><div class="qpb"><i style="width:'+pc+'%"></i><span>'+fmt(p)+' / '+fmt(m.n)+'</span></div><div class="qrw">Reward: '+rw(m.rw)+'</div></div>'+(S.mReady?'<div class="btn gold sm" onclick="claimMission()">Claim</div>':(S.day<(m.day||0)?'<div class="qip">Day '+m.day+'</div>':'<div class="qip">In progress</div>'))+'</div>';
     if(S.mi+1<M.length)h+='<div class="qcard lock"><div class="qic">'+ic('clock',34)+'</div><div class="qmid"><div class="qt" style="background:linear-gradient(#8a8a8a,#5a5a5a)">Next mission</div><div class="qrw">Unlocks when this mission is finished.</div></div></div>'}

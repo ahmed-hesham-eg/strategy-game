@@ -295,7 +295,7 @@ body,.sc,#top,#date,.panel{font-variant-numeric:tabular-nums}
 input{user-select:text;-webkit-user-select:text}
 .layer{display:none}.layer.full{z-index:70}#top,.sq,.gbtn,#nav,#date,#hud{}#l1{z-index:50}#l2{z-index:80}
 </style></head><body><div id="root"><div id="app">
-<div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+<div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
 <div id="bot"><div id="bl"></div><div id="nav"></div><div id="br"></div></div>
 <div id="avatarw" onclick="openMenu()"></div><div id="flagbtn" onclick="popRules()"><div id="flagw" style="width:100%;height:100%"></div></div>
@@ -729,7 +729,7 @@ function tickDay(){
 }
 function finish(it){
   if(it.t==='build'){S.bcnt[it.id]+=it.qty;S.bq[it.id]=(S.bq[it.id]||0)-it.qty;toast(BYID[it.id].n+' x'+it.qty+' built')}
-  else if(it.t==='train'){S.units[it.id]+=it.qty;if(it.id==='tank')S.trained.tank+=it.qty;toast(it.qty+' '+UBYID[it.id].n+' ready')}
+  else if(it.t==='train'){S.units[it.id]+=it.qty;S.bq['u'+it.id]=(S.bq['u'+it.id]||0)-it.qty;if(it.id==='tank')S.trained.tank+=it.qty;toast(it.qty+' '+UBYID[it.id].n+' ready')}
   else if(it.t==='act'){const a=ACTS.find(x=>x.k===it.k),c=CD[it.iso];if(a.flag)fl(it.iso)[a.flag]=!it.off;
     if(a.eff)a.eff(c);if(a.k==='troops'){}toast(a.n+' done: '+c.name)}
   else if(it.t==='trade'){S.res[it.res]+=it.qty;toast(fc(it.qty)+' '+RNAME[it.res]+' arrived')}
@@ -907,17 +907,17 @@ function doBuild(inst){const b=BYID[BM.id],cost=bmCost(),gm=bgems(b,BM.q);if(!ca
   pay(cost);if(inst){S.gems-=gm;S.bcnt[b.id]+=BM.q;toast(b.n+' x'+BM.q+' built')}else{S.q.push({t:'build',id:b.id,qty:BM.q,left:b.days});S.bq[b.id]=(S.bq[b.id]||0)+BM.q;toast(b.n+' started: '+b.days+' days')}
   closeModal();updHUD();refreshOpen()}
 /* ================= TRADE ================= */
-let TR={res:'wood',iso:'PAN',q:1};
-function openTrade(r){if(r&&RPRICE[r])TR.res=r;if(!CD[TR.iso]||S.cap[TR.iso])TR.iso='CAN';renderTrade()}
+let TR={res:'wood',iso:null,q:1};
+function openTrade(r){if(r&&RPRICE[r])TR.res=r;if(!TR.iso||!CD[TR.iso]||S.cap[TR.iso]){const nb=Object.keys(CD).filter(i=>i!==MY&&!S.cap[i]).sort((a,b)=>dist(a)-dist(b));TR.iso=nb[0]||'CAN'}renderTrade()}
 function trPrice(){let p=RPRICE[TR.res]*(1.08/1.08);const f=fl(TR.iso);if(f.trade)p*=.85;p*=1+(50-S.rel[TR.iso])/500;return Math.round(p*TR.q*100)/100}
 function trDays(){return Math.max(2,Math.round(dist(TR.iso)/45))}
 function trUpd(){renderTrade();const e=$('#trq');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}}
 function trMax(){TR.q=Math.max(1,Math.floor(S.coins/(trPrice()/TR.q)));renderTrade()}
 function pickTrade(){pickCountry('Trade partner',i=>{TR.iso=i;renderTrade()},c=>fl(c.iso).embassy||true)}
-function doTrade(inst){const p=trPrice(),dd=trDays(),gm=Math.round(dd*.55);if(S.coins<p){toast('Not enough coins');return}if(inst&&S.gems<gm){toast('Not enough prestige');return}S.coins-=p;
+function doTrade(inst){const p=trPrice(),dd=trDays(),gm=Math.max(2,Math.round(p/250));if(S.coins<p){toast('Not enough coins');return}if(inst&&S.gems<gm){toast('Not enough prestige');return}S.coins-=p;
   if(inst){S.gems-=gm;S.res[TR.res]+=TR.q;toast(fc(TR.q)+' '+RNAME[TR.res]+' bought')}else{S.q.push({t:'trade',res:TR.res,qty:TR.q,left:dd,iso:TR.iso});toast('Contract signed: delivery in '+dd+' days')}closeModal();updHUD();refreshOpen()}
 /* ================= INFO MODAL ================= */
-function popRules(){infoModal('Population','<p class="pt">If the population declines by more than ten times, the game ends with a revolt.</p><p class="pt">To increase the birth rate: keep taxes low, keep a food surplus, and raise funding for healthcare, law enforcement and environmental safety.</p><p class="pt">Annexing territory is the fastest way to grow your population.</p><p class="pt">Now: '+fc(S.pop)+' people, '+(S.popDelta>=0?'+':'')+fc(S.popDelta)+' a day. Food surplus: '+fc(foodSurplus())+' a day.</p>','man',['Resources','openRes(0)'])}
+function popRules(){infoModal('Population','<p class="pt">If the population declines by more than ten times, the game ends with a revolt.</p><p class="pt">To increase the birth rate: keep taxes low, keep a food surplus, and raise funding for healthcare, law enforcement and environmental safety.</p><p class="pt">Annexing territory is the fastest way to grow your population.</p><p class="pt">Now: '+fc(S.pop)+' people, '+(S.popDelta>=0?'+':'')+fc(S.popDelta)+' a day. '+(foodSurplus()>=0?'Food surplus: ':'Food deficit: ')+fc(Math.abs(foodSurplus()))+' a day.</p>','man',['Resources','openRes(0)'])}
 /* relief detail tiles: finer terrain loads as you zoom in */
 (function(){const T={2:{c:4,r:3,w:1800,h:1545,u:1},3:{c:6,r:4,w:1200,h:1158.667,u:1.5},4:{c:8,r:6,w:900,h:900,u:2.5}},Y0=-501.94,H=4633.37;
  function lvl(){const e=V.k*(window.devicePixelRatio||1);return e>1.7?4:e>.9?3:e>.42?2:1}
@@ -979,7 +979,7 @@ function claimQ(id){const d=qdef(id);give(d.rw);S.qs[id].done=true;toast('Reward
 function openMenu(){infoModal('Menu','<div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><div class="btn green" onclick="openQuests()">Quests</div><div class="btn green" onclick="popRules()">Population rules</div><div class="btn green" onclick="openRes(0)">Resources</div><div class="btn teal" onclick="newGame()">New Game</div></div>','man')}
 function openTreasury(){const pd=perDay();infoModal('Treasury','<div class="row"><span>Coins</span><span>'+fc(S.coins)+'</span></div><div class="row"><span>Income per day</span><span>'+sgn(pd.coins,fc)+'</span></div><div class="row"><span>Prestige</span><span>'+S.gems+'</span></div><div class="row"><span>Stars</span><span>'+S.stars+'</span></div><p class="pt">Prestige pays for Instantly actions. It is earned by playing: missions, good decisions, a stable mood and power. It cannot be bought.</p><p class="pt">Stars grow by 3 for every country you hold.</p>','doc')}
 function exGem(){if(S.coins<1e5){toast('You need 100k coins');return}S.coins-=1e5;S.gems+=10;toast('+10 gems');updHUD();openTreasury()}
-function openChat(){infoModal('Advisors','<p class="pt"><b>Chief of Staff:</b> Our army is '+fmt(armyPower())+' strong. Egypt, '+CD.EGY.name+', sits at '+Math.round(S.rel.EGY)+' relations.</p><p class="pt"><b>Treasurer:</b> Income is '+fc(perDay().coins)+' coins a day. Food surplus: '+fc(foodSurplus())+' a day.</p><p class="pt"><b>Engineer:</b> Electricity surplus is '+surplus()+'. Every new factory eats power. Keep it above zero or output halves.</p>','man')}
+function openChat(){infoModal('Advisors','<p class="pt"><b>Chief of Staff:</b> Our army is '+fmt(armyPower())+' strong. '+CD.EGY.name+', sits at '+Math.round(S.rel.EGY)+' relations.</p><p class="pt"><b>Treasurer:</b> Income is '+fc(perDay().coins)+' coins a day. '+(foodSurplus()>=0?'Food surplus: ':'Food deficit: ')+fc(Math.abs(foodSurplus()))+' a day.</p><p class="pt"><b>Engineer:</b> Electricity surplus is '+surplus()+'. Every new factory eats power. Keep it above zero or output halves.</p>','man')}
 function openMail(){infoModal('Mail','<p class="pt"><b>Welcome, President.</b> Tap a country on the map to open its sheet. Build in Buildings, research in the lab, train in the Army, and send armies from the Military menu.</p><p class="pt">Play, pause and fast-forward at the bottom right move the calendar. Each day runs production, builds, research and treaties.</p>','man')}
 function openNews(){const l=S.log.slice(0,12).map(x=>'<p class="pt">Day '+x.d+': '+x.t+'</p>').join('')||'<p class="pt">No news yet. Press play.</p>';infoModal('News',l,'doc')}
 function claimGift(){if(S.gift<1){toast('The daily gift is not ready yet');return}S.gift--;S.gems+=5;toast('+5 gems from the gift');updHUD()}
@@ -994,7 +994,7 @@ Object.values(CD).forEach(c=>c.army0=c.army);
    if(p[0]==='day')for(let i=0;i<+p[1];i++)tickDay();
    if(p[0]==='sheet')openSheet(p[1]||'EGY',+p[2]||0);else if(p[0]==='army')openArmy();else if(p[0]==='build'){BC=p[1]||'p';openBuild()}else if(p[0]==='bm'){openBuild();openBuildModal(p[1]||'water')}
    else if(p[0]==='research')openResearch();else if(p[0]==='branch')openBranch(p[1]||'war');else if(p[0]==='chain')openChain();else if(p[0]==='attack'){openAttack(p[1]||'CAN')}
-   else if(p[0]==='victory')openVictory();else if(p[0]==='quests')openQuests();else if(p[0]==='trade'){TR.iso='PAN';openTrade()}else if(p[0]==='res')openRes(0);else if(p[0]==='military')openMil();else if(p[0]==='info')popRules();
+   else if(p[0]==='victory')openVictory();else if(p[0]==='quests')openQuests();else if(p[0]==='trade'){openTrade()}else if(p[0]==='res')openRes(0);else if(p[0]==='military')openMil();else if(p[0]==='info')popRules();
    else if(p[0]==='train'){openArmy();openTrain(p[1]||'tank')}else if(p[0]==='view'){const m=p[1].split(',');V.k=+m[2];const [x,y]=mproj(+m[0],+m[1]);V.x=773-x*V.k;V.y=360-y*V.k;clampV();drawMap()}
   }catch(e){document.title='ERR '+e.message;console.error(e)}},60)})();
 window.G={S,CD,openSheet,openAttack};
@@ -1055,6 +1055,7 @@ function renderSheet(){
   const c=CD[SH.iso],r=Math.round(S.rel[SH.iso]),f=relFace(r),fg=fl(SH.iso);let b='';
   b+='<div class="bn">'+flag(SH.iso,22,15)+'<span>'+c.name+' · '+c.cap+'</span></div>';
   b+='<div class="stats">'+chip('coin',fmt(c.coins))+chip('arm',fmt(c.army))+chip('head',fmt(c.pop))+'<span class="rl">'+ic(f[0],18)+f[1]+' ('+r+')</span></div>';
+  b+='<div style="padding:6px 10px 0"><div class="btn gold" style="text-align:center" onclick="TR.iso=SH.iso;openTrade()">Trade with '+c.name+'</div></div>';
   b+='<div class="sbody">';
   if(SH.pg<=2){b+='<div class="agrid">';ACTS.filter(a=>a.pg===SH.pg).forEach(a=>{const dead=a.flag&&fg[a.flag];
     b+='<div class="acard'+(dead?' dead':'')+'" onclick="actClick(\''+a.k+'\')"><div class="th">'+actThumb(a.art,a.k)+'<i class="abadge">'+ic(AIC[a.k]||'info',15)+'</i></div><div class="cap">'+(dead?a.off:a.n)+'</div></div>'});b+='</div>'}
@@ -1121,7 +1122,7 @@ function pickCountry(title,cb,filter){window._pk=cb;const list=Object.values(CD)
   fmodal(mdl(h+'</div>','min(340px,calc(100% - 16px))'))}
 function openRes(full,sel){
   const row=r=>'<div class="row clk" '+(sel?'onclick="pickRes(\''+r[0]+'\')"':'')+'><span>'+r[1]+'</span><span class="rv">'+(full?fc(S.res[r[0]]):fmt(S.res[r[0]]))+ic(r[0],18)+'</span></div>';
-  let h='<div class="bn"><span>Resources</span></div><div class="sbody">'+RES.map(row).join('')+'<div class="sub">Equipment</div>'+EQP.map(row).join('')+'</div>';
+  let h='<div class="bn"><span>Resources</span></div><div class="sbody">'+RES.map(row).join('')+'<div class="sub">Equipment</div>'+EQP.map(row).join('')+'</div>'+(sel?'':'<div class="mfoot"><div class="btn gold" style="width:100%" onclick="closeModal();openTrade()">Trade / Market</div></div>');
   F2.innerHTML='<div class="ov dim" style="align-items:flex-start;padding-top:36px" onclick="if(event.target===this)closeModal()">'+mdl(h,'min(260px,calc(100% - 16px))')+'</div>';F2.style.display='block'}
 /* buildings */
 function setNavMain(i){setNav(null);const h=$('#nav').children[i];if(h){h.classList.add('on')}}
@@ -1143,10 +1144,10 @@ function renderBM(){const b=BYID[BM.id],cost=bmCost();const gm=bgems(b,BM.q);
   fmodal(mdl(h,'min(540px,calc(100% - 16px))'))}
 function bmProd(){const b=BYID[BM.id],m=1+rbonus('eco');if(b.out){const r=Object.keys(b.out)[0];return fmt(b.out[r]*BM.q*m)+' '+ic(r==='coins'?'coin':r,18)}return fmt(b.elec*BM.q)+' '+ic('bolts',18)}
 /* trade */
-function renderTrade(){if(!CD[TR.iso]){TR.iso='CAN'}const c=CD[TR.iso];const price=trPrice(),dd=trDays(),gm=Math.round(dd*.55);
+function renderTrade(){if(!CD[TR.iso]){TR.iso='CAN'}const c=CD[TR.iso];const price=trPrice(),dd=trDays(),gm=Math.max(2,Math.round(price/250));
   const h='<div class="bn"><span>Trade</span></div><div class="trsel"><div><label>Product:</label><div class="sel" onclick="openRes(1,1)">'+ic('tri',10)+ic(TR.res,20)+RNAME[TR.res]+'</div></div><div><label>State:</label><div class="sel" onclick="pickTrade()">'+ic('tri',10)+flag(TR.iso,24,16)+c.name+'</div></div></div>'
    +bar2(0,TR.q,'trq','TR.q=Math.max(1,Math.floor(+this.value||1));trUpd()','trMax()','+1k','TR.q+=1000;renderTrade()')
-   +'<div class="mrows"><div class="row"><span>Contract price:</span><span class="rv">'+fmt(price)+' '+ic('coin',20)+'</span></div></div>'
+   +'<div class="mrows"><div class="row"><span>Contract price:</span><span class="rv">'+fmt(price)+' '+ic('coin',20)+' <span style="font-size:11px;opacity:.7">('+fmt(Math.round(price/TR.q*100)/100)+' / unit)</span></span></div></div>'
    +twoBtn('<div class="btn gold two" onclick="doTrade(1)">Instantly<span class="sub">'+ic('gem',14)+gm+'</span></div>','<div class="btn green two" onclick="doTrade(0)">Buy<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
   fmodal(mdl(h,'min(500px,calc(100% - 16px))'));S.mode='res'}
 /* ================= MILITARY / ARMY ================= */
@@ -1282,10 +1283,10 @@ const STORY={
  KOR:['Tech tiger','Strong industry and a US alliance. North Korea next door is the constant threat.'],
  FRA:['Nuclear republic','Nuclear power, strong EU and NATO ties. Tension in the Sahel and with Algeria.']};
 function profile(iso){const c=CD[iso],t=relTable(iso);let title,text;
-  const cls=c.pop>2e8?'Superpower':c.pop>6e7?'Major power':c.pop>1.5e7?'Regional power':c.pop>3e6?'Small state':'Micro state';
+  const cls=c.pop>2e8&&c.army>=1e6?'Superpower':c.pop>6e7?'Major power':c.pop>1.5e7?'Regional power':c.pop>3e6?'Small state':'Micro state';
   if(STORY[iso]){title=STORY[iso][0];text=STORY[iso][1]}
-  else{title=cls;const dep=(c.dep||[]).filter(x=>x!=='gold');const arm=c.army/c.pop>.012?'a large army for its size':c.army/c.pop<.003?'a small army':'a modest army';
-    text='Population '+fmt(c.pop)+', '+arm+(dep.length?', resources: '+dep.slice(0,3).map(d=>RNAME[d]||d).join(', '):'')+'. Little industry to start. Build power, lumber and factories first.'}
+  else{title=cls;const dep=(c.dep||[]);const arm=c.army/c.pop>.012?'a large army for its size':c.army/c.pop<.003?'a small army':'a modest army';
+    text='Population '+fmt(c.pop)+', '+arm+(dep.length?', resources: '+dep.map(d=>RNAME[d]||d).join(', '):'')+'. Little industry to start. Build power, lumber and factories first.'}
   return{title,text,t}}
 function relNames(L){return L.map(x=>x.name).join(', ')||'none'}
 /* ---------- start flow: name, pick a country ---------- */
@@ -1432,7 +1433,7 @@ function startMission(){const m=S.missions[S.mi];if(!m)return;m.base=mbase(m);S.
 function checkMission(){const m=S.missions&&S.missions[S.mi];if(!m||S.mReady)return;if(mprog(m)>=m.n){S.mReady=true;toast('Mission complete: '+m.t+'. Claim your reward.');updStat()}}
 function claimMission(){const m=S.missions[S.mi];if(!m||!S.mReady)return;give(m.rw);S.mReady=false;m.done=true;S.mi++;if(S.mi<S.missions.length){startMission();note('New mission: '+S.missions[S.mi].t)}else note('All missions complete. Keep ruling.');updHUD();openQuests()}
 function openQuests(){checkMission();const M=S.missions||[],m=M[S.mi];let h='<div class="bn"><span>Missions '+Math.min(S.mi+1,M.length)+' of '+M.length+' &middot; Experience '+S.xp+'</span></div><div class="sbody">';
-  const rw=o=>{let r='';for(const x in o)r+='<span class="rwi">'+(x==='xp'?'<b style="color:#d8681a">Ex</b>':ic(x==='coins'?'coin':x,16))+fmt(o[x])+'</span>';return r};
+  const rw=o=>{let r='';for(const x in o)r+='<span class="rwi">'+(x==='xp'?'<b style="color:#d8681a" title="Experience">XP&nbsp;</b>':ic(x==='coins'?'coin':x,16))+fmt(o[x])+'</span>';return r};
   if(m){const p=Math.min(mprog(m),m.n),pc=m.k==='rel'||m.k==='appr'||m.k==='gov'||m.k==='agree'||m.k==='cap'?Math.min(100,Math.round(100*p/m.n)):Math.min(100,Math.round(100*p/m.n));
     h+='<div class="qcard cur"><div class="qic">'+ic(m.ic,40)+'</div><div class="qmid"><div class="qt" style="background:linear-gradient(#4a8f8d,#2f6f6f)">'+m.t+'</div><div class="qpb"><i style="width:'+pc+'%"></i><span>'+fmt(p)+' / '+fmt(m.n)+'</span></div><div class="qrw">Reward: '+rw(m.rw)+'</div></div>'+(S.mReady?'<div class="btn gold sm" onclick="claimMission()">Claim</div>':(S.day<(m.day||0)?'<div class="qip">Day '+m.day+'</div>':'<div class="qip">In progress</div>'))+'</div>';
     if(S.mi+1<M.length)h+='<div class="qcard lock"><div class="qic">'+ic('clock',34)+'</div><div class="qmid"><div class="qt" style="background:linear-gradient(#8a8a8a,#5a5a5a)">Next mission</div><div class="qrw">Unlocks when this mission is finished.</div></div></div>'}
@@ -1541,7 +1542,7 @@ function openNation(tab){tab=tab||S.ntab||'bud';S.ntab=tab;const X=ex(),U=UNIT()
   const pd=perDay(),inc=pd.coins;
   if(tab==='bud'){const mc=S.mu*Object.values(S.min).reduce((a,b)=>a+b,0),ip=Math.round(X.debt*.0004*(1+X.rate/10));
     h+=nrow('Net income per day',(inc>=0?'+':'')+fmt(inc),inc<0?'#c0392b':'#2e7d32')+nrow('Tax rate '+S.taxr+'%','<span>'+nbtn('-','taxSet(-2);openNation()')+' '+nbtn('+','taxSet(2);openNation()')+'</span>')+nrow('Ministries cost per day',fmt(mc))+nrow('Debt',fmt(X.debt),X.debt>S.taxes*400?'#c0392b':'')+nrow('Interest per day',fmt(ip))
-    +nrow('Borrow '+fmt(U*3)+' coins',nbtn('Borrow','borrow('+U*3+')','gold'))+nrow('Repay '+fmt(U*3),nbtn('Repay','repay('+U*3+')'))
+    +nrow('Borrow '+fmt(U*3)+' coins',nbtn('Borrow','borrow('+U*3+')','gold'))+nrow('Repay '+fmt(U*3),nbtn('Repay','repay('+U*3+')'))+nrow('Trade / Market',nbtn('Open','openTrade()','gold'))
     +'<p class="pt">High taxes bring money but cut approval. Debt costs interest every day and drags approval when it grows beyond 400 days of tax income.</p>'}
   if(tab==='bank'){h+=nrow('Inflation',X.infl.toFixed(1)+'%',X.infl>6?'#c0392b':'#2e7d32')+nrow('Price level (trade costs)','x'+X.pidx.toFixed(2))+nrow('Policy interest rate',X.rate.toFixed(1)+'%<span> '+nbtn('-','setRate(-.5)')+' '+nbtn('+','setRate(.5)')+'</span>')
     +nrow('Print money (+'+fmt(U*4)+' coins, inflation +1.5)',nbtn('Print','printMoney('+U*4+')','gold'))
@@ -1987,7 +1988,7 @@ function mDrop(id){S.mAct=(S.mAct||[]).filter(x=>x.id!==id);openQuests()}
 function mClaim(id){const m=(S.mAct||[]).find(x=>x.id===id);if(!m||mprog(m)<m.n)return;give(m.rw);S.mAct=S.mAct.filter(x=>x.id!==id);if(!S.mDone)S.mDone=[];S.mDone.push(id+':'+S.day);S.mAny=1;note('Mission done: '+m.t);updHUD();openQuests()}
 checkMission=function(){(S.mAct||[]).forEach(m=>{if(!m.rdy&&mprog(m)>=m.n){m.rdy=1;toast('Mission complete: '+m.t+'. Open Missions to claim.')}})};
 openQuests=function(){S._qopen=1;checkMission();const act=S.mAct||[];let h='<div class="bn"><span>Missions &middot; Experience '+S.xp+'</span></div><div class="sbody">';
- const rw=o=>{let r='';for(const x in o)r+='<span class="rwi">'+(x==='xp'?'<b style="color:#d8681a">Ex</b>':ic(x==='coins'?'coin':x,16))+fmt(o[x])+'</span>';return r};
+ const rw=o=>{let r='';for(const x in o)r+='<span class="rwi">'+(x==='xp'?'<b style="color:#d8681a" title="Experience">XP&nbsp;</b>':ic(x==='coins'?'coin':x,16))+fmt(o[x])+'</span>';return r};
  const tg=t=>'<span style="font-size:11px;font-weight:700;color:#fff;background:'+TIERS[t-1][1]+';border-radius:5px;padding:1px 6px;margin-left:6px">'+TIERS[t-1][0]+'</span>';
  h+='<div class="sub">Your missions ('+act.length+' of 3)</div>';
  if(!act.length)h+='<p class="pt">Pick a mission below. They match how your country is doing now.</p>';
@@ -2853,7 +2854,7 @@ openMail=function(sel){const b=S.inbox10||[];const tab=S.mtab11||'all';const L=b
  let r='<p style="font-size:12px;padding:10px;margin:0">Select a message.</p>';
  if(cur){const m=cur[0];const pend=m.ev&&S.scene9&&S.scene9.id===m.ev,c=pend?card10(S.scene9):null;
   r='<div style="display:flex;gap:8px;align-items:center;margin-bottom:5px">'+senderIcon11(m)+'<div><b style="font-size:13px;line-height:1.2">'+m.title+'</b><div style="font-size:11px;opacity:.75">'+(m.from||'')+' &middot; '+dd10(m.d)+'</div></div></div>';
-  if(pend){const left=Math.max(0,CFG10.expireDays-(S.day-S.scene9.d0));r+='<div style="font-size:11px;font-weight:700;color:'+(left<=7?'#a81818':'#7a4e00')+';margin-bottom:4px">Reply by day '+(S.scene9.d0+CFG10.expireDays)+' ('+left+' days left)</div>'}
+  if(pend){const left=Math.max(0,CFG10.expireDays-(S.day-S.scene9.d0));r+='<div style="font-size:11px;font-weight:700;color:'+(left<=7?'#a81818':'#7a4e00')+';margin-bottom:4px">Reply by '+dd10(S.scene9.d0+CFG10.expireDays)+' ('+left+' days left)</div>'}
   r+='<div style="height:128px;border-radius:6px;overflow:hidden;border:1.5px solid #b8912f;display:flex;justify-content:center;background:#2a3a4a;margin-bottom:6px"><div style="width:100%;height:128px">'+actThumb(evArt13(m.ev,m.cat),104).replace('slice','meet')+'</div></div>';
   if(c){r+='<p class="pt" style="font-size:12px;margin:0 0 4px">'+c.text+'</p>';for(const k of ['war','fin','for','spy','ppl'])if(c.ev.adv&&c.ev.adv[k])r+=adv9(k,tok10(c.ev.adv[k],c.tk));
    c.ev.opts.forEach((o,j)=>r+='<div class="btn '+(j?'green':'gold')+'" style="margin:4px 0 0;flex-direction:column;line-height:1.25;padding:3px 8px;height:auto" onclick="pickMail11('+j+')"><b style="font-size:12px">'+tok10(o.t,c.tk)+'</b><span style="font-size:11px;font-weight:700;background:rgba(255,248,224,.95);border-radius:6px;padding:2px 6px;margin-top:2px">'+pv10(o,c.tk)+'</span></div>')}
@@ -2895,8 +2896,8 @@ function bldFor12(r){return BLD.find(b=>b.out&&b.out[r]&&b.id!=='gold')}
 openRes=function(full,sel){const pd=perDay(),last=S.last||S.res;
  const row=(r,eq)=>{const id=r[0],st=S.res[id]||0,made=(pd[id]||0),net=(st-(last[id]!==undefined?last[id]:st));const used=Math.max(0,made-net);const mo=n=>(n>=0?'+':'')+fmt(Math.round(n*30));
   const b=bldFor12(id),zero=!eq&&id!=='food'&&id!=='water'&&made<=0&&b&&hasDep12(b.id);const nc=net>0?'#17701f':net<0?'#a81818':'#555';
-  return'<div class="rfl"'+(sel?' onclick="pickRes(\''+id+'\')" style="cursor:pointer"':'')+'><span style="flex:none">'+ic(id,20)+'</span><span style="flex:1;min-width:0"><b>'+r[1]+'</b><br><span style="font-size:11px;opacity:.75">Made '+fmt(Math.round(made*30))+' / mo &middot; Used '+fmt(Math.round(used*30))+' / mo</span></span><span class="c"><b>'+(full?fc(st):fmt(st))+'</b><br><span style="font-size:11px;color:'+nc+';font-weight:700">'+(net>0?'\u25B2 ':net<0?'\u25BC ':'')+mo(net)+' / mo</span></span>'+(zero?'<span onclick="event.stopPropagation();closeModal();openBuildModal(\''+b.id+'\')" title="You make none. Tap to build" style="flex:none;cursor:pointer;background:#c8281e;border-radius:6px;padding:2px 3px;border:1.5px solid #fff">'+ic('factory',16,'color:#fff')+'</span>':'')+'</div>'};
- let h='<div class="bn"><span>Resources</span></div><div class="sbody" style="max-height:calc(100% - 90px);overflow:auto">'+RES.map(r=>row(r,0)).join('')+'<div class="sub">Equipment</div>'+EQP.map(r=>row(r,1)).join('')+'<p class="pt" style="font-size:11px;margin:5px 4px">Red factory icon: you produce none. Tap it to build one.</p></div>';
+  return'<div class="rfl"'+(sel?' onclick="pickRes(\''+id+'\')" style="cursor:pointer"':'')+'><span style="flex:none">'+ic(id,20)+'</span><span style="flex:1;min-width:0"><b>'+r[1]+'</b><br><span style="font-size:11px;opacity:.75">'+(made<0?'Net -'+fmt(Math.round(-made*30))+' / mo: uses more than it makes':'Made '+fmt(Math.round(made*30))+' / mo &middot; Used '+fmt(Math.round(used*30))+' / mo')+'</span></span><span class="c"><b>'+(full?fc(st):fmt(st))+'</b><br><span style="font-size:11px;color:'+nc+';font-weight:700">'+(net>0?'\u25B2 ':net<0?'\u25BC ':'')+mo(net)+' / mo</span></span>'+(zero?'<span onclick="event.stopPropagation();closeModal();openBuildModal(\''+b.id+'\')" title="You make none. Tap to build" style="flex:none;cursor:pointer;background:#c8281e;border-radius:6px;padding:2px 3px;border:1.5px solid #fff">'+ic('factory',16,'color:#fff')+'</span>':'')+'</div>'};
+ let h='<div class="bn"><span>Resources</span></div><div class="sbody" style="max-height:calc(100% - 90px);overflow:auto">'+RES.map(r=>row(r,0)).join('')+'<div class="sub">Equipment</div>'+EQP.map(r=>row(r,1)).join('')+'<p class="pt" style="font-size:11px;margin:5px 4px">Red factory icon: you produce none. Tap it to build one.</p></div>'+(sel?'':'<div class="mfoot"><div class="btn gold" style="width:100%" onclick="closeModal();openTrade()">Trade / Market</div></div>');
  F2.innerHTML='<div class="ov dim" style="align-items:flex-start;padding-top:36px" onclick="if(event.target===this)closeModal()">'+mdl(h,'min(470px,calc(100% - 16px))')+'</div>';F2.style.display='block';document.body.classList.add('mopen')};
 /* ---- four taxes ---- */
 function sync12(){const t=S.tx10||(S.tx10={inc:S.taxr,corp:S.taxr,vat:S.taxr,cus:S.taxr});const avg=Math.round(TAXES10.reduce((a,x)=>a+x.w*t[x.k],0));if(avg!==S.taxr){const d=S.taxr-avg;TAXES10.forEach(x=>t[x.k]=Math.max(8,Math.min(45,t[x.k]+d)))}return t}
@@ -4029,7 +4030,7 @@ function advisor31(k){
      +'<div class="mfoot"><div class="btn gold adv31go" onclick="closeModal();'+a.go+'">'+a.btn+'</div><div class="btn green" onclick="closeModal()">Close</div></div>';
     fmodal(mdl(h,'min(500px,calc(100% - 16px))'));return 1}catch(e){console.log('adv31',e);return 0}}
 window.advisor31=advisor31;
-const _us=updStat;updStat=function(){_us.apply(this,arguments);try{const e=document.getElementById('stat');if(e&&S.min&&!e.querySelector('.army31')){const d=document.createElement('div');d.className='sc ok army31';d.innerHTML=ic('helmet',14)+fmt(Math.round(CD[MY].army||0));e.appendChild(d)}}catch(x){}};
+const _us=updStat;updStat=function(){_us.apply(this,arguments);try{const e=document.getElementById('stat');if(e&&S.min){let d=e.querySelector('.army31');if(!d){d=document.createElement('div');d.className='sc ok army31';e.appendChild(d)}d.innerHTML=ic('helmet',14)+fmt(Math.round(armyPower()))}}catch(x){}};
 const KEYS=['gems','iron','iron','pop','coins'];
 document.addEventListener('click',function(e){
   try{if(S.pick||S.over)return;const t=e.target&&e.target.closest&&e.target.closest('#topin .cnt,#stat .sc');if(!t)return;
@@ -5385,7 +5386,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;try{if(F2&&F2
 /* a paused game must not tick: some code sets S.speed=0 without stopping the timer */
 setInterval(()=>{try{if(S&&S.speed===0&&window._tm){clearInterval(window._tm);window._tm=null}}catch(e){}},200);
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130143219';
+window.BUILD50='20261130145518';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -5603,11 +5604,6 @@ window.addEventListener('load',function(){
    if(w.state==='installed'&&navigator.serviceWorker.controller)ui(w)})});
  }).catch(function(){})})})();
 </script>
-
-
-
-
-
 
 
 
