@@ -203,3 +203,7 @@ QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unv
 - DONE: Pension mail reply deadlines and list subtitle Arabic; signed cost such as -2.4k stays intact beside mood +3. Running mail proof deadline-mail-ar.png inspected. EN switch reminder chip returned English correctly in test (original stale-subject report not reproduced).
 - DONE: Newspaper deadline-passed template and commodity token (Food/Oil via shared trade template) Arabic. Pixel proof deadline-trade-paper-ar.png inspected.
 - DONE: Attack resource costs, including have suffix, Arabic; battle Occupied percentage Arabic even after partial legacy translation. Pixel proofs attack-cost-ar.png and battle-occupied-ar.png inspected. tests/deadline51.py records all four running-game paths.
+
+## Lane 1 treaty mails, build names, research durations
+- DONE: Embassy/trade/pact/alliance inbox titles, bodies and Bonus lines, monthly prestige mail, Build locked research names, Stock/Deposits/No deposit labels, Cold/Warm stance, achievement toast and no-battle hint Arabic. Duplicate English Chance of acceptance line removed. Running game proof treaty-mail-ar.png and build-x-ar.png inspected, tests/treaty52.py.
+- DONE: Research card durations 1.4y/N mo/N wk now Arabic years/months/weeks (was 1.4س). Proof research-dur-ar.png inspected, tests/resdur52.py.
