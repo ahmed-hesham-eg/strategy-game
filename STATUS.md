@@ -1,6 +1,5 @@
 # STATUS (recovery point: read this first)
 Working folder (workspace): /downloads/pg (source, build.py, shot.sh). Repo clone: /downloads/repo (branch autonomous-build). Sync source into repo with /downloads/sync_src.sh. Backups: /downloads/backups/*.zip.
-Git creds: run `tools vault write-file` for "GitHub Pages deploy token" (password+username) in the tools box, then `. /downloads/gitenv.sh` in the workspace. Never print the token.
 Build: cd /downloads/pg && python3 dedupe.py && python3 build.py ; PWA: python3 mkpwa.py (writes /downloads/pwa, then copy assets).
 Tests: headless chrome hashes flow, sim, audit, t7, svt:EGY must print AUDIT {"err":[]}.
 
