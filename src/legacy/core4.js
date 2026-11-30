@@ -21,6 +21,7 @@ toast=function(t){const e=document.querySelector('#newsbar span');e.textContent=
 /* day-1 hints */
 function hb(id){if(!S._hb)S._hb={};const cur=(S.bcnt[id]||0)+(S.bq[id]||0);if(S._hb[id]===undefined)S._hb[id]=cur;return cur-S._hb[id]}
 function hn(a){try{const m=(S.mAct||[]).find(x=>x&&x.a===a)||MCAT().find(x=>x.a===a);if(m&&m.n)return m.n}catch(e){}return S.s>.5?4:2}
+function need50(i){try{const id=i===0?'thermal':i===1?'farm':null;if(!id)return'';const c=BYID[id].cost,m=[];for(const r in c)if((r==='coins'?S.coins:S.res[r]||0)<c[r])m.push(fmt(c[r])+' '+(RNAME[r]||r));return m.length?' You need '+m.join(' and ')+' for one. Buy it in Trade, or build a Concrete Plant or Iron Mine first.':''}catch(e){return''}}
 const HINTS=[
  ['Start with power. Open Build (factory icon, bottom bar) and build 2 Thermal Power Plants.',()=>hb('thermal')>=hn('thermal')],
  ['Next, people need food. Build 2 Farms the same way.',()=>hb('farm')>=hn('farm')],
@@ -34,7 +35,7 @@ const HINTS=[
  window.hintTick=function(){try{if(typeof S==='undefined'||!S.bcnt||S.pick||(S.day||0)>14||S.hoff){d.classList.remove('on');return}hb('thermal');hb('farm');const i=S.hi||0;if(i>=HINTS.length||(S._hz!=null&&(S.day||0)<=S._hz&&!HINTS[i][1]())){d.classList.remove('on');return}
   if(HINTS[i][1]()){S.hi=i+1;S._hz=null;return hintTick()}
   if(F1.style.display==='block'||FL.style.display==='block'||F2.style.display==='block'||(typeof evOpen==='function'&&evOpen())||document.getElementById('start').style.display==='block'){d.classList.remove('on');return}
-  d.firstChild.textContent=(function(t){try{const g=hn;return t.replace(/build 2 Thermal Power Plants/,'build '+g('thermal')+' Thermal Power Plants').replace(/Build 2 Farms/,'Build '+g('farm')+' Farms')}catch(e){return t}})(HINTS[i][0]);d.classList.add('on')}catch(e){}};
+  d.firstChild.textContent=(function(t){try{const g=hn;return t.replace(/build 2 Thermal Power Plants/,'build '+g('thermal')+' Thermal Power Plants').replace(/Build 2 Farms/,'Build '+g('farm')+' Farms')}catch(e){return t}})(HINTS[i][0])+need50(i);d.classList.add('on')}catch(e){}};
  setInterval(hintTick,1200)})();
 wnews=function(t){S.log.unshift({d:S.day,t});if(S.log.length>40)S.log.pop();const e=document.querySelector('#newsbar span');e.textContent='Day '+S.day+': '+t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),6000)};
 (function(){const st=document.createElement('style');st.textContent='#wtick{display:none!important}';document.head.appendChild(st)})();

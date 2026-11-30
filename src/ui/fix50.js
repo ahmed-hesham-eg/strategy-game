@@ -206,6 +206,8 @@ window.gateRun50=function(){try{if(document.querySelector('.un50'))return;const 
 (function(){const _p=mprog;mprog=function(m){let v=_p.apply(this,arguments);try{if(m&&m.k==='build'&&m.got>v)v=m.got}catch(e){}return v};
  const _f=finish;finish=function(it){const r=_f.apply(this,arguments);try{if(it&&it.t==='build')(S.mAct||[]).forEach(m=>{if(m&&m.k==='build'&&m.a===it.id)m.got=(m.got||0)+(it.qty||0)})}catch(e){}return r};
  const _b=doBuild;doBuild=function(inst){const id=BM&&BM.id,q=BM&&BM.q,n0=S.bcnt[id]||0;const r=_b.apply(this,arguments);try{if(inst&&(S.bcnt[id]||0)>n0)(S.mAct||[]).forEach(m=>{if(m&&m.k==='build'&&m.a===id)m.got=(m.got||0)+q})}catch(e){}return r}})();
+/* fix50: the first two tutorial builds (power plants, farms) must be affordable from the starting stock in every country */
+(function(){const _b=beginGame;beginGame=function(){const r=_b.apply(this,arguments);try{if(S&&!S._st50&&(S.day||0)<=1){S._st50=1;const need={};['thermal','farm'].forEach(id=>{const n=hn(id),c=BYID[id].cost;for(const x in c)need[x]=(need[x]||0)+c[x]*n});for(const x in need)if(x!=='coins'&&(S.res[x]||0)<need[x])S.res[x]=need[x]}}catch(e){}return r}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
 window.BUILD50=window.BUILD50||'dev';
 (function(){
