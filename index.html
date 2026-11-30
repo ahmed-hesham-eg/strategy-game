@@ -5372,6 +5372,16 @@ document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&(t.cl
 let busy=0;
 new MutationObserver(()=>{if(busy)return;busy=1;requestAnimationFrame(()=>{busy=0;try{document.querySelectorAll('.sbody,.ibody').forEach(sb=>{const v=saved[keyOf(sb)];if(v>0&&sb.scrollTop===0&&!sb.__rs50){sb.__rs50=1;sb.scrollTop=v}})}catch(e){}})}).observe(document.body,{childList:true,subtree:true});
 })();
+/* windows: top-level windows replace each other; Escape closes the top one only */
+(function(){
+['openNews','openMail','openQuests','openMenu','openSet22','openTreasury'].forEach(n=>{
+ const f=window[n]||(typeof eval(n)==='function'?eval(n):null);if(!f)return;
+ const w=function(){try{if(F1&&F1.style.display!=='none'&&F1.innerHTML)closeMain();closeModal()}catch(e){}return f.apply(this,arguments)};
+ try{window[n]=w;eval(n+'=w')}catch(e){}
+});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;try{if(F2&&F2.innerHTML){closeModal()}else if(F1&&F1.style.display!=='none'&&F1.innerHTML){closeMain()}else return;e.preventDefault()}catch(x){}});
+})();
+
 
 function flowTest(){const out={err:[]};window.addEventListener('error',e=>out.err.push(String(e.message)));
  try{const s=$('#start');s.style.display='flex';s.classList.remove('gone');startGame();out.step2=s.classList.contains('s2');
@@ -5866,6 +5876,7 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 </script><!--L4-END-->
+
 
 
 
