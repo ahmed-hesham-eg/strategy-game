@@ -21,7 +21,7 @@ const ADV={
 function advisor31(k){
   const a=ADV[k];if(!a)return 0;
   try{
-    const f=(window.LEAD26&&LEAD26.face)?LEAD26.face({h:hash('adv31'+k)},64):'';
+    const f=(window.LEAD26&&LEAD26.face)?LEAD26.face({h:hash('adv31'+k),g:/^(Leila|Nadia|Hana)/.test(a.name)?'f':'m'},64):'';
     let h='<div class="bn"><span>'+a.role+'</span></div><div class="mpad" style="padding:8px 12px"><div style="display:flex;gap:10px;align-items:flex-start"><div style="flex:none;width:64px;height:64px;border-radius:8px;overflow:hidden;border:2px solid #b8912f">'+f+'</div><div style="min-width:0"><div style="font-size:12px;font-weight:700">'+a.name+'</div><div class="pt" style="font-size:12px">'+a.tip+'</div></div></div>'
      +'<div style="font-size:12px;font-weight:700;margin:6px 0 2px">What affects it</div>'+a.fx().map(function(x){return'<div class="pt" style="font-size:12px;margin:1px 0">&bull; '+x+'</div>'}).join('')+'</div>'
      +'<div class="mfoot"><div class="btn gold adv31go" onclick="closeModal();'+a.go+'">'+a.btn+'</div><div class="btn green" onclick="closeModal()">Close</div></div>';
