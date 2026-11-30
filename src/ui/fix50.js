@@ -379,6 +379,7 @@ const st=document.createElement('style');st.textContent='.btn .sub,.btn.two .sub
 const _f=finish;finish=function(it){const a=it&&it.t==='act'&&!it.off&&['embassy','pact','alliance','trade','research'].includes(it.k);let had=0,rf=0;
  if(a){const A=ACTS.find(x=>x.k===it.k);had=A&&A.flag?!!fl(it.iso)[A.flag]:0;rf=S.refus||0}
  const r=_f.apply(this,arguments);
+ try{if(a&&(S.refus||0)<=rf){const A2=ACTS.find(x=>x.k===it.k);if(A2&&A2.flag&&!had&&fl(it.iso)[A2.flag]){S.log.unshift({d:S.day,t:A2.n+' done: '+CD[it.iso].name+'.'});if(S.log.length>40)S.log.pop()}}}catch(e){}
  try{if(a&&(S.refus||0)>rf){const A=ACTS.find(x=>x.k===it.k),c=CD[it.iso];const ref=true;const rc=it.cost||(window._ra51&&window._ra51.cost)||{};let rfd=0;for(const r in rc){if(r==='coins')S.coins+=rc[r];else S.res[r]+=rc[r];rfd=1}const rg=(window._ra51&&window._ra51.gm)||0;if(rg){S.gems+=rg;rfd=1}try{updHUD();toast(c.name+' refused. Coins refunded')}catch(e){}const ok=!ref&&(!A.flag||fl(it.iso)[A.flag]);
   inbox10({cat:'diplomacy',title:ref?(c.name+' refused: '+A.n):(A.n+' done: '+c.name),from:'Foreign office',iso:it.iso,body:'<p class="pt" style="font-size:12px">'+(ref?(c.name+' refused your '+A.n+'. '+(typeof refuseWhy==='function'?refuseWhy(it.k,it.iso):'')+' Your coins were refunded.'):(A.n+' with '+c.name+' is complete.'))+'</p>'})}}catch(e){console.log('mail51',e)}
  return r}}catch(e){console.log('blk51',e)}})();
