@@ -913,7 +913,7 @@ function openBuildModal(id){BM={id,q:1};renderBM()}
 function bmCost(){const b=BYID[BM.id],c={};for(const r in b.cost)c[r]=b.cost[r]*BM.q;return c}
 function bmUpd(){renderBM();const e=$('#bmq');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}}
 function bmMax(){const b=BYID[BM.id];let n=999;for(const r in b.cost)n=Math.min(n,Math.floor(S.res[r]/b.cost[r]));BM.q=Math.max(1,n);renderBM()}
-function doBuild(inst){const b=BYID[BM.id],cost=bmCost(),gm=bgems(b,BM.q);if(!canPay(cost)){toast('Not enough resources. Tap + to buy more.');return}if(inst&&S.gems<gm){toast('Not enough prestige');return}
+function doBuild(inst){const b=BYID[BM.id],cost=bmCost(),gm=bgems(b,BM.q);if(!canPay(cost)){const sh=Object.keys(cost).filter(r=>(r==='coins'?S.coins:S.res[r])<cost[r]).map(r=>'Need '+fmt(cost[r])+' '+(r==='coins'?'coins':RNAME[r]||r)+', have '+fmt(Math.floor(r==='coins'?S.coins:S.res[r]||0)));toast(sh.join('. ')+'. Tap + to buy more.');return}if(inst&&S.gems<gm){toast('Not enough prestige');return}
   pay(cost);if(inst){S.gems-=gm;S.bcnt[b.id]+=BM.q;toast(b.n+' x'+BM.q+' built')}else{S.q.push({t:'build',id:b.id,qty:BM.q,left:b.days});S.bq[b.id]=(S.bq[b.id]||0)+BM.q;toast(b.n+' started: '+b.days+' days')}
   closeModal();updHUD();refreshOpen()}
 /* ================= TRADE ================= */
@@ -1112,7 +1112,7 @@ function renderBranch(){const t=RTREE[RB];
 function nodeClick(r,c){const nm=RTREE[RB].rows[r][c],lv=nlv(RB,r,c);if(nlocked(RB,r,c)){toast('Research the previous card in the row first');return}
   const cs=rcost(RB,r,c),gm=Math.max(1,Math.ceil(cs*.5));const bonus=Math.round(rbonus(RB)*100);
   const h='<div class="bn"><span>'+nm+'</span></div><div class="mbody"><div class="mic">'+ic(nodeIcon(RB,nm),56)+'</div><div class="pt">Tier '+ROM[c]+'. Level '+lv+'/5.<br>Each level adds 1% to the '+RTREE[RB].n+' branch bonus ('+RTREE[RB].eff+'). Branch bonus now: +'+bonus+'%.<br>'+(S.rcur?'<span class="red">The lab is busy with another card.</span>':'')+'</div></div>'
-   +(lv>=5?'<div class="mfoot grn">Fully researched</div>':'<div class="mfoot"><div class="btn gold two" onclick="doRes('+r+','+c+',1)">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div><div class="btn green two" onclick="doRes('+r+','+c+',0)">Research<span class="sub">'+ic('clock',14)+cs+' d.</span></div></div>');
+   +(lv>=5?'<div class="mfoot grn">Fully researched</div>':'<div class="mfoot"><div class="btn gold two" onclick="doRes('+r+','+c+',1)">Instantly<span class="sub">'+PST(15)+gm+' prestige</span></div><div class="btn green two" onclick="doRes('+r+','+c+',0)">Research<span class="sub">'+ic('clock',14)+cs+' d.</span></div></div>');
   fmodal(mdl(h,'min(420px,calc(100% - 16px))'))}
 
 /* ================= MODAL KIT ================= */
@@ -1121,10 +1121,11 @@ function showModal(html){fmodal(html)}
 function bar2(a,b,qid,onin,mx,plus,plusfn){return '<div class="qrow"><span>Quantity:</span><input class="numin" id="'+qid+'" type="number" min="1" value="'+b+'" oninput="'+onin+'"><div class="upbtn" onclick="'+mx+'">'+ic('up',16)+'</div><div class="upbtn" onclick="'+plusfn+'">'+plus+'</div></div>'}
 function twoBtn(a,b){return '<div class="mfoot">'+a+b+'</div>'}
 function costRows(cost){let h='';for(const r in cost){const have=r==='coins'?S.coins:r==='gems'?S.gems:S.res[r];const ok=have>=cost[r];h+='<div class="crow"><span class="ci">'+ic(r==='coins'?'coin':r==='gems'?'gem':r,20)+'</span><span class="cv">'+(ok?'':'<span class="red">')+fmt(have)+(ok?'':'</span>')+'<span class="red">-'+fmt(cost[r])+'</span></span><span class="plus" onclick="openTrade(\''+r+'\')">+</span></div>'}return h}
+function PST(s){return '<svg class="ic" viewBox="0 0 32 32" style="font-size:'+(s||14)+'px"><path d="M16 2l4.2 8.8 9.8 1.2-7.2 6.7 1.9 9.7L16 23.6 7.3 28.4l1.9-9.7L2 12l9.8-1.2z" fill="#ffd84a" stroke="#7a4a08" stroke-width="2" stroke-linejoin="round"/></svg>'}
 function infoModal(title,body,kind,btn){fmodal(mdl('<div class="bn"><span>'+title+'</span></div><div class="ibody"><div class="char">'+charSVG(kind)+'</div><div class="itext">'+body+'</div></div><div class="mfoot"><div class="btn green" onclick="closeModal()">Close</div>'+(btn?'<div class="btn gold" onclick="closeModal();'+btn[1]+'">'+btn[0]+'</div>':'')+'</div>','min(560px,calc(100% - 16px))'))}
 function openActModal(a,c,off){const cost=off?{}:actCost(a,c),dd=actDays(a,c),gm=Math.max(1,Math.ceil(dd*.7));
   const h='<div class="bn"><span>'+(off?a.off:a.n)+' · '+c.name+'</span></div><div class="mbody"><div class="mth">'+actThumb(a.art,'m'+a.k)+'</div><div class="mcol">'+costRows(cost)+(Object.keys(cost).length?'':'<div class="pt">Costs nothing.</div>')+'</div></div><div class="pt mpad">'+a.info+'</div>'
-  +twoBtn('<div class="btn gold two" onclick="runAct(\''+a.k+'\','+(off?1:0)+',1)">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div>','<div class="btn green two" onclick="runAct(\''+a.k+'\','+(off?1:0)+',0)">Start<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
+  +twoBtn('<div class="btn gold two" onclick="runAct(\''+a.k+'\','+(off?1:0)+',1)">Instantly<span class="sub">'+PST(15)+gm+' prestige</span></div>','<div class="btn green two" onclick="runAct(\''+a.k+'\','+(off?1:0)+',0)">Start<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
   fmodal(mdl(h))}
 function pickCountry(title,cb,filter){window._pk=cb;const list=Object.values(CD).filter(c=>c.iso!==MY&&!S.cap[c.iso]&&(!filter||filter(c))).sort((a,b)=>b.pop-a.pop).slice(0,60);
   let h='<div class="bn"><span>'+title+'</span></div><div class="sbody">';
@@ -1150,7 +1151,7 @@ function renderBM(){const b=BYID[BM.id],cost=bmCost();const gm=bgems(b,BM.q);
   const h='<div class="bn"><span>'+b.n+'</span></div><div class="mbody"><div class="mth bart">'+bArt(b.id,160,120)+'</div><div class="mcol">'+costRows(cost)+'</div></div>'
    +bar2(0,BM.q,'bmq','BM.q=Math.max(1,Math.floor(+this.value||1));bmUpd()','bmMax()','+10','BM.q+=10;renderBM()')
    +'<div class="mrows"><div class="row"><span>Production per day:</span><span class="rv">'+bmProd()+'</span></div>'+(b.use?'<div class="row"><span>Electricity consumption:</span><span class="rv">'+Math.round(b.use*BM.q*100)/100+' '+ic('bolts',16)+'</span></div>':'')+'</div>'
-   +twoBtn('<div class="btn gold two" onclick="doBuild(1)">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div>','<div class="btn green two" onclick="doBuild(0)">Build<span class="sub">'+ic('clock',14)+b.days+' d.</span></div>');
+   +twoBtn('<div class="btn gold two" onclick="doBuild(1)">Instantly<span class="sub">'+PST(15)+gm+' prestige</span></div>','<div class="btn green two" onclick="doBuild(0)">Build<span class="sub">'+ic('clock',14)+b.days+' d.</span></div>');
   fmodal(mdl(h,'min(540px,calc(100% - 16px))'))}
 function bmProd(){const b=BYID[BM.id],m=1+rbonus('eco');if(b.out){const r=Object.keys(b.out)[0];return fmt(b.out[r]*BM.q*m)+' '+ic(r==='coins'?'coin':r,18)}return fmt(b.elec*BM.q)+' '+ic('bolts',18)}
 /* trade */
@@ -1158,7 +1159,7 @@ function renderTrade(){if(!CD[TR.iso]){TR.iso='CAN'}const c=CD[TR.iso];const pri
   const h='<div class="bn"><span>Trade</span></div><div class="trsel"><div><label>Product:</label><div class="sel" onclick="event.stopPropagation();openRes(1,1)">'+ic('tri',10)+ic(TR.res,20)+RNAME[TR.res]+'</div></div><div><label>State:</label><div class="sel" onclick="pickTrade()">'+ic('tri',10)+flag(TR.iso,24,16)+c.name+'</div></div></div>'
    +bar2(0,TR.q,'trq','TR.q=Math.max(1,Math.floor(+this.value||1));trUpd()','trMax()','+1k','TR.q+=1000;renderTrade()')
    +'<div class="mrows"><div class="row"><span>Contract price:</span><span class="rv">'+fmt(price)+' '+ic('coin',20)+' <span style="font-size:11px;opacity:.7">('+fmt(Math.round(price/TR.q*100)/100)+' / unit)</span></span></div></div>'
-   +twoBtn('<div class="btn gold two" onclick="doTrade(1)">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div>','<div class="btn green two" onclick="doTrade(0)">Buy<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
+   +twoBtn('<div class="btn gold two" onclick="doTrade(1)">Instantly<span class="sub">'+PST(15)+gm+' prestige</span></div>','<div class="btn green two" onclick="doTrade(0)">Buy<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
   fmodal(mdl(h,'min(500px,calc(100% - 16px))'));S.mode='res'}
 /* ================= MILITARY / ARMY ================= */
 function openMil(){const P=[['attack','Attack Country'],['spy','Espionage'],['sabotage','Sabotage'],['capt','Captured Territories'],['nuke','Nuclear Program']];let h='<div class="pgrid">';
@@ -1172,7 +1173,7 @@ function renderTrain(){const u=UBYID[TU.id],cost=tuCost(),dd=tuDays(),gm=Math.ma
   const h='<div class="bn"><span>'+u.n+'</span></div><div class="mbody"><div class="mth bart" style="aspect-ratio:16/10">'+unitArt(u.art,160,100)+'</div><div class="mcol">'+costRows(cost)+'</div></div>'
    +bar2(0,TU.q,'tuq','TU.q=Math.max(1,Math.floor(+this.value||1));tuUpd()','tuMax()','+10','TU.q+=10;renderTrain()')
    +'<div class="mrows"><div class="row"><span>Power added:</span><span class="rv">'+fc(u.pw*TU.q)+' '+ic('arm',16)+'</span></div><div class="row"><span>In service now:</span><span>'+fc(S.units[u.id])+'</span></div></div>'
-   +twoBtn('<div class="btn gold two" onclick="doTrain(1)">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div>','<div class="btn green two" onclick="doTrain(0)">Train<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
+   +twoBtn('<div class="btn gold two" onclick="doTrain(1)">Instantly<span class="sub">'+PST(15)+gm+' prestige</span></div>','<div class="btn green two" onclick="doTrain(0)">Train<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
   fmodal(mdl(h,'min(540px,calc(100% - 16px))'))}
 function showEnd(k){const w=k==='win';fmodal(mdl('<div class="bn" style="background:linear-gradient(#'+(w?'4a9b98,#1b5352':'b85a4a,#6a2a20')+')"><span>'+(w?'Victory':'Revolt')+'</span></div><div class="pt" style="padding:14px 20px;text-align:center;font-size:15px">'+(w?'You hold the world. Your name goes into the books of '+dstr()+'.':'The people fell below a tenth of what they were. They rose against you and the government is gone. The game is over.')+'</div><div class="mfoot"><div class="btn green" onclick="newGame()">New Game</div><div class="btn gold" onclick="closeModal()">Close</div></div>','min(480px,calc(100% - 16px))'))}
 /* ================= VICTORY ================= */
@@ -4188,7 +4189,7 @@ openActModal=function(a,c,off){
      +'<div style="margin:0 10px;height:84px;border-radius:8px;overflow:hidden;border:2px solid #b8912f;position:relative">'+actThumb(a.art,'w'+a.k)+'</div>'
      +'<div class="mbody"><div class="mcol" style="flex:1">'+costRows(cost)+(Object.keys(cost).length?'':'<div class="pt">Costs nothing.</div>')+'</div></div>'
      +'<div class="pt mpad" style="font-size:12px">'+(off?'Closing the embassy ends these treaties: '+(lost.length?lost.join(', '):'none yet')+'. Relations with '+c.name+' fall.':'Distance about '+fmt(dk)+' km, so it takes <b>'+dd+' days</b> to build. An embassy raises relations every day and is needed for trade, research contracts, pacts and alliances.')+'</div>'
-     +twoBtn(off?'<div class="btn red two" onclick="runAct(\'embassy\',1,0)">Destroy<span class="sub">'+ic('clock',14)+dd+' d.</span></div>':'<div class="btn gold two" onclick="runAct(\'embassy\',0,1)">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div>',off?'<div class="btn green two" onclick="closeModal()">Keep it</div>':'<div class="btn green two" onclick="runAct(\'embassy\',0,0)">Start<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
+     +twoBtn(off?'<div class="btn red two" onclick="runAct(\'embassy\',1,0)">Destroy<span class="sub">'+ic('clock',14)+dd+' d.</span></div>':'<div class="btn gold two" onclick="runAct(\'embassy\',0,1)">Instantly<span class="sub">'+PST(15)+gm+' prestige</span></div>',off?'<div class="btn green two" onclick="closeModal()">Keep it</div>':'<div class="btn green two" onclick="runAct(\'embassy\',0,0)">Start<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
     fmodal(mdl(h))}catch(e){console.log('emb33',e);return _oa.apply(this,arguments)}};
 const _fi=finish;
 finish=function(it){const was=it&&it.t==='act'&&it.k==='embassy'&&it.off;const r=_fi.apply(this,arguments);
@@ -4519,7 +4520,7 @@ nodeClick=function(r,c){const b=RB,t=RTREE[b],nm=t.rows[r][c],lv=nlv(b,r,c),e=ef
  const nx=[];if(c<4)nx.push(t.rows[r][c+1]);if(c>=1&&r<NR-1)nx.push(t.rows[r+1][c+1]||'');const nxt=nx.filter(Boolean).join(', ')||'nothing, last tier';
  const busy=S.rcur&&(!open2()||S.rcur2);
  const h='<div class="bn"><span>'+nm+'</span></div><div class="mbody"><div class="mic">'+ic(nodeIcon(b,nm),56)+'</div><div class="pt"><b>Tier '+ROM[c]+'. Level '+lv+'/5.</b><br><b>Effect:</b> '+e.txt+'. Now: +'+e.pct*lv+'%.<br><b>Needs:</b> '+pr+'.<br><b>Opens:</b> '+nxt+'.<br><b>Time:</b> '+dur+' days'+(cut()?' ('+Math.round(cut()*100)+'% shorter from '+contracts()+' research contracts)':'. Research contracts with other countries make it shorter')+'.<br>'+(busy?'<span class="red">Labs are busy.</span>':'')+'</div></div>'
-  +(lv>=5?'<div class="mfoot grn">Fully researched</div>':'<div class="mfoot"><div class="btn gold two" onclick="doRes('+r+','+c+',1)">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div><div class="btn green two" onclick="doRes('+r+','+c+',0)">Research<span class="sub">'+ic('clock',14)+dur+' d.</span></div></div>');
+  +(lv>=5?'<div class="mfoot grn">Fully researched</div>':'<div class="mfoot"><div class="btn gold two" onclick="doRes('+r+','+c+',1)">Instantly<span class="sub">'+PST(15)+gm+' prestige</span></div><div class="btn green two" onclick="doRes('+r+','+c+',0)">Research<span class="sub">'+ic('clock',14)+dur+' d.</span></div></div>');
  fmodal(mdl(h,'min(460px,calc(100% - 16px))'))};
 function lines(){const g=document.querySelector('.ngrid');if(!g)return;let sv=g.querySelector('svg.pl22');if(sv)sv.remove();const gr=g.getBoundingClientRect(),w=g.scrollWidth,h=g.scrollHeight;let d='';
  const P=(r,c)=>{const e=g.querySelector('[data-n="'+r+'-'+c+'"]');if(!e)return null;const q=e.getBoundingClientRect();return{l:q.left-gr.left+g.scrollLeft,r:q.right-gr.left+g.scrollLeft,y:q.top-gr.top+g.scrollTop+q.height/2}};
@@ -4528,7 +4529,7 @@ function lines(){const g=document.querySelector('.ngrid');if(!g)return;let sv=g.
 renderBranch=function(){ens();const t=RTREE[RB];
  let h='<div class="bhd"><div class="back" onclick="openResearch()">'+ic('back',18)+'</div><span>'+t.n+'</span><em>Bonus +'+Math.round(rbonus(RB)*100)+'% &middot; Labs busy: '+((S.rcur?1:0)+(S.rcur2?1:0))+' of '+(open2()?2:1)+(open2()?'':' &middot; Lab 2 opens after 8 different cards ('+Math.min(8,rcards())+'/8)')+(contracts()?' &middot; Contracts '+contracts()+' (-'+Math.round(cut()*100)+'% time)':'')+'</em></div><div class="ngrid n22">';
  for(let r=0;r<NR;r++)for(let c=0;c<5;c++){const lv=nlv(RB,r,c),lk=nlocked(RB,r,c),run=busyAt(RB,r,c);const nm=t.rows[r][c];if(!nm)continue;const cs=Math.max(1,Math.round(rcost(RB,r,c)*(1-cut())));const rc=run?(S.rcur&&S.rcur.b===RB&&S.rcur.r===r&&S.rcur.c===c?S.rcur:S.rcur2):null;
-  h+='<div class="ncell" data-n="'+r+'-'+c+'"><div class="node2'+(lk?' lock':'')+(lv>=5?' max':'')+(run?' run':'')+'" onclick="nodeClick('+r+','+c+')"><div class="ni2">'+ic(nodeIcon(RB,nm),22)+'</div><div class="nm2">'+nm+'</div><div class="tr2" style="background:'+TCOL[c]+'">'+ROM[c]+'</div><div class="nb">'+ic('clock',12)+(run?realLeft50(rc)+'d':cs)+'<div class="pb2"><i style="width:'+(run?Math.round((1-rc.left/rc.total)*100):lv*20)+'%"></i></div>'+lv+'/5</div></div></div>'}
+  h+='<div class="ncell" data-n="'+r+'-'+c+'"><div class="node2'+(lk?' lock':'')+(lv>=5?' max':'')+(run?' run':'')+'" onclick="nodeClick('+r+','+c+')"><div class="ni2">'+ic(nodeIcon(RB,nm),22)+'</div><div class="nm2">'+nm+'</div><div class="tr2" style="background:'+TCOL[c]+'">'+ROM[c]+'</div><div class="nb">'+ic('clock',12)+(run?'<b style="color:#17701f">'+realLeft50(rc)+' d left</b>':cs)+'<div class="pb2"><i style="width:'+(run?Math.max(10,Math.round((lv+(1-rc.left/rc.total))*20)):lv*20)+'%"'+(run?' title="Researching now"':'')+'></i></div>'+lv+'/5</div></div></div>'}
  h+='</div>';fshow('branch','<div class="branch">'+h+'</div>',{full:1,re:renderBranch});setNav(null);setTimeout(lines,30)};
 openResearch=function(){ens();let h='<div class="bn"><span>Research</span></div><div class="sbody">@@ST@@<div class="rgrid">';
  Object.keys(RTREE).forEach(k=>{const t=RTREE[k];let done=0,nxt='',cost='';for(let r=0;r<NR;r++)for(let c=0;c<5;c++){if(nlv(k,r,c)>=1)done++;if(!nxt&&nlv(k,r,c)<5&&!nlocked(k,r,c)){nxt=t.rows[r][c];cost=realDays50(k,r,c)}}
@@ -5492,8 +5493,17 @@ setInterval(()=>{try{if(S&&S.speed===0&&window._tm){clearInterval(window._tm);wi
  }catch(e){window.ERRFM=''+e}return r}})();
 /* mails that need the player's attention also show a toast, so a timed decision or border warning never passes silently */
 (function(){const _i=inbox10;inbox10=function(m){const r=_i.apply(this,arguments);try{if(m&&(m.ev||/^(Deadline passed|Tension eased|FINAL warning|Warning:|Decision expired)/.test(m.title||'')))toast('New mail: '+m.title)}catch(e){}return r}})();
+/* Send Troops: a visible outcome (toast + mail + war-room line) and a marching status while underway */
+(function(){const _f=finish;finish=function(it){let r0;const tr=it&&it.t==='act'&&it.k==='troops';try{if(tr)r0=S.rel[it.iso]}catch(e){}const r=_f.apply(this,arguments);
+ try{if(tr){const c=CD[it.iso],d=Math.round((S.rel[it.iso]||0)-(r0||0)),now=Math.round(S.rel[it.iso]||0);const txt='Your troops reached '+c.name+', held a show of strength and are back home. Relations '+(d>=0?'+':'')+d+' (now '+now+'). Your reputation did not change.';
+  S.lastTr50={d:S.day,iso:it.iso,txt};toast('Troops back from '+c.name+': relations '+(d>=0?'+':'')+d);
+  inbox10({cat:'military',title:'Show of strength in '+c.name,from:'General staff',iso:it.iso,body:'<p class="pt" style="font-size:12px">'+txt+'</p>'})}}catch(e){}return r}})();
+(function(){const _w=openWar47;openWar47=function(){const r=_w.apply(this,arguments);try{const it=document.querySelector('#f2 .itext');if(!it)return r;let h='';
+ (S.q||[]).filter(x=>x.t==='act'&&x.k==='troops').forEach(x=>{h+='<div style="border:1px solid #9a7a2a;border-radius:8px;padding:6px;margin:6px 0;font-size:12px"><b>Troops marching to '+CD[x.iso].name+'</b> (show of strength): arrives in '+Math.max(1,Math.ceil(x.left))+' days</div>'});
+ if(S.lastTr50)h+='<div style="font-size:12px;margin:6px 0"><b>Last event, day '+S.lastTr50.d+':</b> '+S.lastTr50.txt+'</div>';
+ if(h)it.insertAdjacentHTML('beforeend',h)}catch(e){}return r}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130162720';
+window.BUILD50='20261130163134';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6273,6 +6283,7 @@ G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0
 
 </script><!--L4-END-->
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
 
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
 </body></html>
