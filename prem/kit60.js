@@ -63,7 +63,10 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
 /* fix6b: short labels for the ribbon buttons (shown on narrow screens by CSS, always kept as data) */
 (function(){try{var L=['Leader','Treasury','Govt','Build','Army','World'];
   function lab(){document.querySelectorAll('#nav .rb22').forEach(function(e,i){if(L[i]&&e.dataset.l60!==(window.T60?T60(L[i]):L[i])){e.dataset.l60=window.T60?T60(L[i]):L[i];e.title=e.dataset.l60}})}
-  new MutationObserver(lab).observe(document.getElementById('nav')||document.body,{childList:true,subtree:true});lab()}catch(e){}})();
+  new MutationObserver(lab).observe(document.getElementById('nav')||document.body,{childList:true,subtree:true});lab();
+  /* fix51: language can change (or the flow can set it) without touching #nav, so also re-check on html/body attribute changes, clicks, and a slow timer */
+  try{new MutationObserver(lab).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir','class']})}catch(e){}
+  document.addEventListener('click',function(){setTimeout(lab,60);setTimeout(lab,600)},true);setInterval(lab,800)}catch(e){}})();
 
 /* fix6b: toasts show as a readable banner above the bottom bar, not in the tiny news line */
 (function(){try{var T=null;
