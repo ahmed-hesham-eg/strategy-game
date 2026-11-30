@@ -6,7 +6,7 @@ const ADV={
   fx:function(){return['Population now: '+fmt(S.pop)+', change '+sgn(S.popDelta)+' per day','Food: '+(foodSurplus()>=0?'enough ('+fmt(foodSurplus())+' extra)':'SHORT by '+fmt(Math.abs(foodSurplus())))+'. Hunger makes people leave.','Mood '+Math.round(S.appr)+'%. Happy people have more children.','Taxes '+(S.taxr||20)+'%. Low taxes help growth.']}},
  coins:{role:'Treasurer',name:'Leila Corvane',tip:'Your money. It pays for buildings, army and trade.',go:'incomeTip22()',btn:'Where money goes',
   fx:function(){const pd=perDay().coins;return['Treasury: '+fmt(S.coins),'Net per day: '+(pd>=0?'+':'-')+fmt(Math.abs(Math.round(pd))),'Army upkeep: -'+fmt(Math.round(upkeep18()))+' per day','Taxes '+(S.taxr||20)+'%. Higher taxes give more money but lower mood.']}},
- gems:{role:'Chief of Protocol',name:'Tomas Verin',tip:'Prestige shows how respected your country is.',go:'openRank29()',btn:'World ranking',
+ gems:{role:'Chief of Protocol',name:'Tomas Verin',tip:'Prestige shows how respected your country is. It pays for Instantly actions.',go:'openRank29()',btn:'World ranking',
   fx:function(){return['Prestige now: '+fmt(S.gems||0),'Gained from goals, achievements and wise decisions.','It is not for sale. You earn it by playing well.']}},
  iron:{role:'Industry Minister',name:'Marek Ostrand',tip:'Iron and other raw materials. Buildings and army need them.',go:'openRes(0)',btn:'Resources',
   fx:function(){return['Iron: '+fmt(S.res.iron||0)+', wood: '+fmt(S.res.wood||0),'Mines and factories make more. Power cuts slow them.','You can also trade for what you lack.']}},
