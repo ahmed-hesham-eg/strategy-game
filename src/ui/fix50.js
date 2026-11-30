@@ -202,6 +202,10 @@ function gate50(cost,sel){try{const miss=[];for(const r in cost){const have=r===
  const p=bs[0].parentNode;p.insertAdjacentHTML('beforebegin','<div class="un50" style="color:#b01818;font-weight:700;font-size:12px;text-align:center;padding:4px 8px;background:#fbe9e7;border-radius:6px;margin:4px 8px">'+miss.join('. ')+'</div>')}catch(e){}}
 window.gateRun50=function(){try{if(document.querySelector('.un50'))return;const b=[...document.querySelectorAll('#f2 .btn.two,#f1 .btn.two')].map(x=>x.getAttribute('onclick')||'').find(x=>/^(runAct|doBuild|doTrade|doTrain)\(/.test(x));if(!b)return;
  if(b[2]==='B'){gate50(bmCost())}else if(/^doBuild/.test(b))gate50(bmCost());else if(/^doTrade/.test(b))gate50({coins:trPrice()});else if(/^doTrain/.test(b))gate50(tuCost());else{const m=/runAct\('([^']+)',(\d)/.exec(b);if(m){const a=ACTS.find(x=>x.k===m[1]),c=CD[SH.iso];gate50(m[2]==='1'?{}:actCost(a,c))}}}catch(e){}};setInterval(function(){gateRun50()},300);(function(){let t=0;const mo=new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){gateRun50()},30)});['f1','f2'].forEach(function(id){const el=document.getElementById(id);if(el)mo.observe(el,{childList:true,subtree:true})})})();
+/* fix50: build missions count every plant finished after acceptance, even if the building counter was rebased or reset */
+(function(){const _p=mprog;mprog=function(m){let v=_p.apply(this,arguments);try{if(m&&m.k==='build'&&m.got>v)v=m.got}catch(e){}return v};
+ const _f=finish;finish=function(it){const r=_f.apply(this,arguments);try{if(it&&it.t==='build')(S.mAct||[]).forEach(m=>{if(m&&m.k==='build'&&m.a===it.id)m.got=(m.got||0)+(it.qty||0)})}catch(e){}return r};
+ const _b=doBuild;doBuild=function(inst){const id=BM&&BM.id,q=BM&&BM.q,n0=S.bcnt[id]||0;const r=_b.apply(this,arguments);try{if(inst&&(S.bcnt[id]||0)>n0)(S.mAct||[]).forEach(m=>{if(m&&m.k==='build'&&m.a===id)m.got=(m.got||0)+q})}catch(e){}return r}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
 window.BUILD50=window.BUILD50||'dev';
 (function(){

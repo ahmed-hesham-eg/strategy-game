@@ -23,7 +23,7 @@ function pick(){
     var u=0;try{u=unemp14()}catch(x){}
     var q=(S.q||[]).filter(function(i){return i.t==='build'});
     if(f<0)return {n:'!',t:'Food is short. Build a farm.',a:'openBuild()'};
-    if(e<Math.max(2,Math.round((function(){try{return elecGen()*.02}catch(x){return 4}})()))&&!q.length)
+    if(e<0&&!q.length)
       return {n:'!',t:'Power is low. Build a power plant.',a:'openBuild()'};
     if(u>12)return {n:'!',t:'Too many people have no job. Build a factory.',a:'openBuild()'};
     var ap=0;try{ap=armyPower()}catch(x){}
