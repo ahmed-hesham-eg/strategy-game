@@ -88,6 +88,9 @@ function foreign(iso){
   try{war=!!((S.w47&&S.w47.wars||[]).some(function(x){return x.e===iso}))}catch(e){}
   try{theirAl=Array.from(allies11(iso)).filter(function(i){return i!==iso&&CD[i]}).slice(0,6)}catch(e){}
   try{(W().r||[]).forEach(function(x){if(x.kind==='trade'||x.res){if(x.a===iso&&x.b===MY||x.b===iso&&x.a===MY)trade.push(x)}})}catch(e){}
+  try{if(fl(iso).trade)trade.push({mine:1})}catch(e){}
+  try{(S.q||[]).forEach(function(x){if(x.t==='trade'&&x.iso===iso)trade.push(x)})}catch(e){}
+  try{if(typeof t15==='function')(t15().deals||[]).forEach(function(x){if(x.iso===iso)trade.push(x)})}catch(e){}
   var chip=function(t,v){return'<div style="flex:1;min-width:0;background:rgba(255,255,255,.6);border:1px solid #b8912f;border-radius:8px;padding:2px 6px"><div style="font-size:11px;opacity:.8">'+t+'</div><div style="font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+v+'</div></div>'};
   h+='<div class="bn"><span>'+esc(c.name)+' dossier</span></div><div style="padding:4px 8px 0"><div style="display:flex;gap:6px;align-items:center;margin-bottom:4px"><div style="width:34px;height:23px;flex:none">'+flag(iso,34,23)+'</div><b style="font-size:14px">'+esc(c.name)+'</b><span style="font-size:12px;opacity:.8">capital '+esc(c.cap||'-')+'</span></div>'
    +'<div style="display:flex;gap:4px">'+chip('People',fmt(Math.round(c.pop||0)))+chip('Army',fmt(Math.round(c.army||0)))+chip('Treasury',fmt(Math.round(c.coins||0)))+chip('Relations',r+' / 100')+chip('Religion',esc(c.rel))+chip('Ideology',esc(c.ide))+'</div></div>'
