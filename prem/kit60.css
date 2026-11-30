@@ -78,3 +78,16 @@
 #hl60{position:fixed;z-index:61;pointer-events:none;border:3px solid #f6d26a;border-radius:50%;box-shadow:0 0 0 2px #0008,0 0 14px 4px #f6d26aaa;opacity:0;transition:opacity .25s,left .25s,top .25s,width .25s,height .25s;animation:pulse60 1.3s ease-in-out infinite}
 #hl60.on{opacity:1}@keyframes pulse60{50%{transform:scale(1.14);box-shadow:0 0 0 2px #0008,0 0 24px 8px #f6d26add}}
 .reduce60 #hl60{animation:none}
+
+/* fix2: compact art plate in info dialogs, Save game label, build panel fit */
+.mdl .ibody .char{width:92px!important;max-height:none!important;aspect-ratio:1/1!important;align-self:flex-start;border-radius:8px}
+.mdl .ibody .char svg{height:100%}
+.mdl .ibody .itext .btn:has(small){display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.15;white-space:nowrap}
+.mdl .ibody .itext .btn small{display:block;font-size:10px;opacity:.85}
+.bdlg{height:auto!important;min-height:0!important}
+.bdlg .bwrap{flex:0 1 auto!important;min-height:270px}
+.bdlg .bwrap .sbody{flex:1 1 auto!important}
+
+/* fix2: the core map vignette rect was sized 844x316 map units, so on wide screens it darkened only the top-left. Draw the same vignette as a full-size overlay instead. */
+#vig22{display:none}
+#mapw::after{content:"";position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse 74% 74% at 50% 46%,rgba(0,0,0,0) 52%,rgba(3,16,31,.40) 100%)}

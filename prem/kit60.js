@@ -45,3 +45,6 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
    if(t){const b=t.getBoundingClientRect(),s=Math.max(b.width,b.height)+14;ring.style.left=(b.left+b.width/2-s/2)+'px';ring.style.top=(b.top+b.height/2-s/2)+'px';ring.style.width=s+'px';ring.style.height=s+'px';ring.classList.add('on')}else ring.classList.remove('on')}catch(e){}}
  setInterval(upd,500);
 })();
+
+/* fix2: Welcome dialog shows the leader portrait instead of the generic medal */
+(function(){try{var _i=window.infoModal||infoModal;if(!_i)return;var w=function(t){var r=_i.apply(this,arguments);try{if(/^Welcome/.test(t)&&window.portrait60){var ch=document.querySelector('#f2 .mdl .ibody .char');var p=window.portrait60(MY);if(ch&&p)ch.innerHTML='<div style="width:100%;height:100%;background:url(assets/prem/leader'+p.n+'.webp) center/cover"></div>'}}catch(e){}return r};infoModal=w}catch(e){}})();
