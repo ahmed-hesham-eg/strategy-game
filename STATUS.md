@@ -51,3 +51,6 @@ Fix round B: relations drift/cause log, map lines cleanup (no lines in Political
 
 ## 07:49 fix-c
 Fix round C: war cards use illustrations, Menu with Save/Load/Settings
+
+## 07:51 fix-d
+Fix round D: research node needs/unlocks, Government illustrated cards, map vignette
