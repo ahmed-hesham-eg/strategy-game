@@ -5384,7 +5384,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;try{if(F2&&F2
 /* a paused game must not tick: some code sets S.speed=0 without stopping the timer */
 setInterval(()=>{try{if(S&&S.speed===0&&window._tm){clearInterval(window._tm);window._tm=null}}catch(e){}},200);
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130140511';
+window.BUILD50='20261130141045';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -5397,6 +5397,17 @@ new MutationObserver(()=>requestAnimationFrame(fix)).observe(document.body,{chil
 window.markAllRead50=function(){try{(S.inbox10||[]).forEach(m=>{m.read=1});updHUD();openMail();toast('All messages marked as read')}catch(e){}};
 (function(){const add=()=>{try{const d=[...document.querySelectorAll('.dlg .btn')].find(b=>(b.getAttribute('onclick')||'')==='delMail11()');if(d&&!document.querySelector('.mr50')){const b=document.createElement('div');b.className='btn green mr50';b.textContent='Mark all read';b.setAttribute('onclick','markAllRead50()');d.parentNode.insertBefore(b,d)}}catch(x){}};
 new MutationObserver(()=>requestAnimationFrame(add)).observe(document.body,{childList:true,subtree:true});})();
+/* menu caption refreshes right after a manual save */
+(function(){const _s=saveNow22;saveNow22=async function(){const r=await _s.apply(this,arguments);try{const c=document.querySelector('.dlg .sv50cap');if(c){const mm=meta50('man'),aa=meta50('auto');const t=(mm?'Manual save: day '+mm.day:'No manual save yet')+'  |  '+(aa?'Autosave: day '+aa.day:'No autosave yet');const b=c.querySelector('.b50');c.textContent=t;if(b)c.appendChild(b)}}catch(e){}return r}})();
+/* trade: default partner must be usable; Max no longer spends everything */
+(function(){const _ot=openTrade;openTrade=function(r){try{if(!CD[TR.iso]||S.cap[TR.iso]||blocked15(TR.iso)){const adj=(window.ADJ22||{})[MY]||[];const ok=i=>i!==MY&&CD[i]&&!S.cap[i]&&!blocked15(i);let pick=adj.find(ok);if(!pick)pick=Object.keys(CD).filter(ok).sort((a,b)=>((S.rel||{})[b]||0)-((S.rel||{})[a]||0))[0];if(pick)TR.iso=pick}}catch(e){}return _ot.apply(this,arguments)};
+trMax=function(){const half=S.coins*0.5;TR.q=Math.max(1,Math.floor(half/(trPrice()/TR.q)));renderTrade();toast('Quantity set so the deal costs at most half your coins. Type a number for more.')};})();
+/* settings: show which option is selected */
+(function(){const st=document.createElement('style');st.textContent='.btn.sel50{box-shadow:0 0 0 3px #f2c14e,0 0 10px #f2c14e88 !important;filter:brightness(1.15)}.btn.sel50::before{content:"\\2713  "}';document.head.appendChild(st);
+const mark=()=>{try{document.querySelectorAll('.dlg .btn[onclick*="pref22("]').forEach(b=>{const m=/pref22\('([a-z]+)','([^']+)'\)/.exec(b.getAttribute('onclick')||'');if(!m)return;const cur=(PREF22||{})[m[1]];const on=String(cur)===m[2]||(cur===undefined&&((m[1]==='lang'&&m[2]==='en')||(m[1]==='sfx'&&m[2]==='on')||(m[1]==='mus'&&m[2]==='on')));b.classList.toggle('sel50',!!on)})}catch(e){}};
+new MutationObserver(()=>requestAnimationFrame(mark)).observe(document.body,{childList:true,subtree:true});})();
+
+
 
 
 
@@ -5914,6 +5925,7 @@ if(location.hash==='#l4t')setTimeout(function(){
 })();
 </script><!--L4-END-->
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><!--/map3-->
+
 
 
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
