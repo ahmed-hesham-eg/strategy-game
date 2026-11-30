@@ -3697,8 +3697,51 @@ if(location.hash==='#grow25'){setTimeout(function(){
    (no real person), a personality, and an attitude that follows the relation score. Rivals send
    short inbox messages and challenges. All made from the country code, so it is stable. */
 (function(){
-const FIRST=['Aren','Belor','Cadan','Dura','Edric','Farid','Galen','Hasan','Ilar','Joren','Kavi','Lucan','Marek','Nadir','Orin','Pavel','Qasim','Ruvan','Soren','Tarek','Ulric','Vasil','Wen','Xander','Yoran','Zahir','Amara','Britta','Calla','Dalia','Elin','Farah','Greta','Hana','Isra','Jana','Kira','Lena','Mira','Nora'];
-const LAST=['Valdis','Marrow','Ostrand','Kessel','Darrow','Halvane','Brecken','Ismar','Tolven','Corvane','Medrin','Sarkov','Lunden','Averin','Pellor','Draven','Quill','Rosmer','Telmar','Wexler'];
+const NAM={
+intl:{f:[['Aren','m'],['Belor','m'],['Cadan','m'],['Edric','m'],['Galen','m'],['Ilar','m'],['Joren','m'],['Lucan','m'],['Orin','m'],['Ruvan','m'],['Soren','m'],['Ulric','m'],['Yoran','m'],['Amara','f'],['Britta','f'],['Calla','f'],['Dalia','f'],['Elin','f'],['Greta','f'],['Isra','f'],['Jana','f'],['Kira','f'],['Lena','f'],['Mira','f'],['Nora','f']],l:['Valdis','Marrow','Ostrand','Kessel','Darrow','Halvane','Brecken','Ismar','Tolven','Corvane','Medrin','Sarkov','Lunden','Averin','Pellor','Draven','Quill','Rosmer','Telmar','Wexler']},
+arab:{f:[['Ahmed','m'],['Omar','m'],['Khalid','m'],['Tariq','m'],['Samir','m'],['Faisal','m'],['Nasser','m'],['Youssef','m'],['Layla','f'],['Amira','f'],['Nadia','f'],['Fatima','f'],['Rania','f'],['Salma','f']],l:['Al-Rashid','Mansour','Haddad','El-Amin','Khalifa','Barakat','Sayed','Aziz','Hamdan','Saleh']},
+ir:{f:[['Reza','m'],['Arash','m'],['Dariush','m'],['Kian','m'],['Farhad','m'],['Behrouz','m'],['Shirin','f'],['Leila','f'],['Nasrin','f'],['Parisa','f'],['Yasamin','f']],l:['Tehrani','Parsa','Karimi','Hosseini','Ahmadi','Shirazi','Rahimi','Naderi']},
+tr:{f:[['Mehmet','m'],['Emre','m'],['Kerem','m'],['Deniz','m'],['Selim','m'],['Arda','m'],['Elif','f'],['Zeynep','f'],['Aylin','f'],['Merve','f'],['Selin','f']],l:['Yilmaz','Kaya','Demir','Sahin','Celik','Aydin','Ozturk','Arslan']},
+il:{f:[['Yosef','m'],['Daniel','m'],['Eli','m'],['Noam','m'],['Moshe','m'],['Avi','m'],['Miriam','f'],['Talia','f'],['Noa','f'],['Yael','f'],['Shira','f']],l:['Cohen','Levi','Ben-David','Katz','Shapiro','Mizrahi','Peretz','Adler']},
+ru:{f:[['Dmitri','m'],['Sergei','m'],['Alexei','m'],['Viktor','m'],['Nikolai','m'],['Igor','m'],['Natasha','f'],['Irina','f'],['Olga','f'],['Svetlana','f'],['Katya','f']],l:['Volkov','Sokolov','Petrov','Ivanov','Morozov','Orlov','Zakharov','Lebedev']},
+uk:{f:[['Bohdan','m'],['Taras','m'],['Oleksandr','m'],['Mykola','m'],['Ivan','m'],['Petro','m'],['Oksana','f'],['Kateryna','f'],['Iryna','f'],['Solomiya','f'],['Marta','f']],l:['Shevchenko','Boyko','Kovalenko','Melnyk','Savchenko','Hrytsenko','Lysenko','Bondar']},
+cas:{f:[['Timur','m'],['Azamat','m'],['Ruslan','m'],['Daniyar','m'],['Nurlan','m'],['Bekzat','m'],['Aigerim','f'],['Gulnara','f'],['Zarina','f'],['Madina','f'],['Ainur','f']],l:['Sultanov','Bekov','Alimov','Rakhimov','Yusupov','Tursunov','Nurjanov']},
+cauc:{f:[['Giorgi','m'],['Levon','m'],['Rashid','m'],['Vahagn','m'],['Tornike','m'],['Nino','f'],['Anahit','f'],['Sevda','f'],['Tamar','f'],['Lusine','f']],l:['Beridze','Kapanadze','Petrosyan','Grigoryan','Mammadov','Huseynov']},
+eeu:{f:[['Marek','m'],['Tomasz','m'],['Zoltan','m'],['Stefan','m'],['Dragan','m'],['Jakub','m'],['Katarina','f'],['Milena','f'],['Agnieszka','f'],['Ivana','f'],['Elena','f']],l:['Kowalski','Novak','Horvat','Popescu','Dimitrov','Jankovic','Szabo','Nowak']},
+balt:{f:[['Mart','m'],['Juris','m'],['Mindaugas','m'],['Arvydas','m'],['Tarmo','m'],['Liisa','f'],['Inese','f'],['Ruta','f'],['Egle','f'],['Kadri','f']],l:['Tamm','Ozols','Kazlauskas','Petrauskas','Rebane','Kalnins']},
+gre:{f:[['Nikos','m'],['Giorgos','m'],['Dimitris','m'],['Kostas','m'],['Andreas','m'],['Eleni','f'],['Sofia','f'],['Katerina','f'],['Despina','f'],['Maria','f']],l:['Papadopoulos','Konstantinou','Georgiou','Nikolaidis','Stavrou','Antoniou']},
+zh:{rev:1,f:[['Wei','m'],['Jun','m'],['Hao','m'],['Long','m'],['Feng','m'],['Gang','m'],['Mei','f'],['Lin','f'],['Xiu','f'],['Yan','f'],['Hua','f'],['Ting','f']],l:['Chen','Wang','Li','Zhang','Liu','Huang','Zhao','Wu']},
+ja:{rev:1,f:[['Hiroshi','m'],['Kenji','m'],['Takeshi','m'],['Daichi','m'],['Satoshi','m'],['Ryo','m'],['Sakura','f'],['Aiko','f'],['Hana','f'],['Yui','f'],['Emi','f']],l:['Tanaka','Suzuki','Sato','Takahashi','Watanabe','Yamamoto','Nakamura','Kobayashi']},
+ko:{rev:1,f:[['Min-jun','m'],['Ji-hoon','m'],['Seok','m'],['Hyun','m'],['Dae','m'],['Jae-sung','m'],['Ji-yeon','f'],['Soo-min','f'],['Hana','f'],['Eun-ji','f'],['Mi-rae','f']],l:['Kim','Park','Lee','Choi','Jung','Kang','Cho','Yoon']},
+mn:{f:[['Bat-Erdene','m'],['Temur','m'],['Ganbold','m'],['Ochir','m'],['Enkh','m'],['Sarnai','f'],['Oyun','f'],['Naran','f'],['Khulan','f'],['Altai','f']],l:['Bold','Dorj','Ganbaatar','Tseren','Erdene']},
+ind:{f:[['Arjun','m'],['Vikram','m'],['Rohan','m'],['Aditya','m'],['Raj','m'],['Nikhil','m'],['Priya','f'],['Ananya','f'],['Lakshmi','f'],['Deepa','f'],['Kavita','f']],l:['Sharma','Patel','Singh','Mehta','Rao','Gupta','Iyer','Chatterjee']},
+lk:{f:[['Nuwan','m'],['Chaminda','m'],['Ruwan','m'],['Sanath','m'],['Nadeesha','f'],['Kumari','f'],['Sanduni','f'],['Hashini','f']],l:['Perera','Fernando','Silva','Jayawardena','Wickramasinghe','Gunaratne']},
+pkaf:{f:[['Imran','m'],['Hamza','m'],['Zafar','m'],['Wahid','m'],['Babar','m'],['Ayesha','f'],['Maryam','f'],['Zara','f'],['Farzana','f'],['Gul','f']],l:['Khan','Ahmadzai','Siddiqui','Rauf','Durrani','Baloch','Afridi','Iqbal']},
+bd:{f:[['Arif','m'],['Tanvir','m'],['Sabbir','m'],['Mahmud','m'],['Rafiq','m'],['Farhana','f'],['Nusrat','f'],['Sharmin','f'],['Rima','f']],l:['Rahman','Chowdhury','Hossain','Islam','Ahmed','Bhuiyan']},
+idn:{f:[['Budi','m'],['Rizal','m'],['Amir','m'],['Hafiz','m'],['Agus','m'],['Dani','m'],['Siti','f'],['Dewi','f'],['Nur','f'],['Aisyah','f'],['Intan','f']],l:['Wijaya','Hidayat','Iskandar','Razak','Prasetyo','Abdullah','Nasution']},
+th:{f:[['Somchai','m'],['Anan','m'],['Krit','m'],['Chai','m'],['Nattapong','m'],['Malee','f'],['Siri','f'],['Waranya','f'],['Pim','f']],l:['Chaiyaporn','Wattana','Suwan','Thongchai','Phanich','Rattana']},
+vi:{rev:1,f:[['Minh','m'],['Duc','m'],['Hung','m'],['Tuan','m'],['Khoa','m'],['Linh','f'],['Mai','f'],['Hoa','f'],['Thu','f'],['Ngoc','f']],l:['Nguyen','Tran','Le','Pham','Hoang','Vu','Do','Bui']},
+ph:{f:[['Jose','m'],['Miguel','m'],['Ramon','m'],['Enrique','m'],['Paolo','m'],['Maria','f'],['Luz','f'],['Corazon','f'],['Angel','f'],['Bea','f']],l:['Santos','Reyes','Cruz','Garcia','Mendoza','Torres','Ramos']},
+sea:{f:[['Sokha','m'],['Bounmy','m'],['Aung','m'],['Kyaw','m'],['Rith','m'],['Srey','f'],['Mani','f'],['Thida','f'],['Nanda','f'],['Chantou','f']],l:['Vong','Sisouk','Win','Hlaing','Chan','Keo','Thao']},
+en:{f:[['James','m'],['Oliver','m'],['Henry','m'],['Jack','m'],['William','m'],['Liam','m'],['Emma','f'],['Charlotte','f'],['Amelia','f'],['Grace','f'],['Sophie','f']],l:['Whitfield','Harrington','Bennett','Clarke','Sullivan','Morgan','Hayes','Palmer']},
+fr:{f:[['Julien','m'],['Antoine','m'],['Hugo','m'],['Louis','m'],['Mathis','m'],['Camille','f'],['Chloe','f'],['Lea','f'],['Manon','f'],['Elise','f']],l:['Dubois','Moreau','Laurent','Fontaine','Roche','Lambert','Girard','Perrin']},
+de:{f:[['Lukas','m'],['Jonas','m'],['Felix','m'],['Maximilian','m'],['Niklas','m'],['Lena','f'],['Hannah','f'],['Marie','f'],['Anna','f'],['Johanna','f']],l:['Muller','Schneider','Fischer','Weber','Wagner','Braun','Hoffmann','Richter']},
+nl:{f:[['Daan','m'],['Bram','m'],['Lars','m'],['Thijs','m'],['Wout','m'],['Fleur','f'],['Anouk','f'],['Lotte','f'],['Saar','f'],['Emma','f']],l:['de Vries','van den Berg','Jansen','Bakker','Vermeulen','Peeters','Smit']},
+sca:{f:[['Erik','m'],['Lars','m'],['Sven','m'],['Mikkel','m'],['Joonas','m'],['Astrid','f'],['Ingrid','f'],['Freja','f'],['Sanna','f'],['Elin','f']],l:['Johansson','Bergstrom','Hansen','Nilsen','Virtanen','Lund','Sorensen','Thorsson']},
+it:{f:[['Marco','m'],['Luca','m'],['Alessandro','m'],['Matteo','m'],['Giovanni','m'],['Giulia','f'],['Aurora','f'],['Chiara','f'],['Elena','f'],['Francesca','f']],l:['Rossi','Bianchi','Moretti','Conti','Rizzo','Marino','Gallo','Ferrara']},
+es:{f:[['Alejandro','m'],['Diego','m'],['Javier','m'],['Pablo','m'],['Sergio','m'],['Lucia','f'],['Carmen','f'],['Marta','f'],['Alba','f'],['Elena','f']],l:['Garcia','Fernandez','Lopez','Ruiz','Navarro','Ortega','Delgado','Vargas']},
+pt:{f:[['Joao','m'],['Tiago','m'],['Rafael','m'],['Diogo','m'],['Andre','m'],['Ines','f'],['Beatriz','f'],['Mariana','f'],['Catarina','f'],['Ana','f']],l:['Silva','Ferreira','Oliveira','Costa','Pereira','Rodrigues','Almeida']},
+br:{f:[['Lucas','m'],['Gabriel','m'],['Mateus','m'],['Rafael','m'],['Bruno','m'],['Juliana','f'],['Larissa','f'],['Camila','f'],['Fernanda','f'],['Beatriz','f']],l:['Souza','Ribeiro','Cardoso','Nogueira','Barros','Teixeira','Moraes']},
+lat:{f:[['Diego','m'],['Mateo','m'],['Santiago','m'],['Emiliano','m'],['Joaquin','m'],['Valentina','f'],['Isabella','f'],['Ximena','f'],['Renata','f'],['Sofia','f']],l:['Herrera','Morales','Castillo','Vega','Fuentes','Rojas','Medina','Salazar']},
+waf:{f:[['Kwame','m'],['Adebayo','m'],['Mamadou','m'],['Kofi','m'],['Chidi','m'],['Ibrahim','m'],['Amina','f'],['Fatou','f'],['Ngozi','f'],['Abena','f'],['Zainab','f']],l:['Okafor','Mensah','Diallo','Traore','Adeyemi','Kamara','Ndiaye','Boateng']},
+eth:{f:[['Tesfaye','m'],['Haile','m'],['Dawit','m'],['Samuel','m'],['Yonas','m'],['Selam','f'],['Hiwot','f'],['Meron','f'],['Frehiwot','f'],['Tirhas','f']],l:['Bekele','Tadesse','Gebre','Wolde','Alemu','Kebede','Desta']},
+eaf:{f:[['Jomo','m'],['Kiprop','m'],['Emmanuel','m'],['David','m'],['Brian','m'],['Njeri','f'],['Aisha','f'],['Neema','f'],['Zawadi','f'],['Faith','f']],l:['Mwangi','Ochieng','Kiptoo','Njoroge','Waweru','Barasa','Odhiambo']},
+caf:{f:[['Patrice','m'],['Junior','m'],['Ghislain','m'],['Armel','m'],['Rodrigue','m'],['Divine','f'],['Nadine','f'],['Prisca','f'],['Laure','f'],['Gracia','f']],l:['Ilunga','Kambale','Mbuyi','Ngalula','Okondjo','Bope','Mabiala']},
+saf:{f:[['Thabo','m'],['Sipho','m'],['Kagiso','m'],['Farai','m'],['Tendai','m'],['Thandiwe','f'],['Naledi','f'],['Rudo','f'],['Chipo','f'],['Lerato','f']],l:['Dube','Nkosi','Moyo','Banda','Phiri','Chirwa','Khumalo','Tembo']},
+mdg:{f:[['Rado','m'],['Toky','m'],['Hery','m'],['Njaka','m'],['Voahangy','f'],['Miora','f'],['Hasina','f'],['Fanja','f']],l:['Rakotomalala','Razafy','Andriam','Rabe','Randria']},
+pac:{f:[['Kele','m'],['Ratu','m'],['Sione','m'],['Alipate','m'],['Manu','m'],['Litia','f'],['Salote','f'],['Ana','f'],['Mere','f'],['Kesa','f']],l:['Vakauta','Tuilagi','Narube','Waqa','Kama','Faletau','Iro']}};
+const REG={};[['arab','DZA BHR COM DJI EGY IRQ JOR KWT LBN LBY MRT MAR OMN PSE QAT SAU SOM SDN SYR TUN ARE YEM'],['ir','IRN'],['tr','TUR'],['il','ISR'],['ru','RUS BLR'],['uk','UKR'],['cas','KAZ UZB TKM KGZ TJK'],['cauc','GEO ARM AZE'],['eeu','POL CZE SVK HUN ROU BGR SRB HRV BIH MNE MKD ALB MDA'],['balt','EST LVA LTU'],['gre','GRC CYP'],['zh','CHN TWN HKG MAC SGP'],['ja','JPN'],['ko','KOR PRK'],['mn','MNG'],['ind','IND NPL BTN MDV'],['lk','LKA'],['pkaf','PAK AFG'],['bd','BGD'],['idn','IDN MYS BRN'],['th','THA'],['vi','VNM'],['ph','PHL'],['sea','KHM LAO MMR TLS'],['en','GBR IRL USA CAN AUS NZL JEY GGY IMN'],['fr','FRA MCO'],['de','DEU AUT LIE'],['nl','NLD BEL LUX'],['sca','SWE NOR DNK FIN ISL FRO GRL'],['it','ITA SMR VAT'],['es','ESP AND GIB'],['pt','PRT'],['br','BRA'],['lat','MEX ARG CHL COL PER VEN ECU BOL PRY URY CRI PAN CUB DOM GTM HND SLV NIC HTI GUY SUR BLZ PRI JAM TTO BHS BRB GRD ATG DMA KNA LCA VCT'],['waf','NGA GHA SEN CIV MLI BFA NER TGO BEN GIN SLE LBR GMB CMR TCD GNB CPV STP'],['eth','ETH ERI'],['eaf','KEN TZA UGA RWA BDI SSD'],['caf','COD COG CAF GAB GNQ'],['saf','ZAF ZWE ZMB NAM BWA MOZ AGO MWI LSO SWZ'],['mdg','MDG'],['pac','PNG FJI SLB VUT WSM TON KIR PLW FSM MHL NRU TUV']].forEach(function(x){x[1].split(' ').forEach(function(i){REG[i]=x[0]})});
+
 const TITLE=['President','Prime Minister','Chancellor','Premier','Sovereign'];
 const PERS=[
  {k:'hawk',n:'Hawk',d:'Respects strength. Tests the weak.',up:'army',ch:'Your army is small. We may test your border.',fr:'A strong neighbour is a fair neighbour. Our armies could train together.'},
@@ -3708,8 +3751,8 @@ const PERS=[
  {k:'fox',n:'Fox',d:'Plays both sides. Hard to read.',up:'any',ch:'Friends can change. Be careful whom you trust.',fr:'We would like to keep you close. For now.'}];
 function H(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822507);h^=h>>>13;h=Math.imul(h,3266489909);h^=h>>>16;return h>>>0}
 function leader(iso){
-  const h=H('L26'+iso),p=PERS[h%PERS.length],f=FIRST[((h>>>3)%FIRST.length)],l=LAST[((h>>>7)%LAST.length)];
-  return {iso:iso,name:f+' '+l,title:TITLE[((h>>>11)%TITLE.length)],p:p,h:h};
+  const h=H('L26'+iso),p=PERS[h%PERS.length],r=NAM[REG[iso]||'intl'],f=r.f[(h>>>3)%r.f.length],l=r.l[(h>>>7)%r.l.length];
+  return {iso:iso,g:f[1],name:r.rev?l+' '+f[0]:f[0]+' '+l,title:TITLE[((h>>>11)%TITLE.length)],p:p,h:h};
 }
 /* a drawn bust: skin, hair and suit colours come from the hash. No real face. */
 function face(L,sz){
@@ -3753,7 +3796,7 @@ function openLeader26(iso){
     const msg=m.r<40?L.p.ch:(m.r>=55?L.p.fr:'We are watching. Nothing more to say for now.');
     const h='<div class="bn">'+flag(iso,22,15)+'<span>'+L.title+' '+L.name+'</span></div>'
      +'<div class="mbody" style="display:flex;gap:10px;align-items:flex-start;padding:8px">'
-     +'<div style="flex:none;width:96px;height:96px;border:2px solid #b8912f;border-radius:6px;overflow:hidden">'+face(L,96)+'</div>'
+     +'<div style="flex:none;width:96px;height:96px;border:2px solid #b8912f;border-radius:6px;overflow:hidden">'+(window.portrait60?'<img src="assets/prem/leader'+portrait60(iso).n+'.webp" alt="" style="width:100%;height:100%;object-fit:cover">':face(L,96))+'</div>'
      +'<div style="flex:1;font-size:12px;line-height:1.35">'
      +'<div><b>'+c.name+'</b> &middot; '+L.p.n+'</div><div>'+L.p.d+'</div><div>'+likes+'</div>'
      +'<div style="margin:5px 0"><b>Attitude:</b> <span style="color:'+m.c+';font-weight:700">'+m.t+' ('+m.r+')</span></div>'
@@ -5651,6 +5694,8 @@ window.addEventListener('load',function(){
    if(w.state==='installed'&&navigator.serviceWorker.controller)ui(w)})});
  }).catch(function(){})})})();
 </script>
+
+
 
 
 
