@@ -7,6 +7,7 @@ ICONS.seal='<circle cx="16" cy="13" r="9" fill="#e8c24a" stroke="#6a4a10" stroke
 ICONS.factory2='<path d="M3 28V13l8 5v-5l8 5v-5l8 5v10z" fill="#8a7a5a" stroke="#3a2f1a" stroke-width="2"/><rect x="21" y="3" width="5" height="10" fill="#8a8e96" stroke="#2a2c30" stroke-width="1.6"/><circle cx="9" cy="22" r="2" fill="#f4d45a"/><circle cx="17" cy="22" r="2" fill="#f4d45a"/>';
 
 var MAP=[
+ [/Needs research|Needs study/i,'book'],
  [/Treasury|Money per day|Coins|Income/i,'coin'],
  [/Trade report|Trade|Deal|Contract/i,'tradeship'],
  [/Population|People|Census/i,'crowd'],

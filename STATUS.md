@@ -93,3 +93,6 @@ Stage 1.8 art: 6 generated images wired, TASKS.md, MISSING_ASSETS emptied
 
 ## 08:57 final-1-11
 1.11 icon audit: one icon table for every dialog (coin, ship, crowd, atom, skull, flag, unit art), test #ico22 generic=[]
+
+## 09:04 final-1-12
+1.12 research unlocks 16 buildings, 8 units, 3 actions; save v2 migration keeps old saves fully unlocked; Lab 2 counts 8 different cards; 12 extra cards per branch in data_research.js
