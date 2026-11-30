@@ -108,7 +108,7 @@ function difficulty(c,t){lists();const F=C.diff,w=resWords(c);let s=F.base;
   if(w.short.includes('food'))s+=F.foodShort;if(w.short.includes('oil'))s+=F.oilShort;
   const lv=s<F.easy?0:s<F.normal?1:s<F.hard?2:3;return{score:s,lv}}
 function resLine(c){const d=(c.dep||[]).filter(x=>x!=='gold').map(x=>T(RNAME[x]||x));return d.length?d.slice(0,4).join(ar60()?'، ':', '):T('No major deposits')}
-function portrait(iso){const L=LEAD26.leader(iso);return{L,n:(L.h%8)+1}}
+function portrait(iso){const L=LEAD26.leader(iso);return{L,n:(L.h%8)+1}}window.portrait60=portrait;
 function dossier(i){const c=CD[i];if(!c)return;lists();const p=profile(i),t=p.t,df=difficulty(c,t),{L,n}=portrait(i);
   const econ=word(C.econ,c.pop),arm=word(C.army,pct(RAT,c.army/Math.max(1,c.pop)));
   const stars=[0,1,2,3].map(k=>'<u class="'+(k<=df.lv?'on':'')+'"></u>').join('');
