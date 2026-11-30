@@ -186,3 +186,6 @@ Plain-English pass: 12 long lines shortened, no jargon words left in the game te
 
 ## 11:27 final-4-9
 4.9 stability: coalitions, global crises, collapse floors
+
+## 11:32 final-4-10
+4.10 politics
