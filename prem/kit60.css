@@ -186,3 +186,8 @@ html body #toast{display:block!important}
 .dlg .bn:not(.sheet *){height:auto!important;min-height:30px;line-height:1.15}
 .dlg .bn>span{font-size:13px;line-height:1.15;padding:3px 0}
 }
+/* fix9: footer buttons wrap on very narrow phones */
+@media (max-width:400px){
+.dlg .mfoot{flex-wrap:wrap!important;gap:6px!important}
+.dlg .mfoot .btn{white-space:normal!important;font-size:12px!important;line-height:1.1!important;padding-left:6px!important;padding-right:6px!important;min-width:0!important;height:auto!important;min-height:34px}
+}
