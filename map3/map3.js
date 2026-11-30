@@ -6,7 +6,7 @@
 (function(){
 'use strict';
 var cv,cx,W=0,H=0,dpr=1,last=0,raf=0,t0=performance.now();
-var cloudSpr=null,clouds=[],parts=[],pulses=[],P2={},lights=null;
+var LVL=0,slowT=0,lastRaf=0,ema=16,cloudSpr=null,clouds=[],parts=[],pulses=[],P2={},lights=null;
 function red(){try{return !!(window.reduced60&&reduced60())}catch(e){return false}}
 function rnd(a,b){return a+Math.random()*(b-a)}
 function setup(){
@@ -77,13 +77,13 @@ function draw(now){
   var sl=sunLon(now);
   var ng=cx.createLinearGradient(0,0,W,0),any=0;for(var x=0;x<=W;x+=24){var lon=(x-V.x)/k/20-180;var a=night(lon,sl)*.34;if(a>.01)any=1;ng.addColorStop(Math.min(1,x/W),'rgba(4,10,38,'+a.toFixed(3)+')')}
   if(any){cx.fillStyle=ng;cx.fillRect(0,0,W,H)}
-  if(!still){var bx=((now/40)%(W+400))-200;var gr=cx.createLinearGradient(bx,0,bx+260,H);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.5,'rgba(190,225,255,.05)');gr.addColorStop(1,'rgba(255,255,255,0)');cx.fillStyle=gr;cx.fillRect(0,0,W,H)}
-  drawSea(now,dt,k,still);
+  if(!still&&LVL<1){var bx=((now/40)%(W+400))-200;var gr=cx.createLinearGradient(bx,0,bx+260,H);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.5,'rgba(190,225,255,.05)');gr.addColorStop(1,'rgba(255,255,255,0)');cx.fillStyle=gr;cx.fillRect(0,0,W,H)}
+  if(LVL<1)drawSea(now,dt,k,still);
   var pu=.5+.5*Math.sin(now/600);
   function glow(i,col){var p=path(i);if(!p)return;cx.save();cx.translate(V.x,V.y);cx.scale(k,k);cx.lineJoin='round';
     cx.strokeStyle=col;cx.globalAlpha=.16+.12*pu;cx.lineWidth=9/k;cx.stroke(p);cx.globalAlpha=.3+.2*pu;cx.lineWidth=4.5/k;cx.stroke(p);cx.globalAlpha=.9;cx.lineWidth=1.6/k;cx.stroke(p);cx.restore()}
   if(!S.pick){glow(MY,'#ffd466');warList().forEach(function(i){glow(i,'#ff4a3a')})}
-  if(k<1.7){for(var c=0;c<clouds.length;c++){var cl=clouds[c];if(!still)cl.x=(cl.x+cl.v*dt*6)%7600;
+  if(k<1.7&&LVL<1){for(var c=0;c<clouds.length;c++){var cl=clouds[c];if(!still)cl.x=(cl.x+cl.v*dt*6)%7600;
     var sx=V.x+(cl.x-200)*k,sy=V.y+cl.y*k,w=320*cl.s*k*.9,h=w/2;if(sx>W||sy>H||sx+w<0||sy+h<0)continue;
     cx.globalAlpha=cl.a*(k<1.2?1:(1.7-k)/.5);cx.drawImage(cloudSpr,sx,sy,w,h)}cx.globalAlpha=1}
   var L=cityList(),n=0;for(var q=0;q<L.length&&n<160;q++){var li=L[q];var sx2=V.x+li.x*k,sy2=V.y+li.y*k;if(sx2<-8||sx2>W+8||sy2<-8||sy2>H+8)continue;
@@ -127,9 +127,13 @@ function easeWheel(){
     tk=Math.max(.13,Math.min(3.2,(tk||V.k)*(e.deltaY<0?1.15:1/1.15)));
     if(red()){zoomAt(px,py,tk/V.k);tk=null;return}
     if(!run){run=1;(function step(){if(tk==null){run=0;return}var d=tk/V.k;if(Math.abs(d-1)<.004){zoomAt(px,py,d);tk=null;run=0;return}zoomAt(px,py,Math.pow(d,.22));requestAnimationFrame(step)})()}},{passive:false,capture:true})}
-function loop(now){raf=requestAnimationFrame(loop);if(document.hidden||red())return;if(now-last<33)return;draw(now)}
+function loop(now){raf=requestAnimationFrame(loop);if(document.hidden||red()){lastRaf=0;return}
+  var d=lastRaf?now-lastRaf:16;lastRaf=now;if(d<400)ema=ema*.9+d*.1;
+  /* adaptive throttle: if frames stay slow for 2 seconds, drop the costly layers */
+  if(ema>(LVL?70:45)){slowT+=d;if(slowT>2000&&LVL<2){LVL++;slowT=0;ema=16;if(LVL>=1){glints.length=0;ships.length=0}}}else slowT=Math.max(0,slowT-d);
+  if(now-last<(LVL>=2?66:33))return;draw(now)}
 function boot(){try{if(typeof MAP!=='undefined'&&typeof CD!=='undefined'&&typeof V!=='undefined'&&setup()){resize();hook();easeWheel();if(!raf)raf=requestAnimationFrame(loop)}}catch(e){window.ERR3=''+e}}
 window.addEventListener('resize',function(){resize()});
 setInterval(function(){boot();resize();hook()},1000);boot();
-window.map3=function(){return{mask:!!MASK,glints:glints.length,ships:ships.length,pulses:pulses.length,parts:parts.length,clouds:clouds.length,w:W,h:H,err:window.ERR3||null}};
+window.map3=function(){return{lvl:LVL,ema:Math.round(ema),mask:!!MASK,glints:glints.length,ships:ships.length,pulses:pulses.length,parts:parts.length,clouds:clouds.length,w:W,h:H,err:window.ERR3||null}};
 })();
