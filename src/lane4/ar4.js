@@ -69,6 +69,14 @@ function ru(x){x=String(x).trim();if(x==='coins')return 'عملة';var R={concre
 function mx(x){x=String(x).replace(/[\u2066-\u2069]/g,'');if(/^[\d.,%\-+ kKM]+$/.test(x))return x;var q=nm(x);if(q===x&&/[A-Za-z]/.test(x)){var t2=tu(x);if(t2)return t2.trim()}return q}
 var RULES=[
 /* hand ui rules (lane1) */
+[/^Friendly$/,function(){return 'ودود'}],
+[/^Sent: (.+)\.$/,function(m){var U={inf:'مشاة',can:'مدافع',apc:'ناقلات جنود',tank:'دبابات',heli:'مروحيات',bomb:'قاذفات',sub:'غواصات',ship:'سفن',carr:'حاملات طائرات'};return 'المُرسَل: '+m[1].replace(/\b(inf|can|apc|tank|heli|bomb|sub|ship|carr)\b/g,function(k){return U[k]})+'.'}],
+[/^(.+) refused\. They are winning and not tired of war yet\. Try after (\d+) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) or when the front moves\.$/,function(m){var M={Jan:'يناير',Feb:'فبراير',Mar:'مارس',Apr:'أبريل',May:'مايو',Jun:'يونيو',Jul:'يوليو',Aug:'أغسطس',Sep:'سبتمبر',Oct:'أكتوبر',Nov:'نوفمبر',Dec:'ديسمبر'};return nameAr(m[1])+' رفضت. إنها تتقدم ولم ترهقها الحرب بعد. حاول بعد '+m[2]+' '+M[m[3]]+' أو عندما تتحرك الجبهة.'}],
+[/^\.?\s*Open their country to answer\.$/,function(){return '. افتح صفحة الدولة للرد.'}],
+[/^Attitude:\s*$/,function(){return 'الموقف: '}],
+[/^Open country$/,function(){return 'افتح صفحة الدولة'}],
+[/^See the report in your inbox\.$/,function(){return 'راجع التقرير في صندوق الوارد.'}],
+
 [/^((?:[A-Z][A-Za-z' .-]+ \(\S+\))(?:, [A-Z][A-Za-z' .-]+ \(\S+\))*)$/,function(m){var ok=true,o2=m[1].split(', ').map(function(x){var k=x.lastIndexOf(' ('),a=nm(x.slice(0,k));if(a===x.slice(0,k))ok=false;return a+' '+x.slice(k+1)});return ok?o2.join('، '):null}],
 [/^Cost: ([\d.,]+[kMB]?) (.+)$/,function(m){return 'التكلفة: '+m[1]+' '+ru(m[2])}],
 [/^([\d.,]+[kMB]?) coins$/,function(m){return m[1]+' عملة'}],
