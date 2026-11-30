@@ -130,6 +130,9 @@ var RULES=[
 
 var SEG=[
  [/^(\d+) d left [·\u00b7] (\d+)%$/,function(m){return 'متبقي '+m[1]+' يوم · '+m[2]+'%'}],
+ [/^Delivery:$/,function(){return 'التسليم:'}],
+ [/^Your stock of (.+):$/,function(m){return 'مخزونك من '+nm(m[1])+':'}],
+ [/^(.+) \u2192 (.+) after delivery$/,function(m){return m[1]+' \u2190 '+m[2]+' بعد التسليم'}],
  [/^Lab (\d): idle$/,function(m){return 'المختبر '+m[1]+': متاح'}],
  [/^Lab (\d): busy, (.+) \((\d+) d\.\)$/,function(m){var q=tu(m[2]);return 'المختبر '+m[1]+': مشغول، '+(q&&q.trim()||m[2])+' ('+m[3]+' يوم)'}],
  [/^Lab 2 opens after 8 different cards \((\d)\/8\)$/,function(m){return 'المختبر الثاني يفتح بعد 8 بطاقات مختلفة ('+m[1]+'/8)'}],
