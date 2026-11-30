@@ -29,7 +29,7 @@ function cand(){const out=[];document.querySelectorAll('#f1 *,#f2 *,#fl *,#pickb
 function upd(){try{const cs=cand();const set=new Set(cs);
   M.forEach((h,e)=>{if(!set.has(e)||!document.body.contains(e)){h.remove();M.delete(e)}});
   cs.forEach(e=>{let h=M.get(e);if(!h){h=document.createElement('div');h.className='sh50';h.innerHTML='<span>&#9660; Scroll for more</span>';document.body.appendChild(h);M.set(e,h)}
-   const r=e.getBoundingClientRect(),left=e.scrollTop+e.clientHeight<e.scrollHeight-6;h.style.left=r.left+'px';h.style.width=(r.width-(e.offsetWidth-e.clientWidth))+'px';h.style.height='34px';h.style.top=(r.bottom-34)+'px';h.style.opacity=left?1:0})}catch(e){}}
+   const r=e.getBoundingClientRect(),left=e.scrollTop+e.clientHeight<e.scrollHeight-6;h.style.left=r.left+'px';h.style.width=(r.width-(e.offsetWidth-e.clientWidth))+'px';const ft=e.querySelector('.mfoot,.afoot,.dfoot'),bt=(ft&&ft.getBoundingClientRect().height>0&&ft.getBoundingClientRect().top>r.top+40)?Math.min(r.bottom,ft.getBoundingClientRect().top):r.bottom;h.style.height='34px';h.style.top=(bt-(bt===r.bottom?34:40))+'px';h.style.opacity=left?1:0})}catch(e){}}
 setInterval(upd,250);document.addEventListener('scroll',upd,true)})();
 /* 6. AI world: alliance cooldown (no break-and-remake churn) and army growth cap */
 (function(){
@@ -269,6 +269,27 @@ setInterval(function(){try{if(!S||S.pick||!S.w47)return;S.w47.wars.forEach(funct
 const _ag=atGo;atGo=function(){const iso=AT&&AT.iso;const r=_ag.apply(this,arguments);try{if(iso&&CD[iso]&&!S.pick)setTimeout(function(){centerOn(iso,Math.max(V.k,.6))},50)}catch(e){}return r};
 }catch(e){window.ERRTS50=''+e}})();
 (function(){try{const st=document.createElement('style');st.textContent='.bcard .lk{right:28px;top:3px;white-space:nowrap;font-size:10px}';document.head.appendChild(st)}catch(e){}})();
+/* fix50 (tester 8 s27 / tester 7 / Japan s14): trade tab, embassy tile, aid result, attack button */
+(function(){try{
+ const st=document.createElement('style');st.textContent='.bgrid{padding-top:6px}.bcard.lk22 .bchip{height:auto!important;min-height:20px;padding:1px 2px}.btabs{overflow-y:auto;overflow-x:hidden;max-height:100%}.btab{min-height:40px}body .sh50{margin-top:0!important}';document.head.appendChild(st);
+ const _rs=renderSheet;renderSheet=function(){const r=_rs.apply(this,arguments);try{document.querySelectorAll('.acard').forEach(function(el){const l=el.querySelector('div[onclick*="actClick(\'embassy\')"]');if(l&&el.getAttribute('onclick')&&el.getAttribute('onclick').indexOf("'embassy'")<0){el.setAttribute('onclick',"actClick('embassy')");el.style.cursor='pointer'}})}catch(e){}return r};
+ const _au2=atUpd;atUpd=function(){const r=_au2.apply(this,arguments);try{const go=$('#atgo'),sub=go&&go.querySelector('.sub');if(go&&sub&&AT&&AT.iso){const off=go.style.opacity==='0.5'||go.style.opacity==='.5';const t=go.title||'';if(off&&/^Short of/.test(t))sub.innerHTML=t.replace('Short of ','Need ');else if(off)sub.innerHTML='Pick units';else sub.innerHTML=ic('clock',14)+atkDays(AT.iso)+' d.';go.style.filter=off?'grayscale(.6)':'none'}}catch(e){}return r};
+ const A=ACTS.find(a=>a.k==='aid');if(A&&!A._f50){A._f50=1;const e0=A.eff;A.eff=function(c){const b=S.coins;const r=e0.apply(this,arguments);try{const g=Math.round(S.coins-b);if(g>0)inbox10({cat:'diplomacy',title:'Aid received from '+c.name,from:'Foreign office',iso:c.iso,body:'<p class="pt" style="font-size:12px">'+c.name+' sent you '+fmt(g)+' coins. Relations with them fell a little.</p>'})}catch(x){}return r}}
+}catch(e){window.ERRAID50=''+e}})();
+/* fix50 (tester 6 s14): Budget rows refresh on every slider change and list every cost that goes into the net */
+(function(){try{
+ function bud50(){try{if(S.ntab&&S.ntab!=='bud')return;const rows=[].slice.call(document.querySelectorAll('.sbody .row'));const f=re=>rows.find(r=>r.firstChild&&re.test(r.firstChild.textContent||''));
+  const rt=f(/^Tax collected per day/),rn=f(/^Net income per day/);if(!rt||!rn)return;
+  const X=ex(),net=Math.round(perDay().coins),tax=Math.round(S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1)),mc=Math.round(S.mu*Object.values(S.min).reduce((a,b)=>a+b,0)),ip=Math.round(X.debt*.0004*(1+X.rate/10)),up=Math.round(typeof upkeep18==='function'?upkeep18():0),oth=net+mc+up+ip-tax;
+  const sp=(r,t,c)=>{const v=r.querySelector('.rv');if(v){v.textContent=t;if(c)v.style.color=c}};
+  sp(rt,'+'+fmt(tax));sp(rn,(net>=0?'+':'')+fmt(net),net<0?'#c0392b':'#2e7d32');
+  rows.forEach(r=>{if(r.dataset.b50)r.remove()});
+  const mk=(l,v)=>{const d=document.createElement('div');d.className='row';d.dataset.b50='1';d.style.opacity='.9';d.innerHTML='<span style="padding-left:12px;font-size:12px">'+l+'</span><span class="rv" style="font-size:12px;color:'+(v<0?'#a81818':'#2e7d32')+'">'+(v>0?'+':'')+fmt(v)+'</span>';return d};
+  let at=rn;[['Other income and modifiers',oth],['Ministries',-mc],['Army upkeep',-up],['Debt interest',-ip]].forEach(a=>{const d=mk(a[0],a[1]);at.after(d);at=d});
+ }catch(e){window.ERRBUD50=''+e}}
+ const _on=openNation;openNation=function(){const r=_on.apply(this,arguments);bud50();return r};
+ const _tp=taxPrev12;taxPrev12=function(){const r=_tp.apply(this,arguments);bud50();return r};
+}catch(e){window.ERRBUD50=''+e}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
 window.BUILD50=window.BUILD50||'dev';
 (function(){
