@@ -67,7 +67,11 @@ var SEG=[
 ];
 function tseg(t){if(t.indexOf(' | ')<0||!/^Lab \d/.test(t))return null;var ch=0;
  var out=t.split(' | ').map(function(p){for(var i=0;i<SEG.length;i++){var m=SEG[i][0].exec(p);if(m){ch=1;return SEG[i][1](m)}}return p});return ch?out.join(' | '):null}
-function tu(s){var t=s.trim();if(!t)return null;var r=ROLE[t]||EXTRA[t]||(G.AR4&&AR4.s&&AR4.s[t])||tseg(t);
+var NUM=/[+-]?\d[\d,]*(?:\.\d+)?[kKMB]?/g;
+function ttpl(t){var nums=t.match(NUM);if(!nums)return null;var k=t.replace(NUM,'{n}');var a=G.AR4&&AR4.s&&AR4.s[k];if(!a)return null;var i=0;
+ return a.replace(/\{n\}/g,function(){var v=nums[i++];return v===undefined?'':'\u2066'+v.replace('-','\u2212')+'\u2069'})}
+function tu(s){var t=s.trim();if(!t)return null;
+ if(t.charAt(0)==='\u2022'){var q=tu(t.slice(1).trim());return q?s.replace(t,'\u2022 '+q.trim()):null}var r=ROLE[t]||EXTRA[t]||(G.AR4&&AR4.s&&AR4.s[t])||tseg(t)||ttpl(t);
  if(!r)for(var i=0;i<RULES.length;i++){var m=RULES[i][0].exec(t);if(m){r=RULES[i][1](m);break}}
  return r?s.replace(t,r):null}
 var uo=new WeakMap(),uobs=null;
