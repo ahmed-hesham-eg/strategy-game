@@ -65,6 +65,11 @@ function l4name(full){
  for(var i=0;i<ws.length;i++)if(!L4WORDS[ws[i]])return null;
  return ws.map(l4trw).join(' ')}
 var RULES=[
+ [/^([\d.,]+) (day|days|month|months|year|years)(?: \((\d+) days\))? per level at your current speed\.$/,function(m){var u={day:'يوم',days:'أيام',month:'شهر',months:'أشهر',year:'سنة',years:'سنوات'}[m[2]];return m[1]+' '+u+(m[3]?' ('+m[3]+' يوماً)':'')+' لكل مستوى بسرعتك الحالية.'}],
+ [/^(\d+) prestige$/,function(m){return m[1]+' مكانة'}],
+ [/^\(([\d.,kM]+) per unit\)$/,function(m){return '('+m[1]+' للوحدة)'}],
+ [/^Standing buy and sell need an embassy in (.+?)\.{1,2} Open one from its country card\.$/,function(m){var n=nameAr(m[1])!==m[1]?nameAr(m[1]):nameAr(m[1]+'.');return 'الشراء والبيع الدائمان يحتاجان سفارة في '+n+'. افتح واحدة من بطاقة الدولة.'}],
+ [/^([A-Z][A-Za-z ]+)\.$/,function(m){var a=nm(m[1]);return a&&a!==m[1]?a+'.':null}],
  [/^Open Build, Food: build ([\d٠-٩]+) Farms\.$/,function(m){return 'افتح البناء، الغذاء: ابنِ '+m[1]+' مزارع.'}],
  [/^You were away for\s*$/,function(){return 'غبت لمدة '}],
  [/^(\d+) (minute|minutes|hour|hours|day|days)$/,function(m){var u={minute:'دقيقة',minutes:'دقيقة',hour:'ساعة',hours:'ساعة',day:'يوم',days:'يوماً'}[m[2]];return m[1]+' '+u}],
@@ -221,7 +226,8 @@ function tlabs(t){if(!/^Lab [12]/.test(t)||t.indexOf(' | ')<0)return null;
   return p}).join(' | ')}
 function tu(s){var t=s.trim();if(!t)return null;
  if(t.charAt(0)==='\u2022'){var q=tu(t.slice(1).trim());return q?s.replace(t,'\u2022 '+q.trim()):null}var dl=/^(\d+) d left \S (\d+)%$/.exec(t);if(dl)return s.replace(t,'متبقي '+dl[1]+' يوم · '+dl[2]+'%');var r=ROLE[t]||EXTRA[t]||(G.AR4&&AR4.s&&AR4.s[t])||tseg(t)||thead(t)||tlabs(t)||ttpl(t);
- if(!r)for(var i=0;i<RULES.length;i++){var m=RULES[i][0].exec(t);if(m){var q=RULES[i][1](m);if(q){r=q;break}}}
+ if(!r){var RA=RULES.concat(SEG);for(var i=0;i<RA.length;i++){var m=RA[i][0].exec(t);if(m){var q=RA[i][1](m);if(q){r=q;break}}}}
+ if(!r&&/[\d\u0660-\u0669\u06f0-\u06f9]{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) [\d\u0660-\u0669]{4}/.test(t)){var MA={Jan:'يناير',Feb:'فبراير',Mar:'مارس',Apr:'أبريل',May:'مايو',Jun:'يونيو',Jul:'يوليو',Aug:'أغسطس',Sep:'سبتمبر',Oct:'أكتوبر',Nov:'نوفمبر',Dec:'ديسمبر'};r=t.replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/,function(x){return MA[x]});var pi=r.indexOf(' \u00b7 ');if(pi>0){var pq=tu(r.slice(0,pi));if(pq)r=pq.trim()+r.slice(pi)}}
  return r?s.replace(t,r):null}
 var uo=new WeakMap(),uobs=null;
 function uwalk(n){var w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT),x,L=[];while((x=w.nextNode()))L.push(x);

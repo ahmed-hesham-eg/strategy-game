@@ -3053,7 +3053,7 @@ function openTradeReport15(){const T=t15(),row=(a,b,c)=>'<div style="display:fle
  h+='<div class="sub">Standing deals</div>'+(T.deals.map((d,i)=>'<div class="rfl"><span style="flex:1">'+(d.kind==='buy'?'Buy ':'Sell ')+fc(d.qty)+' '+(RNAME[d.res]||d.res)+' &middot; '+CD[d.iso].name+'<br><span style="font-size:11px;opacity:.75">Every '+CFG13.dealDays+' days, next in '+Math.max(0,d.next-S.day)+' d. Price '+fmt(Math.round(dealPrice15(d)))+'</span></span><span class="btn red" style="padding:2px 8px;font-size:12px;cursor:pointer" onclick="dealStop15('+i+')">End</span></div>').join('')||'<p class="pt" style="font-size:12px">No standing deals. Open Trade, choose a product and partner, then tap Standing buy or Standing sell.</p>');
  h+='<p class="pt" style="font-size:11px">Standing deals pay '+Math.round(CFG13.dealDiscount*100)+'% less than the spot price when buying. War, an embargo or sanctions end a deal at once.</p>';
  infoModal('Trade report','<div style="padding-bottom:26px">'+h+'</div>','tradeship')}
-(function(){const _r=renderTrade;renderTrade=function(){_r.apply(this,arguments);try{const why=blocked15(TR.iso),m=document.querySelector('.mrows');if(!m)return;m.insertAdjacentHTML('beforeend',(why?'<div class="row"><span style="color:#a81818;font-size:12px">'+why+'. Trade is stopped.</span></div>':(!fl(TR.iso).embassy&&!fl(TR.iso).trade?'<div class="row"><span style="color:#a81818;font-size:12px">Standing buy and sell need an embassy in '+CD[TR.iso].name+'. Open one from its country card.</span></div>':''))+'<div style="display:flex;gap:6px;padding:4px 2px"><span class="btn teal" style="flex:1;font-size:12px;padding:4px;text-align:center;cursor:pointer" onclick="dealAdd15(\'buy\')">Standing buy</span><span class="btn teal" style="flex:1;font-size:12px;padding:4px;text-align:center;cursor:pointer" onclick="dealAdd15(\'sell\')">Standing sell</span><span class="btn gold" style="flex:1;font-size:12px;padding:4px;text-align:center;cursor:pointer" onclick="openTradeReport15()">Report</span></div>')}catch(e){console.log('rt15',e)}}})();
+(function(){const _r=renderTrade;renderTrade=function(){_r.apply(this,arguments);try{const why=blocked15(TR.iso),m=document.querySelector('.mrows');if(!m)return;m.insertAdjacentHTML('beforeend',(why?'<div class="row"><span style="color:#a81818;font-size:12px">'+why+'. Trade is stopped.</span></div>':(!fl(TR.iso).embassy&&!fl(TR.iso).trade?'<div class="row"><span style="color:#a81818;font-size:12px">Standing buy and sell need an embassy in '+CD[TR.iso].name.replace(/\.$/,'')+'. Open one from its country card.</span></div>':''))+'<div style="display:flex;gap:6px;padding:4px 2px"><span class="btn teal" style="flex:1;font-size:12px;padding:4px;text-align:center;cursor:pointer" onclick="dealAdd15(\'buy\')">Standing buy</span><span class="btn teal" style="flex:1;font-size:12px;padding:4px;text-align:center;cursor:pointer" onclick="dealAdd15(\'sell\')">Standing sell</span><span class="btn gold" style="flex:1;font-size:12px;padding:4px;text-align:center;cursor:pointer" onclick="openTradeReport15()">Report</span></div>')}catch(e){console.log('rt15',e)}}})();
 (function(){const _p=paintMap;paintMap=function(){_p();if(S.pick)return;try{const items=[];t15().deals.forEach(d=>items.push([d.iso,'#2a8fb0']));S.q.forEach(it=>{if(it.t==='trade'&&it.iso)items.push([it.iso,'#c98a12'])});if(!items.length)return;const k=V.k,ov=$('#ov'),P=i=>[V.x+CD[i].m.cx*k,V.y+CD[i].m.cy*k],me=P(MY);let s='';
  items.forEach(x=>{if(!CD[x[0]])return;const q=P(x[0]);if(q[0]<-50||q[0]>MW+50||q[1]<-50||q[1]>MH+50)return;const mx=(me[0]+q[0])/2,my=(me[1]+q[1])/2-Math.hypot(q[0]-me[0],q[1]-me[1])*.1;s+='<path d="M'+me[0].toFixed(1)+' '+me[1].toFixed(1)+' Q'+mx.toFixed(1)+' '+my.toFixed(1)+' '+q[0].toFixed(1)+' '+q[1].toFixed(1)+'" fill="none" stroke="'+x[1]+'" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round" opacity=".85" pointer-events="none"/>'});ov.insertAdjacentHTML('afterbegin',s)}catch(e){console.log('pm15',e)}}})();
 /* Phase 4 content: cabinet posts, factions, laws. Add an entry here to add a law or faction. */
@@ -5711,8 +5711,10 @@ for(const p of pts){const els=document.elementsFromPoint(p[0],p[1]);if(els[0]&&e
 /* fix50: every war end leaves an inbox mail (cause + consequence) and a result line in the war room */
 (function(){try{const _e=end47;end47=function(i,how){const had=w47().wars.some(x=>x.e===i);_e.apply(this,arguments);if(!had)return;try{const h=String(how),n=CD[i].name;S.lastWarEnd={iso:i,d:S.day,how:h};if(!/^you lost|^they asked/.test(h)){const why=/faded/.test(h)?'There was no fighting for 70 days, so the war faded out. No treaty was signed.':/truce|ceasefire/.test(h)?'A ceasefire was agreed.':'Terms: '+h+'.';inbox10({cat:'military',title:'The war with '+n+' is over',from:'General staff',iso:i,body:'<p class="pt" style="font-size:12px">'+why+' Trade and diplomacy with '+n+' are open again, and war exhaustion will fade.</p>'})}}catch(e){}};
 if(typeof openWar18==='function'){const _o=openWar18;openWar18=function(){_o.apply(this,arguments);try{const L=S.lastWarEnd;if(!L)return;const el=[...document.querySelectorAll('.sub')].find(x=>x.textContent==='Last battle');if(el)el.insertAdjacentHTML('beforebegin','<div class="sub">Last war</div><div class="rfl"><span style="flex:1">'+CD[L.iso].name+' (day '+L.d+')</span><b style="color:#2a2418;text-align:right">'+String(L.how).replace(/^./,function(c){return c.toUpperCase()})+'</b></div>')}catch(e){}}}}catch(e){}})();
+/* fix50: long names in the trade dropdowns wrap instead of clipping */
+(function(){const s=document.createElement('style');s.textContent='.mdl .sel{height:auto!important;min-height:30px;padding-top:3px!important;padding-bottom:3px!important;line-height:1.15!important;overflow:visible!important}';document.head.appendChild(s)})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130220729';
+window.BUILD50='20261130221353';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6030,6 +6032,11 @@ window.addEventListener('load',function(){
 
 
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
+
+
+
+
 
 
 
@@ -6557,6 +6564,11 @@ function l4name(full){
  for(var i=0;i<ws.length;i++)if(!L4WORDS[ws[i]])return null;
  return ws.map(l4trw).join(' ')}
 var RULES=[
+ [/^([\d.,]+) (day|days|month|months|year|years)(?: \((\d+) days\))? per level at your current speed\.$/,function(m){var u={day:'يوم',days:'أيام',month:'شهر',months:'أشهر',year:'سنة',years:'سنوات'}[m[2]];return m[1]+' '+u+(m[3]?' ('+m[3]+' يوماً)':'')+' لكل مستوى بسرعتك الحالية.'}],
+ [/^(\d+) prestige$/,function(m){return m[1]+' مكانة'}],
+ [/^\(([\d.,kM]+) per unit\)$/,function(m){return '('+m[1]+' للوحدة)'}],
+ [/^Standing buy and sell need an embassy in (.+?)\.{1,2} Open one from its country card\.$/,function(m){var n=nameAr(m[1])!==m[1]?nameAr(m[1]):nameAr(m[1]+'.');return 'الشراء والبيع الدائمان يحتاجان سفارة في '+n+'. افتح واحدة من بطاقة الدولة.'}],
+ [/^([A-Z][A-Za-z ]+)\.$/,function(m){var a=nm(m[1]);return a&&a!==m[1]?a+'.':null}],
  [/^Open Build, Food: build ([\d٠-٩]+) Farms\.$/,function(m){return 'افتح البناء، الغذاء: ابنِ '+m[1]+' مزارع.'}],
  [/^You were away for\s*$/,function(){return 'غبت لمدة '}],
  [/^(\d+) (minute|minutes|hour|hours|day|days)$/,function(m){var u={minute:'دقيقة',minutes:'دقيقة',hour:'ساعة',hours:'ساعة',day:'يوم',days:'يوماً'}[m[2]];return m[1]+' '+u}],
@@ -6713,7 +6725,8 @@ function tlabs(t){if(!/^Lab [12]/.test(t)||t.indexOf(' | ')<0)return null;
   return p}).join(' | ')}
 function tu(s){var t=s.trim();if(!t)return null;
  if(t.charAt(0)==='\u2022'){var q=tu(t.slice(1).trim());return q?s.replace(t,'\u2022 '+q.trim()):null}var dl=/^(\d+) d left \S (\d+)%$/.exec(t);if(dl)return s.replace(t,'متبقي '+dl[1]+' يوم · '+dl[2]+'%');var r=ROLE[t]||EXTRA[t]||(G.AR4&&AR4.s&&AR4.s[t])||tseg(t)||thead(t)||tlabs(t)||ttpl(t);
- if(!r)for(var i=0;i<RULES.length;i++){var m=RULES[i][0].exec(t);if(m){var q=RULES[i][1](m);if(q){r=q;break}}}
+ if(!r){var RA=RULES.concat(SEG);for(var i=0;i<RA.length;i++){var m=RA[i][0].exec(t);if(m){var q=RA[i][1](m);if(q){r=q;break}}}}
+ if(!r&&/[\d\u0660-\u0669\u06f0-\u06f9]{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) [\d\u0660-\u0669]{4}/.test(t)){var MA={Jan:'يناير',Feb:'فبراير',Mar:'مارس',Apr:'أبريل',May:'مايو',Jun:'يونيو',Jul:'يوليو',Aug:'أغسطس',Sep:'سبتمبر',Oct:'أكتوبر',Nov:'نوفمبر',Dec:'ديسمبر'};r=t.replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/,function(x){return MA[x]});var pi=r.indexOf(' \u00b7 ');if(pi>0){var pq=tu(r.slice(0,pi));if(pq)r=pq.trim()+r.slice(pi)}}
  return r?s.replace(t,r):null}
 var uo=new WeakMap(),uobs=null;
 function uwalk(n){var w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT),x,L=[];while((x=w.nextNode()))L.push(x);
@@ -6734,9 +6747,5 @@ G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0
 })();
 
 </script><!--L4-END-->
-
-
-
-
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
 </body></html>
