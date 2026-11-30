@@ -6,9 +6,9 @@ const K=window.PCFG.kit,R=()=>window.reduced60&&window.reduced60();
 document.documentElement.style.setProperty('--wms',K.winMs+'ms');document.documentElement.style.setProperty('--fms',K.flashMs+'ms');
 /* open animation: only when a container goes from no dialog to a dialog (a refresh keeps its dialog, so it never replays) */
 ['f2','fl','f1'].forEach(id=>{const c=document.getElementById(id);if(!c)return;let had=false;
-  new MutationObserver(()=>{const d=c.querySelector('.dlg'),has=!!d;if(has&&!had&&!R()){d.classList.add('in60');const o=c.querySelector('.ov');if(o)o.classList.add('in60');setTimeout(()=>{d.classList.remove('in60');if(o)o.classList.remove('in60')},K.winMs+60)}had=has}).observe(c,{childList:true})});
+  new MutationObserver(()=>{const d=c.querySelector('.dlg'),has=!!d;if(has&&!had){d.classList.add('in60');const o=c.querySelector('.ov');if(o)o.classList.add('in60');setTimeout(()=>{d.classList.remove('in60');if(o)o.classList.remove('in60')},K.winMs+60)}had=has}).observe(c,{childList:true})});
 /* close animation: a ghost copy fades out while the real dialog goes away at once, so nothing waits on it */
-function ghost(id){if(R())return;const c=document.getElementById(id),d=c&&c.querySelector('.dlg');if(!d)return;const r=d.getBoundingClientRect();if(r.width<10)return;
+function ghost(id){const c=document.getElementById(id),d=c&&c.querySelector('.dlg');if(!d)return;const r=d.getBoundingClientRect();if(r.width<10)return;
   const g=d.cloneNode(true);g.classList.remove('in60');g.classList.add('ghost60');g.style.cssText+=';left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;margin:0';
   document.body.appendChild(g);setTimeout(()=>g.remove(),K.closeMs+40)}
 const _cmn=closeMain;window.closeMain=closeMain=function(){try{ghost('fl')}catch(e){}return _cmn.apply(this,arguments)};
