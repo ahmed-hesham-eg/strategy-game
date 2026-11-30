@@ -204,3 +204,10 @@ html body #toast{top:46px!important;bottom:auto!important}
 /* strength legend sits above the news bar, clear of the tip bar */
 #rlegend{top:auto!important;bottom:62px!important;right:56px!important}
 @media (max-width:480px){#rlegend{right:8px!important;bottom:136px!important;flex-wrap:wrap;max-width:60vw}}
+/* tech tree tiles: long names wrap, progress text never clips */
+.node2 .nm2{min-width:0;overflow-wrap:break-word}.node2 .nb{white-space:nowrap}.node2 .nb .pb2{min-width:18px}
+/* research trees on phones: readable cards, scroll sideways */
+@media (max-width:600px){
+.branch .ngrid.n22{grid-template-columns:repeat(5,150px)!important;overflow:auto!important;justify-content:start!important;-webkit-overflow-scrolling:touch}
+.branch .n22 .node2{font-size:12px}.branch .n22 .nm2{line-height:1.1}
+}

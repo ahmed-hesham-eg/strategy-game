@@ -96,3 +96,31 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
    for(var e=t;e&&e!==document.body;e=e.parentNode){if(e.nodeType===1&&can(e,ev.deltaY))return}
    var best=null,bh=0;document.querySelectorAll('.dlg *,.mdl *').forEach(function(e){if(can(e,ev.deltaY)&&e.clientHeight>bh){best=e;bh=e.clientHeight}});
    if(best){best.scrollTop+=ev.deltaY;ev.preventDefault()}},{passive:false,capture:true})}catch(e){}})();
+/* fix12: "Choose a country" list with search, Neighbours / Rivals / Allies chips and relations */
+(function(){try{
+  var NEAR_D=900;
+  function relWord(v){return v>=72?['Ally','#17701f']:v>=55?['Friendly','#3a7a1f']:v>=42?['Neutral','#7a5a00']:v>=25?['Tense','#a8541a']:['Hostile','#a81818']}
+  function sets(){var s={near:{},riv:{},ally:{}};try{var L=Object.values(CD),m=CD[MY].m;L.forEach(function(c){if(c.iso===MY||!c.m)return;var d=Math.hypot(c.m.cx-m.cx,c.m.cy-m.cy);if(d<NEAR_D)s.near[c.iso]=d;
+     var v=S.rel[c.iso];if(v!==undefined&&v<=30)s.riv[c.iso]=1;var f=(S.fl||{})[c.iso]||{};if(f.alliance||v>=72)s.ally[c.iso]=1});
+     var t=relTable(MY);t.rivals.forEach(function(x){s.riv[x.iso]=1});t.allies.forEach(function(x){s.ally[x.iso]=1})}catch(e){}return s}
+  var st={q:'',f:''};
+  function rows(list,SS){var h='';if(!list.length)return '<p style="padding:10px;font-size:13px;margin:0">No country matches.</p>';
+    list.forEach(function(c){var v=Math.round(S.rel[c.iso]||0),w=relWord(v);
+      h+='<div class="row clk" onclick="closeModal();_pk(\''+c.iso+'\')"><span style="display:flex;align-items:center;gap:8px;min-width:0">'+flag(c.iso,24,16)+'<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+c.name+'</span></span><span style="display:flex;align-items:center;gap:8px;flex:none"><b style="font-size:11px;color:'+w[1]+'">'+w[0]+' '+v+'</b><span style="font-size:12px;opacity:.85">'+ic('arm',14)+' '+fmt(c.army)+'</span></span></div>'});return h}
+  var _pc=pickCountry;
+  pickCountry=function(title,cb,filter){try{
+    window._pk=cb;st={q:'',f:''};var SS=sets();
+    var base=Object.values(CD).filter(function(c){return c.iso!==MY&&!S.cap[c.iso]&&(!filter||filter(c))});
+    function list(){var q=st.q.trim().toLowerCase();var l=base.filter(function(c){return(!q||c.name.toLowerCase().indexOf(q)>=0)&&(!st.f||(st.f==='near'?SS.near[c.iso]!==undefined:st.f==='riv'?SS.riv[c.iso]:SS.ally[c.iso]))});
+      if(st.f==='near')l.sort(function(a,b){return SS.near[a.iso]-SS.near[b.iso]});else if(st.f==='riv')l.sort(function(a,b){return(S.rel[a.iso]||0)-(S.rel[b.iso]||0)});else l.sort(function(a,b){return b.pop-a.pop});
+      return l.slice(0,60)}
+    var chips=[['near','Neighbours'],['riv','Rivals'],['ally','Allies']];
+    function chipHtml(){return chips.map(function(c){var on=st.f===c[0];return '<span data-f60="'+c[0]+'" style="padding:3px 10px;border-radius:12px;border:1px solid #9a7a2a;font:700 12px Georgia,serif;cursor:pointer;background:'+(on?'#b8912f':'rgba(255,255,255,.55)')+';color:'+(on?'#fff8e0':'#3a2a10')+'">'+c[1]+'</span>'}).join('')}
+    var h='<div class="bn"><span>'+title+'</span></div><div id="pkbar60" style="flex:none;padding:6px 10px 2px;display:flex;flex-direction:column;gap:6px"><input id="pkq60" placeholder="Search country" autocomplete="off" style="height:32px;border-radius:7px;border:1px solid #9a7a2a;background:#fbf4dc;padding:0 10px;font:14px Georgia,serif;color:#2a1a05;outline:none"><div id="pkch60" style="display:flex;gap:6px;flex-wrap:wrap">'+chipHtml()+'</div></div><div class="sbody" id="pkl60">'+rows(list(),SS)+'</div>';
+    fmodal(mdl(h,'min(440px,calc(100% - 16px))'));
+    var q=document.getElementById('pkq60'),ch=document.getElementById('pkch60'),lb=document.getElementById('pkl60');
+    function redraw(){lb.innerHTML=rows(list(),SS);ch.innerHTML=chipHtml();lb.scrollTop=0}
+    if(q)q.addEventListener('input',function(){st.q=q.value;redraw()});
+    if(ch)ch.addEventListener('click',function(e){var f=e.target&&e.target.getAttribute&&e.target.getAttribute('data-f60');if(!f)return;st.f=st.f===f?'':f;redraw()})
+  }catch(e){window.ERRPK60=''+e;return _pc.apply(this,arguments)}}
+}catch(e){window.ERRPK60=''+e}})();
