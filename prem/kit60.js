@@ -181,7 +181,35 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
   var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT,null);
   while(w.nextNode()){var tn=w.currentNode;if(!tn.nodeValue)continue;
    tn.nodeValue=tn.nodeValue.replace(/\b(\d{2})-(\d{2})-(\d{4})\b/g,function(_,a,b,c){var mo=+b;if(mo<1||mo>12)return _;return (+a)+' '+M[mo-1]+' '+c})}})}
- function fixNegZero(){document.querySelectorAll('.dlg').forEach(function(e){var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT,null);while(w.nextNode()){var tn=w.currentNode;if(tn.nodeValue&&tn.nodeValue.indexOf('-0%')>=0)tn.nodeValue=tn.nodeValue.replace(/-0%/g,'0%')}})}
+ function fixNegZero(){document.querySelectorAll('.dlg,#fl,#f1,.branch').forEach(function(e){var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT,null);while(w.nextNode()){var tn=w.currentNode;if(tn.nodeValue&&tn.nodeValue.indexOf('-0%')>=0)tn.nodeValue=tn.nodeValue.replace(/-0%/g,'0%')}})}
  setInterval(function(){try{fixCap();fixDates();fixNegZero();
   document.querySelectorAll('.dlg *').forEach(function(p){if(p.dataset.pad23)return;var o=getComputedStyle(p).overflowY;if(o!=='auto'&&o!=='scroll')return;if(p.scrollHeight<=p.clientHeight+4)return;p.dataset.pad23=1;p.style.paddingBottom='38px'})}catch(e){}},700);
+}catch(e){}})();
+/* fix24: State affairs always renders the remembered tab instead of opening blank */
+(function(){try{var _on=openNation;
+ function live(){return document.querySelector('#f2 .dlg:not(.ghost60),#fl .dlg:not(.ghost60),#f1 .dlg:not(.ghost60)')}
+ function empty(d){var b=d&&d.querySelector('.sbody');return !!b&&!(b.innerText||'').trim()}
+ openNation=function(tab){var r=_on.apply(this,arguments);try{var tk=tab||(typeof S!=='undefined'&&S.ntab)||'bud';
+  setTimeout(function(){var d=live();if(!d)return;try{d.scrollTop=0;d.scrollLeft=0;var sc=d.querySelector('.sbody');if(sc){sc.scrollTop=0;sc.scrollLeft=0}var tb=d.querySelector('.ntabs');if(tb)tb.scrollLeft=0}catch(e){}
+   if(!empty(d))return;try{_on.call(null,tk)}catch(e){}
+   setTimeout(function(){var d2=live();if(!d2||!empty(d2))return;var t=d2.querySelector('.ntabs .nt[onclick*="\''+tk+'\'"]');if(t)t.click()},160)},120)}catch(e){}return r}}catch(e){}})();
+
+/* fix26: keep the State affairs panel and its tab strip at the left edge on every open and tab switch */
+(function(){try{setInterval(function(){var d=document.querySelector('#f2 .dlg:not(.ghost60),#fl .dlg:not(.ghost60)');if(!d||!d.querySelector('.ntabs'))return;
+ if(d.scrollLeft)d.scrollLeft=0},500)}catch(e){}})();
+/* fix27: the scroll pill only appears for real overflow and never over an action row */
+(function(){try{
+ function paneUnder(c){var r=c.getBoundingClientRect();var els=document.elementsFromPoint(r.left+r.width/2,r.top-6)||[];
+  for(var i=0;i<els.length;i++){var n=els[i];while(n&&n.nodeType===1&&n!==document.body){var o=getComputedStyle(n).overflowY;if((o==='auto'||o==='scroll')&&n.scrollHeight>n.clientHeight+2)return n;n=n.parentNode}}return null}
+ function footOf(d){var f=d.querySelectorAll('.mfoot,.afoot');for(var i=0;i<f.length;i++){var r=f[i].getBoundingClientRect();if(r.height>0)return r}return null}
+ setInterval(function(){document.querySelectorAll('.sh50').forEach(function(c){var p=paneUnder(c);if(!p){c.style.visibility='hidden';return}
+  var pad=parseFloat(getComputedStyle(p).paddingBottom)||0;
+  var real=p.scrollHeight-p.clientHeight-pad;
+  var d=p.closest('.dlg');var f=d?footOf(d):null;var cr=c.getBoundingClientRect();
+  var overFoot=f&&cr.bottom>f.top-2&&cr.top<f.bottom+2;
+  c.style.visibility=(real>10&&!overFoot)?'visible':'hidden'})},260)}catch(e){}})();
+/* fix28: hide the ticker while a dialog is open, and give Treasury a coin icon */
+(function(){try{
+ setInterval(function(){var open=!!document.querySelector('#f2 .dlg,#fl .dlg,#f1 .dlg');document.body.classList.toggle('dlgopen28',open)},300);
+ setInterval(function(){var bs=document.querySelectorAll('#nav .rb22');if(bs.length<2)return;var b=bs[1];if(b.dataset.coin28)return;b.dataset.coin28=1;var sv=b.querySelector('svg');var ico=null;try{ico=(typeof ICONS!=='undefined'&&ICONS.coin)||null}catch(e){}if(sv&&ico)sv.innerHTML=ico;b.title='Treasury';b.setAttribute('aria-label','Treasury')},500);
 }catch(e){}})();
