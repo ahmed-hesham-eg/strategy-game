@@ -105,6 +105,7 @@ var RULES=[
 [/^([\d,.]+) km\u00b2 \(estimate\)$/,function(m){return '\u2066'+m[1]+'\u2069 كم\u00b2 (تقديري)'}],
 [/^km\u00b2 \(estimate\) ([\d,.]+)$/,function(m){return '\u2066'+m[1]+'\u2069 كم\u00b2 (تقديري)'}],
 [/^([\d,.]+[kM]?) km\u00b2$/,function(m){return '\u2066'+m[1]+'\u2069 كم\u00b2'}],
+[/^(Amir|Karim|Laila|Omar|Nadia|Yusuf|John|Maria|Chen|Ivan|Sara|Pedro|Anna|Hans|Kenji|Fatima|Diego|Elena|Tariq|Mei) (Hassan|Smith|Wang|Petrov|Silva|Khan|Garcia|Mueller|Sato|Nasser|Ibrahim|Rossi|Okafor|Costa|Novak)$/,function(m){var F={Amir:'أمير',Karim:'كريم',Laila:'ليلى',Omar:'عمر',Nadia:'نادية',Yusuf:'يوسف',John:'جون',Maria:'ماريا',Chen:'تشن',Ivan:'إيفان',Sara:'سارة',Pedro:'بيدرو',Anna:'آنا',Hans:'هانس',Kenji:'كينجي',Fatima:'فاطمة',Diego:'دييغو',Elena:'إيلينا',Tariq:'طارق',Mei:'ماي'},L={Hassan:'حسن',Smith:'سميث',Wang:'وانغ',Petrov:'بيتروف',Silva:'سيلفا',Khan:'خان',Garcia:'غارسيا',Mueller:'مولر',Sato:'ساتو',Nasser:'ناصر',Ibrahim:'إبراهيم',Rossi:'روسي',Okafor:'أوكافور',Costa:'كوستا',Novak:'نوفاك'};return F[m[1]]+' '+L[m[2]]}],
 /* hand ui rules (lane1) */
 [/^(.+) (iron|food|oil)(?: \(have (.+)\))?$/,function(m){return sg(m[1])+' '+ru(m[2])+(m[3]?' (المتوفر '+sg(m[3])+')':'')}],
 [/^Occupied (\d+)%$/,function(m){return 'المحتل '+sg(m[1]+'%')}],
@@ -912,6 +913,8 @@ function tlabs(t){if(!/^Lab [12]/.test(t)||t.indexOf(' | ')<0)return null;
   if((m=/^Contracts: (\d+) \(-(\d+)% time\)$/.exec(p)))return 'العقود: '+m[1]+' (\u2212'+m[2]+'% من الوقت)';
   return p}).join(' | ')}
 function tu(s){var t=s.trim();if(!t)return null;
+ if(G.CAP51&&G.CAPAR53&&!G._cm53){for(var ck in G.CAPAR53)if(!G.CAP51[ck])G.CAP51[ck]=G.CAPAR53[ck];G._cm53=1}
+ var rj=/^(.+?) refused your ([^.]+)\. (.+)$/.exec(t);if(rj&&!/Demand|demand/.test(rj[2])){var r2=tu(rj[3]);if(r2)return s.replace(t,nameAr(rj[1])+' رفضت '+(tu(rj[2])||rj[2])+'. '+r2)}
  var sf=/^Sent force (\S+) vs defending force (\S+) \(each swings (\d+)% by luck\)$/.exec(t);if(sf)return s.replace(t,'القوة المرسلة \u2066'+sf[1]+'\u2069 مقابل القوة المدافعة \u2066'+sf[2]+'\u2069 (يتأرجح كل جانب \u2066'+sf[3]+'%\u2069 بالحظ)');
  if(/[\u0600-\u06ff]/.test(t)&&/Occupied \d+%/.test(t))return s.replace(/Occupied (\d+)%/g,function(_,n){return 'المحتل '+sg(n+'%')});
 
