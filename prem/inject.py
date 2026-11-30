@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Idempotent: adds the lane-2 premium UI files to index.html and sw.js. Run after any rebase that touched either file."""
 import re,sys,time
-FILES=['prem/prem_data.js','prem/prem60.js','prem/kit60.js']
+FILES=['prem/prem_data.js','prem/prem60.js','prem/kit60.js','prem/end60.js']
 CSS=['prem/prem60.css','prem/kit60.css']
 h=open('index.html').read()
 h=re.sub(r'\n?<!--prem60-->.*?<!--/prem60-->','',h,flags=re.S)

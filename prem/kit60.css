@@ -45,3 +45,36 @@
 .btn.teal,.btn.green{background:linear-gradient(180deg,#ffffff28,#ffffff00 50%,#00000030),var(--hdTx) center/cover,#1f5f5f!important;border-color:#d9b24f!important}
 .btn.green{filter:saturate(1.15)}
 .obar{box-shadow:inset 0 1px 3px #0008}
+/* end screen */
+#end60{position:fixed;inset:0;z-index:930;background:#000;opacity:0;transition:opacity .7s;font-family:Georgia,serif;color:#f6e7bd;overflow:hidden}
+#end60.on{opacity:1}
+#end60 .im{position:absolute;inset:-3%;background:center/cover no-repeat;animation:drift60 24s ease-in-out infinite alternate}
+.reduce60 #end60 .im{animation:none}
+#end60 .sh{position:absolute;inset:0;background:linear-gradient(90deg,#000c,#0008 50%,#0003),radial-gradient(ellipse at 50% 50%,#0000 40%,#0008)}
+#end60.lose .sh{background:linear-gradient(90deg,#1a0404e0,#100000b0 55%,#10000070)}
+#end60 .pn{position:absolute;inset:0;padding:max(14px,3.5vh) max(20px,5vw);display:flex;flex-direction:column;gap:6px}
+#end60 .ti{font-size:clamp(24px,7vh,40px);font-weight:bold;letter-spacing:3px;text-transform:uppercase;background:linear-gradient(180deg,#fff4cf,#f0c95a 45%,#b98a2c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 6px #000)}
+#end60.lose .ti{background:linear-gradient(180deg,#ffd9cf,#e0604a 50%,#8a2418);-webkit-background-clip:text;background-clip:text}
+#end60 .su{font-style:italic;font-size:14px;opacity:.9}
+#end60 .cols{flex:1;min-height:0;display:flex;gap:18px;margin-top:6px}
+#end60 .tl{flex:1.5;min-width:0;overflow-y:auto;border-left:2px solid #c9a24a88;padding-left:12px;font-size:12px;line-height:1.35}
+#end60 .tl>b{display:block;margin-bottom:5px;color:#e6c46d;letter-spacing:2px;text-transform:uppercase;font-size:11px}
+#end60 .ev{position:relative;margin:0 0 6px;opacity:0;animation:evIn60 .5s ease-out forwards}
+#end60 .ev:nth-child(2){animation-delay:.3s}#end60 .ev:nth-child(3){animation-delay:.55s}#end60 .ev:nth-child(4){animation-delay:.8s}#end60 .ev:nth-child(5){animation-delay:1.05s}#end60 .ev:nth-child(6){animation-delay:1.3s}#end60 .ev:nth-child(7){animation-delay:1.55s}#end60 .ev:nth-child(8){animation-delay:1.8s}
+@keyframes evIn60{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+#end60 .ev i{position:absolute;left:-18px;top:5px;width:8px;height:8px;border-radius:50%;background:#e6c46d;box-shadow:0 0 8px #e6c46d}
+#end60 .ev span{color:#e6c46d;font-weight:bold;margin-right:4px}
+#end60 .sc{flex:1;min-width:0;max-width:260px;background:#000a;border:1px solid #c9a24a99;border-radius:8px;padding:8px 12px;font-size:12px;align-self:flex-start}
+#end60 .big{text-align:center;border-bottom:1px solid #c9a24a55;margin-bottom:5px;padding-bottom:4px}
+#end60 .big small{display:block;letter-spacing:4px;color:#e6c46d;font-size:10px}
+#end60 .big span{font-size:34px;font-weight:bold;color:#fff4cf;text-shadow:0 0 12px #f3c23a88}
+#end60 .r{display:flex;justify-content:space-between;padding:1px 0}#end60 .r b{color:#fff4cf}
+#end60 .bt{display:flex;gap:10px;justify-content:flex-end}#end60 .bt .pb60{min-width:140px}
+/* tutorial overlay */
+#hint{background:linear-gradient(180deg,#ffffff30,#0000 25%),var(--paper),linear-gradient(#f2e6c4,#dcc9a0)!important;background-blend-mode:normal,multiply,normal!important;background-size:auto,256px,auto!important;
+ border:2px solid #b8912f!important;border-radius:10px!important;box-shadow:0 0 0 1px #2b1b06,inset 1px 1px 0 #fff6cf,0 6px 16px #000a,0 0 18px #f6d26a55!important;color:#3a2a10!important;padding-left:36px!important}
+#hint:before{content:"?";position:absolute;left:8px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff1b5,#d9a83e 40%,#7f5712);color:#3a2606;font:bold 13px/20px Georgia,serif;text-align:center;border:1px solid #3a2606}
+#hint.on{animation:hintIn60 .4s ease-out}@keyframes hintIn60{from{opacity:0;transform:translateY(-8px)}}
+#hl60{position:fixed;z-index:61;pointer-events:none;border:3px solid #f6d26a;border-radius:50%;box-shadow:0 0 0 2px #0008,0 0 14px 4px #f6d26aaa;opacity:0;transition:opacity .25s,left .25s,top .25s,width .25s,height .25s;animation:pulse60 1.3s ease-in-out infinite}
+#hl60.on{opacity:1}@keyframes pulse60{50%{transform:scale(1.14);box-shadow:0 0 0 2px #0008,0 0 24px 8px #f6d26add}}
+.reduce60 #hl60{animation:none}

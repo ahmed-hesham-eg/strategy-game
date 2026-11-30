@@ -36,3 +36,12 @@ function par(){pr=0;document.querySelectorAll('.dlg .char img,.dlg .char svg,.dl
 document.addEventListener('pointermove',e=>{if(R())return;px=(e.clientX/innerWidth-.5)*2;py=(e.clientY/innerHeight-.5)*2;if(!pr)pr=requestAnimationFrame(par)},{passive:true});
 if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>{if(R()||e.gamma==null)return;px=Math.max(-1,Math.min(1,e.gamma/25));py=Math.max(-1,Math.min(1,((e.beta||45)-45)/25));if(!pr)pr=requestAnimationFrame(par)},{passive:true});
 })();
+/* tutorial highlight: a pulsing ring on the control the current hint talks about */
+(function(){
+ const ring=document.createElement('div');ring.id='hl60';document.body.appendChild(ring);
+ const TG=[()=>document.querySelectorAll('#nav .rb22')[3],()=>document.querySelectorAll('#nav .rb22')[3],()=>document.querySelectorAll('#bl .qb')[3],()=>document.getElementById('bplay'),null];
+ function upd(){try{const h=document.getElementById('hint'),i=(typeof S!=='undefined'&&S.hi)||0;let t=null;
+   if(h&&h.classList.contains('on')&&TG[i])t=TG[i]();
+   if(t){const b=t.getBoundingClientRect(),s=Math.max(b.width,b.height)+14;ring.style.left=(b.left+b.width/2-s/2)+'px';ring.style.top=(b.top+b.height/2-s/2)+'px';ring.style.width=s+'px';ring.style.height=s+'px';ring.classList.add('on')}else ring.classList.remove('on')}catch(e){}}
+ setInterval(upd,500);
+})();
