@@ -22,7 +22,7 @@ function openNation(tab){tab=tab||S.ntab||'bud';S.ntab=tab;const X=ex(),U=UNIT()
     +nrow('Borrow '+fmt(U*3)+' coins',nbtn('Borrow','borrow('+U*3+')','gold'))+nrow('Repay '+fmt(U*3),nbtn('Repay','repay('+U*3+')'))+nrow('Trade / Market',nbtn('Open','openTrade()','gold'))
     +'<p class="pt">High taxes bring money but cut approval. Debt costs interest every day and drags approval when it grows beyond 400 days of tax income.</p>'}
   if(tab==='bank'){h+=nrow('Inflation',X.infl.toFixed(1)+'%',X.infl>6?'#c0392b':'#2e7d32')+nrow('Price level (trade costs)','x'+X.pidx.toFixed(2))+nrow('Policy interest rate',X.rate.toFixed(1)+'%<span> '+nbtn('-','setRate(-.5)')+' '+nbtn('+','setRate(.5)')+'</span>')
-    +nrow('Print money (+'+fmt(U*4)+' coins, inflation +1.5)',nbtn('Print','printMoney('+U*4+')','gold'))
+    +nrow('Print money (+'+fmt(U*4)+' coins now, the amount grows with your economy; inflation +1.5)',nbtn('Print','printMoney('+U*4+')','gold'))
     +'<p class="pt">A high rate cools inflation but makes debt dearer and cuts production a little. Low rates and printing push prices up. Above 6% inflation people get angry.</p>'}
   if(tab==='elec'){const left=X.nextElec-S.day;h+=nrow('Next election in',left+' days')+nrow('Approval now',Math.round(S.appr)+'%')+nrow('Opposition',S.opp+'% of seats')+nrow('Campaign boost (+'+Math.round(X.camp)+')',nbtn('Run ads '+fmt(U),'campaign('+U+')','gold'))+nrow('Elections won / held',X.wins+' / '+X.elecs)
     +'<p class="pt">You win if approval plus campaign boost is at least 50. Losing a vote cuts every ministry by one level and drops approval to 45. Keep people fed, powered and employed.</p>'}
@@ -42,7 +42,7 @@ function openNation(tab){tab=tab||S.ntab||'bud';S.ntab=tab;const X=ex(),U=UNIT()
 function borrow(a){const X=ex();X.debt+=a;S.coins+=a;updHUD();openNation()}
 function repay(a){const X=ex();a=Math.min(a,X.debt);if(!a||!nspend(a))return;X.debt-=a;updHUD();openNation()}
 function setRate(d){const X=ex();X.rate=Math.max(0,Math.min(20,X.rate+d));openNation()}
-function printMoney(a){const X=ex();S.coins+=a;X.infl+=1.5;note('Money printed. Prices will rise.');updHUD();openNation()}
+function printMoney(a){const X=ex();S.coins+=a;X.infl+=1.5;note('Printed '+fmt(a)+' coins. Prices will rise.');updHUD();openNation()}
 function campaign(c){if(!nspend(c))return;ex().camp+=6;S.appr=Math.min(100,S.appr+1);updHUD();openNation()}
 function spyUp(c){const X=ex();if(X.spy>=5||!nspend(c))return;X.spy++;S.spyLv=X.spy;note('Spy network upgraded to level '+X.spy+'.');updHUD();openNation()}
 function spyAgent(){pickCountry('Place an agent where?',iso=>{const U=UNIT();if(!nspend(Math.round(U*.4)))return;const c=CD[iso],al=W().r.filter(x=>(x.a===iso||x.b===iso)&&x.kind==='alliance').map(x=>CD[x.a===iso?x.b:x.a].name),wr=W().r.filter(x=>(x.a===iso||x.b===iso)&&x.kind==='war').length;
