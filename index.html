@@ -1525,7 +1525,7 @@ function labels6(k){const rects=[];const hit=r=>rects.some(q=>r[0]<q[0]+q[2]&&r[
   for(let fs=Math.floor(fsT);fs>=11;fs--){const sp=fs*.22,tw=nm.length*(fs*.7+sp);const r=vert?[p.x-fh-3,p.y-tw/2,fh+fs+6,tw]:[p.x-tw/2,p.y-fh-3,tw,fh+fs+6];
    if(ok(r)&&boxIn(m,r)){rects.push(r);out.push({id,cx:p.x,cy:p.y,fw,fh,tw,name:nm,fs,sp,mine,vert,full:1});return}}
   const fr=[p.x-fw/2-1,p.y-fh/2-1,fw+2,fh+2];
-  if((mine||sel||Math.max(pw,ph)>=7)&&ok(fr)&&(mine||sel||boxIn(m,fr))){rects.push(fr);out.push({id,cx:p.x,cy:p.y,fw,fh,tw:0,name:nm,mine,full:0})}
+  if((mine||sel||S.pick||Math.max(pw,ph)>=7)&&ok(fr)&&(mine||sel||S.pick||boxIn(m,fr))){rects.push(fr);out.push({id,cx:p.x,cy:p.y,fw,fh,tw:0,name:nm,mine,full:0})}
  });
  let o='';out.forEach(l=>{const c=CD[l.id],cap=S.cap[l.id];const fx=l.cx-l.fw/2,fy=l.full?l.cy-l.fh-3:l.cy-l.fh/2;
   o+='<g data-i="'+l.id+'" style="cursor:pointer"><svg x="'+fx.toFixed(1)+'" y="'+fy.toFixed(1)+'" width="'+l.fw+'" height="'+l.fh+'" viewBox="0 0 90 60" preserveAspectRatio="none" style="filter:drop-shadow(0 1.2px 1.6px rgba(20,12,0,.55))">'+(cap?flagInner(CD[MY].flag):flagInner(c.flag))+'</svg><rect x="'+(fx-.5).toFixed(1)+'" y="'+(fy-.5).toFixed(1)+'" width="'+(l.fw+1)+'" height="'+(l.fh+1)+'" rx="1.5" fill="none" stroke="'+(l.mine?'#d9b45a':'#ffffffcc')+'" stroke-width="'+(l.mine?1.8:1)+'"/>';
@@ -5563,11 +5563,15 @@ const _ra=renderArmy;renderArmy=function(){try{const o=depList50();if(o.length&&
 /* fix50: war unit screen: Cancel returns to the country sheet, says nothing was declared, and clears the reputation OK flag */
 (function(){try{const _ra=renderAttack;renderAttack=function(){const r=_ra.apply(this,arguments);try{const iso=AT.iso;document.querySelectorAll('.afoot .btn').forEach(b=>{if(b.textContent.trim()==='Cancel'){b.setAttribute('onclick',"S.cbok47=0;S._atpass47=0;closeMain();openSheet('"+iso+"',0);toast('War not declared. No reputation or relations penalty applied.')")}})}catch(e){}return r}}catch(e){window.ERRATK50=''+e}})();
 /* fix50: country-select map fits every playable country (Japan, New Zealand) on wide screens */
-(function(){try{const _ep=enterPick;enterPick=function(){const r=_ep.apply(this,arguments);try{measure();if(MW>=800){const k=Math.max(.125,Math.min(.2,(MW-50)/6060));V.k=k;V.x=MW/2-mproj(26,20)[0]*k;V.y=MH/2-mproj(10,20)[1]*k;clampV();drawMap()}}catch(e){}return r}}catch(e){window.ERRPK50=''+e}})();
+(function(){try{const _ep=enterPick;enterPick=function(){const r=_ep.apply(this,arguments);try{measure();if(MW>=800){const ys=mproj(0,-42)[1]-mproj(0,64)[1];const k=Math.max(.1,Math.min(.2,(MW-50)/6060,(MH-80)/ys));V.k=k;V.x=MW/2-mproj(26,20)[0]*k;V.y=(MH-70)/2-((mproj(0,-42)[1]+mproj(0,64)[1])/2)*k;clampV();drawMap()}}catch(e){}return r}}catch(e){window.ERRPK50=''+e}})();
 /* fix50: the flag badge shows the whole flag (stars, canton) instead of cropping its sides */
 setInterval(function(){try{const s=document.querySelector('#flagw svg');if(s&&s.getAttribute('preserveAspectRatio')!=='xMidYMid meet'){s.setAttribute('preserveAspectRatio','xMidYMid meet');s.style.transform='scale(.92)'}}catch(e){}},500);
+/* fix50: on the country-select map a tap on a flag marker picks that country (tiny islands like Japan have almost no area to hit) */
+(function(){try{let d0=null;const m=document.getElementById('map');if(!m)return;
+m.addEventListener('pointerdown',function(e){d0=[e.clientX,e.clientY]},true);
+m.addEventListener('pointerup',function(e){try{if(!S||!S.pick||!d0||Math.hypot(e.clientX-d0[0],e.clientY-d0[1])>6)return;const g=document.elementsFromPoint(e.clientX,e.clientY).map(x=>x.closest&&x.closest('g[data-i]')).find(x=>x);if(!g)return;const i=g.getAttribute('data-i');if(CD[i]&&S.sel!==i){e.stopPropagation();selectStart(i)}}catch(x){}},true)}catch(e){window.ERRFT50=''+e}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130182328';
+window.BUILD50='20261130183028';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6413,6 +6417,7 @@ G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0
 
 </script><!--L4-END-->
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
 
 
 
