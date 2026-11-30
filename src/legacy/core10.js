@@ -1,4 +1,4 @@
-function dd10(d){const x=new Date(Date.UTC(2025,10,24+(d||0)));return String(x.getUTCMonth()+1).padStart(2,'0')+'-'+String(x.getUTCDate()).padStart(2,'0')+'-'+x.getUTCFullYear()}
+function dd10(d){const x=new Date(Date.UTC(2025,10,24+(d||0)));const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return x.getUTCDate()+' '+M[x.getUTCMonth()]+' '+x.getUTCFullYear()}
 /* systems/events.js : data-driven event director, inbox, news feed, tooltips, change arrows. */
 /* ---- category icons (symbolic, no people) ---- */
 (function(){const D='#2a2a30',s=c=>'fill="'+c+'" stroke="'+D+'" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"',n='fill="none" stroke="'+D+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"';
