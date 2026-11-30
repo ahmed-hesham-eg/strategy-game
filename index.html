@@ -4999,6 +4999,7 @@ function sign44(a,b,kind,days,why){const A=A44();if(kind==='alliance'){const w=W
  if(has44(a,b,kind))return false;A.tr.push({a,b,kind,since:S.day,until:S.day+days,why:why||''});return true}
 function break44(a,b,kind){const A=A44();const w=W();let n=0;if(kind==='alliance'){const k=wrel(w,a,b,'alliance');if(k>=0){w.r.splice(k,1);n=1}}else{const k=A.tr.findIndex(x=>x.kind===kind&&((x.a===a&&x.b===b)||(x.a===b&&x.b===a)));if(k>=0){A.tr.splice(k,1);n=1}}
  if(n){A.rep[a]=Math.max(0,(A.rep[a]===undefined?60:A.rep[a])-12);pers44(b).mem[a]=(pers44(b).mem[a]||0)-2;live44().forEach(x=>{if(x!==a&&x!==b&&Math.random()<.2)pers44(x).mem[a]=(pers44(x).mem[a]||0)-.3})}return n}
+function allianceThreat44(a,b,source){return source&&source!==a&&source!==b?source:null}
 function decide44(i){const A=A44(),c=CD[i],p=pers44(i),k=PERS44[p.k][0],w=W(),T=tiers44(),tr=T[i];
  c.coins=Math.max(0,(c.coins||0)*1.012+c.pop*.0004);p.budget=c.coins*.08;const th=threat44(i);p.thr=th.v;p.thrFrom=th.from;
  const opts=[];
@@ -5012,7 +5013,7 @@ function decide44(i){const A=A44(),c=CD[i],p=pers44(i),k=PERS44[p.k][0],w=W(),T=
  opts.forEach(o=>{o.s+=Math.random()*6});opts.sort((x,y)=>y.s-x.s);const o=opts[0];if(!o)return;
  const nm=n=>n===MY?'you':CD[n].name,N=c.name;
  if(o.k==='arm'){const s=Math.min(p.budget,c.coins);c.coins-=s;c.army=Math.round(c.army+Math.min(c.army*.04,s/120)+s/400);const why=th.from?'tension with '+(th.from===MY?'you':CD[th.from].name):'its goal: '+p.goal.toLowerCase();plog44(i,'Raised defense spending because of '+why+'.');if(T[i]!=='Small state'&&th.v>.7)news44(N+' raises defense spending because of '+why+'.')}
- else if(o.k==='ally'){if(sign44(i,o.j,'alliance',300+Math.floor(Math.random()*200),N+' sought protection.')){plog44(i,'Allied with '+CD[o.j].name+' for protection'+(th.from?' against '+nm(th.from):'')+'.');news44(N+' and '+CD[o.j].name+' formed a defensive alliance'+(th.from?' because of '+nm(th.from)==='you'?' because of tension with you':' because of tension with '+nm(th.from):'')+'.')}}
+ else if(o.k==='ally'){if(sign44(i,o.j,'alliance',300+Math.floor(Math.random()*200),N+' sought protection.')){const reason=allianceThreat44(i,o.j,th.from);plog44(i,'Allied with '+CD[o.j].name+' for protection'+(reason?' against '+nm(reason):'')+'.');news44(N+' and '+CD[o.j].name+' formed a defensive alliance'+(reason?' because of tension with '+nm(reason):'')+'.')}}
  else if(o.k==='trade'){w.r.push({a:o.j,b:i,res:o.r,kind:'trade',since:S.day,until:S.day+150+Math.floor(Math.random()*100),why:N+' lacks '+RNAME[o.r]+'.'});plog44(i,'Signed a trade deal with '+CD[o.j].name+' for '+RNAME[o.r]+' (a shortage).');news44(N+' buys '+RNAME[o.r]+' from '+CD[o.j].name+' to cover a shortage.')}
  else if(o.k==='grow'){const s=p.budget*.6;c.coins-=s;c.pop=Math.round(c.pop*1.0015);plog44(i,'Invested its surplus in growth.')}
  else if(o.k==='pact'){if(sign44(i,o.j,'pact',200)){plog44(i,'Signed a non-aggression pact with '+CD[o.j].name+'.');if(T[i]!=='Small state')news44(N+' signed a non-aggression pact with '+CD[o.j].name+'.')}}
@@ -6260,6 +6261,8 @@ window.addEventListener('load',function(){
 
 
 
+
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
 <!--L4-BEGIN--><script>/* lane4/art4.js  (Lane 4: art and sound). One self-contained file, injected after the normal build by inject.py.
    Adds: event picture variety, minister portraits, building category pictures, big full-screen moments,
    a newspaper front page, layered synthesized sound (calm and tense music, new effects), and a haptics switch.
@@ -6584,13 +6587,14 @@ var G=window;
 function V(n){try{return (0,eval)(n)}catch(e){return undefined}}
 function isAr(){return !!(G.PREF22&&G.PREF22.lang==='ar')}
 var NM=null;
+var ALIAS51={'w. sahara':'الصحراء الغربية','s. sudan':'جنوب السودان'};
 function names(){
- if(NM)return NM;NM={};
+ if(NM)return NM;NM=Object.assign({},ALIAS51);
  try{var cd=V('CD'),dn=new Intl.DisplayNames(['ar'],{type:'region'});
   for(var i in cd){var a2=G.AR22&&G.AR22.I3&&G.AR22.I3[i];if(!a2)continue;try{var ar=dn.of(a2);if(ar&&ar!==a2)NM[cd[i].name.toLowerCase()]=ar}catch(e2){}}}catch(e){}
  return NM}
 function nameAr(v){
- var s=String(v==null?'':v),l=s.toLowerCase();
+ var s=String(v==null?'':v),l=s.toLowerCase();if(ALIAS51[l])return ALIAS51[l];
  var d=G.AR22&&G.AR22.D;if(d){for(var k in d)if(k.toLowerCase()===l)return d[k]}
  return names()[l]||(G.AR4&&AR4.n&&AR4.n[l])||s}
 function tr(s){return (G.AR4&&AR4.s&&AR4.s[s])||s}
@@ -6646,6 +6650,8 @@ function ru(x){x=String(x).trim();if(x==='coins')return 'عملة';var R={concre
 function mx(x){x=String(x).replace(/[\u2066-\u2069]/g,'');if(/^[\d.,%\-+ kKM]+$/.test(x))return x;var q=nm(x);if(q===x&&/[A-Za-z]/.test(x)){var t2=tu(x);if(t2)return t2.trim()}return q}
 var RULES=[
 /* hand ui rules (lane1) */
+[/^(Reason: )?Tension with (.+)\.?$/,function(m){return (m[1]?'السبب: ':'')+'التوتر مع '+nameAr(m[2].replace(/\.$/,''))}],
+
 [/^(Allied|Friendly|Neutral|Tense|Hostile|At war)\s+(-?\d+)$/,function(m){return ({Allied:'متحالف',Friendly:'ودي',Neutral:'محايد',Tense:'متوتر',Hostile:'عدائي','At war':'في حالة حرب'})[m[1]]+' '+sg(m[2])}],
 
 [/^Their army (?:vs|مقابل) yours:$/,function(){return 'جيشهم مقابل جيشك:'}],
@@ -7466,6 +7472,4 @@ if(isAr()){setTimeout(apply,0);setTimeout(function(){try{ustart()}catch(e){}},0)
 G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0=e._en||{title:e.title,text:e.text,opts:e.opts,adv:e.adv||{}};var L=[o0.title,o0.text];(o0.opts||[]).forEach(function(o){L.push(o.t);if(o.log)L.push(o.log)});Object.keys(o0.adv||{}).forEach(function(k){L.push(o0.adv[k])});L.forEach(function(s){n++;if(!(G.AR4&&AR4.s&&AR4.s[s]))m++})});return{total:n,missing:m}};
 })();
 
-</script><!--L4-END-->
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
-</body></html>
+</script><!--L4-END--></body></html>
