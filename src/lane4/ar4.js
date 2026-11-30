@@ -44,6 +44,8 @@ var EXTRA={'rare earths':'المعادن النادرة','neighbours':'الجي�
 function nm(x){var l=String(x).toLowerCase();return EXTRA[l]||nameAr(x)}
 function sg(x){return '\u2066'+x.replace('-','\u2212')+'\u2069'}
 var RULES=[
+ [/^(\d+) d\.$/,function(m){return m[1]+' يوم'}],
+ [/^(\d+)\/(\d+) cards$/,function(m){return m[1]+'/'+m[2]+' بطاقة'}],
  [/^Cost (.+)$/,function(m){return 'التكلفة '+LRM+m[1]}],
  [/^Prestige \+(\d+)$/,function(m){return 'المكانة '+LRM+'+'+m[1]}],
  [/^Mood ((?:\+|-)?\d+)$/,function(m){return 'المزاج '+sg(m[1])}],
@@ -56,7 +58,16 @@ var RULES=[
  [/^(.+) agreed to sell (.+) to (.+)\. Reason: (.+) lacks it\.$/,function(m){return nm(m[1])+' وافقت على بيع '+nm(m[2])+' إلى '+nm(m[3])+'. السبب: '+nm(m[4])+' تفتقر إليه.'}],
  [/^Boycott against (.+) by (.+)\. Reason: too many wars\.$/,function(m){return 'مقاطعة ضد '+nm(m[1])+' من '+m[2].split(', ').map(nm).join('، ')+'. السبب: حروب كثيرة.'}]
 ];
-function tu(s){var t=s.trim();if(!t)return null;var r=ROLE[t]||EXTRA[t];
+
+var SEG=[
+ [/^Lab (\d) idle$/,function(m){return 'المختبر '+m[1]+' متاح'}],
+ [/^Lab (\d): (.+)$/,function(m){return 'المختبر '+m[1]+': '+m[2]}],
+ [/^Lab 2 opens at (\d+) researches \((\d+)\/(\d+)\)$/,function(m){return 'المختبر 2 يفتح بعد '+m[1]+' أبحاث ('+m[2]+'/'+m[3]+')'}],
+ [/^Contracts: (\d+) \(-(\d+)% time\)$/,function(m){return 'العقود: '+m[1]+' (\u2212'+m[2]+'% من الوقت)'}]
+];
+function tseg(t){if(t.indexOf(' | ')<0||!/^Lab \d/.test(t))return null;var ch=0;
+ var out=t.split(' | ').map(function(p){for(var i=0;i<SEG.length;i++){var m=SEG[i][0].exec(p);if(m){ch=1;return SEG[i][1](m)}}return p});return ch?out.join(' | '):null}
+function tu(s){var t=s.trim();if(!t)return null;var r=ROLE[t]||EXTRA[t]||(G.AR4&&AR4.s&&AR4.s[t])||tseg(t);
  if(!r)for(var i=0;i<RULES.length;i++){var m=RULES[i][0].exec(t);if(m){r=RULES[i][1](m);break}}
  return r?s.replace(t,r):null}
 var uo=new WeakMap(),uobs=null;
