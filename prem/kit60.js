@@ -41,7 +41,7 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
  const ring=document.createElement('div');ring.id='hl60';document.body.appendChild(ring);
  const TG=[()=>document.querySelectorAll('#nav .rb22')[3],()=>document.querySelectorAll('#nav .rb22')[3],()=>document.querySelectorAll('#bl .qb')[3],()=>document.getElementById('bplay'),null];
  function upd(){try{const h=document.getElementById('hint'),i=(typeof S!=='undefined'&&S.hi)||0;let t=null;
-   if(h&&h.classList.contains('on')&&TG[i])t=TG[i]();
+   if(h&&h.classList.contains('on')&&TG[i])t=TG[i]();else if(!document.body.classList.contains('dlgopen28')&&window.NEXT23&&(!h||!h.classList.contains('on'))){var g=window.NEXT23.pick(),a=g&&g.a||'';var M={'openBuild()':()=>document.querySelectorAll('#nav .rb22')[3],'openArmy()':()=>document.querySelectorAll('#nav .rb22')[4],'openEmbassy()':()=>document.querySelectorAll('#nav .rb22')[5],'openTreasury()':()=>document.querySelectorAll('#nav .rb22')[1],'openResearch()':()=>document.querySelectorAll('#bl .qb')[4],'openQuests()':()=>document.querySelectorAll('#bl .qb')[3]};if(M[a]&&/^(Start|Power|Food|Too many|Your army)/.test(g.t))t=M[a]()}
    if(t){const b=t.getBoundingClientRect(),s=Math.max(b.width,b.height)+14;ring.style.left=(b.left+b.width/2-s/2)+'px';ring.style.top=(b.top+b.height/2-s/2)+'px';ring.style.width=s+'px';ring.style.height=s+'px';ring.classList.add('on')}else ring.classList.remove('on')}catch(e){}}
  setInterval(upd,500);
 })();
@@ -61,8 +61,8 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
 }catch(e){}})();
 
 /* fix6b: short labels for the ribbon buttons (shown on narrow screens by CSS, always kept as data) */
-(function(){try{var L=['Leader','Economy','Govt','Build','Army','World'];
-  function lab(){document.querySelectorAll('#nav .rb22').forEach(function(e,i){if(L[i]&&e.dataset.l60!==(window.T60?T60(L[i]):L[i]))e.dataset.l60=window.T60?T60(L[i]):L[i]})}
+(function(){try{var L=['Leader','Treasury','Govt','Build','Army','World'];
+  function lab(){document.querySelectorAll('#nav .rb22').forEach(function(e,i){if(L[i]&&e.dataset.l60!==(window.T60?T60(L[i]):L[i])){e.dataset.l60=window.T60?T60(L[i]):L[i];e.title=e.dataset.l60}})}
   new MutationObserver(lab).observe(document.getElementById('nav')||document.body,{childList:true,subtree:true});lab()}catch(e){}})();
 
 /* fix6b: toasts show as a readable banner above the bottom bar, not in the tiny news line */
@@ -239,3 +239,9 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
   var show=ok&&!played&&S.speed===0;
   if(show&&!e){e=document.createElement('div');e.id='pz33';e.innerHTML='<i></i><span>Paused. Press <b>Play</b> to start.</span>';e.onclick=function(){var p=document.getElementById('bplay');if(p)p.click()};document.body.appendChild(e)}
   else if(!show&&e)e.remove()},300)}catch(e){}})();
+/* fix34: on the country picker, a tap that lands just outside a country (ocean or a gap, up to 22px away) picks the nearest one, so small countries are easy to hit */
+(function(){try{document.addEventListener('click',function(ev){
+  if(typeof S==='undefined'||!S||!S.pick)return;var t=ev.target;if(!t||!t.closest||!t.closest('#map'))return;if(t.classList&&t.classList.contains('cp'))return;
+  if(t.closest('#dos60,#pickbar,.btn,#top,#bot'))return;
+  var best=null;for(var r=6;r<=22&&!best;r+=4){for(var a=0;a<8;a++){var x=ev.clientX+Math.cos(a*Math.PI/4)*r,y=ev.clientY+Math.sin(a*Math.PI/4)*r;var e=document.elementFromPoint(x,y);if(e&&e.classList&&e.classList.contains('cp')&&e.dataset.i){best=e;break}}}
+  if(best){ev.stopPropagation();ev.preventDefault();try{onCountry(best.dataset.i)}catch(e){}}},true)}catch(e){}})();

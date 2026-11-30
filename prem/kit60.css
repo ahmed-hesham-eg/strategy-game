@@ -345,3 +345,11 @@ html body #newsbar{bottom:50px!important}
 @media (max-width:480px){#pz33{bottom:150px;font-size:13px}}
 @media (max-height:520px) and (min-width:481px){#pz33{bottom:78px}}
 body.dlgopen28 #pz33{display:none}
+
+/* fix34: every centre icon has a caption under it on every screen size (it was Leader only on wide screens) */
+@media (min-width:481px){
+#nav{gap:14px!important}
+#nav .rb22{margin-bottom:12px}
+#nav .rb22::after{content:attr(data-l60);position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:2px;font:700 9.5px/11px system-ui,sans-serif;color:#f1dc8c;text-shadow:0 1px 1px #000;white-space:nowrap}
+#nav .rb22:first-child::after{content:attr(data-l60)}
+}
