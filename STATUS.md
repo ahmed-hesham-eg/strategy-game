@@ -180,3 +180,6 @@ Plain-English pass: 12 long lines shortened, no jargon words left in the game te
 
 ## 11:13 final-4-7
 4.7 4.8 war system
+
+## 11:17 final-4-6
+4.5 4.6 nuclear program and power structure
