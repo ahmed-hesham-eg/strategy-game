@@ -138,3 +138,6 @@ Plain-English pass: 12 long lines shortened, no jargon words left in the game te
 
 ## 10:21 final-2-9
 2.9 world ranking and goals
+
+## 10:25 final-2-10
+2.10 sound
