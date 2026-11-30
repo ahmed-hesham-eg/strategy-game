@@ -33,7 +33,7 @@ async function svInit(){if(ISTEST&&!/svt/.test(location.hash))return;
   const d=await svLoad();if(!d)return;SV.pending=d;const s=$('#start');if(!s)return;
   const stc=s.querySelector('.stc'),go=$('#stbtn');if(!stc||!go||$('#stcont'))return;
   const b=document.createElement('div');b.className='btn green stgo';b.id='stcont';
-  b.innerHTML='Continue<br><span style="font-size:12px;font-weight:600">'+CD[d.my].name+', day '+d.S.day+'</span>';b.addEventListener('click',svContinue);
+  b.innerHTML='Continue<br><span style="font-size:12px;font-weight:600">'+CD[d.my].name+', day '+d.S.day+(d.__slot50?' ('+d.__slot50+')':'')+'</span>';b.addEventListener('click',svContinue);
   go.parentNode.insertBefore(b,go);go.textContent='New Game'}
 const _ng8=newGame;newGame=function(){if(S&&!S.pick&&S.missions&&S.day>0){infoModal('Start a new game?','<p class="pt">Your saved game stays until the new game starts. Then it is replaced. Start over?</p>','man',['Yes, new game','enterPick()'])}else _ng8()};
 if(!ISTEST||/svt/.test(location.hash)){setInterval(()=>{},15000);
