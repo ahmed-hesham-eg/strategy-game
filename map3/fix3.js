@@ -4,6 +4,10 @@ st.textContent=''
 +'.armydlg .dep{padding:3px 8px}.armydlg .dep .btn{min-height:0!important;height:28px!important;line-height:28px!important;padding-top:0!important;padding-bottom:0!important}.armydlg .sbody,.govdlg .sbody{padding-bottom:16px!important}.dlg.mdl .itext{padding-bottom:14px}.dlg.mdl{max-height:296px!important}.dlg.mdl .ibody{min-height:0;flex:1 1 auto}'
 +'.dlg .stats .rl{white-space:nowrap!important;filter:brightness(.55) saturate(1.3);font-weight:700;font-size:12.5px;flex:0 0 auto}'
 ;document.head.appendChild(st);
+/* routes: by default only the 6 busiest trade routes; cargo icons hidden when zoomed out (k<.4) */
+try{if(typeof buildRoutes==='function'&&!buildRoutes.f3){var _br3=buildRoutes;buildRoutes=function(){var L=_br3.apply(this,arguments);try{if(!S.rlayer){var sel=S.sel&&S.sel!==MY&&!S.pick?S.sel:null;var tr=L.filter(function(r){return r.kind==='trade'&&!(sel&&(r.a===sel||r.b===sel))});if(tr.length>6){var val=function(r){var o=r.a===MY?r.b:r.a;return CD[o]?CD[o].coins||CD[o].pop||0:0};tr.sort(function(a,b){return val(b)-val(a)});var drop=tr.slice(6);L=L.filter(function(r){return drop.indexOf(r)<0})}}}catch(e){window.ERR3f=''+e}return L};buildRoutes.f3=1}}catch(e){window.ERR3f=''+e}
+try{if(typeof routesBind==='function'&&!routesBind.f3){var _rb3b=routesBind;routesBind=function(){var o=_rb3b.apply(this,arguments);try{if(V.k<.4&&typeof CG!=='undefined')CG.forEach(function(c){var r=RT[c.r];if(r&&r.kind!=='army'&&r.kind!=='war')c.el.style.display='none'})}catch(e){window.ERR3f=''+e}return o};routesBind.f3=1}}catch(e){window.ERR3f=''+e}
+
 /* routes: lighter lines by default (thin, low opacity); war/army keep full weight */
 try{if(typeof routesSvg==='function'&&!routesSvg.f3){var _rs3=routesSvg;routesSvg=function(k){var o=_rs3.apply(this,arguments);try{o=o.split('stroke-opacity=".8" stroke-width="1.4"').join('stroke-opacity=".5" stroke-width="1"').split('stroke-opacity=".35" stroke-width="3.4"').join('stroke-opacity=".18" stroke-width="2.4"')}catch(e){window.ERR3f=''+e}return o};routesSvg.f3=1}}catch(e){window.ERR3f=''+e}
 
