@@ -179,3 +179,10 @@ html body #toast{display:block!important}
 .dlg.sheet .bn .d3btn{right:44px!important;padding:0 8px!important;font-size:11px!important}
 .dlg.sheet .bn svg.fl{flex:none}
 }
+/* fix7: inbox tabs, footer buttons and long panel headers on phones */
+@media (max-width:520px){
+.dlg.mdl>div[style*="overflow-x:auto"]{flex-wrap:wrap!important;overflow-x:visible!important;gap:3px!important}
+.dlg .mfoot .btn{white-space:nowrap;font-size:13px!important;padding-left:10px!important;padding-right:10px!important}
+.dlg .bn:not(.sheet *){height:auto!important;min-height:30px;line-height:1.15}
+.dlg .bn>span{font-size:13px;line-height:1.15;padding:3px 0}
+}
