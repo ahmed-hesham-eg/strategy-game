@@ -198,3 +198,8 @@ QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unv
 
 ## Lane 1 espionage copy
 - DONE: Espionage description, action-under-way notices (including Embassy), In progress countdown and standalone d-left format translated. Running-game portrait starts timed espionage, then Embassy: dialog description and tile countdown pixels inspected in spy-description-ar.png and spy-progress-ar.png; Embassy notice DOM Arabic and header countdown Arabic in embassy-underway-ar.png. tests/spycopy51.py checks exact six-day Embassy variant too.
+
+## Lane 1 deadline, battle, trade and cost copy
+- DONE: Pension mail reply deadlines and list subtitle Arabic; signed cost such as -2.4k stays intact beside mood +3. Running mail proof deadline-mail-ar.png inspected. EN switch reminder chip returned English correctly in test (original stale-subject report not reproduced).
+- DONE: Newspaper deadline-passed template and commodity token (Food/Oil via shared trade template) Arabic. Pixel proof deadline-trade-paper-ar.png inspected.
+- DONE: Attack resource costs, including have suffix, Arabic; battle Occupied percentage Arabic even after partial legacy translation. Pixel proofs attack-cost-ar.png and battle-occupied-ar.png inspected. tests/deadline51.py records all four running-game paths.
