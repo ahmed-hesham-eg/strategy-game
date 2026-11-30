@@ -59,9 +59,13 @@ function dash(){snap();var pd=perDay(),h='';
   var inc=pd.coins||0,mood=Math.round(S.appr||0);
   h+='<div style="display:flex;gap:4px;margin-bottom:4px">'+card('Treasury',fmt(S.coins),(inc>=0?'+':'-')+fmt(Math.abs(Math.round(inc)))+' per day',inc>=0?'#2a8a3a':'#b3261e')
     +card('People',fmt(Math.round(S.pop)),'rank '+rank('pop'))+card('Army',fmt(Math.round(CD[MY].army||0)),'rank '+rank('army'))+card('Mood',mood+'%',mood>=70?'calm':mood>=45?'uneasy':'unrest',mood>=45?'#2a8a3a':'#b3261e')+'</div>';
-  h+=head('Resources (stock, bar = days of cover up to 60)');
-  RES.forEach(function(rr){var id=rr[0],net=pd[id]||0,st=(S.res&&S.res[id])||0,days=net<0?Math.min(60,st/-net):60,col=net>=0?'#2a8a3a':(days<10?'#b3261e':'#c98a1a');
-    h+='<div style="display:flex;align-items:center;gap:6px;font-size:11px;margin:2px 0"><span style="width:84px">'+rr[1]+'</span><div style="flex:1;height:8px;border-radius:4px;background:rgba(0,0,0,.15);overflow:hidden"><div style="height:100%;width:'+Math.round(days/60*100)+'%;background:'+col+'"></div></div><span style="width:92px;text-align:right">'+fmt(Math.round(st))+' <span style="color:'+col+'">'+(net>=0?'+':'-')+fmt(Math.abs(Math.round(net)))+'</span></span></div>'});
+  h+=head('Resources (bar: days of cover when falling, stock vs 30 days of output when growing)');
+  RES.forEach(function(rr){var id=rr[0],net=pd[id]||0,st=(S.res&&S.res[id])||0,w=0,col='#8a8a8a',tag='';
+    if(st<=0){tag='empty'}
+    else if(net<0){var d=st/-net;w=Math.min(1,d/60);col=d<10?'#b3261e':'#c98a1a';tag=Math.floor(d)+' days left'}
+    else if(net>0){w=Math.min(1,st/(30*net));col='#2a8a3a';tag='growing'}
+    else{tag='no production'}
+    h+='<div style="display:flex;align-items:center;gap:6px;font-size:11px;margin:2px 0"><span style="width:84px">'+rr[1]+'</span><div style="flex:1;height:8px;border-radius:4px;background:rgba(0,0,0,.15);overflow:hidden"><div style="height:100%;width:'+Math.round(w*100)+'%;background:'+col+'"></div></div><span style="width:132px;text-align:right">'+fmt(Math.round(st))+' <span style="color:'+(net<0?'#b3261e':net>0?'#2a8a3a':'#777')+'">'+(net>=0?'+':'-')+fmt(Math.abs(Math.round(net)))+'</span> <span style="opacity:.7">'+tag+'</span></span></div>'});
   try{var top=Object.keys(CD).filter(function(i){return i!==MY&&!S.cap[i]}).sort(function(a,b){return(CD[b].army||0)-(CD[a].army||0)}).slice(0,5);
    h+=head('Strongest armies abroad');top.forEach(function(i){var r=Math.round(S.rel[i]!==undefined?S.rel[i]:50);h+=row(esc(CD[i].name)+' <span style="opacity:.7">(relations '+r+')</span>',fmt(Math.round(CD[i].army||0)))})}catch(e){}
   return h}
@@ -87,7 +91,7 @@ function foreign(iso){
   var chip=function(t,v){return'<div style="flex:1;min-width:0;background:rgba(255,255,255,.6);border:1px solid #b8912f;border-radius:8px;padding:2px 6px"><div style="font-size:11px;opacity:.8">'+t+'</div><div style="font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+v+'</div></div>'};
   h+='<div class="bn"><span>'+esc(c.name)+' dossier</span></div><div style="padding:4px 8px 0"><div style="display:flex;gap:6px;align-items:center;margin-bottom:4px"><div style="width:34px;height:23px;flex:none">'+flag(iso,34,23)+'</div><b style="font-size:14px">'+esc(c.name)+'</b><span style="font-size:12px;opacity:.8">capital '+esc(c.cap||'-')+'</span></div>'
    +'<div style="display:flex;gap:4px">'+chip('People',fmt(Math.round(c.pop||0)))+chip('Army',fmt(Math.round(c.army||0)))+chip('Treasury',fmt(Math.round(c.coins||0)))+chip('Relations',r+' / 100')+chip('Religion',esc(c.rel))+chip('Ideology',esc(c.ide))+'</div></div>'
-   +'<div style="padding:6px 10px;max-height:215px;overflow:auto">'
+   +'<div style="padding:6px 10px;max-height:min(215px,calc(100vh - 240px));overflow:auto">'
    +head('Standing')+row('Population rank',frank(iso,'pop'))+row('Army rank',frank(iso,'army'))+row('Votes in the UN',c.votes!=null?c.votes:'-')
    +row('Area',(typeof area34==='function'?area34(iso).toLocaleString('en-US')+' km&sup2;':'-'))
    +head('Towards you')+row('Status',war?'<span style="color:#b3261e">At war</span>':ally?'<span style="color:#2a8a3a">Allied</span>':(S.cap[iso]?'Captured':'Neutral'))
