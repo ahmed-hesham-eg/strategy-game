@@ -4,7 +4,7 @@ window.PCFG={
   introSceneSec:3.3, introFadeSec:1.0, introKenBurns:1.07,
   loadMinMs:1700, loadTipMs:2600,
   camMs:650, camZoomSel:9,camFit:.55,camMinK:.35,camMaxK:7, camPanelFrac:.4,
-  diff:{base:48,rival:7,ally:-4,armyPct:-16,econPct:-14,foodShort:9,oilShort:5,hostileMax:5,easy:36,normal:54,hard:72},
+  diff:{base:58,rival:8,ally:-2,armyPct:-14,econPct:-18,foodShort:12,oilShort:6,hostileMax:5,easy:32,normal:44,hard:56},
   res:{foodRichT:1.1,foodShortT:.38,oilRichRatio:1.25,oilShortRatio:.45,woodRichT:.22,woodShortT:.02,minOilMt:5},
   econ:[[8e8,'Giant'],[1.5e8,'Very large'],[5e7,'Large'],[1.2e7,'Medium'],[2.5e6,'Small'],[0,'Tiny']],
   army:[[.9,'Elite'],[.7,'Strong'],[.4,'Average'],[.15,'Weak'],[0,'Token']],

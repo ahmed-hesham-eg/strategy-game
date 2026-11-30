@@ -108,6 +108,7 @@ function difficulty(c,t){lists();const F=C.diff,w=resWords(c);let s=F.base;
   s+=pct(ARM,c.army)*F.armyPct+pct(POP,c.pop)*F.econPct;
   if(w.short.includes('food'))s+=F.foodShort;if(w.short.includes('oil'))s+=F.oilShort;
   const lv=s<F.easy?0:s<F.normal?1:s<F.hard?2:3;return{score:s,lv}}
+window.difficulty60=function(i){const c=CD[i],p=profile(i);lists();return{d:difficulty(c,p.t),r:p.t.rivals.length,a:p.t.allies.length,ap:pct(ARM,c.army),ep:pct(POP,c.pop),w:resWords(c).short.join('/')}};
 function resLine(c){const d=(c.dep||[]).map(x=>T(RNAME[x]||(x.charAt(0).toUpperCase()+x.slice(1))));return d.length?d.slice(0,5).join(ar60()?'، ':', '):T('No major deposits')}
 const _profile60=profile;profile=function(iso){const p=_profile60(iso),c=CD[iso];
   if(c&&!(typeof STORY!=='undefined'&&STORY[iso])){lists();const aw=word(C.army,(pct(ARM,c.army)*.7+pct(RAT,c.army/Math.max(1,c.pop))*.3));
