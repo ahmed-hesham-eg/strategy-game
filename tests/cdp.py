@@ -1,7 +1,7 @@
 import json, subprocess, time, base64, urllib.request, websocket, os, sys
 class B:
     def __init__(s, w=844, h=390, dpr=1):
-        s.p=subprocess.Popen(['google-chrome','--headless=new','--no-sandbox','--disable-gpu','--hide-scrollbars','--remote-debugging-port=%d'%int(os.environ.get('PORT','9333')),'--allow-file-access-from-files','--user-data-dir=/tmp/cdpprof%d'%os.getpid(),'about:blank'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        s.p=subprocess.Popen(['google-chrome','--headless=new','--no-sandbox','--disable-gpu','--hide-scrollbars','--remote-debugging-port=%d'%int(os.environ.get('PORT','9333')),'--allow-file-access-from-files','--user-data-dir=/tmp/cdpprof%d_%d'%(os.getpid(),int(time.time()*1000)),'about:blank'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
         for i in range(50):
             try:
                 tabs=json.load(urllib.request.urlopen('http://127.0.0.1:%d/json'%int(os.environ.get('PORT','9333'))+'')); break
