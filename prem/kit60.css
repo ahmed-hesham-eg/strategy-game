@@ -451,6 +451,8 @@ body:has(.atk) #pz50,body:has(.atk) #pz33{display:none!important}
 
 /* fix52: one top banner at a time; the tip banner stays clear of the flag and the right icon column; the routes chip sits under the deposits chip, off the map labels and the icon column */
 body:has(#hint.on) #next23{display:none!important}
+/* fix59: the Next-step strip has no width cap outside portrait; a long translation could grow it into the side icon columns. Cap it so its edges always stay clear of them. */
+@media (min-width:481px){#next23{max-width:min(60vw,560px)!important}}
 #hint.on{top:58px!important;left:52px!important;right:60px!important;width:auto!important;max-width:720px!important;transform:none!important}
 #tlbtn .rtc3{position:absolute!important;right:auto!important;z-index:25}
 @media (max-height:520px) and (min-width:481px){
