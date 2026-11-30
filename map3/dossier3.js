@@ -99,7 +99,7 @@ function foreign(iso){
    +row('Trade routes with you',trade.length)
    +head('Their world')+row('Allies',theirAl.length?theirAl.map(function(i){return esc(CD[i].name)}).join(', '):'none known')
    +row('Resource deposits',(c.dep&&c.dep.length)?c.dep.join(', '):'none')
-   +'</div><div class="mfoot"><div class="btn gold" onclick="openSheet(\''+iso+'\',0)">Actions</div><div class="btn green" onclick="closeModal()">Close</div></div>';
+   +'</div><div class="mfoot"><div class="btn gold" onclick="closeModal();openSheet(\''+iso+'\',0)">Actions</div><div class="btn green" onclick="closeModal()">Close</div></div>';
   fmodal(mdl(h,'min(560px,calc(100% - 16px))'))}
 window.openForeign3=foreign;
 function hookSheet(){if(typeof renderSheet==='function'&&!renderSheet.d3){var _r=renderSheet;renderSheet=function(){var r=_r.apply(this,arguments);try{
