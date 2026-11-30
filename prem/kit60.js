@@ -99,8 +99,16 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
 /* fix12: "Choose a country" list with search, Neighbours / Rivals / Allies chips and relations */
 (function(){try{
   var NEAR_D=900;
-  function relWord(v){return v>=75?['Allied','#17701f']:v>=60?['Friendly','#3a7a1f']:v>=42?['Neutral','#7a5a00']:v>=25?['Tense','#a8541a']:['Hostile','#a81818']}
-  function sets(){var s={near:{},riv:{},ally:{}};try{var L=Object.values(CD),m=CD[MY].m;L.forEach(function(c){if(c.iso===MY||!c.m)return;var d=Math.hypot(c.m.cx-m.cx,c.m.cy-m.cy);if(d<NEAR_D)s.near[c.iso]=d;
+  function relWord(v){return v>=75?['Allied','#17701f']:v>=60?['Friendly','#3a7a1f']:v>=42?['Neutral','#7a5a00']:v>=25?['Tense','#a8541a']:['Hostile','#8a0c0c']}
+  var BD60={};
+  function verts(d){var out=[],x=0,y=0,t=d.match(/[MmLlHhVvZz]|-?\d+(?:\.\d+)?/g)||[],i=0,c='M';while(i<t.length){var k=t[i];if(/[A-Za-z]/.test(k)){c=k;i++;if(c==='z'||c==='Z')continue}
+      if(c==='M'||c==='L'){x=+t[i];y=+t[i+1];i+=2}else if(c==='m'||c==='l'){x+=+t[i];y+=+t[i+1];i+=2}else if(c==='h'){x+=+t[i];i++}else if(c==='H'){x=+t[i];i++}else if(c==='v'){y+=+t[i];i++}else if(c==='V'){y=+t[i];i++}else i++;
+      out.push([x,y]);if(c==='M')c='L';if(c==='m')c='l'}return out}
+  function borders(iso){if(BD60[iso])return BD60[iso];try{var G=7,grid={};MAP.forEach(function(m){if(!m.d||!CD[m.id])return;verts(m.d).forEach(function(p){var k=Math.round(p[0]/G)+'_'+Math.round(p[1]/G);(grid[k]=grid[k]||{})[m.id]=1})});
+      var mine=MAP.find(function(m){return m.id===iso});if(!mine)return null;var res={},seen={};
+      verts(mine.d).forEach(function(p){var cx=Math.round(p[0]/G),cy=Math.round(p[1]/G);for(var a=-1;a<=1;a++)for(var b=-1;b<=1;b++){var g=grid[(cx+a)+'_'+(cy+b)];if(g)for(var o in g)if(o!==iso&&!seen[o]){seen[o]=1;var c=CD[o],mm=CD[iso].m;res[o]=Math.hypot(c.m.cx-mm.cx,c.m.cy-mm.cy)}}});
+      if(!Object.keys(res).length)return null;BD60[iso]=res;return res}catch(e){return null}}
+  function sets(){var s={near:{},riv:{},ally:{}};try{var L=Object.values(CD),m=CD[MY].m,bd=borders(MY);L.forEach(function(c){if(c.iso===MY||!c.m)return;var d=Math.hypot(c.m.cx-m.cx,c.m.cy-m.cy);if(bd){if(bd[c.iso]!==undefined)s.near[c.iso]=bd[c.iso]}else if(d<NEAR_D)s.near[c.iso]=d;
      var v=S.rel[c.iso];if(v!==undefined&&v<=30)s.riv[c.iso]=1;var f=(S.fl||{})[c.iso]||{};if(f.alliance||v>=72)s.ally[c.iso]=1});
      var t=relTable(MY);t.rivals.forEach(function(x){s.riv[x.iso]=1});t.allies.forEach(function(x){s.ally[x.iso]=1})}catch(e){}return s}
   var st={q:'',f:''};
@@ -116,7 +124,7 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
       return l.slice(0,60)}
     var chips=[['near','Neighbours'],['riv','Rivals'],['ally','Allies']];
     function chipHtml(){return chips.map(function(c){var on=st.f===c[0];return '<span data-f60="'+c[0]+'" style="padding:3px 10px;border-radius:12px;border:1px solid #9a7a2a;font:700 12px Georgia,serif;cursor:pointer;background:'+(on?'#b8912f':'rgba(255,255,255,.55)')+';color:'+(on?'#fff8e0':'#3a2a10')+'">'+c[1]+'</span>'}).join('')}
-    var h='<div class="bn"><span>'+title+'</span></div><div id="pkbar60" style="flex:none;padding:6px 10px 2px;display:flex;flex-direction:column;gap:6px"><input id="pkq60" placeholder="Search country" autocomplete="off" style="height:32px;border-radius:7px;border:1px solid #9a7a2a;background:#fbf4dc;padding:0 10px;font:14px Georgia,serif;color:#2a1a05;outline:none"><div id="pkch60" style="display:flex;gap:6px;flex-wrap:wrap">'+chipHtml()+'</div></div><div class="sbody" id="pkl60">'+rows(list(),SS)+'</div>';
+    var h='<div class="bn"><span>'+title+'</span></div><div id="pkbar60" style="flex:none;padding:6px 10px 2px;display:flex;flex-direction:column;gap:6px"><input id="pkq60" placeholder="Search country" autocomplete="off" style="height:32px;border-radius:7px;border:1px solid #9a7a2a;background:#fbf4dc;padding:0 10px;font:14px Georgia,serif;color:#2a1a05;outline:none"><div id="pkch60" style="display:flex;gap:6px;flex-wrap:wrap">'+chipHtml()+'</div></div><div class="sbody" id="pkl60" style="height:min(400px,calc(100vh - 230px));flex:none">'+rows(list(),SS)+'</div>';
     fmodal(mdl(h,'min(440px,calc(100% - 16px))'));
     var q=document.getElementById('pkq60'),ch=document.getElementById('pkch60'),lb=document.getElementById('pkl60');
     function redraw(){lb.innerHTML=rows(list(),SS);ch.innerHTML=chipHtml();lb.scrollTop=0}

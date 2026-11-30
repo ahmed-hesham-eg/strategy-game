@@ -18,8 +18,9 @@ function showAway27(){
   try{
     const a=S.away27,now=snap27();if(!a||!now||S.pick||evOpen())return 0;
     const w=waits27();const dd=now.day-(a.d0!=null?a.d0:now.day);
+    const dc=Math.round(a.coins-a.c0),dp=Math.round(a.pop-a.p0);if(!w.length&&dd<=0&&!dc&&!dp)return 0;
     let h='<div class="bn"><span>While you were away</span></div><div class="mpad" style="padding:8px 12px"><div class="pt" style="font-size:13px">You were away for <b>'+ago27(now.at-a.at)+'</b>. Your country waited for you, on day '+now.day+'.</div>';
-    if(a.c0!=null)h+='<div class="pt" style="font-size:12px;margin-top:3px">Last session: '+(dd>0?dd+' days played. ':'')+'Treasury '+(a.coins>=a.c0?'up ':'down ')+fmt(Math.abs(Math.round(a.coins-a.c0)))+' '+ic('coin',14)+', population '+(a.pop>=a.p0?'up ':'down ')+fmt(Math.abs(Math.round(a.pop-a.p0)))+' people.</div>';
+    if(a.c0!=null&&(dd>0||dc||dp)){const parts=[];if(dc)parts.push('treasury '+(dc>0?'up ':'down ')+fmt(Math.abs(dc))+' '+ic('coin',14));if(dp)parts.push('population '+(dp>0?'up ':'down ')+fmt(Math.abs(dp))+' people');h+='<div class="pt" style="font-size:12px;margin-top:3px">Last session: '+(dd>0?dd+' days played'+(parts.length?'. ':'.'):'')+parts.join(', ')+(parts.length?'.':'')+'</div>'}
     h+='<div style="margin-top:6px;font-size:12px;font-weight:700">'+(w.length?'Waiting for you:':'Nothing urgent. All is calm.')+'</div>';
     w.forEach(function(x){h+='<div class="btn gold aw27" style="margin:4px 0;text-align:left;font-size:12px" onclick="closeModal();'+x.go+'">'+x.t+' <span style="opacity:.8">&middot; '+x.s+'</span></div>'});
     h+='</div><div class="mfoot"><div class="btn green" onclick="closeModal()">Continue</div></div>';

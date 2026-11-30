@@ -86,10 +86,10 @@ function metaK50(keys){try{return JSON.parse(ls50(keys[1])||'null')}catch(e){ret
 function meta50(slot){const keys=keys50(slot);return keys?metaK50(keys):null}
 function when50(m){if(!m)return 'empty';const d=new Date(m.at);let dt=m.date;try{dt=dd10(m.day)}catch(e){}return 'Day '+m.day+(dt?' ('+dt+')':'')+', saved '+d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+' '+d.getFullYear()+', '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 window.svSaveSlot=function(n){const m=meta50(n);
-  if(m&&m.my!==MY){infoModal('Overwrite slot '+n+'?','<p class="pt">Slot '+n+' holds '+esc50(m.name||m.my)+', day '+m.day+'. Overwrite it with '+esc50(CD[MY].name)+', day '+S.day+'?</p>','man',['Overwrite','svSaveSlot2('+n+')']);return}
+  if(m){infoModal('Overwrite slot '+n+' (Day '+m.day+', '+esc50(m.name||m.my)+')?','<p class="pt">Slot '+n+' holds '+esc50(m.name||m.my)+', day '+m.day+'. Overwrite it with '+esc50(CD[MY].name)+', day '+S.day+'?</p>','man',['Overwrite','svSaveSlot2('+n+')']);try{const cb=document.querySelector('.mdl .mfoot .btn');if(cb&&/Close/.test(cb.textContent))cb.textContent='Cancel'}catch(e){}return}
   svSaveSlot2(n)};
 window.svSaveSlot2=async function(n){const r=await svSave(true,n);
-  if(r&&r.ok){toast('Game saved, day '+S.day+' (slot '+n+')');setTimeout(()=>{try{const m=meta50(n);if(!m||m.at!==r.meta.at)toast('Slot '+n+' was changed by another window after saving. Save again.')}catch(e){}},1500)}else toast('Could not save: '+((r&&r.err)||'unknown error'));
+  if(r&&r.ok){setTimeout(()=>toast('Saved to slot '+n+' (day '+S.day+')'),350);setTimeout(()=>{try{const m=meta50(n);if(!m||m.at!==r.meta.at)toast('Slot '+n+' was changed by another window after saving. Save again.')}catch(e){}},1500)}else toast('Could not save: '+((r&&r.err)||'unknown error'));
   try{if(document.getElementById('sv50'))openLoad50('save')}catch(e){}};
 saveNow22=async function(){openLoad50('save')};
 async function doLoadK50(keys){try{const d=await loadK50(keys);if(!d){toast('That slot is empty.');return}SV.pending=d;closeModal();svContinue();try{S.away27=null}catch(e){}}catch(e){toast('Could not load: '+(e&&e.message||e))}}
@@ -250,6 +250,7 @@ const _ra2=renderAttack;renderAttack=function(){const r=_ra2.apply(this,argument
 }catch(e){window.ERRWAR50=''+e}})();
 try{if(window.AR4&&AR4.s){AR4.s['Country under threat']='\u062f\u0648\u0644\u0629 \u062a\u062d\u062a \u0627\u0644\u062a\u0647\u062f\u064a\u062f';AR4.s['Russia masses troops on your border. Allies send aid, but your factories and power grid are under pressure.']='\u0631\u0648\u0633\u064a\u0627 \u062a\u062d\u0634\u062f \u0642\u0648\u0627\u062a\u0647\u0627 \u0639\u0644\u0649 \u062d\u062f\u0648\u062f\u0643. \u0627\u0644\u062d\u0644\u0641\u0627\u0621 \u064a\u0631\u0633\u0644\u0648\u0646 \u0627\u0644\u0645\u0633\u0627\u0639\u062f\u0627\u062a \u0644\u0643\u0646 \u0645\u0635\u0627\u0646\u0639\u0643 \u0648\u0634\u0628\u0643\u0629 \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0621 \u062a\u062d\u062a \u0627\u0644\u0636\u063a\u0637.'}}catch(e){}
 (function(){try{const st=document.createElement('style');st.textContent='body:has(.atk) #toast{top:8px!important;bottom:auto!important;max-width:70%!important;white-space:normal!important}';document.head.appendChild(st)}catch(e){}})();
+(function(){try{const st=document.createElement('style');st.textContent='.sbody>.ugrid{margin-top:10px}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
 window.BUILD50=window.BUILD50||'dev';
 (function(){
