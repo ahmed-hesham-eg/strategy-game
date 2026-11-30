@@ -222,3 +222,4 @@ QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unv
 - FIX53e DONE: real capitals for ~160 generated states (Zagreb etc, Arabic names), minister names Arabic, rejection mail sentence breaks. Proof tests/cap53b.py cap53.png, gov53.png, tip53.png (locked tooltip Arabic), reply53.py.
 
 QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unverified after 100s and 113s timeouts.
+- FIX53f DONE: Spies tab '0 / 5' order and 'ترقية الشبكة 2k' bidi. Proof tests/spy53.py spy53.png.
