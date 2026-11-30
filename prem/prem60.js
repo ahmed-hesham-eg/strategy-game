@@ -126,7 +126,7 @@ function dossier(i){const c=CD[i];if(!c)return;lists();const p=profile(i),t=p.t,
    '<div class="rl"><b>'+T('Allies')+':</b> '+(nl(t.allies.slice(0,3))||T('none'))+'. <b>'+T('Rivals')+':</b> '+(nl(t.rivals.slice(0,3))||T('none'))+'.</div></div>'+
    '<div class="go"><div class="pb60" id="pbStart">'+(ar60()?'ابدأ بدور ':'Start as ')+arName(i)+'</div></div></div>';
   dos.classList.add('on');$('#app').classList.add('pick60');
-  const b=dos.querySelector('#pbStart');if(b)b.addEventListener('click',()=>loadFx(()=>{dos.classList.remove('on');$('#app').classList.remove('pick60');beginGame(i)}));
+  const b=dos.querySelector('.go');if(b)b.addEventListener('click',()=>loadFx(()=>{dos.classList.remove('on');$('#app').classList.remove('pick60');beginGame(i)}));
   const pb=$('#pickbar');pb.classList.add('hold60')}
 const _sel=selectStart;
 window.selectStart=selectStart=function(i){_sel(i);try{dossier(i);focus(i,C.camZoomSel)}catch(e){window.ERR60=''+e}};
