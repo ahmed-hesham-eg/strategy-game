@@ -230,3 +230,10 @@ html body #toast{bottom:154px!important}
 /* fix13: queued-build date gets its own line, never sits on name or cost */
 .bcard .dt38{position:static!important;display:block!important;width:max-content;max-width:100%;margin:3px auto 0;font-size:10px!important;line-height:14px!important;white-space:nowrap}
 .bcard .dt38{width:auto!important;box-sizing:border-box;white-space:normal!important;text-align:center;overflow-wrap:normal}
+/* fix14: generous close target without covering more of the title */
+.dlg>.xb:before{content:"";position:absolute;inset:-9px;min-width:40px;min-height:40px}
+#nav .rb22:first-child{margin-bottom:12px}
+#nav .rb22:first-child:after{content:"Missions";position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;font:700 9.5px system-ui,sans-serif;color:#f1dc8c;text-shadow:0 1px 1px #000;white-space:nowrap}
+/* fix14: lock reasons remain legible, rather than dimming the whole tile */
+.acard[style*="opacity"]{opacity:1!important}
+.acard>.cap+div{font-size:13px!important;line-height:1.25!important;font-weight:700!important;color:#6b1710!important;background:#fff4d3;padding:4px 5px;border-radius:4px;margin:2px 0;white-space:normal!important}
