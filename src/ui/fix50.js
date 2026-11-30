@@ -429,3 +429,6 @@ new MutationObserver(()=>requestAnimationFrame(mark)).observe(document.body,{chi
 /* research time: one number everywhere = base days divided by the real lab speed */
 window.realDays50=function(b,r,c){try{const R=rate42();return R.r>0?Math.max(1,Math.ceil(dur42(b,r,c)/R.r)):'-'}catch(e){return '-'}};
 window.realLeft50=function(x){try{const R=rate42();return R.r>0?Math.max(0,Math.ceil(x.left/R.r)):Math.ceil(x.left)}catch(e){return Math.ceil(x.left)}};
+
+/* Arabic pause pill: the Paused cue is CSS content in kit60.css (lane 2 file); override here (lane1) */
+(function(){try{const s=document.createElement('style');s.textContent='html.arfont #pz50:after{content:"متوقفة"!important}';document.head.appendChild(s)}catch(e){}})();
