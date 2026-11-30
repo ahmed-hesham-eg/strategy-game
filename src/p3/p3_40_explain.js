@@ -38,13 +38,47 @@ rule('stars',/star/i,'Stars','Stars are your score for finished goals and captur
 rule('build',/alternative|plant|mine\b|factory|farm|bakery|port\b|bank|barracks|building|build|lab\b|embassy|house|refinery|shipyard|school|hospital/i,'Buildings','Each building costs coins and materials and takes days to finish. Then it makes materials, jobs or power every day and uses workers and power.',function(){return['Coins in store: '+n(S.coins),'Buildings in the queue: '+(S.q?S.q.filter(function(q){return q.t==='build'}).length:0),'Power: '+(elecGen()>=elecUse()?'enough':'SHORT')+', workers ready '+Math.round(laborF()*100)+'%']},'openBuild()','Open Build');
 function ctxText(el){let t='',e=el,k=0;while(e&&k<7){const x=(e.textContent||'').replace(/\s+/g,' ').trim();if(x.length>=3&&x.length<=90){const lab=X.clean(x);t=x;if(lab.length>=4&&/\d/.test(x)&&!/^(M|K|B| )+$/.test(lab))break}else if(x.length>90)break;e=e.parentElement;k++}return t}
 X.clean=function(c){var m=(c||'').replace(/\bi\d+/g,' ').replace(/\d[\d.,]*\s?[kKmMbB%]?(?=[A-Za-z])/g,' ').match(/[A-Za-z][A-Za-z '&\-\/]{2,}/g)||[];m=m.map(function(x){return x.trim()}).filter(function(x){return x.length>2&&!/^(i|info|day|days)$/i.test(x)});m.sort(function(a,b){return b.length-a.length});return (m[0]||'').replace(/^[a-zA-Z]\s+/,'').replace(/\s+[a-zA-Z]$/,'').replace(/(Next|Prev)$/,'').trim()};
+
+/* named items: exact data for a building, a research card, a ranking card or a goal */
+function rn(o){return Object.keys(o||{}).map(function(k){return n(o[k])+' '+((RNAME&&RNAME[k])||k)}).join(', ')}
+X.named=function(c,el){
+ try{
+ const dt=((document.querySelector('.dlg .bn span')||{}).textContent||'');
+ if(/World ranking/i.test(dt)&&el){
+  const G=RANK29.goals(),g=G.find(function(g){const w=g.t.split(':')[1]||g.t;return c.indexOf(g.t)>=0||c.indexOf(w.trim().split(' ').slice(0,2).join(' '))>=0&&/have|reach|survive/i.test(c)});
+  if(g)return{key:'goal',label:g.t,title:'Long-term goal',how:'Each goal pays +10 prestige once. The bar shows how far you are.',lines:['Goal: '+g.t,'Progress: '+g.s+' ('+Math.round(g.v*100)+'%)',g.ok?'Done.':'Not done yet.'],go:'',btn:''};
+  const card=el.closest&&el.closest('[style*="flex:1"]');
+  if(card){const tt=(card.textContent.match(/Economy|Army|Prestige/)||[''])[0],k={Economy:'eco',Army:'army',Prestige:'pre'}[tt];
+   if(k){const r=RANK29.ranks()[k],nx=r.next?CD[r.next[0]].name:null;
+    const how={eco:'Economy rank compares the size of every country\'s economy (income and production).',army:'Army rank compares total army power of every country.',pre:'Prestige rank compares your prestige with an estimate for every rival.'}[k];
+    return{key:'rankcard',label:tt+' rank',title:tt+' rank',how:how,lines:['Your rank: #'+r.rank+' of '+r.of,'Your value: '+n(r.mine),nx?'Next above you: '+nx+' with '+n(r.next[1])+' (gap '+n(r.next[1]-r.mine)+')':'You are first.','Top three: '+r.top.map(function(i){return CD[i].name}).join(', ')],go:'',btn:''}}}
+ }
+ const bs=BLD.filter(function(b){return b.n&&c.indexOf(b.n)>=0}).sort(function(a,b){return b.n.length-a.n.length});
+ if(bs.length){const b=bs[0],own=(S.bcnt&&S.bcnt[b.id])||0,cost=b.cost?rn(b.cost):(b.coin?n(b.coin)+' coins'+(b.eq?', '+rn(b.eq):''):'free'),ok=b.cost?Object.keys(b.cost).every(function(k){return(S.res[k]||0)>=b.cost[k]}):true;
+  const L=['You own: '+own,'Cost: '+cost,'Build time: '+(b.days||b.d||'?')+' days'];
+  if(b.elec)L.push('Makes '+b.elec+' power per building (total now '+n(elecGen())+', used '+n(elecUse())+')');
+  if(b.pw)L.push('Adds '+b.pw+' army power per unit');
+  L.push(b.cost?(ok?'You have the materials.':'You are short of materials.'):'Coins in store: '+n(S.coins));
+  return{key:'building',label:b.n,title:b.n,how:b.info||'A building. It takes days to finish, then works every day.',lines:L,go:'openBuild()',btn:'Open Build'}}
+ let hit=null;
+ if(el&&/cards?/i.test(c)){let a=el,k=0;while(a&&k<5){const x=(a.textContent||'').replace(/\s+/g,' ');if(x.length<120&&/\d+\s*\/\s*\d+\s*cards?/i.test(x)&&Object.keys(RTREE).some(function(q){return x.indexOf(RTREE[q].n)>=0})){c=x;break}a=a.parentElement;k++}}
+ const bm=c.match(/(\d+)\s*\/\s*(\d+)\s*cards?/i);
+ if(bm){const bk=Object.keys(RTREE).find(function(k){return c.indexOf(RTREE[k].n)>=0});
+  if(bk){const t=RTREE[bk];let done=0,tot=0;t.rows.forEach(function(row,r){row.forEach(function(x,cc){if(x){tot++;if(nlv(bk,r,cc)>=1)done++}})});
+   return{key:'branchcards',label:t.n+' cards',title:t.n+' research',how:'The '+t.n+' branch has '+tot+' cards. A card counts as finished at level 1. Each level adds +1% to the branch bonus ('+t.eff+'). Cards in later columns unlock after earlier ones.',lines:['Finished cards: '+done+' of '+bm[2],'Levels done: '+branchLv(bk)+' (each is +1%)','Branch bonus now: +'+Math.round(rbonus(bk)*100)+'% ('+t.eff+')','Lab: '+(S.rcur?RTREE[S.rcur.b].rows[S.rcur.r][S.rcur.c]+', '+S.rcur.left+' days left':'idle')],go:'openResearch()',btn:'Open Research'}}}
+ for(const bk in RTREE)RTREE[bk].rows.forEach(function(row,r){row.forEach(function(nm,cc){if(nm&&c.indexOf(nm)>=0&&(!hit||nm.length>hit.nm.length))hit={bk:bk,r:r,c:cc,nm:nm}})});
+ if(hit){const t=RTREE[hit.bk],lv=nlv(hit.bk,hit.r,hit.c),cur=S.rcur&&S.rcur.b===hit.bk&&S.rcur.r===hit.r&&S.rcur.c===hit.c;
+  return{key:'card',label:hit.nm,title:hit.nm,how:'A research card in the '+t.n+' branch, tier '+ROM[hit.c]+'. Each level of a finished card adds +1% to the branch bonus ('+t.eff+'). Cards in later columns unlock after the earlier ones.',lines:['Your level: '+lv+' of 5','Next level costs '+rcost(hit.bk,hit.r,hit.c)+' days of research','Branch bonus now: +'+Math.round(rbonus(hit.bk)*100)+'% ('+t.eff+')',cur?'Researching now: '+S.rcur.left+' days left':(S.rcur?'The lab is busy with another card':'The lab is idle')],go:'openResearch()',btn:'Open Research'}}
+ if(/\bcards?\b/i.test(c)&&/Research/i.test(dt+' '+c)){let tot=0;for(const bk in RTREE)RTREE[bk].rows.forEach(function(r){r.forEach(function(x){if(x)tot++})});
+  return{key:'cards',label:'Research cards',title:'Research cards',how:'Each card is one technology. You research one card at a time in the lab. A branch bar shows levels done out of 25.',lines:['Cards finished (level 1 or more): '+rcards()+' of '+tot,'Lab: '+(S.rcur?RTREE[S.rcur.b].rows[S.rcur.r][S.rcur.c]+', '+S.rcur.left+' days left':'idle'),'Branches: '+Object.keys(RTREE).map(function(k){return RTREE[k].n+' '+branchLv(k)+'/25'}).join(', ')],go:'openResearch()',btn:'Open Research'}}
+ }catch(e){}return null};
 X.match=function(c){for(let i=0;i<R.length;i++)if(R[i].re.test(c))return R[i];return null};
 X.explain=function(el){
- const c=ctxText(el),own=(el.textContent||'').trim().slice(0,40),r=X.match(c);
+ const c=ctxText(el),own=(el.textContent||'').trim().slice(0,40),r=X.named(c,el)||X.match(c);
  const num=(own.match(/[-+]?\d[\d.,]*\s?[kKmMbB%]?/)||c.match(/[-+]?\d[\d.,]*\s?[kKmMbB%]?/)||[''])[0];
- let lines;if(r){try{lines=r.lines(c,el)}catch(e){lines=['(values unavailable)']}}
+ let lines;if(r){try{lines=Array.isArray(r.lines)?r.lines:r.lines(c,el)}catch(e){lines=['(values unavailable)']}}
  else lines=['This number is part of the screen "'+((document.querySelector('.dlg .bn span')||{}).textContent||'game')+'". It is computed from your current game state each day.','Tap a related label (money, mood, army, relations, price, research) for its full breakdown.'];
- let h='<div style="font-size:12px;margin-bottom:4px">You tapped: <b>'+(X.clean(c)||X.clean(own)||'This number').replace(/</g,'&lt;')+'</b>'+(num?' (<b>'+num.trim()+'</b>)':'')+'</div>'+(r?'<div style="font-size:12px;margin-bottom:4px">'+r.how+'</div>':'')+'<div style="font-size:12px;font-weight:700">Right now</div>'+lines.map(function(x){return'<div style="font-size:12px;margin:1px 0">&bull; '+x+'</div>'}).join('');
+ let h='<div style="font-size:12px;margin-bottom:4px">You tapped: <b>'+(r&&r.label||X.clean(c)||X.clean(own)||'This number').replace(/</g,'&lt;')+'</b>'+(num?' (<b>'+num.trim()+'</b>)':'')+'</div>'+(r?'<div style="font-size:12px;margin-bottom:4px">'+r.how+'</div>':'')+'<div style="font-size:12px;font-weight:700">Right now</div>'+lines.map(function(x){return'<div style="font-size:12px;margin:1px 0">&bull; '+x+'</div>'}).join('');
  X.last={key:r?r.key:'fallback',lines:lines};
  closeModal&&0;
  fmodal(mdl('<div class="bn"><span>'+(r?r.title:'About this number')+'</span></div><div style="padding:6px 12px;max-height:280px;overflow:auto">'+h+'</div><div class="mfoot">'+(r&&r.go?'<div class="btn gold" onclick="closeModal();'+r.go+'">'+r.btn+'</div>':'')+'<div class="btn green" onclick="closeModal()">Close</div></div>','min(500px,calc(100% - 16px))'));
