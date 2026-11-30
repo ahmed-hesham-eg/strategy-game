@@ -4665,7 +4665,7 @@ if(location.hash==='#menu22'){setTimeout(async function(){
   await one('Population rules',()=>{popRules()});
   await one('Resources',()=>{openRes(0)});
   /* save then load */
-  let ls=0;try{closeModal();S.day=42;await saveNow22();ls=(localStorage.getItem('ws_save')||'').length}catch(e){out.err.push('save '+e)}
+  let ls=0;try{closeModal();S.day=42;await saveNow22();ls=(localStorage.getItem('ws_save_m')||'').length}catch(e){out.err.push('save '+e)}
   out.steps.push({n:'Save',ok:ls>200,bytes:ls});
   const before=S.day;
   try{closeModal();await loadNow22();}catch(e){out.err.push('load '+e)}
@@ -5347,7 +5347,7 @@ window.doLoad50=doLoad50;
 function openLoad50(){const row=(slot,t)=>{const m=meta50(slot);return '<div style="margin:6px 0;padding:6px 8px;border:1px solid #b8912f;border-radius:8px;background:#fff8e0"><b>'+t+'</b><div style="font-size:12px;color:#5a4a30">'+when50(m)+(m?', '+fmt(m.coins)+' coins':'')+'</div>'+(m?'<div class="btn green" style="margin-top:4px" onclick="doLoad50(\''+slot+'\')">Load this</div>':'')+'</div>'};
   infoModal('Load game','<div id="sv50">'+row('man','Manual save')+row('auto','Autosave (every 15 seconds)')+'<p class="pt" style="font-size:11px">Loading replaces your current game. Save first if you want to keep it.</p></div>','man')}
 loadNow22=function(){openLoad50()};
-openMenu=function(){const am=meta50('auto'),mm=meta50('man');infoModal('Menu','<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="btn green" onclick="saveNow22()">Save game<br><small style="font-weight:normal">'+(mm?'Last: day '+mm.day:'No manual save yet')+'</small></div><div class="btn green" onclick="loadNow22()">Load game</div><div class="btn green" onclick="openSet22()">Settings</div><div class="btn green" onclick="openQuests()">Quests</div><div class="btn green" onclick="popRules()">Population rules</div><div class="btn green" onclick="openRes(0)">Resources</div><div class="btn teal" onclick="confirmNew50()">New Game</div></div>','man')};
+(function(){const _om=openMenu;openMenu=function(){const r=_om.apply(this,arguments);try{const mm=meta50('man');const g=document.querySelector('.dlg [style*="grid-template-columns"]');if(g){[...g.children].forEach(b=>{const o=b.getAttribute('onclick')||'';if(o==='saveNow22()'&&!b.querySelector('small'))b.innerHTML='Save game<br><small style="font-weight:normal">'+(mm?'Last: day '+mm.day:'No manual save yet')+'</small>';if(o==='newGame()')b.setAttribute('onclick','confirmNew50()')})}}catch(e){}return r}})();
 window.confirmNew50=function(){infoModal('Start a new game?','<p class="pt">This ends the current game. Save it first with Save game if you want to come back to it. Start a new game anyway?</p>','man',['Yes, new game','newGame()'])};
 setInterval(()=>{try{if(ISTEST&&!/svt/.test(location.hash))return;if(!S||S.pick||!S.missions||S.over)return;svSave(false,'auto')}catch(e){}},15000);
 /* save migration: fill any field that an older save lacks from a fresh state, and clean non-finite numbers */
@@ -5857,5 +5857,6 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 </script><!--L4-END-->
+
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
 </body></html>

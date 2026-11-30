@@ -172,7 +172,7 @@ if(location.hash==='#menu22'){setTimeout(async function(){
   await one('Population rules',()=>{popRules()});
   await one('Resources',()=>{openRes(0)});
   /* save then load */
-  let ls=0;try{closeModal();S.day=42;await saveNow22();ls=(localStorage.getItem('ws_save')||'').length}catch(e){out.err.push('save '+e)}
+  let ls=0;try{closeModal();S.day=42;await saveNow22();ls=(localStorage.getItem('ws_save_m')||'').length}catch(e){out.err.push('save '+e)}
   out.steps.push({n:'Save',ok:ls>200,bytes:ls});
   const before=S.day;
   try{closeModal();await loadNow22();}catch(e){out.err.push('load '+e)}

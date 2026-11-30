@@ -1,9 +1,9 @@
 from cdp import B
-import time,sys
+import time,sys,os
 res={}
 for h in sys.argv[1:]:
     b=B(844,390,1)
-    b.go('file:///downloads/pg/game_tt.html#'+h,2)
+    b.go('file://'+os.environ.get('GAME','/downloads/pg/game_tt.html')+'#'+h,2)
     out=''
     for i in range(25):
         time.sleep(2)
