@@ -216,3 +216,4 @@ QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unv
 QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unverified after 100s and 113s timeouts.
 - FIX53b DONE: no-deposit warning, You chose prefix, treasurer monthly body, power repaired toast Arabic. Proof tests/misc53.py (inbox53.png, toast53.png).
 - FIX53c DONE: bottom-left Paused pill (CSS content in kit60.css) now متوقفة in Arabic via lane1 override. Proof tests/pill53.py, pz53.png.
+- FIX53d DONE: country names (Bosnia and Herz. etc, +6 aliases), own-country panel religion/area, tu name fallback. Proof tests/ctry53.py ctry53.png; tests/warm53.py (stance mail already Arabic); battle mail figures consistent in current build.

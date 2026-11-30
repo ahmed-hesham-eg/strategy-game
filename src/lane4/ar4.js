@@ -7,7 +7,7 @@ var G=window;
 function V(n){try{return (0,eval)(n)}catch(e){return undefined}}
 function isAr(){return !!(G.PREF22&&G.PREF22.lang==='ar')}
 var NM=null;
-var ALIAS51={'w. sahara':'الصحراء الغربية','s. sudan':'جنوب السودان','palestine':'فلسطين'};
+var ALIAS51={'w. sahara':'الصحراء الغربية','s. sudan':'جنوب السودان','palestine':'فلسطين','taiwan':'تايوان','somaliland':'أرض الصومال','kosovo':'كوسوفو','french guiana':'غويانا الفرنسية','n. cyprus':'شمال قبرص','siachen glacier':'نهر سياتشين الجليدي'};
 function names(){
  if(NM)return NM;NM=Object.assign({},ALIAS51);
  try{var cd=V('CD'),dn=new Intl.DisplayNames(['ar'],{type:'region'});
@@ -101,6 +101,10 @@ var RULES=[
 [/^\. Mood: (\d+)%\. Tax rate: (\d+)\.$/,function(m){return '. المزاج: \u2066'+m[1]+'%\u2069. الضريبة: \u2066'+m[2]+'\u2069.'}],
 [/^The power station is repaired\.$/,function(){return 'تم إصلاح محطة الطاقة.'}],
 [/^short$/,function(){return 'نقص'}],
+[/^(Christianity|Protestantism|Catholicism|Islam|Orthodoxy|Judaism|Atheism|Hinduism|Buddhism)$/,function(m){return {Christianity:'المسيحية',Protestantism:'البروتستانتية',Catholicism:'الكاثوليكية',Islam:'الإسلام',Orthodoxy:'الأرثوذكسية',Judaism:'اليهودية',Atheism:'الإلحاد',Hinduism:'الهندوسية',Buddhism:'البوذية'}[m[1]]}],
+[/^([\d,.]+) km\u00b2 \(estimate\)$/,function(m){return '\u2066'+m[1]+'\u2069 كم\u00b2 (تقديري)'}],
+[/^km\u00b2 \(estimate\) ([\d,.]+)$/,function(m){return '\u2066'+m[1]+'\u2069 كم\u00b2 (تقديري)'}],
+[/^([\d,.]+[kM]?) km\u00b2$/,function(m){return '\u2066'+m[1]+'\u2069 كم\u00b2'}],
 /* hand ui rules (lane1) */
 [/^(.+) (iron|food|oil)(?: \(have (.+)\))?$/,function(m){return sg(m[1])+' '+ru(m[2])+(m[3]?' (المتوفر '+sg(m[3])+')':'')}],
 [/^Occupied (\d+)%$/,function(m){return 'المحتل '+sg(m[1]+'%')}],
@@ -918,6 +922,7 @@ function tu(s){var t=s.trim();if(!t)return null;
  if(!r&&t.length>30&&/[.!?] [A-Z]/.test(t)){var pr=t.split(/([.!?]) (?=[A-Z])/),ps=[];for(var pz=0;pz<pr.length;pz+=2)ps.push(pr[pz]+(pr[pz+1]||''));var outp=[],okp=true;for(var pi=0;pi<ps.length&&okp;pi++){var q2=tu(ps[pi]);if(q2)outp.push(q2.trim());else okp=false}if(okp&&outp.length>1)r=outp.join(' ')}
  if(!r&&!/[.!?:]$/.test(t)&&t.length>12){var qq=tu(t+'.');if(qq)r=qq.trim().replace(/\.$/,'')}
  if(!r&&G.CAP51&&Object.prototype.hasOwnProperty.call(G.CAP51,t))r=G.CAP51[t];
+ if(!r&&t.length<40&&!/[\u0600-\u06ff]/.test(t)){var nn=nameAr(t);if(nn&&nn!==t&&/^[\u0600-\u06ff]/.test(nn))r=nn}
  if(r&&/^Day [\d\u0660-\u0669]/.test(r))r=r.replace(/^Day /,'يوم ');
  if(r&&/[\u0600-\u06ff]/.test(r)&&/[A-Za-z]{4}/.test(r))r=cnames(r);
  if(r&&G.CAP51&&/ \u00b7 /.test(r)&&/[\u0600-\u06ff]/.test(r)){r=r.replace(/ \u00b7 ([A-Za-z' ]+)$/,function(x,c){return G.CAP51[c]?' \u00b7 '+G.CAP51[c]:x})}
