@@ -1,0 +1,16 @@
+import sys,time
+sys.path.insert(0,'/tmp/strategy-game/tests')
+from cdp import B
+b=B(1280,720,1); b.go('file:///tmp/strategy-game/index.html?r=9#x',4.5)
+def clk(t): b.ev("(()=>{const e=[...document.querySelectorAll('#menu60 *,#intro60 *,#start *')].filter(x=>x.children.length===0||x.tagName==='BUTTON').find(x=>x.textContent.trim().toLowerCase()==='%s');if(e)e.click()})()"%t)
+clk('new game'); time.sleep(.8); b.ev("document.querySelector('#nm60').value='T'")
+clk('begin'); time.sleep(1.5); clk('skip'); time.sleep(1.5)
+b.ev("S.pick&&beginGame('NER')");time.sleep(2.5);b.ev("closeModal()");b.ev("closeModal();setSpeed(0)");time.sleep(1)
+b.ev("PREF22.lang='ar';lang22();S.units.inf=21000;S.units.heli=24;S.coins=9e6;openAttack('MRT');AT.u.inf=21000;AT.u.heli=24;renderAttack()");time.sleep(1.2)
+print(b.ev("document.querySelector('#atodds').innerText+' || '+[...document.querySelectorAll('.dlg *')].filter(e=>/قوتك|Your force/.test(e.textContent)&&!e.children.length).map(e=>e.textContent).join('')"))
+b.shot('pick53')
+print(b.ev("(()=>{const a=CD.MRT.army;resolveAttack(AT);return a+'->'+CD.MRT.army})()"))
+time.sleep(.8)
+print(b.ev("document.querySelector('.mdl').innerText.slice(0,400)"))
+b.ev("closeModal();openMail();mailOpen10(0)");time.sleep(1);print(b.ev("document.querySelector('.mdl').innerText.slice(150,700)"));b.shot("mail53")
+b.close()
