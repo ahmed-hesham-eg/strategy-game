@@ -115,7 +115,7 @@ function dossier(i){const c=CD[i];if(!c)return;lists();const p=profile(i),t=p.t,
   dos.innerHTML='<div class="pn"><div class="hd"><div class="fl">'+flag(i,44,29)+'</div><div><b>'+c.name+'</b><span>'+p.title+'</span></div></div>'+
    '<div class="sc"><div class="ld"><div class="pt" style="background-image:url('+A+'leader'+n+'.webp)"></div><div class="lt"><b>'+L.name+'</b>'+L.title+'<br><span style="color:#7a5a1a">'+L.p.n+': '+L.p.d+'</span></div></div>'+
    '<div class="tagl">'+plain(c)+'</div>'+
-   '<div class="ds"><i>'+T('Economy')+'</i><span>'+T(econ)+(ar60()?'، ':', ')+fmt(c.pop)+' '+T('people')+(ar60()?'، ':', ')+fc(c.coins)+' '+T('coins')+'</span><i>'+T('Army')+'</i><span>'+T(arm)+(ar60()?'، ':', ')+fmt(c.army)+' '+T('soldiers')+'</span><i>'+T('Resources')+'</i><span>'+resLine(c)+'</span></div>'+
+   '<div class="ds"><i>'+T('Economy')+'</i><span>'+T(econ)+(ar60()?'، ':', ')+fmt(c.pop)+' '+T('people')+(ar60()?'، ':', ')+T('Country budget')+' '+fc(c.coins)+'</span><i>'+T('Army')+'</i><span>'+T(arm)+(ar60()?'، ':', ')+fmt(c.army)+' '+T('soldiers')+'</span><i>'+T('Resources')+'</i><span>'+resLine(c)+'</span></div>'+
    '<div class="df d'+df.lv+'"><b>'+T('Difficulty')+': '+T(D.diffName[df.lv])+'</b><span class="st">'+stars+'</span></div><div style="font-size:11px;opacity:.85">'+T(D.diffNote[df.lv])+'</div>'+
    '<div class="rl"><b>'+T('Allies')+':</b> '+(nl(t.allies.slice(0,3))||T('none'))+'. <b>'+T('Rivals')+':</b> '+(nl(t.rivals.slice(0,3))||T('none'))+'.</div></div>'+
    '<div class="go"><div class="pb60" id="pbStart">'+(ar60()?'ابدأ بدور ':'Start as ')+arName(i)+'</div></div></div>';

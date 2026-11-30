@@ -6,9 +6,9 @@ const K=window.PCFG.kit,R=()=>window.reduced60&&window.reduced60();
 document.documentElement.style.setProperty('--wms',K.winMs+'ms');document.documentElement.style.setProperty('--fms',K.flashMs+'ms');
 /* open animation: only when a container goes from no dialog to a dialog (a refresh keeps its dialog, so it never replays) */
 ['f2','fl','f1'].forEach(id=>{const c=document.getElementById(id);if(!c)return;let had=false;
-  new MutationObserver(()=>{const d=c.querySelector('.dlg'),has=!!d;if(has&&!had&&!R()){d.classList.add('in60');const o=c.querySelector('.ov');if(o)o.classList.add('in60');setTimeout(()=>{d.classList.remove('in60');if(o)o.classList.remove('in60')},K.winMs+60)}had=has}).observe(c,{childList:true})});
+  new MutationObserver(()=>{const d=c.querySelector('.dlg'),has=!!d;if(has&&!had){d.classList.add('in60');const o=c.querySelector('.ov');if(o)o.classList.add('in60');setTimeout(()=>{d.classList.remove('in60');if(o)o.classList.remove('in60')},K.winMs+60)}had=has}).observe(c,{childList:true})});
 /* close animation: a ghost copy fades out while the real dialog goes away at once, so nothing waits on it */
-function ghost(id){if(R())return;const c=document.getElementById(id),d=c&&c.querySelector('.dlg');if(!d)return;const r=d.getBoundingClientRect();if(r.width<10)return;
+function ghost(id){const c=document.getElementById(id),d=c&&c.querySelector('.dlg');if(!d)return;const r=d.getBoundingClientRect();if(r.width<10)return;
   const g=d.cloneNode(true);g.classList.remove('in60');g.classList.add('ghost60');g.style.cssText+=';left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;margin:0';
   document.body.appendChild(g);setTimeout(()=>g.remove(),K.closeMs+40)}
 const _cmn=closeMain;window.closeMain=closeMain=function(){try{ghost('fl')}catch(e){}return _cmn.apply(this,arguments)};
@@ -48,3 +48,14 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
 
 /* fix2: Welcome dialog shows the leader portrait instead of the generic medal */
 (function(){try{var _i=window.infoModal||infoModal;if(!_i)return;var w=function(t){var r=_i.apply(this,arguments);try{if(/^Welcome/.test(t)&&window.portrait60){var ch=document.querySelector('#f2 .mdl .ibody .char');var p=window.portrait60(MY);if(ch&&p)ch.innerHTML='<div style="width:100%;height:100%;background:url(assets/prem/leader'+p.n+'.webp) center/cover"></div>'}}catch(e){}return r};infoModal=w}catch(e){}})();
+
+/* fix4: HUD counters get a name (tooltip, and a tap toast for the coin counter) so the HUD coin is not mistaken for the country budget */
+(function(){try{
+  var T=function(a,b){return window.T60?window.T60(a):a};
+  var names=[['Prestige','Prestige: your standing in the world'],null,null,['Population','Population: tap for the rules'],['Treasury','Treasury: coins you can spend now. The small number is coins per day.']];
+  function tag(){var all=document.querySelectorAll('#hudr .cnt,#hudl .cnt,#f1 .cnt');var top=document.querySelector('#hud, #topbar');
+    var l=[].slice.call(document.querySelectorAll('.cnt'));if(l.length<5)return;var f=l.slice(0,5);
+    f.forEach(function(e,i){var n=names[i];if(!n||e.dataset.n60)return;e.dataset.n60=1;e.title=T(n[1]);e.setAttribute('aria-label',T(n[1]));
+      if(i===4&&!e.getAttribute('onclick'))e.addEventListener('click',function(){try{toast(T(n[1]))}catch(x){}})})}
+  new MutationObserver(tag).observe(document.body,{childList:true,subtree:true});tag();
+}catch(e){}})();
