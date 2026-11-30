@@ -5714,7 +5714,7 @@ if(typeof openWar18==='function'){const _o=openWar18;openWar18=function(){_o.app
 /* fix50: long names in the trade dropdowns wrap instead of clipping */
 (function(){const s=document.createElement('style');s.textContent='.mdl .sel{height:auto!important;min-height:30px;padding-top:3px!important;padding-bottom:3px!important;line-height:1.15!important;overflow:visible!important}';document.head.appendChild(s)})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261130222121';
+window.BUILD50='20261130222711';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6032,6 +6032,7 @@ window.addEventListener('load',function(){
 
 
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
 
 
 
@@ -6568,6 +6569,26 @@ function l4name(full){
  for(var i=0;i<ws.length;i++)if(!L4WORDS[ws[i]])return null;
  return ws.map(l4trw).join(' ')}
 var RULES=[
+ [/^UN vote on (.+): Vetoed by (.+)\. (.+) protects its partner\.$/,function(m){return 'تصويت الأمم المتحدة بشأن '+nameAr(m[1])+': نقض '+nameAr(m[2])+'. '+nameAr(m[3])+' تحمي شريكها.'}],
+ [/^(.+) is massing troops near (.+)\.$/,function(m){return nameAr(m[1])+' تحشد قواتها قرب '+nameAr(m[2])+'.'}],
+ [/^(.+?)'s economy is (booming|shrinking): (trade deals|high oil prices|strong local demand|sanctions and boycotts)\.$/,function(m){var R={'trade deals':'صفقات التجارة','high oil prices':'ارتفاع أسعار النفط','strong local demand':'طلب محلي قوي','sanctions and boycotts':'العقوبات والمقاطعات'};return 'اقتصاد '+nameAr(m[1])+' '+(m[2]==='booming'?'ينتعش':'يتراجع')+': '+R[m[3]]+'.'}],
+ [/^UN vote on (.+): (Passed|Failed) \((\d+) yes, needed (\d+)\)\.$/,function(m){return 'تصويت الأمم المتحدة بشأن '+nameAr(m[1])+': '+(m[2]==='Passed'?'أُقرّ':'رُفض')+' (\u2066'+m[3]+'\u2069 نعم، المطلوب \u2066'+m[4]+'\u2069).'}],
+ [/^New mail: (.+)$/,function(m){var r=tu(m[1]);return 'بريد جديد: '+(r?r.trim():m[1])}],
+ [/^(.+): (\d+) days? left!?$/,function(m){var r=tu(m[1]);return (r?r.trim():m[1])+': متبقي \u2066'+m[2]+'\u2069 يوم!'}],
+ [/^(.+) now protects (.+)\.$/,function(m){return nameAr(m[1])+' تحمي الآن '+nameAr(m[2])+'.'}],
+ [/^(.+) backed down from (.+)\.$/,function(m){return nameAr(m[1])+' تراجعت أمام '+nameAr(m[2])+'.'}],
+ [/^(.+) buys (Food|Wood|Iron|Oil|Gold|Concrete|Steel|Uranium|Coal|Copper|Gas|Rubber|Rare Earth Metals|Aluminium|Aluminum) from (.+) to cover a shortage\.$/,function(m){return nameAr(m[1])+' تشتري '+nm(m[2])+' من '+nameAr(m[3])+' لسد النقص.'}],
+ [/^The embargo between (.+) and (.+) ended on schedule\.$/,function(m){return 'انتهى الحظر بين '+nameAr(m[1])+' و'+nameAr(m[2])+' في موعده.'}],
+ [/^The ([A-Za-z ]+) deal between (.+) and (.+) ended on schedule\.$/,function(m){return 'انتهت صفقة '+nm(m[1])+' بين '+nameAr(m[2])+' و'+nameAr(m[3])+' في موعدها.'}],
+ [/^(.+) raises defense spending because of tension with (.+)\.$/,function(m){return nameAr(m[1])+' ترفع الإنفاق الدفاعي بسبب التوتر مع '+(m[2]==='you'?'بلدك':nameAr(m[2]))+'.'}],
+ [/^(.+) signed a non-aggression pact with (.+)\.$/,function(m){return nameAr(m[1])+' وقّعت معاهدة عدم اعتداء مع '+nameAr(m[2])+'.'}],
+ [/^Survey: ([\d.,]+) ([A-Za-z ]+) found in your land\.$/,function(m){return 'مسح: العثور على \u2066'+m[1]+'\u2069 '+nm(m[2])+' في أرضك.'}],
+ [/^(.+) reshuffled its army\.$/,function(m){return nameAr(m[1])+' أعادت هيكلة جيشها.'}],
+ [/^(.+) won the war against (.+)\. A peace deal was signed\.$/,function(m){return nameAr(m[1])+' فازت بالحرب ضد '+nameAr(m[2])+'. وُقّع اتفاق سلام.'}],
+ [/^(.+) gave (.+) an ultimatum\.$/,function(m){return nameAr(m[1])+' وجّهت إنذاراً إلى '+nameAr(m[2])+'.'}],
+ [/^(.+) rose to superpower rank\.$/,function(m){return nameAr(m[1])+' ارتقت إلى مرتبة القوة العظمى.'}],
+ [/^Tap this bar or open the Inbox\.$/,function(){return 'اضغط هذا الشريط أو افتح الوارد.'}],
+ [/^Chronicle$/,function(){return 'السجل'}],
  [/^No autosaves yet\. The game autosaves every (\d+) seconds per country\.$/,function(m){return 'لا حفظ تلقائي بعد. تحفظ اللعبة تلقائياً كل '+m[1]+' ثانية لكل بلد.'}],
  [/^Loading replaces your current game\. Save first if you want to keep it\.$/,function(){return 'التحميل يستبدل لعبتك الحالية. احفظ أولاً إذا أردت الاحتفاظ بها.'}],
  [/^Saved to slot (\d+) \(day (\d+)\)$/,function(m){return 'تم الحفظ في الخانة '+m[1]+' (اليوم '+m[2]+')'}],
