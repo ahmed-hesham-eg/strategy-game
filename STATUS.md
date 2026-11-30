@@ -183,3 +183,6 @@ Plain-English pass: 12 long lines shortened, no jargon words left in the game te
 
 ## 11:17 final-4-6
 4.5 4.6 nuclear program and power structure
+
+## 11:27 final-4-9
+4.9 stability: coalitions, global crises, collapse floors
