@@ -329,9 +329,9 @@ pick9=function(i){const it=S.scene9;const d=it&&LB.byId(it.id);const r=_p9.apply
 LB.sync=function(){const A=isAr();let ev;
  (S.inbox10||[]).forEach(function(m){if(!m.lbk)return;const d=LB.byId(m.lbk.id);if(!d)return;
   try{ev=EVENTS.find(function(e){return e.id===d.id})}catch(e){ev=null}if(!ev)return;
-  m.title=tok10(ev.title,m.lbk.tk);
+  m.title=tok10(A&&d.ar&&d.ar.t?d.ar.t:d.t,m.lbk.tk);
   if(m.lbd&&ev.opts[m.lbd.i]){const o=ev.opts[m.lbd.i];
-   m.body='<p class="pt">'+(A?'اخترت: ':'You chose: ')+'<b>'+tok10(o.t,m.lbk.tk)+'</b>.</p><p class="pt" style="font-size:12px">'+pv10(d.opts[m.lbd.i],m.lbk.tk)+'</p>'}})};
+   m.body='<p class="pt">'+(A?'اخترت: ':'You chose: ')+'<b>'+tok10(A&&d.ar&&d.ar.o&&d.ar.o[m.lbd.i]?d.ar.o[m.lbd.i][0]:o.t,m.lbk.tk)+'</b>.</p><p class="pt" style="font-size:12px">'+pv10(d.opts[m.lbd.i],m.lbk.tk)+'</p>'}})};
 const _ms=ST.mailSync;
 ST.mailSync=function(){try{_ms&&_ms.apply(this,arguments)}catch(e){}try{LB.sync()}catch(e){console.log('lb sync',e)}};
 const _l=window.lang22;
