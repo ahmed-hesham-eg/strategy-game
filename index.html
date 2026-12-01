@@ -427,6 +427,10 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
+
+
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -5863,7 +5867,7 @@ window.peaceRow74=function(p,cls){const d=document.createElement('div');d.classN
  let busy=0;const RX=/([+\-\u2212]\d[\d.,]*%?|\d[\d.,]*%)/g;
  function iso(){if(busy)return;try{if(!(window.PREF22&&PREF22.lang==='ar'))return;busy=1;
   document.querySelectorAll('.dlg,#f1,#f2,#hint50,.hint50,[id*=hint],.bcard,.cap35,[id*=next],[class*=next]').forEach(root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const L=[];while(n=w.nextNode()){let v=n.nodeValue;const em=(v||'').match(/^Electricity (deficit|surplus): (-?[\d.,]+)$/);{let q;const CT={Power:'الطاقة',Industry:'الصناعة',Chains:'السلاسل'};if(CT[(v||'').trim()]&&n.parentElement&&/cap35/.test(n.parentElement.className))n.nodeValue=v=CT[v.trim()];else if((q=/^Research: (.+)$/.exec(v||'')))n.nodeValue=v='ابحث: '+((window.AR22&&AR22.D[q[1]])||q[1]);else if(/^Cost\s*$/.test(v||''))n.nodeValue=v='التكلفة ';else if((q=/^\s*([\d.,]+[kMBT]?) each$/.exec(v||'')))n.nodeValue=v=' '+q[1]+' لكل واحد';else if((v||'').indexOf('Power is low. Build a power plant.')>=0)n.nodeValue=v=v.replace('Power is low. Build a power plant.','الطاقة منخفضة. ابنِ محطة طاقة.')}if(em)n.nodeValue=v=(em[1]==='deficit'?'عجز الكهرباء: ':'فائض الكهرباء: ')+em[2];const hm=(v||'').match(/^Next, people need food\. Build (\d+) Farms the same way\./);if(hm)n.nodeValue=v='بعد ذلك، يحتاج الناس إلى الغذاء. ابنوا '+hm[1]+' مزارع بالطريقة نفسها.'+(v.slice(hm[0].length));const pm=(v||'').match(/^Start with power\. Open Build \(factory icon, bottom bar\) and build (\d+) Thermal Power Plants\./);if(pm)n.nodeValue=v='ابدأ بالطاقة. افتح البناء (أيقونة المصنع في الشريط السفلي) وابنِ '+pm[1]+' محطات طاقة حرارية.'+(v.slice(pm[0].length));const tm=/^Tax rate (\d+)% \(tax income x([\d.]+)\)$/.exec(v||'');if(tm){n.nodeValue=v='معدل الضريبة '+tm[1]+'% (دخل الضرائب ×'+tm[2]+')'}if(v&&v.indexOf('معدل الضريبة')===0&&n.parentNode&&n.parentNode.parentNode){n.parentNode.parentNode.style.flexDirection='row-reverse'}if(v&&v.indexOf('\u2066')<0&&RX.test(v))L.push(n);RX.lastIndex=0}
-   L.forEach(n=>{const p=n.parentNode;if(p&&(/^(SCRIPT|STYLE|INPUT|TEXTAREA)$/.test(p.tagName)||(p.hasAttribute&&p.hasAttribute('data-sg'))))return;n.nodeValue=n.nodeValue.replace(RX,'\u2066$1\u2069')})})}catch(e){}busy=0}
+   L.forEach(n=>{const p=n.parentNode;if(p&&(/^(SCRIPT|STYLE|INPUT|TEXTAREA)$/.test(p.tagName)||(p.hasAttribute&&p.hasAttribute('data-sg'))))return;{const t=n.nodeValue,f=document.createDocumentFragment();let k=0,m;RX.lastIndex=0;while((m=RX.exec(t))){if(m.index>k)f.appendChild(document.createTextNode(t.slice(k,m.index)));const s=document.createElement('span');s.setAttribute('dir','ltr');s.setAttribute('data-sg','1');s.style.unicodeBidi='isolate';s.textContent=m[1];f.appendChild(s);k=m.index+m[0].length}RX.lastIndex=0;if(k<t.length)f.appendChild(document.createTextNode(t.slice(k)));if(k)p.replaceChild(f,n)}})})}catch(e){}busy=0}
  new MutationObserver(()=>{clearTimeout(iso.t);iso.t=setTimeout(iso,120)}).observe(document.body,{childList:true,subtree:true,characterData:true});
 }catch(e){window.ERRBIDI50=''+e}})();
 /* fix50 (lane 6): the Govt panel is hidden while the War room is open on top of it, and comes back when it closes */
@@ -5963,7 +5967,7 @@ window.NX51=function(t){const u=t.replace(/[\u2066-\u2069]/g,'').trim();const nu
 }catch(e){console.log('nx51',e)}})();
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261201074501';
+window.BUILD50='20261201075105';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6297,6 +6301,8 @@ window.addEventListener('load',function(){
 
 
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
+
 
 
 
@@ -11080,6 +11086,8 @@ if(/^#p3t89/.test(location.hash)){setTimeout(async function(){const out={err:[]}
 })();
 
 </script>
+
+
 
 
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
