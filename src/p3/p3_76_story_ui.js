@@ -97,7 +97,7 @@ ST.card=function(){const it=S.scene9;const b=it&&ST.byId(it.id);if(!b)return fal
  const t=function(x){return tok10(x||'',tk)};
  const idx=a?a.chapters.indexOf(b.id)+1:0,n=a?a.chapters.length:0;
  const title=t((ev&&ev.title)||b.title),text=t((ev&&ev.text)||b.text);
- let h='<div class="bn"><span style="display:flex;align-items:center;gap:6px;min-width:0"><span style="font-size:11px;opacity:.85;flex:none">'+U('Act')+' '+(a?a.roman:'')+' &middot; '+num(idx+'/'+n)+'</span><b style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+title+'</b></span></div>';
+ let h='<div class="bn"><span style="display:flex;align-items:center;gap:6px;min-width:0"><span style="font-size:11px;opacity:.85;flex:none">'+U('Act')+' '+(a?ST.actW(a):'')+' &middot; '+num(idx+'/'+n)+'</span><b style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+title+'</b></span></div>';
  h+='<div style="padding:6px 10px;overflow:auto;max-height:calc(100% - 118px);font-size:12px">';
  h+='<div style="padding:4px 7px;background:rgba(255,244,214,.9);border-'+(isAr()?'right':'left')+':3px solid #b8912f;border-radius:4px;font-size:11px;line-height:1.3"><b>'+U('Why now:')+'</b> '+ST.cause(b,c)+'</div>';
  h+='<p class="pt" style="font-size:12px;margin:6px 0 4px">'+text+'</p>';
@@ -113,13 +113,13 @@ window.lang22=function(){const r=_l&&_l.apply(this,arguments);try{if(ST.cardOn&&
 
 /* ---------- the screen: one scrolling body between a fixed header and footer, stacked readings ---------- */
 ST.sum=function(){const q=ST.q();const a=ST.actOf(q.act);if(!a)return'';
- if(a.stub)return U('Act')+' '+a.roman+' '+U('is locked');
+ if(a.stub)return U('Act')+' '+ST.actW(a)+' '+U('is locked');
  const n=a.chapters.filter(function(id){return q.done[id]}).length;
- return isAr()?'الفصل '+a.roman+'، الحلقة '+num(Math.min(n+1,a.chapters.length)+' / '+a.chapters.length):'Act '+a.roman+', chapter '+Math.min(n+1,a.chapters.length)+' of '+a.chapters.length};
+ return isAr()?'الفصل '+ST.actW(a)+'، الحلقة '+num(Math.min(n+1,a.chapters.length))+' من '+num(a.chapters.length):'Act '+a.roman+', chapter '+Math.min(n+1,a.chapters.length)+' of '+a.chapters.length};
 ST.open=function(){ST.reg();const q=ST.q();const cx=ST.cx();const a=ST.actOf(q.act);if(!a)return;
  const row=function(l,r){return '<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;padding:4px 0;border-bottom:1px solid rgba(120,90,30,.25)"><div style="min-width:0;flex:1 1 auto">'+l+'</div><div style="flex:none;max-width:48%;text-align:'+(isAr()?'left':'right')+'">'+(r||'')+'</div></div>'};
  const sm='font-size:11px';
- let h='<div style="background:rgba(255,255,255,.5);border:1px solid rgba(120,90,30,.35);border-radius:8px;padding:6px 8px;margin-bottom:6px"><b style="font-size:13px">'+U('Act')+' '+a.roman+': '+ST.actT(a,'name')+'</b><div style="'+sm+';opacity:.85;margin-top:2px">'+ST.actT(a,'goal')+'</div></div>';
+ let h='<div style="background:rgba(255,255,255,.5);border:1px solid rgba(120,90,30,.35);border-radius:8px;padding:6px 8px;margin-bottom:6px"><b style="font-size:13px">'+U('Act')+' '+ST.actW(a)+': '+ST.actT(a,'name')+'</b><div style="'+sm+';opacity:.85;margin-top:2px">'+ST.actT(a,'goal')+'</div></div>';
  const rv=cx.rival?(isAr()?ST.cnAr(cx.rival.iso):P3.name(cx.rival.iso)):'';
  h+='<div style="'+sm+';background:rgba(255,255,255,.4);border-radius:6px;padding:5px 7px;margin-bottom:4px"><b>'+U('What the story reads right now')+'</b><div style="margin-top:2px;line-height:1.5">'
   +(isAr()?'الرضا الشعبي '+num(Math.round(cx.appr)+'%')+' &middot; الخزينة تكفي '+num(Math.round(cx.days))+' يومًا &middot; <span style="white-space:nowrap">جيش '+rv+' يعادل '+num(Math.round(cx.ra*100)+'%')+' من جيشك</span>'+(cx.weak?' &middot; <span style="white-space:nowrap">العلاقات مع '+ST.cnAr(cx.weak.iso)+' '+num(Math.round(cx.rel(cx.weak.iso)))+'</span>':'')
@@ -139,7 +139,7 @@ ST.open=function(){ST.reg();const q=ST.q();const cx=ST.cx();const a=ST.actOf(q.a
  h+='<div style="margin-top:7px"><b style="font-size:12px">'+U('Acts')+'</b></div>';
  ST.acts.forEach(function(x){const cur=x.n===q.act;const done=x.chapters&&x.chapters.length&&x.chapters.every(function(id){return q.done[id]});
   const state=cur?'<b style="color:#8a5a00">'+U('now')+'</b>':(done?'<span style="color:#2e6a2a">'+U('done')+'</span>':(x.stub?'<span style="opacity:.55">'+U('locked')+'</span>':'<span style="opacity:.55">'+U('after Act')+' '+(x.n-1)+'</span>'));
-  h+=row('<span>'+U('Act')+' '+x.roman+': '+ST.actT(x,'name')+'</span>',state)});
+  h+=row('<span>'+U('Act')+' '+ST.actW(x)+': '+ST.actT(x,'name')+'</span>',state)});
  if(ST.ended&&ST.ended())h+='<div style="margin-top:8px"><div class="btn gold" onclick="closeModal();P3S.ending()">'+(isAr()?'اقرأ النهاية':'Read the ending')+'</div></div>';
  const dlg='<div class="dlg mdl" style="width:min(600px,calc(100% - 12px));height:calc(100% - 10px)"><div class="bn"><span>'+U('Story campaign')+'</span></div><div style="flex:1;min-height:0;overflow:auto;padding:6px 10px;font-size:12px">'+h+'</div><div class="mfoot" style="flex:none"><div class="btn green" onclick="closeModal();openChron9()">'+U('Chronicle')+'</div><div class="btn green" onclick="closeModal()">'+U('Close')+'</div></div><div class="xb" onclick="closeModal()">'+ic('x',16)+'</div></div>';
  fmodal(dlg)};

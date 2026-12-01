@@ -11,6 +11,7 @@ ST.beats=ST.beats||[];ST.acts=ST.acts||[];
 ST.b=function(b){ST.beats.push(b);return b};
 ST.a=function(a){ST.acts.push(a);return a};
 ST.byId=function(id){for(let i=0;i<ST.beats.length;i++)if(ST.beats[i].id===id)return ST.beats[i];return null};
+ST.actW=function(a){try{if(window.PREF22&&PREF22.lang==='ar')return({I:'الأول',II:'الثاني',III:'الثالث',IV:'الرابع'})[a.roman]||a.roman}catch(e){}return a.roman};
 ST.actOf=function(n){for(let i=0;i<ST.acts.length;i++)if(ST.acts[i].n===n)return ST.acts[i];return null};
 function Q(){const s=P3.st();if(!s.story)s.story={act:1,actDay:1,nextDay:2,done:{},log:[],pending:null,held:null};const q=s.story;
  if(!q.done)q.done={};if(!q.log)q.log=[];if(!q.nextDay)q.nextDay=2;if(!q.act)q.act=1;if(!q.actDay)q.actDay=1;return q}
@@ -95,7 +96,7 @@ ST.card=function(){const it=S.scene9;const b=it&&ST.byId(it.id);if(!b)return fal
  const idx=a?a.chapters.indexOf(b.id)+1:0;const n=a?a.chapters.length:0;
  const AR=isAr9();const rs=(function(){try{return ST.res?ST.res(b,tk):null}catch(e){return null}})()||{};
  const T=function(x){return (AR&&rs.title&&x===b.title)?rs.title:(AR&&rs.text&&x===b.text)?rs.text:t(x)};
- let h='<div class="bn"><span style="display:flex;align-items:center;gap:6px;min-width:0"><span style="font-size:11px;opacity:.85;flex:none">'+(AR?'الفصل ':'Act ')+(a?a.roman:'')+' &middot; '+idx+'/'+n+'</span><b style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+T(b.title)+'</b></span></div>';
+ let h='<div class="bn"><span style="display:flex;align-items:center;gap:6px;min-width:0"><span style="font-size:11px;opacity:.85;flex:none">'+(AR?'الفصل ':'Act ')+(a?ST.actW(a):'')+' &middot; '+idx+'/'+n+'</span><b style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+T(b.title)+'</b></span></div>';
  h+='<div style="padding:6px 10px;overflow:auto;max-height:calc(100% - 118px);font-size:12px">';
  h+='<div style="padding:4px 7px;background:rgba(255,244,214,.9);border-left:3px solid #b8912f;border-radius:4px;font-size:11px;line-height:1.3"><b>'+(AR?'لماذا الآن':'Why now')+':</b> '+t('{cause}')+'</div>';
  h+='<p class="pt" style="font-size:12px;margin:6px 0 4px">'+T(b.text)+'</p>';
