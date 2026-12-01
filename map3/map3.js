@@ -100,7 +100,7 @@ function draw(now){
     var ex=V.x+ev.x*k,ey=V.y+ev.y*k;if(ex<-40||ex>W+40||ey<-40||ey>H+40)continue;
     for(var ring=0;ring<3;ring++){var u2=((age*.55+ring/3)%1);cx.strokeStyle=ev.c;cx.globalAlpha=(1-u2)*Math.min(1,(6-age))*.9;cx.lineWidth=2;cx.beginPath();cx.arc(ex,ey,6+u2*26,0,7);cx.stroke()}
     cx.globalAlpha=Math.min(1,6-age);cx.fillStyle=ev.c;cx.beginPath();cx.arc(ex,ey,4,0,7);cx.fill();cx.strokeStyle='#fff';cx.lineWidth=1.2;cx.stroke();
-    cx.font='700 11px system-ui,sans-serif';cx.textAlign='center';var lw=cx.measureText(ev.l).width,ly=ey-14,lx=Math.max(lw/2+50,Math.min(W-lw/2-50,ex));for(var tr=0;tr<6;tr++){var hit=0;for(var pl=0;pl<placed.length;pl++){var o=placed[pl];if(Math.abs(o.x-lx)<(o.w+lw)/2+4&&Math.abs(o.y-ly)<13){hit=1;break}}if(!hit)break;ly-=13}placed.push({x:lx,y:ly,w:lw});if(ly<44)ly=44;if(ly>H-8)ly=H-8;cx.lineWidth=3;cx.strokeStyle='rgba(0,0,0,.7)';cx.strokeText(ev.l,lx,ly);cx.fillStyle='#fff';cx.fillText(ev.l,lx,ly);cx.globalAlpha=1}
+    cx.font='700 11px system-ui,sans-serif';cx.textAlign='center';var lw=cx.measureText(ev.l).width,ly=ey-14,lx=Math.max(lw/2+50,Math.min(W-lw/2-50,ex));for(var tr=0;tr<6;tr++){var hit=0;for(var pl=0;pl<placed.length;pl++){var o=placed[pl];if(Math.abs(o.x-lx)<(o.w+lw)/2+4&&Math.abs(o.y-ly)<13){hit=1;break}}if(!hit)break;ly-=13}placed.push({x:lx,y:ly,w:lw});if(ly<44)ly=44;if(ly>H-8)ly=H-8;ly=avoid3(lx,ly,lw,cv);cx.lineWidth=3;cx.strokeStyle='rgba(0,0,0,.7)';cx.strokeText(ev.l,lx,ly);cx.fillStyle='#fff';cx.fillText(ev.l,lx,ly);cx.globalAlpha=1}
 }
 var NAMES=null;
 function names(){if(NAMES)return NAMES;NAMES=[];for(var i in CD){var n=CD[i].name;if(n&&n.length>3)NAMES.push([n,i])}NAMES.sort(function(a,b){return b[0].length-a[0].length});return NAMES}
@@ -113,6 +113,7 @@ function kind(t){t=t.toLowerCase();
   if(/revolt|protest|unrest|coup|riot/.test(t))return['#ff7ad8','Unrest'];
   return['#ffffff','News']}
 function arl3(k,iso,nm){try{if(typeof PREF22!=='undefined'&&PREF22.lang==='ar'){var K={War:'حرب',Sanction:'عقوبات',Disaster:'كارثة',Diplomacy:'دبلوماسية',Trade:'تجارة',Unrest:'اضطرابات',News:'أخبار'},a2=(typeof AR22!=='undefined')&&AR22.I3&&AR22.I3[iso],n=a2?new Intl.DisplayNames(['ar'],{type:'region'}).of(a2):nm;return (K[k]||k)+': '+(n||nm)}}catch(e){}return k+': '+nm}
+function avoid3(lx,ly,lw,c){try{var cr=c.getBoundingClientRect(),ids=['flagbtn','avatarw','nav'];for(var q=0;q<ids.length;q++){var el=document.getElementById(ids[q]);if(!el)continue;var r=el.getBoundingClientRect();if(!r.width)continue;var L=r.left-cr.left-4,R=r.right-cr.left+4,T=r.top-cr.top-4,B=r.bottom-cr.top+4;if(lx+lw/2>L&&lx-lw/2<R&&ly+4>T&&ly-12<B){ly=(q===2)?T-2:B+14}}if(ly>H-8)ly=H-8;}catch(e){}return ly}
 function addPulse(text){
   try{var seen={},N=names(),tl=text,found=0;
     for(var i=0;i<N.length&&found<2;i++){if(tl.indexOf(N[i][0])>=0&&!seen[N[i][1]]){seen[N[i][1]]=1;var m=CD[N[i][1]].m;if(!m)continue;var kk=kind(text);
