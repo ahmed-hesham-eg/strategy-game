@@ -155,7 +155,7 @@ function pre(){if(!MY||S.over||!S.day||S.pick||!CD[MY])return;ST.reg();const q=Q
      Cap: after HOLDCAP game days of waiting, the decision expires through the normal expiry path (its own expiry mail), then the chapter shows. */
   const d=ST.due();
   if(d){if(q.holdSince==null)q.holdSince=S.day;
-   if(S.day-q.holdSince>=ST.HOLDCAP){q.holdSince=null;S.scene9.d0=S.day-CFG10.expireDays;P3.st().story=q;q.holdLog=(q.holdLog||0)+1}}
+   if(S.day-q.holdSince>=ST.HOLDCAP&&S.scene9.seen){q.holdSince=null;S.scene9.d0=S.day-CFG10.expireDays;P3.st().story=q;q.holdLog=(q.holdLog||0)+1}}
   else q.holdSince=null;
   return}
  q.holdSince=null;

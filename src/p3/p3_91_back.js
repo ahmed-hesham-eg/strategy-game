@@ -6,7 +6,7 @@
  function open1(){return !!((F1&&F1.innerHTML&&F1.style.display!=='none')||(FL&&FL.innerHTML&&FL.style.display!=='none'))}
  function any(){return open2()||open1()}
  function arm(){if(armed||!any())return;try{history.pushState({win:1},'');armed=true}catch(e){}}
- function disarm(){if(!armed||any())return;armed=false;skip++;try{history.back()}catch(e){skip--}}
+ function disarm(){/* no history.back(): a queued back can land after a new pushState and navigate away. The sentinel stays; a real Back with nothing open disarms it. */}
  window.topWinClose90=function(){if(open2()){closeModal();return 'modal'}if(open1()){closeMain();return 'main'}return ''};
  const _fm=fmodal;fmodal=function(){const r=_fm.apply(this,arguments);arm();return r};
  const _fs=fshow;fshow=function(){const r=_fs.apply(this,arguments);arm();return r};
@@ -16,7 +16,7 @@
   if(skip>0){skip--;return}
   if(!armed)return;
   armed=false;
-  window.topWinClose90();
-  if(any()){arm()}
+  if(any()){window.topWinClose90();if(any())arm()}
+  /* nothing open: the back press stands, the sentinel is gone, stay disarmed */
  });
 })();
