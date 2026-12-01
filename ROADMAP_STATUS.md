@@ -13,7 +13,7 @@ Batches are capped at 5 items; a batch must pass the gate before the next batch 
 | Corr 5 Truth in UI (army gift text, relation changes) | NOT STARTED | BUGS.md #2,#3,#29,#32,#38 | batch 1 acceptance |
 | Corr 6 Performance on real phone / 4x | PARTIAL | cold load Fast 3G ~15.5s (bandwidth-bound, 2.64MB/50 requests), no-throttle 0.53s; fps 58.8-59.9 headless; settled-map fps @4x unverified | real-phone check; 0.65s target needs ~16KB first paint (inline critical menu + deferred rest + Brotli + cache-first SW) |
 | Phase 1 batch 1 (saves and language) | PASSED verifier, awaiting merge decision | phase1-batch1-saves-language dac6f90 | - |
-| Phase 1 batch 2 (decisions and input) | GATE RUN, awaiting verifier | branch phase1-batch2-decisions-input stacked on batch 1 | gate + verifier |
+| Phase 1 batch 2 (decisions and input) + storage fix | GATE RUN, awaiting verifier | branch phase1-batch2-decisions-input stacked on batch 1 | gate + verifier |
 | Phase 1 batches 3-5 | NOT STARTED | boss order | batch 2 gate |
 | Phases 2-12 (12-phase roadmap) | NOT STARTED | boss order overrides the old roadmap | Phase 1 gate |
 | Smoke test that blocks bad merges | NOT STARTED | AUDIT/smoke/smoke.py draft | design pending |
