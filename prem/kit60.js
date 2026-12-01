@@ -126,7 +126,7 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
      var v=S.rel[c.iso];if(v!==undefined&&v<=30)s.riv[c.iso]=1;var f=(S.fl||{})[c.iso]||{};if(f.alliance||v>=72)s.ally[c.iso]=1});
      var t=relTable(MY);t.rivals.forEach(function(x){s.riv[x.iso]=1});t.allies.forEach(function(x){s.ally[x.iso]=1})}catch(e){}return s}
   var st={q:'',f:''};
-  function rows(list,SS){var h='';if(!list.length)return '<p style="padding:10px;font-size:13px;margin:0">No country matches.</p>';
+  function rows(list,SS){var h='';if(!list.length)return '<p style="padding:10px;font-size:13px;margin:0">'+((window.PREF22&&PREF22.lang==='ar')?'لا توجد دولة مطابقة.':'No country matches.')+'</p>';
     list.forEach(function(c){var v=Math.round(S.rel[c.iso]||0),w=relWord(v);
       h+='<div class="row clk" onclick="closeModal();_pk(\''+c.iso+'\')"><span style="display:flex;align-items:center;gap:8px;min-width:0">'+flag(c.iso,24,16)+'<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+c.name+'</span></span><span style="display:flex;align-items:center;gap:8px;flex:none"><b style="font-size:11px;color:'+w[1]+'">'+w[0]+' '+v+'</b><span style="font-size:12px;opacity:.85">'+ic('arm',14)+' '+fmt(c.army)+'</span></span></div>'});return h}
   var _pc=pickCountry;
@@ -138,7 +138,7 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
       return l.slice(0,60)}
     var chips=[['near','Neighbours'],['riv','Rivals'],['ally','Allies']];
     function chipHtml(){return chips.map(function(c){var on=st.f===c[0];return '<span data-f60="'+c[0]+'" style="padding:3px 10px;border-radius:12px;border:1px solid #9a7a2a;font:700 12px Georgia,serif;cursor:pointer;background:'+(on?'#b8912f':'rgba(255,255,255,.55)')+';color:'+(on?'#fff8e0':'#3a2a10')+'">'+c[1]+'</span>'}).join('')}
-    var h='<div class="bn"><span>'+title+'</span></div><div id="pkbar60" style="flex:none;padding:6px 10px 2px;display:flex;flex-direction:column;gap:6px"><input id="pkq60" placeholder="Search country" autocomplete="off" style="height:32px;border-radius:7px;border:1px solid #9a7a2a;background:#fbf4dc;padding:0 10px;font:14px Georgia,serif;color:#2a1a05;outline:none"><div id="pkch60" style="display:flex;gap:6px;flex-wrap:wrap">'+chipHtml()+'</div></div><div class="sbody" id="pkl60" style="height:min(400px,calc(100vh - 230px));flex:none">'+rows(list(),SS)+'</div>';
+    var h='<div class="bn"><span>'+title+'</span></div><div id="pkbar60" style="flex:none;padding:6px 10px 2px;display:flex;flex-direction:column;gap:6px"><input id="pkq60" placeholder="'+((window.PREF22&&PREF22.lang==='ar')?'ابحث عن دولة':'Search country')+'" autocomplete="off" style="height:32px;border-radius:7px;border:1px solid #9a7a2a;background:#fbf4dc;padding:0 10px;font:14px Georgia,serif;color:#2a1a05;outline:none"><div id="pkch60" style="display:flex;gap:6px;flex-wrap:wrap">'+chipHtml()+'</div></div><div class="sbody" id="pkl60" style="height:min(400px,calc(100vh - 230px));flex:none">'+rows(list(),SS)+'</div>';
     fmodal(mdl(h,'min(440px,calc(100% - 16px))'));
     var q=document.getElementById('pkq60'),ch=document.getElementById('pkch60'),lb=document.getElementById('pkl60');
     function redraw(){lb.innerHTML=rows(list(),SS);ch.innerHTML=chipHtml();lb.scrollTop=0}
