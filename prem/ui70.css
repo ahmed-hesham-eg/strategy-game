@@ -30,3 +30,5 @@
 .dlg.sheet>.bn .d3btn{right:52px!important}
 /* close button pinned: same place, never scrolls away */
 .dlg.sheet>.xb{position:sticky!important;top:6px!important;right:auto!important;order:-1;flex:0 0 44px!important;width:44px;height:44px;margin:0 6px -44px auto!important;z-index:6}
+/* compact header v2: only title bar + close stay pinned (44px); stats, actions and tabs scroll away so content gets the height */
+.dlg.sheet>.pg50{position:static!important;margin:0!important;padding:0 0 2px;box-shadow:none;background:none}
