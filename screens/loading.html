@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="icon" href="../icon-192.png"><link rel="stylesheet" href="kit.css">
+<title>High Office - Loading</title>
+<style>
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s}.slide.on{opacity:1}
+.slide .bg{animation:none;transition:transform 14s linear;transform:scale(1.02)}.slide.on .bg{transform:scale(1.1)}
+.ld{position:absolute;left:5%;right:5%;bottom:1rem;padding:.7rem .9rem .8rem;z-index:3}
+.ld .row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.ld h2{margin:0;font-size:1.1rem}
+.ld .st{font-size:.95rem;font-style:italic}
+.trk{height:.7rem;border-radius:1rem;background:rgba(40,25,8,.4);border:1px solid #6b4a14;margin:.45rem 0;overflow:hidden;box-shadow:inset 0 .1rem .25rem rgba(0,0,0,.45)}
+.trk i{display:block;height:100%;width:0;background:linear-gradient(180deg,#f6e3a4,#d9b25f 50%,#a77c2c);box-shadow:0 0 .6rem rgba(255,210,110,.6);transition:width .25s}
+.tip{font-size:.85rem;color:var(--ink2);min-height:1.2em}
+.go{position:absolute;right:5%;bottom:calc(1rem + 5.6rem);z-index:4;display:none}
+.go.on{display:flex;animation:fin .6s both}
+.who{position:absolute;left:5%;top:.9rem;z-index:3;display:flex;align-items:center;gap:.6rem;padding:.4rem .8rem}
+.who b{font-size:1.1rem}
+</style></head><body>
+<div class="stage">
+ <div id="slides"></div><div class="vig"></div><div class="grain"></div>
+ <div class="who dark" id="who"></div>
+ <button class="btn go" id="go">Begin</button>
+ <section class="ld parch"><div class="row"><h2 class="emb-ink" id="ttl">Preparing the world</h2><span class="st" id="st"></span></div>
+  <div class="trk" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="pb"><i id="bar"></i></div>
+  <div class="tip" id="tip"></div></section>
+</div>
+<script src="mock.js"></script>
+<script>
+/* Progress is MOCK (timer). Real wiring: call HO_LOADING.set(percent,label) from the game's load steps,
+   then HO_LOADING.done(callback). Percent must be real work done, not a timer. */
+var c=HO_MOCK.byId(new URLSearchParams(location.search).get('c')||'BRA');
+document.getElementById('who').innerHTML=HO_SEAL(c,36)+'<span><div style="font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#d9c08a">Taking office</div><b class="emb">'+c.name+'</b></span>';
+var IM=["load1","load2","load3"],box=document.getElementById('slides');
+IM.forEach(function(n){var d=document.createElement('div');d.className='slide';d.innerHTML='<div class="bg" style="background-image:url(../assets/prem/'+n+'.webp)"></div>';box.appendChild(d)});
+var TIPS=["Tap any number to see why it moved.","Ships take days. Plan food before it runs out.","Allies help, but they ask for favours.","A treaty can be broken. Trust cannot be bought back fast.","Power cuts hit factories first, then mood."];
+var STEPS=[[0,"Drawing the map"],[22,"Counting the people"],[45,"Stocking the ports"],[68,"Opening the cabinet room"],[90,"Printing the first paper"]];
+var si=0,ti=Math.floor(Math.random()*TIPS.length),p=0,fin=false;
+function slide(i){[].forEach.call(box.children,function(s,k){s.classList.toggle('on',k===i)})}
+function tip(){document.getElementById('tip').textContent='Tip: '+TIPS[ti%TIPS.length];ti++}
+window.HO_LOADING={set:function(pc,label){p=Math.max(p,Math.min(100,pc));document.getElementById('bar').style.width=p+'%';document.getElementById('pb').setAttribute('aria-valuenow',Math.round(p));if(label)document.getElementById('st').textContent=label;
+  if(p>=100&&!fin){fin=true;document.getElementById('ttl').textContent='Ready';document.getElementById('st').textContent=c.name+' is waiting';document.getElementById('go').classList.add('on')}},
+ done:function(cb){HO_LOADING._cb=cb}};
+document.getElementById('go').onclick=function(){if(HO_LOADING._cb)HO_LOADING._cb();else location.href='paper.html?v=deals&back=menu.html'};
+HO_BACK(function(){location.href='select.html?c='+c.id});
+if(/dev=1/.test(location.search))document.body.classList.add('dev');
+var q=new URLSearchParams(location.search),hold=q.get('p');
+slide(0);tip();setInterval(function(){slide(++si%IM.length)},6000);setInterval(tip,5000);
+if(hold!==null){var v=+hold;STEPS.forEach(function(s){if(v>=s[0])document.getElementById('st').textContent=s[1]});HO_LOADING.set(v)}
+else{var t0=performance.now();(function f(t){var v=Math.min(100,(t-t0)/9000*100);STEPS.forEach(function(s){if(v>=s[0])document.getElementById('st').textContent=s[1]});HO_LOADING.set(v);if(v<100)requestAnimationFrame(f)})(t0)} /* mock timer */
+</script></body></html>
