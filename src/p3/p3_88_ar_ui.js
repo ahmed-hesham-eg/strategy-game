@@ -10,6 +10,7 @@ const X={
  'Slow drift toward the natural level':'\u0627\u0646\u062c\u0631\u0627\u0641 \u0628\u0637\u064a\u0621 \u0646\u062d\u0648 \u0627\u0644\u0645\u0633\u062a\u0648\u0649 \u0627\u0644\u0637\u0628\u064a\u0639\u064a',
  'Relations with you:':'\u0627\u0644\u0639\u0644\u0627\u0642\u0627\u062a \u0645\u0639\u0643:',
  'Hostility':'\u0639\u062f\u0627\u0621','Tension':'\u062a\u0648\u062a\u0631','Neutral':'\u062d\u064a\u0627\u062f','Friendship':'\u0635\u062f\u0627\u0642\u0629','Alliance':'\u062a\u062d\u0627\u0644\u0641',
+ 'Defensive Alliance':'\u062a\u062d\u0627\u0644\u0641 \u062f\u0641\u0627\u0639\u064a','Leave Alliance':'\u0627\u0644\u0627\u0646\u0633\u062d\u0627\u0628 \u0645\u0646 \u0627\u0644\u062a\u062d\u0627\u0644\u0641',
  /* stance (stance17) */
  'Hawkish':'\u0645\u062a\u0634\u062f\u062f\u0629','Friendly partner':'\u0634\u0631\u064a\u0643 \u0648\u062f\u0651\u064a','Hostile':'\u0645\u0639\u0627\u062f\u064a\u0629','Pragmatic power':'\u0642\u0648\u0629 \u0639\u0645\u0644\u064a\u0629','Cautious':'\u062d\u0630\u0631\u0629',
  'Strong army and cool relations. It may test you.':'\u062c\u064a\u0634 \u0642\u0648\u064a \u0648\u0639\u0644\u0627\u0642\u0627\u062a \u0641\u0627\u062a\u0631\u0629. \u0642\u062f \u062a\u062e\u062a\u0628\u0631\u0643.',
@@ -78,7 +79,7 @@ function fix(t){
  {const lg=logFix(s.length?t.trim():'');if(lg!==null)return t.replace(s,lg)}
  /* phrases inside a longer text node (the country card: "Aggressive (Pressures and expands)", "Goal: ...") */
  let o=t,ch=false;
- Object.keys(X).filter(function(k){return (k.length>=7||/^(Trader|Cautious|Aggressive|Opportunist|Isolationist)$/.test(k))&&k!=='Relations with you:'&&k!=='Slow drift toward the natural level'}).sort(function(a,b){return b.length-a.length}).concat(SUB.map(function(x){return x[0]})).forEach(function(k){if(o.indexOf(k)>=0&&!/^(Why|Neutral|Tension|Hostile|Cautious)$/.test(k)){const v=X.hasOwnProperty(k)?X[k]:SUB.find(function(x){return x[0]===k})[1];o=o.split(k).join(v);ch=true}});
+ Object.keys(X).filter(function(k){return (k.length>=7||/^(Trader|Cautious|Aggressive|Opportunist|Isolationist)$/.test(k))&&k!=='Relations with you:'&&k!=='Slow drift toward the natural level'}).sort(function(a,b){return b.length-a.length}).concat(SUB.map(function(x){return x[0]})).forEach(function(k){if(o.indexOf(k)>=0&&!/^(Why|Neutral|Tension|Hostile|Cautious|Alliance|Friendship|Hostility)$/.test(k)){const v=X.hasOwnProperty(k)?X[k]:SUB.find(function(x){return x[0]===k})[1];o=o.split(k).join(v);ch=true}});
  return ch?o:t}
 P3.arUiFix=fix;
 function pass(root){if(!ar()||!root)return;try{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const a=[];let n;while(n=w.nextNode())a.push(n);
@@ -104,6 +105,7 @@ if(/^#p3t88/.test(location.hash)){setTimeout(async function(){const out={err:[]}
    const full=a.join(' ');const lat=full.replace(/[\u0600-\u06FF]+/g,' ').replace(/\b[A-Z][A-Z0-9]{1,}\b/g,'').match(/[A-Za-z]{3,}/g)||[];(surf[tag]=surf[tag]||[]).push.apply(surf[tag],lat.map(function(w){const k=full.indexOf(w);return w+'@'+full.slice(Math.max(0,k-25),k+25).replace(/\s+/g,' ')}))};
   const isos=Object.keys(CD).filter(function(i){return i!==MY&&CD[i].m}).slice(0,40);
   for(const i of isos){openSheet(i,3);await sl(30);const d=[].slice.call(document.querySelectorAll('.dlg')).pop();if(d)rd('sheet',d);closeModal()}
+  for(const i of isos.slice(0,12)){openSheet(i,0);await sl(30);const d=[].slice.call(document.querySelectorAll('.dlg')).pop();if(d)rd('diplo',d);closeModal()}
   S.mm10='rel';for(const i of isos.slice(0,12)){try{modeCard11(i);await sl(30);const d=[].slice.call(document.querySelectorAll('.dlg,#mc11,.mcard')).pop();if(d)rd('relcard',d)}catch(e){}}
   {const t=isos[1],N=CD[t].name,L=['Allied with '+N+' for protection.','Allied with '+N+' for protection against '+N+'.','Began a troop buildup near '+N+'.','Began a troop buildup near you.','Gained a protection guarantee from '+N+'.','Raised defense spending because of tension with you.','Raised defense spending because of tension with '+N+'.','Signed a non-aggression pact with '+N+'.','Signed a trade deal with '+N+' for iron (a shortage).','Signed a research contract with '+N+'.','Invested its surplus in growth.','Started a secret nuclear program.'];
    L.forEach(function(x){plog44(t,x)});S.mm10='rel';modeCard11(t);await sl(120);const d=document.querySelector('.itext');if(d)rd('plog44',d);out.plogLines=L.length}
