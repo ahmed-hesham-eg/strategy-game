@@ -108,4 +108,36 @@ if(/^#p3t72/.test(location.hash)){setTimeout(function(){const out={err:[]};
   if(!out.cause)out.err.push('no cause line in the card');
  }catch(e){out.err.push('x '+e.message)}
  P3.report('P3T72',out)},4200)}
+
+if(/^#p3t73/.test(location.hash)){setTimeout(function(){const out={err:[]};
+ window.addEventListener('error',function(e){out.err.push(String(e.message))});
+ try{
+  P3.testGame('EGY');P3.st().tut={i:0,done:1};closeModal();S.hoff=1;S.speed=0;ST.reg();
+  const AR=/[\u0600-\u06FF]/,LAT=/[A-Za-z]{4,}/;
+  PREF22.lang='ar';lang22();
+  /* 1. every beat's title, text and options are Arabic after the switch */
+  const bad=[];
+  ST.beats.forEach(function(b){const e=EVENTS.find(function(x){return x.id===b.id});if(!e){bad.push('noevent '+b.id);return}
+   const strip=function(t){return String(t||'').replace(/\{[a-z]+\}/g,'')};
+   if(!AR.test(e.title)||LAT.test(strip(e.title)))bad.push('title '+b.id+': '+e.title);
+   if(!AR.test(e.text)||LAT.test(strip(e.text)))bad.push('text '+b.id);
+   (e.opts||[]).forEach(function(o,i){if(!AR.test(o.t)||LAT.test(strip(o.t)))bad.push('opt '+b.id+'#'+i+': '+o.t);if(o.log&&(!AR.test(o.log)||LAT.test(strip(o.log))))bad.push('log '+b.id+'#'+i)});
+   Object.keys(b.adv||{}).forEach(function(k){const v=e.adv&&e.adv[k];if(v&&(!AR.test(v)||LAT.test(strip(v))))bad.push('adv '+b.id+'.'+k)})});
+  out.beats=ST.beats.length;out.bad=bad.slice(0,12);out.nbad=bad.length;if(bad.length)out.err.push('english left in '+bad.length+' fields');
+  /* 2. the open card is Arabic with a live cause and swaps back on toggle */
+  let n=0;while(S.day<30&&!S.over&&n++<90){tickDay();if(S.scene9&&ST.byId(S.scene9.id))break}
+  openScene9();
+  const d=function(){return [].slice.call(document.querySelectorAll('.dlg')).pop()};
+  const t1=d()?d().innerText:'';out.arCard=AR.test(t1)&&/\d/.test(t1);if(!out.arCard)out.err.push('card not arabic');
+  out.t1=t1.slice(300,1100);out.leak=(t1.match(/[A-Za-z]{5,}/g)||[]).slice(0,6);if(out.leak.length)out.err.push('latin words on arabic card: '+out.leak.join(','));
+  PREF22.lang='en';lang22();
+  const t2=d()?d().innerText:'';out.enCard=/Why now/.test(t2)&&!AR.test(t2.replace(/[\u2066\u2069]/g,''));if(!out.enCard)out.err.push('card did not swap to English');
+  PREF22.lang='ar';lang22();
+  const t3=d()?d().innerText:'';if(!AR.test(t3))out.err.push('card did not swap back to arabic');
+  /* 3. the story screen in arabic */
+  try{ST.open()}catch(e){out.err.push('open '+e.message)}
+  const t4=d()?d().innerText:'';out.screenAr=AR.test(t4)&&!/What the story reads/.test(t4);if(!out.screenAr)out.err.push('story screen not arabic');
+  out.screenLeak=(t4.match(/[A-Za-z]{5,}/g)||[]).slice(0,6);
+ }catch(e){out.err.push('x '+e.message)}
+ P3.report('P3T73',out)},4200)}
 })();
