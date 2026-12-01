@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="icon" href="../icon-192.png"><link rel="stylesheet" href="kit.css">
+<title>High Office - Intro</title>
+<style>
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.slide.on{opacity:1}
+.slide .bg{animation:none;inset:-4%;transform:scale(1.02);transition:transform 9s linear}
+.slide.on .bg{transform:scale(1.1) translate(-1%,-.6%)}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:2.2rem 8% 3.6rem;background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,0));text-align:center}
+.cap h2{margin:0 0 .35rem;font-size:1.7rem}
+.cap p{margin:0 auto;max-width:30rem;font-size:1.1rem;line-height:1.35;color:#f1e3c2;text-shadow:0 .1rem .4rem #000;font-style:italic}
+.cap h2,.cap p{opacity:0;translate:0 .5rem;transition:opacity 1s .5s,translate 1s .5s}
+.slide.on .cap h2,.slide.on .cap p{opacity:1;translate:0 0}
+.top{position:absolute;top:.5rem;right:.6rem;left:.6rem;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.dots{display:flex;gap:.5rem}
+.dots i{width:2rem;height:.25rem;background:rgba(255,255,255,.25);border-radius:2px;overflow:hidden;display:block}
+.dots i b{display:block;height:100%;width:0;background:var(--gold)}
+.dots i.done b{width:100%}
+.next{position:absolute;right:.8rem;bottom:.7rem;z-index:5}
+.tapzone{position:absolute;inset:0;z-index:2;background:none;border:0;cursor:pointer}
+</style></head><body>
+<div class="stage" id="st">
+ <div id="slides"></div>
+ <div class="vig"></div><div class="grain"></div>
+ <div class="tapzone" id="tap" aria-hidden="true"></div>
+ <div class="top"><div class="dots" id="dots"></div><button class="btn sec" id="skip">Skip</button></div>
+ <button class="btn next" id="nx">Next</button>
+</div>
+<script src="mock.js"></script>
+<script>
+/* Short intro. Copy is fixed text, no game numbers. Ends at select.html (country selection). */
+var S=[["assets/prem/intro1.webp","The world is tense","Old deals are breaking. Every country wants more."],
+["assets/prem/intro2.webp","The table is set","Food. Oil. Power. Each one has a price."],
+["assets/prem/intro3.webp","The work is slow","Ships take days. Mail takes days. Trust takes years."],
+["assets/prem/intro4.webp","Your turn","Pick a country. Make it last."]];
+var DUR=7000,i=0,t0=0,raf,box=document.getElementById('slides'),dots=document.getElementById('dots');
+S.forEach(function(s,k){var d=document.createElement('div');d.className='slide';d.innerHTML='<div class="bg" style="background-image:url(../'+s[0]+')"></div><div class="cap"><h2 class="emb">'+s[1]+'</h2><p>'+s[2]+'</p></div>';box.appendChild(d);dots.insertAdjacentHTML('beforeend','<i><b></b></i>')});
+var sl=box.children,db=dots.children,nx=document.getElementById('nx');
+function go(n){if(n>=S.length){location.href='select.html';return}if(n<0)n=0;i=n;for(var k=0;k<sl.length;k++){sl[k].classList.toggle('on',k===n);db[k].classList.toggle('done',k<n);db[k].firstChild.style.width=k<n?'100%':'0'}nx.textContent=n===S.length-1?'Choose a country':'Next';t0=performance.now()}
+function tick(t){var p=Math.min(1,(t-t0)/DUR);db[i].firstChild.style.width=(p*100)+'%';if(p>=1&&!window.__hold)go(i+1);raf=requestAnimationFrame(tick)}
+document.getElementById('tap').onclick=nx.onclick=function(){go(i+1)};
+document.getElementById('skip').onclick=function(){location.href='select.html'};
+HO_BACK(function(){if(i>0)go(i-1);else location.href='menu.html'});
+if(/dev=1/.test(location.search))document.body.classList.add('dev');
+var m=/slide=(\d)/.exec(location.search);if(m)window.__hold=true;
+go(m?+m[1]:0);raf=requestAnimationFrame(tick);
+</script></body></html>
