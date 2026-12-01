@@ -112,7 +112,31 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
    if(best){best.scrollTop+=ev.deltaY;ev.preventDefault()}},{passive:false,capture:true})}catch(e){}})();
 /* fix12: "Choose a country" list with search, Neighbours / Rivals / Allies chips and relations */
 (function(){try{
-  var NEAR_D=900,SEA_D=250;
+  var NEAR_D=900,SEA_V=55;
+  var P2C60={},CV60={},SV60={};
+  function path2(iso){if(!(iso in P2C60)){try{var mm=MAP.find(function(x){return x.id===iso});P2C60[iso]=mm&&mm.d?new Path2D(mm.d):null}catch(e){P2C60[iso]=null}}return P2C60[iso]}
+  function cverts(iso){if(!CV60[iso]){var mm=MAP.find(function(x){return x.id===iso});var v=mm&&mm.d?verts(mm.d):[];var st=Math.max(1,Math.floor(v.length/140)),o=[];for(var i=0;i<v.length;i+=st)o.push(v[i]);CV60[iso]=o}return CV60[iso]}
+  /* land border: polygons actually meet (closest vertices ~touch, or one reaches inside the other) */
+  function touchOK(a,b){try{var A=cverts(a),Bv=cverts(b),m=1e18;
+    for(var i=0;i<A.length;i++)for(var j=0;j<Bv.length;j++){var dx=A[i][0]-Bv[j][0],dy=A[i][1]-Bv[j][1],q=dx*dx+dy*dy;if(q<m)m=q}
+    if(m<=6.25)return true;
+    var cv=window.__pkcv||(window.__pkcv=document.createElement('canvas').getContext('2d'));var P=path2(b);
+    if(P)for(var i2=0;i2<A.length;i2++)if(cv.isPointInPath(P,A[i2][0],A[i2][1],'evenodd'))return true;
+    P=path2(a);
+    if(P)for(var j2=0;j2<Bv.length;j2++)if(cv.isPointInPath(P,Bv[j2][0],Bv[j2][1],'evenodd'))return true;
+   }catch(e){}return false}
+  /* sea neighbour: closest polygon vertices within SEA_V and the strait between them crosses no third country */
+  function seaOK(iso){var key=MY+'_'+iso;if(key in SV60)return SV60[key];var r=0;try{
+    var A=cverts(MY),Bv=cverts(iso),bi=-1,bj=-1,bd2=1e18;
+    for(var i=0;i<A.length;i++)for(var j=0;j<Bv.length;j++){var dx=A[i][0]-Bv[j][0],dy=A[i][1]-Bv[j][1],q=dx*dx+dy*dy;if(q<bd2){bd2=q;bi=i;bj=j}}
+    if(bi>=0){var d=Math.sqrt(bd2);
+      if(d<=SEA_V){var x0=A[bi][0],y0=A[bi][1],x1=Bv[bj][0],y1=Bv[bj][1];
+        var cv=window.__pkcv||(window.__pkcv=document.createElement('canvas').getContext('2d'));var blocked=false;
+        for(var t=1;t<12&&!blocked;t++){var x=x0+(x1-x0)*t/12,y=y0+(y1-y0)*t/12;
+          for(var k=0;k<MAP.length;k++){var id2=MAP[k].id;if(id2===MY||id2===iso||!CD[id2])continue;var mc=CD[id2].m;if(!mc)continue;
+            if(Math.abs(mc.cx-x)>220||Math.abs(mc.cy-y)>220)continue;var P=path2(id2);if(P&&cv.isPointInPath(P,x,y,'evenodd')){blocked=true;break}}}
+        if(!blocked)r=d}}
+   }catch(e){}SV60[key]=r;return r}
   function relWord(v){return v>=75?['Allied','#17701f']:v>=60?['Friendly','#3a7a1f']:v>=42?['Neutral','#7a5a00']:v>=25?['Tense','#a8541a']:['Hostile','#8a0c0c']}
   var BD60={};
   function verts(d){var out=[],x=0,y=0,t=d.match(/[MmLlHhVvZz]|-?\d+(?:\.\d+)?/g)||[],i=0,c='M';while(i<t.length){var k=t[i];if(/[A-Za-z]/.test(k)){c=k;i++;if(c==='z'||c==='Z')continue}
@@ -121,8 +145,9 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
   function borders(iso){if(BD60[iso])return BD60[iso];try{var G=7,grid={};MAP.forEach(function(m){if(!m.d||!CD[m.id])return;verts(m.d).forEach(function(p){var k=Math.round(p[0]/G)+'_'+Math.round(p[1]/G);(grid[k]=grid[k]||{})[m.id]=1})});
       var mine=MAP.find(function(m){return m.id===iso});if(!mine)return null;var res={},seen={};
       verts(mine.d).forEach(function(p){var cx=Math.round(p[0]/G),cy=Math.round(p[1]/G);for(var a=-1;a<=1;a++)for(var b=-1;b<=1;b++){var g=grid[(cx+a)+'_'+(cy+b)];if(g)for(var o in g)if(o!==iso&&!seen[o]){seen[o]=1;var c=CD[o],mm=CD[iso].m;res[o]=Math.hypot(c.m.cx-mm.cx,c.m.cy-mm.cy)}}});
+      Object.keys(res).forEach(function(o){if(!touchOK(iso,o))delete res[o]});
       if(!Object.keys(res).length)return null;BD60[iso]=res;return res}catch(e){return null}}
-  function sets(){var s={near:{},riv:{},ally:{}};try{var L=Object.values(CD),m=CD[MY].m,bd=borders(MY);L.forEach(function(c){if(c.iso===MY||!c.m)return;var d=Math.hypot(c.m.cx-m.cx,c.m.cy-m.cy);if(bd&&bd[c.iso]!==undefined)s.near[c.iso]=bd[c.iso];else if(d<(bd?SEA_D:NEAR_D))s.near[c.iso]=d;
+  function sets(){var s={near:{},riv:{},ally:{}};try{var L=Object.values(CD),m=CD[MY].m,bd=borders(MY);L.forEach(function(c){if(c.iso===MY||!c.m)return;var d=Math.hypot(c.m.cx-m.cx,c.m.cy-m.cy);if(bd&&bd[c.iso]!==undefined)s.near[c.iso]=bd[c.iso];else if(d<NEAR_D){if(!bd){s.near[c.iso]=d}else{var sd=seaOK(c.iso);if(sd)s.near[c.iso]=sd}}
      var v=S.rel[c.iso];if(v!==undefined&&v<=30)s.riv[c.iso]=1;var f=(S.fl||{})[c.iso]||{};if(f.alliance||v>=72)s.ally[c.iso]=1});
      var t=relTable(MY);t.rivals.forEach(function(x){s.riv[x.iso]=1});t.allies.forEach(function(x){s.ally[x.iso]=1})}catch(e){}return s}
   var st={q:'',f:''};

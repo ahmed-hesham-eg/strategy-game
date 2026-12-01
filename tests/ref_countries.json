@@ -69,7 +69,7 @@
  },
  "AZE": {
   "cap": "Baku",
-  "flag": "@h:L,R,G;c:W@45,30,7"
+  "flag": "@h:L,R,G;m:W,R@43,30,7,2.5;S:W@48,30,3"
  },
  "BDI": {
   "cap": "Gitega (de jure)",
@@ -193,7 +193,7 @@
  },
  "COM": {
   "cap": "Moroni",
-  "flag": "@h:Y,W,R,B;t:D;c:W@10,30,5"
+  "flag": "@h:Y,W,R,B;t:D;m:W,D@9,30,5,2;S:W@12,30,2"
  },
  "CPV": {
   "cap": "Praia",
@@ -221,7 +221,7 @@
  },
  "CYN": {
   "cap": "North Nicosia",
-  "flag": "@f:W;k:R@0,8,90,7;k:R@0,45,90,7;c:R@40,30,10;S:R@54,30,5"
+  "flag": "@f:W;k:R@0,8,90,7;k:R@0,45,90,7;m:R,W@38,30,9,3;S:R@50,30,4"
  },
  "CYP": {
   "cap": "Nicosia",
@@ -253,7 +253,7 @@
  },
  "DZA": {
   "cap": "Algiers",
-  "flag": "@v:G,W;c:R@45,30,10"
+  "flag": "@v:G,W;m:R,W@43,30,10,3;S:R@49,30,4"
  },
  "ECU": {
   "cap": "Quito",
@@ -269,7 +269,7 @@
  },
  "ESH": {
   "cap": "Laayoune",
-  "flag": "@h:K,W,D;t:R;c:R@50,30,6"
+  "flag": "@h:K,W,D;t:R;m:R,W@48,30,6,2.5;S:R@53,30,2.5"
  },
  "ESP": {
   "cap": "Madrid",
@@ -396,7 +396,7 @@
   "flag": "@h:R,W,G"
  },
  "IDN": {
-  "cap": "Jakarta (de facto)",
+  "cap": "Jakarta",
   "flag": "@h:R,W"
  },
  "IMN": {
@@ -505,7 +505,7 @@
  },
  "LBY": {
   "cap": "Tripoli",
-  "flag": "@h:R,K2,D;c:W@45,30,8"
+  "flag": "@h:R,K2,D;m:W,K@43,30,7,3;S:W@48,30,3"
  },
  "LCA": {
   "cap": "Castries",
@@ -561,7 +561,7 @@
  },
  "MDV": {
   "cap": "Malé",
-  "flag": "@f:R;k:D@15,10,60,40;c:W@50,30,9"
+  "flag": "@f:R;k:D@15,10,60,40;m:W,D@48,30,9,3"
  },
  "MEX": {
   "cap": "Mexico City",
@@ -605,7 +605,7 @@
  },
  "MRT": {
   "cap": "Nouakchott",
-  "flag": "@f:D;k:R@0,0,90,6;k:R@0,54,90,6;c:Y@45,30,12"
+  "flag": "@f:D;k:R@0,0,90,6;k:R@0,54,90,6;m:Y,D@43,30,12,4;S:Y@50,24,4"
  },
  "MSR": {
   "cap": "Brades (de facto)",
@@ -661,7 +661,7 @@
  },
  "NPL": {
   "cap": "Kathmandu",
-  "flag": "@f:N;t:R@70"
+  "flag": "@f:N;p:R@4,20,36;p:R@28,28,48;S:W@12,14,5;S:W@16,40,6"
  },
  "NRU": {
   "cap": "Yaren",
@@ -677,7 +677,7 @@
  },
  "PAK": {
   "cap": "Islamabad",
-  "flag": "@f:D;k:W@0,0,22,60;c:W@58,30,10"
+  "flag": "@f:D;k:W@0,0,22,60;m:W,D@56,30,10,3.5;S:W@62,26,4"
  },
  "PAN": {
   "cap": "Panama City",
@@ -761,7 +761,7 @@
  },
  "SGP": {
   "cap": "Singapore",
-  "flag": "@h:R,W;c:W@22,15,8;S:W@30,12,3"
+  "flag": "@h:R,W;m:W,R@20,15,8,3;S:W@28,12,3"
  },
  "SGS": {
   "cap": "King Edward Point",
@@ -837,7 +837,7 @@
  },
  "SYR": {
   "cap": "Damascus",
-  "flag": "@h:R,W,K;S:D@30,30,5;S:D@60,30,5"
+  "flag": "@h:D,W,K;S:R@30,30,5;S:R@45,30,5;S:R@60,30,5"
  },
  "TCA": {
   "cap": "Cockburn Town",
@@ -877,7 +877,7 @@
  },
  "TUN": {
   "cap": "Tunis",
-  "flag": "@f:R;c:W@45,30,15;c:R@45,30,9"
+  "flag": "@f:R;c:W@45,30,15;m:R,W@43,30,8,2.5;S:R@47,30,3.5"
  },
  "TUR": {
   "cap": "Ankara",
@@ -909,7 +909,7 @@
  },
  "UZB": {
   "cap": "Tashkent",
-  "flag": "@h:L,W,D"
+  "flag": "@h:L,W,D;m:W,L@14,12,6,2"
  },
  "VCT": {
   "cap": "Kingstown",
@@ -948,7 +948,7 @@
   "flag": "@h:R,W,K"
  },
  "ZAF": {
-  "cap": "Bloemfontein (judicial)",
+  "cap": "Pretoria",
   "flag": "@h:R,B;t:Y@40;t:K@30"
  },
  "ZMB": {
