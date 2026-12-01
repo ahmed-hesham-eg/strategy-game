@@ -916,7 +916,7 @@ var RULES=[
  [/^[A-Z][A-Za-z'\u2019.-]+ [A-Z][A-Za-z'\u2019.-]+(?: [A-Z][A-Za-z'\u2019.-]+)?$/,function(m){return l4name(m[0])}],
  [/^"(.+)"$/,function(m){var q=tu(m[1]);return q?'«'+q+'»':null}],
  [/^\s*· (.+)$/,function(m){var q=tu(m[1]);return q?'· '+q:null}],
- [/^(Strongman President|Supreme Leader|General Secretary|President|Prime Minister|Chancellor|Premier|Sovereign|King|Emir|Leader) (.+)$/,function(m){var q=tu(m[1]);return q?q+' '+(l4name(m[2])||m[2]):null}],
+ [/^(Strongman President|Supreme Leader|General Secretary|President|Prime Minister|Chancellor|Premier|Sovereign|King|Emir|Sultan|Leader) (.+)$/,function(m){var q=tu(m[1]);return q?q+' '+(l4name(m[2])||m[2]):null}],
  [/^Welcome, (.+)$/,function(m){return 'أهلاً، '+(m[1]==='Commander'?'أيها القائد':m[1])}],
 [/^(أهلاً|مرحباً)[,،] Commander$/,function(m){return m[1]+'، أيها القائد'}],
  [/^\(([^()]+)\)\. (.+)$/,function(m){var a=tu(m[1]),b=tu(m[2]);return a&&b?'('+a+'). '+b:null}],
