@@ -478,6 +478,8 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -2430,10 +2432,12 @@ function svContinue(){const d=SV.pending;if(!d)return;
   try{svRestore(d)}catch(e){SV.err='restore: '+e.message;toast('The saved game could not be opened. Starting fresh.');return startGame()}
   const s=$('#start');s.classList.add('gone');setTimeout(()=>{s.style.display='none'},400);toast('Game loaded. Press play to continue.')}
 async function svInit(){if(ISTEST&&!/svt/.test(location.hash))return;
+  try{pruneAutos50()}catch(e){}
   const d=await svLoad();if(!d)return;SV.pending=d;const s=$('#start');if(!s)return;
   const stc=s.querySelector('.stc'),go=$('#stbtn');if(!stc||!go||$('#stcont'))return;
   const b=document.createElement('div');b.className='btn green stgo';b.id='stcont';
-  b.innerHTML='Continue<br><span style="font-size:12px;font-weight:600">'+CD[d.my].name+', day '+d.S.day+(d.__slot50?' ('+d.__slot50+')':'')+'</span>';b.addEventListener('click',svContinue);
+  let cdt='';try{cdt=dd10(d.S.day)}catch(e){}
+  b.innerHTML='Continue<br><span style="font-size:12px;font-weight:600">'+CD[d.my].name+(cdt?', '+cdt:'')+' (day '+d.S.day+')'+(d.__slot50?' - '+d.__slot50:'')+'</span>';b.addEventListener('click',svContinue);
   go.parentNode.insertBefore(b,go);go.textContent='New Game'}
 const _ng8=newGame;newGame=function(){if(S&&!S.pick&&S.missions&&S.day>0){infoModal('Start a new game?','<p class="pt">Your saved game stays until the new game starts. Then it is replaced. Start over?</p>','man',['Yes, new game','enterPick()'])}else _ng8()};
 if(!ISTEST||/svt/.test(location.hash)){setInterval(()=>{},15000);
@@ -5652,6 +5656,31 @@ function akeys50(iso){return ['ws_save_a_'+iso,'ws_meta_a_'+iso]}
     if(lm&&CD[lm.my]){if(!ls50('ws_save_a_'+lm.my)){ls50('ws_save_a_'+lm.my,la);ls50('ws_meta_a_'+lm.my,ls50('ws_meta')||'{}')}ls50('ws_save',null);ls50('ws_meta',null)}}
 }catch(e){}})();
 function keys50(slot){if(slot==='auto')return (typeof MY!=='undefined'&&CD[MY])?akeys50(MY):null;const n=+slot;return (n>=1&&n<=3)?mkeys50(n):null}
+/* batch1: one-way Arabic -> English save migration. prem/mig59.js (the map) loads only when a save actually contains Arabic. No lookbehind, no named groups (Safari). */
+const AR59=/[\u0600-\u06FF]/;
+let _mig59p=null;
+function ensureMig59(){if(window.MIG59)return Promise.resolve(true);if(_mig59p)return _mig59p;
+  _mig59p=new Promise(res=>{try{const sc=document.createElement('script');sc.src='prem/mig59.js';sc.onload=()=>res(true);sc.onerror=()=>{window.ERRMIG59='mig59 load failed';res(false)};document.head.appendChild(sc)}catch(e){res(false)}});return _mig59p}
+const MIGX59={'\u0642\u0627\u0626\u062f':'Commander','\u0627\u0644\u0642\u0627\u0626\u062f':'Commander'};
+const _migRe59=[];
+function migStr59(s){
+  const M=window.MIG59;if(!M)return s;
+  if(M.exact[s])return M.exact[s];
+  s=s.replace(/[\u200E\u200F\u2066-\u2069\u202A-\u202E]/g,'').replace(/[\u0660-\u0669]/g,c=>String(c.charCodeAt(0)-1632));
+  if(MIGX59[s])return MIGX59[s];
+  if(M.exact[s])return M.exact[s];
+  if(!AR59.test(s))return s;
+  const T=M.tpl;
+  for(let i=0;i<T.length;i++){const e=T[i];let re=_migRe59[i];if(re===undefined){try{re=new RegExp('^(?:'+e[0]+')$')}catch(er){re=null}_migRe59[i]=re}
+    if(!re)continue;const m=s.match(re);if(!m)continue;let out=e[1];for(let k=0;k<e[2].length;k++){let tok=m[k+1]||'';if(AR59.test(tok))tok=migStr59(tok);out=out.split('{'+e[2][k]+'}').join(tok)}return out}
+  return s}
+function migWalk59(o,dep){
+  if(o===null||o===undefined)return o;
+  if(typeof o==='string')return migStr59(o);
+  if(typeof o!=='object'||dep>24)return o;
+  if(Array.isArray(o)){for(let i=0;i<o.length;i++)o[i]=migWalk59(o[i],dep+1);return o}
+  for(const k in o){const v=o[k];if(typeof v==='string')o[k]=migStr59(v);else if(v&&typeof v==='object')migWalk59(v,dep+1)}
+  return o}
 svSave=async function(force,slot){slot=slot||'auto';
   if(!S||S.pick||!S.missions||!S.name)return {ok:false,err:'no game'};
   const keys=keys50(slot);if(!keys)return {ok:false,err:'bad slot'};
@@ -5661,19 +5690,25 @@ svSave=async function(force,slot){slot=slot||'auto';
     try{const a=S.away27||{};const n={at:Date.now(),day:S.day,coins:S.coins,pop:CD[MY].pop};S.away27={at:n.at,day:n.day,coins:n.coins,pop:n.pop,d0:a.d0!=null?a.d0:n.day,c0:a.c0!=null?a.c0:n.coins,p0:a.p0!=null?a.p0:n.pop}}catch(e){}
     const j=JSON.stringify(svSnap());if(slot==='auto'&&j===SV.last&&!force)return {ok:true,same:true};
     const e=await svEnc(j);if(e.length>SV.max){SV.err='Save too large ('+e.length+')';return {ok:false,err:SV.err}}
-    if(!ls50(keys[0],e))return {ok:false,err:SV.err};
+    if(!ls50(keys[0],e)){pruneAutos50(true);if(!ls50(keys[0],e)){SV.err='storage full';storageWarn50();return {ok:false,err:SV.err}}}
     const meta={day:S.day,my:MY,name:CD[MY].name,coins:Math.round(S.coins),at:Date.now(),date:fmtDate50(),size:e.length};
     ls50(keys[1],JSON.stringify(meta));
     const back=ls50(keys[0]);if(back!==e){SV.err='save did not stick';return {ok:false,err:SV.err}}
-    if(slot==='auto')SV.last=j;SV.saves++;SV.err='';return {ok:true,meta}}
+    if(slot==='auto'){SV.last=j;pruneAutos50()}SV.saves++;SV.err='';return {ok:true,meta}}
   catch(er){SV.err=String(er&&er.message||er);return {ok:false,err:SV.err}}finally{SV.busy=false}};
-async function loadK50(keys){if(!keys)return null;const t=ls50(keys[0]);if(!t)return null;let d=JSON.parse(await svDec(t));if(d&&d.v===1){d.S=d.S||{};d.S.free=1;d.v=2}if(!d||d.v!==SV.ver||!CD[d.my])return null;return d}
+async function loadK50(keys){if(!keys)return null;const t=ls50(keys[0]);if(!t)return null;const txt=await svDec(t);let d=JSON.parse(txt);if(d&&d.v===1){d.S=d.S||{};d.S.free=1;d.v=2}if(!d||d.v!==SV.ver||!CD[d.my])return null;if(AR59.test(txt)){await ensureMig59();if(window.MIG59)d=migWalk59(d,0)}return d}
 async function load50(slot){return loadK50(keys50(slot))}
 function autoKeysAll50(){const out=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf('ws_save_a_')===0){const iso=k.slice(10);if(CD[iso])out.push(akeys50(iso))}}}catch(e){}return out}
-svLoad=async function(){let best=null,lab='';
-  const pickK=async(keys,label)=>{try{const d=await loadK50(keys);if(d&&(!best||d.S.day>best.S.day)){best=d;lab=label}}catch(e){}};
-  for(const n of [1,2,3])await pickK(mkeys50(n),'manual slot '+n);
-  for(const keys of autoKeysAll50())await pickK(keys,'autosave');
+/* batch1 item 3: cap stored autosaves, clean up old ones, warn clearly when storage is full. Manual slots are never pruned. */
+SV.capAuto=8;
+function pruneAutos50(force){try{const all=autoKeysAll50().map(k=>({k,m:metaK50(k)})).filter(x=>x.m);all.sort((a,b)=>(a.m.at||0)-(b.m.at||0));const over=all.length-(force?SV.capAuto-1:SV.capAuto);
+  for(let i=0;i<over&&i<all.length;i++){ls50(all[i].k[0],null);ls50(all[i].k[1],null)}}catch(e){}}
+let _storWarned50=false;
+function storageWarn50(){if(_storWarned50)return;_storWarned50=true;try{infoModal('Storage is full','<p class="pt">The game could not save because this browser\'s storage is full. Old autosaves were cleaned up, but it is still full. Free some site data in your browser settings, then save again. Your current game keeps running.</p>','man')}catch(e){window.__storWarn50=1}}
+svLoad=async function(){let best=null,lab='',bestKey=-1;
+  const pickK=async(keys,label)=>{try{const d=await loadK50(keys);if(!d)return;const m=metaK50(keys);const k=m&&typeof m.at==='number'?m.at:d.S.day;if(!best||k>bestKey){best=d;lab=label;bestKey=k;best.__meta50=m}}catch(e){}};
+  for(const n of [1,2,3])await pickK(mkeys50(n),'Slot '+n);
+  for(const keys of autoKeysAll50())await pickK(keys,'Autosave');
   if(best)best.__slot50=lab;return best};
 function metaK50(keys){try{return JSON.parse(ls50(keys[1])||'null')}catch(e){return null}}
 function meta50(slot){const keys=keys50(slot);return keys?metaK50(keys):null}
@@ -5693,7 +5728,7 @@ function openLoad50(mode){mode=mode||'load';
   let h='<div id="sv50">';
   for(const n of [1,2,3])h+=row('Slot '+n,meta50(n),mode==='save'?n:0,'doLoad50('+n+')');
   let autos=[];for(const keys of autoKeysAll50()){const m=metaK50(keys);if(m)autos.push(m)}
-  autos.sort((a,b)=>b.day-a.day);
+  autos.sort((a,b)=>(b.at||0)-(a.at||0));
   for(const m of autos)h+=row('Autosave: '+esc50(m.name||m.my),m,0,"doLoadA50('"+m.my+"')");
   if(!autos.length)h+='<div style="font-size:12px;color:#5a4a30;margin:6px 0">No autosaves yet. The game autosaves every 15 seconds per country.</div>';
   h+='<p class="pt" style="font-size:11px">Loading replaces your current game. Save first if you want to keep it.</p></div>';
@@ -5701,7 +5736,9 @@ function openLoad50(mode){mode=mode||'load';
 loadNow22=function(){openLoad50('load')};
 (function(){const _om=openMenu;openMenu=function(){const r=_om.apply(this,arguments);try{let nMan=0;for(const n of [1,2,3])if(meta50(n))nMan++;const aa=meta50('auto');const g=document.querySelector('.dlg [style*="grid-template-columns"]');if(g&&!g.querySelector('.sv50cap')){const c=document.createElement('div');c.className='sv50cap';c.style.cssText='grid-column:1/-1;font-size:11px;line-height:1.2;text-align:center;color:#5a4a30;margin:-2px 0 2px';c.textContent=(nMan?nMan+' of 3 manual slots used':'No manual saves yet')+'  |  '+autoSum50();g.insertBefore(c,g.firstChild);[...g.children].forEach(b=>{if((b.getAttribute('onclick')||'')==='newGame()')b.setAttribute('onclick','confirmNew50()')})}}catch(e){}return r}})();
 window.confirmNew50=function(){infoModal('Start a new game?','<p class="pt">This ends the current game. Your saved slots stay untouched. Start a new game anyway?</p>','man',['Yes, new game','enterPick()'])};
-setInterval(()=>{try{if(ISTEST&&!/svt/.test(location.hash))return;if(!S||S.pick||!S.missions||S.over)return;svSave(false,'auto');if(S.day>0&&!document.querySelector('.dlg,.mdl')&&!(typeof F1!=='undefined'&&F1.style.display!=='none'&&F1.innerHTML)&&!(typeof FL!=='undefined'&&FL.style.display!=='none'&&FL.innerHTML))toast('Autosaved, day '+S.day)}catch(e){}},15000);
+setInterval(async()=>{try{if(ISTEST&&!/svt/.test(location.hash))return;if(!S||S.pick||!S.missions||S.over)return;const r=await svSave(false,'auto');
+  if(r&&!r.ok&&r.err&&window.__svErrShown!==r.err){window.__svErrShown=r.err;toast('Autosave failed: '+r.err)}
+  if(r&&r.ok){window.__svErrShown='';if(S.day>0&&!document.querySelector('.dlg,.mdl')&&!(typeof F1!=='undefined'&&F1.style.display!=='none'&&F1.innerHTML)&&!(typeof FL!=='undefined'&&FL.style.display!=='none'&&FL.innerHTML))toast('Autosaved, day '+S.day)}}catch(e){}},15000);
 /* save migration: fill any field that an older save lacks from a fresh state, and clean non-finite numbers */
 (function(){const _r=svRestore;svRestore=function(d){
   try{if(d&&d.S&&CD[d.my]&&!d.S.savedBy50){const keep=MY;MY=d.my;const fresh=newState();MY=keep;
@@ -6004,7 +6041,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261201140059';
+window.BUILD50='20261201140806';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6337,6 +6374,9 @@ window.addEventListener('load',function(){
 
 
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
+
+
 
 
 
@@ -9411,6 +9451,5 @@ if(/^#p3t89/.test(location.hash)){setTimeout(async function(){const out={err:[]}
 </script>
 
 
-
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/strings_en.js"></script><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
 </body></html>
