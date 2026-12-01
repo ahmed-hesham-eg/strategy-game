@@ -101,7 +101,7 @@ openMail=function(sel){const b=S.inbox10||[];const tab=S.mtab11||'all';const L=b
   r+='<div style="height:128px;border-radius:6px;overflow:hidden;border:1.5px solid #b8912f;display:flex;justify-content:center;background:#2a3a4a;margin-bottom:6px"><div style="width:100%;height:128px">'+actThumb(evArt13(m.ev,m.cat),104).replace('slice','meet')+'</div></div>';
   if(c){r+='<p class="pt" style="font-size:12px;margin:0 0 4px">'+c.text+'</p>';for(const k of ['war','fin','for','spy','ppl'])if(c.ev.adv&&c.ev.adv[k])r+=adv9(k,tok10(c.ev.adv[k],c.tk));
    c.ev.opts.forEach((o,j)=>r+='<div class="btn '+(j?'green':'gold')+'" style="margin:4px 0 0;flex-direction:column;line-height:1.25;padding:3px 8px;height:auto" onclick="pickMail11('+j+')"><b style="font-size:12px">'+tok10(o.t,c.tk)+'</b><span style="font-size:11px;font-weight:700;background:rgba(255,248,224,.95);border-radius:6px;padding:2px 6px;margin-top:2px">'+pv10(o,c.tk)+'</span></div>')}
-  else r+=(m.body||'<p class="pt" style="font-size:12px">'+(m.text||'')+'</p>')}
+  else r+=(m.body||(m.ev?'<p class="pt">No answer was given. The matter passed.</p>':'<p class="pt" style="font-size:12px">'+(m.text||'')+'</p>'))}
  fmodal('<div class="dlg mdl" style="width:min(720px,calc(100% - 12px));height:calc(100% - 10px)"><div class="bn"><span>Inbox</span></div><div style="display:flex;gap:3px;padding:4px 8px 0;overflow-x:auto;flex:none">'+t+'</div><div style="display:flex;flex:1;min-height:0;margin:0 8px;border:1px solid #9a7a2a;background:#f6efd8"><div style="width:42%;overflow:auto;border-right:1px solid #9a7a2a">'+l+'</div><div style="flex:1;overflow:auto;padding:7px">'+r+'</div></div><div class="mfoot" style="flex:none"><div class="btn green" onclick="closeModal()">Close</div><div class="btn gold" onclick="delMail11()">Delete all messages</div></div><div class="xb" onclick="closeModal()">'+ic('x',16)+'</div></div>')};
 function mailPick11(i){const m=(S.inbox10||[])[i];if(!m)return;m.read=1;S.msel11=i;badge10();openMail(i)}
 function pickMail11(j){pick9(j);openMail()}
@@ -128,3 +128,27 @@ function alertUpd11(){const el=document.getElementById('alert10');if(!el||!MY||S
  else{const c=ctx10();const lst=[];if(c&&c.short.length)lst.push('Shortage: '+c.short.map(r=>RNAME[r]||r).join(', '));if(elecUse()>elecGen())lst.push('Power deficit');if(lst.length){t=lst.join('. ');icn='bolt';col='#b0341f';el.dataset.k='short'}}
  if(!t){el.style.display='none';return}el.style.background=col;el.innerHTML='<svg viewBox="0 0 32 32" width="16" height="16" style="flex:none">'+(ICONS[icn]||ICONS.info)+'</svg><span style="overflow:hidden;text-overflow:ellipsis">'+t+'</span>';el.style.display='flex'}
 (function(){const _u=updHUD;updHUD=function(){_u();try{alertUpd11()}catch(e){}}})();
+/* ---- test: every library decision mail renders a body and options; a displaced decision mail never renders empty ---- */
+if(location.hash==='#mail59')setTimeout(()=>{const out={err:[]};try{
+ S.name='T';S.pick=false;beginGame('EGY');closeModal();S.speed=0;S.hoff=1;PREF22.lang='ar';lang22();
+ let checked=0;const D=EVENTS;
+ for(let k=0;k<D.length;k++){const d=D[k];
+  S.inbox10=[];S.msel11=undefined;S.scene9={id:d.id,d0:S.day,tk:{}};
+  inbox10({cat:d.cat,title:d.title,from:'test',ev:d.id});
+  openMail(0);
+  const f2=document.getElementById('f2'),txt=(f2&&f2.innerText)||'';
+  const opts=[...document.querySelectorAll('#f2 .btn')].filter(b=>/pickMail11\(/.test(b.getAttribute('onclick')||''));
+  if(!opts.length)out.err.push('no options '+d.id);
+  if(!/<p class="pt"/.test((f2&&f2.innerHTML)||''))out.err.push('no body '+d.id);
+  checked++;closeModal()}
+ out.checked=checked;
+ S.inbox10=[];S.msel11=undefined;S.scene9={id:'e2_doctors_leave',d0:S.day,tk:{}};
+ inbox10({cat:'health',title:'Doctors are leaving',from:'test',ev:'e2_doctors_leave'});
+ S.scene9={id:'a1_books',tk:{},d0:S.day};
+ openMail(0);
+ const t2=(document.getElementById('f2')||{}).innerText||'';
+ out.disp=t2.slice(0,90);
+ if(!/No answer was given|لم تُعطَ/.test(t2))out.err.push('displaced mail empty');
+ closeModal();
+}catch(e){out.err.push(String(e))}
+ const pre=document.createElement('pre');pre.textContent='AUDIT '+JSON.stringify(out);document.body.appendChild(pre)},600)
