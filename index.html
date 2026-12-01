@@ -355,6 +355,8 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -3864,7 +3866,7 @@ const PERS=[
 function H(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822507);h^=h>>>13;h=Math.imul(h,3266489909);h^=h>>>16;return h>>>0}
 const UF=(function(){const S1=['Al','Bran','Cor','Dal','Em','Fen','Gor','Hal','Ivor','Jas','Kor','Lor','Mal','Nor','Os','Per','Ras','Sal','Tor','Ven','Yar','Zan'],E1=['an','ar','en','ik','im','on','or','os','us','el','id','ak','ir'];const L=[];S1.forEach(function(a){E1.forEach(function(b){L.push(a+b)})});let R=null;return function(iso){if(!R){R={};Object.keys(CD).sort().forEach(function(k,i){R[k]=L[(i*37)%L.length]})}return R[iso]||L[0]}})();
 function leader(iso){
-  const h=H('L26'+iso),p=PERS[h%PERS.length],r=NAM[REG[iso]||'intl'],f=r.f[(h>>>3)%r.f.length],l=r.l[(h>>>7)%r.l.length];
+  const h=H('L26'+iso),p=PERS[h%PERS.length],r=NAM[REG[iso]||'intl'],hn=h+((window.P3LS&&window.P3LS[iso])|0),f=r.f[(hn>>>3)%r.f.length],l=r.l[(hn>>>7)%r.l.length];
   return {iso:iso,g:f[1],name:r.rev?l+' '+f[0]:f[0]+' '+l,title:TITLE[((h>>>11)%TITLE.length)],p:p,h:h};
 }
 /* a drawn bust: skin, hair and suit colours come from the hash. No real face. */
@@ -5845,7 +5847,7 @@ window.NX51=function(t){const u=t.replace(/[\u2066-\u2069]/g,'').trim();const nu
 }catch(e){console.log('nx51',e)}})();
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261201051305';
+window.BUILD50='20261201052102';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6179,6 +6181,8 @@ window.addEventListener('load',function(){
 
 
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
+
 
 
 
@@ -8350,7 +8354,17 @@ if(/^#p3t55/.test(location.hash)){setTimeout(function(){const out={err:[]};windo
    openSheet('ISR',0)}catch(e){out.err.push('x '+e.message)}
   P3.report('P3T65',out)},4000)}
 })();
-if(/^#p3t66/.test(location.hash)){setTimeout(function(){const out={err:[]};try{const m={},d=[];Object.keys(CD).forEach(function(i){const n=LEAD26.leader(i).name,f=n.split(' ')[0];if(m[f])d.push(f+':'+m[f]+'/'+i);else m[f]=i});out.n=Object.keys(m).length;out.dups=d.length;if(d.length)out.err.push('dup first names '+d.slice(0,5));out.sample=['USA','EGY','DEU','ISR'].map(function(i){return LEAD26.leader(i).name}).join(', ');S.name='T';S.pick=false;beginGame('EGY');closeModal();openSheet('ISR',0)}catch(e){out.err.push('x '+e.message)}P3.report('P3T66',out)},4000)}
+/* leader names: a country must not share a FULL leader name with a neighbour, ally or rival on the same sheet. The core pool is regional, so such pairs (Kazakhstan/Tajikistan, Zimbabwe/Eswatini ...) are re-rolled for the later ISO code: inject.py lets leader() add window.P3LS[iso] to the name hash (face and traits keep the old hash), and this block picks the smallest salt that clears the clash. */
+(function(){try{
+ if(typeof LEAD26==='undefined'||!LEAD26.leader||typeof relTable!=='function')return;
+ window.P3LS=window.P3LS||{};const core=LEAD26.leader;let done=false;
+ function sheet(){const S={};Object.keys(CD).forEach(function(i){S[i]=S[i]||{};const t=relTable(i);['allies','rivals','tense','near'].forEach(function(k){(t[k]||[]).forEach(function(e){S[i][e.iso]=1;(S[e.iso]=S[e.iso]||{})[i]=1})})});return S}
+ function fix(){if(done)return;done=true;try{const S=sheet();Object.keys(P3LS).forEach(function(k){delete P3LS[k]});
+  Object.keys(CD).sort().forEach(function(i){const bad=function(){const n=core(i).name;return Object.keys(S[i]||{}).some(function(j){return j<i&&core(j).name===n})};
+   for(let k=1;bad()&&k<=40;k++)P3LS[i]=k*7919})}catch(e){}}
+ LEAD26.leader=function(iso){fix();return core(iso)};
+}catch(e){}})();
+if(/^#p3t66/.test(location.hash)){setTimeout(function(){const out={err:[]};try{const bad=[];Object.keys(CD).forEach(function(i){const n=LEAD26.leader(i).name,t=relTable(i);['allies','rivals','tense','near'].forEach(function(k){(t[k]||[]).forEach(function(e){if(LEAD26.leader(e.iso).name===n)bad.push(n+' '+i+'/'+e.iso)})})});out.n=Object.keys(CD).length;out.sameSheetDupes=bad.length;if(bad.length)out.err.push('same-sheet full-name duplicates '+bad.slice(0,5));out.sample=['USA','EGY','DEU','ISR','KAZ','TJK','ZWE','SWZ'].map(function(i){return LEAD26.leader(i).name}).join(', ');S.name='T';S.pick=false;beginGame('EGY');closeModal();openSheet('ISR',0)}catch(e){out.err.push('x '+e.message)}P3.report('P3T66',out)},4000)}
 
 /* p3_66_armysync: the army you start with must equal the army the country card showed. The card prints CD[iso].army; the HUD pill prints armyPower() (units x power, with tech and minister bonuses). The old start-unit formula drifted from it (Vietnam 1.30M on the card, 1.38M on the HUD; tiny territories 30x too big, Israel 30% too small). After beginGame (the minister and research state settle after applyProfile, so that is too early), rescale the units so armyPower() equals the card figure for every country. */
 (function(){
