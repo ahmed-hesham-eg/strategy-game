@@ -401,6 +401,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -4452,8 +4453,8 @@ function pane(k){
   else if(k==='vic'){const tot=Object.keys(CD).length-1,caps=Object.keys(S.cap||{}).length,rs=Object.keys(CD).filter(function(i){return i!==MY&&CD[i].rel===me.rel}).length,is=Object.keys(CD).filter(function(i){return i!==MY&&CD[i].ide===me.ide}).length;
    h+=row('Military: countries captured',caps+' of '+tot)+bar(caps/tot*100,1)+row('Religious: share your religion ('+me.rel+')',rs+' of '+tot)+bar(rs/tot*100,1)+row('Ideological: share your ideology ('+me.ide+')',is+' of '+tot)+bar(is/tot*100,1)+row('Space: program',Math.round((typeof spaceProg==='function'?spaceProg():0)*100)+'%')+bar((typeof spaceProg==='function'?spaceProg():0)*100,1)+btn('Victory screen','openVictory()')}
   else if(k==='eco'){const pd=perDay().coins;h+=row('Treasury',fmt(S.coins))+row('Net per day',(pd>=0?'+':'-')+fmt(Math.abs(Math.round(pd))))+row('Taxes',(S.taxr||20)+'%')+row('Army upkeep per day','-'+fmt(Math.round(upkeep18())))+row('Culture and sports funding per day','-'+fmt(cost34()))+btn('State affairs','openNation()')+btn('Where money goes','incomeTip22()')}
-  else if(k==='cul'){const f=S.cf34,lv=function(n,key){return'<div style="margin:3px 0"><div style="display:flex;justify-content:space-between;align-items:center;font-size:12px"><span><b>'+n+'</b> level '+f[key]+'/5</span><span><span class="btn teal" style="display:inline-block;padding:0 12px" onclick="cf34(\''+key+'\',-1)">-</span> <span class="btn green" style="display:inline-block;padding:0 12px" onclick="cf34(\''+key+'\',1)">+</span></span></div>'+bar(f[key]*20,1)+'</div>'};
-   h+=lv('Culture','cul')+lv('Sports','spo')+row('Cost per day','-'+fmt(cost34()))+'<div class="pt" style="font-size:12px">Culture gives prestige over time and lifts mood. Sports lift mood and health. Both cost coins every day and stop if the treasury is empty.</div>'}
+  else if(k==='cul'){const f=S.cf34,A34=(function(){try{return window.PREF22&&PREF22.lang==='ar'}catch(e){return false}})(),SG=function(v){try{return sg(v)}catch(e){return v}},lv=function(n,key){return'<div style="margin:3px 0"><div style="display:flex;justify-content:space-between;align-items:center;font-size:12px"><span><b>'+(A34?n[1]:n[0])+'</b> '+(A34?'المستوى ':'level ')+SG(f[key]+'/5')+'</span><span><span class="btn teal" style="display:inline-block;padding:0 12px" onclick="cf34(\''+key+'\',-1)">-</span> <span class="btn green" style="display:inline-block;padding:0 12px" onclick="cf34(\''+key+'\',1)">+</span></span></div>'+bar(f[key]*20,1)+'</div>'};
+   h+=lv(['Culture','الثقافة'],'cul')+lv(['Sports','الرياضة'],'spo')+row(A34?'التكلفة اليومية':'Cost per day',SG('-'+fmt(cost34())))+'<div class="pt" style="font-size:12px">'+(A34?'ترفع الثقافة هيبة بلدك على المدى الطويل، وتُحسّن مزاج الناس. والرياضة ترفع المزاج والصحة. كلتاهما تكلّف عملات كل يوم، وتتوقف إذا فرغت الخزينة.':'Culture gives prestige over time and lifts mood. Sports lift mood and health. Both cost coins every day and stop if the treasury is empty.')+'</div>'}
   else if(k==='env'){const e=S.env31;h+=row('Environment index',Math.round(e)+' / 100')+bar(e,e>=50)+row('Pollution load',load34().toFixed(2)+' per million people')+row('Goal now',Math.round(envTarget())+' / 100')+'<div class="pt" style="font-size:12px">Below 60 the birth rate falls. Below 40 people also get unhappy every day. Thermal plants pollute most. Hydro and sun and wind do not. Health funding helps clean up.</div>'+btn('Build power','openBuild()')+btn('Health funding','openNation()')}
   else if(k==='law'){const c=S.crm34;h+=row('Crime index',Math.round(c)+' / 100')+bar(c,c<40)+row('Law enforcement funding',((S.min&&S.min.sec)||0)+' / 10')+row('Goal now',Math.round(crimeTarget())+' / 100')+'<div class="pt" style="font-size:12px">Unhappy people and high taxes raise crime. Above 50 it hurts stability: mood falls every day. More law enforcement funding lowers it.</div>'+btn('Funding','openNation()')}
   return h}
@@ -5919,7 +5920,7 @@ window.NX51=function(t){const u=t.replace(/[\u2066-\u2069]/g,'').trim();const nu
 }catch(e){console.log('nx51',e)}})();
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261201070251';
+window.BUILD50='20261201071043';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6253,6 +6254,8 @@ window.addEventListener('load',function(){
 
 
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
+
 
 
 
@@ -10951,7 +10954,6 @@ if(/^#p3t88/.test(location.hash)){setTimeout(async function(){const out={err:[]}
 })();
 
 </script>
-
 
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
 </body></html>
