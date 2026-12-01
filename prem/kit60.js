@@ -89,6 +89,17 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
   var el=document.elementFromPoint(r.left+r.width/2,r.top-10);chip.style.display=prev;
   while(el&&el!==document.body){var o=getComputedStyle(el).overflowY;if((o==='auto'||o==='scroll')&&el.scrollHeight>el.clientHeight+4)break;el=el.parentNode}
   if(el&&el!==document.body)el.scrollBy({top:Math.max(60,el.clientHeight*.7),behavior:'smooth'});ev.stopPropagation()},true)}catch(e){}})();
+/* fix63: the floating "Scroll for more" pill overlays the bottom 34px of a scrolling pane, so the last row renders beneath it. Reserve that strip as bottom padding on panes that already overflow (they are height-capped, so the padding cannot grow them); the last row then scrolls fully clear of the pill. */
+(function(){try{setInterval(function(){
+ document.querySelectorAll('#f1 *,#f2 *,#fl *,#pickbar').forEach(function(e){
+  if(!(e instanceof HTMLElement))return;
+  var o=getComputedStyle(e).overflowY;if(o!=='auto'&&o!=='scroll')return;
+  if(e.clientHeight<60||e.getBoundingClientRect().width<80)return;
+  var on=!!e.dataset.pb63,pad=on?36:0;
+  var need=e.scrollHeight-pad>e.clientHeight+6;
+  if(need&&!on){e.dataset.pb63='1';e.style.paddingBottom='36px'}
+  else if(!need&&on){delete e.dataset.pb63;e.style.paddingBottom=''}
+ })},400)}catch(e){}})();
 /* fix10: country dialogs show the flag centred, cropped to a square (was a tall portrait crop) */
 (function(){try{setInterval(function(){document.querySelectorAll('.mdl .char>svg[viewBox="0 0 200 300"]').forEach(function(s){
   if(s.getAttribute('data-f10')||!s.querySelector('svg.fl'))return;s.setAttribute('data-f10',1);
