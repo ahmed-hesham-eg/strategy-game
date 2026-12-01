@@ -83,7 +83,7 @@ var RULES=[
  /* FIX53at: treasury/explain panel + money tooltip batch */
  [/^INCOME$/,function(){return 'الدخل'}],
  [/^EXPENSES$/,function(){return 'المصروفات'}],
- [/^rate (\d+)% on your economy$/,function(m){return 'بمعدل '+m[1]+'% على اقتصادك'}],
+ [/^rate (\d+)% on your economy$/,function(m){return 'بمعدل '+sg(m[1]+'%')+' على اقتصادك'}],
  [/^Buildings, trade, other$/,function(){return 'المباني والتجارة وأخرى'}],
  [/^soldiers and equipment$/,function(){return 'الجنود والعتاد'}],
  [/^on your debt$/,function(){return 'على دينك'}],

@@ -101,4 +101,22 @@ tickDay=function(){
   return r};
 tickDay.f3geo=1}}catch(e){window.ERR3f=''+e}
 
+/* leader modal quote: same neighbour gating as the leader mail - a far hawk no longer claims a shared
+   border or neighbour status, and an unmet far country is asked to be a partner, not a neighbour.
+   Substitute lines are the game's own strings, already translated in ar4. */
+try{if(typeof openLeader26==='function'&&!openLeader26.f3){var _ol26=openLeader26;openLeader26=function(iso){
+  var r=_ol26.apply(this,arguments);
+  try{
+    if(typeof MY!=='undefined'&&MY&&iso&&iso!==MY&&typeof CD!=='undefined'&&CD[iso]&&CD[MY]){
+      var adj=((window.ADJ22||{})[MY]||[]).indexOf(iso)>=0;
+      var near=adj||Math.hypot(CD[iso].m.cx-CD[MY].m.cx,CD[iso].m.cy-CD[MY].m.cy)<900;
+      var q=document.querySelector('div[style*="e8dcb8"] i');
+      if(q){var t=q.textContent||'';
+        if(!adj&&t.indexOf('test your border')>=0)q.textContent='"Friends can change. Be careful whom you trust."';
+        else if(!near&&t.indexOf('strong neighbour is a fair neighbour')>=0)q.textContent='"We would like to keep you close. For now."';
+        else if(!near&&t.indexOf('Show us what kind of neighbour you will be')>=0)q.textContent='"We have not dealt with you before. Let us see what kind of partner you will be."'}
+    }
+  }catch(e){window.ERR3f=''+e}
+  return r};openLeader26.f3=1}}catch(e){window.ERR3f=''+e}
+
 }catch(e){window.ERR3f=''+e}})();
