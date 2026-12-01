@@ -5100,7 +5100,7 @@ function end47(i,how){const w=w47(),k=w.wars.findIndex(x=>x.e===i);if(k<0)return
  let loss=0;UNITS.forEach(u=>loss+=(L.lost&&L.lost[u.id]||0));w.exh=Math.min(100,w.exh+3+Math.min(12,loss/Math.max(1,S.units.inf+1)*40));
  if(L.win){const ratio=Math.max(.05,Math.min(1,1-(L.def||1)/Math.max(1,L.att||1)));const adv=Math.round(15+ratio*30+sup*60);r.front=Math.min(100,r.front+adv);r.occ=Math.max(r.occ,Math.round(r.front*.8));c.army=Math.round(c.army*.8);c.pop=Math.round(c.pop*.995);msg='Battle won. The front moved forward '+adv+'%. They hold '+Math.round(100-r.front)+'% of their ground.'}
  else{const f0=r.front;r.front=Math.max(0,r.front-10);msg=f0>0?'Battle lost. The front moved back '+(f0-r.front)+'%.':'Your attack was repelled. The front stays at 0%.'}
- r.last=S.day;S.war.last.war47=1;const pe=r.front>=30;let myl=0,mylp=0;UNITS.forEach(u=>{const q=(L.lost&&L.lost[u.id])||0;myl+=q;mylp+=q*u.pw});const el=Math.max(0,a0_-c.army);msg+='</p><p class="pt" style="font-size:12px">Your losses: '+fmt(myl)+' units (strength '+fmt(Math.round(mylp*(window._atq50||1)))+'). Enemy losses: strength '+fmt(el)+'.';
+ r.last=S.day;S.war.last.war47=1;const pe=r.front>=30;let myl=0,mylp=0;UNITS.forEach(u=>{const q=(L.lost&&L.lost[u.id])||0;myl+=q;mylp+=q*u.pw});const el=Math.max(0,a0_-c.army);msg+='</p><p class="pt" style="font-size:12px">Your losses: strength '+fmt(Math.round(mylp*(window._atq50||1)))+' ('+fmt(myl)+' units). Enemy losses: strength '+fmt(el)+'.';
  infoModal(L.win?'Battle won at '+c.name:'Battle lost at '+c.name,'<p class="pt">'+msg+'</p><p class="pt" style="font-size:12px">Front '+r.front+'% &middot; Occupied '+r.occ+'% &middot; War exhaustion '+Math.round(w.exh)+'%.</p>'+(r.front>=100?'<p class="pt" style="font-size:12px"><b>Their defence has collapsed.</b> Open the War room to sign a peace deal.</p>':'<p class="pt" style="font-size:12px">The country is not yours yet. Send more troops or sign a peace deal.</p>'),L.win?'doc':'man',pe?['Peace deal','openPeace47(\''+it.iso+'\')']:undefined);updHUD()}})();
 /* ---- peace deals ---- */
 function openPeace47(i){const r=war47of(i);if(!r){toast('No war with '+CD[i].name);return}const c=CD[i];const row=(t,d,ok,fn,why)=>'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid rgba(120,90,30,.25)"><div style="font-size:12px"><b>'+t+'</b><br><span style="opacity:.8">'+d+'</span></div>'+(ok?'<div class="btn gold" style="font-size:12px;height:26px;line-height:24px;padding:0 10px;min-height:0" onclick="'+fn+'">Sign</div>':'<span style="font-size:11px;color:#a81818;white-space:nowrap">'+why+'</span>')+'</div>';
@@ -5642,7 +5642,7 @@ const _pc=peace47;peace47=function(i,k){try{if(k==='cease'){const r=war47of(i),w
  if(losing){const fee=Math.round(S.coins*.08);S.coins-=fee;w.rep=Math.max(0,w.rep-5);setTimeout(function(){toast('Ceasefire signed. You paid '+fmt(fee)+' coins and lost 5 reputation.')},300)}}}}catch(e){}const rr=_pc.apply(this,arguments);try{if(k==='cease'&&!war47of(i))setTimeout(function(){toast('Ceasefire signed. The war with '+CD[i].name+' is over.')},400)}catch(e){}try{setTimeout(function(){if(typeof SH!=='undefined'&&SH&&SH.iso===i&&document.querySelector('.sheet'))renderSheet()},80)}catch(e){}return rr};
 const _ra2=resolveAttack;resolveAttack=function(it){const enemyBefore=it&&CD[it.iso]?CD[it.iso].army:0;const r=_ra2.apply(this,arguments);try{if(it&&it.iso&&CD[it.iso]&&!S.pick){centerOn(it.iso,Math.max(V.k,.6));const L=(S.war&&S.war.last)||{},rw=war47of(it.iso),nm=CD[it.iso].name;const sent=Object.keys(it.u||{}).filter(function(k){return it.u[k]}).map(function(k){return fmt(it.u[k])+' '+k}).join(', ');
  let lossUnits=0,lossPower=0;UNITS.forEach(function(u){const n=(L.lost&&L.lost[u.id])||0;lossUnits+=n;lossPower+=n*u.pw});const enemyLoss=Math.max(0,enemyBefore-CD[it.iso].army);
- inbox10({cat:'military',title:(L.win?'Battle won at ':'Battle lost at ')+nm,from:'General staff',iso:it.iso,body:'<p class="pt" style="font-size:12px">'+(L.win?'Your troops won.':'Your attack was repelled.')+' Sent: '+sent+'. Front '+(rw?rw.front:0)+'%. Surviving troops return to your army.</p>'+(window._atf50?'<p class="pt" style="font-size:12px">Your force: '+window._atf50+' vs their defence: '+window._atd50+'</p>':'')+'<p class="pt" style="font-size:12px">Your losses: '+fmt(lossUnits)+' units (strength '+fmt(Math.round(lossPower*(window._atq50||1)))+'). Enemy losses: strength '+fmt(enemyLoss)+'.</p>'});
+ inbox10({cat:'military',title:(L.win?'Battle won at ':'Battle lost at ')+nm,from:'General staff',iso:it.iso,body:'<p class="pt" style="font-size:12px">'+(L.win?'Your troops won.':'Your attack was repelled.')+' Sent: '+sent+'. Front '+(rw?rw.front:0)+'%. Surviving troops return to your army.</p>'+(window._atf50?'<p class="pt" style="font-size:12px">Your force: '+window._atf50+' vs their defence: '+window._atd50+'</p>':'')+'<p class="pt" style="font-size:12px">Your losses: strength '+fmt(Math.round(lossPower*(window._atq50||1)))+' ('+fmt(lossUnits)+' units). Enemy losses: strength '+fmt(enemyLoss)+'.</p>'});
  toast((L.win?'Battle won at ':'Battle lost at ')+nm+'. See the report in your inbox.')}}catch(e){}return r};
 setInterval(function(){try{if(!S||S.pick||!S.w47)return;S.w47.wars.forEach(function(r){if(S.day-(r.last||r.d0)>=10&&r._rem50!==r.last){r._rem50=r.last;toast('No battle with '+CD[r.e].name+' for 10 days. Send troops or offer peace.')}})}catch(e){}},3000);
 const _ag=atGo;atGo=function(){const iso=AT&&AT.iso;const r=_ag.apply(this,arguments);try{if(iso&&CD[iso]&&!S.pick)setTimeout(function(){centerOn(iso,Math.max(V.k,.6))},50)}catch(e){}return r};
@@ -5674,7 +5674,7 @@ const _ag=atGo;atGo=function(){const iso=AT&&AT.iso;const r=_ag.apply(this,argum
  const _au3=atUpd;atUpd=function(){const r=_au3.apply(this,arguments);try{const iso=AT.iso,c=CD[iso],p=atPower();if(!p){return r}
   const m=(typeof mod18==='function')?mod18():1;let add=0;try{allies11(iso).forEach(i=>{if(i!==MY&&CD[i]&&!S.cap[i]&&(S.rel[i]||50)<75)add+=(CD[i].army||0)*CFG16.enemyAllyShare})}catch(e){}
   const att=p*(1+rbonus('war')+S.callBonus+(m-1)),def=(c.army+add)*1.25*(fl(iso).alliance?1.3:1);
-  window._atq50=att/p;window._atf50=fmt(att);window._atd50=fmt(def);const od=$('#atodds');if(od)od.textContent='Sent force '+fmt(att)+' vs defending force '+fmt(def)+' (each swings 15% by luck)';
+  window._atq50=att/p;window._atf50=fmt(att>=1000?att:Math.round(att));window._atd50=fmt(def>=1000?def:Math.round(def));const od=$('#atodds');if(od)od.textContent='Your attack force '+fmt(att>=1000?att:Math.round(att))+' vs defending force '+fmt(def>=1000?def:Math.round(def))+' (each swings 15% by luck)';
   const bar=$('#atbar');if(bar)bar.style.width=Math.round(att/(att+def||1)*100)+'%'}catch(e){window.ERRATK50=''+e}return r};
 }catch(e){window.ERRATK50=''+e}})();
 /* fix50 (Brazil S13, Arabic): signed numbers and percentages keep their order inside RTL text (bidi isolate); missing sea names; tax line */
@@ -5730,7 +5730,7 @@ const _ag=atGo;atGo=function(){const iso=AT&&AT.iso;const r=_ag.apply(this,argum
 (function(){try{const _au9=atUpd;atUpd=function(){const r=_au9.apply(this,arguments);try{const c=CD[AT.iso],p=atPower()*(1+rbonus('war')+S.callBonus),d=c.army*1.25,e=document.getElementById('atodds');if(e&&p>0&&p<d*.5){e.style.color='#8a1208';e.style.fontWeight='700'}else if(e){e.style.color='';e.style.fontWeight=''}}catch(x){}return r}}catch(e){}})();
 /* fix50: attack screen, force vs defence next to the Attack button (red under half), arrow adds 10% of stock */
 (function(){try{const _au8=atUpd;atUpd=function(){const r=_au8.apply(this,arguments);try{const od=document.getElementById('atodds'),ft=document.querySelector('.afoot'),go=document.getElementById('atgo');if(od&&ft&&go){let e=document.getElementById('atf50');if(!e){e=document.createElement('div');e.id='atf50';e.style.cssText='flex:1;font:700 13px system-ui,sans-serif;text-align:center;padding:0 6px;line-height:1.25';ft.insertBefore(e,ft.querySelector('.btn.teal')||go)}
-const m=/Sent force (\S+) vs defending force (\S+)/.exec(od.textContent);const p=atPower();if(!p||!m){e.textContent='Pick units to send';e.style.color=''}else{const c=CD[AT.iso],pw=p*(1+rbonus('war')+S.callBonus),d=c.army*1.25,low=pw<d*.5;e.textContent='Your force: '+m[1]+' vs their defence: '+m[2]+(low?'. Likely to lose.':'');e.style.color=low?'#c0291a':'#1f5a2a'}}}catch(x){}return r};
+const m=/(?:Sent|Your attack) force (\S+) vs defending force (\S+)/.exec(od.textContent);const p=atPower();if(!p||!m){e.textContent='Pick units to send';e.style.color=''}else{const c=CD[AT.iso],pw=p*(1+rbonus('war')+S.callBonus),d=c.army*1.25,low=pw<d*.5;e.textContent='Your force: '+m[1]+' vs their defence: '+m[2]+(low?'. Likely to lose.':'');e.style.color=low?'#c0291a':'#1f5a2a'}}}catch(x){}return r};
 document.addEventListener('click',function(ev){try{const u=ev.target.closest&&ev.target.closest('.upbtn');if(!u||!document.querySelector('.atk'))return;const mm=/atSet\('(\w+)'/.exec(u.getAttribute('onclick')||'');if(!mm)return;ev.stopImmediatePropagation();ev.preventDefault();const id=mm[1],st=S.units[id]||0,cur=AT.u[id]||0,step=Math.max(1,Math.ceil(st*.1));atSet(id,cur>=st?0:Math.min(st,cur+step))}catch(x){}},true)}catch(e){}})();
 /* fix50: country card header keeps the relations chip on the same row (no wrap, no 9px jump), army stat explains itself */
 (function(){try{const _rs9=renderSheet;renderSheet=function(){const r=_rs9.apply(this,arguments);try{const st=document.querySelector('.sheet .stats,.mdl .stats');if(st&&st.querySelector('.emb33')){st.style.flexWrap='nowrap';st.style.gap='6px';st.style.justifyContent='center';[...st.children].forEach(function(x){x.style.marginRight='0';x.style.flex='0 1 auto';x.style.whiteSpace='nowrap'});const el=st.querySelector('.emb33');if(el)el.style.padding='0 6px'}}catch(e){}return r}}catch(e){}})();
@@ -5782,7 +5782,7 @@ window.NX51=function(t){const u=t.replace(/[\u2066-\u2069]/g,'').trim();const nu
 }catch(e){console.log('nx51',e)}})();
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261201022630';
+window.BUILD50='20261201023106';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6110,6 +6110,8 @@ window.addEventListener('load',function(){
 
 
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
+
 
 
 
@@ -6783,6 +6785,7 @@ var RULES=[
 [/^Need$/,function(){return 'يلزم'}],
 [/^(Pandemic|Oil shock|Famine) hits the world(: all countries are affected\.)?$/,function(m){var N={'Pandemic':'جائحة','Oil shock':'صدمة النفط','Famine':'مجاعة'};return N[m[1]]+' تضرب العالم'+(m[2]?': كل الدول متأثرة.':'')}],
 [/^(A new disease spreads\. Hospitals are full\.|Oil prices jump\. Budgets shrink everywhere\.|Harvests fail in many regions\. Food is short\.) AI countries are hit too, and many change plans for about (\d+) days\.$/,function(m){var B={'A':'ينتشر مرض جديد. المستشفيات ممتلئة.','O':'ترتفع أسعار النفط. تنكمش الميزانيات في كل مكان.','H':'تفشل المحاصيل في مناطق كثيرة. الغذاء شحيح.'};return B[m[1].charAt(0)]+' الدول التي يقودها الذكاء الاصطناعي متأثرة أيضًا، وكثير منها يغيّر خططه لنحو \u2066'+m[2]+'\u2069 يومًا.'}],
+[/^Your losses: strength (\S+) \((\S+) units\)\. Enemy losses: strength (\S+)\.$/,function(m){return 'خسائرك: قوة \u2066'+m[1]+'\u2069 (\u2066'+m[2]+'\u2069 وحدة). خسائر العدو: قوة \u2066'+m[3]+'\u2069.'}],
 [/^Your losses: (\S+) units \(strength (\S+)\)\. Enemy losses: strength (\S+)\.$/,function(m){return 'خسائرك: \u2066'+m[1]+'\u2069 وحدة (تعادل قوة \u2066'+m[2]+'\u2069). خسائر العدو: \u2066'+m[3]+'\u2069 من قوته القتالية.'}],
 /* hand ui rules (lane1) */
 [/^(.+) (iron|food|oil)(?: \(have (.+)\))?$/,function(m){return sg(m[1])+' '+ru(m[2])+(m[3]?' (المتوفر '+sg(m[3])+')':'')}],
@@ -7383,7 +7386,7 @@ var RULES=[
 [/^Their defence has collapsed\.$/,function(){return 'انهار دفاعهم.'}],
 [/^Open the War room to sign a peace deal\.$/,function(){return 'افتح غرفة الحرب لتوقيع اتفاق سلام.'}],
 [/^(Infantry|APC|Cannons|Tanks|Helicopters|Bombers|Submarines|Aircraft Carriers|Warships):$/,function(m){var U={Infantry:'المشاة',APC:'ناقلات الجند',Cannons:'المدفعية',Tanks:'الدبابات',Helicopters:'المروحيات',Bombers:'القاذفات',Submarines:'الغواصات','Aircraft Carriers':'حاملات الطائرات',Warships:'السفن الحربية'};return U[m[1]]+':'}],
-[/^Sent force (\S+) (?:vs|مقابل) defending force (\S+) \(each swings (\d+)% by luck\)$/,function(m){return 'القوة المرسلة \u2066'+m[1]+'\u2069 مقابل القوة المدافعة \u2066'+m[2]+'\u2069 (يتأرجح كل جانب \u2066'+m[3]+'%\u2069 بالحظ)'}],
+[/^(?:Sent|Your attack) force (\S+) (?:vs|مقابل) defending force (\S+) \(each swings (\d+)% by luck\)$/,function(m){return 'قوة هجومك \u2066'+m[1]+'\u2069 مقابل القوة المدافعة \u2066'+m[2]+'\u2069 (يتأرجح كل جانب \u2066'+m[3]+'%\u2069 بالحظ)'}],
 [/^Your force: (\S+) (?:vs|مقابل) their defence: (\S+?)(\. Likely to lose\.)?$/,function(m){return 'قوتك: \u2066'+m[1]+'\u2069 مقابل دفاعهم: \u2066'+m[2]+'\u2069'+(m[3]?'. الخسارة مرجحة.':'')}],
 [/^Attack$/,function(){return 'هجوم'}],
 [/^Strength (\d+)% \(readiness (\d+)%, morale (\d+)%\)\. Upkeep (\S+) \/ day\.$/,function(m){return 'القوة \u2066'+m[1]+'%\u2069 (الجاهزية \u2066'+m[2]+'%\u2069، المعنويات \u2066'+m[3]+'%\u2069). الصيانة \u2066'+m[4]+'\u2069 / يوم.'}],
@@ -7595,7 +7598,7 @@ function tu(s){var t=s.trim();if(!t)return null;
  var nd=/^Need ([a-z]+(?:, [a-z]+)*)$/.exec(t);if(nd){return s.replace(t,'يلزم '+nd[1].split(', ').map(function(x){return ru(x)}).join('، '))}
  var un=/^Upgrade network (\S+)$/.exec(t);if(un)return s.replace(t,'ترقية الشبكة \u2066'+un[1]+'\u2069');
  var rj=/^(.+?) refused your ([^.]+)\. (.+)$/.exec(t);if(rj&&!/Demand|demand/.test(rj[2])){var r2=tu(rj[3]);if(r2)return s.replace(t,nameAr(rj[1])+' رفضت '+(tu(rj[2])||rj[2])+'. '+r2)}
- var sf=/^Sent force (\S+) vs defending force (\S+) \(each swings (\d+)% by luck\)$/.exec(t);if(sf)return s.replace(t,'القوة المرسلة \u2066'+sf[1]+'\u2069 مقابل القوة المدافعة \u2066'+sf[2]+'\u2069 (يتأرجح كل جانب \u2066'+sf[3]+'%\u2069 بالحظ)');
+ var sf=/^(?:Sent|Your attack) force (\S+) vs defending force (\S+) \(each swings (\d+)% by luck\)$/.exec(t);if(sf)return s.replace(t,'قوة هجومك \u2066'+sf[1]+'\u2069 مقابل القوة المدافعة \u2066'+sf[2]+'\u2069 (يتأرجح كل جانب \u2066'+sf[3]+'%\u2069 بالحظ)');
  if(/[\u0600-\u06ff]/.test(t)&&/Occupied \d+%/.test(t))return s.replace(/Occupied (\d+)%/g,function(_,n){return 'المحتل '+sg(n+'%')});
 
  if(t.charAt(0)==='\u2022'){var q=tu(t.slice(1).trim());return q?s.replace(t,'\u2022 '+q.trim()):null}var dl=/^(\d+) d left \S (\d+)%$/.exec(t);if(dl)return s.replace(t,'متبقي '+dl[1]+' يوم · '+dl[2]+'%');var r=ROLE[t]||EXTRA[t]||(G.AR4&&AR4.s&&AR4.s[t])||tseg(t)||thead(t)||tlabs(t)||ttpl(t);
