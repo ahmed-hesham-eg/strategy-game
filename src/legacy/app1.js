@@ -12,8 +12,8 @@ const CD={};
   rows.forEach(r=>{const p=r.split('|');CD[p[0]]={iso:p[0],cap:p[1],pop:+p[2]*1e6,army:+p[3]*1e6,rel:p[4],ide:p[5],flag:p[6]}});
   window.MAP.forEach(m=>{
     let c=CD[m.id];const h=hash(m.id);const [lon,lat]=minv(m.cx,m.cy);
-    if(!c){const POPFIX={SYC:0.121354e6};const pop=POPFIX[m.id]||Math.max(0.3e6,Math.round(m.a/9000)*1e5+h%30*1e5);const rel=(lon>-20&&lon<65&&lat<35&&lat>5)?'Islam':(lon>65&&lon<145&&lat>-10)?'Buddhism':(lat<-5&&lon<-30)?'Catholicism':(lon<-60?'Catholicism':'Christianity');
-      c=CD[m.id]={iso:m.id,cap:m.n,pop,army:Math.max(2e4,Math.round(pop*0.0045/1e4)*1e4),rel,ide:['Democracy','Authoritarian','Conservatism','Socialism','Monarchy'][h%5],flag:genFlag(m.id),minor:true}}
+    if(!c){const POPFIX={SYC:[0.121354e6],ZMB:[20.6e6,100e3],TGO:[9.0e6,40e3],TJK:[10.1e6,100e3],SGP:[5.9e6,150e3],RWA:[14.3e6,60e3],NPL:[30.5e6,150e3],HUN:[9.6e6,300e3],AUT:[9.1e6,200e3],CYP:[1.3e6,20e3],CYN:[0.4e6,10e3],CPV:[0.6e6,10e3],PRI:[3.2e6,15e3],GUM:[0.17e6,5e3],MNP:[0.05e6,2e3],CYM:[0.07e6,2e3],AIA:[0.015e6,1e3],WLF:[0.011e6,1e3],SHN:[0.006e6,1e3],NIU:[0.002e6,1e3],IOT:[0.004e6,1e3]};const PFX=POPFIX[m.id];const pop=PFX?PFX[0]:Math.max(0.3e6,Math.round(m.a/9000)*1e5+h%30*1e5);const rel=(lon>-20&&lon<65&&lat<35&&lat>5)?'Islam':(lon>65&&lon<145&&lat>-10)?'Buddhism':(lat<-5&&lon<-30)?'Catholicism':(lon<-60?'Catholicism':'Christianity');
+      c=CD[m.id]={iso:m.id,cap:m.n,pop,army:(PFX&&PFX[1]!=null)?PFX[1]:Math.max(2e4,Math.round(pop*0.0045/1e4)*1e4),rel,ide:['Democracy','Authoritarian','Conservatism','Socialism','Monarchy'][h%5],flag:genFlag(m.id),minor:true}}
     c.n=NAMEFIX[m.n]||m.n.toUpperCase();c.name=m.n==='United States of America'?'United States':m.n;m.c=c;c.m=m;c.lon=lon;c.lat=lat;
     c.coins=Math.round(c.pop*0.01);c.votes=Math.round(Math.sqrt(c.pop/1e6)*4.8)||1;c.attr=Math.round(c.pop/1e6*0.675)||1;
     const dep=['concrete','gold','oil','iron','rubber','wood','rare','uranium'];const g=hash(m.id+'d');c.dep=[];for(let i=0;i<8;i++)if((g>>i)&1||i===(g%8))c.dep.push(dep[i]);if(c.dep.length>5)c.dep.length=5;
