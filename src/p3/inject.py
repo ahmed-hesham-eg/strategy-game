@@ -18,6 +18,9 @@ _uf="const UF=(function(){const S1=['Al','Bran','Cor','Dal','Em','Fen','Gor','Ha
 if "const UF=(function(){" not in h:
     h=h.replace("function leader(iso){\n  const h=H('L26'+iso)",_uf+"function leader(iso){\n  const h=H('L26'+iso)",1)
 h=h.replace("f=FIRST[((h>>>3)%FIRST.length)]","f=UF(iso)",1)
+_o="f=r.f[(h>>>3)%r.f.length],l=r.l[(h>>>7)%r.l.length];"
+if _o in h and "P3LS" not in h:
+    h=h.replace(_o,"hn=h+((window.P3LS&&window.P3LS[iso])|0),f=r.f[(hn>>>3)%r.f.length],l=r.l[(hn>>>7)%r.l.length];",1)
 js=''.join(open(f,encoding='utf-8').read()+'\n' for f in sorted(glob.glob(os.path.join(here,'p3_*.js'))))
 assert '</script>' not in js
 blk='<script id="p3">\n'+js+'</script>\n'
