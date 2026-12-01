@@ -1037,7 +1037,7 @@ function ttpl(t){var cs=[],k=t,r=cre();
  var nums=k.match(NUM)||[];k=k.replace(NUM,'{n}');
  if(!cs.length&&!nums.length)return null;
  var a=G.AR4&&AR4.s&&AR4.s[k];if(!a)return null;var i=0,j=0;
- return a.replace(/\{([nc])\}/g,function(m,x){if(x==='c'){var v=cs[j++];return v===undefined?'':nm(v)}var v2=nums[i++];return v2===undefined?'':'\u2066'+v2.replace('-','\u2212')+'\u2069'})}
+ return a.replace(/\{([nc])\}/g,function(m,x){if(x==='c'){var v=cs[j++];return v===undefined?'':nm(v)}var v2=nums[i++];if(v2===undefined)return '';if(/^[+-]/.test(v2))return sg(v2);return '\u2066'+v2+'\u2069'})}
 
 function thead(t){if(!/^(Branch b|B)onus /.test(t)||t.indexOf(' \u00b7 ')<0)return null;
  return t.split(' \u00b7 ').map(function(p){var m;
