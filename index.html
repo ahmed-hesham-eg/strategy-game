@@ -459,6 +459,8 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -6000,7 +6002,7 @@ window.NX51=function(t){const u=t.replace(/[\u2066-\u2069]/g,'').trim();const nu
 }catch(e){console.log('nx51',e)}})();
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261201085056';
+window.BUILD50='20261201090056';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6334,6 +6336,10 @@ window.addEventListener('load',function(){
 
 
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
+
+
+
 
 
 
@@ -8053,7 +8059,7 @@ var RULES=[
  [/^(.+?) \((\d+) days\) at your current speed\.$/,function(m){return dur(m[1])+' ('+ard(m[2])+') بسرعتك الحالية.'}],
  [/^needs a Research Lab\.$/,function(){return 'يحتاج مختبر أبحاث.'}],
  [/^([\d.,kKM]+) coins\.$/,function(m){return m[1]+' عملة.'}],
- [/^x([\d.]+) \(labs x([\d.]+), scientists x([\d.]+), power x([\d.]+), funding x([\d.]+)\)\.$/,function(m){return '\u2066x'+m[1]+'\u2069 (المختبرات x'+m[2]+'، العلماء x'+m[3]+'، الكهرباء x'+m[4]+'، التمويل x'+m[5]+').'}],
+ [/^x([\d.]+) \(labs x([\d.]+), scientists x([\d.]+), power x([\d.]+), funding x([\d.]+)\)\.$/,function(m){return sg('x'+m[1])+' (المختبرات '+sg('x'+m[2])+'، العلماء '+sg('x'+m[3])+'، الكهرباء '+sg('x'+m[4])+'، التمويل '+sg('x'+m[5])+').'}],
  [/^0, build a lab\.$/,function(){return '0، ابنِ مختبراً.'}],
  [/^(.+)\.$/,function(m){var a=G.AR4&&AR4.s&&AR4.s[m[1]];return a?a+'.':null}],
  [/^Tier (\w+)\. Level (\d)\/5\.$/,function(m){return 'الفئة '+m[1]+'. المستوى '+m[2]+'/5.'}],
@@ -11151,8 +11157,6 @@ if(/^#p3t89/.test(location.hash)){setTimeout(async function(){const out={err:[]}
 })();
 
 </script>
-
-
 
 
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
