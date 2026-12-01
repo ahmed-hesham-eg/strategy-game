@@ -10033,6 +10033,18 @@ if(location.hash==='#pf12'){window.addEventListener('load',()=>{setTimeout(()=>{
   if(S.speed!==1)err.push('dec: close did not resume (rs was '+rs+')');
   S.scene9=null;
   if(!document.getElementById('pfchip'))err.push('time chip missing');
+  /* chip/clock consistency (playtest S22 #1): while chip shows paused, zero day drift; after resume, single-interval rate */
+  PREF22.pause='always';setSpeed(1);S.scene9={id:'e2_flood',d0:S.day};openScene9();evalPause50();
+  const chipShown=document.getElementById('pfchip')&&document.getElementById('pfchip').style.display!=='none';
+  if(!chipShown)err.push('chip not shown while paused by decision');
+  const dA=S.day;await wait(7000);
+  if(S.day!==dA)err.push('clock advanced while pause chip shown ('+dA+' -> '+S.day+')');
+  closeModal();await wait(700);evalPause50();
+  if(S.speed!==1)err.push('did not resume after closing decision');
+  const dB=S.day;await wait(6000);
+  const adv=S.day-dB;if(adv<1||adv>4)err.push('resume rate wrong: '+adv+' days in 6s at speed 1 (expected 1-4)');
+  setSpeed(0);S.scene9=null;
+
   /* every management screen stays unpaused in default mode */
   const mgmt=[['mail','openMail()'],['settings','openSet22()'],['menu','openMenu()'],['resources','openRes(0)'],['research','openResearch()'],['trade','openTrade()'],['army','openArmy()'],['sheet','openSheet(\'FRA\')']];
   PREF22.pause='dec';setSpeed(1);
