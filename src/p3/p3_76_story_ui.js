@@ -104,7 +104,7 @@ ST.open=function(){ST.reg();const q=ST.q();const cx=ST.cx();const a=ST.actOf(q.a
  let h='<div style="background:rgba(255,255,255,.5);border:1px solid rgba(120,90,30,.35);border-radius:8px;padding:6px 8px;margin-bottom:6px"><b style="font-size:13px">'+U('Act')+' '+a.roman+': '+ST.actT(a,'name')+'</b><div style="'+sm+';opacity:.85;margin-top:2px">'+ST.actT(a,'goal')+'</div></div>';
  const rv=cx.rival?(isAr()?ST.cnAr(cx.rival.iso):P3.name(cx.rival.iso)):'';
  h+='<div style="'+sm+';background:rgba(255,255,255,.4);border-radius:6px;padding:5px 7px;margin-bottom:4px"><b>'+U('What the story reads right now')+'</b><div style="margin-top:2px;line-height:1.5">'
-  +(isAr()?'الرضا الشعبي '+num(Math.round(cx.appr)+'%')+' &middot; الخزينة تكفي '+num(Math.round(cx.days))+' يومًا &middot; الجيش مقابل '+rv+' '+num(cx.ra.toFixed(2))+'x'+(cx.weak?' &middot; العلاقات مع '+ST.cnAr(cx.weak.iso)+' '+num(Math.round(cx.rel(cx.weak.iso))):'')
+  +(isAr()?'الرضا الشعبي '+num(Math.round(cx.appr)+'%')+' &middot; الخزينة تكفي '+num(Math.round(cx.days))+' يومًا &middot; <span style="white-space:nowrap">جيش '+rv+' يعادل '+num(Math.round(cx.ra*100)+'%')+' من جيشك</span>'+(cx.weak?' &middot; <span style="white-space:nowrap">العلاقات مع '+ST.cnAr(cx.weak.iso)+' '+num(Math.round(cx.rel(cx.weak.iso)))+'</span>':'')
   :'Mood '+Math.round(cx.appr)+'% &middot; treasury '+Math.round(cx.days)+' days &middot; army vs '+rv+' '+cx.ra.toFixed(2)+'x'+(cx.weak?' &middot; '+cx.weak.name+' relations '+Math.round(cx.rel(cx.weak.iso)):''))+'</div></div>';h+='<!--NX-->';
  a.chapters.forEach(function(id,i){const b=ST.byId(id);if(!b)return;const d=q.done[id];const tk=ST.tk(b,cx);
   let ev=null;try{ev=EVENTS.find(function(e){return e.id===id})}catch(e){}

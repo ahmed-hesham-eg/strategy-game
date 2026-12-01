@@ -17,7 +17,7 @@ function nA(x){return '\u2066'+x+'\u2069'}
 function cnA(iso){try{return window.P3S&&P3S.cnAr?P3S.cnAr(iso):CD[iso].name}catch(e){return iso}}
 const ROLE_AR={'Prime Minister':'رئيس الوزراء','Chancellor':'المستشار','President':'الرئيس','Supreme Leader':'المرشد الأعلى','King':'الملك','Emir':'الأمير','General Secretary':'الأمين العام','Strongman President':'الرئيس القوي','Leader':'الزعيم'};
 const AR_STEPS={
- hello:{t:function(){return 'أهلًا يا '+S.name+'. أنت '+(ROLE_AR[role()]||role())+'، وبلدك '+cnA(MY)},txt:function(){let extra='';try{const p=profile(MY);const t=p.t;const lst=function(a){return (a||[]).map(function(x){return cnA(typeof x==='string'?x:(x&&x.iso)||x)}).join('، ')};if(t&&t.allies&&t.allies.length)extra+=' <b>الحلفاء:</b> '+lst(t.allies)+'.';if(t&&t.rivals&&t.rivals.length)extra+=' <b>الخصوم:</b> '+lst(t.rivals)+'.'}catch(e){}
+ hello:{t:function(){return (S.name&&S.name!=='Commander'?'أهلًا يا '+S.name:'أهلًا أيها القائد')+'. أنت '+(ROLE_AR[role()]||role())+'، وبلدك '+cnA(MY)},txt:function(){let extra='';try{const p=profile(MY);const t=p.t;const lst=function(a){return (a||[]).map(function(x){return cnA(typeof x==='string'?x:(x&&x.iso)||x)}).join('، ')};if(t&&t.allies&&t.allies.length)extra+=' <b>الحلفاء:</b> '+lst(t.allies)+'.';if(t&&t.rivals&&t.rivals.length)extra+=' <b>الخصوم:</b> '+lst(t.rivals)+'.'}catch(e){}
    return 'القرار الآن بين يديك.'+extra+' البداية الموجَّهة تستغرق نحو '+nA(5)+' دقائق. الوقت متوقف حتى تضغط تشغيل.'},btn:'ابدأ الدليل'},
  top:{t:function(){return 'أرقامك'},txt:function(){return 'من اليسار إلى اليمين: <b>الهيبة</b> (الاحترام الذي تكسبه من الأهداف)، <b>الحديد</b>، <b>الخشب</b>، <b>السكان</b>، و<b>العملات</b> (مع التغيّر اليومي). اضغط مطولًا على أي رقم لترى ما الذي يحرّكه. الأخضر يعني نموًّا والأحمر يعني تراجعًا.'}},
  power:{t:function(){return nA(1)+'. ابنِ الطاقة'},txt:function(){return 'المصانع والمناجم تحتاج إلى طاقة. افتح <b>البناء</b> (زر الرافعة) وابنِ <b>محطة طاقة حرارية</b> واحدة.'}},
@@ -55,6 +55,7 @@ function screenOpen(){try{const d=document.querySelector('.dlg');if(d&&d.offsetW
 function render(){
  const u=ensureUi();if(!active()){u.c.style.display='none';u.r.style.display='none';return}
  const t=T(),s=STEPS[t.i];if(!s){finish();return}
+ if(s.big&&screenOpen()){u.c.style.display='none';u.c._h=null;u.r.style.display='none';return}
  const open=screenOpen()&&!s.big,done=s.done?s.done():false,can=s.next||done||s.big;
  let h='';
  if(open){const side=innerWidth>innerHeight*1.5,ex=!!t.exp;h='<div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap"><b style="font-size:10px;color:#7a4a00;flex:1 1 100%">'+uA('Guide ','الدليل ')+nA(t.i+'/'+(STEPS.length-1))+'</b><span style="flex:1 1 100%;font-size:11px;line-height:1.25;cursor:pointer" onclick="P3TUT.exp()"><b>'+sT(s)+'</b>'+(ex||!side?': '+sX(s).replace(/<[^>]+>/g,''):' <u>'+uA('more','المزيد')+'</u>')+'</span>'+(can?P3.btn(uA('Next','التالي'),'P3TUT.next()','green'):'')+'<span style="font-size:10px;text-decoration:underline;cursor:pointer" onclick="P3TUT.skip()">'+uA('Skip','تخطَّ')+'</span></div>'}

@@ -76,7 +76,7 @@ function show(b){const q=Q();const cx=ST.cx();
  try{inbox10({cat:b.cat||'politics',title:tok10(b.title,tk),from:b.from||'Your office',story:b.id,
    body:'<p class="pt" style="font-size:12px">Why now: '+tok10('{cause}',tk)+'</p><p class="pt" style="font-size:12px;opacity:.85">The decision is open for '+(b.lapse||14)+' days. No answer is also an answer.</p><div class="btn gold" style="margin-top:6px" onclick="openScene9()">Open the chapter</div>'});
   try{ST.mailStamp&&ST.mailStamp(b,tk)}catch(e){console.log('mail stamp',e)}
-  wnews(tok10(b.title,tk)+'. Open it to decide.')}catch(e){console.log('story show',e)}}
+  wnews(tok10(b.title,tk)+((window.PREF22&&PREF22.lang==='ar')?'. افتحها لتقرر.':'. Open it to decide.'))}catch(e){console.log('story show',e)}}
 
 
 /* ---------- the chapter card: cause, text, advisers, and the options always in the footer ---------- */
@@ -123,7 +123,7 @@ function advance(){const q=Q();q.act=q.act+1;q.actDay=S.day;q.nextDay=S.day+3;
  P3.st().story=q;
  try{chron9('Act '+q.act+' begins: '+(a?a.name:''));
   if(a)inbox10({cat:'politics',title:'Act '+q.act+': '+a.name,from:'The story',body:'<p class="pt" style="font-size:12px">'+a.open+'</p>'});
-  if(a)wnews('Act '+q.act+': '+a.name)}catch(e){}}
+  if(a)wnews((window.PREF22&&PREF22.lang==='ar')?('الفصل \u2066'+q.act+'\u2069: '+((a.ar&&a.ar.name)||a.name)):('Act '+q.act+': '+a.name))}catch(e){}}
 
 /* ---------- which chapter is waiting for the slot, if any ---------- */
 ST.due=function(){const q=Q();if(!MY||!S.day||S.over)return null;
