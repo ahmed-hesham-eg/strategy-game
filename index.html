@@ -480,6 +480,8 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -5662,7 +5664,7 @@ let _mig59p=null;
 function ensureMig59(){if(window.MIG59)return Promise.resolve(true);if(_mig59p)return _mig59p;
   _mig59p=new Promise(res=>{try{const sc=document.createElement('script');sc.src='prem/mig59.js';sc.onload=()=>res(true);sc.onerror=()=>{window.ERRMIG59='mig59 load failed';res(false)};document.head.appendChild(sc)}catch(e){res(false)}});return _mig59p}
 const MIGX59={'\u0642\u0627\u0626\u062f':'Commander','\u0627\u0644\u0642\u0627\u0626\u062f':'Commander'};
-const _migRe59=[];
+const _migRe59=[];const _migSub59=[];
 function migStr59(s){
   const M=window.MIG59;if(!M)return s;
   if(M.exact[s])return M.exact[s];
@@ -5672,7 +5674,9 @@ function migStr59(s){
   if(!AR59.test(s))return s;
   const T=M.tpl;
   for(let i=0;i<T.length;i++){const e=T[i];let re=_migRe59[i];if(re===undefined){try{re=new RegExp('^(?:'+e[0]+')$')}catch(er){re=null}_migRe59[i]=re}
-    if(!re)continue;const m=s.match(re);if(!m)continue;let out=e[1];for(let k=0;k<e[2].length;k++){let tok=m[k+1]||'';if(AR59.test(tok))tok=migStr59(tok);out=out.split('{'+e[2][k]+'}').join(tok)}return out}
+    if(!re)continue;const m=s.match(re);if(!m)continue;let out=e[1];for(let k=0;k<e[2].length;k++){let tok=m[k+1]||'';if(AR59.test(tok))tok=(M.names&&M.names[tok])||migStr59(tok);out=out.split('{'+e[2][k]+'}').join(tok)}return out}
+  if(M.sub){const N=M.names||{};for(let i=0;i<M.sub.length;i++){const e=M.sub[i];let re=_migSub59[i];if(re===undefined){try{re=new RegExp(e[0],'g')}catch(er){re=null}_migSub59[i]=re}
+    if(!re)continue;s=s.replace(re,function(){const a=arguments;let out=e[1];for(let k=0;k<e[2].length;k++){let tok=a[k+1]||'';if(AR59.test(tok))tok=N[tok]||migStr59(tok);out=out.split('{'+e[2][k]+'}').join(tok)}return out})}}
   return s}
 function migWalk59(o,dep){
   if(o===null||o===undefined)return o;
@@ -6041,7 +6045,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261201140806';
+window.BUILD50='20261201163020';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6374,6 +6378,8 @@ window.addEventListener('load',function(){
 
 
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
+
 
 
 
