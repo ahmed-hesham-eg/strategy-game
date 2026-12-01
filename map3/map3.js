@@ -116,10 +116,10 @@ function isAr3(){try{var d=document.documentElement;if(typeof PREF22!=='undefine
 var ARN3={};
 /* countries with no ISO2 code in AR22.I3 (Somaliland, N. Cyprus, Siachen Glacier) and subdivision codes that make
    Intl.DisplayNames throw (TWN='CN-TW') get their Arabic name from the same name table lane 4 uses (ALIAS51/nameAr). */
-var AL51={'w. sahara':'الصحراء الغربية','s. sudan':'جنوب السودان','palestine':'فلسطين','taiwan':'تايوان','somaliland':'أرض الصومال','kosovo':'كوسوفو','french guiana':'غويانا الفرنسية','n. cyprus':'شمال قبرص','siachen glacier':'نهر سياتشين الجليدي'};
+var AL51={'ashmore and cartier is.':'جزر أشمور وكارتييه','indian ocean ter.':'أقاليم المحيط الهندي','w. sahara':'الصحراء الغربية','s. sudan':'جنوب السودان','palestine':'فلسطين','taiwan':'تايوان','somaliland':'أرض الصومال','kosovo':'كوسوفو','french guiana':'غويانا الفرنسية','n. cyprus':'شمال قبرص','siachen glacier':'نهر سياتشين الجليدي'};
 function arn3(iso,nm){
-  if(ARN3[iso]!==undefined)return ARN3[iso];var r='';
-  try{var a2=(typeof AR22!=='undefined')&&AR22.I3&&AR22.I3[iso];if(a2){var v=new Intl.DisplayNames(['ar'],{type:'region'}).of(a2);if(v&&v!==a2&&/[\u0600-\u06ff]/.test(v))r=v}}catch(e){if(!arl3.w){arl3.w={}}if(!arl3.w[iso]){arl3.w[iso]=1;try{console.warn('map3 arl3: Arabic name lookup failed for '+nm+' ('+iso+'): '+e)}catch(x){}}window.ERR3=''+e}
+  if(ARN3[iso]!==undefined)return ARN3[iso];var r=AL51[String(nm==null?'':nm).toLowerCase()]||'';
+  if(!r)try{var a2=(typeof AR22!=='undefined')&&AR22.I3&&AR22.I3[iso];if(a2){var v=new Intl.DisplayNames(['ar'],{type:'region'}).of(a2);if(v&&v!==a2&&/[\u0600-\u06ff]/.test(v))r=v}}catch(e){if(!arl3.w){arl3.w={}}if(!arl3.w[iso]){arl3.w[iso]=1;try{console.warn('map3 arl3: Arabic name lookup failed for '+nm+' ('+iso+'): '+e)}catch(x){}}window.ERR3=''+e}
   if(!r)r=AL51[String(nm==null?'':nm).toLowerCase()]||'';
   if(!r&&typeof AR4tu==='function'){try{var t3=AR4tu(nm);if(t3&&t3!==nm&&/[\u0600-\u06ff]/.test(t3))r=t3}catch(e2){}}
   ARN3[iso]=r;return r}
