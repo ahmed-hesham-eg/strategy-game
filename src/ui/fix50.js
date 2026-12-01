@@ -434,6 +434,8 @@ window.realLeft50=function(x){try{const R=rate42();return R.r>0?Math.max(0,Math.
 /* Arabic pause pill: the Paused cue is CSS content in kit60.css (lane 2 file); override here (lane1) */
 (function(){try{const s=document.createElement('style');s.textContent='html.arfont #pz50:after{content:"متوقفة"!important}';document.head.appendChild(s)}catch(e){}})();
 
+/* RTL base for the deploy footer note (lane1) */
+(function(){try{const st=document.createElement('style');st.textContent='html.ar .cost>div{direction:rtl;unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* re-render the start-picker dossier when the language changes (lane1) */
 (function(){const w=()=>{const f=window.lang22;if(!f||f._pk53)return;const g=function(){const r=f.apply(this,arguments);try{if(S&&S.pick&&S.sel&&document.querySelector('#dos60 .pn,.pn .hd')){const t=setTimeout(()=>{try{selectStart(S.sel)}catch(e){}},30)}}catch(e){}return r};g._pk53=1;window.lang22=g;try{lang22=g}catch(e){}};w();setTimeout(w,1500);setTimeout(w,4000)})();
 /* real capitals for the generated minor states whose capital was the country name (lane1) */
