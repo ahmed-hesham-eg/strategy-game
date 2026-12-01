@@ -12,6 +12,9 @@ function names(){
  if(NM)return NM;NM=Object.assign({},ALIAS51);
  try{var cd=V('CD'),dn=new Intl.DisplayNames(['ar'],{type:'region'});
   for(var i in cd){var a2=G.AR22&&G.AR22.I3&&G.AR22.I3[i];if(!a2)continue;try{var ar=dn.of(a2);if(ar&&ar!==a2)NM[cd[i].name.toLowerCase()]=ar}catch(e2){}}}catch(e){}
+ try{var SN=V('SHORTN'),NF=V('NAMEFIX');for(var i5 in cd){var c5=cd[i5],n5=NM[c5.name.toLowerCase()];if(!n5)continue;
+  if(SN&&SN[i5])NM[String(SN[i5]).toLowerCase()]=n5;
+  var mn=c5.m&&c5.m.n;if(mn){NM[String(mn).toLowerCase()]=n5;if(NF&&NF[mn])NM[String(NF[mn]).toLowerCase()]=n5}}}catch(e){}
  return NM}
 function nameAr(v){
  var s=String(v==null?'':v),l=s.toLowerCase();if(ALIAS51[l])return ALIAS51[l];
