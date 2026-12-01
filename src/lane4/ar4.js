@@ -108,6 +108,9 @@ var RULES=[
 [/^(Amir|Karim|Laila|Omar|Nadia|Yusuf|John|Maria|Chen|Ivan|Sara|Pedro|Anna|Hans|Kenji|Fatima|Diego|Elena|Tariq|Mei) (Hassan|Smith|Wang|Petrov|Silva|Khan|Garcia|Mueller|Sato|Nasser|Ibrahim|Rossi|Okafor|Costa|Novak)$/,function(m){var F={Amir:'أمير',Karim:'كريم',Laila:'ليلى',Omar:'عمر',Nadia:'نادية',Yusuf:'يوسف',John:'جون',Maria:'ماريا',Chen:'تشن',Ivan:'إيفان',Sara:'سارة',Pedro:'بيدرو',Anna:'آنا',Hans:'هانس',Kenji:'كينجي',Fatima:'فاطمة',Diego:'دييغو',Elena:'إيلينا',Tariq:'طارق',Mei:'ماي'},L={Hassan:'حسن',Smith:'سميث',Wang:'وانغ',Petrov:'بيتروف',Silva:'سيلفا',Khan:'خان',Garcia:'غارسيا',Mueller:'مولر',Sato:'ساتو',Nasser:'ناصر',Ibrahim:'إبراهيم',Rossi:'روسي',Okafor:'أوكافور',Costa:'كوستا',Novak:'نوفاك'};return F[m[1]]+' '+L[m[2]]}],
 [/^(\d+) \/ (\d+)$/,function(m){return '\u2066'+m[1]+' / '+m[2]+'\u2069'}],
 [/^Need$/,function(){return 'يلزم'}],
+[/^(Pandemic|Oil shock|Famine) hits the world(: all countries are affected\.)?$/,function(m){var N={'Pandemic':'جائحة','Oil shock':'صدمة النفط','Famine':'مجاعة'};return N[m[1]]+' تضرب العالم'+(m[2]?': كل الدول متأثرة.':'')}],
+[/^(A new disease spreads\. Hospitals are full\.|Oil prices jump\. Budgets shrink everywhere\.|Harvests fail in many regions\. Food is short\.) AI countries are hit too, and many change plans for about (\d+) days\.$/,function(m){var B={'A':'ينتشر مرض جديد. المستشفيات ممتلئة.','O':'ترتفع أسعار النفط. تنكمش الميزانيات في كل مكان.','H':'تفشل المحاصيل في مناطق كثيرة. الغذاء شحيح.'};return B[m[1].charAt(0)]+' الدول التي يقودها الذكاء الاصطناعي متأثرة أيضًا، وكثير منها يغيّر خططه لنحو \u2066'+m[2]+'\u2069 يومًا.'}],
+[/^Your losses: (\S+) units \(strength (\S+)\)\. Enemy losses: strength (\S+)\.$/,function(m){return 'خسائرك: \u2066'+m[1]+'\u2069 وحدة (تعادل قوة \u2066'+m[2]+'\u2069). خسائر العدو: \u2066'+m[3]+'\u2069 من قوته القتالية.'}],
 /* hand ui rules (lane1) */
 [/^(.+) (iron|food|oil)(?: \(have (.+)\))?$/,function(m){return sg(m[1])+' '+ru(m[2])+(m[3]?' (المتوفر '+sg(m[3])+')':'')}],
 [/^Occupied (\d+)%$/,function(m){return 'المحتل '+sg(m[1]+'%')}],
@@ -706,7 +709,6 @@ var RULES=[
 [/^The country is not yours yet\. Send more troops or sign a peace deal\.$/,function(){return 'البلد لم يصبح لك بعد. أرسل المزيد من القوات أو وقّع اتفاق سلام.'}],
 [/^Their defence has collapsed\.$/,function(){return 'انهار دفاعهم.'}],
 [/^Open the War room to sign a peace deal\.$/,function(){return 'افتح غرفة الحرب لتوقيع اتفاق سلام.'}],
-[/^Your losses: (\S+) units \(strength (\S+)\)\. Enemy losses: strength (\S+)\.$/,function(m){return 'خسائرك: \u2066'+m[1]+'\u2069 وحدة (القوة \u2066'+m[2]+'\u2069). خسائر العدو: القوة \u2066'+m[3]+'\u2069.'}],
 [/^(Infantry|APC|Cannons|Tanks|Helicopters|Bombers|Submarines|Aircraft Carriers|Warships):$/,function(m){var U={Infantry:'المشاة',APC:'ناقلات الجند',Cannons:'المدفعية',Tanks:'الدبابات',Helicopters:'المروحيات',Bombers:'القاذفات',Submarines:'الغواصات','Aircraft Carriers':'حاملات الطائرات',Warships:'السفن الحربية'};return U[m[1]]+':'}],
 [/^Sent force (\S+) (?:vs|مقابل) defending force (\S+) \(each swings (\d+)% by luck\)$/,function(m){return 'القوة المرسلة \u2066'+m[1]+'\u2069 مقابل القوة المدافعة \u2066'+m[2]+'\u2069 (يتأرجح كل جانب \u2066'+m[3]+'%\u2069 بالحظ)'}],
 [/^Your force: (\S+) (?:vs|مقابل) their defence: (\S+?)(\. Likely to lose\.)?$/,function(m){return 'قوتك: \u2066'+m[1]+'\u2069 مقابل دفاعهم: \u2066'+m[2]+'\u2069'+(m[3]?'. الخسارة مرجحة.':'')}],

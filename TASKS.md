@@ -243,3 +243,4 @@ QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unv
 
 QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unverified after 100s and 113s timeouts.
 - FIX53f DONE: Spies tab '0 / 5' order and 'ترقية الشبكة 2k' bidi. Proof tests/spy53.py spy53.png.
+- FIX53n: Oil shock/Pandemic/Famine event mail localized; loss line reworded (no mismatched parenthetical). Not bugs: mil tab empty = intel tab shown (counts sum), first-contact hamza intact. Lang pref persists (ws_pref). Proof tests/ev53.py mil53.py lang53.py
