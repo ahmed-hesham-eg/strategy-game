@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>High Office - Main menu</title>
+<link rel="icon" href="../icon-192.png"><link rel="stylesheet" href="kit.css">
+<style>
+.menu-bg{background-image:url(../assets/prem/menu_bg.webp)}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,4,2,.82) 0%,rgba(6,4,2,.35) 48%,rgba(6,4,2,.1) 100%)}
+.title{position:absolute;left:5%;top:50%;transform:translateY(-52%);width:46%}
+.kicker{font-size:.85rem;letter-spacing:.34em;text-transform:uppercase;color:#d9c08a;text-shadow:0 .1rem .3rem #000;margin-bottom:.5rem}
+.logo{font-size:clamp(2.6rem,19vh,4.6rem);line-height:.92;margin:0}
+.logo span{display:block}
+.logo .sm{font-size:.5em;letter-spacing:.5em;margin-left:.1em}
+.tag{margin:.7rem 0 0;font-size:1rem;font-style:italic;color:#ead7aa;text-shadow:0 .1rem .3rem #000;max-width:20rem}
+.panel{position:absolute;right:4%;top:50%;transform:translateY(-50%);width:min(19rem,42%);padding:.9rem .9rem .8rem}
+.panel .hd{text-align:center;font-size:.8rem;margin:0}
+.panel .btn{width:100%;margin-top:.45rem;justify-content:flex-start;padding-left:1rem}
+.panel .btn small{display:block;font-size:.66rem;letter-spacing:.04em;text-transform:none;font-weight:400;opacity:.85;margin-top:.1rem}
+.panel .btn .t{display:flex;flex-direction:column;line-height:1.1}
+.ver{position:absolute;left:2.5%;bottom:.5rem;font-size:.7rem;color:#bda878;letter-spacing:.1em;text-shadow:0 .05rem .2rem #000}
+.modal{position:absolute;inset:0;display:none;place-items:center;background:rgba(0,0,0,.6);z-index:10}
+.modal.on{display:grid}
+.modal .parch{width:min(22rem,86%);padding:1rem}
+.modal h2{margin:0;text-align:center;font-size:1.05rem}
+.row{display:flex;justify-content:space-between;align-items:center;min-height:44px;border-bottom:1px solid rgba(90,60,20,.3);font-size:.95rem}
+.sw{width:3.2rem;height:44px;display:grid;place-items:center;background:none;border:0;cursor:pointer;padding:0}
+.sw i{display:block;width:2.6rem;height:1.3rem;border-radius:1rem;background:#7a6a50;border:1px solid #4a3216;position:relative;transition:background .2s}
+.sw i::after{content:"";position:absolute;top:.1rem;left:.12rem;width:.95rem;height:.95rem;border-radius:50%;background:#f6e3a4;box-shadow:0 .05rem .15rem #000;transition:left .2s}
+.sw[aria-pressed=true] i{background:#3f7a46}.sw[aria-pressed=true] i::after{left:1.4rem}
+.pl{font-size:.9rem;line-height:1.35;margin:.5rem 0}
+</style></head>
+<body>
+<div class="stage">
+ <div class="bg menu-bg"></div><div class="shade"></div><div class="vig"></div><div class="grain"></div>
+ <canvas id="dust" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+
+ <div class="title fade-in">
+  <div class="kicker">A game of nations</div>
+  <h1 class="logo emb"><span>High</span><span>Office</span></h1>
+  <p class="tag">Power is slow. Every choice has a cost, and every cost has a cause.</p>
+ </div>
+
+ <nav class="panel parch fade-in" style="animation-delay:.25s" aria-label="Main menu">
+  <h2 class="hd emb-ink">Main menu</h2><hr class="rule">
+  <a class="btn" id="b-continue" href="loading.html"
+     data-mock="wire:save-slot. Label and age come from the latest autosave."><span class="t">Continue<small id="cont-sub"></small></span></a>
+  <a class="btn" id="b-new" href="intro.html"><span class="t">New game<small>Pick a country and take office</small></span></a>
+  <button class="btn" id="b-load" data-act="load"><span class="t">Load game<small>Choose a saved game</small></span></button>
+  <button class="btn sec" id="b-set" data-act="settings"><span class="t">Settings</span></button>
+  <button class="btn sec" id="b-how" data-act="how"><span class="t">How to play</span></button>
+ </nav>
+ <div class="ver" data-mock="wire:build-version">Build 0.0 (mock)</div>
+
+ <div class="modal" id="m-settings" role="dialog" aria-modal="true" aria-label="Settings"><div class="parch">
+  <h2 class="emb-ink">Settings</h2><hr class="rule">
+  <div class="row">Music<button class="sw" aria-pressed="true" aria-label="Music"><i></i></button></div>
+  <div class="row">Sound effects<button class="sw" aria-pressed="true" aria-label="Sound effects"><i></i></button></div>
+  <div class="row">Reduce motion<button class="sw" aria-pressed="false" aria-label="Reduce motion"><i></i></button></div>
+  <p class="pl" data-mock="wire:settings-store">These switches are mock. They save nothing yet.</p>
+  <button class="btn" data-close>Close</button></div></div>
+ <div class="modal" id="m-load" role="dialog" aria-modal="true" aria-label="Load game"><div class="parch">
+  <h2 class="emb-ink">Load game</h2><hr class="rule">
+  <div class="row" data-mock="wire:save-slots"><span>Brazil, day 147</span><span>Autosave</span></div>
+  <div class="row" data-mock="wire:save-slots"><span>Japan, day 62</span><span>Slot 1</span></div>
+  <div class="row" data-mock="wire:save-slots"><span>Empty</span><span>Slot 2</span></div>
+  <p class="pl" data-mock="wire:save-slots">Mock list. Real slots come from the save system.</p>
+  <button class="btn" data-close>Close</button></div></div>
+ <div class="modal" id="m-how" role="dialog" aria-modal="true" aria-label="How to play"><div class="parch">
+  <h2 class="emb-ink">How to play</h2><hr class="rule">
+  <p class="pl">1. Pick a country. Read its dossier.</p>
+  <p class="pl">2. Watch food, energy, money and mood.</p>
+  <p class="pl">3. Tap any number to see why it moved.</p>
+  <p class="pl">4. Each choice costs something. Plan before you act.</p>
+  <button class="btn" data-close>Close</button></div></div>
+</div>
+<script src="mock.js"></script>
+<script>
+(function(){
+ var s=HO_MOCK.save, c=document.getElementById('b-continue');
+ if(s.has){document.getElementById('cont-sub').textContent=s.label+". "+s.why}else{c.setAttribute('disabled','');c.removeAttribute('href');document.getElementById('cont-sub').textContent="No saved game"}
+ if(/dev=1/.test(location.search))document.body.classList.add('dev');
+ function close(){var m=document.querySelector('.modal.on');if(m){m.classList.remove('on');return true}return false}
+ [['load','m-load'],['settings','m-settings'],['how','m-how']].forEach(function(p){document.querySelector('[data-act='+p[0]+']').onclick=function(){document.getElementById(p[1]).classList.add('on');document.querySelector('#'+p[1]+' .btn').focus()}});
+ document.querySelectorAll('[data-close]').forEach(function(b){b.onclick=close});
+ document.querySelectorAll('.modal').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m)close()})});
+ document.querySelectorAll('.sw').forEach(function(b){b.onclick=function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')}});
+ HO_BACK(close); /* Escape closes the top window only; the menu itself is the root */
+ /* dust motes: few, slow, restrained */
+ var cv=document.getElementById('dust'),x=cv.getContext('2d'),W,H,P=[];
+ function rs(){W=cv.width=cv.clientWidth;H=cv.height=cv.clientHeight}rs();addEventListener('resize',rs);
+ for(var i=0;i<28;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*1.4+.4,v:Math.random()*.00006+.00002,a:Math.random()*.5+.2,p:Math.random()*6});
+ var red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ function f(t){x.clearRect(0,0,W,H);P.forEach(function(q){q.y-=q.v*16;q.x+=Math.sin(t/3000+q.p)*.0002;if(q.y<-.02){q.y=1.02;q.x=Math.random()}
+  x.fillStyle='rgba(255,226,160,'+(q.a*(.6+.4*Math.sin(t/900+q.p)))+')';x.beginPath();x.arc(q.x*W,q.y*H,q.r,0,7);x.fill()});if(!red)requestAnimationFrame(f)}
+ requestAnimationFrame(f);
+})();
+</script></body></html>
