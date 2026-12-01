@@ -322,16 +322,20 @@ pickEvent10=function(){const it=_pe.apply(this,arguments);try{const d=it&&LB.byI
   it.tk.whyE=withLang('en',function(){return d.c(x)});it.tk.whyA=withLang('ar',function(){return d.ca(x)});if(x.rs)it.tk.res=x.rs;LB.bind(d,it.tk)}}catch(e){console.log('lb pick',e)}return it};
 const _ib=inbox10;
 inbox10=function(m){try{if(m&&m.ev&&LB.byId(m.ev)&&S.scene9&&S.scene9.id===m.ev)m.lbk={id:m.ev,tk:Object.assign({},S.scene9.tk)}}catch(e){}return _ib.apply(this,arguments)};
+/* A coin amount in a decision is a share of the treasury (amt10). The option chip shows it before the choice, but the charge, any coin effect and the result line were computed after the cost came off, so the result line could read a different figure (-2.8k against a -2.9k chip). Inside a pick, and when the result line is rebuilt later, amt10 now reads the treasury as it was when the option was chosen. */
+let SNAP=null;const _a10=amt10;
+amt10=function(f){if(SNAP===null)return _a10(f);const c=S.coins;S.coins=SNAP;try{return _a10(f)}finally{S.coins=c}};
+function withSnap(c0,fn){const o=SNAP;SNAP=(typeof c0==='number')?c0:null;try{return fn()}finally{SNAP=o}}
 const _p9=pick9;
-pick9=function(i){const it=S.scene9;const d=it&&LB.byId(it.id);const r=_p9.apply(this,arguments);
- try{if(d&&!S.scene9){const ib=(S.inbox10||[]).find(function(m){return m.lbk&&m.lbk.id===d.id&&!m.lbd});if(ib){ib.lbd={i:i};LB.sync()}}}catch(e){console.log('lb pick9',e)}return r};
+pick9=function(i){const it=S.scene9;const d=it&&LB.byId(it.id);const c0=S.coins;const o=SNAP;SNAP=c0;let r;try{r=_p9.apply(this,arguments)}finally{SNAP=o}
+ try{if(d&&!S.scene9){const ib=(S.inbox10||[]).find(function(m){return m.lbk&&m.lbk.id===d.id&&!m.lbd});if(ib){ib.lbd={i:i,c0:c0};LB.sync()}}}catch(e){console.log('lb pick9',e)}return r};
 /* inbox titles and decided answers follow the language */
 LB.sync=function(){const A=isAr();let ev;
  (S.inbox10||[]).forEach(function(m){if(!m.lbk)return;const d=LB.byId(m.lbk.id);if(!d)return;
   try{ev=EVENTS.find(function(e){return e.id===d.id})}catch(e){ev=null}if(!ev)return;
   m.title=tok10(A&&d.ar&&d.ar.t?d.ar.t:d.t,m.lbk.tk);
   if(m.lbd&&ev.opts[m.lbd.i]){const o=ev.opts[m.lbd.i];
-   m.body='<p class="pt">'+(A?'اخترت: ':'You chose: ')+'<b>'+tok10(A&&d.ar&&d.ar.o&&d.ar.o[m.lbd.i]?d.ar.o[m.lbd.i][0]:o.t,m.lbk.tk)+'</b>.</p><p class="pt" style="font-size:12px">'+pv10(d.opts[m.lbd.i],m.lbk.tk)+'</p>'}})};
+   m.body='<p class="pt">'+(A?'اخترت: ':'You chose: ')+'<b>'+tok10(A&&d.ar&&d.ar.o&&d.ar.o[m.lbd.i]?d.ar.o[m.lbd.i][0]:o.t,m.lbk.tk)+'</b>.</p><p class="pt" style="font-size:12px">'+withSnap(m.lbd.c0,function(){return pv10(d.opts[m.lbd.i],m.lbk.tk)})+'</p>'}})};
 const _ms=ST.mailSync;
 ST.mailSync=function(){try{_ms&&_ms.apply(this,arguments)}catch(e){}try{LB.sync()}catch(e){console.log('lb sync',e)}};
 const _l=window.lang22;
