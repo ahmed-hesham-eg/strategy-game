@@ -25,8 +25,18 @@ setTimeout(async function(){
    out.table.push({s:name,open:d?1:0,t:ttl,n:hits.length,u:uniq.length,ex:uniq.slice(0,3)});
    out.surfaces++;
  };
+ /* wait until the translation pass has settled: the dialog's text must stop changing for two checks */
+ const settle=async function(){
+   let prev='',same=0;
+   for(let i=0;i<20;i++){
+     await sl(150);
+     const d=last();const t=d?(d.textContent||''):'';
+     if(t===prev){if(++same>=2)return} else {same=0}
+     prev=t;
+   }
+ };
  const go=async function(name,fn){
-   try{const r=fn();if(r&&r.then)await r;await sl(120);
+   try{const r=fn();if(r&&r.then)await r;await settle();
      const d=last();rec(name,scan(d||document.body),d);
      try{closeModal()}catch(e){}
      await sl(80);
