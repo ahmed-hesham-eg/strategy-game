@@ -53,9 +53,9 @@ const _pv=pv10;
 const MINAR={hea:'الصحة',edu:'التعليم',eco:'الاقتصاد',def:'الدفاع',for:'الخارجية',sec:'الأمن'};
 function pvAr(o,tk){const P=[],G='#17701f',R0='#a81818',A='#7a4e00';
  const g=function(t,c){P.push('<span style="color:'+c+';display:inline-block;unicode-bidi:isolate">'+t+'</span>')};
- const sg=function(v){return num((v>0?'+':'\u2212')+Math.abs(v))};const f=o.fx||{};
- if(o.cost&&o.cost.coins)g('التكلفة '+num(fmt(amt10(o.cost.coins))),R0);
- if(f.coins)g((f.coins>0?'+':'\u2212')+num(fmt(amt10(f.coins))),f.coins>0?G:R0);
+ const sg=function(v){return numL((v>0?'+':'\u2212')+Math.abs(v))};const f=o.fx||{};
+ if(o.cost&&o.cost.coins)g('التكلفة '+numL(fmt(amt10(o.cost.coins))),R0);
+ if(f.coins)g(numL((f.coins>0?'+':'\u2212')+fmt(amt10(f.coins))),f.coins>0?G:R0);
  if(f.prestige)g('الهيبة '+sg(f.prestige),G);
  if(f.appr)g('الرضا '+sg(f.appr),f.appr>0?G:R0);
  if(f.army)g('الجيش '+numL((f.army>0?'+':'\u2212')+Math.abs(Math.round(f.army*1000)/10)+'%'),f.army>0?G:R0);
@@ -79,7 +79,7 @@ pv10=function(o,tk){if(isAr()){try{return pvAr(o||{},tk||{})}catch(e){}}let s=_p
     s=(keep&&!/No direct effect/.test(keep)?keep+' &middot; ':'')+e.join(' &middot; ')}
   }catch(err){}
   return s}
- try{const f=(o&&o.fx)||{};const e=[];const sg=function(v){return num((v>0?'+':'\u2212')+Math.abs(v))};
+ try{const f=(o&&o.fx)||{};const e=[];const sg=function(v){return numL((v>0?'+':'\u2212')+Math.abs(v))};
   if(f.loy)e.push('ولاء الجيش '+sg(f.loy));
   if(f.exh)e.push('إنهاك الحرب '+sg(f.exh));
   if(f.opp)e.push('المعارضة '+sg(f.opp)+' نقطة');

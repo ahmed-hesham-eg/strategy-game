@@ -18,7 +18,7 @@ function loc(m){try{if(!m||!m.eid||story(m.eid))return;const ev=evOf(m.eid);if(!
  if(m.kind==='in')m.title=t;
  else if(m.kind==='exp'){m.title=L.exp+t;m.body=L.expBody}
  else if(m.kind==='exp1'){m.title=t;m.body=L.expBody1}
- else if(m.kind==='out'){m.title=t;const o=ev.opts&&ev.opts[m.oi];if(o)m.body='<p class="pt">'+L.chose+'<b>'+tok10(o.t,m.tk||{})+'</b>.</p><p class="pt" style="font-size:12px">'+pv10(o,m.tk||{})+'</p>'}
+ else if(m.kind==='out'){m.title=t;const o=ev.opts&&ev.opts[m.oi];if(o)m.body='<p class="pt">'+L.chose+'<b>'+tok10(o.t,m.tk||{})+'</b>.</p><p class="pt" style="font-size:12px">'+((window.P3LB&&P3LB.withSnap&&typeof m.c0==="number")?P3LB.withSnap(m.c0,function(){return pv10(o,m.tk||{})}):pv10(o,m.tk||{}))+'</p>'}
  }catch(e){}}
 function locChron(c){try{if(!c||!c.eid||story(c.eid))return;const ev=evOf(c.eid);if(!ev)return;
  if(c.kind==='exp')c.t=T().pass(tok10(ev.title,c.tk||{}));
@@ -30,8 +30,8 @@ const _i=inbox10;inbox10=function(m){
   (S.inbox10||[]).forEach(function(x){if(x.eid===m.eid&&x.kind==='in'&&!x.ev)x.kind='exp1'})}}catch(e){}
  return _i.apply(this,arguments)};
 const _c=chron9;chron9=function(t){const r=_c.apply(this,arguments);try{const c=S.chron&&S.chron[0];if(c&&c.t===t&&S.scene9&&!story(S.scene9.id)&&/^You let the matter of "/.test(t)){c.eid=S.scene9.id;c.kind='exp';c.tk=Object.assign({},S.scene9.tk||{})}}catch(e){}return r};
-const _p=pick9;pick9=function(i){const it=S.scene9;const ib=it&&(S.inbox10||[]).find(function(m){return m.ev===it.id});const c0=S.chron&&S.chron[0];const r=_p.apply(this,arguments);
- try{if(it&&ib&&ib.ev===null&&!story(it.id)){ib.eid=it.id;ib.kind='out';ib.oi=i;ib.tk=Object.assign({},it.tk||{})}
+const _p=pick9;pick9=function(i){const it=S.scene9;const ib=it&&(S.inbox10||[]).find(function(m){return m.ev===it.id});const c0=S.chron&&S.chron[0];const cc0=S.coins;const r=_p.apply(this,arguments);
+ try{if(it&&ib&&ib.ev===null&&!story(it.id)){ib.eid=it.id;ib.kind='out';ib.oi=i;ib.c0=cc0;ib.tk=Object.assign({},it.tk||{})}
   const c=S.chron&&S.chron[0];if(it&&!story(it.id)&&c&&c!==c0){c.eid=it.id;c.kind='out';c.oi=i;c.tk=Object.assign({},it.tk||{})}}catch(e){}return r};
 const _om=openMail;openMail=function(){(S.inbox10||[]).forEach(loc);return _om.apply(this,arguments)};
 

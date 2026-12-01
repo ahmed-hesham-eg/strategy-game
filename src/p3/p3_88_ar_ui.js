@@ -63,6 +63,7 @@ function logFix(s){const m0=/^((?:[^:\n]{1,40}: )?)(.+)$/.exec(s);if(!m0)return 
   return pre+out}return null}
 P3.arUi=X;
 const LV=X;
+function put(n,r){const p=n.parentNode;if(!p||!/\u2066[+\-\u2212]/.test(r)){n.nodeValue=r;return}const parts=r.split(/(\u2066[^\u2069]*\u2069)/),fr=document.createDocumentFragment();parts.forEach(function(pt){if(!pt)return;if(pt.charCodeAt(0)===0x2066&&/^\u2066[+\-\u2212]/.test(pt)){const sp=document.createElement('span');sp.setAttribute('dir','ltr');sp.setAttribute('data-sg','1');sp.style.unicodeBidi='isolate';sp.textContent=pt.slice(1,-1);fr.appendChild(sp)}else fr.appendChild(document.createTextNode(pt))});p.replaceChild(fr,n)}
 function fix(t){
  const s=t.trim();if(!s||!/[A-Za-z]/.test(s))return t;
  if(X.hasOwnProperty(s)){const i=t.indexOf(s);return t.slice(0,i)+X[s]+t.slice(i+s.length)}
@@ -87,9 +88,9 @@ function fix(t){
  return ch?o:t}
 P3.arUiFix=fix;
 function pass(root){if(!ar()||!root)return;try{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const a=[];let n;while(n=w.nextNode())a.push(n);
- a.forEach(function(n){const v=n.nodeValue;if(!v||!/[A-Za-z]/.test(v))return;const r=fix(v);if(r!==v)n.nodeValue=r})}catch(e){}}
+ a.forEach(function(n){const v=n.nodeValue;if(!v||!/[A-Za-z]/.test(v))return;const r=fix(v);if(r!==v)put(n,r)})}catch(e){}}
 P3.arUiPass=pass;
-try{const mo=new MutationObserver(function(ms){if(!ar())return;ms.forEach(function(m){if(m.type==='characterData'){const v=m.target.nodeValue,r=v&&/[A-Za-z]/.test(v)?fix(v):v;if(r!==v)m.target.nodeValue=r}else m.addedNodes.forEach(function(n){if(n.nodeType===3){const v=n.nodeValue,r=fix(v);if(r!==v)n.nodeValue=r}else if(n.nodeType===1)pass(n)})})});
+try{const mo=new MutationObserver(function(ms){if(!ar())return;ms.forEach(function(m){if(m.type==='characterData'){const v=m.target.nodeValue,r=v&&/[A-Za-z]/.test(v)?fix(v):v;if(r!==v)put(m.target,r)}else m.addedNodes.forEach(function(n){if(n.nodeType===3){const v=n.nodeValue,r=fix(v);if(r!==v)put(n,r)}else if(n.nodeType===1)pass(n)})})});
  mo.observe(document.body,{childList:true,subtree:true,characterData:true})}catch(e){}
 const _l=window.lang22;if(typeof _l==='function')window.lang22=function(){const r=_l.apply(this,arguments);try{pass(document.body)}catch(e){}return r};
 
