@@ -7,7 +7,7 @@ class B:
                 tabs=json.load(urllib.request.urlopen('http://127.0.0.1:%d/json'%int(os.environ.get('PORT','9333'))+'')); break
             except Exception: time.sleep(.3)
         t=[x for x in tabs if x['type']=='page'][0]
-        s.ws=websocket.create_connection(t['webSocketDebuggerUrl'],max_size=None); s.i=0; s.logs=[]
+        s.ws=websocket.create_connection(t['webSocketDebuggerUrl'],max_size=None); s.i=0; s.logs=[]; s.console=[]
         s.cmd('Page.enable'); s.cmd('Runtime.enable')
         s.view(w,h,dpr)
     def cmd(s,m,**p):
@@ -15,6 +15,9 @@ class B:
         while True:
             r=json.loads(s.ws.recv())
             if r.get('method')=='Runtime.exceptionThrown': s.logs.append(r['params']['exceptionDetails'].get('exception',{}).get('description','exc')[:200])
+            if r.get('method')=='Runtime.consoleAPICalled':
+                try: s.console.append(' '.join(str(a.get('value','')) for a in r['params'].get('args',[]))[:2000])
+                except Exception: pass
             if r.get('id')==s.i: return r.get('result',r.get('error'))
     def view(s,w,h,dpr=1):
         s.cmd('Emulation.setDeviceMetricsOverride',width=w,height=h,deviceScaleFactor=dpr,mobile=False); s.w,s.h=w,h
