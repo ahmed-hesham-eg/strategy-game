@@ -5895,12 +5895,17 @@ function overlayOpen(){try{
   if(typeof F1!=='undefined'&&F1.style.display!=='none'&&F1.innerHTML)return true;
   if(typeof FL!=='undefined'&&FL.style.display!=='none'&&FL.innerHTML)return true;
   return false}catch(e){return false}}
-setInterval(()=>{try{
-  if(!S||S.pick||!S.missions||S.over||titleUp()){if(S&&S.rs50&&titleUp()){const s=S.rs50;S.rs50=0;resume50(s)}chip();return}
-  if(overlayOpen()){if(S.speed>0&&!window.__noap){const again=!!S.rs50;S.rs50=S.speed;setSpeed(0);if(again)toast('Time is paused while a window is open. Close it to resume.')}}
-  else if(S.rs50){window._free50=(window._free50||0)+1;if(window._free50>=2){window._free50=0;const s=S.rs50;S.rs50=0;resume50(s)}}
-  if(overlayOpen())window._free50=0;
-  chip()}catch(e){}},250);
+window.decisionOpen50=function(){try{return !!(F2&&F2.innerHTML&&/pick9\(/.test(F2.innerHTML))}catch(e){return false}};
+window.evalPause50=function(){try{
+  if(!S||S.pick||!S.missions||S.over||titleUp()){if(S&&S.rs50&&titleUp()){const s=S.rs50;S.rs50=0;window.__apr50=0;resume50(s)}chip();return}
+  const pm=(window.PREF22&&PREF22.pause)||'dec';
+  const ov=overlayOpen();const dec=ov&&decisionOpen50();
+  const want=ov&&!window.__noap&&(pm==='always'||(pm==='dec'&&dec));
+  if(want){if(S.speed>0){const again=!!S.rs50;S.rs50=S.speed;window.__apr50=dec?'decision':'window';setSpeed(0);if(again)toast('Time is paused while '+(dec?'a decision':'a window')+' is open. Close it to resume.')}}
+  else if(S.rs50){window._free50=(window._free50||0)+1;if(window._free50>=2){window._free50=0;const s=S.rs50;S.rs50=0;window.__apr50=0;resume50(s)}}
+  if(ov)window._free50=0;
+  chip()}catch(e){}};
+setInterval(window.evalPause50,250);
 })();
 /* keep scroll position when an open panel is re-rendered by a game tick */
 (function(){
@@ -9961,4 +9966,91 @@ SV.max=400000;
 
 
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/strings_en.js"></script><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
+
+<script>
+/* player-feel round items 1+2: time chip, pause-mode setting, calm gap, deadline floor, popups to inbox */
+(function(){
+/* time bar: speed, pause state (with reason), next to the date */
+setInterval(function(){try{const d=document.getElementById('date');if(!d||!d.parentNode)return;
+ let c=document.getElementById('pfchip');
+ if(!c){c=document.createElement('span');c.id='pfchip';c.style.cssText='margin-left:6px;padding:1px 7px;border-radius:8px;background:#0006;border:1px solid #c8a24a66;color:#f6e7b0;font:600 10px system-ui;white-space:nowrap;vertical-align:middle';d.parentNode.insertBefore(c,d.nextSibling)}
+ let t='';
+ if(window.S&&S.missions&&!S.pick){t=S.speed===0?(window.__apr50?(window.__apr50==='decision'?'Paused - decision open':'Paused - window open'):'Paused'):(S.speed>1?'Fast forward':'Speed x1')}
+ if(c.textContent!==t)c.textContent=t;c.style.display=t?'':'none'}catch(e){}},400);
+/* setting: Pause when a window is open (Decisions only default / Never / Always) */
+try{const _os=window.openSet22;window.openSet22=function(){const r=_os&&_os.apply(this,arguments);try{
+ const m=document.querySelector('#f2 .ibody')||document.getElementById('f2');
+ if(m&&!m.querySelector('.pf50set')){const cur=(PREF22.pause||'dec');
+  const b=function(v,t){return '<div class="btn '+(cur===v?'green':'teal')+'" onclick="pref22(\'pause\',\''+v+'\');openSet22()">'+t+'</div>'};
+  const d=document.createElement('div');d.className='pf50set';
+  d.innerHTML='<b>Pause when a window is open</b><div style="display:flex;gap:8px;flex-wrap:wrap">'+b('dec','Decisions only')+b('never','Never')+b('always','Always')+'</div>';
+  m.appendChild(d)}}catch(e){}return r}}catch(e){}
+/* calm gap: after a decision, no new non-urgent decision for 35 game days (90 real seconds at normal speed); urgent chain crises at most one per 30 days */
+try{const _p9=pick9;pick9=function(i){const r=_p9.apply(this,arguments);try{S.calm50=S.day+35}catch(e){}return r}}catch(e){}
+try{const _pe=pickEvent10;pickEvent10=function(){
+ try{if(window.S&&S.missions&&S.day<(S.calm50||0)){
+  const q=S.chain10||[];const qi=q.findIndex(x=>x.due<=S.day);
+  if(qi>=0&&(S.day-(S.lastUrg50||-999)>=30)){S.lastUrg50=S.day;return _pe.apply(this,arguments)}
+  return null}}catch(e){}
+ return _pe.apply(this,arguments)}}catch(e){}
+/* deadline floor: never expires while unseen or open; after opening, at least 30s + 1s per 4 words before it can lapse */
+try{const _os9=openScene9;openScene9=function(){const it=S.scene9;const r=_os9.apply(this,arguments);
+ try{if(it&&!it.seen){it.seen=1;it.d0=S.day;const c=card10(it);const txt=c?(c.title+' '+(c.ev&&c.ev.opts?c.ev.opts.map(o=>o.t||'').join(' '):'')+' '+(c.body||'')):'';it.words=txt.split(/\s+/).filter(Boolean).length;it.openAt=Date.now()}}catch(e){}return r}}catch(e){}
+const _td=tickDay;tickDay=function(){try{const it=S&&S.scene9;
+ if(it&&!(window.isStory9&&isStory9())){
+  if(!it.seen){it.d0=S.day}
+  else{const open=window.F2&&/pick9\(/.test(F2.innerHTML||'');
+   const floor=it.openAt?(Date.now()-it.openAt)<(30000+Math.ceil((it.words||0)/4)*1000):false;
+   if((open||floor)&&S.day-it.d0>=CFG10.expireDays)it.d0=S.day-CFG10.expireDays+1}}
+ }catch(e){}
+ return _td.apply(this,arguments)};
+/* messages and news go to the inbox, not popups */
+try{const _im=infoModal;infoModal=function(t,b,k,btn){try{
+ if(window.S&&S.missions&&!S.pick&&/^(The world reacts|Food shortage|Spy ring uncovered)$/.test(t)){inbox10({cat:'world',title:t,from:'Foreign ministry',body:b});toast('New mail: '+t);return}}catch(e){}
+ return _im.apply(this,arguments)}}catch(e){}
+})();
+</script>
+<script>
+/* #pf12 gate: pause modes, time chip, calm gap, urgent cap, deadline floor */
+if(location.hash==='#pf12'){window.addEventListener('load',()=>{setTimeout(()=>{
+ const pre=document.createElement('pre');const done=err=>{pre.textContent='AUDIT '+JSON.stringify({err:err});document.body.appendChild(pre)};
+ (async()=>{const err=[];const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ try{S.name='T';S.pick=false;beginGame('EGY');closeModal();try{if(window.P3&&P3.st&&P3.st().story)P3.st().story.nextDay=1e9}catch(e){}
+  /* pause modes */
+  PREF22.pause='never';setSpeed(1);openMenu();evalPause50();
+  if(S.speed!==1)err.push('never: menu paused the game');
+  closeModal();PREF22.pause='always';setSpeed(1);openMenu();evalPause50();
+  if(S.speed!==0||window.__apr50!=='window')err.push('always: menu did not pause (speed '+S.speed+', reason '+window.__apr50+')');
+  closeModal();await wait(700);evalPause50();
+  if(S.speed!==1)err.push('always: close did not resume');
+  PREF22.pause='dec';setSpeed(1);openMenu();evalPause50();
+  if(S.speed!==1)err.push('dec: management window paused');
+  closeModal();
+  S.scene9={id:'e_flood',d0:S.day};openScene9();evalPause50();
+  if(S.speed!==0||window.__apr50!=='decision')err.push('dec: decision window did not pause (speed '+S.speed+', reason '+window.__apr50+')');
+  const rs=S.rs50;closeModal();await wait(700);evalPause50();
+  if(S.speed!==1)err.push('dec: close did not resume (rs was '+rs+')');
+  S.scene9=null;
+  if(!document.getElementById('pfchip'))err.push('time chip missing');
+  /* calm gap */
+  setSpeed(0);S.day=50;S.calm50=85;S.chain10=[];S.d24next=0;S.scene9=null;
+  for(let i=0;i<400;i++){S.last10={};if(pickEvent10()!==null){err.push('calm: non-urgent decision offered');break}}
+  S.chain10=[{id:'e2_flood_after',due:50,tok:{me:'EGY'}}];S.lastUrg50=0;
+  const u1=pickEvent10();
+  if(!u1||u1.id!=='e2_flood_after')err.push('calm: due urgent chain not offered');
+  if(S.lastUrg50!==50)err.push('urgent day not stamped');
+  S.chain10=[{id:'e2_flood_after',due:50,tok:{me:'EGY'}}];
+  if(pickEvent10()!==null)err.push('second urgent inside a month allowed');
+  /* deadline floor */
+  const ed=CFG10.expireDays;CFG10.expireDays=2;
+  S.calm50=0;S.scene9={id:'e_flood',d0:59};S.day=60;
+  tickDay();tickDay();tickDay();
+  if(!S.scene9)err.push('unseen decision expired');
+  else{S.scene9.seen=1;S.scene9.openAt=Date.now();S.scene9.words=200;
+   for(let i=0;i<5;i++)tickDay();
+   if(!S.scene9)err.push('decision lapsed inside the reading floor');}
+  S.scene9=null;CFG10.expireDays=ed;
+ }catch(e){err.push('EX '+(e&&e.message))}
+ done(err)})()},4200)})}
+</script>
 </body></html>
