@@ -84,8 +84,6 @@ var RULES=[
  [/^on your debt$/,function(){return 'على دينك'}],
  [/^Treasury: (.+)\. Raise taxes in State affairs, or trade and build to earn more\.$/,function(m){return 'الخزينة: '+m[1]+'. ارفع الضرائب في شؤون الدولة، أو تاجر وابنِ لتكسب أكثر.'}],
  [/^Net per day: (.+)$/,function(m){return 'الصافي يوميًا: '+sg(m[1])}],
- [/^\u2212(\d[\d.,]*[kMB]?)$/,function(m){return sg('\u2212'+m[1])}],
- [/^-(\d[\d.,]*[kMB]?)$/,function(m){return sg('-'+m[1])}],
  /* FIX53as: toast/banner/ticker class - wrappers whole, variable content translated at the source or through tu/nm */
  [/^Battle won at (.+)\. See the report in your inbox\.$/,function(m){return 'فوز في معركة في '+(nm(m[1])||m[1])+'. راجع التقرير في صندوق الوارد.'}],
  [/^Battle lost at (.+)\. See the report in your inbox\.$/,function(m){return 'خسارة معركة في '+(nm(m[1])||m[1])+'. راجع التقرير في صندوق الوارد.'}],
