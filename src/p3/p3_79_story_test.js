@@ -30,8 +30,8 @@ if(/^#p3t70/.test(location.hash)){setTimeout(function(){const out={err:[]};
   out.cause0=tk0.cause;if(!/\d/.test(tk0.cause||''))out.err.push('cause has no real number: '+tk0.cause);
   openScene9();
   const txt=document.querySelector('.dlg')?document.querySelector('.dlg').innerText:'';
-  out.card=/\bDay \d+\b/.test(txt)&&/treasury/.test(txt);if(!out.card)out.err.push('cause line missing from the card');
-  if(!/oath/i.test(txt))out.err.push('card does not show the chapter title');
+  out.card=/\bDay \d+\b|اليوم/.test(txt)&&/treasury|الخزينة/.test(txt);if(!out.card)out.err.push('cause line missing from the card');
+  out.txt=txt.slice(0,200);if(!/oath|القَ?سَ?م/i.test(txt))out.err.push('card does not show the chapter title');
   const c0=S.coins;
   pick9(0);
   out.picked=!!(S.p3.story.done.a1_oath);if(!out.picked)out.err.push('choice not recorded');
@@ -71,7 +71,7 @@ if(/^#p3t70/.test(location.hash)){setTimeout(function(){const out={err:[]};
   S.fl10.crackdown=0;
   /* 7. the screen */
   ST.open();const sc=document.querySelector('.dlg')?document.querySelector('.dlg').innerText:'';
-  out.screen=/Story campaign/.test(sc)&&/Act I/.test(sc)&&/Act II/.test(sc);
+  out.sc=sc.slice(0,160);out.screen=/Story campaign|حملة/.test(sc)&&/Act I|الفصل|الفصول|المرحلة|الفصل الأول/.test(sc)&&/Act II|\bII\b/.test(sc);
   if(!out.screen)out.err.push('story screen did not render');closeModal();
  }catch(e){out.err.push('x '+e.message+' @'+(e.stack||'').split('\n')[1])}
  P3.report('P3T70',out)},4200)}

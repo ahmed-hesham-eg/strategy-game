@@ -171,7 +171,7 @@ if(/^#p3t40/.test(location.hash)){setTimeout(async function(){const out={err:[],
   out.labels=labels.length;out.miss=miss;if(miss.length)out.err.push('unmatched: '+miss.join('; '));
   /* explain popup content */
   const d=document.createElement('div');d.className='row';d.innerHTML='<span>Mood</span><span>62%</span>';document.body.appendChild(d);const res=X.explain(d.children[1]);d.remove();
-  out.key=res.key;if(res.key!=='mood')out.err.push('wrong rule '+res.key);if(!/Mood now/.test(document.body.innerText))out.err.push('popup missing live values');closeModal();
+  out.key=res.key;if(res.key!=='mood')out.err.push('wrong rule '+res.key);if(!/Mood now|المزاج الآن/.test(document.body.innerText))out.err.push('popup missing live values');closeModal();
   /* real screens: share of numbers that get a specific rule */
   const scr={treasury:function(){openTreasury()},resources:function(){openRes(0)},build:function(){openBuild()},army:function(){openArmy()},gov:function(){openGov()},nation:function(){openNation()},war:function(){openWar47()},pop:function(){popRules()},embassy:function(){openEmbassy()},research:function(){openResearch()},rank:function(){openRank29()},trade:function(){openTrade()}};
   let tot=0,hit=0;const bad=[];Object.keys(scr).forEach(function(k){try{closeModal();closeMain();scr[k]();}catch(e){out.err.push(k+' open: '+e.message);return}
@@ -185,7 +185,7 @@ if(/^#p3t40/.test(location.hash)){setTimeout(async function(){const out={err:[],
   closeModal();
   const tn=[...document.querySelectorAll('#top *')].find(function(e){return e.children.length===0&&/\d/.test(e.textContent)});
   tn.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,clientX:10,clientY:10}));await new Promise(function(z){setTimeout(z,800)});
-  out.longPress=/You tapped/.test(document.body.innerText)?1:0;if(!out.longPress)out.err.push('long press did not open explanation');
+  out.longPress=/You tapped|ضغطت على/.test(document.body.innerText)?1:0;if(!out.longPress)out.err.push('long press did not open explanation');
   tn.dispatchEvent(new PointerEvent('pointerup',{bubbles:true}));closeModal();
   const sh=location.hash.slice(6);
   if(sh==='s1'){closeModal();closeMain();openGov();const e=[...document.querySelectorAll('#fl *')].find(function(e){return e.children.length===0&&/%/.test(e.textContent)&&e.textContent.length<20});if(e)X.explain(e)}
