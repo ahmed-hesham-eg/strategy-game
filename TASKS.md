@@ -247,3 +247,4 @@ QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unv
 
 QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unverified after 100s and 113s timeouts.
 - FIX53f DONE: Spies tab '0 / 5' order and 'ترقية الشبكة 2k' bidi. Proof tests/spy53.py spy53.png.
+- FIX53o: deploy footer note RTL base (final period now at line end). Unit labels already correct on tip. Trade-label-at-start not reproduced. Proof tests/dep54.py dep54.png
