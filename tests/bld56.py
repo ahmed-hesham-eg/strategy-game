@@ -1,0 +1,18 @@
+import sys,time,json
+sys.path.insert(0,'/tmp/strategy-game/tests')
+from cdp import B
+b=B(1280,720,1); b.go('file:///tmp/strategy-game/index.html?r=9#x',4.5)
+def clk(t): b.ev("(()=>{const e=[...document.querySelectorAll('#menu60 *,#intro60 *,#start *')].filter(x=>x.children.length===0||x.tagName==='BUTTON').find(x=>x.textContent.trim().toLowerCase()==='%s');if(e)e.click()})()"%t)
+clk('new game'); time.sleep(.8); b.ev("document.querySelector('#nm60').value='T'")
+clk('begin'); time.sleep(1.5); clk('skip'); time.sleep(1.5)
+b.ev("S.pick&&beginGame('MEX')");time.sleep(2.5);b.ev("closeModal();closeModal();setSpeed(0);S.coins=1e7;for(const k in S.res)S.res[k]=1e5")
+b.ev("PREF22.lang='ar';lang22()");time.sleep(.8)
+b.ev("openBuildModal('thermal')");time.sleep(1)
+print(b.ev("document.querySelector('.mdl').innerText.replace(/\\n/g,' / ')"));b.shot('b56a')
+b.ev("window.__t=[];const o=toast;toast=function(t){__t.push(t);o.apply(this,arguments)}")
+b.ev("doBuild(false)");time.sleep(.15);print("toastEl",b.ev("document.querySelector('#toast').textContent+' || '+document.querySelector('#newsbar span').textContent"));b.shot("b56t");time.sleep(.6)
+print('toasts',b.ev("JSON.stringify(__t)"));print('bar',b.ev("document.querySelector('#newsbar span').textContent"));b.shot('b56b')
+b.ev("closeModal();openBuild()");time.sleep(3);b.shot('b56c')
+print(b.ev("[...document.querySelectorAll('.dlg *,.mdl *,#modal *')].filter(e=>e.children.length==0&&/\\+\\s*[0-9]|[0-9]\\s*\\+/.test(e.textContent)).map(e=>e.tagName+'.'+e.className+':'+e.textContent.trim()+':'+e.parentNode.className).join(' | ')"))
+print(b.ev("[...document.querySelectorAll('.dt38,.bcnt .grn')].map(e=>[...e.textContent].map(c=>c.charCodeAt(0).toString(16)).join(' ')+' dir='+getComputedStyle(e).direction+' ub='+getComputedStyle(e).unicodeBidi).join(' ## ')"))
+b.close()

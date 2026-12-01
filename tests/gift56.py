@@ -1,0 +1,18 @@
+import sys,time,json
+sys.path.insert(0,'/tmp/strategy-game/tests')
+from cdp import B
+b=B(430,860,1); b.go('file:///tmp/strategy-game/index.html?r=9#x',4.5)
+def clk(t): b.ev("(()=>{const e=[...document.querySelectorAll('#menu60 *,#intro60 *,#start *')].filter(x=>x.children.length===0||x.tagName==='BUTTON').find(x=>x.textContent.trim().toLowerCase()==='%s');if(e)e.click()})()"%t)
+clk('new game'); time.sleep(.8)
+print('name field:',b.ev("document.querySelector('#nm60').value+' | ph='+document.querySelector('#nm60').placeholder"))
+b.ev("document.querySelector('#nm60').value='T'")
+clk('begin'); time.sleep(1.5); clk('skip'); time.sleep(1.5)
+b.ev("S.pick&&beginGame('NGA')");time.sleep(2.5);b.ev("closeModal();closeModal();setSpeed(0)")
+b.ev("PREF22.lang='ar';lang22()");time.sleep(.8)
+b.ev("CD.GHA.ide=CD[MY].ide;openSheet('GHA',2)");time.sleep(1.2)
+b.ev("actClick('ideo')");time.sleep(.4);print('toast',b.ev("document.getElementById('toast').textContent+' w='+document.getElementById('toast').offsetWidth"));b.shot('gift56a')
+b.ev("actClick('sov')");time.sleep(1);print(b.ev("(document.querySelector('.mdl,.dlg')||{}).innerText"));b.shot('gift56b')
+b.ev("closeModal();actClick('ideo')");time.sleep(.3)
+b.ev("openAttack('GHA')");time.sleep(1)
+print('toast after dialog on?',b.ev("document.getElementById('toast').classList.contains('on')"));b.shot('gift56c')
+b.close()
