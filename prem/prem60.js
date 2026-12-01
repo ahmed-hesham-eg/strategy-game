@@ -102,8 +102,9 @@ function resWords(c){const R=C.res,st=(window.STOCK22||{})[c.iso]||{},dep=c.dep|
   return{rich:rich.slice(0,3),short:short.slice(0,2)}}
 /* fix66: the army word blends 70% absolute rank with 30% army-per-head (formula unchanged). When the blend lands in a higher tier than the absolute rank alone, the per-head component is what lifted it, so the word says the basis ("Strong for its size" / قوي نسبةً لحجمه). Otherwise the plain tier word. */
 const ARMW60=['Token','Weak','Average','Strong','Elite'];
-function armWord60(c){const a=pct(ARM,c.army);const w=word(C.army,a*.7+pct(RAT,c.army/Math.max(1,c.pop))*.3);
-  return ARMW60.indexOf(w)>ARMW60.indexOf(word(C.army,a))?w+' for its size':w}
+function armAbs60(n){return n>=2e6?'Elite':n>=5e5?'Strong':n>=1e5?'Average':n>=2e4?'Weak':'Token'}
+function armWord60(c){const b=armAbs60(c.army),bi=ARMW60.indexOf(b),ph=ARMW60.indexOf(word(C.army,pct(RAT,c.army/Math.max(1,c.pop))));
+  return ph>=bi+2&&bi<ARMW60.length-1?ARMW60[bi+1]+' for its size':b}
 function arName(i){try{if(ar60()&&AR22&&AR22.I3&&AR22.I3[i]){const r=new Intl.DisplayNames(['ar'],{type:'region'}).of(AR22.I3[i]);if(r&&r!==AR22.I3[i])return r}}catch(e){}return CD[i].name}
 function nl(L){return (L||[]).map(x=>x.iso?arName(x.iso):x.name).join(ar60()?'، ':', ')}
 function plain(c){const w=resWords(c);const AND=' '+T('and')+' ';const nm=x=>T(x);const j=a=>a.length>1?a.slice(0,-1).map(nm).join(ar60()?'، ':', ')+AND+nm(a[a.length-1]):nm(a[0]);
