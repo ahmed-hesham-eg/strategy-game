@@ -8350,6 +8350,9 @@ if(/^#p3t76/.test(location.hash)){setTimeout(function(){const out={err:[]};
 
 
 
+
+
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
 <!--L4-BEGIN--><script>/* lane4/art4.js  (Lane 4: art and sound). One self-contained file, injected after the normal build by inject.py.
    Adds: event picture variety, minister portraits, building category pictures, big full-screen moments,
    a newspaper front page, layered synthesized sound (calm and tense music, new effects), and a haptics switch.
@@ -9363,7 +9366,7 @@ var RULES=[
 [/^Build \((\S+)\)$/,function(m){return 'ابنِ (\u2066'+m[1]+'\u2069)'}],
 [/^Hostile$/,function(){return 'عدائية'}],[/^Gifts$/,function(){return 'الهدايا'}],
 [/^(! )?(.+): (final warning|warning), (\d+) days?$/,function(m){return (m[1]?'\u200f! ':'')+(m[3]==='warning'?'تحذير':'تحذير أخير')+': '+nm(m[2])+'\u060c '+ard(m[4])}],
-[/^(! )?(.+): (\d+) days? left$/,function(m){var q=tu(m[2]);return (m[1]?'\u200f! ':'')+((q&&q.trim())||m[2])+': متبقي '+ard(m[3])}],
+[/^(! )?(.+): (\d+) days? left$/,function(m){var q=tu(m[2]);return '\u2067'+(m[1]?'! ':'')+((q&&q.trim())||m[2])+': متبقي '+ard(m[3])+'\u2069'}],
 [/^([\d.,]+[kKMB]?) coins \(have ([\d.,]+[kKMB]?)\)$/,function(m){return '\u2066'+m[1]+'\u2069 عملة (المتوفر \u2066'+m[2]+'\u2069)'}],
 [/^Strait of Hormuz: (.+) charges you extra because relations are bad \((\d+)%\)\.$/,function(m){return 'مضيق هرمز: '+nm(m[1])+' تفرض عليك رسومًا إضافية لأن العلاقات سيئة (\u2066'+m[2]+'%\u2069).'}],
 [/^Strait of Hormuz: (.+) is at war and searches ships\. Shipping costs rise\.$/,function(m){return 'مضيق هرمز: '+nm(m[1])+' في حالة حرب وتفتش السفن. ترتفع تكاليف الشحن.'}],
@@ -9663,7 +9666,4 @@ if(isAr()){setTimeout(apply,0);setTimeout(function(){try{ustart()}catch(e){}},0)
 G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0=e._en||{title:e.title,text:e.text,opts:e.opts,adv:e.adv||{}};var L=[o0.title,o0.text];(o0.opts||[]).forEach(function(o){L.push(o.t);if(o.log)L.push(o.log)});Object.keys(o0.adv||{}).forEach(function(k){L.push(o0.adv[k])});L.forEach(function(s){n++;if(!(G.AR4&&AR4.s&&AR4.s[s]))m++})});return{total:n,missing:m}};
 })();
 
-</script><!--L4-END-->
-
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
-</body></html>
+</script><!--L4-END--></body></html>

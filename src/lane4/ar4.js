@@ -688,7 +688,7 @@ var RULES=[
 [/^Build \((\S+)\)$/,function(m){return 'ابنِ (\u2066'+m[1]+'\u2069)'}],
 [/^Hostile$/,function(){return 'عدائية'}],[/^Gifts$/,function(){return 'الهدايا'}],
 [/^(! )?(.+): (final warning|warning), (\d+) days?$/,function(m){return (m[1]?'\u200f! ':'')+(m[3]==='warning'?'تحذير':'تحذير أخير')+': '+nm(m[2])+'\u060c '+ard(m[4])}],
-[/^(! )?(.+): (\d+) days? left$/,function(m){var q=tu(m[2]);return (m[1]?'\u200f! ':'')+((q&&q.trim())||m[2])+': متبقي '+ard(m[3])}],
+[/^(! )?(.+): (\d+) days? left$/,function(m){var q=tu(m[2]);return '\u2067'+(m[1]?'! ':'')+((q&&q.trim())||m[2])+': متبقي '+ard(m[3])+'\u2069'}],
 [/^([\d.,]+[kKMB]?) coins \(have ([\d.,]+[kKMB]?)\)$/,function(m){return '\u2066'+m[1]+'\u2069 عملة (المتوفر \u2066'+m[2]+'\u2069)'}],
 [/^Strait of Hormuz: (.+) charges you extra because relations are bad \((\d+)%\)\.$/,function(m){return 'مضيق هرمز: '+nm(m[1])+' تفرض عليك رسومًا إضافية لأن العلاقات سيئة (\u2066'+m[2]+'%\u2069).'}],
 [/^Strait of Hormuz: (.+) is at war and searches ships\. Shipping costs rise\.$/,function(m){return 'مضيق هرمز: '+nm(m[1])+' في حالة حرب وتفتش السفن. ترتفع تكاليف الشحن.'}],
