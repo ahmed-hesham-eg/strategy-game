@@ -375,6 +375,8 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -5890,7 +5892,7 @@ window.NX51=function(t){const u=t.replace(/[\u2066-\u2069]/g,'').trim();const nu
 }catch(e){console.log('nx51',e)}})();
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261201055115';
+window.BUILD50='20261201055207';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6224,6 +6226,12 @@ window.addEventListener('load',function(){
 
 
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
+
+
+
+
+
 
 
 
@@ -7256,15 +7264,20 @@ ST.due=function(){const q=Q();if(!MY||!S.day||S.over)return null;
  return (ok||hard)?b:null};
 
 /* ---------- the director: one chapter at a time, from real state ---------- */
+ST.HOLDCAP=10;
 function restore(){const q=Q();if(!q.held)return;const h=q.held;q.held=null;P3.st().story=q;
  if(!S.scene9){S.scene9=h;try{setNB9()}catch(e){}}}
 function pre(){if(!MY||S.over||!S.day||S.pick||!CD[MY])return;ST.reg();const q=Q();
  if(S.scene9){const b=ST.byId(S.scene9.id);
   if(b){const d0=S.scene9.d0==null?S.day:S.scene9.d0;if(S.day-d0>=(b.lapse||14))lapse(b);return}
-  /* a random event holds the one decision slot: hold it aside if a chapter is waiting */
+  /* a pending decision (random or library) is never displaced by a chapter. The chapter waits for the answer.
+     Cap: after HOLDCAP game days of waiting, the decision expires through the normal expiry path (its own expiry mail), then the chapter shows. */
   const d=ST.due();
-  if(d&&S.day-(S.scene9.d0==null?S.day:S.scene9.d0)>=2){q.held=S.scene9;S.scene9=null;P3.st().story=q}
-  else return}
+  if(d){if(q.holdSince==null)q.holdSince=S.day;
+   if(S.day-q.holdSince>=ST.HOLDCAP){q.holdSince=null;S.scene9.d0=S.day-CFG10.expireDays;P3.st().story=q;q.holdLog=(q.holdLog||0)+1}}
+  else q.holdSince=null;
+  return}
+ q.holdSince=null;
  const a=ST.actOf(q.act);if(!a||a.stub)return;
  if(a.chapters.every(function(id){return q.done[id]})){if(ST.actOf(q.act+1))advance();return}
  const b=ST.due();if(!b)return;
@@ -9120,9 +9133,101 @@ if(/^#p3t84/.test(location.hash)){setTimeout(async function(){const out={err:[],
  P3.report('P3T84',out)},4200)}
 })();
 
+/* p3_85_hold_test.js (lane 5): #p3t85 a story chapter never displaces a pending decision.
+   A: decision answered first, chapter shows right after.  B: decision never answered, cap reached, normal expiry mail, chapter shows.
+   C: one full campaign simulated with slow, missed and instant answers; every chapter fires, in order, none skipped. */
+(function(){
+const ST=window.P3S;if(!ST)return;
+function tick(n){for(let i=0;i<n;i++){if(S.over)break;tickDay()}}
+function pend(){const id='schools_or_soldiers';const ev=EVENTS.find(function(e){return e.id===id})||EVENTS.find(function(e){return !ST.byId(e.id)&&e.opts&&e.opts.length>=2});S.scene9={id:ev.id,tk:{},d0:S.day};inbox10({cat:'politics',title:'Pending '+ev.id,from:'Test',ev:ev.id});return ev.id}
+function fresh(out){P3.testGame('EGY');P3.st().tut={i:0,done:1};closeModal();S.hoff=1;S.speed=0;ST.reg();S.coins=1e9;S.d24next=1e9;
+ /* a chapter that is due: first chapter, forced past its need gate by its hard day */
+ const q=P3.st().story;q.nextDay=S.day;const b=ST.byId(ST.actOf(q.act).chapters[0]);if(b.hard&&S.day<b.hard)S.day=b.hard;return q}
+if(/^#p3t85/.test(location.hash)){setTimeout(function(){const out={err:[]};
+ window.addEventListener('error',function(e){out.err.push(String(e.message))});
+ try{
+  const SIM=/^#p3t85c/.test(location.hash);
+  if(!SIM){
+  /* A */
+  let q=fresh(out);const first=ST.actOf(q.act).chapters[0];
+  if(S.scene9){S.scene9=null}
+  const pid=pend();if(!ST.due())out.err.push('A: chapter not due, test setup');
+  tick(3);out.A1=S.scene9&&S.scene9.id;if(out.A1!==pid)out.err.push('A: chapter displaced the pending decision, scene is '+out.A1);
+  if(q.done[first])out.err.push('A: chapter was recorded while the decision was pending');
+  out.holdSince=q.holdSince;if(q.holdSince==null)out.err.push('A: hold not started');
+  pick9(0);out.A2=S.scene9&&S.scene9.id;
+  tick(2);out.A3=S.scene9&&S.scene9.id;if(out.A3!==first)out.err.push('A: chapter did not show after the answer, scene is '+out.A3);
+  /* B */
+  q=fresh(out);const first2=ST.actOf(q.act).chapters[0];S.scene9=null;
+  const pid2=pend();const mails0=(S.inbox10||[]).length;let expiredMail=0,shown=-1;
+  for(let i=1;i<=16&&!S.over;i++){tickDay();if(S.scene9&&S.scene9.id===first2&&shown<0)shown=i;
+   if(S.scene9&&S.scene9.id===pid2&&i>11)out.err.push('B: decision still pending on tick '+i)}
+  expiredMail=(S.inbox10||[]).filter(function(m){return /Decision expired/.test(m.title||'')}).length;
+  out.B={shownOnTick:shown,expiredMails:expiredMail,holdLog:q.holdLog||0};
+  if(expiredMail!==1)out.err.push('B: expected one expiry mail, got '+expiredMail);
+  if(shown<0)out.err.push('B: chapter never showed after the cap');
+  if(shown>0&&shown<ST.HOLDCAP)out.err.push('B: chapter shown before the cap on tick '+shown);
+  const pm=(S.inbox10||[]).find(function(m){return m.title==='Pending '+pid2});if(pm&&pm.ev)out.err.push('B: the pending decision mail still answerable');
+  }else{
+  /* C: a full campaign */
+  P3.testGame('EGY');P3.st().tut={i:0,done:1};closeModal();S.hoff=1;S.speed=0;ST.reg();
+  const order=[];const total=ST.acts.reduce(function(n,a){return n+(a.stub?0:a.chapters.length)},0);
+  let held=0,missed=0,slow=0,k=0;const lateAt={};
+  const MAXD=+(window.P3SIMDAYS||(/p3t85c(\d+)/.exec(location.hash)||[0,4000])[1]);const t0=Date.now();
+  for(let d=0;d<MAXD&&!S.over;d++){if(Date.now()-t0>80000){out.cut='time';break}S.coins=1e9;S.food=1e9;
+   tickDay();k++;
+   if(P3.st().story.act>=ST.acts.length&&ST.acts[ST.acts.length-1].chapters.every(function(id){return P3.st().story.done[id]}))break;
+   const sc=S.scene9;if(!sc)continue;const isCh=!!ST.byId(sc.id);
+   if(isCh){pick9(0);continue}
+   const age=S.day-sc.d0;
+   if(lateAt[sc.id+':'+sc.d0]==null)lateAt[sc.id+':'+sc.d0]=(k%3===0)?-1:(k%7);
+   const w=lateAt[sc.id+':'+sc.d0];
+   if(w>=0&&age>=w){slow++;pick9(0)}else if(w<0)missed++}
+  const qq=P3.st().story;const done=Object.keys(qq.done).filter(function(id){const b=ST.byId(id);return b&&!b.chainOnly});
+  out.C={days:S.day,total:total,doneCh:done.length,act:qq.act,holds:qq.holdLog||0,slowAnswers:slow,missedTicks:missed};
+  /* order: log entries are newest first; the sequence of chapter ids within each act must follow the act list */
+  const seq=(qq.log||[]).filter(function(l){return l.id}).map(function(l){return l.id}).reverse();
+  let bad=[];ST.acts.forEach(function(a){if(a.stub)return;const mine=seq.filter(function(id){return a.chapters.indexOf(id)>=0});
+   let last=-1;mine.forEach(function(id){const i=a.chapters.indexOf(id);if(i<last)bad.push(a.roman+':'+id);last=i});
+   a.chapters.forEach(function(id){if(!qq.done[id])bad.push('skipped '+id)})});
+  if(bad.length)out.err.push('C: '+bad.slice(0,6).join(', '));
+  }
+ }catch(e){out.err.push('x '+e.message+' '+(e.stack||'').split('\n')[1])}
+ P3.report(/^#p3t85c/.test(location.hash)?'P3T85C':'P3T85',out)},4000)}
+})();
+
+/* p3_86_ar_ideology (lane 5): Arabic for every ideology name that can show (country dossier chip and body, relation reasons, victory text, laws, elections, mails).
+   Neutral encyclopaedic terms. Only Democracy and Conservatism were translated before. Registered as exact strings so every surface that prints the bare name follows the language. */
+(function(){
+ const W={'Socialism':'الاشتراكية','Capitalism':'الرأسمالية','Communism':'الشيوعية','Liberalism':'الليبرالية','Nationalism':'القومية','Monarchy':'الملكية','Republic':'الجمهورية','Dictatorship':'الدكتاتورية','Theocracy':'الحكم الديني','Centrism':'الوسطية','Social Democracy':'الديمقراطية الاجتماعية','Fascism':'الفاشية','Military rule':'الحكم العسكري','Military Rule':'الحكم العسكري','Provisional':'حكومة انتقالية','Authoritarian':'سلطوي','Authoritarianism':'السلطوية','Democracy':'الديمقراطية','Conservatism':'المحافظة'};
+ /* the dataset stores the adjective "Authoritarian" as the ideology: as a name it reads "الحكم السلطوي" */
+ W['Authoritarian']='الحكم السلطوي';
+ P3.arIdeology=W;
+ function install(){try{window.AR4=window.AR4||{};AR4.s=AR4.s||{};Object.keys(W).forEach(function(k){AR4.s[k]=W[k]});
+  /* the sentence forms that carry a name */
+  Object.keys(W).forEach(function(k){
+   AR4.s['Same ideology ('+k+')']='الأيديولوجيا نفسها ('+W[k]+')';
+   AR4.s['Get 60 countries to share '+k+'.']=AR4.s['Get 60 countries to share '+k+'.']||null;
+  });
+  Object.keys(AR4.s).forEach(function(k){if(AR4.s[k]===null)delete AR4.s[k]})}catch(e){}}
+ install();
+ if(typeof AR4apply==='function'){const _a=AR4apply;window.AR4apply=function(){install();return _a.apply(this,arguments)}}
+
+ if(/^#p3t86/.test(location.hash)){setTimeout(function(){const out={err:[]};try{
+  PREF22.lang='ar';S.name='T';S.pick=false;beginGame('DZA');closeModal();try{lang22()}catch(e){};
+  const names={};Object.values(CD).forEach(function(c){names[c.ide]=1});Object.keys(W).forEach(function(k){names[k]=1});
+  const box=document.createElement('div');document.body.appendChild(box);const rows=[];
+  Object.keys(names).forEach(function(k){[k,'Same ideology ('+k+')','Get 30 countries to share '+k+'. Spread it with coups and aid.'].forEach(function(t){const e=document.createElement('div');e.textContent=t;box.appendChild(e);rows.push([k,e])})});
+  AR4apply();
+  openSheet('MAR',3);AR4apply();
+  setTimeout(function(){try{
+  const bad=[];rows.forEach(function(r){const t=r[1].textContent;if(/[A-Za-z]{2,}/.test(t))bad.push(r[0]+' -> '+t.slice(0,50))});
+  out.names=Object.keys(names).length;out.surfaces=rows.length;out.leaks=bad.length;if(bad.length)out.err.push('latin left: '+bad.slice(0,5).join(' | '));
+  const d=document.querySelector('.dlg');out.sheet=!!d&&/الملكية/.test(d.innerText);if(!out.sheet)out.err.push('dossier chip not Arabic');closeModal()}catch(e){out.err.push('y '+e.message)}P3.report('P3T86',out)},600);return
+ }catch(e){out.err.push('x '+e.message)}P3.report('P3T86',out)},4000)}
+})();
+
 </script>
-
-
 
 
 <!--L4-BEGIN--><script>/* lane4/art4.js  (Lane 4: art and sound). One self-contained file, injected after the normal build by inject.py.
@@ -10490,8 +10595,6 @@ G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0
 })();
 
 </script><!--L4-END-->
-
-
 
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
 </body></html>
