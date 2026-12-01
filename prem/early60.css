@@ -1,0 +1,4 @@
+/* early60.css (fix65): first paint, before any script runs. The title art is a dark sepia globe (menu_bg.webp); paint a matching warm gradient instead of flat black, and never show the legacy serif title card - the premium menu (prem60) replaces it. #start must stay opaque: the game HUD sits behind it while scripts load. */
+html,body{background:radial-gradient(ellipse at 68% 55%,#4a2c17 0%,#241609 48%,#0c0704 100%)}
+#start{background:radial-gradient(ellipse at 68% 55%,#4a2c17 0%,#241609 48%,#0c0704 100%)!important}
+#start .stc{display:none!important}
