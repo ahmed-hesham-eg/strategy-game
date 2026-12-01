@@ -50,4 +50,55 @@ try{if(typeof renderBranch==='function'&&!renderBranch.f3){var _rb3=renderBranch
 /* research: card totals count real cards (37), not 8 rows x 5 */
 try{if(typeof openResearch==='function'&&!openResearch.f3){var _or3=openResearch;openResearch=function(){var r=_or3.apply(this,arguments);try{var ks=Object.keys(RTREE);document.querySelectorAll('.rcard').forEach(function(el,i){var k=ks[i];if(!k)return;var tot=0;RTREE[k].rows.forEach(function(rw){rw.forEach(function(n){if(n)tot++})});var rc=el.querySelector('.rcost');if(!rc)return;var m=/^(\d+)\/\d+ cards/.exec(rc.textContent);if(m){rc.textContent=m[1]+'/'+tot+' cards';var pi=el.querySelector('.pbar i');if(pi)pi.style.width=Math.min(100,Math.round(+m[1]/tot*100))+'%'}})}catch(e){window.ERR3f=''+e}return r};openResearch.f3=1}}catch(e){window.ERR3f=''+e}
 
+/* neighbour logic: the tension chain (tens27) and rival-leader mail (lead26) picked counterparts
+   from the strongest armies worldwide, so distant states (Cyprus for Argentina) used neighbour
+   templates. Now the chain picks a land neighbour (ADJ22) or, failing that, a nearby state
+   (the relTable "near" radius, 900 map px). Leader mail keeps its global pool, but a non-neighbour
+   hawk no longer claims a shared border or neighbour status (uses the fox's wording instead,
+   which is already translated). Chain mechanics, cadence and strings are unchanged. */
+try{if(typeof tickDay==='function'&&!tickDay.f3geo&&window.TENS27){
+var H3=function(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822507);h^=h>>>13;h=Math.imul(h,3266489909);h^=h>>>16;return h>>>0};
+var adj3=function(i){return ((window.ADJ22||{})[MY]||[]).indexOf(i)>=0};
+var near3=function(i){try{return adj3(i)||Math.hypot(CD[i].m.cx-CD[MY].m.cx,CD[i].m.cy-CD[MY].m.cy)<900}catch(e){return false}};
+var _td3g=tickDay;
+tickDay=function(){
+  var pend27=null,pend26=false;
+  try{
+    if(typeof MY!=='undefined'&&MY&&typeof S!=='undefined'&&S&&typeof CD!=='undefined'&&CD[MY]&&!S.over&&!S.pick&&S.day){
+      /* tens27 picks when the next day reaches S.t27next; give it a geographical pick before its global one */
+      var t=S.t27;
+      if((!t||t.done)&&S.t27next&&S.day+1>=S.t27next&&(typeof evOpen!=='function'||!evOpen())){
+        var pool=Object.keys(CD).filter(function(i){return i!==MY&&!(S.cap&&S.cap[i])&&CD[i].army&&S.rel[i]<35});
+        var ns=pool.filter(adj3);
+        if(!ns.length)ns=pool.filter(function(i){return !adj3(i)&&near3(i)});
+        if(ns.length){ns.sort(function(a,b){return CD[b].army-CD[a].army});var ids=ns.slice(0,6);pend27=ids[Math.floor(Math.random()*ids.length)];
+          S.t27={iso:pend27,d0:S.day+1,dl:20,st:1}}
+        else S.t27next=S.day+11}
+      /* lead26 mails when the next day reaches S.l26next; pre-empt its schedule and send the mail here */
+      if(window.LEAD26&&S.l26next&&S.day+1>=S.l26next){pend26=true;S.l26next=S.day+15+H3('n26'+(S.day+1))%13}
+    }
+  }catch(e){console.log('geo3',e)}
+  var r=_td3g.apply(this,arguments);
+  try{
+    if(pend27&&S.t27&&S.t27.iso===pend27&&S.t27.d0===S.day&&!S.over){
+      var c=CD[pend27];S.t27log=(S.t27log||0)+1;
+      inbox10({cat:'diplomacy',title:'Warning: '+c.name+' gathers troops',from:'Foreign office',body:'<p class="pt" style="font-size:12px">Our scouts report troops moving to the border of '+c.name+'. You have 20 days. Raise relations above 45 with a gift, a pact or an embassy, or they will fall further.</p>'});
+      wnews('Warning: '+c.name+' gathers troops. 20 days.')}
+    if(pend26&&!S.over){
+      var ids26=Object.keys(CD).filter(function(i){return i!==MY&&!(S.cap&&S.cap[i])&&CD[i].army}).sort(function(a,b){return CD[b].army-CD[a].army}).slice(0,12);
+      if(ids26.length){
+        var iso=ids26[H3('p26'+S.day)%ids26.length],L=LEAD26.leader(iso),m=LEAD26.mood(iso);
+        var fk=(S.fl&&S.fl[iso])||{},known=adj3(iso)||Object.keys(fk).some(function(k){return fk[k]})||(S._wd&&S._wd[iso]!==undefined),hostile=m.r<35&&known;
+        var line;
+        if(hostile)line=(L.p.k!=='hawk'||adj3(iso))?L.p.ch:'Friends can change. Be careful whom you trust.';
+        else if(m.r<35)line='We have not dealt with you before. Let us see what kind of partner you will be.';
+        else line=(L.p.k!=='hawk'||near3(iso))?L.p.fr:'We would like to keep you close. For now.';
+        inbox10({cat:'diplomacy',title:hostile?'Challenge from '+CD[iso].name:'Message from '+CD[iso].name,from:L.title+' '+L.name,
+          body:'<p class="pt" style="font-size:12px">'+line+'</p><p class="pt" style="font-size:12px">Attitude: <b>'+m.t+'</b>. Open their country to answer.</p>'});
+        S.l26log=(S.l26log||0)+1}
+    }
+  }catch(e){console.log('geo3',e)}
+  return r};
+tickDay.f3geo=1}}catch(e){window.ERR3f=''+e}
+
 }catch(e){window.ERR3f=''+e}})();
