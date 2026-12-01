@@ -71,8 +71,8 @@ function advance(){window._p3guard=Date.now()+600;const t=T();t.i++;t.d0=Math.ma
  const s=STEPS[t.i];if(s.id==='wait'||s.id==='embassy')t.d0=S.day;render()}
 function finish(){const t=T();if(t.done)return;t.done=1;S.hoff=1;const r=Math.round(P3.scale()*.5/1000)*1000+20000;if(!t.replay){S.coins+=r;S.gems=(S.gems||0)+5}
  P3.inbox('home',uA('Guide complete','اكتمل الدليل'),isAr()?('أنهيتَ البداية الموجَّهة'+(t.replay?'.':'. المكافأة: '+nA(fmt(r))+' عملة و'+nA(5)+' هيبة.')+' في القائمة، الاستراتيجية الكبرى، أهدافك التالية.'):('You finished the guided start'+(t.replay?'.':'. Reward: '+fmt(r)+' coins and 5 prestige.')+' Menu, Grand strategy has your next goals.'),null,uA('Advisor','المستشار'));try{toast(uA('Guide complete','اكتمل الدليل'))}catch(e){}
- if(S.speed===0&&!t.replay)setSpeed(1);render();try{updHUD()}catch(e){}}
-function skip(){const t=T();if(!t||t.done)return;t.skipped=1;S.hoff=1;if(S.speed===0)setSpeed(1);render()}
+ render();try{updHUD()}catch(e){}}
+function skip(){const t=T();if(!t||t.done)return;t.skipped=1;S.hoff=1;render()}
 function never(){try{localStorage.setItem(KEYOFF,'1')}catch(e){}skip()}
 window.P3TUT={exp:function(){const t=T();if(t){t.exp=!t.exp;render()}},next:function(){const t=T(),s=STEPS[t.i];if(!s)return;if(t.i===0){advance();return}advance()},skip:skip,never:never,start:start,render:render,active:active,tick:tick};
 function tick(){try{if(!MY||!S||S.pick||!S.p3)return;if(active()){const t=T();if(t.i===0&&S.speed>0)setSpeed(0);const s=STEPS[t.i];if(s&&s.done&&s.done()&&!s.big){t.flash=(t.flash||0)+1;if(t.flash>=2){t.flash=0;advance();return}}else t.flash=0;render()}else render()}catch(e){}}
@@ -83,7 +83,7 @@ setInterval(function(){try{const TA={0:'الهيبة: الاحترام الذي 
 const _oq=openQuests;openQuests=function(){const r=_oq.apply(this,arguments);try{if(S.p3&&S.p3.tut)S.p3.tut.qopen=1}catch(e){}return r};
 const _bg=beginGame;
 beginGame=function(iso){const r=_bg.apply(this,arguments);try{const off=(function(){try{return localStorage.getItem(KEYOFF)==='1'}catch(e){return false}})();
-  if(/^#p3t30/.test(location.hash)||!ISTEST){closeModal();S.hoff=1;try{hintTick()}catch(e){}if(off&&!/^#p3t30/.test(location.hash)){setSpeed(1);return r}start(false)}}catch(e){console.log('p3 tut',e)}return r};
+  if(/^#p3t30/.test(location.hash)||!ISTEST){closeModal();S.hoff=1;try{hintTick()}catch(e){}if(off&&!/^#p3t30/.test(location.hash)){return r}start(false)}}catch(e){console.log('p3 tut',e)}return r};
 P3.reg('tutorial','Guided start','Replay the first-5-minutes guide (no reward on replay).',function(){closeModal();start(true)},function(){const t=S.p3&&S.p3.tut;return t?(t.done?'Finished':t.skipped?'Skipped':'Step '+t.i+' of '+(STEPS.length-1)):''});
 /* ---- test ---- */
 if(/^#p3t30/.test(location.hash)){setTimeout(async function(){const out={err:[],steps:[]};window.addEventListener('error',function(e){out.err.push(String(e.message))});
@@ -112,7 +112,7 @@ if(/^#p3t30/.test(location.hash)){setTimeout(async function(){const out={err:[],
   const c0=S.coins;P3TUT.next();out.done=T().done;if(!T().done)out.err.push('not finished');out.reward=Math.round(S.coins-c0)>0?1:0;if(!out.reward)out.err.push('no reward');
   if(document.getElementById('p3coach').style.display!=='none')out.err.push('coach still visible after finish');
   /* skip path */
-  beginGame('EGY');P3TUT.skip();out.skipOk=!active()&&S.speed===1;if(!out.skipOk)out.err.push('skip did not release time');
+  beginGame('EGY');P3TUT.skip();out.skipOk=!active()&&S.speed===0;if(!out.skipOk)out.err.push('skip released time');setSpeed(1);out.playOk=S.speed===1;if(!out.playOk)out.err.push('play did not start time');setSpeed(0);
   /* save and load keeps tutorial state */
   beginGame('EGY');P3TUT.next();P3TUT.next();const snap=JSON.stringify(S.p3);out.saveKeep=JSON.parse(snap).tut.i===2?1:0;
   openMenu();out.hubBtn=!!document.querySelector('.p3hub');closeModal();
