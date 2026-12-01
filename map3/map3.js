@@ -114,9 +114,7 @@ function kind(t){t=t.toLowerCase();
   return['#ffffff','News']}
 function isAr3(){try{var d=document.documentElement;if(typeof PREF22!=='undefined'&&PREF22&&PREF22.lang==='ar')return true;if(/^ar/i.test(d.lang||''))return true;if(d.classList.contains('ar'))return true;if((d.dir||'').toLowerCase()==='rtl')return true}catch(e){}return false}
 var ARN3={};
-function arl3(k,iso,nm){if(!isAr3())return k+': '+nm;var K={War:'حرب',Sanction:'عقوبات',Disaster:'كارثة',Diplomacy:'دبلوماسية',Trade:'تجارة',Unrest:'اضطرابات',News:'أخبار'},n=nm;
-  try{if(ARN3[iso])n=ARN3[iso];else{var a2=(typeof AR22!=='undefined')&&AR22.I3&&AR22.I3[iso];if(a2){var v=new Intl.DisplayNames(['ar'],{type:'region'}).of(a2);if(v){n=v;ARN3[iso]=v}}}}catch(e){if(!arl3.w){arl3.w={}}if(!arl3.w[iso]){arl3.w[iso]=1;try{console.warn('map3 arl3: Arabic name lookup failed for '+nm+' ('+iso+'): '+e)}catch(x){}}window.ERR3=''+e}
-  return (K[k]||k)+': '+(n||nm)}
+function arl3(k,iso,nm){return k+': '+nm}
 function avoid3(lx,ly,lw,c){try{var cr=c.getBoundingClientRect(),ids=['flagbtn','avatarw','nav'];for(var q=0;q<ids.length;q++){var el=document.getElementById(ids[q]);if(!el)continue;var r=el.getBoundingClientRect();if(!r.width)continue;var L=r.left-cr.left-4,R=r.right-cr.left+4,T=r.top-cr.top-4,B=r.bottom-cr.top+4;if(lx+lw/2>L&&lx-lw/2<R&&ly+4>T&&ly-12<B){ly=(q===2)?T-2:B+14}}if(ly>H-8)ly=H-8;}catch(e){}return ly}
 var NR3=null,NR3t=0;
 function names3(lx,ly,lw,c,now,placed){try{if(!NR3||now-NR3t>300){NR3t=now;NR3=[];var cr0=c.getBoundingClientRect();document.querySelectorAll('#map text').forEach(function(t){var r=t.getBoundingClientRect();if(r.width>2&&r.height>2)NR3.push([r.left-cr0.left,r.top-cr0.top,r.right-cr0.left,r.bottom-cr0.top])})}

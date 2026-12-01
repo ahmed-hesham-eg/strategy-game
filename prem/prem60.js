@@ -27,7 +27,7 @@ const menu=el('div','',
  '<div class="nameBox"><label for="nm60" data-t="Your name">Your name</label><input id="nm60" maxlength="20" placeholder="Commander" autocomplete="off"><div class="pb60" id="pbGo" data-t="Begin">Begin</div><div class="pb60 dk" id="pbBack" data-t="Back">Back</div></div></div>'+
  '<div class="ver" id="ver60"></div>');
 menu.id='menu60';start.appendChild(menu);
-function lang60(){menu.querySelectorAll('[data-t]').forEach(e=>{e.textContent=T(e.dataset.t)});menu.classList.toggle('rtl60',ar60());const i=menu.querySelector('#nm60');if(i)i.placeholder=T('Commander');const v=$('#ver60');if(v&&v.dataset.b)v.textContent=T('Build')+' '+v.dataset.b;const c=$('#pbCont');if(c)try{const d=typeof SV!=='undefined'&&SV.pending;if(d){let sm;if(ar60()){sm=arName60(CD[d.my].name)+'، '+T('Day')+' \u2066'+d.S.day+'\u2069'+(d.__slot50?' ('+String(d.__slot50).replace(/^autosave$/,T('autosave')).replace(/^manual slot (\d+)$/,T('manual slot')+' $1')+')':'')}else{sm=CD[d.my].name+', '+T('Day').toLowerCase()+' '+d.S.day+(d.__slot50?' ('+d.__slot50+')':'')}c.innerHTML=T('Continue')+'<small>'+sm+'</small>'}}catch(e){}}
+function lang60(){menu.querySelectorAll('[data-t]').forEach(e=>{e.textContent=T(e.dataset.t)});menu.classList.remove('rtl60');const i=menu.querySelector('#nm60');if(i)i.placeholder=T('Commander');const v=$('#ver60');if(v&&v.dataset.b)v.textContent=T('Build')+' '+v.dataset.b;const c=$('#pbCont');if(c)try{const d=typeof SV!=='undefined'&&SV.pending;if(d){const sm=CD[d.my].name+', '+T('Day').toLowerCase()+' '+d.S.day+(d.__slot50?' ('+d.__slot50+')':'');c.innerHTML=T('Continue')+'<small>'+sm+'</small>'}}catch(e){}}
 window.lang60=lang60;lang60();setTimeout(lang60,900);
 preload([A+'intro1.webp']);
 try{const m=/VERSION="?(\d+)/.exec('');$('#ver60').textContent='v'+(window.GAME_VER||'')}catch(e){}
@@ -100,15 +100,15 @@ function resWords(c){const R=C.res,st=(window.STOCK22||{})[c.iso]||{},dep=c.dep|
   if(st.foodP!=null){const pc=st.foodP/Math.max(1,c.pop);if(pc<R.foodShortT)short.push('food')}
   if(st.woodP!=null){const pc=st.woodP/Math.max(1,c.pop);if(pc<R.woodShortT&&c.pop>5e6&&!dep.includes('wood'))short.push('wood')}
   return{rich:rich.slice(0,3),short:short.slice(0,2)}}
-/* fix66: the army word blends 70% absolute rank with 30% army-per-head (formula unchanged). When the blend lands in a higher tier than the absolute rank alone, the per-head component is what lifted it, so the word says the basis ("Strong for its size" / قوي نسبةً لحجمه). Otherwise the plain tier word. */
+/* fix66: the army word blends 70% absolute rank with 30% army-per-head (formula unchanged). When the blend lands in a higher tier than the absolute rank alone, the per-head component is what lifted it, so the word says the basis ("Strong for its size"). Otherwise the plain tier word. */
 const ARMW60=['Token','Weak','Average','Strong','Elite'];
 function armAbs60(n){return n>=2e6?'Elite':n>=5e5?'Strong':n>=1e5?'Average':n>=2e4?'Weak':'Token'}
 function armWord60(c){const b=armAbs60(c.army),bi=ARMW60.indexOf(b),ph=ARMW60.indexOf(word(C.army,pct(RAT,c.army/Math.max(1,c.pop))));
   return ph>=bi+2&&bi<ARMW60.length-1?ARMW60[bi+1]+' for its size':b}
-function arName(i){try{if(ar60()&&AR22&&AR22.I3&&AR22.I3[i]){const r=new Intl.DisplayNames(['ar'],{type:'region'}).of(AR22.I3[i]);if(r&&r!==AR22.I3[i])return r}}catch(e){}if(ar60()&&window.AR4tu){try{const q=AR4tu(CD[i].name);if(q&&/[\u0600-\u06ff]/.test(q))return q}catch(e){}}return CD[i].name}
-function nl(L){return (L||[]).map(x=>x.iso?arName(x.iso):x.name).join(ar60()?'، ':', ')}
-function plain(c){const w=resWords(c);const AND=ar60()?' و':' '+T('and')+' ';const nm=x=>T(x);const j=a=>a.length>1?a.slice(0,-1).map(nm).join(ar60()?'، ':', ')+AND+nm(a[a.length-1]):nm(a[0]);
-  const sep=ar60()?'، ':', ',end='.';
+function arName(i){return CD[i].name}
+function nl(L){return (L||[]).map(x=>x.iso?arName(x.iso):x.name).join(', ')}
+function plain(c){const w=resWords(c);const AND=' '+T('and')+' ';const nm=x=>T(x);const j=a=>a.length>1?a.slice(0,-1).map(nm).join(', ')+AND+nm(a[a.length-1]):nm(a[0]);
+  const sep=', ',end='.';
   if(w.rich.length&&w.short.length)return T('Rich in')+' '+j(w.rich)+sep+T('Short of').toLowerCase()+' '+j(w.short)+end;
   if(w.rich.length)return T('Rich in')+' '+j(w.rich)+end;if(w.short.length)return T('Short of')+' '+j(w.short)+end;return T('Balanced resources, no big strengths.')}
 function difficulty(c,t){lists();const F=C.diff,w=resWords(c);let s=F.base;
@@ -117,7 +117,7 @@ function difficulty(c,t){lists();const F=C.diff,w=resWords(c);let s=F.base;
   if(w.short.includes('food'))s+=F.foodShort;if(w.short.includes('oil'))s+=F.oilShort;
   const lv=s<F.easy?0:s<F.normal?1:s<F.hard?2:3;return{score:s,lv}}
 window.difficulty60=function(i){const c=CD[i],p=profile(i);lists();return{d:difficulty(c,p.t),r:p.t.rivals.length,a:p.t.allies.length,ap:pct(ARM,c.army),ep:pct(POP,c.pop),w:resWords(c).short.join('/')}};
-function resLine(c){const d=(c.dep||[]).map(x=>T(RNAME[x]||(x.charAt(0).toUpperCase()+x.slice(1))));return d.length?d.slice(0,5).join(ar60()?'، ':', '):T('No major deposits')}
+function resLine(c){const d=(c.dep||[]).map(x=>T(RNAME[x]||(x.charAt(0).toUpperCase()+x.slice(1))));return d.length?d.slice(0,5).join(', '):T('No major deposits')}
 const _profile60=profile;profile=function(iso){const p=_profile60(iso),c=CD[iso];
   if(c&&!(typeof STORY!=='undefined'&&STORY[iso])){lists();const aw=armWord60(c);const am=/^(\w+)( for its size)?$/.exec(aw);
     const pb=am&&{Elite:'an elite army',Strong:'a strong army',Average:'a modest army',Weak:'a small army',Token:'a token army'}[am[1]];
@@ -131,10 +131,10 @@ function dossier(i){const c=CD[i];if(!c)return;lists();const p=profile(i),t=p.t,
   dos.innerHTML='<div class="pn"><div class="hd"><div class="fl">'+flag(i,44,29)+'</div><div><b>'+c.name+'</b><span>'+p.title+'</span></div></div>'+
    '<div class="sc"><div class="ld"><div class="pt" style="background-image:url('+A+'leader'+n+'.webp)"></div><div class="lt"><b>'+L.name+'</b>'+L.title+'<br><span style="color:#7a5a1a">'+L.p.n+': '+L.p.d+'</span></div></div>'+
    '<div class="tagl">'+plain(c)+'</div>'+
-   '<div class="ds"><i>'+T('Economy')+'</i><span>'+T(econ)+(ar60()?'، ':', ')+fmt(c.pop)+' '+T('people')+(ar60()?'، ':', ')+(function(){try{if(S&&S.pick)return T('Start coins')+' '+fc(Math.round(50000+40000*Math.min(1,Math.max(.004,Math.pow(c.pop/332.6e6,.85))*1.5)));if(c.iso===MY)return T('Your coins')+' '+fc(S.coins)}catch(e){}return T('Country budget')+' '+fc(c.coins)})()+'</span><i>'+T('Army')+'</i><span>'+T(arm)+(ar60()?'، ':', ')+fmt(c.army)+' '+T('soldiers')+(ar60()?' (\u0643\u0644 \u0627\u0644\u0623\u0641\u0631\u0639)':' (all branches)')+'</span><i>'+T('Resources')+'</i><span>'+resLine(c)+'</span></div>'+
+   '<div class="ds"><i>'+T('Economy')+'</i><span>'+T(econ)+(', ')+fmt(c.pop)+' '+T('people')+(', ')+(function(){try{if(S&&S.pick)return T('Start coins')+' '+fc(Math.round(50000+40000*Math.min(1,Math.max(.004,Math.pow(c.pop/332.6e6,.85))*1.5)));if(c.iso===MY)return T('Your coins')+' '+fc(S.coins)}catch(e){}return T('Country budget')+' '+fc(c.coins)})()+'</span><i>'+T('Army')+'</i><span>'+T(arm)+(', ')+fmt(c.army)+' '+T('soldiers')+' (all branches)'+'</span><i>'+T('Resources')+'</i><span>'+resLine(c)+'</span></div>'+
    '<div class="df d'+df.lv+'"><b>'+T('Difficulty')+': '+T(D.diffName[df.lv])+'</b><span class="st">'+stars+'</span></div><div style="font-size:11px;opacity:.85">'+T(D.diffNote[df.lv])+'</div>'+
    '<div class="rl"><b>'+T('Allies')+':</b> '+(nl(t.allies.slice(0,3))||T('none'))+'. <b>'+T('Rivals')+':</b> '+(nl(t.rivals.slice(0,3))||T('none'))+'.</div></div>'+
-   '<div class="go"><div class="pb60" id="pbStart">'+(ar60()?'ابدأ بدور ':'Start as ')+arName(i)+'</div></div></div>';
+   '<div class="go"><div class="pb60" id="pbStart">'+'Start as '+arName(i)+'</div></div></div>';
   dos.classList.add('on');$('#app').classList.add('pick60');
   const b=dos.querySelector('.go');if(b)b.addEventListener('click',()=>loadFx(()=>{dos.classList.remove('on');$('#app').classList.remove('pick60');beginGame(i)}));
   const pb=$('#pickbar');pb.classList.add('hold60')}

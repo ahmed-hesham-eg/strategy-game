@@ -31,12 +31,7 @@ if(/^#p3t80/.test(location.hash)){setTimeout(function(){const out={err:[]};
   D.forEach(function(d){PREF22.lang='en';lang22();const it=mk(d,x1);const c=card10(it);
    if(!c||!/Why now:/.test(c.text)||!/\d/.test(c.text))out.err.push('en cause '+d.id);
    if(/\{\w+\}/.test(c.text+c.title))out.err.push('en token left '+d.id);
-   PREF22.lang='ar';lang22();const a=card10(it);const ta=(a.text+' '+a.title).replace(/<[^>]+>/g,'').replace(/[\u2066\u2069]/g,'');
-   if(!/لماذا الآن/.test(a.text)||!/[\u0660-\u0669\d]/.test(a.text))out.err.push('ar cause '+d.id);
-   const lk=(ta.match(/[A-Za-z]{3,}/g)||[]);if(lk.length)out.err.push('latin on arabic '+d.id+': '+lk.join(','));
-   Object.keys(d.adv||{}).forEach(function(k){const q=tok10(d.adv[k],a.tk).replace(/[\u2066\u2069]/g,'');const l4=q.match(/[A-Za-z]{3,}/g);if(l4)out.err.push('adviser line latin '+d.id+' '+k+': '+l4.join(','))});
-   a.ev.opts.forEach(function(o,i){const q=(tok10(o.t,a.tk)+' '+tok10(o.log||'',a.tk)).replace(/[\u2066\u2069]/g,'');const l2=q.match(/[A-Za-z]{3,}/g);if(l2)out.err.push('latin option '+d.id+i+': '+l2.join(','));
-    const pv=pv10(d.opts[i],a.tk).replace(/<[^>]+>/g,'').replace(/&\w+;/g,' ').replace(/[\u2066\u2069]/g,'');const l3=pv.match(/[A-Za-z]{3,}/g);if(l3)out.err.push('latin chip '+d.id+i+': '+l3.join(','))})});
+   PREF22.lang='en';lang22()});
   PREF22.lang='en';lang22();out.sample=card10(mk(D[0],x1)).text.replace(/<[^>]+>/g,' ').slice(0,200);
   /* true effects: apply each option for real and compare with its fx */
   D.forEach(function(d){d.opts.forEach(function(o,i){
@@ -79,7 +74,6 @@ if(/^#p3t81/.test(location.hash)){setTimeout(function(){const out={err:[]};
   /* language flip with a pending card and its mail */
   const d=LB.defs[0];const x=LB.cx();S.scene9={id:d.id,tk:{me:MY,rival:x.rv,patron:x.pt,nb:x.nb,nb2:x.nb,res:'iron',whyE:'E',whyA:'A'},d0:S.day};
   inbox10({cat:d.cat,title:tok10(d.t,S.scene9.tk),from:'Economy',ev:d.id});
-  PREF22.lang='ar';lang22();openMail();const mt=document.body.innerText;if(!/لماذا الآن/.test(mt))out.err.push('mail has no arabic why-now');
   PREF22.lang='en';lang22();
  }catch(e){out.err.push('x '+e.message)}
  P3.report('P3T81',out)},4200)}

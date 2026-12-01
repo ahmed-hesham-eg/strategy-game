@@ -4,8 +4,8 @@
  renderSheet=function(){_r();try{
   const sb=document.querySelector('.dlg .stats');if(!sb)return;
   const A=P3.isAr();
-  const wl=A?['المزيد: تجسس، انقلاب','المزيد: هدايا، معونة','المزيد: حقائق','رجوع للدبلوماسية']:['More: spy, coup','More: gifts, aid','More: facts','Back to diplomacy'];
-  const hh='<span class="btn p3wb" style="background:linear-gradient(#d84a3a,#8a1a1a);color:#fff" onclick="openAttack(SH.iso)">'+ic('swords',14)+' '+(A?'حرب':'War')+'</span><span class="btn p3wb p3wm" onclick="sheetPage((SH.pg+1)%4)">'+wl[SH.pg]+'</span>';
+  const wl=['More: spy, coup','More: gifts, aid','More: facts','Back to diplomacy'];
+  const hh='<span class="btn p3wb" style="background:linear-gradient(#d84a3a,#8a1a1a);color:#fff" onclick="openAttack(SH.iso)">'+ic('swords',14)+' '+'War'+'</span><span class="btn p3wb p3wm" onclick="sheetPage((SH.pg+1)%4)">'+wl[SH.pg]+'</span>';
   let d=document.getElementById('p3war');if(d){if(d.innerHTML!==hh)d.innerHTML=hh;return}
   d=document.createElement('div');d.id='p3war';d.className='p3war';d.innerHTML=hh;
   sb.parentNode.insertBefore(d,sb.nextSibling)}catch(e){}};
