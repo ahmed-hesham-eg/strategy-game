@@ -48,10 +48,10 @@ setTimeout(async function(){
    await go('dossier(war)',function(){openForeign3(W2)});
    await go('mail',function(){openMail()});
    await go('chronicle',function(){openChron9()});
-   await go('sheet:1 Victory',function(){openSheet(MY,1)});
-   await go('sheet:2 Economy',function(){openSheet(MY,2)});
-   await go('sheet:4 Environment',function(){openSheet(MY,4)});
-   await go('sheet:5 Law',function(){openSheet(MY,5)});
+   /* the real Country sheet screen has six tabs; openSheet only has 4 pages, so scan this one through openCountry34 */
+   for(const tb of [['id','Country'],['vic','Victory'],['eco','Economy'],['cul','Culture'],['env','Environment'],['law','Law']]){
+     await go('country sheet: '+tb[1],function(){openCountry34(tb[0])});
+   }
    await go('rank',function(){openRank29()});
    await go('council',function(){openCouncil()});
    await go('gov',function(){openGov()});
