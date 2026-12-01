@@ -307,6 +307,9 @@ const _ag=atGo;atGo=function(){const iso=AT&&AT.iso;const r=_ag.apply(this,argum
    else if(jb)jb.remove()}catch(e){window.ERRATK50=(window.ERRATK50||'')+' join:'+e}
   const bar=$('#atbar');if(bar)bar.style.width=Math.round(att/(att+def||1)*100)+'%'}catch(e){window.ERRATK50=''+e}return r};
 }catch(e){window.ERRATK50=''+e}})();
+/* FIX53bd: scrolling sheets (own-country sheet): the sticky Close bar stuck 36px above the sheet bottom (the sheet's own padding-bottom), floating over the content; pin it to the real bottom edge. Children-only observer plus delayed re-checks, so the sheet's own layout script is not disturbed */
+(function(){try{function fx(){document.querySelectorAll('.dlg.mdl>.mfoot').forEach(f=>{const d=f.parentNode,p=parseFloat(getComputedStyle(d).paddingBottom)||0;const v=p?('-'+p+'px'):'';if(f.style.bottom!==v)f.style.bottom=v})}
+ let t=0;new MutationObserver(()=>{if(t)return;t=1;[80,500,1300].forEach(ms=>setTimeout(()=>{fx();t=0},ms))}).observe(document.body,{childList:true,subtree:true});window.addEventListener('resize',fx)}catch(e){window.ERRMF53=''+e}})();
 /* fix50 (Brazil S13, Arabic): signed numbers and percentages keep their order inside RTL text (bidi isolate); missing sea names; tax line */
 (function(){try{
  let busy=0;const RX=/([+\-\u2212]\d[\d.,]*%?|\d[\d.,]*%)/g;
