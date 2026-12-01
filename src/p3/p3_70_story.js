@@ -12,7 +12,7 @@ ST.b=function(b){ST.beats.push(b);return b};
 ST.a=function(a){ST.acts.push(a);return a};
 ST.byId=function(id){for(let i=0;i<ST.beats.length;i++)if(ST.beats[i].id===id)return ST.beats[i];return null};
 ST.actOf=function(n){for(let i=0;i<ST.acts.length;i++)if(ST.acts[i].n===n)return ST.acts[i];return null};
-function Q(){const s=P3.st();if(!s.story)s.story={act:1,actDay:1,nextDay:2,done:{},log:[],pending:null};const q=s.story;
+function Q(){const s=P3.st();if(!s.story)s.story={act:1,actDay:1,nextDay:2,done:{},log:[],pending:null,held:null};const q=s.story;
  if(!q.done)q.done={};if(!q.log)q.log=[];if(!q.nextDay)q.nextDay=2;if(!q.act)q.act=1;if(!q.actDay)q.actDay=1;return q}
 ST.q=Q;
 
@@ -27,7 +27,7 @@ ST.cx=function(){const me=CD[MY]||{};let pd={coins:0};try{pd=perDay()||{coins:0}
  let short=[];try{short=(ctx10()||{}).short||[]}catch(e){}
  let g=0,u=0;try{g=elecGen();u=elecUse()}catch(e){}
  const wars=(w.wars||[]);
- return{day:S.day||0,coins:S.coins||0,days:(S.coins||0)/inc,appr:S.appr==null?60:S.appr,pop:S.pop||0,
+ return{day:S.day||0,coins:S.coins||0,days:Math.min(999,(S.coins||0)/inc),appr:S.appr==null?60:S.appr,pop:S.pop||0,
   tax:S.taxr||20,opp:S.opp||45,me:me,rival:rival,patron:patron,weak:weak,ra:ra,rel:rl,near:near,I:I,
   short:short,wars:wars,loy:w.loy==null?70:w.loy,exh:w.exh||0,rep:w.rep==null?60:w.rep,
   min:S.min||{},pw:g-u,atWar:wars.some(function(x){return x.a===MY||x.b===MY})}};
@@ -69,11 +69,31 @@ pv10=function(o,tk){let s=_pv.apply(this,arguments);try{const f=(o&&o.fx)||{};co
 function entry(b){let EV=null;try{EV=EVENTS}catch(e){}if(!EV)EV=window.EVENTS2||[];
  for(let i=0;i<EV.length;i++)if(EV[i].id===b.id)return EV[i];return null}
 function show(b){const q=Q();const cx=ST.cx();
- if(b.optsFor){try{const e=entry(b);const o=b.optsFor(cx);if(e&&o&&o.length)e.opts=o}catch(err){console.log('story opts',err)}}
+ const e0=entry(b);
+ if(b.optsFor){try{const o=b.optsFor(cx);if(e0&&o&&o.length)e0.opts=o}catch(err){console.log('story opts',err)}}
  const tk=ST.tk(b,cx);
  S.scene9={id:b.id,tk:tk,d0:S.day};q.pending=b.id;P3.st().story=q;
- try{inbox10({cat:b.cat||'politics',title:tok10(b.title,tk),from:b.from||'Your office',ev:b.id});
+ try{inbox10({cat:b.cat||'politics',title:tok10(b.title,tk),from:b.from||'Your office',story:b.id,
+   body:'<p class="pt" style="font-size:12px">Why now: '+tok10('{cause}',tk)+'</p><p class="pt" style="font-size:12px;opacity:.85">The decision is open for '+(b.lapse||14)+' days. No answer is also an answer.</p><div class="btn gold" style="margin-top:6px" onclick="openScene9()">Open the chapter</div>'});
   wnews(tok10(b.title,tk)+'. Open it to decide.')}catch(e){console.log('story show',e)}}
+
+
+/* ---------- the chapter card: cause, text, advisers, and the options always in the footer ---------- */
+ST.card=function(){const it=S.scene9;const b=it&&ST.byId(it.id);if(!b)return false;
+ const q=Q();const a=ST.actOf(q.act);const tk=it.tk||{};const t=function(x){return tok10(x||'',tk)};
+ const idx=a?a.chapters.indexOf(b.id)+1:0;const n=a?a.chapters.length:0;
+ let h='<div class="bn"><span style="display:flex;align-items:center;gap:6px;min-width:0"><span style="font-size:11px;opacity:.85;flex:none">Act '+(a?a.roman:'')+' &middot; '+idx+'/'+n+'</span><b style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+t(b.title)+'</b></span></div>';
+ h+='<div style="padding:6px 10px;overflow:auto;max-height:calc(100% - 118px);font-size:12px">';
+ h+='<div style="padding:4px 7px;background:rgba(255,244,214,.9);border-left:3px solid #b8912f;border-radius:4px;font-size:11px;line-height:1.3"><b>Why now:</b> '+t('{cause}')+'</div>';
+ h+='<p class="pt" style="font-size:12px;margin:6px 0 4px">'+t(b.text)+'</p>';
+ ['war','fin','for','spy','ppl'].forEach(function(k){if(b.adv&&b.adv[k])h+='<div style="font-size:11px;line-height:1.3;margin:2px 0"><b style="opacity:.7">'+({fin:'Treasurer',war:'General',for:'Foreign adviser',spy:'Spymaster',ppl:'Voice of the people'}[k])+':</b> '+t(b.adv[k])+'</div>'});
+ h+='<div style="font-size:11px;opacity:.7;margin-top:5px">Open for '+(b.lapse||14)+' days. No answer is also an answer.</div>';
+ h+='</div><div class="mfoot" style="flex-wrap:wrap;gap:6px">';
+ (b.opts||[]).forEach(function(o,i){h+='<div class="btn '+(i?'green':'gold')+'" style="flex:1 1 180px;min-width:140px;flex-direction:column;line-height:1.2;padding:3px 8px;height:auto" onclick="pick9('+i+')"><b style="font-size:12px">'+t(o.t)+'</b><span style="font-size:11px;font-weight:700;background:rgba(255,248,224,.95);border-radius:6px;padding:1px 6px;margin-top:2px;text-shadow:none">'+pv10(o,tk)+'</span></div>'});
+ h+='</div>';
+ fmodal(mdl(h,'min(680px,calc(100% - 12px))'));return true};
+const _os=openScene9;
+openScene9=function(){try{if(S.scene9&&ST.byId(S.scene9.id)&&ST.card())return}catch(e){console.log('story card',e)}return _os.apply(this,arguments)};
 
 /* ---------- an unanswered chapter has a cost, then the story moves on ---------- */
 function lapse(b){const q=Q();const it=S.scene9;const tk=(it&&it.tk)||{};const t=function(s){return tok10(s||'',tk)};
@@ -81,16 +101,17 @@ function lapse(b){const q=Q();const it=S.scene9;const tk=(it&&it.tk)||{};const t
  q.done[b.id]={day:S.day,c:'none',t:'No answer'};
  q.log.unshift({d:S.day,id:b.id,t:'No answer',title:t(b.title)});
  try{chron9('You let "'+t(b.title)+'" pass.');
-  const ib=(S.inbox10||[]).find(function(m){return m.ev===b.id});
-  if(ib){ib.ev=null;ib.read=1;ib.body='<p class="pt">No answer was given. '+t(b.lapseText||'The matter passed and the country moved on without you.')+'</p>'}}catch(e){}
- S.scene9=null;q.pending=null;q.nextDay=S.day+(b.gap||5);P3.st().story=q}
+  const ib=(S.inbox10||[]).find(function(m){return m.story===b.id});
+  if(ib){ib.read=1;ib.body='<p class="pt">No answer was given. '+t(b.lapseText||'The matter passed and the country moved on without you.')+'</p>'}}catch(e){}
+ S.scene9=null;q.pending=null;q.nextDay=S.day+(b.gap||5);P3.st().story=q;restore()}
 
 /* ---------- record the choice, then move the clock ---------- */
 const _pick=pick9;
 pick9=function(i){const it=S.scene9;const b=it&&ST.byId(it.id);const r=_pick.apply(this,arguments);
  try{if(b&&!S.scene9){const q=Q();const o=b.opts[i];const tk=it.tk||{};const label=tok10((o&&o.t)||'?',tk);
   q.done[b.id]={day:S.day,c:i,t:label};q.log.unshift({d:S.day,id:b.id,c:i,title:tok10(b.title,tk),t:label});
-  if(q.pending===b.id)q.pending=null;q.nextDay=S.day+(b.gap||5);P3.st().story=q;
+  if(q.pending===b.id)q.pending=null;q.nextDay=S.day+(b.gap||5);P3.st().story=q;restore();
+  try{const ib=(S.inbox10||[]).find(function(m){return m.story===b.id});if(ib){ib.read=1;ib.body='<p class="pt" style="font-size:12px">You chose: <b>'+label+'</b>.</p><p class="pt" style="font-size:12px">'+pv10(o,tk)+'</p>'}}catch(e){}
   if(b.after)try{b.after(S,tk)}catch(e){}}}catch(e){console.log('story pick',e)}
  return r};
 
@@ -102,17 +123,34 @@ function advance(){const q=Q();q.act=q.act+1;q.actDay=S.day;q.nextDay=S.day+3;
   if(a)inbox10({cat:'politics',title:'Act '+q.act+': '+a.name,from:'The story',body:'<p class="pt" style="font-size:12px">'+a.open+'</p>'});
   if(a)wnews('Act '+q.act+': '+a.name)}catch(e){}}
 
-/* ---------- the director: one chapter at a time, from real state ---------- */
-function pre(){if(!MY||S.over||!S.day||S.pick||!CD[MY])return;ST.reg();const q=Q();
- if(S.scene9){const b=ST.byId(S.scene9.id);if(b){const d0=S.scene9.d0==null?S.day:S.scene9.d0;
-   if(S.day-d0>=(b.lapse||14))lapse(b)}return}
- const a=ST.actOf(q.act);if(!a||a.stub)return;
- if(a.chapters.every(function(id){return q.done[id]})){advance();return}
+/* ---------- which chapter is waiting for the slot, if any ---------- */
+ST.due=function(){const q=Q();if(!MY||!S.day||S.over)return null;
+ const a=ST.actOf(q.act);if(!a||a.stub)return null;
+ if(a.chapters.every(function(id){return q.done[id]}))return null;
  const nx=a.chapters.filter(function(id){return !q.done[id]})[0];const b=ST.byId(nx);
- if(!b||S.day<q.nextDay)return;
+ if(!b||S.day<q.nextDay)return null;
  const cx=ST.cx();let ok=true;try{ok=b.need?!!b.need(cx):true}catch(e){ok=true}
  const hard=b.hard?S.day>=b.hard:false;
- if(ok||hard)show(b)}
+ return (ok||hard)?b:null};
+
+/* ---------- the director: one chapter at a time, from real state ---------- */
+function restore(){const q=Q();if(!q.held)return;const h=q.held;q.held=null;P3.st().story=q;
+ if(!S.scene9){S.scene9=h;try{setNB9()}catch(e){}}}
+function pre(){if(!MY||S.over||!S.day||S.pick||!CD[MY])return;ST.reg();const q=Q();
+ if(S.scene9){const b=ST.byId(S.scene9.id);
+  if(b){const d0=S.scene9.d0==null?S.day:S.scene9.d0;if(S.day-d0>=(b.lapse||14))lapse(b);return}
+  /* a random event holds the one decision slot: hold it aside if a chapter is waiting */
+  const d=ST.due();
+  if(d&&S.day-(S.scene9.d0==null?S.day:S.scene9.d0)>=2){q.held=S.scene9;S.scene9=null;P3.st().story=q}
+  else return}
+ const a=ST.actOf(q.act);if(!a||a.stub)return;
+ if(a.chapters.every(function(id){return q.done[id]})){advance();return}
+ const b=ST.due();if(!b)return;
+ if(S.day<q.nextDay)return;
+ show(b)}
+/* the weekly random director stands aside while a chapter is waiting */
+const _pe=pickEvent10;
+pickEvent10=function(){try{if(!S.scene9&&ST.due())return null}catch(e){}return _pe.apply(this,arguments)};
 const _td=tickDay;
 tickDay=function(){try{pre()}catch(e){console.log('story pre',e)}const r=_td.apply(this,arguments);return r};
 

@@ -7,7 +7,7 @@ function tick(n){for(let i=0;i<n;i++){if(S.over)break;tickDay()}}
 if(/^#p3t70/.test(location.hash)){setTimeout(function(){const out={err:[]};
  window.addEventListener('error',function(e){out.err.push(String(e.message))});
  try{
-  P3.testGame('EGY');P3.st().tut={i:0,done:1};closeModal();S.hoff=1;S.speed=0;
+  P3.testGame('EGY');P3.st().tut={i:0,done:1};closeModal();S.hoff=1;S.speed=0;ST.reg();
   /* 1. data lint */
   const ids={},dupes=[];ST.beats.forEach(function(b){if(ids[b.id])dupes.push(b.id);ids[b.id]=1});
   out.beats=ST.beats.length;out.acts=ST.acts.map(function(a){return a.roman+':'+a.chapters.length+(a.stub?'(stub)':'')}).join(' ');
@@ -15,7 +15,7 @@ if(/^#p3t70/.test(location.hash)){setTimeout(function(){const out={err:[]};
   if(dupes.length)out.err.push('duplicate ids '+dupes.join(','));
   ST.beats.forEach(function(b){
    if(!b.title||!b.text)out.err.push('missing text '+b.id);
-   if(typeof b.cause!=='function')out.err.push('no cause '+b.id);
+   if(!b.chainOnly&&typeof b.cause!=='function')out.err.push('no cause '+b.id);
    if(!b.opts||b.opts.length<2||b.opts.length>3)out.err.push('options '+b.id);
    (b.opts||[]).forEach(function(o,i){if(!o.t)out.err.push('option text '+b.id+' '+i)});
    if(!b.chainOnly&&!b.hard)out.err.push('chapter without a hard day '+b.id)});
@@ -81,10 +81,31 @@ if(/^#p3t71/.test(location.hash)){setTimeout(function(){const out={err:[]};
   P3.testGame('EGY');P3.st().tut={i:0,done:1};closeModal();S.hoff=1;S.speed=0;
   let n=0;while(S.day<70&&!S.over&&n++<200){tickDay();if(S.scene9&&ST.byId(S.scene9.id)){openScene9();pick9(0)}}
   out.day=S.day;out.act=S.p3.story.act;out.log=(S.p3.story.log||[]).length;
+  out.done=Object.keys(S.p3.story.done).join(',');out.pend=S.p3.story.pending;out.nd=S.p3.story.nextDay;out.sc=S.scene9&&S.scene9.id;out.coins=S.coins;out.over=S.over||'';
   if(location.hash.indexOf('card')>0){const st=S.p3.story;st.nextDay=S.day;S.scene9=null;S.p3.story.pending=null;
    for(let i=0;i<6&&!S.scene9;i++)tickDay();openScene9();out.card=S.scene9&&S.scene9.id;if(!S.scene9)out.err.push('no chapter to show')}
   else ST.open();
   if(!document.querySelector('.dlg'))out.err.push('nothing opened');
  }catch(e){out.err.push('x '+e.message)}
  P3.report('P3T71',out)},4200)}
+
+if(/^#p3t72/.test(location.hash)){setTimeout(function(){const out={err:[]};
+ window.addEventListener('error',function(e){out.err.push(String(e.message))});
+ try{
+  P3.testGame('EGY');P3.st().tut={i:0,done:1};closeModal();S.hoff=1;S.speed=0;ST.reg();
+  let n=0;while(S.day<30&&!S.over&&n++<90){tickDay();if(S.scene9&&ST.byId(S.scene9.id))break}
+  if(!S.scene9||!ST.byId(S.scene9.id)){const st=S.p3.story;st.nextDay=S.day;S.scene9=null;tickDay()}
+  openScene9();
+  const d=[].slice.call(document.querySelectorAll('.dlg')).pop();
+  const b=d?[].slice.call(d.querySelectorAll('.btn')).filter(function(x){return /pick(Mail)?(11|9)\(/.test(x.getAttribute('onclick')||'')}):[];
+  const H=window.innerHeight;
+  const panes=d?[].slice.call(d.querySelectorAll('div')).filter(function(x){return x.scrollHeight>x.clientHeight+4&&x.clientHeight>60}):[];
+  out.opts=b.length;out.vis=b.filter(function(x){const r=x.getBoundingClientRect();return r.top<H&&r.bottom>0}).length;
+  out.top=b.map(function(x){return Math.round(x.getBoundingClientRect().top)}).join(',');
+  out.pane=panes.length?Math.round(panes[panes.length-1].scrollHeight)+'/'+Math.round(panes[panes.length-1].clientHeight):'none';
+  out.h=H;out.cause=!!d&&/Why now/.test(d.innerText);
+  if(out.vis<out.opts)out.err.push('options off screen: '+out.vis+' of '+out.opts+' visible');
+  if(!out.cause)out.err.push('no cause line in the card');
+ }catch(e){out.err.push('x '+e.message)}
+ P3.report('P3T72',out)},4200)}
 })();
