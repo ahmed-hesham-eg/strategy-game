@@ -9976,7 +9976,7 @@ if(location.hash==='#chain9')setTimeout(()=>{const out={err:[]};window.onerror=(
 /* batch5: Report a problem (FAST PATH) - copyable plain-text report: build, country, in-game date, screen, last 20 player actions, save size */
 (function(){
 window.__ACT50=[];
-function screen50(){try{
+function screen50(){try{if(window.UI70&&window.UI70.screen)return window.UI70.screen()}catch(e){}try{
  const F2=document.getElementById('f2');if(F2&&F2.innerHTML&&F2.style.display!=='none'){const t=F2.querySelector('.bn,.ttl,h2,h3');return 'Window: '+(t?t.textContent.trim().slice(0,40):'dialog')}
  const F1=document.getElementById('f1');if(F1&&F1.innerHTML&&F1.style.display!=='none'){const t=F1.querySelector('.bn,.ttl,h2,h3');return 'Screen: '+(t?t.textContent.trim().slice(0,40):'main')}
  const st=document.getElementById('start');if(st&&st.offsetParent)return 'Start screen';
@@ -9988,7 +9988,7 @@ document.addEventListener('click',e=>{try{
  __ACT50.push({d:(window.S&&S.day)||0,s:screen50(),a:t});if(__ACT50.length>20)__ACT50.shift();
 }catch(x){}},true);
 window.reportBug50=function(){try{
- const L=['PROBLEM REPORT - Nations game'];
+ const L=[];
  L.push('Build: '+(window.BUILD50||'?'));
  const hasG=(typeof S!=='undefined')&&S&&S.missions&&(typeof MY!=='undefined')&&(typeof CD!=='undefined')&&CD[MY];
  L.push('Country: '+(hasG?CD[MY].name+' ('+MY+')':'none (no game running)'));
@@ -9998,8 +9998,7 @@ window.reportBug50=function(){try{
  L.push('Save size: '+sz);
  L.push('Last '+__ACT50.length+' actions (newest last):');
  __ACT50.forEach(a=>L.push('  d'+a.d+' ['+a.s+'] '+a.a));
- L.push('---');L.push('Describe the problem: ');
- infoModal('Report a problem','<p class="pt">Copy this text and send it with a short description of what went wrong.</p><textarea id="rp50" readonly style="width:100%;height:200px;background:#0e1526;color:#dfe7f5;border:1px solid #345;border-radius:8px;padding:8px;font:11px monospace">'+L.join('\n').replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</textarea>','man',['Copy',"var t=document.getElementById('rp50');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}"]);
+ infoModal('Report a problem','<p class="pt">Copy this text and send it with a short description of what went wrong.</p><textarea id="rp50" readonly style="width:100%;height:200px;background:#0e1526;color:#dfe7f5;border:1px solid #345;border-radius:8px;padding:8px;font:11px monospace">'+L.join('\n').replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</textarea>','man',['Copy',"var t=document.getElementById('rp50');t.focus();t.select();try{var p=navigator.clipboard.writeText(t.value);if(p&&p.catch)p.catch(function(){try{document.execCommand('copy')}catch(e){}})}catch(e){try{document.execCommand('copy')}catch(e){}}"]);
 }catch(e){infoModal('Report a problem','Could not build the report: '+e,'man')}};
 try{const _os=window.openSet22;window.openSet22=function(){const r=_os&&_os.apply(this,arguments);try{const m=document.querySelector('#f2 .ibody')||document.querySelector('#f2 .mdl')||document.getElementById('f2');if(m&&!m.querySelector('.b50set')){const p=document.createElement('p');p.className='pt b50set';p.style.cssText='opacity:.7;margin:6px 0 0';p.textContent='Build '+(window.BUILD50||'?');m.appendChild(p)}}catch(e){}return r}}catch(e){}
 
@@ -10031,6 +10030,24 @@ if(location.hash==='#rep50'){window.addEventListener('load',()=>{setTimeout(()=>
    if(__ACT50.length<=n0)err.push('click not recorded');
    if(v.indexOf('Report a problem')<0)err.push('actions not in report');}
   openSet22();const st=document.getElementById('f2');if(st&&!/Build \d{14}/.test(st.textContent))err.push('build not in Settings');
+  /* acceptance: local copy only, strict fields, no free text, no network */
+  try{S.name='ZZTOPTEST'}catch(e){}
+  const db=document.createElement('button');db.className='btn';db.textContent='move';db.style.cssText='position:fixed;left:-99px;top:0';document.body.appendChild(db);
+  for(let i=0;i<25;i++)db.click();
+  if(__ACT50.length!==20)err.push('recorder kept '+__ACT50.length+' not 20');
+  let net=0;const _f=window.fetch,_xo=XMLHttpRequest.prototype.open,_ws=window.WebSocket;
+  window.fetch=function(){net++;return Promise.reject(new Error('net in test'))};
+  XMLHttpRequest.prototype.open=function(){net++};window.WebSocket=function(){net++};
+  closeModal();reportBug50();
+  const ta2=document.getElementById('rp50');
+  if(ta2){const v2=ta2.value;
+   if(v2.indexOf('ZZTOPTEST')>=0)err.push('report leaks typed name');
+   const lines=v2.split('\n');
+   lines.forEach((ln,ix)=>{const ok=/^(Build: |Country: |In-game date: |Screen: |Save size: |Last \d+ actions|  d\d+ \[)/.test(ln);if(!ok)err.push('unexpected line '+ix+': '+ln.slice(0,40))});
+   const cp=[...document.querySelectorAll('#f2 .btn')].find(b=>b.textContent.trim()==='Copy');if(cp)cp.click();
+  }
+  if(net!==0)err.push('network calls during report: '+net);
+  window.fetch=_f;XMLHttpRequest.prototype.open=_xo;window.WebSocket=_ws;db.remove();
  }catch(e){err.push('EX '+(e&&e.message))}
  const out='AUDIT '+JSON.stringify({err:err});document.title='rep50 '+JSON.stringify({err:err});
  const pre=document.createElement('pre');pre.textContent=out;document.body.appendChild(pre);
