@@ -1,9 +1,9 @@
 /* premium feel pass, item 1: menu, intro, country screen, loading */
-#start{background:#06080c!important;overflow:hidden}
+#start{background:radial-gradient(ellipse at 68% 55%,#4a2c17 0%,#241609 48%,#0c0704 100%)!important;overflow:hidden}
 #start .stc{display:none!important}
 #start.mod{z-index:5}
 #menu60{position:absolute;inset:0;overflow:hidden;font-family:Georgia,'Times New Roman',serif}
-#menu60 .bg{position:absolute;inset:-4%;background:#06080c center/cover no-repeat;animation:drift60 var(--drift,42s) ease-in-out infinite alternate;will-change:transform}
+#menu60 .bg{position:absolute;inset:-4%;background:#241609 center/cover no-repeat;animation:drift60 var(--drift,42s) ease-in-out infinite alternate;will-change:transform}
 .reduce60 #menu60 .bg{animation:none}
 @keyframes drift60{0%{transform:scale(1.02) translate3d(1.4%,0,0)}100%{transform:scale(var(--ds,1.1)) translate3d(-2.2%,-1.2%,0)}}
 #menu60 .shade{position:absolute;inset:0;background:linear-gradient(90deg,#05070bf2 0%,#05070bcc 30%,#05070b55 58%,#05070b00 80%),radial-gradient(ellipse at 70% 60%,#0000 40%,#000a 100%)}
