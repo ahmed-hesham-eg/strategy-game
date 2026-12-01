@@ -1,7 +1,7 @@
 # GAP_VS_2026.md
 
 **Lane:** Competitive research - where our game is behind the 2026 standard, ranked by player impact, with a concrete proposal per gap.
-**Date:** 2026-12-01 (first issue; refresh at every milestone start and after Ahmed's feedback)
+**Date:** 2026-12-01 (first issue; refresh at every milestone start and after Ahmed's feedback). Per Ahmed (2026-12-01), MA 3 is the primary benchmark; MATCH/BEAT mapping lives in MA3_DEEP_DIVE.md.
 **Method:** each gap cites the benchmark evidence (see COMPETITOR_BENCHMARK.md). "Where we stand" reflects the current build as known to this lane; items 1-6 come from Ahmed's own URGENT PLAYER-FEEL FIX ROUND (2026-12-01 23:40), which already passed his live testing - those are confirmed player-felt gaps, not guesses.
 
 Legend: [HIS n] = Ahmed's fix-round item n. [NEW] = surfaced by this research lane.
@@ -40,6 +40,7 @@ Legend: [HIS n] = Ahmed's fix-round item n. [NEW] = surfaced by this research la
 ## 6. Difficulty, fairness, and soul [HIS 6] - impact: high
 - **2026 standard:** pressure from scarcity, upkeep, deadlines, exploiting rivals (Frostpunk, Rebel Inc); fairness = warning before loss, visible cause, recovery path; characters and rituals supply soul (CK3, Mandate's advisors and headlines).
 - **Where we stand:** generous growth, instant fixes, thin recurring characters. [own knowledge of current tuning; code lane to confirm exact config values]
+- **MA 3 evidence for this gap:** MA 3's random year-long production crises recur ~2 months apart with no cause shown, and players read them as pay-to-win pressure (App Store review, Jul 2026). Its relations also decay passively with no reason shown (Steam, Oct 2026). Both are the exact unfairness his fairness rules forbid.
 - **Proposal:** config-driven hardening (slower starting growth, real upkeep, tighter budgets, scarcer resources, testing neighbors, escalation ladder tension->warning->ultimatum->action) + role and stakes from day 1 (named leader, arguing cabinet, writing rival, national goal with deadline) + monthly state-of-the-nation summary + full-screen art/sound moments for pride and loss events. Code lane reports which config parameters make it harder and how to change them (his explicit request).
 
 ## 7. Consequence memory [NEW, part of soul] - impact: high
@@ -51,6 +52,10 @@ Legend: [HIS n] = Ahmed's fix-round item n. [NEW] = surfaced by this research la
 - **2026 standard:** ranking ladder vs AI countries visible in one tap; MA 3 has rankings but buried them - the exact player complaint of 2026.
 - **Where we stand:** no country-vs-country comparison screen. [to verify with code lane]
 - **Proposal:** rankings screen (revenue, army, population, industry) with your country pinned and rivals highlighted; tap any row for a side-by-side compare. Do not repeat MA 3's mistake of hiding it behind a flag menu.
+
+## 8b. Research queue [NEW from MA 3 deep dive] - impact: low-medium
+- **2026 standard:** players explicitly ask MA 3 for a research queue (Steam, Nov 2026); it has none.
+- **Proposal:** queue 2-3 researches; trivial cost, closes a known competitor request before they ship it.
 
 ## 9. Onboarding arc [standing request, NEW framing] - impact: medium-high
 - **2026 standard:** guided first arc ending in an assessment (Mandate's first 100 days), progressive reveal, resilient hints (CK3). HOI4 is the warning; CK3's telemetry ties tutorials to retention.
