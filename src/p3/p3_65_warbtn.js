@@ -17,4 +17,14 @@
    openSheet('ISR',0)}catch(e){out.err.push('x '+e.message)}
   P3.report('P3T65',out)},4000)}
 })();
-if(/^#p3t66/.test(location.hash)){setTimeout(function(){const out={err:[]};try{const m={},d=[];Object.keys(CD).forEach(function(i){const n=LEAD26.leader(i).name,f=n.split(' ')[0];if(m[f])d.push(f+':'+m[f]+'/'+i);else m[f]=i});out.n=Object.keys(m).length;out.dups=d.length;if(d.length)out.err.push('dup first names '+d.slice(0,5));out.sample=['USA','EGY','DEU','ISR'].map(function(i){return LEAD26.leader(i).name}).join(', ');S.name='T';S.pick=false;beginGame('EGY');closeModal();openSheet('ISR',0)}catch(e){out.err.push('x '+e.message)}P3.report('P3T66',out)},4000)}
+/* leader names: a country must not share a FULL leader name with a neighbour, ally or rival on the same sheet. The core pool is regional, so such pairs (Kazakhstan/Tajikistan, Zimbabwe/Eswatini ...) are re-rolled for the later ISO code: inject.py lets leader() add window.P3LS[iso] to the name hash (face and traits keep the old hash), and this block picks the smallest salt that clears the clash. */
+(function(){try{
+ if(typeof LEAD26==='undefined'||!LEAD26.leader||typeof relTable!=='function')return;
+ window.P3LS=window.P3LS||{};const core=LEAD26.leader;let done=false;
+ function sheet(){const S={};Object.keys(CD).forEach(function(i){S[i]=S[i]||{};const t=relTable(i);['allies','rivals','tense','near'].forEach(function(k){(t[k]||[]).forEach(function(e){S[i][e.iso]=1;(S[e.iso]=S[e.iso]||{})[i]=1})})});return S}
+ function fix(){if(done)return;done=true;try{const S=sheet();Object.keys(P3LS).forEach(function(k){delete P3LS[k]});
+  Object.keys(CD).sort().forEach(function(i){const bad=function(){const n=core(i).name;return Object.keys(S[i]||{}).some(function(j){return j<i&&core(j).name===n})};
+   for(let k=1;bad()&&k<=40;k++)P3LS[i]=k*7919})}catch(e){}}
+ LEAD26.leader=function(iso){fix();return core(iso)};
+}catch(e){}})();
+if(/^#p3t66/.test(location.hash)){setTimeout(function(){const out={err:[]};try{const bad=[];Object.keys(CD).forEach(function(i){const n=LEAD26.leader(i).name,t=relTable(i);['allies','rivals','tense','near'].forEach(function(k){(t[k]||[]).forEach(function(e){if(LEAD26.leader(e.iso).name===n)bad.push(n+' '+i+'/'+e.iso)})})});out.n=Object.keys(CD).length;out.sameSheetDupes=bad.length;if(bad.length)out.err.push('same-sheet full-name duplicates '+bad.slice(0,5));out.sample=['USA','EGY','DEU','ISR','KAZ','TJK','ZWE','SWZ'].map(function(i){return LEAD26.leader(i).name}).join(', ');S.name='T';S.pick=false;beginGame('EGY');closeModal();openSheet('ISR',0)}catch(e){out.err.push('x '+e.message)}P3.report('P3T66',out)},4000)}
