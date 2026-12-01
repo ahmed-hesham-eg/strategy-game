@@ -97,7 +97,7 @@ function foreign(iso){
    +'<div style="padding:6px 10px;max-height:min(215px,calc(100vh - 240px));overflow:auto">'
    +head('Standing')+row('Population rank',frank(iso,'pop'))+row('Army rank',frank(iso,'army'))+row('Votes in the UN',c.votes!=null?c.votes:'-')
    +row('Area',(typeof area34==='function'?area34(iso).toLocaleString('en-US')+' km&sup2;':'-'))
-   +head('Towards you')+row('Status',war?'<span style="color:#b3261e">At war</span>':ally?'<span style="color:#2a8a3a">Allied</span>':(S.cap[iso]?'Captured':'Neutral'))
+   +head('Towards you')+row('Formal status',war?'<span style="color:#b3261e">At war</span>':ally?'<span style="color:#2a8a3a">Allied</span>':(S.cap[iso]?'Captured':'No treaty'))
    +row('Balance of forces',pc+'% you')+'<div style="height:8px;border-radius:4px;background:#d04a4a;overflow:hidden;margin:2px 0 4px"><div style="height:100%;width:'+pc+'%;background:#3fb04a"></div></div>'
    +row('Trade routes with you',trade.length)
    +head('Their world')+row('Allies',theirAl.length?theirAl.map(function(i){return esc(CD[i].name)}).join(', '):'none known')
