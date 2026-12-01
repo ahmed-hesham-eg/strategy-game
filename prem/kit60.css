@@ -512,3 +512,9 @@ body:has(#hint.on) #dep34{margin-top:14px}
 .dlg.mdl:has(.tr17) .sv50cap{order:99;margin:2px 0 0!important}
 .dlg.mdl:has(.tr17) .itext{padding-bottom:4px!important;margin-bottom:6px!important}
 }
+/* fix64: deliberate 3+2 split for the two-row portrait top bar (see kit60.js fix64); the break is hidden outside the fix61 band */
+#topin>.br64{display:none}
+@media (max-width:480px) and (min-width:381px){
+#topin>.br64{display:block;width:100%!important;height:0!important;min-height:0!important;padding:0!important}
+#topin>.br64+.sep{display:none!important}
+}
