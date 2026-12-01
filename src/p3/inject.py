@@ -15,7 +15,8 @@ h=h.replace("for:'{patron} is watching what we choose.'}","for:(JSON.stringify(e
 h=h.replace("t:'Decision: '+l+' days left'","t:'Decision: '+(function(){try{var c=card10(S.scene9);return c&&c.title?c.title+', ':''}catch(e){return ''}})()+l+' days left'")
 h=h.replace("Math.round(u.start*Math.pow(s,.9)*Math.pow(armyRel,.8))","Math.round(u.start*(armyRel<1?Math.min(Math.pow(s,.9)*Math.pow(armyRel,.8),c.army/6.5e6):Math.pow(s,.9)*Math.pow(armyRel,.8)))")
 _uf="const UF=(function(){const S1=['Al','Bran','Cor','Dal','Em','Fen','Gor','Hal','Ivor','Jas','Kor','Lor','Mal','Nor','Os','Per','Ras','Sal','Tor','Ven','Yar','Zan'],E1=['an','ar','en','ik','im','on','or','os','us','el','id','ak','ir'];const L=[];S1.forEach(function(a){E1.forEach(function(b){L.push(a+b)})});let R=null;return function(iso){if(!R){R={};Object.keys(CD).sort().forEach(function(k,i){R[k]=L[(i*37)%L.length]})}return R[iso]||L[0]}})();\n"
-h=h.replace("function leader(iso){\n  const h=H('L26'+iso)",_uf+"function leader(iso){\n  const h=H('L26'+iso)",1)
+if "const UF=(function(){" not in h:
+    h=h.replace("function leader(iso){\n  const h=H('L26'+iso)",_uf+"function leader(iso){\n  const h=H('L26'+iso)",1)
 h=h.replace("f=FIRST[((h>>>3)%FIRST.length)]","f=UF(iso)",1)
 js=''.join(open(f,encoding='utf-8').read()+'\n' for f in sorted(glob.glob(os.path.join(here,'p3_*.js'))))
 assert '</script>' not in js
