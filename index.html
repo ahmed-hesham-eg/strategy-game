@@ -5486,7 +5486,7 @@ function openLoad50(mode){mode=mode||'load';
 loadNow22=function(){openLoad50('load')};
 (function(){const _om=openMenu;openMenu=function(){const r=_om.apply(this,arguments);try{let nMan=0;for(const n of [1,2,3])if(meta50(n))nMan++;const aa=meta50('auto');const g=document.querySelector('.dlg [style*="grid-template-columns"]');if(g&&!g.querySelector('.sv50cap')){const c=document.createElement('div');c.className='sv50cap';c.style.cssText='grid-column:1/-1;font-size:11px;line-height:1.2;text-align:center;color:#5a4a30;margin:-2px 0 2px';c.textContent=(nMan?nMan+' of 3 manual slots used':'No manual saves yet')+'  |  '+autoSum50();g.insertBefore(c,g.firstChild);[...g.children].forEach(b=>{if((b.getAttribute('onclick')||'')==='newGame()')b.setAttribute('onclick','confirmNew50()')})}}catch(e){}return r}})();
 window.confirmNew50=function(){infoModal('Start a new game?','<p class="pt">This ends the current game. Your saved slots stay untouched. Start a new game anyway?</p>','man',['Yes, new game','enterPick()'])};
-setInterval(()=>{try{if(ISTEST&&!/svt/.test(location.hash))return;if(!S||S.pick||!S.missions||S.over)return;svSave(false,'auto');if(S.day>0&&!document.querySelector('.dlg'))toast('Autosaved, day '+S.day)}catch(e){}},15000);
+setInterval(()=>{try{if(ISTEST&&!/svt/.test(location.hash))return;if(!S||S.pick||!S.missions||S.over)return;svSave(false,'auto');if(S.day>0&&!document.querySelector('.dlg,.mdl')&&!(typeof F1!=='undefined'&&F1.style.display!=='none'&&F1.innerHTML)&&!(typeof FL!=='undefined'&&FL.style.display!=='none'&&FL.innerHTML))toast('Autosaved, day '+S.day)}catch(e){}},15000);
 /* save migration: fill any field that an older save lacks from a fresh state, and clean non-finite numbers */
 (function(){const _r=svRestore;svRestore=function(d){
   try{if(d&&d.S&&CD[d.my]&&!d.S.savedBy50){const keep=MY;MY=d.my;const fresh=newState();MY=keep;
@@ -5782,7 +5782,7 @@ window.NX51=function(t){const u=t.replace(/[\u2066-\u2069]/g,'').trim();const nu
 }catch(e){console.log('nx51',e)}})();
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261201023106';
+window.BUILD50='20261201023533';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6110,6 +6110,8 @@ window.addEventListener('load',function(){
 
 
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
+
 
 
 
