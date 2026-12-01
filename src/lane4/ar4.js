@@ -1122,5 +1122,5 @@ G.AR4apply=apply;
 if(isAr()){setTimeout(apply,0);setTimeout(function(){try{ustart()}catch(e){}},0);document.addEventListener('DOMContentLoaded',function(){try{if(isAr())ustart()}catch(e){}});window.addEventListener('load',function(){try{if(isAr())ustart()}catch(e){}})}
 G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0=e._en||{title:e.title,text:e.text,opts:e.opts,adv:e.adv||{}};var L=[o0.title,o0.text];(o0.opts||[]).forEach(function(o){L.push(o.t);if(o.log)L.push(o.log)});Object.keys(o0.adv||{}).forEach(function(k){L.push(o0.adv[k])});L.forEach(function(s){n++;if(!(G.AR4&&AR4.s&&AR4.s[s]))m++})});return{total:n,missing:m}};
 /* FIX53aw: late modules (p3 armySync, starter resources) change S after beginGame's first HUD paint; refresh once at the very end */
-try{var _bgF=beginGame;beginGame=function(){var r=_bgF.apply(this,arguments);try{updHUD();if(typeof updStat==='function')updStat()}catch(e){}return r}}catch(e){}
+(function(){var inst=function(){try{if(window._bgF53)return;window._bgF53=1;var _bgF=beginGame;beginGame=function(){var r=_bgF.apply(this,arguments);try{updHUD();if(typeof updStat==='function')updStat()}catch(e){}return r}}catch(e){}};if(document.readyState==='complete')setTimeout(inst,0);else window.addEventListener('load',function(){setTimeout(inst,0)})})();
 })();
