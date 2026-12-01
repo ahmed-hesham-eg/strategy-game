@@ -954,7 +954,7 @@ var RULES=[
  [/^(.+?) \((\d+) days\) at your current speed\.$/,function(m){return dur(m[1])+' ('+ard(m[2])+') بسرعتك الحالية.'}],
  [/^needs a Research Lab\.$/,function(){return 'يحتاج مختبر أبحاث.'}],
  [/^([\d.,kKM]+) coins\.$/,function(m){return m[1]+' عملة.'}],
- [/^x([\d.]+) \(labs x([\d.]+), scientists x([\d.]+), power x([\d.]+), funding x([\d.]+)\)\.$/,function(m){return '\u2066x'+m[1]+'\u2069 (المختبرات x'+m[2]+'، العلماء x'+m[3]+'، الكهرباء x'+m[4]+'، التمويل x'+m[5]+').'}],
+ [/^x([\d.]+) \(labs x([\d.]+), scientists x([\d.]+), power x([\d.]+), funding x([\d.]+)\)\.$/,function(m){return sg('x'+m[1])+' (المختبرات '+sg('x'+m[2])+'، العلماء '+sg('x'+m[3])+'، الكهرباء '+sg('x'+m[4])+'، التمويل '+sg('x'+m[5])+').'}],
  [/^0, build a lab\.$/,function(){return '0، ابنِ مختبراً.'}],
  [/^(.+)\.$/,function(m){var a=G.AR4&&AR4.s&&AR4.s[m[1]];return a?a+'.':null}],
  [/^Tier (\w+)\. Level (\d)\/5\.$/,function(m){return 'الفئة '+m[1]+'. المستوى '+m[2]+'/5.'}],
