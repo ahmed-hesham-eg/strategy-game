@@ -4,6 +4,7 @@
 (function(){
 const ar=function(){try{return PREF22&&PREF22.lang==='ar'}catch(e){return false}};
 const X={
+ 'Formal status':'\u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0631\u0633\u0645\u064a','No treaty':'\u0628\u0644\u0627 \u0645\u0639\u0627\u0647\u062f\u0629',
  'short':'\u0646\u0642\u0635',
  'Why':'\u0627\u0644\u0633\u0628\u0628',
  'Slow drift toward the natural level':'\u0627\u0646\u062c\u0631\u0627\u0641 \u0628\u0637\u064a\u0621 \u0646\u062d\u0648 \u0627\u0644\u0645\u0633\u062a\u0648\u0649 \u0627\u0644\u0637\u0628\u064a\u0639\u064a',
