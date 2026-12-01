@@ -592,7 +592,7 @@ var RULES=[
 [/^Reparations$/,function(m){return "تعويضات"}],
 [/^They\ pay\ about\ ((?:(?!\. [A-Z]).)+?)\ coins\ and\ their\ army\ shrinks\ ((?:(?!\. [A-Z]).)+?)\.$/,function(m){return "يدفعون نحو "+mx(m[1])+" عملة ويتقلص جيشهم "+mx(m[2])+"."}],
 [/^Territory$/,function(m){return "أرض"}],
-[/^Take\ the\ country\.\ Its\ people\ and\ treasury\ join\ you\.$/,function(m){return "استولِ على الدولة. شعبها وخزينتها ينضمان إليك."}],
+[/^Take\ the\ country\.\ 30%\ of\ its\ people\ and\ its\ treasury\ join\ you\.$/,function(m){return "استولِ على الدولة. "+sg('30%')+" من شعبها وخزينتها ينضمان إليك."}],
 [/^Readiness$/,function(m){return "الجاهزية"}],
 [/^Morale$/,function(m){return "المعنويات"}],
 [/^Army\ power$/,function(m){return "قوة الجيش"}],

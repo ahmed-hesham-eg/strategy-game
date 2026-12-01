@@ -244,6 +244,8 @@ safe(function(){var f=G.infoModal;if(typeof f==='function')G.infoModal=function(
 var MOM_ART={treaty:'moment_treaty',war:'moment_war',victory:'moment_victory',nuclear:'moment_nuclear',election:'moment_election'};
 var momLast={},momOpen=false,momQ=[];
 function moment(kind,title,line){
+ /* FIX53bg: a splash must never sit over an open dialog and swallow its taps; skip it while any dialog is open */
+ try{if(document.querySelector('.dlg'))return}catch(e){}
  if(!MOM_ART[kind])return;
  if(G.AR4tu&&G.PREF22&&G.PREF22.lang==='ar'){try{var t0=G.AR4tu(String(title==null?'':title));if(t0)title=t0;var l0=G.AR4tu(String(line==null?'':line));if(l0)line=l0}catch(e){}}
  var day=(V('S')&&V('S').day)||0;if(kind!=='nuclear'&&kind!=='war'&&momLast[kind]!==undefined&&day-momLast[kind]<8)return;
