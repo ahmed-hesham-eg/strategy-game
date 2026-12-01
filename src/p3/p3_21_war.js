@@ -37,7 +37,7 @@ function forecast(iso,units){
  for(let n=0;n<400;n++){const a=ap*b*(.85+((n*37)%100)/333),d=c.army*dm*(.85+((n*61)%100)/333);if(a>d){w++;lw+=Math.min(.8,d/a*.5)}else{ll+=Math.min(.95,.45+d/a*.3)}}
  const l=400-w;return{win:w/400,lossWin:w?lw/w:0,lossLose:l?ll/l:0,days:(typeof atkDays==='function'?atkDays(iso):0),ap:ap,def:c.army*dm}}
 P3.forecast=forecast;
-function fcHtml(){try{const A=P3.isAr(),f=forecast(AT.iso,AT.u);if(!f)return'';if(f.none)return A?'اختر وحدات لترى فرصة الفوز':'Pick units to see the win chance';
+function fcHtml(){try{const A=P3.isAr(),f=forecast(AT.iso,AT.u);if(!f)return'';if(f.none)return'';
  const col=f.win>=.7?'#2a8a3a':f.win>=.4?'#b8912f':'#b3261e';
  if(A){const I=function(x){return '\u2066'+x+'\u2069'};
   return 'فرصة الفوز <b style="color:'+col+'">'+I(Math.round(f.win*100)+'%')+'</b> &middot; الخسائر '+I(Math.round(f.lossWin*100)+'%')+' (عند الفوز) / '+I(Math.round(f.lossLose*100)+'%')+' (عند الخسارة) &middot; '+I(f.days)+' '+(f.days===1?'يوم':f.days>=3&&f.days<=10?'أيام':'يومًا')}

@@ -20,6 +20,22 @@ ST.arInstall=function(){try{
  for(const k in A.vars)AR4.n[k.toLowerCase()]=A.vars[k];
  ST.acts.forEach(function(a){if(A.acts[a.n])a.ar=A.acts[a.n]});
  if(isAr()&&window.AR4apply)AR4apply()}catch(e){console.log('story ar install',e)}};
+/* resolved chapter strings: the Arabic text with its tokens filled in for this firing, and the same
+   English/Arabic pair registered in AR4.s so every surface that renders the title (inbox row, card,
+   mail, ticker, banner) swaps language with the rest of the game */
+function arPut(en,ar){try{if(!en||!ar||en===ar)return;window.AR4.s[en]=ar}catch(e){}}
+ST.res=function(b,tk){try{
+ const A=ST.AR&&ST.AR.beats&&ST.AR.beats[b.id];if(!A)return null;const k=tk||{};
+ const tE=function(x){try{return tok10(x,k)}catch(e){return x}};
+ const o={title:A.ti?tE(A.ti):'',text:A.tx?tE(A.tx):'',opts:[],adv:{}};
+ (A.o||[]).forEach(function(x){o.opts.push(x?[x[0]?tE(x[0]):'',x[1]?tE(x[1]):'']:null)});
+ if(A.adv)for(const q in A.adv)o.adv[q]=tE(A.adv[q]);
+ arPut(tE(b.title),o.title);arPut(tE(b.text),o.text);
+ (b.opts||[]).forEach(function(op,i){const x=(A.o||[])[i];if(!x)return;if(x[0])arPut(tE(op.t),tE(x[0]));if(x[1]&&op.log)arPut(tE(op.log),tE(x[1]))});
+ if(A.adv&&b.adv)for(const q in A.adv)if(b.adv[q])arPut(tE(b.adv[q]),o.adv[q]);
+ return o}catch(e){return null}};
+ST.arTitle=function(b,tk){const r=ST.res(b,tk);return (r&&r.title)||''};
+ST.arText=function(b,tk){const r=ST.res(b,tk);return (r&&r.text)||''};
 ST.cause=function(b,cx){let c='';try{c=(isAr()&&b.causeAr)?b.causeAr(cx):(b.cause?b.cause(cx):'')}catch(e){}return c};
 ST.actT=function(a,k){return isAr()&&a.ar&&a.ar[k]?a.ar[k]:a[k]};
 const U=function(en){return ST.AR.ui[en]&&isAr()?ST.AR.ui[en]:en};

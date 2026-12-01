@@ -79,5 +79,37 @@ if(/^#p3t81/.test(location.hash)){setTimeout(function(){const out={err:[]};
   PREF22.lang='en';lang22();
  }catch(e){out.err.push('x '+e.message)}
  P3.report('P3T81',out)},4200)}
+
+if(/^#p3t82/.test(location.hash)){setTimeout(async function(){const out={err:[]};
+ window.addEventListener('error',function(e){out.err.push(String(e.message))});
+ const sl=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+ const lat=function(t){return ((t||'').replace(/[\u2066\u2069]/g,'').match(/[A-Za-z]{3,}/g)||[])};
+ try{
+  P3.testGame('EGY');P3.st().tut={i:0,done:1};closeModal();S.hoff=1;S.speed=0;S.coins=9e8;
+  const real=pickEvent10;
+  for(const mode of ['ar','en>ar']){
+   for(const id of ['lb_spyplane','lb_transit']){
+    closeModal();S.scene9=null;S.inbox10=[];S.chron=[];S.day=Math.max(S.day,10);S.d24next=1;P3.st().story.nextDay=1e9;
+    PREF22.lang=mode==='ar'?'ar':'en';lang22();await sl(60);
+    const d=LB.byId(id);const x=LB.cx();x.rv=x.rv||'ISR';
+    pickEvent10=function(){const tk={me:MY,rival:x.rv,patron:x.pt,nb:x.nb||x.rv,nb2:x.nb||x.rv,res:'iron'};tk.whyE=LB.wl('en',function(){return d.c(x)});tk.whyA=LB.wl('ar',function(){return d.ca(x)});LB.bind(d,tk);return{id:id,tk:tk,d0:S.day}};
+    let called=0;const pf=pickEvent10;pickEvent10=function(){called++;return pf.apply(this,arguments)};tickDay();pickEvent10=real;out['called '+id+mode]=called+' sc='+(S.scene9&&S.scene9.id);
+    if(!S.scene9||S.scene9.id!==id){out.err.push('did not fire '+id+' '+mode+' got '+(S.scene9&&S.scene9.id)+' day '+S.day+' d24 '+S.d24next+' inb '+(S.inbox10||[]).length+' '+JSON.stringify((S.inbox10||[]).map(function(m){return [m.title,m.ev]})).slice(0,200));continue}
+    await sl(120);if(mode!=='ar'){PREF22.lang='ar';lang22();await sl(150)}
+    const tag=mode+' '+id+': ';
+    const toastT=document.getElementById('toast').textContent;const nb=(document.querySelector('#newsbar span')||{}).textContent||'';
+    const hist=lat(toastT);if(hist.length)out.err.push(tag+'toast latin '+hist.join(',')+' | '+toastT);
+    const nl=lat(nb);if(nl.length)out.err.push(tag+'newsbar latin '+nl.join(',')+' | '+nb);
+    const mm=S.inbox10.find(function(m){return m.lbk&&m.lbk.id===id});if(!mm)out.err.push(tag+'no stamped mail');const row=mm?mm.title:'';const rl=lat(row);if(rl.length)out.err.push(tag+'inbox row title latin '+row);
+    openMail();await sl(150);const dl=[].slice.call(document.querySelectorAll('.dlg')).pop();const mt=dl?dl.innerText:'';
+    const ml=lat(mt);if(ml.length)out.err.push(tag+'mail dialog latin '+ml.slice(0,5).join(','));
+    closeModal();
+    pick9(0);await sl(100);
+    const lg=(S.chron&&S.chron[0]&&S.chron[0].t)||'';openChron9();await sl(150);const cd=[].slice.call(document.querySelectorAll('.dlg')).pop();const ct=cd?cd.innerText:'';
+    const key=d.ar.o[0][1].replace(/\{\w+\}/g,'').trim().slice(0,5);const mine=ct.split('\n').filter(function(l){return l.indexOf(key)>=0});if(!mine.length)out.err.push(tag+'chronicle line not found');const cl=lat(mine.join(' '));if(cl.length)out.err.push(tag+'chronicle latin '+cl.slice(0,5).join(',')+' | '+lg);
+    const nb2=(document.querySelector('#newsbar span')||{}).textContent||'';const nl2=lat(nb2);if(nl2.length)out.err.push(tag+'news after pick latin '+nb2);
+    closeModal();out['ok '+tag]=1}}
+ }catch(e){out.err.push('x '+e.message)}
+ P3.report('P3T82',out)},4200)}
 function ST_isStory(id){try{return !!window.P3S.byId(id)}catch(e){return false}}
 })();

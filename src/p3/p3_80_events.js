@@ -138,7 +138,7 @@ LB.e({id:'lb_transit',cat:'diplomacy',w:1.5,cd:60,
        {t:'Charge a toll',fx:{coins:+0.03,rel:{nb:+1}},log:'You allowed {nb} to cross for a toll.'},
        {t:'Refuse',fx:{rel:{nb:-3}},log:'You refused {nb} transit.'}],
  ar:{t:'{nb} تطلب نقل إمدادات عبر أرضك',x:'تريد {nb} إرسال شاحنات إغاثة عبر أراضيك إلى بلد ثالث. الطريق يوفر عليها أسبوعين.',
-  o:[['اسمح بالعبور مجانًا','سمحت لـ{nb} بالعبور مجانًا.'],['اشترط رسم عبور','سمحت لـ{nb} بالعبور مقابل رسم.'],['ارفض','رفضت عبور {nb}.']]}});
+  o:[['اسمح بالعبور مجانًا','سمحت بعبور {nb} مجانًا.'],['اشترط رسم عبور','سمحت بعبور {nb} مقابل رسم.'],['ارفض','رفضت عبور {nb}.']]}});
 
 LB.e({id:'lb_refugees',cat:'diplomacy',w:2,cd:80,
  when:function(x){return x.warNear&&x.nb},
@@ -266,9 +266,14 @@ LB.reg();LB.arInstall();
 /* the cause words bound at draw time: both languages are stored, so a card keeps its numbers when the language flips */
 const _t0=tok10;
 tok10=function(t,tk){if(tk&&tk.whyE!==undefined&&typeof t==='string'&&t.indexOf('{why}')>=0){t=t.replace(/\{why\}/g,isAr()?tk.whyA:tk.whyE)}return _t0.apply(this,arguments)};
+/* resolved strings (names filled in) are kept in both languages, so news, toast, chronicle and journal lines made in one language read right after a switch */
+LB.bind=function(d,tk){try{if(!window.AR4)return;AR4.s=AR4.s||{};
+ const en=function(x){return withLang('en',function(){return tok10(x,tk)})},ar=function(x){return withLang('ar',function(){return tok10(x,tk)})};
+ const pair=function(e,a){const E=en(e),A=ar(a);if(E&&A&&E!==A)AR4.s[E]=A};
+ pair(d.t,d.ar.t);d.opts.forEach(function(o,i){const q=d.ar.o[i];if(!q)return;pair(o.t,q[0]);if(o.log&&q[1])pair(o.log,q[1])})}catch(e){console.log('lb bind',e)}};
 const _pe=pickEvent10;
 pickEvent10=function(){const it=_pe.apply(this,arguments);try{const d=it&&LB.byId(it.id);if(d){const x=LB.cx();
-  it.tk.whyE=withLang('en',function(){return d.c(x)});it.tk.whyA=withLang('ar',function(){return d.ca(x)});if(x.rs)it.tk.res=x.rs}}catch(e){console.log('lb pick',e)}return it};
+  it.tk.whyE=withLang('en',function(){return d.c(x)});it.tk.whyA=withLang('ar',function(){return d.ca(x)});if(x.rs)it.tk.res=x.rs;LB.bind(d,it.tk)}}catch(e){console.log('lb pick',e)}return it};
 const _ib=inbox10;
 inbox10=function(m){try{if(m&&m.ev&&LB.byId(m.ev)&&S.scene9&&S.scene9.id===m.ev)m.lbk={id:m.ev,tk:Object.assign({},S.scene9.tk)}}catch(e){}return _ib.apply(this,arguments)};
 const _p9=pick9;
