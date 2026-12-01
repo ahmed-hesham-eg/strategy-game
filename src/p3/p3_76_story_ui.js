@@ -42,6 +42,7 @@ ST.actT=function(a,k){return isAr()&&a.ar&&a.ar[k]?a.ar[k]:a[k]};
 const U=function(en){return ST.AR.ui[en]&&isAr()?ST.AR.ui[en]:en};
 ST.U=U;
 const num=function(n){return '\u2066'+n+'\u2069'};
+const numL=function(n){return '<span dir="ltr" style="unicode-bidi:isolate">'+n+'</span>'};
 
 /* the tokens the story builds (cause) follow the language */
 const _tk=ST.tk;
@@ -57,15 +58,15 @@ function pvAr(o,tk){const P=[],G='#17701f',R0='#a81818',A='#7a4e00';
  if(f.coins)g((f.coins>0?'+':'\u2212')+num(fmt(amt10(f.coins))),f.coins>0?G:R0);
  if(f.prestige)g('الهيبة '+sg(f.prestige),G);
  if(f.appr)g('الرضا '+sg(f.appr),f.appr>0?G:R0);
- if(f.army)g('الجيش '+sg(Math.round(f.army*1000)/10)+'%',f.army>0?G:R0);
+ if(f.army)g('الجيش '+numL((f.army>0?'+':'\u2212')+Math.abs(Math.round(f.army*1000)/10)+'%'),f.army>0?G:R0);
  if(f.taxr)g('الضريبة '+sg(f.taxr),A);
  if(f.rel)for(const k in f.rel){const v=f.rel[k];if(!v)continue;const nm=k==='region'?'الجيران':ST.cnAr(tk[k]);g('العلاقات مع '+nm+' '+sg(v),v>0?G:R0)}
  if(f.min)for(const k in f.min)g('وزارة '+(MINAR[k]||k)+' '+sg(f.min[k]),G);
- if(f.res)for(const k in f.res)g('مخزون '+ST.RAr(RESN9[k]||k)+' '+sg(Math.round(f.res[k]*100))+'%',f.res[k]>0?G:R0);
+ if(f.res)for(const k in f.res)g('مخزون '+ST.RAr(RESN9[k]||k)+' '+numL((f.res[k]>0?'+':'\u2212')+Math.abs(Math.round(f.res[k]*100))+'%'),f.res[k]>0?G:R0);
  if(f.loy)g('ولاء الجيش '+sg(f.loy),f.loy>0?G:R0);
  if(f.exh)g('إنهاك الحرب '+sg(f.exh),f.exh>0?R0:G);
  if(f.opp)g('المعارضة '+sg(f.opp)+' نقطة',f.opp>0?R0:G);
- if(f.pop)g('السكان '+sg(Math.round(f.pop*100))+'%',f.pop>0?G:R0);
+ if(f.pop)g('السكان '+numL((f.pop>0?'+':'\u2212')+Math.abs(Math.round(f.pop*100))+'%'),f.pop>0?G:R0);
  if(o.go)g('يفتح شاشة التجارة',A);
  return P.join(' &middot; ')||'<span style="opacity:.7">لا تأثير مباشر</span>'}
 pv10=function(o,tk){if(isAr()){try{return pvAr(o||{},tk||{})}catch(e){}}let s=_pv.apply(this,arguments);if(!isAr()){
