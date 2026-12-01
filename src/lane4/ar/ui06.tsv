@@ -6,7 +6,7 @@ Wait for buildings to finish. Embassies and deals come later, when your neighbou
 {c} moves troops near your border	{c} تحرك قوات قرب حدودك
 {c} is gathering forces. Raise your army, improve relations or find allies before it becomes an ultimatum.	{c} تحشد قواتها. عزّز جيشك أو حسّن العلاقات أو ابحث عن حلفاء قبل أن يتحول الأمر إلى إنذار.
 Warning: {c} gathers troops	تحذير: {c} تحشد قوات
-Our scouts report troops moving to the border of {c}. You have {n} days. Raise relations above {n} with a gift, a pact or an embassy, or they will fall further.	كشافتنا تبلغ عن قوات تتحرك نحو حدود {c}. أمامك {n} يوماً. ارفع العلاقات فوق {n} بهدية أو معاهدة أو سفارة وإلا ستتراجع أكثر.
+Our scouts report troops moving to the border of {c}. You have {n} days. Raise relations above {n} with a gift, a pact or an embassy, or they will fall further.	كشافتنا تبلغ عن قوات تتحرك نحو حدود {c}. أمامك {n} يوماً. ارفع العلاقات فوق {n} بهدية أو معاهدة أو سفارة وإلا تراجعت أكثر.
 FINAL warning: {c} ({n} days)	تحذير أخير: {c} ({n} يوم)
 {c} is moving forces. You have {n} days. Raise relations above {n} with a gift, a pact or an embassy.	{c} تحرك قواتها. أمامك {n} يوماً. ارفع العلاقات فوق {n} بهدية أو معاهدة أو سفارة.
 Deadline passed: {c}	انتهت المهلة: {c}

@@ -83,6 +83,11 @@ var RULES=[
  /* FIX53at: treasury/explain panel + money tooltip batch */
  [/^INCOME$/,function(){return 'الدخل'}],
  [/^EXPENSES$/,function(){return 'المصروفات'}],
+ /* the popover writes titlecase; CSS uppercases for display, so the text node is Income/Expenses */
+ [/^Income$/,function(){return 'الدخل'}],
+ [/^Expenses$/,function(){return 'المصروفات'}],
+ [/^Army upkeep$/,function(){return 'تكلفة الجيش'}],
+ [/^Net per day$/,function(){return 'الصافي في اليوم'}],
  [/^rate (\d+)% on your economy$/,function(m){return 'بمعدل '+sg(m[1]+'%')+' على اقتصادك'}],
  [/^Buildings, trade, other$/,function(){return 'المباني والتجارة وأخرى'}],
  [/^soldiers and equipment$/,function(){return 'الجنود والعتاد'}],
@@ -793,7 +798,7 @@ var RULES=[
 [/^((?:(?!\. [A-Z]).)+?)\ is\ moving\ forces\.$/,function(m){return mx(m[1])+" تحرك قواتها."}],
 [/^You\ have\ ((?:(?!\. [A-Z]).)+?)\ days\.$/,function(m){return "أمامك "+mx(m[1])+" يومًا."}],
 [/^Raise\ relations\ above\ 45\ with\ a\ gift,\ a\ pact\ or\ an\ embassy\.$/,function(m){return "ارفع العلاقات فوق 45 بهدية أو معاهدة أو سفارة."}],
-[/^Raise\ relations\ above\ 45\ with\ a\ gift,\ a\ pact\ or\ an\ embassy,\ or\ they\ will\ fall\ further\.$/,function(m){return "ارفع العلاقات فوق 45 بهدية أو معاهدة أو سفارة وإلا ستتراجع أكثر."}],
+[/^Raise\ relations\ above\ 45\ with\ a\ gift,\ a\ pact\ or\ an\ embassy,\ or\ they\ will\ fall\ further\.$/,function(m){return "ارفع العلاقات فوق 45 بهدية أو معاهدة أو سفارة وإلا تراجعت أكثر."}],
 [/^Warning:\ ((?:(?!\. [A-Z]).)+?)\ gathers\ troops$/,function(m){return "تحذير: "+mx(m[1])+" تحشد قوات"}],
 [/^Our\ scouts\ report\ troops\ moving\ to\ the\ border\ of\ ((?:(?!\. [A-Z]).)+?)\.$/,function(m){return "أفاد كشافتنا بتحرك قوات إلى حدود "+mx(m[1])+"."}],
 [/^You\ have\ 20\ days\.$/,function(m){return "أمامك 20 يومًا."}],

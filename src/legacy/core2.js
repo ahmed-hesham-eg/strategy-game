@@ -41,12 +41,12 @@ function profile(iso){const c=CD[iso],t=relTable(iso);let title,text;
   return{title,text,t}}
 function relNames(L){return L.map(x=>x.name).join(', ')||'none'}
 /* ---------- start flow: name, pick a country ---------- */
-function startStep2(){const s=$('#start');s.classList.add('s2');setTimeout(()=>{const i=$('#nm');if(i)i.focus()},50)}
+function startStep2(){const s=$('#start');s.classList.add('s2');setTimeout(()=>{const i=$('#nm');if(i){try{i.placeholder=(window.PREF22&&PREF22.lang==='ar')?'قائد':'Commander'}catch(e){}i.focus()}},50)}
 function startGame(){const de=document.documentElement;
   try{const rq=de.requestFullscreen||de.webkitRequestFullscreen||de.mozRequestFullScreen||de.msRequestFullscreen;
     if(rq){const p=rq.call(de,{navigationUI:'hide'});if(p&&p.then)p.then(lockLand,lockLand);else lockLand()}else lockLand()}catch(e){try{lockLand()}catch(_){}}
   lockLand();startStep2()}
-function nameDone(){const v=($('#nm').value||'').trim().slice(0,20)||'Commander';S.name=v;try{localStorage.setItem('ws_name',v)}catch(e){}
+function nameDone(){const v=($('#nm').value||'').trim().slice(0,20)||((window.PREF22&&PREF22.lang==='ar')?'قائد':'Commander');S.name=v;try{localStorage.setItem('ws_name',v)}catch(e){}
   const s=$('#start');$('#app').classList.remove('picking');s.classList.add('gone');setTimeout(()=>{s.style.display='none'},400);enterPick()}
 function enterPick(){clearInterval(window._tm);const nm=S.name;S=newState();S.name=nm;S.pick=true;S.sel=null;MY='USA';closeMain();_LY=null;
   $('#app').classList.add('picking');const pb=$('#pickbar');pb.style.display='flex';pb.innerHTML='<div class="pkhint">Tap any country on the map to choose it. Drag to move and pinch to zoom.</div>';

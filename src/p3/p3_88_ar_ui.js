@@ -66,6 +66,10 @@ const LV=X;
 function fix(t){
  const s=t.trim();if(!s||!/[A-Za-z]/.test(s))return t;
  if(X.hasOwnProperty(s)){const i=t.indexOf(s);return t.slice(0,i)+X[s]+t.slice(i+s.length)}
+ /* the game's own whole-string tables win before the phrase pass below, so a bare word
+    (Trader, Leader) never rewrites part of a longer string the game can translate whole
+    ("Trader: Loves deals. Hates embargoes.", "Leader level 1. Coup risk 3%.") */
+ try{if(window.AR4tu){const w=AR4tu(s);if(w&&w!==s&&w.trim()){const i=t.indexOf(s);return t.slice(0,i)+w+t.slice(i+s.length)}}}catch(e){}
  let m;
  if((m=/^(\d+) \/ 100, (Hostility|Tension|Neutral|Friendship|Alliance)$/.exec(s)))return m[1]+' / 100\u060c '+LV[m[2]];
  if((m=/^(.*?\d+%)\s*\u00b7\s*(?:(\d+) to go|done)$/.exec(s)))return m[1]+' \u00b7 '+(m[2]?'\u0645\u062a\u0628\u0642\u0651\u064d '+m[2]:'\u0627\u0643\u062a\u0645\u0644');
