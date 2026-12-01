@@ -41,6 +41,7 @@ function peace47(i,k){const r=war47of(i),c=CD[i];if(!r)return;closeModal();if(k=
  else if(k==='trib'&&r.front>=40){const t=Math.round((c.coins||0)*.25);c.coins-=t;S.coins+=t;end47(i,'they pay tribute');S.rel[i]=Math.max(0,(S.rel[i]||0)-3)}
  else if(k==='rep'&&r.front>=60){const t=Math.round((c.coins||0)*.35);c.coins-=t;S.coins+=t;c.army=Math.round(c.army*.8);end47(i,'reparations paid');S.rel[i]=Math.max(0,(S.rel[i]||0)-6)}
  else if(k==='land'&&r.front>=100){end47(i,'territory taken');capture(c,true)}else{toast('Not enough progress for that deal');return}
+ try{let rc=0;S.q=(S.q||[]).filter(function(it){if(it&&it.t==='attack'&&it.iso===i){UNITS.forEach(function(u){S.units[u.id]=(S.units[u.id]||0)+((it.u&&it.u[u.id])||0)});rc++;return false}return true});if(rc)toast(rc>1?'Your marching armies turned back':'Your marching army turned back')}catch(e){}
  w47().rep=Math.min(100,w47().rep+(k==='cease'?3:0));updHUD()}
 /* ---- daily war model (called by the AI loop) ---- */
 function aiBattle47(r){const c=CD[r.e],w=w47();let w58=null;try{if(window.P3&&P3.sub){const s=P3.sub('ws',{});w58=(s[r.e]=s[r.e]||{d0:S.day,b:0,w:0,lost:0,gain:0,sent:0})}}catch(e){}const eP=c.army*(.85+Math.random()*.3)*(1+.12*(r.eb||[]).length);let qp58=0;try{(S.q||[]).forEach(function(it){if(it&&it.t==='act'&&it.k==='attack'&&it.u)UNITS.forEach(function(u){qp58+=(it.u[u.id]||0)*u.pw})})}catch(e){}const mP=(myPow47()+qp58)*1.25*(.85+Math.random()*.3)*(1+.1*(r.al||[]).length);
