@@ -100,6 +100,10 @@ function resWords(c){const R=C.res,st=(window.STOCK22||{})[c.iso]||{},dep=c.dep|
   if(st.foodP!=null){const pc=st.foodP/Math.max(1,c.pop);if(pc<R.foodShortT)short.push('food')}
   if(st.woodP!=null){const pc=st.woodP/Math.max(1,c.pop);if(pc<R.woodShortT&&c.pop>5e6&&!dep.includes('wood'))short.push('wood')}
   return{rich:rich.slice(0,3),short:short.slice(0,2)}}
+/* fix66: the army word blends 70% absolute rank with 30% army-per-head (formula unchanged). When the blend lands in a higher tier than the absolute rank alone, the per-head component is what lifted it, so the word says the basis ("Strong for its size" / قوي نسبةً لحجمه). Otherwise the plain tier word. */
+const ARMW60=['Token','Weak','Average','Strong','Elite'];
+function armWord60(c){const a=pct(ARM,c.army);const w=word(C.army,a*.7+pct(RAT,c.army/Math.max(1,c.pop))*.3);
+  return ARMW60.indexOf(w)>ARMW60.indexOf(word(C.army,a))?w+' for its size':w}
 function arName(i){try{if(ar60()&&AR22&&AR22.I3&&AR22.I3[i]){const r=new Intl.DisplayNames(['ar'],{type:'region'}).of(AR22.I3[i]);if(r&&r!==AR22.I3[i])return r}}catch(e){}return CD[i].name}
 function nl(L){return (L||[]).map(x=>x.iso?arName(x.iso):x.name).join(ar60()?'، ':', ')}
 function plain(c){const w=resWords(c);const AND=' '+T('and')+' ';const nm=x=>T(x);const j=a=>a.length>1?a.slice(0,-1).map(nm).join(ar60()?'، ':', ')+AND+nm(a[a.length-1]):nm(a[0]);
@@ -114,13 +118,14 @@ function difficulty(c,t){lists();const F=C.diff,w=resWords(c);let s=F.base;
 window.difficulty60=function(i){const c=CD[i],p=profile(i);lists();return{d:difficulty(c,p.t),r:p.t.rivals.length,a:p.t.allies.length,ap:pct(ARM,c.army),ep:pct(POP,c.pop),w:resWords(c).short.join('/')}};
 function resLine(c){const d=(c.dep||[]).map(x=>T(RNAME[x]||(x.charAt(0).toUpperCase()+x.slice(1))));return d.length?d.slice(0,5).join(ar60()?'، ':', '):T('No major deposits')}
 const _profile60=profile;profile=function(iso){const p=_profile60(iso),c=CD[iso];
-  if(c&&!(typeof STORY!=='undefined'&&STORY[iso])){lists();const aw=word(C.army,(pct(ARM,c.army)*.7+pct(RAT,c.army/Math.max(1,c.pop))*.3));
-    const ph={Elite:'an elite army',Strong:'a strong army',Average:'a modest army',Weak:'a small army',Token:'a token army'}[aw];
+  if(c&&!(typeof STORY!=='undefined'&&STORY[iso])){lists();const aw=armWord60(c);const am=/^(\w+)( for its size)?$/.exec(aw);
+    const pb=am&&{Elite:'an elite army',Strong:'a strong army',Average:'a modest army',Weak:'a small army',Token:'a token army'}[am[1]];
+    const ph=pb?pb+(am[2]||''):null;
     if(ph)p.text=p.text.replace(/a (?:large|small|modest) army(?: for its size)?/,ph)}
   return p};
 function portrait(iso){const L=LEAD26.leader(iso);const P=L.g==='f'?[2,4,7]:[1,3,5,6,8];return{L,n:P[(L.h>>>4)%P.length]}}window.portrait60=portrait;
 function dossier(i){const c=CD[i];if(!c)return;lists();const p=profile(i),t=p.t,df=difficulty(c,t),{L,n}=portrait(i);
-  const econ=word(C.econ,c.pop),arm=word(C.army,(pct(ARM,c.army)*.7+pct(RAT,c.army/Math.max(1,c.pop))*.3));
+  const econ=word(C.econ,c.pop),arm=armWord60(c);
   const stars=[0,1,2,3].map(k=>'<u class="'+(k<=df.lv?'on':'')+'"></u>').join('');
   dos.innerHTML='<div class="pn"><div class="hd"><div class="fl">'+flag(i,44,29)+'</div><div><b>'+c.name+'</b><span>'+p.title+'</span></div></div>'+
    '<div class="sc"><div class="ld"><div class="pt" style="background-image:url('+A+'leader'+n+'.webp)"></div><div class="lt"><b>'+L.name+'</b>'+L.title+'<br><span style="color:#7a5a1a">'+L.p.n+': '+L.p.d+'</span></div></div>'+
