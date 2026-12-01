@@ -64,7 +64,7 @@ safe(function(){
   try{
    if(m&&!m.ev){
     var t=String(m.title||'');
-    var k=/pandemic|epidemic|plague|virus|جائحة|وباء|طاعون/i.test(t)?'a4_pandemic':/^oil shock|oil prices jump/i.test(t)?'a4_oilshock':/^famine|harvests fail/i.test(t)?'a4_famine':'';
+    var k=/pandemic|epidemic|plague|virus/i.test(t)?'a4_pandemic':/^oil shock|oil prices jump/i.test(t)?'a4_oilshock':/^famine|harvests fail/i.test(t)?'a4_famine':'';
     if(k)m.ev=k;
    }
   }catch(e){}

@@ -4,7 +4,7 @@ const st=document.createElement('style');st.textContent='@keyframes p3emb{0%,100
 const _rs=renderSheet;
 renderSheet=function(){const r=_rs.apply(this,arguments);try{
  const iso=SH&&SH.iso;if(!iso||!(window.fl))return r;const f=fl(iso);if(f.embassy)return r;
- const c=document.querySelector('.acard[onclick*="actClick(\'embassy\')"]');if(c){if(!c.classList.contains('p3emb')){c.classList.add('p3emb');const t0=document.createElement('div');t0.className='p3embtag';c.appendChild(t0)}const tg=c.querySelector('.p3embtag');if(tg){const s1=P3.isAr()?'ابدأ من هنا':'START HERE';if(tg.textContent!==s1)tg.textContent=s1}}
+ const c=document.querySelector('.acard[onclick*="actClick(\'embassy\')"]');if(c){if(!c.classList.contains('p3emb')){c.classList.add('p3emb');const t0=document.createElement('div');t0.className='p3embtag';c.appendChild(t0)}const tg=c.querySelector('.p3embtag');if(tg){const s1='START HERE';if(tg.textContent!==s1)tg.textContent=s1}}
 }catch(e){}return r};
 ['doRes','doBuild','doTrain','runAct'].forEach(function(k){try{const o=window[k];if(typeof o==='function')window[k]=function(){const r=o.apply(this,arguments);try{setTimeout(function(){window.NEXT23&&NEXT23.paint()},50)}catch(e){}return r}}catch(e){}});
 if(/^#p3t50/.test(location.hash)){setTimeout(function(){const out={err:[]};window.addEventListener('error',function(e){out.err.push(String(e.message))});

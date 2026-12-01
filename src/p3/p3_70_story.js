@@ -11,7 +11,7 @@ ST.beats=ST.beats||[];ST.acts=ST.acts||[];
 ST.b=function(b){ST.beats.push(b);return b};
 ST.a=function(a){ST.acts.push(a);return a};
 ST.byId=function(id){for(let i=0;i<ST.beats.length;i++)if(ST.beats[i].id===id)return ST.beats[i];return null};
-ST.actW=function(a){try{if(window.PREF22&&PREF22.lang==='ar')return({I:'الأول',II:'الثاني',III:'الثالث',IV:'الرابع'})[a.roman]||a.roman}catch(e){}return a.roman};
+ST.actW=function(a){return a.roman};
 ST.actOf=function(n){for(let i=0;i<ST.acts.length;i++)if(ST.acts[i].n===n)return ST.acts[i];return null};
 function Q(){const s=P3.st();if(!s.story)s.story={act:1,actDay:1,nextDay:2,done:{},log:[],pending:null,held:null};const q=s.story;
  if(!q.done)q.done={};if(!q.log)q.log=[];if(!q.nextDay)q.nextDay=2;if(!q.act)q.act=1;if(!q.actDay)q.actDay=1;return q}
@@ -72,12 +72,8 @@ function entry(b){let EV=null;try{EV=EVENTS}catch(e){}if(!EV)EV=window.EVENTS2||
 function isAr9(){try{return !!(window.PREF22&&PREF22.lang==='ar')}catch(e){return false}}
 /* the ticker line: build it in Arabic when the game is in Arabic, and register the exact
    English sentence in AR4.s so the journal and the ticker translate after a language flip */
-function tickLine(b,tk){
- const en=tok10(b.title,tk)+'. Open it to decide.';let ar='';
- try{const ti=ST.arTitle?ST.arTitle(b,tk):'';if(ti)ar=ti+'. افتحها لتقرر.'}catch(e){}
- let A=false;try{A=window.PREF22&&PREF22.lang==='ar'}catch(e){}
- return (A&&ar)?ar:en}
-function en2ar(en,ar){window.AR4.s[en]=ar;return ar}
+function tickLine(b,tk){return tok10(b.title,tk)+'. Open it to decide.'}
+function en2ar(en,ar){return en}
 function show(b){const q=Q();const cx=ST.cx();
  const e0=entry(b);
  if(b.optsFor){try{const o=b.optsFor(cx);if(e0&&o&&o.length){e0.opts=o;e0._en={title:b.title,text:b.text,opts:o.map(function(x){return{t:x.t,log:x.log}}),adv:Object.assign({},b.adv||{})};try{if(window.PREF22&&PREF22.lang==='ar'&&window.AR4apply)AR4apply()}catch(e){}}}catch(err){console.log('story opts',err)}}
@@ -96,12 +92,12 @@ ST.card=function(){const it=S.scene9;const b=it&&ST.byId(it.id);if(!b)return fal
  const idx=a?a.chapters.indexOf(b.id)+1:0;const n=a?a.chapters.length:0;
  const AR=isAr9();const rs=(function(){try{return ST.res?ST.res(b,tk):null}catch(e){return null}})()||{};
  const T=function(x){return (AR&&rs.title&&x===b.title)?rs.title:(AR&&rs.text&&x===b.text)?rs.text:t(x)};
- let h='<div class="bn"><span style="display:flex;align-items:center;gap:6px;min-width:0"><span style="font-size:11px;opacity:.85;flex:none">'+(AR?'الفصل ':'Act ')+(a?ST.actW(a):'')+' &middot; '+idx+'/'+n+'</span><b style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+T(b.title)+'</b></span></div>';
+ let h='<div class="bn"><span style="display:flex;align-items:center;gap:6px;min-width:0"><span style="font-size:11px;opacity:.85;flex:none">'+'Act '+(a?ST.actW(a):'')+' &middot; '+idx+'/'+n+'</span><b style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+T(b.title)+'</b></span></div>';
  h+='<div style="padding:6px 10px;overflow:auto;max-height:calc(100% - 118px);font-size:12px">';
- h+='<div style="padding:4px 7px;background:rgba(255,244,214,.9);border-left:3px solid #b8912f;border-radius:4px;font-size:11px;line-height:1.3"><b>'+(AR?'لماذا الآن':'Why now')+':</b> '+t('{cause}')+'</div>';
+ h+='<div style="padding:4px 7px;background:rgba(255,244,214,.9);border-left:3px solid #b8912f;border-radius:4px;font-size:11px;line-height:1.3"><b>'+'Why now'+':</b> '+t('{cause}')+'</div>';
  h+='<p class="pt" style="font-size:12px;margin:6px 0 4px">'+T(b.text)+'</p>';
  ['war','fin','for','spy','ppl'].forEach(function(k){if(b.adv&&b.adv[k])h+='<div style="font-size:11px;line-height:1.3;margin:2px 0"><b style="opacity:.7">'+({fin:'Treasurer',war:'General',for:'Foreign adviser',spy:'Spymaster',ppl:'Voice of the people'}[k])+':</b> '+(AR&&rs.adv&&rs.adv[k]?rs.adv[k]:t(b.adv[k]))+'</div>'});
- h+='<div style="font-size:11px;opacity:.7;margin-top:5px">'+(AR?('مفتوح '+ST.NAr(b.lapse||14)+' يومًا. عدم الرد هو أيضًا رد.'):('Open for '+(b.lapse||14)+' days. No answer is also an answer.'))+'</div>';
+ h+='<div style="font-size:11px;opacity:.7;margin-top:5px">'+('Open for '+(b.lapse||14)+' days. No answer is also an answer.')+'</div>';
  h+='</div><div class="mfoot" style="flex-wrap:wrap;gap:6px">';
  (b.opts||[]).forEach(function(o,i){h+='<div class="btn '+(i?'green':'gold')+'" style="flex:1 1 180px;min-width:140px;flex-direction:column;line-height:1.2;padding:3px 8px;height:auto" onclick="pick9('+i+')"><b style="font-size:12px">'+((AR&&rs.opts&&rs.opts[i]&&rs.opts[i][0])?rs.opts[i][0]:t(o.t))+'</b><span style="font-size:11px;font-weight:700;background:rgba(255,248,224,.95);border-radius:6px;padding:1px 6px;margin-top:2px;text-shadow:none">'+pv10(o,tk)+'</span></div>'});
  h+='</div>';
@@ -136,7 +132,7 @@ function advance(){const q=Q();q.act=q.act+1;q.actDay=S.day;q.nextDay=S.day+3;
  P3.st().story=q;
  try{chron9('Act '+q.act+' begins: '+(a?a.name:''));
   if(a)inbox10({cat:'politics',title:'Act '+q.act+': '+a.name,from:'The story',body:'<p class="pt" style="font-size:12px">'+a.open+'</p>'});
-  if(a)wnews((window.PREF22&&PREF22.lang==='ar')?('الفصل \u2066'+q.act+'\u2069: '+((a.ar&&a.ar.name)||a.name)):('Act '+q.act+': '+a.name))}catch(e){}}
+  if(a)wnews('Act '+q.act+': '+a.name)}catch(e){}}
 
 /* ---------- which chapter is waiting for the slot, if any ---------- */
 ST.due=function(){const q=Q();if(!MY||!S.day||S.over)return null;
@@ -175,13 +171,7 @@ const _td=tickDay;
 tickDay=function(){try{pre()}catch(e){console.log('story pre',e)}const r=_td.apply(this,arguments);return r};
 
 /* the red strip that announces a waiting decision: its title follows the language too */
-const _nb9=window.setNB9;
-if(typeof _nb9==='function')window.setNB9=function(){const r=_nb9.apply(this,arguments);
- try{if(!S.scene9)return r;const b=ST.byId(S.scene9.id);if(!b)return r;
-  const sp=document.querySelector('#newsbar span');if(!sp)return r;const tk=S.scene9.tk||{};
-  const ti=isAr9()?(ST.arTitle?ST.arTitle(b,tk):''):'';if(!ti)return r;
-  sp.textContent=ti+'. اضغط هنا أو افتح الوارد.';sp.classList.add('on')}catch(e){}
- return r};
+
 
 /* ---------- the screen ---------- */
 ST.sum=function(){const q=Q();const a=ST.actOf(q.act);if(!a)return'';
