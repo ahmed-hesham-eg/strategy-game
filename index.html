@@ -496,6 +496,8 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -5679,7 +5681,19 @@ function ensureMig59(){if(window.MIG59)return Promise.resolve(true);if(_mig59p)r
   _mig59p=new Promise(res=>{try{const sc=document.createElement('script');sc.src='prem/mig59.js';sc.onload=()=>res(true);sc.onerror=()=>{window.ERRMIG59='mig59 load failed';res(false)};document.head.appendChild(sc)}catch(e){res(false)}});return _mig59p}
 const MIGX59={'\u0642\u0627\u0626\u062f':'Commander','\u0627\u0644\u0642\u0627\u0626\u062f':'Commander'};
 const _migRe59=[];const _migSub59=[];
+let _cnA59=null,_cnRe59=null,_cnRe59v=null;
 function migStr59(s){
+  const M=window.MIG59;if(!M||typeof s!=='string')return s;
+  if(M.exact[s])return M.exact[s];
+  if(!AR59.test(s))return s;
+  if(!_cnRe59){const N=M.names||{};_cnA59=Object.keys(N).filter(function(k){return /^[A-Z]/.test(N[k])&&k.length>2}).sort(function(a,b){return b.length-a.length});
+    const alt=_cnA59.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('|');
+    _cnRe59=new RegExp('(^|[^\\u0600-\\u06FF])(\\u0648?)('+alt+')(?![\\u0600-\\u06FF])','g')}
+  const keep=[];
+  let t=s.replace(_cnRe59,function(m,p,w,n){keep.push(M.names[n]);return p+w+'\uE000'+(keep.length-1)+'\uE001'});
+  t=migCore59(t);
+  return keep.length?t.replace(/\uE000(\d+)\uE001/g,function(m,i){return keep[+i]||m}):t}
+function migCore59(s){
   const M=window.MIG59;if(!M)return s;
   if(M.exact[s])return M.exact[s];
   s=s.replace(/[\u200E\u200F\u2066-\u2069\u202A-\u202E]/g,'').replace(/[\u0660-\u0669]/g,c=>String(c.charCodeAt(0)-1632));
@@ -6064,7 +6078,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261201184750';
+window.BUILD50='20261201185247';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6397,6 +6411,8 @@ window.addEventListener('load',function(){
 
 
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
+
 
 
 
