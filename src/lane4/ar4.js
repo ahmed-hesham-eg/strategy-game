@@ -75,6 +75,25 @@ function ru(x){x=String(x).trim();if(x==='coins')return 'عملة';var R={concre
 function mx(x){x=String(x).replace(/[\u2066-\u2069]/g,'');if(/^[\d.,%\-+ kKM]+$/.test(x))return x;var q=nm(x);if(q===x&&/[A-Za-z]/.test(x)){var t2=tu(x);if(t2)return t2.trim()}return q}
 function pr2(x){var p=x.split(' and '),best=null;for(var i=1;i<p.length;i++){var A=p.slice(0,i).join(' and '),B=p.slice(i).join(' and ');var a=nm(A),b2=nm(B);if(a&&b2&&!/[A-Za-z]{3,}/.test(a+b2))return a+' و'+b2;best=best||(a||A)+' و'+(b2||B)}return best||x}
 var RULES=[
+ /* FIX53aq: war room, doctrine, war reports, war picker (English-left sweep tip 1) */
+ [/^Declare war on which country\?$/,function(){return 'إعلان الحرب على أي دولة؟'}],
+ [/^Army on the way: arrives in (\d+) days(?: \(includes (\d+) days of mobilization\))?$/,function(m){return 'الجيش في الطريق: يصل بعد '+m[1]+' يومًا'+(m[2]?' (منها '+m[2]+' يوم تعبئة)':'')}],
+ [/^Tier$/,function(){return 'الفئة'}],
+ [/^,\s*doctrine$/,function(){return '، العقيدة'}],
+ [/^Doctrine$/,function(){return 'العقيدة'}],
+ [/^War reports$/,function(){return 'تقارير الحرب'}],
+ [/^Campaign$/,function(){return 'الحملة'}],
+ [/^Army doctrine and tier$/,function(){return 'عقيدة الجيش وفئته'}],
+ [/^Great power: army in the top 30 and doctrine 3\. Superpower: top 8, doctrine 9 and prestige 300\. Tier bonus to battle strength: \+5% and \+12%\.$/,function(){return 'قوة عظمى: الجيش ضمن أفضل 30 والعقيدة 3. القوة العظمى: أفضل 8، والعقيدة 9، والهيبة 300. مكافأة الفئة لقوة القتال: '+sg('+5%')+' و'+sg('+12%')+'.'}],
+ [/^Battle strength bonus now:$/,function(){return 'مكافأة قوة القتال الآن:'}],
+ [/^Upgrade ([\d.,]+[kMB]?)$/,function(m){return 'ترقية '+m[1]}],
+ [/^Training$/,function(){return 'التدريب'}],
+ [/^Logistics$/,function(){return 'الإمداد'}],
+ [/^Technology$/,function(){return 'التقنية'}],
+ [/^Better drilled troops: \+(\d+)% battle strength per level\.$/,function(m){return 'جنود أفضل تدريبًا: '+sg('+'+m[1]+'%')+' قوة قتال لكل مستوى.'}],
+ [/^Faster marches: (\d+) day less per level, and (\d+)% less supply drain\.$/,function(m){return 'مسير أسرع: يوم أقل لكل مستوى، و'+sg(m[2]+'%')+' أقل استنزافًا للإمداد.'}],
+ [/^Modern kit: \+(\d+)% battle strength per level\.$/,function(m){return 'عتاد حديث: '+sg('+'+m[1]+'%')+' قوة قتال لكل مستوى.'}],
+ [/^No finished wars yet\. A report appears here when a war ends\.$/,function(){return 'لا حروب منتهية بعد. يظهر التقرير هنا عند انتهاء حرب.'}],
  [/^(.+), skill (\d) of 5$/,function(m){return m[1]+'، المهارة \u2066'+m[2]+'\u2069 من \u20665\u2069'}],
  [/^Hire \((?:cost )?(.+)\)$/,function(m){return 'عيّن (\u2066'+m[1]+'\u2069)'}],
  [/^Start \((.+)\)$/,function(m){return 'ابدأ (\u2066'+m[1]+'\u2069)'}],
