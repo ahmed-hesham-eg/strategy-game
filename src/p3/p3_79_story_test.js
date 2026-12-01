@@ -163,12 +163,12 @@ if(/^#p3t74/.test(location.hash)){setTimeout(function(){const out={err:[]};
   if(ix<0){out.err.push('no story mail')}else{
    const txt=function(){const e=document.querySelector('.ibody');return e?e.innerText:''};
    PREF22.lang='ar';lang22();S.mtab11='all';S.msel11=ix;S.inbox10[ix].read=1;openMail(ix);
-   const a=document.querySelector('.dlg')?document.querySelector('.dlg').innerText:'';
+   const dl=function(){const q=document.querySelectorAll('.dlg');return q.length?q[q.length-1].innerText:''};const a=dl();
    out.ar=a.slice(0,500);out.arLeak=(a.split('\n').filter(function(l){return /لماذا|القرار|القَسَم|مكتبك|افتح/.test(l)}).join(' ').match(/[A-Za-z]{5,}/g)||[]).slice(0,6);if(out.arLeak.length)out.err.push('latin in arabic mail: '+out.arLeak.join(','));
    if(!/لماذا الآن/.test(a))out.err.push('mail body not arabic');
-   PREF22.lang='en';lang22();out.dbg=[PREF22.lang,ST.mailOn,S.msel11,ix,(S.inbox10[ix].body||'').slice(0,80)];const e1=document.querySelector('.dlg')?document.querySelector('.dlg').innerText:'';
+   PREF22.lang='en';lang22();out.dbg=[PREF22.lang,ST.mailOn,S.msel11,ix,(S.inbox10[ix].body||'').slice(0,80)];const e1=dl();
    out.en=e1.slice(0,300);if(!/Why now/.test(e1)||AR.test(e1.replace(/[\u2066\u2069]/g,'')))out.err.push('mail did not swap to English');
-   PREF22.lang='ar';lang22();const a2=document.querySelector('.dlg')?document.querySelector('.dlg').innerText:'';
+   PREF22.lang='ar';lang22();const a2=dl();
    if(!/لماذا الآن/.test(a2))out.err.push('mail did not swap back');
   }
  }catch(e){out.err.push('x '+e.message)}
@@ -189,4 +189,32 @@ if(/^#p3t75/.test(location.hash)){setTimeout(function(){const out={err:[]};
   if(!/end_/.test(out.fl))out.err.push('no ending flag set');
  }catch(e){out.err.push('x '+e.message)}
  P3.report('P3T75',out)},4200)}
+
+if(/^#p3t76/.test(location.hash)){setTimeout(function(){const out={err:[]};
+ window.addEventListener('error',function(e){out.err.push(String(e.message))});
+ try{
+  P3.testGame('EGY');P3.st().tut={i:0,done:1};closeModal();S.hoff=1;S.speed=0;ST.reg();
+  const AR=/[\u0600-\u06FF]/;
+  /* 1. play the whole story; the ending opens by itself, once */
+  let guard=0,k=0,opened=0,firstDay=0;const _e=ST.ending;ST.ending=function(){opened++;if(!firstDay)firstDay=S.day;return _e.apply(this,arguments)};
+  while(S.day<480&&!S.over&&guard++<900){tickDay();
+   if(S.scene9&&ST.byId(S.scene9.id)){const b=ST.byId(S.scene9.id);openScene9();pick9((k++)%(b.opts.length))}
+   if(document.querySelector('.dlg')&&ST.endOpen)closeModal()}
+  out.opened=opened;out.day=firstDay;if(opened!==1)out.err.push('ending opened '+opened+' times');
+  out.kind=ST.endKind();if(!out.kind)out.err.push('no ending reached');
+  /* 2. each of the three endings reads its own flags */
+  const res={};['handover','reform','stay'].forEach(function(kind){S.fl10=S.fl10||{};['end_handover','end_reform','end_stay'].forEach(function(f){delete S.fl10[f]});S.fl10['end_'+kind]=1;
+   const d=ST.endingData();res[kind]=d&&d.end.t[0]});out.ends=res;
+  if(res.handover===res.reform||res.reform===res.stay)out.err.push('endings are not distinct');
+  /* 3. English, Arabic, toggle with the screen open */
+  PREF22.lang='en';lang22();ST.ending();const d=function(){return [].slice.call(document.querySelectorAll('.dlg')).pop()};
+  const en=d()?d().innerText:'';out.en=en.slice(0,160);if(!/The ending/.test(en)||AR.test(en.replace(/[\u2066\u2069]/g,'')))out.err.push('english ending not english');
+  if(!/What the record keeps/.test(en))out.err.push('no record section');
+  PREF22.lang='ar';lang22();const ar=d()?d().innerText:'';out.ar=ar.slice(0,160);
+  if(!/النهاية/.test(ar))out.err.push('ending did not swap to arabic');
+  out.leak=(ar.match(/[A-Za-z]{4,}/g)||[]).slice(0,6);if(out.leak.length)out.err.push('latin on arabic ending: '+out.leak.join(','));
+  /* 4. the story screen offers it */
+  closeModal();ST.open();const sc=d()?d().innerText:'';if(!/اقرأ النهاية/.test(sc))out.err.push('no read-the-ending button');
+ }catch(e){out.err.push('x '+e.message)}
+ P3.report('P3T76',out)},4200)}
 })();

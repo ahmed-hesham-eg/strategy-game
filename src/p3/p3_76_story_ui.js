@@ -122,6 +122,7 @@ ST.open=function(){ST.reg();const q=ST.q();const cx=ST.cx();const a=ST.actOf(q.a
  ST.acts.forEach(function(x){const cur=x.n===q.act;const done=x.chapters&&x.chapters.length&&x.chapters.every(function(id){return q.done[id]});
   const state=cur?'<b style="color:#8a5a00">'+U('now')+'</b>':(done?'<span style="color:#2e6a2a">'+U('done')+'</span>':(x.stub?'<span style="opacity:.55">'+U('locked')+'</span>':'<span style="opacity:.55">'+U('after Act')+' '+(x.n-1)+'</span>'));
   h+=row('<span>'+U('Act')+' '+x.roman+': '+ST.actT(x,'name')+'</span>',state)});
+ if(ST.ended&&ST.ended())h+='<div style="margin-top:8px"><div class="btn gold" onclick="closeModal();P3S.ending()">'+(isAr()?'اقرأ النهاية':'Read the ending')+'</div></div>';
  const dlg='<div class="dlg mdl" style="width:min(600px,calc(100% - 12px));height:calc(100% - 10px)"><div class="bn"><span>'+U('Story campaign')+'</span></div><div style="flex:1;min-height:0;overflow:auto;padding:6px 10px;font-size:12px">'+h+'</div><div class="mfoot" style="flex:none"><div class="btn green" onclick="closeModal();openChron9()">'+U('Chronicle')+'</div><div class="btn green" onclick="closeModal()">'+U('Close')+'</div></div><div class="xb" onclick="closeModal()">'+ic('x',16)+'</div></div>';
  fmodal(dlg)};
 P3.sys.forEach(function(s){if(s.id==='story'){s.fn=ST.open;s.sum=ST.sum;s.title=isAr()?'الحملة القصصية':s.title}});
