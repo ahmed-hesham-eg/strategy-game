@@ -326,6 +326,7 @@ inbox10=function(m){try{if(m&&m.ev&&LB.byId(m.ev)&&S.scene9&&S.scene9.id===m.ev)
 let SNAP=null;const _a10=amt10;
 amt10=function(f){if(SNAP===null)return _a10(f);const c=S.coins;S.coins=SNAP;try{return _a10(f)}finally{S.coins=c}};
 function withSnap(c0,fn){const o=SNAP;SNAP=(typeof c0==='number')?c0:null;try{return fn()}finally{SNAP=o}}
+LB.withSnap=withSnap;
 const _p9=pick9;
 pick9=function(i){const it=S.scene9;const d=it&&LB.byId(it.id);const c0=S.coins;const o=SNAP;SNAP=c0;let r;try{r=_p9.apply(this,arguments)}finally{SNAP=o}
  try{if(d&&!S.scene9){const ib=(S.inbox10||[]).find(function(m){return m.lbk&&m.lbk.id===d.id&&!m.lbd});if(ib){ib.lbd={i:i,c0:c0};LB.sync()}}}catch(e){console.log('lb pick9',e)}return r};
