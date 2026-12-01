@@ -301,7 +301,7 @@ LB.reg=function(){let EV=null;try{EV=EVENTS}catch(e){}if(!EV)return;
  LB.defs.forEach(function(d){for(let i=0;i<EV.length;i++)if(EV[i].id===d.id)return;
   EV.push({id:d.id,cat:d.cat,lib:1,title:d.t,text:EN_WHY+'{why}<br>'+d.x,when:{custom:function(c){try{return !!d.when(LB.cx(c))}catch(e){return false}}},
    weight:(d.w||1)*3,cooldown:d.cd||60,adv:d.adv||{},opts:d.opts.map(function(o){const q={t:o.t,log:o.log};if(o.cost)q.cost=o.cost;if(o.fx)q.fx=o.fx;return q})})})};
-LB.arInstall=function(){try{if(!window.AR4)return;AR4.s=AR4.s||{};
+LB.arInstall=function(){try{window.AR4=window.AR4||{};AR4.s=AR4.s||{};
  LB.defs.forEach(function(d){const a=d.ar;if(!a)return;
   AR4.s[d.t]=a.t;AR4.s[EN_WHY+'{why}<br>'+d.x]=AR_WHY+'{why}<br>'+a.x;
   (a.o||[]).forEach(function(x,i){const o=d.opts[i];if(!o)return;AR4.s[o.t]=x[0];if(o.log&&x[1])AR4.s[o.log]=x[1]})
@@ -313,7 +313,7 @@ LB.reg();LB.arInstall();
 const _t0=tok10;
 tok10=function(t,tk){if(tk&&tk.whyE!==undefined&&typeof t==='string'&&t.indexOf('{why}')>=0){t=t.replace(/\{why\}/g,isAr()?tk.whyA:tk.whyE)}return _t0.apply(this,arguments)};
 /* resolved strings (names filled in) are kept in both languages, so news, toast, chronicle and journal lines made in one language read right after a switch */
-LB.bind=function(d,tk){try{if(!window.AR4)return;AR4.s=AR4.s||{};
+LB.bind=function(d,tk){try{window.AR4=window.AR4||{};AR4.s=AR4.s||{};
  const en=function(x){return withLang('en',function(){return tok10(x,tk)})},ar=function(x){return withLang('ar',function(){return tok10(x,tk)})};
  const pair=function(e,a){const E=en(e),A=ar(a);if(E&&A&&E!==A)AR4.s[E]=A};
  pair(d.t,d.ar.t);d.opts.forEach(function(o,i){const q=d.ar.o[i];if(!q)return;pair(o.t,q[0]);if(o.log&&q[1])pair(o.log,q[1])});if(d.adv&&d.ar.adv)for(const q in d.ar.adv)if(d.adv[q])pair(d.adv[q],d.ar.adv[q])}catch(e){console.log('lb bind',e)}};
