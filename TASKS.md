@@ -250,3 +250,4 @@ QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unv
 - FIX53o: deploy footer note RTL base (final period now at line end). Unit labels already correct on tip. Trade-label-at-start not reproduced. Proof tests/dep54.py dep54.png
 - FIX53p: troop banner present tense 'Your attack force X vs defending force Y' with same number format (small values rounded); loss line 'Your losses: strength S (N units). Enemy losses: strength E.' same order both halves. Proof tests/ban54.py loss54.py
 - FIX53q: autosave toast skipped while any panel/dialog (.dlg/.mdl/F1/FL) is open. Proof tests/auto54.py (panel 0 toasts, no panel 1)
+- FIX53r: Arabic sweep: ~270 literals (event mail, options, locked hints, toasts, flavour lines) + dynamic rules (strike body, trade blocked, raid risk); picker footer #atf50 RTL base. Proof tests/sweep54.py crawl54.py strike54.py foot54.py
