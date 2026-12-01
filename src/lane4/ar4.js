@@ -120,7 +120,7 @@ var RULES=[
  [/^Peace with (.+)$/,function(m){return 'سلام مع '+(nm(m[1])||m[1])}],
  [/^Army paid (.+) coins$/,function(m){return 'دُفع للجيش '+m[1]+' عملة'}],
  [/^Spies of (.+) caught$/,function(m){return 'قُبض على جواسيس '+(nm(m[1])||m[1])}],
- [/^Your country: (.+)$/,function(m){return 'دولتك: '+(nm(m[1])||m[1])}],
+ [/^Your country: (.+)$/,function(m){var p=m[1].lastIndexOf(', ');if(p>0)return 'دولتك: '+(nm(m[1].slice(0,p))||m[1].slice(0,p))+'\u060c '+(nm(m[1].slice(p+2))||m[1].slice(p+2));return 'دولتك: '+(nm(m[1])||m[1])}],
  [/^Reach ([\d.,]+[kMB]?) coins$/,function(m){return 'ابلغ '+m[1]+' عملة'}],
  [/^Reach (.+)$/,function(m){var q=tu(m[1]);return 'ابلغ '+(q?q.trim():m[1])}],
  [/^Troops back from (.+)$/,function(m){return 'عادت القوات من '+(nm(m[1])||m[1])}],
