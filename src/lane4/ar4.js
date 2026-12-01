@@ -89,6 +89,7 @@ var RULES=[
  [/^on your debt$/,function(){return 'على دينك'}],
  [/^Treasury: (.+)\. Raise taxes in State affairs, or trade and build to earn more\.$/,function(m){return 'الخزينة: '+sg(m[1])+'. ارفع الضرائب في شؤون الدولة، أو تاجر وابنِ لتكسب أكثر.'}],
  [/^Net per day: (.+)$/,function(m){return 'الصافي يوميًا: '+sg(m[1])}],
+ [/^Iron: (.+), wood: (.+)$/,function(m){return 'الحديد: '+sg(m[1])+'، الخشب: '+sg(m[2])}],
  [/^Allies counted: (.+)\.$/,function(m){return 'الحلفاء المحسوبون: '+m[1].split(', ').map(nm).join('، ')+'.'}],
  [/^More allies may join before arrival, for example (.+)\. Not counted in the odds\.$/,function(m){return 'قد ينضم حلفاء آخرون قبل الوصول، مثل '+nm(m[1])+'. غير محسوبين في الاحتمالات.'}],
  /* FIX53as: toast/banner/ticker class - wrappers whole, variable content translated at the source or through tu/nm */
