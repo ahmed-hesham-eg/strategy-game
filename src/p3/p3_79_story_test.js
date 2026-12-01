@@ -1,0 +1,90 @@
+/* p3_79_story_test.js (lane 5): running-game tests for the story campaign.
+   #p3t70 logic: data lint, chapter fires from state, cause is real, choice recorded, chain follow-up,
+   lapse, act advance, options that change with flags. #p3t71 opens the story screen. */
+(function(){
+const ST=window.P3S;if(!ST)return;
+function tick(n){for(let i=0;i<n;i++){if(S.over)break;tickDay()}}
+if(/^#p3t70/.test(location.hash)){setTimeout(function(){const out={err:[]};
+ window.addEventListener('error',function(e){out.err.push(String(e.message))});
+ try{
+  P3.testGame('EGY');P3.st().tut={i:0,done:1};closeModal();S.hoff=1;S.speed=0;
+  /* 1. data lint */
+  const ids={},dupes=[];ST.beats.forEach(function(b){if(ids[b.id])dupes.push(b.id);ids[b.id]=1});
+  out.beats=ST.beats.length;out.acts=ST.acts.map(function(a){return a.roman+':'+a.chapters.length+(a.stub?'(stub)':'')}).join(' ');
+  out.chain=ST.beats.filter(function(b){return b.chainOnly}).length;
+  if(dupes.length)out.err.push('duplicate ids '+dupes.join(','));
+  ST.beats.forEach(function(b){
+   if(!b.title||!b.text)out.err.push('missing text '+b.id);
+   if(typeof b.cause!=='function')out.err.push('no cause '+b.id);
+   if(!b.opts||b.opts.length<2||b.opts.length>3)out.err.push('options '+b.id);
+   (b.opts||[]).forEach(function(o,i){if(!o.t)out.err.push('option text '+b.id+' '+i)});
+   if(!b.chainOnly&&!b.hard)out.err.push('chapter without a hard day '+b.id)});
+  ST.acts.forEach(function(a){(a.chapters||[]).forEach(function(id){if(!ST.byId(id))out.err.push('missing chapter '+id)})});
+  const miss=ST.beats.filter(function(b){return !EVENTS.some(function(e){return e.id===b.id})});
+  if(miss.length)out.err.push('not registered in EVENTS: '+miss.map(function(b){return b.id}).join(','));
+  /* 2. chapter one fires from state and says its cause */
+  tick(4);
+  out.first=S.scene9&&S.scene9.id;
+  if(out.first!=='a1_oath')out.err.push('first chapter did not fire, got '+out.first);
+  const tk0=S.scene9&&S.scene9.tk||{};
+  out.cause0=tk0.cause;if(!/\d/.test(tk0.cause||''))out.err.push('cause has no real number: '+tk0.cause);
+  openScene9();
+  const txt=document.querySelector('.dlg')?document.querySelector('.dlg').innerText:'';
+  out.card=/\bDay \d+\b/.test(txt)&&/treasury/.test(txt);if(!out.card)out.err.push('cause line missing from the card');
+  if(!/oath/i.test(txt))out.err.push('card does not show the chapter title');
+  const c0=S.coins;
+  pick9(0);
+  out.picked=!!(S.p3.story.done.a1_oath);if(!out.picked)out.err.push('choice not recorded');
+  out.apprUp=Math.round(S.appr);if(!(S.p3.story.done.a1_oath&&S.p3.story.done.a1_oath.t))out.err.push('choice label missing');
+  out.chron=(S.chron||[]).length;if(!out.chron)out.err.push('no chronicle entry for the choice');
+  if(S.scene9)out.err.push('scene not cleared after the choice');
+  /* 3. run the whole story, always taking the first option */
+  const seen={},acts=[];let guard=0;
+  while(S.day<220&&!S.over&&guard++<400){
+   tickDay();
+   if(S.scene9&&ST.byId(S.scene9.id)){const id=S.scene9.id;seen[id]=(seen[id]||0)+1;openScene9();pick9(0)}
+   const a=S.p3.story.act;if(acts[acts.length-1]!==a)acts.push(a)}
+  out.actPath=acts.join('>');out.played=Object.keys(seen).length;out.day=S.day;out.over=S.over||'';
+  if(!(S.p3.story.act>=3))out.err.push('act did not advance, act '+S.p3.story.act);
+  const a1=ST.actOf(1);const done1=a1.chapters.filter(function(id){return S.p3.story.done[id]}).length;
+  out.act1=done1+'/'+a1.chapters.length;if(done1!==a1.chapters.length)out.err.push('act I not finished: '+out.act1);
+  const a2=ST.actOf(2);const done2=a2.chapters.filter(function(id){return S.p3.story.done[id]}).length;
+  out.act2=done2+'/'+a2.chapters.length;if(done2!==a2.chapters.length)out.err.push('act II not finished: '+out.act2);
+  if(!(S.inbox10||[]).some(function(m){return /^Act 2/.test(m.title)}))out.err.push('no act II message in the inbox');
+  /* 4. a follow-up from a chain is reachable */
+  S.scene9={id:'a1_books',tk:ST.tk(ST.byId('a1_books'),ST.cx()),d0:S.day};openScene9();
+  S.chain10=[];pick9(1);const q0=(S.chain10||[])[0];
+  out.chainQ=q0&&q0.id;if(!q0||q0.id!=='a1_books_due')out.err.push('loan follow-up not queued');
+  if(q0){S.scene9=null;S.day=q0.due;const it=pickEvent10();out.chainFire=it&&it.id;if(!it||it.id!=='a1_books_due')out.err.push('follow-up did not fire');else{const c=card10(it);out.chainTitle=c&&c.title}}
+  /* 5. an unanswered chapter lapses with a consequence */
+  const st5=S.p3.story;st5.act=1;st5.done={};st5.nextDay=S.day;st5.pending=null;S.scene9=null;
+  const before=(S.log||[]).length;S.day=Math.max(S.day,3);tickDay();
+  const pend=S.scene9&&S.scene9.id;out.lapsePend=pend;
+  if(pend){S.day+=40;tickDay();out.lapsed=!!(st5.done[pend]&&st5.done[pend].c==='none');
+   if(!out.lapsed)out.err.push('chapter did not lapse: '+JSON.stringify(st5.done[pend]));}
+  else out.err.push('no chapter queued for the lapse test');
+  /* 6. options change with what act I set */
+  const sq=ST.byId('a2_square');delete (S.fl10||{}).crackdown;const plain=sq.optsFor(ST.cx())[1].t;
+  S.fl10=S.fl10||{};S.fl10.crackdown=1;const after=sq.optsFor(ST.cx())[1].t;
+  out.opts=[plain,after];if(plain===after)out.err.push('crackdown flag did not change the options');
+  S.fl10.crackdown=0;
+  /* 7. the screen */
+  ST.open();const sc=document.querySelector('.dlg')?document.querySelector('.dlg').innerText:'';
+  out.screen=/Story campaign/.test(sc)&&/Act I/.test(sc)&&/Act II/.test(sc);
+  if(!out.screen)out.err.push('story screen did not render');closeModal();
+ }catch(e){out.err.push('x '+e.message+' @'+(e.stack||'').split('\n')[1])}
+ P3.report('P3T70',out)},4200)}
+
+if(/^#p3t71/.test(location.hash)){setTimeout(function(){const out={err:[]};
+ window.addEventListener('error',function(e){out.err.push(String(e.message))});
+ try{
+  P3.testGame('EGY');P3.st().tut={i:0,done:1};closeModal();S.hoff=1;S.speed=0;
+  let n=0;while(S.day<70&&!S.over&&n++<200){tickDay();if(S.scene9&&ST.byId(S.scene9.id)){openScene9();pick9(0)}}
+  out.day=S.day;out.act=S.p3.story.act;out.log=(S.p3.story.log||[]).length;
+  if(location.hash.indexOf('card')>0){const st=S.p3.story;st.nextDay=S.day;S.scene9=null;S.p3.story.pending=null;
+   for(let i=0;i<6&&!S.scene9;i++)tickDay();openScene9();out.card=S.scene9&&S.scene9.id;if(!S.scene9)out.err.push('no chapter to show')}
+  else ST.open();
+  if(!document.querySelector('.dlg'))out.err.push('nothing opened');
+ }catch(e){out.err.push('x '+e.message)}
+ P3.report('P3T71',out)},4200)}
+})();
