@@ -556,6 +556,10 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
+
+
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -964,7 +968,7 @@ const ACTS=[
  {k:'annex',pg:1,n:'Demand Annexation',art:'annex',coins:0,days:3,info:'Demand their land. If your army is ten times theirs, they give in.',need:()=>null,eff:(c)=>{if(armyPower()>c.army*10&&!S.cap[c.iso]){capture(c,true);try{inbox10({cat:'diplomacy',title:'Annexation accepted: '+c.name,from:'Foreign office',body:'<p class="pt" style="font-size:12px">'+c.name+' gave in to your demand because your army is more than ten times theirs. Their land is now yours.</p>'})}catch(e){}}else{const r0=Math.round(S.rel[c.iso]||0);rel(c.iso,-30);note(c.name+' refused to give up its land.');try{inbox10({cat:'diplomacy',title:'Annexation refused: '+c.name,from:'Foreign office',body:'<p class="pt" style="font-size:12px">'+c.name+' refused your demand. They give in only if your army is ten times theirs; yours is '+Math.round(armyPower()/Math.max(1,c.army)*10)/10+' times theirs. Relations fell from '+r0+' to '+Math.round(S.rel[c.iso]||0)+'. No war has started.</p>'})}catch(e){}}}},
  {k:'askatk',pg:1,n:'Ask to Attack a State',art:'askattack',coins:15000,days:4,info:'An ally strikes a state of your choice. Needs an alliance.',need:(c)=>!fl(c.iso).alliance?'Only allies join your wars':null,eff:(c)=>{const e=Object.values(CD).filter(x=>S.rel[x.iso]<25&&!S.cap[x.iso]&&x.iso!==MY);if(e.length){const t=e[hash(S.day+c.iso)%e.length];t.army=Math.round(t.army*.93);note(c.name+' struck '+t.name+'. Its army is down 7%.')}}},
  {k:'insult',pg:1,n:'Insult',art:'insult',coins:0,days:1,info:'Free. Relations drop. Why would you?',need:()=>null,eff:(c)=>{rel(c.iso,-8)}},
- {k:'giftarmy',pg:2,n:'Give Army',art:'giftarmy',coins:0,days:3,info:'Gives them 2% of your infantry. They always take it, and their army gains double what you send.',need:()=>null,eff:(c)=>{const n=Math.round(S.units.inf*.02);S.units.inf-=n;c.army+=n*2;rel(c.iso,14)}},
+ {k:'giftarmy',pg:2,n:'Give Army',art:'giftarmy',coins:0,days:3,info:'Gives them 2% of your infantry. They always take it, and their army gains double what you send.',need:()=>null,eff:(c)=>{const n=Math.round(S.units.inf*.02);if(n<=0)return;S.units.inf-=n;c.army+=n*2;rel(c.iso,14)}},
  {k:'gift',pg:2,n:'Send Gift',art:'gift',coins:10000,days:2,info:'Ten thousand coins as a present.',need:()=>null,eff:(c)=>{rel(c.iso,6);c.coins+=10000}},
  {k:'improve',pg:2,n:'Improve Relations',art:'improve',coins:6000,days:4,info:'Quiet diplomacy. Relations rise.',need:()=>null,eff:(c)=>{rel(c.iso,7)}},
  {k:'sov',pg:2,n:'Support Sovereignty',art:'sov',coins:20000,days:3,info:'Publicly back their borders. They like it.',need:()=>null,eff:(c)=>{rel(c.iso,12)}},
@@ -1068,7 +1072,7 @@ function checkEnd(){
   const v=vicState();
   if(v.caps>=WIN.mil||v.relig>=WIN.rel||v.ide>=WIN.ide||v.venus){S.over='win';showEnd('win')}
 }
-function spaceProg(){const l=branchLv('space');return Math.min(1,l/25)}
+function spaceProg(){const l=branchLv('space');return Math.min(1,l/20)}
 function winP22(att,def){if(att<=0)return 0;if(def<=0)return 1;const a=att*.85,b=att*1.15,c=def*.85,d=def*1.15;if(a>=d)return 1;if(b<=c)return 0;let s=0;const N=500;for(let i=0;i<N;i++){const x=a+(b-a)*(i+.5)/N;const p=(x-c)/(d-c);s+=p<0?0:p>1?1:p}return s/N}
 function resolveAttack(it){
   const c=CD[it.iso];let ap=0;UNITS.forEach(u=>ap+=(it.u[u.id]||0)*u.pw);
@@ -1401,7 +1405,7 @@ measure();buildMap();initUI();setNav(null);updHUD();
 function openResearch(){
   let h='<div class="bn"><span>Research</span></div><div class="sbody"><div class="rgrid">';
   Object.keys(RTREE).forEach(k=>{const t=RTREE[k];const lv=branchLv(k);let nxt='',cost='';outer:for(let c=0;c<5;c++)for(let r=0;r<5;r++){if(nlv(k,r,c)<5&&!nlocked(k,r,c)){nxt=t.rows[r][c];cost=rcost(k,r,c);break outer}}
-    h+='<div class="rcard'+(k==='space'&&lv===0?' gray':'')+'" onclick="openBranch(\''+k+'\')"><div class="rimg">'+researchPhoto(t.art,k)+'</div><div class="rstrip">'+nxt+'<b>'+(cost>=120?daysTxt42(cost).replace(' years','y').replace(' months',' mo').replace(' weeks',' wk'):cost+' d.')+'</b></div><div class="rname">'+t.n+'</div><div class="rcost">'+lv+'/25</div><div class="pbar"><i style="width:'+(lv*4)+'%"></i></div></div>'});
+    h+='<div class="rcard'+(k==='space'&&lv===0?' gray':'')+'" onclick="openBranch(\''+k+'\')"><div class="rimg">'+researchPhoto(t.art,k)+'</div><div class="rstrip">'+nxt+'<b>'+(cost>=120?daysTxt42(cost).replace(' years','y').replace(' months',' mo').replace(' weeks',' wk'):cost+' d.')+'</b></div><div class="rname">'+t.n+'</div><div class="rcost">'+lv+'/25'+(k==='space'?' · Venus needs 20':'')+'</div><div class="pbar"><i style="width:'+(lv*4)+'%"></i></div></div>'});
   h+='</div><div class="rstat">'+(S.rcur?'Researching: '+RTREE[S.rcur.b].rows[S.rcur.r][S.rcur.c]+' ('+S.rcur.left+' d. left)':'Lab is idle. Pick a branch.')+'</div></div>';
   fshow('research',dlg(h,{cls:'res',w:'min(640px,calc(100% - 16px))'}),{re:openResearch});setNavMain(4)}
 function renderBranch(){const t=RTREE[RB];
@@ -1425,9 +1429,12 @@ function costRows(cost){let h='';for(const r in cost){const have=r==='coins'?S.c
 function PST(s){return '<svg class="ic" viewBox="0 0 32 32" style="font-size:'+(s||14)+'px"><path d="M16 2l4.2 8.8 9.8 1.2-7.2 6.7 1.9 9.7L16 23.6 7.3 28.4l1.9-9.7L2 12l9.8-1.2z" fill="#ffd84a" stroke="#7a4a08" stroke-width="2" stroke-linejoin="round"/></svg>'}
 function infoModal(title,body,kind,btn){fmodal(mdl('<div class="bn"><span>'+title+'</span></div><div class="ibody"><div class="char">'+charSVG(kind)+'</div><div class="itext">'+body+'</div></div><div class="mfoot"><div class="btn green" onclick="closeModal()">Close</div>'+(btn?'<div class="btn gold" onclick="closeModal();'+btn[1]+'">'+btn[0]+'</div>':'')+'</div>','min(560px,calc(100% - 16px))'))}
 function actTruth22(a,c){
-  if(a.k==='giftarmy'){const n=Math.round(S.units.inf*.02);
+  if(a.k==='giftarmy'){const n=Math.round(S.units.inf*.02);const rb=rbonus('dip'),g=14*(1+rb);
+    const relTxt='Relations +'+fmt(Math.round(g*10)/10)+' (14 base'+(rb>0?' + '+Math.round(rb*100)+'% from your Diplomacy research bonus':'')+').';
+    if(n<=0)return '<div class="crow"><span class="ci">'+ic('helmet',20)+'</span><span class="cv">'+fmt(S.units.inf)+'</span></div>'
+     +'<div class="pt" style="font-size:12px">Exact cost: 2% of your infantry, but 2% of '+fmt(S.units.inf)+' rounds to 0. You have no infantry to send, so nothing is sent and relations do not change.</div>';
     return '<div class="crow"><span class="ci">'+ic('helmet',20)+'</span><span class="cv">'+fmt(S.units.inf)+'<span class="red">-'+fmt(n)+'</span></span></div>'
-     +'<div class="pt" style="font-size:12px">Exact cost: 2% of your infantry ('+fmt(n)+' soldiers now). Chance they take the gift: 100%, they always take it. Their army then gains '+fmt(n*2)+' power, exactly double what you send. Relations +14 (Diplomacy research raises this).</div>'}
+     +'<div class="pt" style="font-size:12px">Exact cost: 2% of your infantry ('+fmt(n)+' soldiers now). Chance they take the gift: 100%, they always take it. Their army then gains '+fmt(n*2)+' power, exactly double what you send. '+relTxt+'</div>'}
   return ''}
 function openActModal(a,c,off){const cost=off?{}:actCost(a,c),dd=actDays(a,c),gm=Math.max(1,Math.ceil(dd*.7));const truth22=actTruth22(a,c);
   const h='<div class="bn"><span>'+(off?a.off:a.n)+' · '+c.name+'</span></div><div class="mbody"><div class="mth">'+actThumb(a.art,'m'+a.k)+'</div><div class="mcol">'+costRows(cost)+(Object.keys(cost).length?'':(truth22||'<div class="pt">Costs nothing.</div>'))+'</div></div><div class="pt mpad">'+a.info+'</div>'
@@ -3051,7 +3058,9 @@ function pick9(i){const it=S.scene9;if(!it)return;const c=card10(it);const o=c&&
  const ib=(S.inbox10||[]).find(m=>m.ev===it.id);if(ib){ib.read=1;ib.body='<p class="pt">You chose: <b>'+tok10(o.t,it.tk)+'</b>.</p><p class="pt" style="font-size:12px">'+pv10(o,it.tk)+'</p>';ib.ev=null}
  wnews(tok10(o.log||c.title,it.tk));S.scene9=null;closeModal();S.agenda9=null;agenda9();badge10();if(o.go&&S.res)setTimeout(()=>openTrade(it.tk.res||(ident9()||{}).need),60);updHUD()}
 /* ---- weekly director + treasurer report ---- */
-window.scene9Lapse22=function(){try{const it=S.scene9;if(!it)return CFG10.expireDays;const b=(window.P3S&&window.P3S.byId)?window.P3S.byId(it.id):null;if(b)return b.lapse||14}catch(e){}return CFG10.expireDays};
+window.scene9Lapse22=function(){try{const it=S.scene9;if(!it)return CFG10.expireDays;const b=(window.P3S&&window.P3S.byId)?window.P3S.byId(it.id):null;if(b)return b.lapse||14;
+  try{if(it.seen&&window.P3S&&P3S.due&&P3S.due()){const q=(window.P3&&P3.st)?P3.st().story:null;const hs=(q&&q.holdSince!=null)?q.holdSince:S.day;return Math.max(1,(hs+10)-it.d0)}}catch(e){}
+ }catch(e){}return CFG10.expireDays};
 window.isStory9=function(){try{const it=S.scene9;return !!(it&&window.P3S&&window.P3S.byId&&window.P3S.byId(it.id))}catch(e){return false}};
 const _td10=tickDay;tickDay=function(){snap10();_td10();if(S.over||!MY)return;try{
  if(S.scene9&&!isStory9()&&S.day-S.scene9.d0>=CFG10.expireDays){const c=card10(S.scene9);if(c)chron9('You let the matter of "'+c.title+'" pass.');const ib=(S.inbox10||[]).find(m=>m.ev===S.scene9.id);if(ib){ib.ev=null;ib.body='<p class="pt">No answer was given. The matter passed.</p>'}if(c)inbox10({cat:'politics',title:'Decision expired: '+c.title,from:'Your office',body:'<p class="pt" style="font-size:12px">You did not answer in time, so the matter passed. No option was applied and nothing changed.</p>'});S.scene9=null}
@@ -3188,7 +3197,7 @@ openMail=function(sel){const b=S.inbox10||[];const tab=S.mtab11||'all';const L=b
  let r='<p style="font-size:12px;padding:10px;margin:0">Select a message.</p>';
  if(cur){const m=cur[0];const pend=m.ev&&S.scene9&&S.scene9.id===m.ev,c=pend?card10(S.scene9):null;
   r='<div style="display:flex;gap:8px;align-items:center;margin-bottom:5px">'+senderIcon11(m)+'<div><b style="font-size:13px;line-height:1.2">'+m.title+'</b><div style="font-size:11px;opacity:.75">'+(m.from||'')+' &middot; '+dd10(m.d)+'</div></div></div>';
-  if(pend){const left=Math.max(0,scene9Lapse22()-(S.day-S.scene9.d0));r+='<div style="font-size:11px;font-weight:700;color:'+(left<=7?'#a81818':'#7a4e00')+';margin-bottom:4px">Reply by '+dd10(S.scene9.d0+scene9Lapse22())+' ('+left+' days left)</div>'}
+  if(pend){const left=Math.max(1,scene9Lapse22()-(S.day-S.scene9.d0));r+='<div style="font-size:11px;font-weight:700;color:'+(left<=7?'#a81818':'#7a4e00')+';margin-bottom:4px">Reply by '+dd10(S.scene9.d0+scene9Lapse22())+' ('+left+' days left)</div>'}
   r+='<div style="height:128px;border-radius:6px;overflow:hidden;border:1.5px solid #b8912f;display:flex;justify-content:center;background:#2a3a4a;margin-bottom:6px"><div style="width:100%;height:128px">'+actThumb(evArt13(m.ev,m.cat),104).replace('slice','meet')+'</div></div>';
   if(c){r+='<p class="pt" style="font-size:12px;margin:0 0 4px">'+c.text+'</p>';for(const k of ['war','fin','for','spy','ppl'])if(c.ev.adv&&c.ev.adv[k])r+=adv9(k,tok10(c.ev.adv[k],c.tk));
    c.ev.opts.forEach((o,j)=>r+='<div class="btn '+(j?'green':'gold')+'" style="margin:4px 0 0;flex-direction:column;line-height:1.25;padding:3px 8px;height:auto" onclick="pickMail11('+j+')"><b style="font-size:12px">'+tok10(o.t,c.tk)+'</b><span style="font-size:11px;font-weight:700;background:rgba(255,248,224,.95);border-radius:6px;padding:2px 6px;margin-top:2px">'+pv10(o,c.tk)+'</span></div>')}
@@ -4219,7 +4228,7 @@ if(location.hash==='#lead26'){setTimeout(function(){
    Before trouble with a hostile neighbour there are two clear warnings and a deadline.
    Calm: inbox messages only, no popups. If the deadline passes with relations still bad, relations fall. */
 (function(){
-function left27(){try{if(S.scene9){const l=Math.max(0,scene9Lapse22()-(S.day-S.scene9.d0));const c=(typeof card10==='function')?card10(S.scene9):null;return{k:'dec',l:l,t:(c?c.title:'Decision')+': '+l+' day'+(l===1?'':'s')+' left'}}}catch(e){}return null}
+function left27(){try{if(S.scene9){const l=Math.max(1,scene9Lapse22()-(S.day-S.scene9.d0));const c=(typeof card10==='function')?card10(S.scene9):null;return{k:'dec',l:l,t:(c?c.title:'Decision')+': '+l+' day'+(l===1?'':'s')+' left'}}}catch(e){}return null}
 function ten27(){const t=S.t27;if(!t||t.done)return null;const l=Math.max(0,t.d0+t.dl-S.day);return{k:'ten',l:l,iso:t.iso,t:CD[t.iso].name+': '+(t.st>=2?'final warning, ':'warning, ')+l+(l===1?' day':' days')}}
 function chip27(){
   try{
@@ -4280,7 +4289,7 @@ function snap27(){try{return{at:Date.now(),day:S.day,coins:S.coins,pop:CD[MY].po
 function waits27(){
   const w=[];
   try{
-    if(S.scene9){const c=card10(S.scene9);if(c)w.push({t:'Decision waiting: '+c.title,s:Math.max(0,scene9Lapse22()-(S.day-S.scene9.d0))+' days left',go:'openScene9()'})}
+    if(S.scene9){const c=card10(S.scene9);if(c)w.push({t:'Decision waiting: '+c.title,s:Math.max(1,scene9Lapse22()-(S.day-S.scene9.d0))+' days left',go:'openScene9()'})}
     const t=window.TENS27&&TENS27.ten();if(t)w.push({t:'Border crisis: '+CD[t.iso].name,s:t.l+' days left',go:'openLeader26(\''+t.iso+'\')'});
     if(!S.rcur&&!S.rcur2)w.push({t:'Your lab is idle',s:'Start a research',go:'openResearch()'});
     const un=(S.inbox10||[]).filter(m=>!m.read).length;if(un)w.push({t:un+' unread message'+(un>1?'s':''),s:'Open the inbox',go:'openMail()'});
@@ -4718,9 +4727,9 @@ openVictory=function(){
      +card('Religious','Get '+WIN.rel+' countries to share '+me.rel+'. Send missionaries.',vs.relig,WIN.rel)
      +card('Ideological','Get '+WIN.ide+' countries to share '+me.ide+'. Spread it with coups and aid.',vs.ide,WIN.ide)+'</div>'
      +'<div style="font-size:13px;font-weight:800;margin:8px 0 2px">Space victory <span style="font-size:11px;font-weight:600">('+Math.round(vs.space*100)+'%)</span></div>'+bar(vs.space)
-     +'<div style="font-size:11px;margin-bottom:3px">Win by doing all of this: research the Space branch, build a Spaceport, then reach the Moon, Mars and Venus in that order.</div>'
+     +'<div style="font-size:11px;margin-bottom:3px">Win by doing all of this: research the Space branch to level '+MIS[2].lv+', build a Spaceport, then reach the Moon, Mars and Venus in that order. The bar counts 5 equal steps of 20%: Space level '+MIS[2].lv+', the Spaceport, the Moon, Mars and Venus.</div>'
      +'<div style="display:flex;gap:6px;flex-wrap:wrap">';
-    h+='<div style="flex:1;min-width:150px;background:rgba(255,255,255,.6);border:1px solid #b8912f;border-radius:8px;padding:4px 7px;font-size:12px"><b>1. Space research</b><br>Level '+l+' of '+MIS[2].lv+' (needed for Venus)</div>';
+    h+='<div style="flex:1;min-width:150px;background:rgba(255,255,255,.6);border:1px solid #b8912f;border-radius:8px;padding:4px 7px;font-size:12px"><b>1. Space research</b><br>Level '+l+' of '+MIS[2].lv+' needed for Venus (the branch goes to 25)</div>';
     h+='<div style="flex:1;min-width:150px;background:rgba(255,255,255,.6);border:1px solid #b8912f;border-radius:8px;padding:4px 7px;font-size:12px"><b>2. Spaceport</b><br>'+(hasPort()?'<span style="color:#2a8a3a">Built</span>':'Not built. Needs Space level '+PORT_LV+'.')+'</div>';
     MIS.forEach(function(m,i){const done=d[m.k],fly=s.cur&&s.cur.k===m.k,ready=nx&&nx.k===m.k&&!s.cur;
       h+='<div style="flex:1;min-width:150px;background:rgba(255,255,255,.6);border:1px solid #b8912f;border-radius:8px;padding:4px 7px;font-size:12px"><b>'+(i+3)+'. '+m.n+'</b><br>'+(done?'<span style="color:#2a8a3a">Reached on '+dd10(done)+'</span>':fly?'Flying: '+s.cur.left+' days left':'Needs Space level '+m.lv+', cost '+fmt(m.cost)+', '+m.days+' days')
@@ -6149,7 +6158,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261201204401';
+window.BUILD50='20261201210539';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -7063,6 +7072,67 @@ window.addEventListener('load',function(){
 
 
 
+
+
+<script>
+if(location.hash==='#exp22')setTimeout(()=>{const out={err:[]};try{
+ S.name='T';S.pick=false;beginGame('EGY');closeModal();S.speed=0;S.day=10;
+ S.scene9={id:'a1_books',d0:S.day-3,tk:{}};
+ out.lapseStory=scene9Lapse22();out.isStory=isStory9()?1:0;
+ const c1=window.TENS27.left();out.chipStory=(c1&&c1.l)||-1;
+ S.scene9={id:'zz_none',d0:S.day-3,tk:{}};
+ out.lapseLib=scene9Lapse22();out.isStory2=isStory9()?1:0;
+ const c2=window.TENS27.left();out.chipLib=(c2&&c2.l)||-1;
+ S.scene9={id:'a1_books',d0:S.day-14,tk:{},seen:S.day-14};tickDay();
+ out.storyGoneAt14=(!S.scene9||S.scene9.id!=='a1_books')?1:0;
+ S.scene9={id:'zz_none',d0:S.day-14,tk:{},seen:S.day-14};tickDay();
+ out.libAliveAt14=(S.scene9&&S.scene9.id==='zz_none')?1:0;
+ S.scene9={id:'zz_none',d0:S.day-22,tk:{},seen:S.day-22};tickDay();
+ out.libGoneAt21=(!S.scene9||S.scene9.id!=='zz_none')?1:0;
+ /* last open day shows 1, then it lapses */
+ S.scene9={id:'a1_oath',d0:S.day-12,tk:{},seen:S.day-12};
+ const c3=window.TENS27.left();out.lastDayShowsOne=(c3&&c3.l===1)?1:0;
+ tickDay();out.lastDayThenGone=(!S.scene9||S.scene9.id!=='a1_oath')?1:0;
+ /* hold cap: a due story chapter force-expires a seen library decision at holdSince+10, and the chip says so */
+ const d=S.day;const q=P3.st().story;q.nextDay=0;q.holdSince=d-6;P3.st().story=q;
+ S.scene9={id:'zz_hold',d0:d-5,tk:{},seen:d-5};
+ const c4=window.TENS27.left();out.chipHold=(c4&&c4.l)||-1;
+ for(let i=0;i<4;i++)tickDay();
+ out.holdAliveAt4=(S.scene9&&S.scene9.id==='zz_hold')?1:0;
+ const c5=window.TENS27.left();out.holdChip1=(c5&&c5.l===1)?1:0;
+ tickDay();
+ out.holdGoneAt5=(!S.scene9||S.scene9.id!=='zz_hold')?1:0;
+ out.pass=(out.lapseStory===14&&out.isStory===1&&out.chipStory===11&&out.lapseLib===21&&out.isStory2===0&&out.chipLib===18&&out.storyGoneAt14===1&&out.libAliveAt14===1&&out.libGoneAt21===1&&out.lastDayShowsOne===1&&out.lastDayThenGone===1&&out.chipHold===4&&out.holdAliveAt4===1&&out.holdChip1===1&&out.holdGoneAt5===1)?1:0;
+}catch(e){out.err.push(String(e))}
+ const p=document.createElement('pre');p.id='exp22';p.textContent='EXP22 '+JSON.stringify(out);document.body.appendChild(p)},1500);
+</script>
+
+
+<script>
+if(location.hash==='#nit22')setTimeout(()=>{const out={err:[]};try{
+ S.name='T';S.pick=false;beginGame('EGY');closeModal();S.speed=0;
+ const st=document.getElementById('start');if(st){st.classList.add('gone');st.style.display='none'}
+ const a=ACTS.find(x=>x.k==='giftarmy'),c=CD.FRA;
+ /* bonus shown truthfully */
+ S.rs.dip=[[5,5,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]];S.rbonus=0;
+ openActModal(a,c);const t1=document.body.innerText;closeModal();
+ out.card154=t1.indexOf('Relations +15.4')>=0?1:0;
+ out.cardWhy=t1.indexOf('10% from your Diplomacy research bonus')>=0?1:0;
+ /* zero soldiers: no free relations, card says so */
+ S.units.inf=10;const r0=S.rel.FRA;
+ openActModal(a,c);const t2=document.body.innerText;closeModal();
+ out.zeroCard=t2.indexOf('nothing is sent and relations do not change')>=0?1:0;
+ a.eff(c);out.zeroNoRel=(S.rel.FRA===r0&&S.units.inf===10)?1:0;
+ /* space: bar and text agree, 20 is the Venus rule */
+ S.rs.space=[[5,5,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]];
+ openVictory();const t3=document.body.innerText;closeModal();
+ out.vicPct=t3.indexOf('Space victory (10%)')>=0?1:0;
+ out.vicLv=t3.indexOf('Level 10 of 20 needed for Venus')>=0?1:0;
+ out.vicSteps=t3.indexOf('5 equal steps of 20%')>=0?1:0;
+ out.pass=(out.card154&&out.cardWhy&&out.zeroCard&&out.zeroNoRel&&out.vicPct&&out.vicLv&&out.vicSteps)?1:0;
+}catch(e){out.err.push(String(e))}
+ const p=document.createElement('pre');p.id='nit22';p.textContent='NIT22 '+JSON.stringify(out);document.body.appendChild(p)},1500);
+</script>
 <!--L4-BEGIN--><script>window.AR4=window.AR4||{s:{},n:{}};
 /* lane4/art4.js  (Lane 4: art and sound). One self-contained file, injected after the normal build by inject.py.
    Adds: event picture variety, minister portraits, building category pictures, big full-screen moments,
@@ -9827,23 +9897,4 @@ SV.max=400000;
 
 
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/strings_en.js"></script><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
-<script>
-if(location.hash==='#exp22')setTimeout(()=>{const out={err:[]};try{
- S.name='T';S.pick=false;beginGame('EGY');closeModal();S.speed=0;S.day=10;
- S.scene9={id:'a1_books',d0:S.day-3,tk:{}};
- out.lapseStory=scene9Lapse22();out.isStory=isStory9()?1:0;
- const c1=window.TENS27.left();out.chipStory=(c1&&c1.l)||-1;
- S.scene9={id:'zz_none',d0:S.day-3,tk:{}};
- out.lapseLib=scene9Lapse22();out.isStory2=isStory9()?1:0;
- const c2=window.TENS27.left();out.chipLib=(c2&&c2.l)||-1;
- S.scene9={id:'a1_books',d0:S.day-14,tk:{},seen:S.day-14};tickDay();
- out.storyGoneAt14=(!S.scene9||S.scene9.id!=='a1_books')?1:0;
- S.scene9={id:'zz_none',d0:S.day-14,tk:{},seen:S.day-14};tickDay();
- out.libAliveAt14=(S.scene9&&S.scene9.id==='zz_none')?1:0;
- S.scene9={id:'zz_none',d0:S.day-22,tk:{},seen:S.day-22};tickDay();
- out.libGoneAt21=(!S.scene9||S.scene9.id!=='zz_none')?1:0;
- out.pass=(out.lapseStory===14&&out.isStory===1&&out.chipStory===11&&out.lapseLib===21&&out.isStory2===0&&out.chipLib===18&&out.storyGoneAt14===1&&out.libAliveAt14===1&&out.libGoneAt21===1)?1:0;
-}catch(e){out.err.push(String(e))}
- const p=document.createElement('pre');p.id='exp22';p.textContent='EXP22 '+JSON.stringify(out);document.body.appendChild(p)},1500);
-</script>
 </body></html>
