@@ -5,6 +5,7 @@ Population screen	شاشة السكان
 Population now: {n}, change	عدد السكان الآن: {n}، التغير
 per day	في اليوم
 Food: enough ({n} extra). Hunger makes people leave.	الغذاء: كافٍ ({n} فائض). الجوع يجعل الناس يغادرون.
+Food: SHORT by {n}. Hunger makes people leave.	الغذاء: ناقص بمقدار {n}. الجوع يجعل الناس يغادرون.
 Mood {n}%. Happy people have more children.	المزاج {n}%. السعداء ينجبون أطفالاً أكثر.
 Taxes {n}%. Low taxes help growth.	الضرائب {n}%. الضرائب المنخفضة تساعد النمو.
 Treasurer	أمين الخزانة
