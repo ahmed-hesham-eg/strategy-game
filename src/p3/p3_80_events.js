@@ -250,16 +250,62 @@ LB.e({id:'lb_power',cat:'energy',w:1.5,cd:70,
  ar:{t:'{nb} تطلب شراء فائض كهربائك',x:'تعاني {nb} من نقص وتطلب شراء كهرباء من شبكتك عبر خطوط الحدود.',
   o:[['بع بسعر السوق','بعت فائض الكهرباء إلى {nb}.'],['بع بسعر التكلفة','بعت الكهرباء إلى {nb} بسعر التكلفة.'],['احتفظ بها للصناعة','احتفظت بفائض الكهرباء لصناعتي.']]}});
 
+
+/* ================= adviser lines: what each voice at the table says ================= */
+const ADV={
+ lb_bread:{en:{fin:'Subsidies cost us about a month of road repairs. Waiting costs us the bakeries.',ppl:'People do not read budget tables. They read the price of bread.'},
+  ar:{fin:'الدعم يكلّفنا نحو شهر من إصلاح الطرق. والانتظار يكلّفنا الأفران.',ppl:'الناس لا تقرأ جداول الموازنة، بل سعر الخبز.'}},
+ lb_invest:{en:{fin:'The money is real and it arrives this month.',for:'A board seat is a flag on the pier. Their rivals will read it that way.'},
+  ar:{fin:'المال حقيقي ويصل هذا الشهر.',for:'مقعد في مجلس الإدارة علم يُرفع على الرصيف، وخصومهم سيقرأونه كذلك.'}},
+ lb_windfall:{en:{fin:'A surplus that is not spent is a surplus someone else will spend.',ppl:'Schools and clinics are what people remember in ten years, not the reserve.'},
+  ar:{fin:'الفائض الذي لا يُنفق سيُنفقه غيرك.',ppl:'المدارس والعيادات هي ما يتذكره الناس بعد عشر سنوات، لا الاحتياطي.'}},
+ lb_taxcheat:{en:{fin:'Every coin we do not collect from them, a shop pays twice.',ppl:'The corner shop pays in full and knows the company next door does not.'},
+  ar:{fin:'كل عملة لا نجمَعها منهم يدفعها دكان مرتين.',ppl:'الدكان الصغير يدفع كاملًا ويعرف أن الشركة المجاورة لا تدفع.'}},
+ lb_youth:{en:{fin:'A jobs programme is the most expensive of the three, and the only one that pays back.',ppl:'They are not asking for much. They are asking to be answered.'},
+  ar:{fin:'برنامج الوظائف أغلى الخيارات، وهو الوحيد الذي يعود بالفائدة.',ppl:'هم لا يطلبون الكثير، يطلبون ردًّا.'}},
+ lb_arrears:{en:{war:'A soldier who sells his boots will not hold a line for you.',fin:'Paying now is cheaper than paying after the first refusal.'},
+  ar:{war:'الجندي الذي يبيع حذاءه لن يصمد في خط لك.',fin:'الدفع الآن أرخص من الدفع بعد أول رفض.'}},
+ lb_vets:{en:{war:'They were promised before the fighting. Their sons are in the ranks now.',fin:'Land costs us nothing today. Pensions cost us every month.'},
+  ar:{war:'وُعدوا قبل القتال، وأبناؤهم الآن في الصفوف.',fin:'الأرض لا تكلّفنا شيئًا اليوم، والمعاشات تكلّفنا كل شهر.'}},
+ lb_spyplane:{en:{war:'Every pass is a photograph of our radar. The third day is not an accident.',spy:'A formal protest goes in a drawer. A quiet channel gets an answer.'},
+  ar:{war:'كل مرور صورة لراداراتنا، واليوم الثالث ليس مصادفة.',spy:'الاحتجاج الرسمي ينتهي في درج، والقناة الهادئة تحصل على جواب.'}},
+ lb_defector:{en:{spy:'The maps are worth more than the man. Keep both and say nothing.',for:'If we hand him back, no officer will cross again.'},
+  ar:{spy:'الخرائط أغلى من الرجل، احتفظ بالاثنين ولا تقل شيئًا.',for:'إن أعدناه فلن يعبر ضابط آخر أبدًا.'}},
+ lb_transit:{en:{for:'Free transit buys a friend at the border for years.',fin:'The toll pays for the road they will wear out.'},
+  ar:{for:'العبور المجاني يشتري صديقًا على الحدود لسنوات.',fin:'الرسم يدفع ثمن الطريق الذي سيهلكونه.'}},
+ lb_refugees:{en:{ppl:'Our towns will take them in, and our towns will ask us for help next month.',for:'Closing the border is a decision your neighbours will quote for a decade.'},
+  ar:{ppl:'بلداتنا ستستقبلهم، وستطلب منا المساعدة الشهر القادم.',for:'إغلاق الحدود قرار سيقتبسه جيرانك عشر سنوات.'}},
+ lb_donor:{en:{fin:'Matching their gift doubles a building we did not plan for.',ppl:'A university outlives every government that argues about it.'},
+  ar:{fin:'مضاعفة هبتهم تضاعف مبنى لم نخطط له.',ppl:'الجامعة تعيش أطول من كل حكومة تتجادل بشأنها.'}},
+ lb_fever:{en:{ppl:'Clinics fill by noon. By evening the corridors are full.',fin:'Field hospitals cost a month of the health budget. An epidemic costs the year.'},
+  ar:{ppl:'العيادات تمتلئ قبل الظهر، وبالليل تمتلئ الممرات.',fin:'المستشفيات الميدانية تكلّف شهرًا من موازنة الصحة، والوباء يكلّف السنة.'}},
+ lb_inquiry:{en:{spy:'An inquiry finds what you let it find. Say that before it starts.',ppl:'The capital is already asking. Silence is an answer they will not like.'},
+  ar:{spy:'التحقيق يجد ما تسمح له أن يجده، قل ذلك قبل أن يبدأ.',ppl:'العاصمة تسأل الآن، والصمت جواب لا يعجبهم.'}},
+ lb_broadcast:{en:{for:'Jamming gives them a second programme, about our jamming.',spy:'Answering costs money. Ignoring costs the audience.'},
+  ar:{for:'التشويش يمنحهم برنامجًا ثانيًا عن تشويشنا.',spy:'الرد يكلّف مالًا، والتجاهل يكلّف الجمهور.'}},
+ lb_quake:{en:{for:'Rescuers in their streets are remembered longer than any treaty.',fin:'Aid and rescuers is the cheapest diplomacy we will do this year.'},
+  ar:{for:'المنقذون في شوارعهم يُذكرون أطول من أي معاهدة.',fin:'المساعدات والمنقذون أرخص دبلوماسية سنفعلها هذا العام.'}},
+ lb_mine:{en:{fin:'Safety rules cost a month of output. The families will cost the site its licence.',ppl:'The families are at the gate. They are not leaving.'},
+  ar:{fin:'قواعد السلامة تكلّف شهرًا من الإنتاج، والعائلات تكلّف الموقع رخصته.',ppl:'العائلات على البوابة، ولن تذهب.'}},
+ lb_fair:{en:{for:'Opening their fair is a photograph your rivals will study.',spy:'Their envoys will be there. So will ours, if you send a deputy.'},
+  ar:{for:'افتتاح معرضهم صورة سيدرسها خصومك.',spy:'مبعوثوهم سيكونون هناك، ومبعوثونا أيضًا إن أرسلت نائبًا.'}},
+ lb_rally:{en:{spy:'A permitted march is a crowd we can count. A banned one is a crowd we cannot.',ppl:'They asked first. That is the part people will remember.'},
+  ar:{spy:'المسيرة المسموح بها حشد نستطيع عَدّه، والممنوعة حشد لا نستطيع.',ppl:'هم طلبوا الإذن أولًا، وهذا ما سيتذكره الناس.'}},
+ lb_power:{en:{fin:'At market price the surplus pays for itself. At cost it is a gift with a receipt.',for:'Selling at cost is how a border becomes a friendship.'},
+  ar:{fin:'بسعر السوق يدفع الفائض ثمن نفسه، وبسعر التكلفة هدية بإيصال.',for:'البيع بسعر التكلفة هو كيف يصبح الحد صداقة.'}}};
+LB.defs.forEach(function(d){const a=ADV[d.id];if(!a)return;d.adv=a.en;d.ar=d.ar||{};d.ar.adv=a.ar});
+
 /* ================= install ================= */
 const EN_WHY='<b>Why now:</b> ',AR_WHY='<b>لماذا الآن:</b> ';
 LB.reg=function(){let EV=null;try{EV=EVENTS}catch(e){}if(!EV)return;
  LB.defs.forEach(function(d){for(let i=0;i<EV.length;i++)if(EV[i].id===d.id)return;
   EV.push({id:d.id,cat:d.cat,lib:1,title:d.t,text:EN_WHY+'{why}<br>'+d.x,when:{custom:function(c){try{return !!d.when(LB.cx(c))}catch(e){return false}}},
-   weight:(d.w||1)*3,cooldown:d.cd||60,adv:{},opts:d.opts.map(function(o){const q={t:o.t,log:o.log};if(o.cost)q.cost=o.cost;if(o.fx)q.fx=o.fx;return q})})})};
-LB.arInstall=function(){try{if(!window.AR4)return;AR4.s=AR4.s||{};
+   weight:(d.w||1)*3,cooldown:d.cd||60,adv:d.adv||{},opts:d.opts.map(function(o){const q={t:o.t,log:o.log};if(o.cost)q.cost=o.cost;if(o.fx)q.fx=o.fx;return q})})})};
+LB.arInstall=function(){try{window.AR4=window.AR4||{};AR4.s=AR4.s||{};
  LB.defs.forEach(function(d){const a=d.ar;if(!a)return;
   AR4.s[d.t]=a.t;AR4.s[EN_WHY+'{why}<br>'+d.x]=AR_WHY+'{why}<br>'+a.x;
-  (a.o||[]).forEach(function(x,i){const o=d.opts[i];if(!o)return;AR4.s[o.t]=x[0];if(o.log&&x[1])AR4.s[o.log]=x[1]})});
+  (a.o||[]).forEach(function(x,i){const o=d.opts[i];if(!o)return;AR4.s[o.t]=x[0];if(o.log&&x[1])AR4.s[o.log]=x[1]})
+  if(a.adv&&d.adv)for(const q in a.adv)if(d.adv[q])AR4.s[d.adv[q]]=a.adv[q]});
  if(isAr()&&window.AR4apply)AR4apply()}catch(e){console.log('lb ar',e)}};
 LB.reg();LB.arInstall();
 
@@ -267,10 +313,10 @@ LB.reg();LB.arInstall();
 const _t0=tok10;
 tok10=function(t,tk){if(tk&&tk.whyE!==undefined&&typeof t==='string'&&t.indexOf('{why}')>=0){t=t.replace(/\{why\}/g,isAr()?tk.whyA:tk.whyE)}return _t0.apply(this,arguments)};
 /* resolved strings (names filled in) are kept in both languages, so news, toast, chronicle and journal lines made in one language read right after a switch */
-LB.bind=function(d,tk){try{if(!window.AR4)return;AR4.s=AR4.s||{};
+LB.bind=function(d,tk){try{window.AR4=window.AR4||{};AR4.s=AR4.s||{};
  const en=function(x){return withLang('en',function(){return tok10(x,tk)})},ar=function(x){return withLang('ar',function(){return tok10(x,tk)})};
  const pair=function(e,a){const E=en(e),A=ar(a);if(E&&A&&E!==A)AR4.s[E]=A};
- pair(d.t,d.ar.t);d.opts.forEach(function(o,i){const q=d.ar.o[i];if(!q)return;pair(o.t,q[0]);if(o.log&&q[1])pair(o.log,q[1])})}catch(e){console.log('lb bind',e)}};
+ pair(d.t,d.ar.t);d.opts.forEach(function(o,i){const q=d.ar.o[i];if(!q)return;pair(o.t,q[0]);if(o.log&&q[1])pair(o.log,q[1])});if(d.adv&&d.ar.adv)for(const q in d.ar.adv)if(d.adv[q])pair(d.adv[q],d.ar.adv[q])}catch(e){console.log('lb bind',e)}};
 const _pe=pickEvent10;
 pickEvent10=function(){const it=_pe.apply(this,arguments);try{const d=it&&LB.byId(it.id);if(d){const x=LB.cx();
   it.tk.whyE=withLang('en',function(){return d.c(x)});it.tk.whyA=withLang('ar',function(){return d.ca(x)});if(x.rs)it.tk.res=x.rs;LB.bind(d,it.tk)}}catch(e){console.log('lb pick',e)}return it};
@@ -283,9 +329,9 @@ pick9=function(i){const it=S.scene9;const d=it&&LB.byId(it.id);const r=_p9.apply
 LB.sync=function(){const A=isAr();let ev;
  (S.inbox10||[]).forEach(function(m){if(!m.lbk)return;const d=LB.byId(m.lbk.id);if(!d)return;
   try{ev=EVENTS.find(function(e){return e.id===d.id})}catch(e){ev=null}if(!ev)return;
-  m.title=tok10(ev.title,m.lbk.tk);
+  m.title=tok10(A&&d.ar&&d.ar.t?d.ar.t:d.t,m.lbk.tk);
   if(m.lbd&&ev.opts[m.lbd.i]){const o=ev.opts[m.lbd.i];
-   m.body='<p class="pt">'+(A?'اخترت: ':'You chose: ')+'<b>'+tok10(o.t,m.lbk.tk)+'</b>.</p><p class="pt" style="font-size:12px">'+pv10(d.opts[m.lbd.i],m.lbk.tk)+'</p>'}})};
+   m.body='<p class="pt">'+(A?'اخترت: ':'You chose: ')+'<b>'+tok10(A&&d.ar&&d.ar.o&&d.ar.o[m.lbd.i]?d.ar.o[m.lbd.i][0]:o.t,m.lbk.tk)+'</b>.</p><p class="pt" style="font-size:12px">'+pv10(d.opts[m.lbd.i],m.lbk.tk)+'</p>'}})};
 const _ms=ST.mailSync;
 ST.mailSync=function(){try{_ms&&_ms.apply(this,arguments)}catch(e){}try{LB.sync()}catch(e){console.log('lb sync',e)}};
 const _l=window.lang22;

@@ -345,10 +345,6 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
-
-
-
-
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -5839,7 +5835,7 @@ window.NX51=function(t){const u=t.replace(/[\u2066-\u2069]/g,'').trim();const nu
 }catch(e){console.log('nx51',e)}})();
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261201045922';
+window.BUILD50='20261201050125';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6173,6 +6169,14 @@ window.addEventListener('load',function(){
 
 
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
+
+
+
+
+
+
+
 
 
 
@@ -7998,6 +8002,7 @@ ST.actT=function(a,k){return isAr()&&a.ar&&a.ar[k]?a.ar[k]:a[k]};
 const U=function(en){return ST.AR.ui[en]&&isAr()?ST.AR.ui[en]:en};
 ST.U=U;
 const num=function(n){return '\u2066'+n+'\u2069'};
+const numL=function(n){return '<span dir="ltr" style="unicode-bidi:isolate">'+n+'</span>'};
 
 /* the tokens the story builds (cause) follow the language */
 const _tk=ST.tk;
@@ -8013,15 +8018,15 @@ function pvAr(o,tk){const P=[],G='#17701f',R0='#a81818',A='#7a4e00';
  if(f.coins)g((f.coins>0?'+':'\u2212')+num(fmt(amt10(f.coins))),f.coins>0?G:R0);
  if(f.prestige)g('الهيبة '+sg(f.prestige),G);
  if(f.appr)g('الرضا '+sg(f.appr),f.appr>0?G:R0);
- if(f.army)g('الجيش '+sg(Math.round(f.army*1000)/10)+'%',f.army>0?G:R0);
+ if(f.army)g('الجيش '+numL((f.army>0?'+':'\u2212')+Math.abs(Math.round(f.army*1000)/10)+'%'),f.army>0?G:R0);
  if(f.taxr)g('الضريبة '+sg(f.taxr),A);
  if(f.rel)for(const k in f.rel){const v=f.rel[k];if(!v)continue;const nm=k==='region'?'الجيران':ST.cnAr(tk[k]);g('العلاقات مع '+nm+' '+sg(v),v>0?G:R0)}
  if(f.min)for(const k in f.min)g('وزارة '+(MINAR[k]||k)+' '+sg(f.min[k]),G);
- if(f.res)for(const k in f.res)g('مخزون '+ST.RAr(RESN9[k]||k)+' '+sg(Math.round(f.res[k]*100))+'%',f.res[k]>0?G:R0);
+ if(f.res)for(const k in f.res)g('مخزون '+ST.RAr(RESN9[k]||k)+' '+numL((f.res[k]>0?'+':'\u2212')+Math.abs(Math.round(f.res[k]*100))+'%'),f.res[k]>0?G:R0);
  if(f.loy)g('ولاء الجيش '+sg(f.loy),f.loy>0?G:R0);
  if(f.exh)g('إنهاك الحرب '+sg(f.exh),f.exh>0?R0:G);
  if(f.opp)g('المعارضة '+sg(f.opp)+' نقطة',f.opp>0?R0:G);
- if(f.pop)g('السكان '+sg(Math.round(f.pop*100))+'%',f.pop>0?G:R0);
+ if(f.pop)g('السكان '+numL((f.pop>0?'+':'\u2212')+Math.abs(Math.round(f.pop*100))+'%'),f.pop>0?G:R0);
  if(o.go)g('يفتح شاشة التجارة',A);
  return P.join(' &middot; ')||'<span style="opacity:.7">لا تأثير مباشر</span>'}
 pv10=function(o,tk){if(isAr()){try{return pvAr(o||{},tk||{})}catch(e){}}let s=_pv.apply(this,arguments);if(!isAr()){
@@ -8688,16 +8693,62 @@ LB.e({id:'lb_power',cat:'energy',w:1.5,cd:70,
  ar:{t:'{nb} تطلب شراء فائض كهربائك',x:'تعاني {nb} من نقص وتطلب شراء كهرباء من شبكتك عبر خطوط الحدود.',
   o:[['بع بسعر السوق','بعت فائض الكهرباء إلى {nb}.'],['بع بسعر التكلفة','بعت الكهرباء إلى {nb} بسعر التكلفة.'],['احتفظ بها للصناعة','احتفظت بفائض الكهرباء لصناعتي.']]}});
 
+
+/* ================= adviser lines: what each voice at the table says ================= */
+const ADV={
+ lb_bread:{en:{fin:'Subsidies cost us about a month of road repairs. Waiting costs us the bakeries.',ppl:'People do not read budget tables. They read the price of bread.'},
+  ar:{fin:'الدعم يكلّفنا نحو شهر من إصلاح الطرق. والانتظار يكلّفنا الأفران.',ppl:'الناس لا تقرأ جداول الموازنة، بل سعر الخبز.'}},
+ lb_invest:{en:{fin:'The money is real and it arrives this month.',for:'A board seat is a flag on the pier. Their rivals will read it that way.'},
+  ar:{fin:'المال حقيقي ويصل هذا الشهر.',for:'مقعد في مجلس الإدارة علم يُرفع على الرصيف، وخصومهم سيقرأونه كذلك.'}},
+ lb_windfall:{en:{fin:'A surplus that is not spent is a surplus someone else will spend.',ppl:'Schools and clinics are what people remember in ten years, not the reserve.'},
+  ar:{fin:'الفائض الذي لا يُنفق سيُنفقه غيرك.',ppl:'المدارس والعيادات هي ما يتذكره الناس بعد عشر سنوات، لا الاحتياطي.'}},
+ lb_taxcheat:{en:{fin:'Every coin we do not collect from them, a shop pays twice.',ppl:'The corner shop pays in full and knows the company next door does not.'},
+  ar:{fin:'كل عملة لا نجمَعها منهم يدفعها دكان مرتين.',ppl:'الدكان الصغير يدفع كاملًا ويعرف أن الشركة المجاورة لا تدفع.'}},
+ lb_youth:{en:{fin:'A jobs programme is the most expensive of the three, and the only one that pays back.',ppl:'They are not asking for much. They are asking to be answered.'},
+  ar:{fin:'برنامج الوظائف أغلى الخيارات، وهو الوحيد الذي يعود بالفائدة.',ppl:'هم لا يطلبون الكثير، يطلبون ردًّا.'}},
+ lb_arrears:{en:{war:'A soldier who sells his boots will not hold a line for you.',fin:'Paying now is cheaper than paying after the first refusal.'},
+  ar:{war:'الجندي الذي يبيع حذاءه لن يصمد في خط لك.',fin:'الدفع الآن أرخص من الدفع بعد أول رفض.'}},
+ lb_vets:{en:{war:'They were promised before the fighting. Their sons are in the ranks now.',fin:'Land costs us nothing today. Pensions cost us every month.'},
+  ar:{war:'وُعدوا قبل القتال، وأبناؤهم الآن في الصفوف.',fin:'الأرض لا تكلّفنا شيئًا اليوم، والمعاشات تكلّفنا كل شهر.'}},
+ lb_spyplane:{en:{war:'Every pass is a photograph of our radar. The third day is not an accident.',spy:'A formal protest goes in a drawer. A quiet channel gets an answer.'},
+  ar:{war:'كل مرور صورة لراداراتنا، واليوم الثالث ليس مصادفة.',spy:'الاحتجاج الرسمي ينتهي في درج، والقناة الهادئة تحصل على جواب.'}},
+ lb_defector:{en:{spy:'The maps are worth more than the man. Keep both and say nothing.',for:'If we hand him back, no officer will cross again.'},
+  ar:{spy:'الخرائط أغلى من الرجل، احتفظ بالاثنين ولا تقل شيئًا.',for:'إن أعدناه فلن يعبر ضابط آخر أبدًا.'}},
+ lb_transit:{en:{for:'Free transit buys a friend at the border for years.',fin:'The toll pays for the road they will wear out.'},
+  ar:{for:'العبور المجاني يشتري صديقًا على الحدود لسنوات.',fin:'الرسم يدفع ثمن الطريق الذي سيهلكونه.'}},
+ lb_refugees:{en:{ppl:'Our towns will take them in, and our towns will ask us for help next month.',for:'Closing the border is a decision your neighbours will quote for a decade.'},
+  ar:{ppl:'بلداتنا ستستقبلهم، وستطلب منا المساعدة الشهر القادم.',for:'إغلاق الحدود قرار سيقتبسه جيرانك عشر سنوات.'}},
+ lb_donor:{en:{fin:'Matching their gift doubles a building we did not plan for.',ppl:'A university outlives every government that argues about it.'},
+  ar:{fin:'مضاعفة هبتهم تضاعف مبنى لم نخطط له.',ppl:'الجامعة تعيش أطول من كل حكومة تتجادل بشأنها.'}},
+ lb_fever:{en:{ppl:'Clinics fill by noon. By evening the corridors are full.',fin:'Field hospitals cost a month of the health budget. An epidemic costs the year.'},
+  ar:{ppl:'العيادات تمتلئ قبل الظهر، وبالليل تمتلئ الممرات.',fin:'المستشفيات الميدانية تكلّف شهرًا من موازنة الصحة، والوباء يكلّف السنة.'}},
+ lb_inquiry:{en:{spy:'An inquiry finds what you let it find. Say that before it starts.',ppl:'The capital is already asking. Silence is an answer they will not like.'},
+  ar:{spy:'التحقيق يجد ما تسمح له أن يجده، قل ذلك قبل أن يبدأ.',ppl:'العاصمة تسأل الآن، والصمت جواب لا يعجبهم.'}},
+ lb_broadcast:{en:{for:'Jamming gives them a second programme, about our jamming.',spy:'Answering costs money. Ignoring costs the audience.'},
+  ar:{for:'التشويش يمنحهم برنامجًا ثانيًا عن تشويشنا.',spy:'الرد يكلّف مالًا، والتجاهل يكلّف الجمهور.'}},
+ lb_quake:{en:{for:'Rescuers in their streets are remembered longer than any treaty.',fin:'Aid and rescuers is the cheapest diplomacy we will do this year.'},
+  ar:{for:'المنقذون في شوارعهم يُذكرون أطول من أي معاهدة.',fin:'المساعدات والمنقذون أرخص دبلوماسية سنفعلها هذا العام.'}},
+ lb_mine:{en:{fin:'Safety rules cost a month of output. The families will cost the site its licence.',ppl:'The families are at the gate. They are not leaving.'},
+  ar:{fin:'قواعد السلامة تكلّف شهرًا من الإنتاج، والعائلات تكلّف الموقع رخصته.',ppl:'العائلات على البوابة، ولن تذهب.'}},
+ lb_fair:{en:{for:'Opening their fair is a photograph your rivals will study.',spy:'Their envoys will be there. So will ours, if you send a deputy.'},
+  ar:{for:'افتتاح معرضهم صورة سيدرسها خصومك.',spy:'مبعوثوهم سيكونون هناك، ومبعوثونا أيضًا إن أرسلت نائبًا.'}},
+ lb_rally:{en:{spy:'A permitted march is a crowd we can count. A banned one is a crowd we cannot.',ppl:'They asked first. That is the part people will remember.'},
+  ar:{spy:'المسيرة المسموح بها حشد نستطيع عَدّه، والممنوعة حشد لا نستطيع.',ppl:'هم طلبوا الإذن أولًا، وهذا ما سيتذكره الناس.'}},
+ lb_power:{en:{fin:'At market price the surplus pays for itself. At cost it is a gift with a receipt.',for:'Selling at cost is how a border becomes a friendship.'},
+  ar:{fin:'بسعر السوق يدفع الفائض ثمن نفسه، وبسعر التكلفة هدية بإيصال.',for:'البيع بسعر التكلفة هو كيف يصبح الحد صداقة.'}}};
+LB.defs.forEach(function(d){const a=ADV[d.id];if(!a)return;d.adv=a.en;d.ar=d.ar||{};d.ar.adv=a.ar});
+
 /* ================= install ================= */
 const EN_WHY='<b>Why now:</b> ',AR_WHY='<b>لماذا الآن:</b> ';
 LB.reg=function(){let EV=null;try{EV=EVENTS}catch(e){}if(!EV)return;
  LB.defs.forEach(function(d){for(let i=0;i<EV.length;i++)if(EV[i].id===d.id)return;
   EV.push({id:d.id,cat:d.cat,lib:1,title:d.t,text:EN_WHY+'{why}<br>'+d.x,when:{custom:function(c){try{return !!d.when(LB.cx(c))}catch(e){return false}}},
-   weight:(d.w||1)*3,cooldown:d.cd||60,adv:{},opts:d.opts.map(function(o){const q={t:o.t,log:o.log};if(o.cost)q.cost=o.cost;if(o.fx)q.fx=o.fx;return q})})})};
-LB.arInstall=function(){try{if(!window.AR4)return;AR4.s=AR4.s||{};
+   weight:(d.w||1)*3,cooldown:d.cd||60,adv:d.adv||{},opts:d.opts.map(function(o){const q={t:o.t,log:o.log};if(o.cost)q.cost=o.cost;if(o.fx)q.fx=o.fx;return q})})})};
+LB.arInstall=function(){try{window.AR4=window.AR4||{};AR4.s=AR4.s||{};
  LB.defs.forEach(function(d){const a=d.ar;if(!a)return;
   AR4.s[d.t]=a.t;AR4.s[EN_WHY+'{why}<br>'+d.x]=AR_WHY+'{why}<br>'+a.x;
-  (a.o||[]).forEach(function(x,i){const o=d.opts[i];if(!o)return;AR4.s[o.t]=x[0];if(o.log&&x[1])AR4.s[o.log]=x[1]})});
+  (a.o||[]).forEach(function(x,i){const o=d.opts[i];if(!o)return;AR4.s[o.t]=x[0];if(o.log&&x[1])AR4.s[o.log]=x[1]})
+  if(a.adv&&d.adv)for(const q in a.adv)if(d.adv[q])AR4.s[d.adv[q]]=a.adv[q]});
  if(isAr()&&window.AR4apply)AR4apply()}catch(e){console.log('lb ar',e)}};
 LB.reg();LB.arInstall();
 
@@ -8705,10 +8756,10 @@ LB.reg();LB.arInstall();
 const _t0=tok10;
 tok10=function(t,tk){if(tk&&tk.whyE!==undefined&&typeof t==='string'&&t.indexOf('{why}')>=0){t=t.replace(/\{why\}/g,isAr()?tk.whyA:tk.whyE)}return _t0.apply(this,arguments)};
 /* resolved strings (names filled in) are kept in both languages, so news, toast, chronicle and journal lines made in one language read right after a switch */
-LB.bind=function(d,tk){try{if(!window.AR4)return;AR4.s=AR4.s||{};
+LB.bind=function(d,tk){try{window.AR4=window.AR4||{};AR4.s=AR4.s||{};
  const en=function(x){return withLang('en',function(){return tok10(x,tk)})},ar=function(x){return withLang('ar',function(){return tok10(x,tk)})};
  const pair=function(e,a){const E=en(e),A=ar(a);if(E&&A&&E!==A)AR4.s[E]=A};
- pair(d.t,d.ar.t);d.opts.forEach(function(o,i){const q=d.ar.o[i];if(!q)return;pair(o.t,q[0]);if(o.log&&q[1])pair(o.log,q[1])})}catch(e){console.log('lb bind',e)}};
+ pair(d.t,d.ar.t);d.opts.forEach(function(o,i){const q=d.ar.o[i];if(!q)return;pair(o.t,q[0]);if(o.log&&q[1])pair(o.log,q[1])});if(d.adv&&d.ar.adv)for(const q in d.ar.adv)if(d.adv[q])pair(d.adv[q],d.ar.adv[q])}catch(e){console.log('lb bind',e)}};
 const _pe=pickEvent10;
 pickEvent10=function(){const it=_pe.apply(this,arguments);try{const d=it&&LB.byId(it.id);if(d){const x=LB.cx();
   it.tk.whyE=withLang('en',function(){return d.c(x)});it.tk.whyA=withLang('ar',function(){return d.ca(x)});if(x.rs)it.tk.res=x.rs;LB.bind(d,it.tk)}}catch(e){console.log('lb pick',e)}return it};
@@ -8721,9 +8772,9 @@ pick9=function(i){const it=S.scene9;const d=it&&LB.byId(it.id);const r=_p9.apply
 LB.sync=function(){const A=isAr();let ev;
  (S.inbox10||[]).forEach(function(m){if(!m.lbk)return;const d=LB.byId(m.lbk.id);if(!d)return;
   try{ev=EVENTS.find(function(e){return e.id===d.id})}catch(e){ev=null}if(!ev)return;
-  m.title=tok10(ev.title,m.lbk.tk);
+  m.title=tok10(A&&d.ar&&d.ar.t?d.ar.t:d.t,m.lbk.tk);
   if(m.lbd&&ev.opts[m.lbd.i]){const o=ev.opts[m.lbd.i];
-   m.body='<p class="pt">'+(A?'اخترت: ':'You chose: ')+'<b>'+tok10(o.t,m.lbk.tk)+'</b>.</p><p class="pt" style="font-size:12px">'+pv10(d.opts[m.lbd.i],m.lbk.tk)+'</p>'}})};
+   m.body='<p class="pt">'+(A?'اخترت: ':'You chose: ')+'<b>'+tok10(A&&d.ar&&d.ar.o&&d.ar.o[m.lbd.i]?d.ar.o[m.lbd.i][0]:o.t,m.lbk.tk)+'</b>.</p><p class="pt" style="font-size:12px">'+pv10(d.opts[m.lbd.i],m.lbk.tk)+'</p>'}})};
 const _ms=ST.mailSync;
 ST.mailSync=function(){try{_ms&&_ms.apply(this,arguments)}catch(e){}try{LB.sync()}catch(e){console.log('lb sync',e)}};
 const _l=window.lang22;
@@ -8744,6 +8795,9 @@ if(/^#p3t80/.test(location.hash)){setTimeout(function(){const out={err:[]};
    if(!d.t||!d.x||typeof d.c!=='function'||typeof d.ca!=='function'||typeof d.when!=='function')out.err.push('missing field '+d.id);
    if(!d.opts||d.opts.length<2||d.opts.length>3)out.err.push('options '+d.id);
    if(!d.ar||!d.ar.t||!d.ar.x||!d.ar.o||d.ar.o.length!==d.opts.length)out.err.push('arabic incomplete '+d.id);
+   const av=d.adv?Object.keys(d.adv):[];if(av.length<2)out.err.push('advisers missing '+d.id);
+   if(!d.ar||!d.ar.adv)out.err.push('advisers ar missing '+d.id);else{const aav=Object.keys(d.ar.adv);if(aav.length!==av.length)out.err.push('advisers ar count '+d.id);
+    av.forEach(function(k){if(!d.ar.adv[k])out.err.push('adviser ar '+d.id+' '+k);else if(/[A-Za-z]{3,}/.test(d.ar.adv[k]))out.err.push('adviser ar latin '+d.id+' '+k)})}
    d.opts.forEach(function(o,i){if(!o.t||!o.log)out.err.push('opt '+d.id+i);if(!d.ar||!d.ar.o||!d.ar.o[i]||!d.ar.o[i][0]||!d.ar.o[i][1])out.err.push('opt ar '+d.id+i)});
    const e=EVENTS.find(function(q){return q.id===d.id});if(!e||e.chainOnly)out.err.push('not a random event '+d.id)});
   /* reachable from some state, and not from every state */
@@ -8763,6 +8817,7 @@ if(/^#p3t80/.test(location.hash)){setTimeout(function(){const out={err:[]};
    PREF22.lang='ar';lang22();const a=card10(it);const ta=(a.text+' '+a.title).replace(/<[^>]+>/g,'').replace(/[\u2066\u2069]/g,'');
    if(!/لماذا الآن/.test(a.text)||!/[\u0660-\u0669\d]/.test(a.text))out.err.push('ar cause '+d.id);
    const lk=(ta.match(/[A-Za-z]{3,}/g)||[]);if(lk.length)out.err.push('latin on arabic '+d.id+': '+lk.join(','));
+   Object.keys(d.adv||{}).forEach(function(k){const q=tok10(d.adv[k],a.tk).replace(/[\u2066\u2069]/g,'');const l4=q.match(/[A-Za-z]{3,}/g);if(l4)out.err.push('adviser line latin '+d.id+' '+k+': '+l4.join(','))});
    a.ev.opts.forEach(function(o,i){const q=(tok10(o.t,a.tk)+' '+tok10(o.log||'',a.tk)).replace(/[\u2066\u2069]/g,'');const l2=q.match(/[A-Za-z]{3,}/g);if(l2)out.err.push('latin option '+d.id+i+': '+l2.join(','));
     const pv=pv10(d.opts[i],a.tk).replace(/<[^>]+>/g,'').replace(/&\w+;/g,' ').replace(/[\u2066\u2069]/g,'');const l3=pv.match(/[A-Za-z]{3,}/g);if(l3)out.err.push('latin chip '+d.id+i+': '+l3.join(','))})});
   PREF22.lang='en';lang22();out.sample=card10(mk(D[0],x1)).text.replace(/<[^>]+>/g,' ').slice(0,200);
@@ -8949,16 +9004,6 @@ if(/^#p3t84/.test(location.hash)){setTimeout(async function(){const out={err:[],
 })();
 
 </script>
-
-
-
-
-
-
-
-
-
-
 
 
 <!--L4-BEGIN--><script>/* lane4/art4.js  (Lane 4: art and sound). One self-contained file, injected after the normal build by inject.py.
