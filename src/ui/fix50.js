@@ -301,7 +301,7 @@ const _ag=atGo;atGo=function(){const iso=AT&&AT.iso;const r=_ag.apply(this,argum
   /* FIX53ay: defender allies can change during the march; say what is counted and who could join (words only, win chance untouched) */
   try{let jb=document.getElementById('atjoin');const cur=[...allies11(iso)].filter(i=>i!==MY&&CD[i]&&!S.cap[i]&&(S.rel[i]||50)<75&&(CD[i].army||0)>0);const have=new Set(allies11(iso));const sh=(typeof CFG16!=='undefined'&&CFG16.enemyAllyShare)||.2;
    const cand=Object.values(CD).filter(x=>x.iso!==MY&&x.iso!==iso&&!S.cap[x.iso]&&(x.army||0)>0&&(S.rel[x.iso]||50)<75&&!have.has(x.iso)&&((relBase(iso,x.iso)>=74&&x.pop>1e6)||(allies44(iso).length<2&&relBase(iso,x.iso)>=58&&allies44(x.iso).length<5&&P44(x)>P44(c)*1.2))).sort((a,b)=>b.army-a.army);
-   const top=cand[0],fm=(fl(iso).alliance?1.3:1);const flip=top&&att>def&&def+top.army*sh*1.25*fm>att;
+   const top=cand[0],fm=(fl(iso).alliance?1.3:1);const flip=top&&att>def&&def+top.army*sh*1.25*fm>att*1.25;
    if(od&&(cur.length||flip)){if(!jb){jb=document.createElement('div');jb.id='atjoin';const ft0=document.querySelector('.afoot');if(!ft0)return r;jb.style.cssText='flex:none;font:600 11px/1.3 system-ui,sans-serif;text-align:center;padding:2px 10px;background:#f3e8cc;color:#5a3b10;border-top:1px solid #b8912f';ft0.parentNode.insertBefore(jb,ft0)}
     jb.textContent='';if(cur.length){const l1=document.createElement('div');l1.textContent='Allies counted: '+cur.map(i=>CD[i].name).join(', ')+'.';jb.appendChild(l1)}if(flip){const l2=document.createElement('div');l2.textContent='More allies may join before arrival, for example '+top.name+'. Not counted in the odds.';jb.appendChild(l2)}}
    else if(jb)jb.remove()}catch(e){window.ERRATK50=(window.ERRATK50||'')+' join:'+e}
