@@ -25,6 +25,10 @@
   setTimeout(function(){try{
   const bad=[];rows.forEach(function(r){const t=r[1].textContent;if(/[A-Za-z]{2,}/.test(t))bad.push(r[0]+' -> '+t.slice(0,50))});
   out.names=Object.keys(names).length;out.surfaces=rows.length;out.leaks=bad.length;if(bad.length)out.err.push('latin left: '+bad.slice(0,5).join(' | '));
-  const d=document.querySelector('.dlg');out.sheet=!!d&&/الملكية/.test(d.innerText);if(!out.sheet)out.err.push('dossier chip not Arabic');closeModal()}catch(e){out.err.push('y '+e.message)}P3.report('P3T86',out)},600);return
+  const d=document.querySelector('.dlg');out.sheet=!!d&&/الملكية/.test(d.innerText);if(!out.sheet)out.err.push('dossier chip not Arabic');closeModal();
+  /* the country's own sheet (openCountry34) is a different render path */
+  openCountry34();AR4apply();setTimeout(function(){try{AR4apply();const od=[].slice.call(document.querySelectorAll('.dlg')).pop();const ot=od?od.innerText:'';
+   const lat=(ot.replace(/[\u0600-\u06FF]+/g,' ').match(/[A-Za-z]{3,}/g)||[]);out.ownArabic=/\u0627\u0644\u0623\u064a\u062f\u064a\u0648\u0644\u0648\u062c\u064a\u0627/.test(ot);out.ownLatin=lat.slice(0,6).join(',');
+   if(lat.indexOf(CD[MY].ide)>=0||!out.ownArabic)out.err.push('own sheet ideology not Arabic: '+out.ownLatin);closeModal()}catch(e){out.err.push('o '+e.message)}P3.report('P3T86',out)},700);return}catch(e){out.err.push('y '+e.message)}P3.report('P3T86',out)},600);return
  }catch(e){out.err.push('x '+e.message)}P3.report('P3T86',out)},4000)}
 })();
