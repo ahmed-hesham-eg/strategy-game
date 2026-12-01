@@ -1,0 +1,83 @@
+# IDEAS.md
+
+**Lane:** Competitive research - ranked unique-experience ideas.
+**Rule (Ahmed, 2026-12-01 23:40, Arabic addition):** extras must serve a unique play experience; agents research similar games constantly, present ideas to Main, Main picks the best and shows Ahmed. Goal: a play experience nobody has had before.
+**Method:** every idea names what makes it unique (checked against COMPETITOR_BENCHMARK.md), why it serves the amazement goal, and rough cost. Ideas adopted by Main go to the batch plan; the rest stay here.
+
+---
+
+## 1. Living rival letters
+Rival leaders are persistent named characters with personalities (cautious, aggressive, trader, isolationist, opportunist - his own item 4 list). They write to you, remember every promise and betrayal, and escalate in writing: tension -> warning -> ultimatum -> action. A rival you snubbed in month 2 quotes it back in month 9.
+- **Unique:** CK3 has characters but on desktop and about dynasties; The Mandate has factions but not foreign rivals; MA 3's AI leaders are thin systems. No mobile nation sim has persistent foreign rivals who write and remember.
+- **Serves:** items 4 and 6 directly; the strongest single "soul" investment.
+- **Cost:** medium. Builds on the diplomatic inbox (item 4) + decision journal (GAP 7). Personality = a template voice + a memory table.
+
+## 2. The cause-chain lens ("Why?" on everything)
+Tap any number, event, or relation change anywhere -> a plain-English chain down to the root cause, always available, always accurate ("Approval fell 8 because bread price rose 30% because 2 wheat farms are idle because wood ran out").
+- **Unique:** Democracy 4's causal web is desktop-only and abstract; Vic3's nested tooltips explain concepts, not YOUR situation. Nobody on mobile answers "why is this happening to me" per number.
+- **Serves:** item 3g, the premium "every number explainable" promise, and item 6 fairness (every loss has a visible cause).
+- **Cost:** medium-high. One explain-sheet component + the simulation must record causes as it computes (design decision, cheap if done early, expensive if retrofitted late). Recommend starting now.
+
+## 3. State of the Nation ritual
+Every game month: a generated ceremony. Newspaper front page with a headline about something YOU did, 4-6 stat deltas, one cabinet argument line, one world-map change. Swipe through in 20 seconds.
+- **Unique:** The Mandate does weekly headlines; nobody does a monthly ritual that combines press, cabinet, stats, and map diff.
+- **Serves:** item 6 soul + GAP 11. Cheap emotional punctuation that makes time feel real.
+- **Cost:** low-medium. Journal + headline templates + one layout.
+
+## 4. Sign it yourself
+Treaties, war declarations, and major decrees are signed by drawing your signature with a finger, on a full-screen document with art and sound. The signature you drew in the tutorial appears on every document for the rest of the term.
+- **Unique:** Good President Simulator (Nov 2026) proved hand-signing works; nobody combines it with treaties, war, and a persistent personal signature across a whole campaign.
+- **Serves:** premium feel, moments of pride (treaty) and weight (war declaration). A screenshot-able moment.
+- **Cost:** low. Canvas + document layout + sound.
+
+## 5. Fog of intelligence
+Rival numbers are never exact: you see estimates with confidence ranges ("Army: 40-60 thousand, last confirmed 3 months ago"). Investing in embassies and spies tightens the ranges; dossiers arrive as documents.
+- **Unique:** strategy games show either perfect info (MA 3) or fog of war on a map (Civ). Information-as-resource for country statistics is unexplored on mobile. r/Oxiwyle threads show players already crave this ("know your rivals before they know you").
+- **Serves:** intel phase already in the roadmap; makes diplomacy and war planning tense.
+- **Cost:** medium. Estimation layer over AI country stats + dossier documents.
+
+## 6. Country scenarios with real texture
+Each playable country gets a scenario built from its real economy: Egypt - Nile water, Suez transit fees, wheat imports; Turkey - straits, customs; Gulf states - oil price shocks. A national goal with a deadline per scenario.
+- **Unique:** MA 3 ships 180 mechanically identical nations. Per-country real texture is the difference between "a map skin" and "my country."
+- **Serves:** his standing request (scenario per chosen country, "Turkey, Egypt...") and day-1 stakes (item 6).
+- **Cost:** high if per-country, so stage it: 5 flagship countries first (Egypt first), template the rest.
+
+## 7. The 100-day report card
+A recurring assessment: first 100 days, then every in-game year. Grades per domain (economy, army, diplomacy, internal), a newspaper verdict, and one cabinet member's honest line about you.
+- **Unique:** The Mandate ends its free act with one assessment; nobody makes it a recurring ritual across a whole presidency.
+- **Serves:** progression feedback (GAP 7/11) and onboarding closure (GAP 9).
+- **Cost:** low once the journal exists.
+
+## 8. Crisis phone calls
+Real emergencies (war declared on you, coup attempt, natural disaster) arrive as a ringing phone or urgent telegram: full-screen, sound, short urgent lines, countdown already running because it started before you picked up.
+- **Unique:** nobody in the genre uses the phone-call frame; it is the strongest possible contrast to the calm inbox and makes "emergency" mean something.
+- **Serves:** notification tiering (item 2d) - this is what earns the right to interrupt.
+- **Cost:** low-medium. One screen + sound. Use rarely or it dies.
+
+## 9. The archive: your presidency as a newspaper collection
+Every headline, treaty, and decision from your term kept in a browsable archive; end of term gives a legacy score across dimensions and a "historian's verdict" paragraph generated from what you actually did.
+- **Unique:** Mandate has legacy scoring; nobody binds it to a browsable documentary archive of YOUR term.
+- **Serves:** replayability, pride, shareable screenshots.
+- **Cost:** low-medium. Journal + archive UI + scoring.
+
+## 10. Advisor table
+Monthly cabinet meeting scene: ministers argue in short lines with portraits; you pick a side; overruled ministers remember it (loyalty shifts, one may leak to the press or resign later).
+- **Unique:** The Mandate has advisors with hidden agendas; nobody stages the argument as a scene you referee.
+- **Serves:** item 6 soul ("a cabinet that argues" is his own words).
+- **Cost:** medium. Scene template + advisor memory.
+
+## 11. Coalition war room
+When war starts, a dedicated screen: map with front arrows, casualty and cost tickers, war score, and peace-term negotiation you can genuinely lose (cede land, pay reparations).
+- **Unique:** mobile sims resolve wars in background math; a visible war room with losable peace terms is absent.
+- **Serves:** war phase depth (roadmap) + visible stakes.
+- **Cost:** high. Build after core feel lands.
+
+## 12. Sell the virtues
+"No ads. No timers. No pay-to-win. Works offline." stated on the title screen and honored forever. Genre reviews prove these four are the top hatred drivers (MA 3 ads kicking players out; CoN gold).
+- **Unique:** free competitors cannot say this without lying.
+- **Serves:** trust and word of mouth; costs nothing.
+- **Cost:** zero. One line on the title screen.
+
+---
+
+**This lane's pick order for Main:** 1 (rivals), 2 (cause chain), 3 (state of nation), 7 (report card) form one coherent soul-package around the journal; 4 (signing) is the cheapest amazement; 5 (fog of intelligence) is the deepest differentiator but belongs after the intel phase. 12 is free - do it immediately.
