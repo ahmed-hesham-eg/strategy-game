@@ -518,3 +518,8 @@ body:has(#hint.on) #dep34{margin-top:14px}
 #topin>.br64{display:block;width:100%!important;height:0!important;min-height:0!important;padding:0!important}
 #topin>.br64+.sep{display:none!important}
 }
+/* fix67a: on bottom-nav targets the tutorial ring hugged the disc +14px and pulsed, crossing the button label below; on nav targets it hugs the disc (+2px) and does not pulse, so the label stays clear */
+#hl60.nav60{animation:none}
+/* fix67b: keep the news ticker readable over light terrain: a translucent dark band that fades at the edges, plus a soft shadow on the text */
+#newsbar{background:linear-gradient(90deg,#14100a00,#14100ab0 14%,#14100ab0 86%,#14100a00)!important}
+#newsbar span{text-shadow:0 1px 2px #000c,0 0 5px #0009!important}
