@@ -686,6 +686,8 @@ var RULES=[
 [/^Build in (.+) \(rel (\d+)%\)$/,function(m){return 'ابنِ في '+nm(m[1])+' (العلاقات \u2066'+m[2]+'%\u2069)'}],
 [/^Build \((\S+)\)$/,function(m){return 'ابنِ (\u2066'+m[1]+'\u2069)'}],
 [/^Hostile$/,function(){return 'عدائية'}],[/^Gifts$/,function(){return 'الهدايا'}],
+[/^Win chance$/,function(){return 'فرصة الفوز'}],
+[/^\u00b7 losses (\d+)% \(win\) \/ (\d+)% \(lose\) \u00b7 (\d+) d$/,function(m){return '\u00b7 الخسائر \u2066'+m[1]+'%\u2069 (عند الفوز) / \u2066'+m[2]+'%\u2069 (عند الخسارة) \u00b7 '+ard(m[3])}],
 [/^Strait of Hormuz: (.+) charges you extra because relations are bad \((\d+)%\)\.$/,function(m){return 'مضيق هرمز: '+nm(m[1])+' تفرض عليك رسومًا إضافية لأن العلاقات سيئة (\u2066'+m[2]+'%\u2069).'}],
 [/^Strait of Hormuz: (.+) is at war and searches ships\. Shipping costs rise\.$/,function(m){return 'مضيق هرمز: '+nm(m[1])+' في حالة حرب وتفتش السفن. ترتفع تكاليف الشحن.'}],
 [/^(.+) and (.+) formed a coalition against (.+)\.$/,function(m){return nm(m[1])+' و'+nm(m[2])+' شكّلتا تحالفًا ضد '+nm(m[3])+'.'}],
