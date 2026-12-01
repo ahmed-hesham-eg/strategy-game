@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="icon" href="../icon-192.png"><link rel="stylesheet" href="kit.css">
+<title>High Office - Country dossier</title>
+<style>
+.bgd{background:url(../assets/prem/load3.webp) center/cover;filter:brightness(.35);animation:none;inset:0}
+.bar{position:absolute;left:0;right:0;top:0;height:3.3rem;min-height:48px;display:flex;align-items:center;gap:.6rem;padding:0 .6rem;border-bottom:1px solid #8a6522;z-index:3}
+.bar h1{margin:0;font-size:1.15rem;flex:1;text-align:center}
+.wrap{position:absolute;left:.6rem;right:.6rem;top:calc(max(3.3rem,48px) + .5rem);bottom:.6rem;display:flex;gap:.6rem}
+.side{width:30%;padding:.7rem;display:flex;flex-direction:column;align-items:center;text-align:center}
+.side h2{margin:.4rem 0 0;font-size:1.4rem;line-height:1}
+.side .sub{font-size:.8rem;color:var(--ink2);margin:.2rem 0}
+.side .brief{font-size:.82rem;line-height:1.3;margin:.3rem 0;flex:1;overflow:auto}
+.side .btn{width:100%}
+.main{flex:1;display:flex;flex-direction:column;min-width:0;padding:.4rem .6rem .6rem}
+.tabs{display:flex;gap:.3rem;margin-bottom:.35rem}
+.tab{flex:1;min-height:44px;font:inherit;font-weight:700;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:rgba(255,248,225,.3);border:1px solid rgba(90,60,20,.4);border-radius:.3rem;cursor:pointer}
+.tab[aria-selected=true]{background:linear-gradient(180deg,#f6e3a4,#d9b25f);border-color:#6b4a14}
+.body{flex:1;min-height:0;position:relative}.body .scroll{position:absolute;inset:0}
+.r{display:flex;align-items:baseline;gap:.6rem;padding:.4rem .2rem;border-bottom:1px solid rgba(90,60,20,.25)}
+.r .l{width:7rem;flex:none;font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2)}
+.r .v{width:5rem;flex:none;font-weight:700;font-size:1.2rem}
+.r .c{font-size:.88rem;line-height:1.25}
+.bar2{height:.35rem;background:rgba(60,40,10,.25);border-radius:2px;margin-top:.2rem;overflow:hidden;width:100%}.bar2 i{display:block;height:100%;background:linear-gradient(90deg,#a77c2c,#e3c06a)}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem;padding:.35rem .1rem}
+.chip{padding:.25rem .55rem;border-radius:1rem;font-size:.85rem;border:1px solid}
+.chip.g{background:rgba(63,122,70,.18);border-color:#3f7a46;color:#1f4a26}.chip.b{background:rgba(140,42,32,.15);border-color:#8c2a20;color:#6a1a12}
+.sec h3{margin:.4rem 0 .1rem;font-size:.82rem}
+</style></head><body>
+<div class="stage">
+ <div class="bg bgd"></div><div class="vig"></div><div class="grain"></div>
+ <header class="bar dark"><a class="btn sec" id="back" href="select.html">Back</a><h1 class="emb">Country dossier</h1><span style="width:4.2rem"></span></header>
+ <div class="wrap">
+  <aside class="side parch" id="side"></aside>
+  <section class="main parch"><div class="tabs" role="tablist" id="tabs"></div><div class="body"><div class="scroll" id="body" role="tabpanel"></div></div></section>
+ </div>
+</div>
+<script src="mock.js"></script>
+<script>
+/* All values are MOCK (mock.js). Every row shows a cause. Wire to real country state later. */
+var q=new URLSearchParams(location.search),c=HO_MOCK.byId(q.get('c')||'BRA'),tab=q.get('tab')||'overview';
+document.getElementById('back').href='select.html?c='+c.id;
+document.getElementById('side').innerHTML=HO_SEAL(c,64)+'<h2 class="emb-ink">'+c.name+'</h2><div class="sub">'+c.lead+' &middot; '+c.region+'</div><hr class="rule" style="width:100%"><div class="brief">'+c.brief+'</div><a class="btn" href="loading.html?c='+c.id+'">Take office</a>';
+var T=[["overview","Overview"],["economy","Economy"],["forces","Forces"],["ties","Ties"],["risks","Risks"]];
+function row(s,pct){return '<div class="r" data-mock="wire:country-stats"><div class="l">'+s[0]+'</div><div class="v">'+s[1]+'</div><div class="c">'+s[2]+(pct!=null?'<div class="bar2"><i style="width:'+pct+'%"></i></div>':'')+'</div></div>'}
+function pct(s){var m=/([\d.]+)%/.exec(s[1]);return m?Math.min(100,+m[1]):null}
+function view(t){var S=c.stats,h='';
+ if(t==='overview'){h=row(S[0])+row(S[1])+row(S[5],pct(S[5]))+'<div class="r"><div class="l">Start level</div><div class="v">'+HO_MOCK.diffName[c.diff]+'</div><div class="c">'+c.diffWhy+'</div></div>'}
+ if(t==='economy'){h=row(S[1])+row(S[3],pct(S[3]))+row(S[4],pct(S[4]))}
+ if(t==='forces'){h=row(S[2])+'<div class="r"><div class="l">Upkeep</div><div class="v">Mock</div><div class="c">Real upkeep is troops times pay per soldier. Wire to the army screen.</div></div>'}
+ if(t==='ties'){h='<div class="sec"><h3 class="emb-ink">Allies</h3><div class="chips">'+c.allies.map(function(x){return '<span class="chip g">'+x+'</span>'}).join('')+'</div><h3 class="emb-ink">Rivals</h3><div class="chips">'+c.rivals.map(function(x){return '<span class="chip b">'+x+'</span>'}).join('')+'</div><div class="c" style="font-size:.8rem;padding:.2rem">Ties are mock. Real ties come from the relations map.</div></div>'}
+ if(t==='risks'){h='<div class="sec"><h3 class="emb-ink">Strengths</h3><div class="chips">'+c.good.map(function(x){return '<span class="chip g">'+x+'</span>'}).join('')+'</div><h3 class="emb-ink">Weak points</h3><div class="chips">'+c.bad.map(function(x){return '<span class="chip b">'+x+'</span>'}).join('')+'</div></div>'}
+ var b=document.getElementById('body');b.innerHTML=h;b.classList.remove('fade-in');void b.offsetWidth;b.classList.add('fade-in');
+ document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x.dataset.t===t)})}
+document.getElementById('tabs').innerHTML=T.map(function(x){return '<button class="tab" role="tab" data-t="'+x[0]+'">'+x[1]+'</button>'}).join('');
+document.getElementById('tabs').onclick=function(e){var b=e.target.closest('.tab');if(b)view(b.dataset.t)};
+HO_BACK(function(){location.href='select.html?c='+c.id});
+if(/dev=1/.test(location.search))document.body.classList.add('dev');
+view(tab);
+</script></body></html>
