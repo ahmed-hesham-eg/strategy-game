@@ -453,6 +453,8 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -5296,7 +5298,7 @@ function end47(i,how){const w=w47(),k=w.wars.findIndex(x=>x.e===i);if(k<0)return
  infoModal(L.win?'Battle won at '+c.name:'Battle lost at '+c.name,'<p class="pt">'+msg+'</p><p class="pt" style="font-size:12px">Front '+r.front+'% &middot; Occupied '+r.occ+'% &middot; War exhaustion '+Math.round(w.exh)+'%.</p>'+(r.front>=100?'<p class="pt" style="font-size:12px"><b>Their defence has collapsed.</b> Open the War room to sign a peace deal.</p>':'<p class="pt" style="font-size:12px">The country is not yours yet. Send more troops or sign a peace deal.</p>'),L.win?'doc':'man',pe?['Peace deal','openPeace47(\''+it.iso+'\')']:undefined);updHUD()}})();
 /* ---- peace deals ---- */
 function openPeace47(i){const r=war47of(i);if(!r){toast('No war with '+CD[i].name);return}const c=CD[i];const row=(t,d,ok,fn,why)=>'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid rgba(120,90,30,.25)"><div style="font-size:12px"><b>'+t+'</b><br><span style="opacity:.8">'+d+'</span></div>'+(ok?'<div class="btn gold" style="font-size:12px;height:26px;line-height:24px;padding:0 10px;min-height:0" onclick="'+fn+'">Sign</div>':'<span style="font-size:11px;color:#a81818;white-space:nowrap">'+why+'</span>')+'</div>';
- const h='<div class="bn"><span>Peace deal: '+c.name+'</span></div><div class="ibody" style="flex-direction:column;overflow:auto;max-height:calc(100% - 90px)"><div class="itext" style="max-height:none;overflow:visible"><p class="pt" style="font-size:12px;margin:0 0 4px">Front '+r.front+'%. Better results need more progress on the front.</p>'
+ const h='<div class="bn"><span>Peace deal: '+c.name+'</span></div><div class="ibody" style="flex-direction:column;overflow:auto;max-height:calc(100% - 90px)"><div class="itext" style="max-height:none;overflow:visible"><p class="pt" style="font-size:12px;margin:0 0 4px">Front '+r.front+'%. '+(r.front>=100?'The terms are at their maximum.':'Better results need more progress on the front.')+'</p>'
  +row('Ceasefire','Stop fighting. Nothing changes hands. Exhaustion falls. If you are losing it costs 8% of your coins and 5 reputation. They may refuse while they are winning.',true,'peace47(\''+i+'\',\'cease\')')
  +row('Tribute','They pay about '+fmt(Math.round((c.coins||0)*.25))+' coins.',r.front>=40,'peace47(\''+i+'\',\'trib\')','Needs front 40%')
  +row('Reparations','They pay about '+fmt(Math.round((c.coins||0)*.35))+' coins and their army shrinks 20%.',r.front>=60,'peace47(\''+i+'\',\'rep\')','Needs front 60%')
@@ -5336,7 +5338,7 @@ function openWar47(){const w=w47();const bar=(v,col)=>'<div style="height:8px;bo
  if(!w.wars.length)h+='<p class="pt" style="font-size:12px">You are at peace. Attacking without a reason hurts your reputation.</p><div class="btn red" style="font-size:12px;height:26px;line-height:24px;padding:0 10px;min-height:0;display:inline-block" onclick="closeModal();pickCountry(\'Declare war on which country?\',function(i){openAttack(i)})">Declare war</div>';
  w.wars.forEach(r=>{const c=CD[r.e],q=S.q.filter(x=>x.t==='attack'&&x.iso===r.e);h+='<div style="border:1px solid #9a7a2a;border-radius:8px;padding:6px;margin:6px 0"><div style="display:flex;align-items:center;gap:8px">'+flag47(r.e,36,24)+'<b style="font-size:13px">'+c.name+'</b><span style="font-size:11px;opacity:.8">'+(r.role==='att'?'You attack':'They attack you')+(r.why?'. '+r.why:'')+'</span></div>'
   +(r.role==='att'?'<div style="font-size:12px">Front: <b>'+r.front+'%</b></div>'+bar(r.front,'#2a8a3a'):'<div style="font-size:12px">Their gains in your land: <b>'+r.occ+'%</b></div>'+bar(r.occ,'#b3261e'))
-  +(q.length?'<div style="font-size:11px">Army on the way: arrives in '+Math.ceil(q[0].left)+' days'+(q[0].mob?' (includes '+q[0].mob+' days of mobilization)':'')+'</div>':'')
+  +(q.length?'<div style="font-size:11px">Army on the way: arrives in '+Math.ceil(q[0].left)+' days'+(q[0].mob&&Math.min(q[0].mob,Math.ceil(q[0].left))>0?' (includes '+Math.min(q[0].mob,Math.ceil(q[0].left))+' days of mobilization)':'')+'</div>':'')
   +'<div style="font-size:12px;margin-top:3px">Your allies: '+(r.al.length?r.al.map(a=>flag47(a)+' '+CD[a].name+' ('+fmt(Math.round(CD[a].army*.2))+')').join(' &nbsp; '):'none')+'</div><div style="font-size:12px;margin-top:2px">Enemy bloc: '+(r.eb.length?r.eb.map(a=>flag47(a)).join(' '):'none')+'</div>'
   +'<div style="margin-top:4px;display:flex;gap:6px"><div class="btn gold" style="font-size:12px;height:26px;line-height:24px;padding:0 10px;min-height:0" onclick="closeModal();openPeace47(\''+r.e+'\')">Offer peace</div>'+(r.role==='att'?'<div class="btn green" style="font-size:12px;height:26px;line-height:24px;padding:0 10px;min-height:0" onclick="closeModal();openAttack(\''+r.e+'\')">Send troops</div>':'')+'</div></div>'});
  h+='</div></div><div class="mfoot"><div class="btn green" onclick="closeModal()">Close</div></div>';fmodal(mdl(h,'min(460px,calc(100% - 16px))'))}
@@ -5994,7 +5996,7 @@ window.NX51=function(t){const u=t.replace(/[\u2066-\u2069]/g,'').trim();const nu
 }catch(e){console.log('nx51',e)}})();
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261201083113';
+window.BUILD50='20261201083953';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6328,6 +6330,10 @@ window.addEventListener('load',function(){
 
 
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
+
+
+
 
 
 
@@ -7667,6 +7673,7 @@ var RULES=[
 [/^Offer\ peace$/,function(m){return "اعرض السلام"}],
 [/^Peace\ deal:\ ((?:(?!\. [A-Z]).)+?)$/,function(m){return "اتفاق سلام: "+mx(m[1])}],
 [/^Front\ ((?:(?!\. [A-Z]).)+?)\.\ Better\ results\ need\ more\ progress\ on\ the\ front\.$/,function(m){return "الجبهة "+mx(m[1])+". النتائج الأفضل تحتاج تقدمًا أكبر على الجبهة."}],
+[/^Front\ ((?:(?!\. [A-Z]).)+?)\.\ The\ terms\ are\ at\ their\ maximum\.$/,function(m){return "الجبهة "+mx(m[1])+". الشروط وصلت إلى أقصاها."}],
 [/^Ceasefire$/,function(m){return "وقف إطلاق النار"}],
 [/^Stop\ fighting\.\ Nothing\ changes\ hands\.\ Exhaustion\ falls\.\ If\ you\ are\ losing\ it\ costs\ ((?:(?!\. [A-Z]).)+?)\ of\ your\ coins\ and\ 5\ reputation\.\ They\ may\ refuse\ while\ they\ are\ winning\.$/,function(m){return "أوقف القتال. لا شيء يتغير. يتراجع الإرهاق. إن كنت تخسر فهذا يكلّف "+mx(m[1])+" من عملاتك و5 سمعة. قد يرفضون وهم يربحون."}],
 [/^Sign$/,function(m){return "وقّع"}],
@@ -11136,8 +11143,6 @@ if(/^#p3t89/.test(location.hash)){setTimeout(async function(){const out={err:[]}
 })();
 
 </script>
-
-
 
 
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
