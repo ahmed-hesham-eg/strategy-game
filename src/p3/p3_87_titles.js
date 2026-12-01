@@ -62,7 +62,7 @@ if(/^#p3t87/.test(location.hash)){setTimeout(async function(){const out={err:[]}
   const lat=function(s){return (s.replace(/<[^>]*>/g,' ').replace(/\b[A-Z][A-Z0-9]{1,}\b/g,'').replace(/\b\d[\w.,%]*\b/g,'').replace(/\b[a-z]\b/g,'').match(/[A-Za-z]{3,}/g)||[])};
   const AR=/[\u0600-\u06FF]/;
   const ids=EVENTS.map(function(e){return e.id}).filter(function(id){return !(window.P3S&&P3S.byId&&P3S.byId(id))});out.storySkipped=EVENTS.length-ids.length;
-  const tx=function(d){if(!d)return '';const w=document.createTreeWalker(d,NodeFilter.SHOW_TEXT);const a=[];let n;while(n=w.nextNode()){let t=n.nodeValue;if(PREF22.lang==='ar'&&window.AR4tu){const r=t.trim()&&AR4tu(t.trim());if(r)t=r}a.push(t)}return a.join(' ')};const store={en:{},ar:{}};
+  const tx=function(d){if(!d)return '';const w=document.createTreeWalker(d,NodeFilter.SHOW_TEXT);const a=[];let n;while(n=w.nextNode()){let t=n.nodeValue;if(PREF22.lang==='ar'&&window.AR4tu){const r=(t.trim()&&AR4tu(t.trim()))||(window.P3&&P3.arUiFix&&P3.arUiFix(t));if(r)t=r}a.push(t)}return a.join(' ')};const store={en:{},ar:{}};
   for(const L of ['en','ar']){setL(L);
    for(const id of ids){const ev=evOf(id);if(!ev)continue;
     const tk0=(function(){const o={};JSON.stringify([ev.title,ev.text,ev.opts,ev.adv]).replace(/\{(\w+)\}/g,function(m,k){o[k]=(k==='res'||k==='give')?'wood':'FRA'});return o})();
@@ -74,7 +74,7 @@ if(/^#p3t87/.test(location.hash)){setTimeout(async function(){const out={err:[]}
   let n=0,bad=[],mails=0,seenExp=0;
   for(const B of ['en','ar']){setL(B);
    for(const A of ['en','ar']){for(const id of ids){const s=store[A][id];if(!s)continue;n++;
-    for(const set of [s.exp].concat(s.outs)){S.inbox10=JSON.parse(JSON.stringify(set.m)).filter(function(m){return m.eid});/* system mails the tick adds (power, treasury) are not decisions */S.chron=JSON.parse(JSON.stringify(set.c));
+    for(const set of [s.exp].concat(s.outs)){S.inbox10=JSON.parse(JSON.stringify(set.m));S.chron=JSON.parse(JSON.stringify(set.c));
      if(set===s.exp)seenExp+=S.inbox10.some(function(m){return m.kind==='exp'})?1:0;
      const txt=[];
      for(let i=0;i<S.inbox10.length;i++){mails++;S.msel11=i;openMail(i);const d=[].slice.call(document.querySelectorAll('.dlg')).pop();try{AR4apply()}catch(e){};txt.push(tx(d));closeModal()}
@@ -82,6 +82,9 @@ if(/^#p3t87/.test(location.hash)){setTimeout(async function(){const out={err:[]}
      const all=txt.join('\n');
      if(B==='en'&&AR.test(all))bad.push('A'+A+'>en '+id+': arabic '+(all.match(/.{0,20}[\u0600-\u06FF]+.{0,12}/)||[''])[0]);
      if(B==='ar'){const w=lat(all.replace(/[\u0600-\u06FF]+/g,' ').replace(/\b(Inbox|All|Diplomacy|Military|Research|Home|Intel|Close|Delete|messages|Select|message)\b/g,''));if(w.length)bad.push('A'+A+'>ar '+id+': '+w.slice(0,4).join(',')+' @ '+all.replace(/\s+/g,' ').split(w[0])[0].slice(-25)+'['+w[0]+']'+(all.split(w[0])[1]||'').slice(0,25))}}}}}
+  /* the Treasurer monthly report (a stored English body, not a decision) with the short-power and short-of lines, which only appear in some games */
+  setL('ar');S.inbox10=[];S.chron=[];inbox10({cat:'economy',title:'Treasurer: monthly report',from:'Treasurer',body:'<p class="pt" style="font-size:12px">Treasury: <b>5.0k</b>. Income per day: <b>120</b>.</p><p class="pt" style="font-size:12px">Power: 90 made, 95 used (<b style="color:#b02020">short</b>). Mood: 55%. Tax rate: 20.</p><p class="pt" style="font-size:12px;color:#b02020">Short of: iron, wood.</p>'});
+  S.msel11=0;openMail(0);{const d=[].slice.call(document.querySelectorAll('.dlg')).pop();const w=lat(tx(d).replace(/[\u0600-\u06FF]+/g,' ').replace(/\b(Inbox|All|Diplomacy|Military|Research|Home|Intel|Close|Delete|messages|Select|message)\b/g,''));out.treasurer=w.join(',');if(w.length)bad.push('treasurer mail: '+w.slice(0,5).join(','))}closeModal();
   out.decisions=ids.length;out.walks=n;out.mails=mails;out.expiredMails=seenExp;out.leaks=bad.length;const cat={};bad.forEach(function(b){const k=b.replace(/^A\w+>(en|ar) [^:]+: /,'').slice(0,100);cat[k]=(cat[k]||0)+1});out.cats=Object.keys(cat).sort(function(a,b){return cat[b]-cat[a]}).slice(0,14).map(function(k){return cat[k]+'x '+k});out.sample=bad.slice(0,3);
   if(bad.length)out.err.push(bad.length+' leaks, first: '+bad[0]);
   if(seenExp<ids.length*2*0.9)out.err.push('expiry mails missing: '+seenExp);

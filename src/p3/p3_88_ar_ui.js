@@ -4,6 +4,7 @@
 (function(){
 const ar=function(){try{return PREF22&&PREF22.lang==='ar'}catch(e){return false}};
 const X={
+ 'short':'\u0646\u0642\u0635',
  'Why':'\u0627\u0644\u0633\u0628\u0628',
  'Slow drift toward the natural level':'\u0627\u0646\u062c\u0631\u0627\u0641 \u0628\u0637\u064a\u0621 \u0646\u062d\u0648 \u0627\u0644\u0645\u0633\u062a\u0648\u0649 \u0627\u0644\u0637\u0628\u064a\u0639\u064a',
  'Relations with you:':'\u0627\u0644\u0639\u0644\u0627\u0642\u0627\u062a \u0645\u0639\u0643:',
@@ -48,6 +49,11 @@ function fix(t){
  if((m=/^(\d+) \/ 100, (Hostility|Tension|Neutral|Friendship|Alliance)$/.exec(s)))return m[1]+' / 100\u060c '+LV[m[2]];
  if((m=/^(.*?\d+%)\s*\u00b7\s*(?:(\d+) to go|done)$/.exec(s)))return m[1]+' \u00b7 '+(m[2]?'\u0645\u062a\u0628\u0642\u0651\u064d '+m[2]:'\u0627\u0643\u062a\u0645\u0644');
  if((m=/^Slow drift toward the natural level \((loss|gain)\)$/.exec(s)))return X['Slow drift toward the natural level']+' ('+(m[1]==='loss'?'\u062e\u0633\u0627\u0631\u0629':'\u0645\u0643\u0633\u0628')+')';
+ /* Treasurer monthly report (core10 mail body, stored English): "Power: N made, M used (short). Mood: ..." split over three text nodes */
+ const I=function(v){return '\u2066'+v+'\u2069'};
+ if((m=/^Power: (\d+) made, (\d+) used \($/.exec(s)))return '\u0627\u0644\u0637\u0627\u0642\u0629: \u0627\u0644\u0645\u0646\u062a\u064e\u062c '+I(m[1])+'\u060c \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u064e\u0645 '+I(m[2])+' (';
+ if((m=/^\)\. Mood: (\d+)%\. Tax rate: (\d+)\.$/.exec(s)))return '). \u0627\u0644\u0645\u0632\u0627\u062c: '+I(m[1]+'%')+'. \u0627\u0644\u0636\u0631\u064a\u0628\u0629: '+I(m[2])+'.';
+ if((m=/^Short of: (.+)\.$/.exec(s))){const R=(typeof RESN9!=='undefined')?RESN9:{};const names=m[1].split(', ').map(function(n){const k=Object.keys(R).find(function(x){return R[x]===n})||n;try{return tok10('{res}',{res:k})}catch(e){return n}});return '\u064a\u0646\u0642\u0635\u0643: '+names.join('\u060c ')+'.'}
  if((m=/^(\d+) to go$/.exec(s)))return '\u0645\u062a\u0628\u0642\u0651\u064d '+m[1];
  /* phrases inside a longer text node (the country card: "Aggressive (Pressures and expands)", "Goal: ...") */
  let o=t,ch=false;
@@ -66,7 +72,7 @@ if(/^#p3t88/.test(location.hash)){setTimeout(async function(){const out={err:[]}
   const strings=Object.keys(X).concat(SUB.map(function(x){return x[0]}));out.strings=strings.length;
   /* A: every fixed string, bare, in both languages */
   const box=document.createElement('div');box.id='t88';document.body.appendChild(box);
-  const mkbox=function(){box.innerHTML='';const nodes=strings.concat(['52 / 100, Neutral','12 / 100, Tension','70% \u00b7 54 to go','100% \u00b7 done','5 to go']).map(function(s){const e=document.createElement('span');e.textContent=s;box.appendChild(e);return[s,e]});return nodes};
+  const mkbox=function(){box.innerHTML='';const nodes=strings.concat(['52 / 100, Neutral','12 / 100, Tension','70% \u00b7 54 to go','100% \u00b7 done','5 to go','Power: 90 made, 95 used (','). Mood: 55%. Tax rate: 20.','Short of: iron, wood.']).map(function(s){const e=document.createElement('span');e.textContent=s;box.appendChild(e);return[s,e]});return nodes};
   PREF22.lang='en';try{lang22()}catch(e){};let nodes=mkbox();await sl(50);
   nodes.forEach(function(x){if(x[1].textContent!==x[0])out.err.push('english changed: '+x[0])});
   PREF22.lang='ar';try{lang22()}catch(e){};try{AR4apply()}catch(e){};nodes=mkbox();await sl(80);
