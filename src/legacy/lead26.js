@@ -47,7 +47,10 @@ mdg:{f:[['Rado','m'],['Toky','m'],['Hery','m'],['Njaka','m'],['Voahangy','f'],['
 pac:{f:[['Kele','m'],['Ratu','m'],['Sione','m'],['Alipate','m'],['Manu','m'],['Litia','f'],['Salote','f'],['Ana','f'],['Mere','f'],['Kesa','f']],l:['Vakauta','Tuilagi','Narube','Waqa','Kama','Faletau','Iro']}};
 const REG={};[['arab','DZA BHR COM DJI EGY IRQ JOR KWT LBN LBY MRT MAR OMN PSE QAT SAU SOM SDN SYR TUN ARE YEM'],['ir','IRN'],['tr','TUR'],['il','ISR'],['ru','RUS BLR'],['uk','UKR'],['cas','KAZ UZB TKM KGZ TJK'],['cauc','GEO ARM AZE'],['eeu','POL CZE SVK HUN ROU BGR SRB HRV BIH MNE MKD ALB MDA'],['balt','EST LVA LTU'],['gre','GRC CYP'],['zh','CHN TWN HKG MAC SGP'],['ja','JPN'],['ko','KOR PRK'],['mn','MNG'],['ind','IND NPL BTN MDV'],['lk','LKA'],['pkaf','PAK AFG'],['bd','BGD'],['idn','IDN MYS BRN'],['th','THA'],['vi','VNM'],['ph','PHL'],['sea','KHM LAO MMR TLS'],['en','GBR IRL USA CAN AUS NZL JEY GGY IMN'],['fr','FRA MCO'],['de','DEU AUT LIE'],['nl','NLD BEL LUX'],['sca','SWE NOR DNK FIN ISL FRO GRL'],['it','ITA SMR VAT'],['es','ESP AND GIB'],['pt','PRT'],['br','BRA'],['lat','MEX ARG CHL COL PER VEN ECU BOL PRY URY CRI PAN CUB DOM GTM HND SLV NIC HTI GUY SUR BLZ PRI JAM TTO BHS BRB GRD ATG DMA KNA LCA VCT'],['waf','NGA GHA SEN CIV MLI BFA NER TGO BEN GIN SLE LBR GMB CMR TCD GNB CPV STP'],['eth','ETH ERI'],['eaf','KEN TZA UGA RWA BDI SSD'],['caf','COD COG CAF GAB GNQ'],['saf','ZAF ZWE ZMB NAM BWA MOZ AGO MWI LSO SWZ'],['mdg','MDG'],['pac','PNG FJI SLB VUT WSM TON KIR PLW FSM MHL NRU TUV']].forEach(function(x){x[1].split(' ').forEach(function(i){REG[i]=x[0]})});
 
-const TITLE=['President','Prime Minister','Chancellor','Premier','Sovereign'];
+/* Title follows the government, not the hash. Same maps the tutorial uses (p3_30_tutorial.js ROLE_ISO/ROLE_IDE) so the start card, tutorial and leader card agree. */
+const ROLE_ISO26={GBR:'Prime Minister',CAN:'Prime Minister',AUS:'Prime Minister',IND:'Prime Minister',JPN:'Prime Minister',ITA:'Prime Minister',ESP:'Prime Minister',DEU:'Chancellor',AUT:'Chancellor',CHN:'President',RUS:'President',IRN:'Supreme Leader',SAU:'King',JOR:'King',MAR:'King',NLD:'Prime Minister',SWE:'Prime Minister',NOR:'Prime Minister',ARE:'Emir',QAT:'Emir',KWT:'Emir',PRK:'Supreme Leader',CUB:'President'};
+const ROLE_IDE26={Monarchy:'King',Theocracy:'Supreme Leader',Communism:'General Secretary',Conservatism:'Prime Minister',Democracy:'President',Socialism:'President',Authoritarian:'Strongman President'};
+function titleFor(iso){try{return ROLE_ISO26[iso]||ROLE_IDE26[CD[iso].ide]||'Leader'}catch(e){return 'Leader'}}
 const PERS=[
  {k:'hawk',n:'Hawk',d:'Respects strength. Tests the weak.',up:'army',ch:'Your army is small. We may test your border.',fr:'A strong neighbour is a fair neighbour. Our armies could train together.'},
  {k:'trader',n:'Trader',d:'Loves deals. Hates embargoes.',up:'trade',ch:'Your tariffs hurt us. Lower them or we look elsewhere.',fr:'Our merchants like your ports. Let us sign a better deal.'},
@@ -57,7 +60,7 @@ const PERS=[
 function H(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822507);h^=h>>>13;h=Math.imul(h,3266489909);h^=h>>>16;return h>>>0}
 function leader(iso){
   const h=H('L26'+iso),p=PERS[h%PERS.length],r=NAM[REG[iso]||'intl'],f=r.f[(h>>>3)%r.f.length],l=r.l[(h>>>7)%r.l.length];
-  return {iso:iso,g:f[1],name:r.rev?l+' '+f[0]:f[0]+' '+l,title:TITLE[((h>>>11)%TITLE.length)],p:p,h:h};
+  return {iso:iso,g:f[1],name:r.rev?l+' '+f[0]:f[0]+' '+l,title:titleFor(iso),p:p,h:h};
 }
 /* a drawn bust: skin, hair and suit colours come from the hash. No real face. */
 function face(L,sz){
