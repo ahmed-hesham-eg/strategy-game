@@ -148,15 +148,20 @@ ST.due=function(){const q=Q();if(!MY||!S.day||S.over)return null;
  return (ok||hard)?b:null};
 
 /* ---------- the director: one chapter at a time, from real state ---------- */
+ST.HOLDCAP=10;
 function restore(){const q=Q();if(!q.held)return;const h=q.held;q.held=null;P3.st().story=q;
  if(!S.scene9){S.scene9=h;try{setNB9()}catch(e){}}}
 function pre(){if(!MY||S.over||!S.day||S.pick||!CD[MY])return;ST.reg();const q=Q();
  if(S.scene9){const b=ST.byId(S.scene9.id);
   if(b){const d0=S.scene9.d0==null?S.day:S.scene9.d0;if(S.day-d0>=(b.lapse||14))lapse(b);return}
-  /* a random event holds the one decision slot: hold it aside if a chapter is waiting */
+  /* a pending decision (random or library) is never displaced by a chapter. The chapter waits for the answer.
+     Cap: after HOLDCAP game days of waiting, the decision expires through the normal expiry path (its own expiry mail), then the chapter shows. */
   const d=ST.due();
-  if(d&&S.day-(S.scene9.d0==null?S.day:S.scene9.d0)>=2){q.held=S.scene9;S.scene9=null;P3.st().story=q}
-  else return}
+  if(d){if(q.holdSince==null)q.holdSince=S.day;
+   if(S.day-q.holdSince>=ST.HOLDCAP){q.holdSince=null;S.scene9.d0=S.day-CFG10.expireDays;P3.st().story=q;q.holdLog=(q.holdLog||0)+1}}
+  else q.holdSince=null;
+  return}
+ q.holdSince=null;
  const a=ST.actOf(q.act);if(!a||a.stub)return;
  if(a.chapters.every(function(id){return q.done[id]})){if(ST.actOf(q.act+1))advance();return}
  const b=ST.due();if(!b)return;
