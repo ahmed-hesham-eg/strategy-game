@@ -71,7 +71,7 @@ if(/^#p3t70/.test(location.hash)){setTimeout(function(){const out={err:[]};
   S.fl10.crackdown=0;
   /* 7. the screen */
   ST.open();const sc=document.querySelector('.dlg')?document.querySelector('.dlg').innerText:'';
-  out.sc=sc.slice(0,160);out.screen=/Story campaign|حملة/.test(sc)&&/Act I|الفصل|الفصول|المرحلة|الفصل الأول/.test(sc)&&/Act II|\bII\b/.test(sc);
+  out.sc=sc.slice(0,160);out.screen=/Story campaign|حملة/.test(sc)&&/Act I|الفصل|الفصول|المرحلة|الفصل الأول/.test(sc)&&/Act II|\bII\b|الثاني/.test(sc);
   if(!out.screen)out.err.push('story screen did not render');closeModal();
  }catch(e){out.err.push('x '+e.message+' @'+(e.stack||'').split('\n')[1])}
  P3.report('P3T70',out)},4200)}
