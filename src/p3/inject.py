@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+"""Inject the phase-3 builder-2 modules (src/p3/*.js, in name order) into index.html as one extra <script id="p3">.
+Idempotent. Run after every normal build: python3 src/p3/inject.py [path/to/index.html]"""
+import re,sys,glob,os
+here=os.path.dirname(os.path.abspath(__file__))
+path=sys.argv[1] if len(sys.argv)>1 else os.path.join(here,'..','..','index.html')
+h=open(path,encoding='utf-8').read()
+h=re.sub(r'<script id="p3">.*?</script>\n?','',h,flags=re.S)
+if '#(p3t|' not in h:
+    h=h.replace('const ISTEST=/^#(','const ISTEST=/^#(p3t|',1) if 'const ISTEST=/^#(' in h else h
+h=h.replace("!(S.rdone||[]).length)return {n:'>',t:'Start your first research.'","!(S.rcur||(typeof S.rdone==='number'?S.rdone:(S.rdone||[]).length)))return {n:'>',t:'Start your first research.'")
+h=h.replace("Egypt, '+CD.EGY.name+', sits at '+Math.round(S.rel.EGY)+' relations.","'+(function(){var t=null;try{t=relTable(MY).near[0]}catch(e){}return t?'Our nearest neighbour, '+t.name+', sits at '+Math.round(S.rel[t.iso]!=null?S.rel[t.iso]:t.v)+' relations.':''})()+'")
+h=h.replace("Sends 5% of your infantry as a show of strength. They come back after the visit.","A show of strength. When the visit ends, relations with this country rise by 8. Your army stays at home at full strength.")
+h=h.replace("for:'{patron} is watching what we choose.'}","for:(JSON.stringify(e).indexOf('{patron}')>=0?'{patron} is watching what we choose.':'Other governments will watch how we handle this.')}")
+h=h.replace("t:'Decision: '+l+' days left'","t:'Decision: '+(function(){try{var c=card10(S.scene9);return c&&c.title?c.title+', ':''}catch(e){return ''}})()+l+' days left'")
+h=h.replace("Math.round(u.start*Math.pow(s,.9)*Math.pow(armyRel,.8))","Math.round(u.start*(armyRel<1?Math.min(Math.pow(s,.9)*Math.pow(armyRel,.8),c.army/6.5e6):Math.pow(s,.9)*Math.pow(armyRel,.8)))")
+_uf="const UF=(function(){const S1=['Al','Bran','Cor','Dal','Em','Fen','Gor','Hal','Ivor','Jas','Kor','Lor','Mal','Nor','Os','Per','Ras','Sal','Tor','Ven','Yar','Zan'],E1=['an','ar','en','ik','im','on','or','os','us','el','id','ak','ir'];const L=[];S1.forEach(function(a){E1.forEach(function(b){L.push(a+b)})});let R=null;return function(iso){if(!R){R={};Object.keys(CD).sort().forEach(function(k,i){R[k]=L[(i*37)%L.length]})}return R[iso]||L[0]}})();\n"
+h=h.replace("function leader(iso){\n  const h=H('L26'+iso)",_uf+"function leader(iso){\n  const h=H('L26'+iso)",1)
+h=h.replace("f=FIRST[((h>>>3)%FIRST.length)]","f=UF(iso)",1)
+js=''.join(open(f,encoding='utf-8').read()+'\n' for f in sorted(glob.glob(os.path.join(here,'p3_*.js'))))
+assert '</script>' not in js
+i=h.rindex('</body>')
+h=h[:i]+'<script id="p3">\n'+js+'</script>\n'+h[i:]
+open(path,'w',encoding='utf-8').write(h)
+print('p3 injected',len(js),'bytes into',path)

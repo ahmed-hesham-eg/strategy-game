@@ -42,7 +42,7 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
  const TG=[()=>document.querySelectorAll('#nav .rb22')[3],()=>document.querySelectorAll('#nav .rb22')[3],()=>document.querySelectorAll('#bl .qb')[3],()=>document.getElementById('bplay'),null];
  function upd(){try{const h=document.getElementById('hint'),i=(typeof S!=='undefined'&&S.hi)||0;let t=null;
    if(h&&h.classList.contains('on')&&TG[i])t=TG[i]();else if(!document.body.classList.contains('dlgopen28')&&window.NEXT23&&(!h||!h.classList.contains('on'))){var g=window.NEXT23.pick(),a=g&&g.a||'';var M={'openBuild()':()=>document.querySelectorAll('#nav .rb22')[3],'openArmy()':()=>document.querySelectorAll('#nav .rb22')[4],'openEmbassy()':()=>document.querySelectorAll('#nav .rb22')[5],'openTreasury()':()=>document.querySelectorAll('#nav .rb22')[1],'openResearch()':()=>document.querySelectorAll('#bl .qb')[4],'openQuests()':()=>document.querySelectorAll('#bl .qb')[3]};if(M[a]&&/^(Start|Power|Food|Too many|Your army)/.test(g.t))t=M[a]()}
-   if(t){const b=t.getBoundingClientRect(),s=Math.max(b.width,b.height)+14;ring.style.left=(b.left+b.width/2-s/2)+'px';ring.style.top=(b.top+b.height/2-s/2)+'px';ring.style.width=s+'px';ring.style.height=s+'px';ring.classList.add('on')}else ring.classList.remove('on')}catch(e){}}
+   if(t){const b=t.getBoundingClientRect(),nav=!!(t.closest&&t.closest('#nav')),s=Math.max(b.width,b.height)+(nav?2:14);ring.classList.toggle('nav60',nav);ring.style.left=(b.left+b.width/2-s/2)+'px';ring.style.top=(b.top+b.height/2-s/2)+'px';ring.style.width=s+'px';ring.style.height=s+'px';ring.classList.add('on')}else{ring.classList.remove('on');ring.classList.remove('nav60')}}catch(e){}}
  setInterval(upd,500);
 })();
 
