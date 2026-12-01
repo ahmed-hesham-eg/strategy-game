@@ -562,6 +562,8 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -6173,7 +6175,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261201211210';
+window.BUILD50='20261201225025';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -7168,6 +7170,23 @@ if(location.hash==='#nit22')setTimeout(()=>{const out={err:[]};try{
 </script>
 
 
+
+
+
+<script>/* 12-month economy simulation (batch 4). Hash #eco365=ISO */
+if(/^#eco365/.test(location.hash))setTimeout(()=>{const rec={};const out={err:[]};try{
+const iso=(location.hash.split('=')[1]||'EGY').toUpperCase();rec.iso=iso;
+S.name='T';S.pick=false;beginGame(iso);closeModal();S.speed=0;S.hoff=1;
+const _i=infoModal;infoModal=function(){};
+const RS=['wood','concrete','oil','iron','rare','rubber','uranium','food'];
+const snap=()=>{const o={day:S.day};RS.forEach(r=>o[r]=Math.round(S.res[r]||0));const pd=perDay();RS.forEach(r=>o['pd_'+r]=Math.round(pd[r]||0));return o};
+rec.d0=snap();const c0={};RS.forEach(r=>{try{c0[r]=Math.round(cap14(r))}catch(e){c0[r]=-1}});rec.cap0=c0;
+for(let n=1;n<=365;n++){tickDay();if(n===90)rec.d90=snap();if(n===180)rec.d180=snap();if(n===270)rec.d270=snap()}
+rec.d365=snap();const c1={};RS.forEach(r=>{try{c1[r]=Math.round(cap14(r))}catch(e){c1[r]=-1}});rec.cap365=c1;rec.capHit=S.capHit14||0;rec.coins=Math.round(S.coins);
+infoModal=_i;
+}catch(e){out.err.push(String(e)+(e.stack||'').slice(0,200))}
+const p=document.createElement('pre');p.id='eco365';p.textContent='ECO365 '+JSON.stringify(Object.assign(out,rec));document.body.appendChild(p)},1200);
+</script>
 <!--L4-BEGIN--><script>window.AR4=window.AR4||{s:{},n:{}};
 /* lane4/art4.js  (Lane 4: art and sound). One self-contained file, injected after the normal build by inject.py.
    Adds: event picture variety, minister portraits, building category pictures, big full-screen moments,
@@ -9932,19 +9951,4 @@ SV.max=400000;
 
 
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/strings_en.js"></script><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
-
-<script>/* 12-month economy simulation (batch 4). Hash #eco365=ISO */
-if(/^#eco365/.test(location.hash))setTimeout(()=>{const rec={};const out={err:[]};try{
-const iso=(location.hash.split('=')[1]||'EGY').toUpperCase();rec.iso=iso;
-S.name='T';S.pick=false;beginGame(iso);closeModal();S.speed=0;S.hoff=1;
-const _i=infoModal;infoModal=function(){};
-const RS=['wood','concrete','oil','iron','rare','rubber','uranium','food'];
-const snap=()=>{const o={day:S.day};RS.forEach(r=>o[r]=Math.round(S.res[r]||0));const pd=perDay();RS.forEach(r=>o['pd_'+r]=Math.round(pd[r]||0));return o};
-rec.d0=snap();const c0={};RS.forEach(r=>{try{c0[r]=Math.round(cap14(r))}catch(e){c0[r]=-1}});rec.cap0=c0;
-for(let n=1;n<=365;n++){tickDay();if(n===90)rec.d90=snap();if(n===180)rec.d180=snap();if(n===270)rec.d270=snap()}
-rec.d365=snap();const c1={};RS.forEach(r=>{try{c1[r]=Math.round(cap14(r))}catch(e){c1[r]=-1}});rec.cap365=c1;rec.capHit=S.capHit14||0;rec.coins=Math.round(S.coins);
-infoModal=_i;
-}catch(e){out.err.push(String(e)+(e.stack||'').slice(0,200))}
-const p=document.createElement('pre');p.id='eco365';p.textContent='ECO365 '+JSON.stringify(Object.assign(out,rec));document.body.appendChild(p)},1200);
-</script>
 </body></html>
