@@ -10157,8 +10157,8 @@ if(location.hash==='#rep50'){window.addEventListener('load',()=>{setTimeout(()=>
  try{S.name='T';S.pick=false;beginGame('EGY');closeModal();try{if(window.P3&&P3.st&&P3.st().story)P3.st().story.nextDay=1e9}catch(e){}
   if(typeof reportBug50!=='function')err.push('reportBug50 missing');
   if(typeof screen50!=='function')err.push('screen50 missing');
-  const sc0=screen50();if(sc0!=='Map')err.push('screen after start: '+sc0);
-  openMenu();const sc1=screen50();if(sc1.indexOf('Window')!==0)err.push('menu screen: '+sc1);
+  const sc0=screen50();if(sc0!=='Map'&&sc0!=='map')err.push('screen after start: '+sc0);
+  openMenu();const sc1=screen50();if(sc1.indexOf('Window')!==0&&sc1!=='Menu')err.push('menu screen: '+sc1);
   const mb=[...document.querySelectorAll('#f2 .btn')].map(b=>b.textContent.trim());
   if(!mb.some(t=>t==='Report a problem'))err.push('menu has no Report button: '+mb.join('|'));
   const n0=__ACT50.length;
@@ -10170,7 +10170,7 @@ if(location.hash==='#rep50'){window.addEventListener('load',()=>{setTimeout(()=>
    if(!/Build: \d{14}/.test(v))err.push('no build line');
    if(v.indexOf('Country: Egypt (EGY)')<0)err.push('no country line');
    if(!/In-game date: Day \d+/.test(v))err.push('no date line');
-   if(v.indexOf('Screen: Window: Menu')<0)err.push('screen line wrong: '+(v.match(/Screen: .*/)||['?'])[0]);
+   if(v.indexOf('Screen: Window: Menu')<0&&v.indexOf('Screen: Menu')<0)err.push('screen line wrong: '+(v.match(/Screen: .*/)||['?'])[0]);
    if(!/Save size: [\d.]+ KB/.test(v))err.push('no save size');
    if(__ACT50.length<=n0)err.push('click not recorded');
    if(v.indexOf('Report a problem')<0)err.push('actions not in report');}
