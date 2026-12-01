@@ -110,6 +110,7 @@ var RULES=[
 [/^Need$/,function(){return 'يلزم'}],
 [/^(Pandemic|Oil shock|Famine) hits the world(: all countries are affected\.)?$/,function(m){var N={'Pandemic':'جائحة','Oil shock':'صدمة النفط','Famine':'مجاعة'};return N[m[1]]+' تضرب العالم'+(m[2]?': كل الدول متأثرة.':'')}],
 [/^(A new disease spreads\. Hospitals are full\.|Oil prices jump\. Budgets shrink everywhere\.|Harvests fail in many regions\. Food is short\.) AI countries are hit too, and many change plans for about (\d+) days\.$/,function(m){var B={'A':'ينتشر مرض جديد. المستشفيات ممتلئة.','O':'ترتفع أسعار النفط. تنكمش الميزانيات في كل مكان.','H':'تفشل المحاصيل في مناطق كثيرة. الغذاء شحيح.'};return B[m[1].charAt(0)]+' الدول التي يقودها الذكاء الاصطناعي متأثرة أيضًا، وكثير منها يغيّر خططه لنحو \u2066'+m[2]+'\u2069 يومًا.'}],
+[/^Your losses: strength (\S+) \((\S+) units\)\. Enemy losses: strength (\S+)\.$/,function(m){return 'خسائرك: قوة \u2066'+m[1]+'\u2069 (\u2066'+m[2]+'\u2069 وحدة). خسائر العدو: قوة \u2066'+m[3]+'\u2069.'}],
 [/^Your losses: (\S+) units \(strength (\S+)\)\. Enemy losses: strength (\S+)\.$/,function(m){return 'خسائرك: \u2066'+m[1]+'\u2069 وحدة (تعادل قوة \u2066'+m[2]+'\u2069). خسائر العدو: \u2066'+m[3]+'\u2069 من قوته القتالية.'}],
 /* hand ui rules (lane1) */
 [/^(.+) (iron|food|oil)(?: \(have (.+)\))?$/,function(m){return sg(m[1])+' '+ru(m[2])+(m[3]?' (المتوفر '+sg(m[3])+')':'')}],
@@ -710,7 +711,7 @@ var RULES=[
 [/^Their defence has collapsed\.$/,function(){return 'انهار دفاعهم.'}],
 [/^Open the War room to sign a peace deal\.$/,function(){return 'افتح غرفة الحرب لتوقيع اتفاق سلام.'}],
 [/^(Infantry|APC|Cannons|Tanks|Helicopters|Bombers|Submarines|Aircraft Carriers|Warships):$/,function(m){var U={Infantry:'المشاة',APC:'ناقلات الجند',Cannons:'المدفعية',Tanks:'الدبابات',Helicopters:'المروحيات',Bombers:'القاذفات',Submarines:'الغواصات','Aircraft Carriers':'حاملات الطائرات',Warships:'السفن الحربية'};return U[m[1]]+':'}],
-[/^Sent force (\S+) (?:vs|مقابل) defending force (\S+) \(each swings (\d+)% by luck\)$/,function(m){return 'القوة المرسلة \u2066'+m[1]+'\u2069 مقابل القوة المدافعة \u2066'+m[2]+'\u2069 (يتأرجح كل جانب \u2066'+m[3]+'%\u2069 بالحظ)'}],
+[/^(?:Sent|Your attack) force (\S+) (?:vs|مقابل) defending force (\S+) \(each swings (\d+)% by luck\)$/,function(m){return 'قوة هجومك \u2066'+m[1]+'\u2069 مقابل القوة المدافعة \u2066'+m[2]+'\u2069 (يتأرجح كل جانب \u2066'+m[3]+'%\u2069 بالحظ)'}],
 [/^Your force: (\S+) (?:vs|مقابل) their defence: (\S+?)(\. Likely to lose\.)?$/,function(m){return 'قوتك: \u2066'+m[1]+'\u2069 مقابل دفاعهم: \u2066'+m[2]+'\u2069'+(m[3]?'. الخسارة مرجحة.':'')}],
 [/^Attack$/,function(){return 'هجوم'}],
 [/^Strength (\d+)% \(readiness (\d+)%, morale (\d+)%\)\. Upkeep (\S+) \/ day\.$/,function(m){return 'القوة \u2066'+m[1]+'%\u2069 (الجاهزية \u2066'+m[2]+'%\u2069، المعنويات \u2066'+m[3]+'%\u2069). الصيانة \u2066'+m[4]+'\u2069 / يوم.'}],
@@ -922,7 +923,7 @@ function tu(s){var t=s.trim();if(!t)return null;
  var nd=/^Need ([a-z]+(?:, [a-z]+)*)$/.exec(t);if(nd){return s.replace(t,'يلزم '+nd[1].split(', ').map(function(x){return ru(x)}).join('، '))}
  var un=/^Upgrade network (\S+)$/.exec(t);if(un)return s.replace(t,'ترقية الشبكة \u2066'+un[1]+'\u2069');
  var rj=/^(.+?) refused your ([^.]+)\. (.+)$/.exec(t);if(rj&&!/Demand|demand/.test(rj[2])){var r2=tu(rj[3]);if(r2)return s.replace(t,nameAr(rj[1])+' رفضت '+(tu(rj[2])||rj[2])+'. '+r2)}
- var sf=/^Sent force (\S+) vs defending force (\S+) \(each swings (\d+)% by luck\)$/.exec(t);if(sf)return s.replace(t,'القوة المرسلة \u2066'+sf[1]+'\u2069 مقابل القوة المدافعة \u2066'+sf[2]+'\u2069 (يتأرجح كل جانب \u2066'+sf[3]+'%\u2069 بالحظ)');
+ var sf=/^(?:Sent|Your attack) force (\S+) vs defending force (\S+) \(each swings (\d+)% by luck\)$/.exec(t);if(sf)return s.replace(t,'قوة هجومك \u2066'+sf[1]+'\u2069 مقابل القوة المدافعة \u2066'+sf[2]+'\u2069 (يتأرجح كل جانب \u2066'+sf[3]+'%\u2069 بالحظ)');
  if(/[\u0600-\u06ff]/.test(t)&&/Occupied \d+%/.test(t))return s.replace(/Occupied (\d+)%/g,function(_,n){return 'المحتل '+sg(n+'%')});
 
  if(t.charAt(0)==='\u2022'){var q=tu(t.slice(1).trim());return q?s.replace(t,'\u2022 '+q.trim()):null}var dl=/^(\d+) d left \S (\d+)%$/.exec(t);if(dl)return s.replace(t,'متبقي '+dl[1]+' يوم · '+dl[2]+'%');var r=ROLE[t]||EXTRA[t]||(G.AR4&&AR4.s&&AR4.s[t])||tseg(t)||thead(t)||tlabs(t)||ttpl(t);
