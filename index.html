@@ -373,6 +373,8 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -5888,7 +5890,7 @@ window.NX51=function(t){const u=t.replace(/[\u2066-\u2069]/g,'').trim();const nu
 }catch(e){console.log('nx51',e)}})();
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261201054227';
+window.BUILD50='20261201055038';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6222,6 +6224,8 @@ window.addEventListener('load',function(){
 
 
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
+
 
 
 
@@ -10552,6 +10556,37 @@ if(/^#p3t85/.test(location.hash)){setTimeout(function(){const out={err:[]};
   }
  }catch(e){out.err.push('x '+e.message+' '+(e.stack||'').split('\n')[1])}
  P3.report(/^#p3t85c/.test(location.hash)?'P3T85C':'P3T85',out)},4000)}
+})();
+
+/* p3_86_ar_ideology (lane 5): Arabic for every ideology name that can show (country dossier chip and body, relation reasons, victory text, laws, elections, mails).
+   Neutral encyclopaedic terms. Only Democracy and Conservatism were translated before. Registered as exact strings so every surface that prints the bare name follows the language. */
+(function(){
+ const W={'Socialism':'الاشتراكية','Capitalism':'الرأسمالية','Communism':'الشيوعية','Liberalism':'الليبرالية','Nationalism':'القومية','Monarchy':'الملكية','Republic':'الجمهورية','Dictatorship':'الدكتاتورية','Theocracy':'الحكم الديني','Centrism':'الوسطية','Social Democracy':'الديمقراطية الاجتماعية','Fascism':'الفاشية','Military rule':'الحكم العسكري','Military Rule':'الحكم العسكري','Provisional':'حكومة انتقالية','Authoritarian':'سلطوي','Authoritarianism':'السلطوية','Democracy':'الديمقراطية','Conservatism':'المحافظة'};
+ /* the dataset stores the adjective "Authoritarian" as the ideology: as a name it reads "الحكم السلطوي" */
+ W['Authoritarian']='الحكم السلطوي';
+ P3.arIdeology=W;
+ function install(){try{window.AR4=window.AR4||{};AR4.s=AR4.s||{};Object.keys(W).forEach(function(k){AR4.s[k]=W[k]});
+  /* the sentence forms that carry a name */
+  Object.keys(W).forEach(function(k){
+   AR4.s['Same ideology ('+k+')']='الأيديولوجيا نفسها ('+W[k]+')';
+   AR4.s['Get 60 countries to share '+k+'.']=AR4.s['Get 60 countries to share '+k+'.']||null;
+  });
+  Object.keys(AR4.s).forEach(function(k){if(AR4.s[k]===null)delete AR4.s[k]})}catch(e){}}
+ install();
+ if(typeof AR4apply==='function'){const _a=AR4apply;window.AR4apply=function(){install();return _a.apply(this,arguments)}}
+
+ if(/^#p3t86/.test(location.hash)){setTimeout(function(){const out={err:[]};try{
+  PREF22.lang='ar';S.name='T';S.pick=false;beginGame('DZA');closeModal();try{lang22()}catch(e){};
+  const names={};Object.values(CD).forEach(function(c){names[c.ide]=1});Object.keys(W).forEach(function(k){names[k]=1});
+  const box=document.createElement('div');document.body.appendChild(box);const rows=[];
+  Object.keys(names).forEach(function(k){[k,'Same ideology ('+k+')','Get 30 countries to share '+k+'. Spread it with coups and aid.'].forEach(function(t){const e=document.createElement('div');e.textContent=t;box.appendChild(e);rows.push([k,e])})});
+  AR4apply();
+  openSheet('MAR',3);AR4apply();
+  setTimeout(function(){try{
+  const bad=[];rows.forEach(function(r){const t=r[1].textContent;if(/[A-Za-z]{2,}/.test(t))bad.push(r[0]+' -> '+t.slice(0,50))});
+  out.names=Object.keys(names).length;out.surfaces=rows.length;out.leaks=bad.length;if(bad.length)out.err.push('latin left: '+bad.slice(0,5).join(' | '));
+  const d=document.querySelector('.dlg');out.sheet=!!d&&/الملكية/.test(d.innerText);if(!out.sheet)out.err.push('dossier chip not Arabic');closeModal()}catch(e){out.err.push('y '+e.message)}P3.report('P3T86',out)},600);return
+ }catch(e){out.err.push('x '+e.message)}P3.report('P3T86',out)},4000)}
 })();
 
 </script>
