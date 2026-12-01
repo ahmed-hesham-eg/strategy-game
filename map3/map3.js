@@ -112,7 +112,11 @@ function kind(t){t=t.toLowerCase();
   if(/sell|trade|export|import|contract|deal/.test(t))return['#ffe27a','Trade'];
   if(/revolt|protest|unrest|coup|riot/.test(t))return['#ff7ad8','Unrest'];
   return['#ffffff','News']}
-function arl3(k,iso,nm){try{if(typeof PREF22!=='undefined'&&PREF22.lang==='ar'){var K={War:'حرب',Sanction:'عقوبات',Disaster:'كارثة',Diplomacy:'دبلوماسية',Trade:'تجارة',Unrest:'اضطرابات',News:'أخبار'},a2=(typeof AR22!=='undefined')&&AR22.I3&&AR22.I3[iso],n=nm;try{if(a2){var t2=new Intl.DisplayNames(['ar'],{type:'region'}).of(a2);if(t2&&t2!==a2)n=t2}}catch(e2){}if(n===nm&&typeof AR4tu==='function'){var t3=AR4tu(nm);if(t3&&t3!==nm)n=t3}return (K[k]||k)+': '+n}}catch(e){}return k+': '+nm}
+function isAr3(){try{var d=document.documentElement;if(typeof PREF22!=='undefined'&&PREF22&&PREF22.lang==='ar')return true;if(/^ar/i.test(d.lang||''))return true;if(d.classList.contains('ar'))return true;if((d.dir||'').toLowerCase()==='rtl')return true}catch(e){}return false}
+var ARN3={};
+function arl3(k,iso,nm){if(!isAr3())return k+': '+nm;var K={War:'حرب',Sanction:'عقوبات',Disaster:'كارثة',Diplomacy:'دبلوماسية',Trade:'تجارة',Unrest:'اضطرابات',News:'أخبار'},n=nm;
+  try{if(ARN3[iso])n=ARN3[iso];else{var a2=(typeof AR22!=='undefined')&&AR22.I3&&AR22.I3[iso];if(a2){var v=new Intl.DisplayNames(['ar'],{type:'region'}).of(a2);if(v){n=v;ARN3[iso]=v}}}}catch(e){if(!arl3.w){arl3.w={}}if(!arl3.w[iso]){arl3.w[iso]=1;try{console.warn('map3 arl3: Arabic name lookup failed for '+nm+' ('+iso+'): '+e)}catch(x){}}window.ERR3=''+e}
+  return (K[k]||k)+': '+(n||nm)}
 function avoid3(lx,ly,lw,c){try{var cr=c.getBoundingClientRect(),ids=['flagbtn','avatarw','nav'];for(var q=0;q<ids.length;q++){var el=document.getElementById(ids[q]);if(!el)continue;var r=el.getBoundingClientRect();if(!r.width)continue;var L=r.left-cr.left-4,R=r.right-cr.left+4,T=r.top-cr.top-4,B=r.bottom-cr.top+4;if(lx+lw/2>L&&lx-lw/2<R&&ly+4>T&&ly-12<B){ly=(q===2)?T-2:B+14}}if(ly>H-8)ly=H-8;}catch(e){}return ly}
 function addPulse(text){
   try{var seen={},N=names(),tl=text,found=0;
