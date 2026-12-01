@@ -1,0 +1,962 @@
+{
+ "-99": {
+  "cap": "Hargeisa",
+  "flag": "@h:D,W,K;S:K@45,30,6"
+ },
+ "ABW": {
+  "cap": "Oranjestad",
+  "flag": "@f:L;k:Y@0,38,90,3;k:Y@0,44,90,3;S:R@14,14,6"
+ },
+ "AFG": {
+  "cap": "Kabul",
+  "flag": "@v:K,R,G;c:W"
+ },
+ "AGO": {
+  "cap": "Luanda",
+  "flag": "@h:R,K;c:Y@45,30,9"
+ },
+ "AIA": {
+  "cap": "The Valley",
+  "flag": "@f:B;k:N@0,0,40,26"
+ },
+ "ALB": {
+  "cap": "Tirana",
+  "flag": "@f:R;c:K@45,30,10"
+ },
+ "ALD": {
+  "cap": "Mariehamn",
+  "flag": "@f:W;P:R@10;c:Y@45,30,9"
+ },
+ "AND": {
+  "cap": "Andorra la Vella",
+  "flag": "@v:B,Y,R;c:M@45,30,8"
+ },
+ "ARE": {
+  "cap": "Abu Dhabi",
+  "flag": "@h:G,W,K;k:R@0,0,22,60"
+ },
+ "ARG": {
+  "cap": "Buenos Aires",
+  "flag": "@h:L,W,L;c:Y@45,30,5"
+ },
+ "ARM": {
+  "cap": "Yerevan",
+  "flag": "@h:R,B,O"
+ },
+ "ASM": {
+  "cap": "Pago Pago",
+  "flag": "@f:N;t:R@85;t:W@72"
+ },
+ "ATC": {
+  "cap": "None (territory)",
+  "flag": "AU"
+ },
+ "ATF": {
+  "cap": "Port-aux-Francais",
+  "flag": "@f:N;k:W@0,0,32,22;S:W@70,40,6"
+ },
+ "ATG": {
+  "cap": "Saint John's",
+  "flag": "@f:R;t:K@85;t:B@72;t:W@60"
+ },
+ "AUS": {
+  "cap": "Canberra",
+  "flag": "AU"
+ },
+ "AUT": {
+  "cap": "Vienna",
+  "flag": "@h:R,W,R"
+ },
+ "AZE": {
+  "cap": "Baku",
+  "flag": "@h:L,R,G;c:W@45,30,7"
+ },
+ "BDI": {
+  "cap": "Gitega (de jure)",
+  "flag": "@f:R;x:W;c:W@45,30,10"
+ },
+ "BEL": {
+  "cap": "Brussels",
+  "flag": "@v:K,Y,R"
+ },
+ "BEN": {
+  "cap": "Cotonou (de facto)",
+  "flag": "@f:Y;k:G@0,0,36,60;k:R@36,30,54,30"
+ },
+ "BFA": {
+  "cap": "Ouagadougou",
+  "flag": "@h:R,G;S:Y@45,30,12"
+ },
+ "BGD": {
+  "cap": "Dhaka",
+  "flag": "@f:D;c:R@40,30,16"
+ },
+ "BGR": {
+  "cap": "Sofia",
+  "flag": "@h:W,G,R"
+ },
+ "BHR": {
+  "cap": "Manama",
+  "flag": "@f:R;k:W@0,0,30,60"
+ },
+ "BHS": {
+  "cap": "Nassau",
+  "flag": "@h:L,Y,L;t:K"
+ },
+ "BIH": {
+  "cap": "Sarajevo",
+  "flag": "@f:N;t:Y@50;S:W@40,30,5"
+ },
+ "BLM": {
+  "cap": "Gustavia",
+  "flag": "@v:B,W,R"
+ },
+ "BLR": {
+  "cap": "Minsk",
+  "flag": "@h:R2,D;k:W@0,0,12,60"
+ },
+ "BLZ": {
+  "cap": "Belmopan",
+  "flag": "@f:B;k:R@0,0,90,6;k:R@0,54,90,6;c:W@45,30,16"
+ },
+ "BMU": {
+  "cap": "Hamilton",
+  "flag": "@f:R;k:N@0,0,40,26"
+ },
+ "BOL": {
+  "cap": "La Paz (administrative)",
+  "flag": "@h:R,Y,D"
+ },
+ "BRA": {
+  "cap": "Brasília",
+  "flag": "@f:G;D:Y;c:B@45,30,12"
+ },
+ "BRB": {
+  "cap": "Bridgetown",
+  "flag": "@v:N,Y,N;S:K@45,30,8"
+ },
+ "BRN": {
+  "cap": "Bandar Seri Begawan",
+  "flag": "@f:Y;c:R@45,30,12"
+ },
+ "BTN": {
+  "cap": "Thimphu",
+  "flag": "@d:Y,O"
+ },
+ "BWA": {
+  "cap": "Gaborone",
+  "flag": "@h:L5,W1,K4,W1,L5"
+ },
+ "CAF": {
+  "cap": "Bangui",
+  "flag": "@h:B,W,D,Y;k:R@40,0,10,60"
+ },
+ "CAN": {
+  "cap": "Ottawa",
+  "flag": "CA"
+ },
+ "CHE": {
+  "cap": "Bern (de facto)",
+  "flag": "@f:R;P:W@12"
+ },
+ "CHL": {
+  "cap": "Santiago",
+  "flag": "@h:W,R;k:B@0,0,30,30;S:W@15,15,7"
+ },
+ "CHN": {
+  "cap": "Beijing",
+  "flag": "@f:R;S:Y@16,16,9;S:Y@32,6,4.5;S:Y@38,13,4.5;S:Y@38,23,4.5;S:Y@32,30,4.5"
+ },
+ "CIV": {
+  "cap": "Yamoussoukro",
+  "flag": "@v:O,W,D"
+ },
+ "CMR": {
+  "cap": "Yaoundé",
+  "flag": "@v:G,R,Y;S:Y@45,30,8"
+ },
+ "COD": {
+  "cap": "Kinshasa",
+  "flag": "@f:L;S:Y@18,14,8"
+ },
+ "COG": {
+  "cap": "Brazzaville",
+  "flag": "@d:G,R"
+ },
+ "COK": {
+  "cap": "Avarua",
+  "flag": "@f:B;k:N@0,0,40,26;c:W@65,30,8"
+ },
+ "COL": {
+  "cap": "Bogotá",
+  "flag": "@h:Y2,B1,R1"
+ },
+ "COM": {
+  "cap": "Moroni",
+  "flag": "@h:Y,W,R,B;t:D;c:W@10,30,5"
+ },
+ "CPV": {
+  "cap": "Praia",
+  "flag": "@f:B;k:W@0,32,90,6;k:R@0,40,90,4;k:W@0,46,90,6;S:Y@30,40,5"
+ },
+ "CRI": {
+  "cap": "San José",
+  "flag": "@h:B,W,R2,W,B"
+ },
+ "CS-KM": {
+  "cap": "Pristina",
+  "flag": "@f:B;c:Y@45,34,8;S:W@33,12,3;S:W@45,10,3;S:W@57,12,3"
+ },
+ "CUB": {
+  "cap": "Havana",
+  "flag": "@h:B,W,B,W,B;t:R;S:W@12,30,5"
+ },
+ "CUW": {
+  "cap": "Willemstad",
+  "flag": "@f:B;k:Y@0,40,90,6;S:W@18,14,5;S:W@30,22,4"
+ },
+ "CYM": {
+  "cap": "George Town",
+  "flag": "@f:B;k:N@0,0,40,26"
+ },
+ "CYN": {
+  "cap": "North Nicosia",
+  "flag": "@f:W;k:R@0,8,90,7;k:R@0,45,90,7;c:R@40,30,10;S:R@54,30,5"
+ },
+ "CYP": {
+  "cap": "Nicosia",
+  "flag": "@f:W;c:O@45,28,10"
+ },
+ "CZE": {
+  "cap": "Prague",
+  "flag": "@h:W,R;t:B@45"
+ },
+ "DEU": {
+  "cap": "Berlin",
+  "flag": "@h:K,R,Y"
+ },
+ "DJI": {
+  "cap": "Djibouti",
+  "flag": "@h:L,G;t:W;S:R@12,30,5"
+ },
+ "DMA": {
+  "cap": "Roseau",
+  "flag": "@f:G;P:Y@10;P:K@8;P:W@6;c:R@45,30,9"
+ },
+ "DNK": {
+  "cap": "Copenhagen",
+  "flag": "@f:R;N:W@8"
+ },
+ "DOM": {
+  "cap": "Santo Domingo",
+  "flag": "@f:W;k:B@0,0,38,24;k:R@52,0,38,24;k:R@0,36,38,24;k:B@52,36,38,24;P:W@8"
+ },
+ "DZA": {
+  "cap": "Algiers",
+  "flag": "@v:G,W;c:R@45,30,10"
+ },
+ "ECU": {
+  "cap": "Quito",
+  "flag": "@h:Y2,B1,R1;c:D@45,30,8"
+ },
+ "EGY": {
+  "cap": "Cairo",
+  "flag": "@h:R,W,K;c:Y@45,30,7"
+ },
+ "ERI": {
+  "cap": "Asmara",
+  "flag": "@h:G,L;t:R@90"
+ },
+ "ESH": {
+  "cap": "Laayoune",
+  "flag": "@h:K,W,D;t:R;c:R@50,30,6"
+ },
+ "ESP": {
+  "cap": "Madrid",
+  "flag": "@h:R,Y2,R"
+ },
+ "EST": {
+  "cap": "Tallinn",
+  "flag": "@h:L,K,W"
+ },
+ "ETH": {
+  "cap": "Addis Ababa",
+  "flag": "@h:G,Y,R;c:L@45,30,12"
+ },
+ "FIN": {
+  "cap": "Helsinki",
+  "flag": "@f:W;N:B@12"
+ },
+ "FJI": {
+  "cap": "Suva",
+  "flag": "FJ"
+ },
+ "FLK": {
+  "cap": "Stanley",
+  "flag": "@f:N;k:B@0,0,40,26"
+ },
+ "FRA": {
+  "cap": "Paris",
+  "flag": "@v:B,W,R"
+ },
+ "FRO": {
+  "cap": "Tórshavn",
+  "flag": "@f:W;N:B@14;N:R@7"
+ },
+ "FSM": {
+  "cap": "Palikir",
+  "flag": "@f:L;S:W@45,12,5;S:W@45,48,5;S:W@27,30,5;S:W@63,30,5"
+ },
+ "GAB": {
+  "cap": "Libreville",
+  "flag": "@h:G,Y,B"
+ },
+ "GBR": {
+  "cap": "London",
+  "flag": "GB"
+ },
+ "GEO": {
+  "cap": "Tbilisi",
+  "flag": "@f:W;P:R@8;k:R@20,9,3,12;k:R@16,13,11,3;k:R@67,9,3,12;k:R@63,13,11,3;k:R@20,39,3,12;k:R@16,43,11,3;k:R@67,39,3,12;k:R@63,43,11,3"
+ },
+ "GGY": {
+  "cap": "St. Peter Port",
+  "flag": "@f:W;P:R@12;P:Y@5"
+ },
+ "GHA": {
+  "cap": "Accra",
+  "flag": "@h:R,Y,G;S:K@45,30,10"
+ },
+ "GIN": {
+  "cap": "Conakry",
+  "flag": "@v:R,Y,G"
+ },
+ "GMB": {
+  "cap": "Banjul",
+  "flag": "@h:R6,W1,B4,W1,G6"
+ },
+ "GNB": {
+  "cap": "Bissau",
+  "flag": "@h:Y,G;k:R@0,0,30,60;S:K@15,30,8"
+ },
+ "GNQ": {
+  "cap": "Ciudad de la Paz",
+  "flag": "@h:G,W,R;t:B"
+ },
+ "GRC": {
+  "cap": "Athens",
+  "flag": "@h:B,W,B,W,B,W,B,W,B;k:B@0,0,34,33;k:W@14,0,6,33;k:W@0,13,34,6"
+ },
+ "GRD": {
+  "cap": "St. George's",
+  "flag": "@d:Y,D;k:R@0,0,90,5;k:R@0,55,90,5;k:R@0,0,5,60;k:R@85,0,5,60;c:R@45,30,8;S:Y@45,30,4"
+ },
+ "GRL": {
+  "cap": "Nuuk",
+  "flag": "@h:W,R;c:R@35,30,12"
+ },
+ "GTM": {
+  "cap": "Guatemala City",
+  "flag": "@v:L,W,L"
+ },
+ "GUF": {
+  "cap": "Cayenne",
+  "flag": "@v:B,W,R"
+ },
+ "GUM": {
+  "cap": "Hagåtña",
+  "flag": "@f:N;c:M@45,30,10"
+ },
+ "GUY": {
+  "cap": "Georgetown",
+  "flag": "@f:G;t:Y@85;t:K@40"
+ },
+ "HKG": {
+  "cap": "Hong Kong",
+  "flag": "@f:R;c:W@45,30,12;S:R@45,30,4"
+ },
+ "HMD": {
+  "cap": "Heard Island",
+  "flag": "@f:B;k:N@0,0,40,26"
+ },
+ "HND": {
+  "cap": "Tegucigalpa",
+  "flag": "@h:B,W,B;S:B@45,30,4"
+ },
+ "HRV": {
+  "cap": "Zagreb",
+  "flag": "@h:R,W,B;k:R@36,16,18,22;k:W@40,20,5,6"
+ },
+ "HTI": {
+  "cap": "Port-au-Prince",
+  "flag": "@h:B,R"
+ },
+ "HUN": {
+  "cap": "Budapest",
+  "flag": "@h:R,W,G"
+ },
+ "IDN": {
+  "cap": "Jakarta (de facto)",
+  "flag": "@h:R,W"
+ },
+ "IMN": {
+  "cap": "Douglas",
+  "flag": "@f:R;S:Y@45,30,10"
+ },
+ "IND": {
+  "cap": "New Delhi",
+  "flag": "@h:O,W,G;c:N@45,30,6"
+ },
+ "IOA": {
+  "cap": "London (administration)",
+  "flag": "@f:B;k:N@0,0,40,26"
+ },
+ "IOT": {
+  "cap": "London (administration)",
+  "flag": "@f:B;k:N@0,0,40,26;k:W@0,48,90,4;k:W@0,54,90,4"
+ },
+ "IRL": {
+  "cap": "Dublin",
+  "flag": "@v:G,W,O"
+ },
+ "IRN": {
+  "cap": "Tehran",
+  "flag": "@h:G,W,R;c:R@45,30,5"
+ },
+ "IRQ": {
+  "cap": "Baghdad",
+  "flag": "@h:R,W,K;S:G@45,30,5"
+ },
+ "ISL": {
+  "cap": "Reykjavík",
+  "flag": "@f:B;N:W@14;N:R@7"
+ },
+ "ISR": {
+  "cap": "Jerusalem",
+  "flag": "@f:W;k:B@0,6,90,8;k:B@0,46,90,8;S:B@45,30,9"
+ },
+ "ITA": {
+  "cap": "Rome",
+  "flag": "@v:G,W,R"
+ },
+ "JAM": {
+  "cap": "Kingston",
+  "flag": "@f:G;x:Y"
+ },
+ "JEY": {
+  "cap": "St. Helier",
+  "flag": "@f:W;x:R;k:Y@36,4,18,14"
+ },
+ "JOR": {
+  "cap": "Amman",
+  "flag": "@h:K,W,G;t:R@36;S:W@12,30,5"
+ },
+ "JPN": {
+  "cap": "Tokyo",
+  "flag": "@f:W;c:R@45,30,17"
+ },
+ "KAS": {
+  "cap": "Siachen",
+  "flag": "@v:D2,W1;c:W@30,30,8"
+ },
+ "KAZ": {
+  "cap": "Astana",
+  "flag": "@f:L;c:Y@45,30,10"
+ },
+ "KEN": {
+  "cap": "Nairobi",
+  "flag": "@h:K,R,D"
+ },
+ "KGZ": {
+  "cap": "Bishkek",
+  "flag": "@f:R;c:Y@45,30,14"
+ },
+ "KHM": {
+  "cap": "Phnom Penh",
+  "flag": "@h:B,R2,B;k:W@35,22,20,16"
+ },
+ "KIR": {
+  "cap": "South Tarawa",
+  "flag": "@h:R2,L1;k:W@0,44,90,3;S:Y@45,18,8"
+ },
+ "KNA": {
+  "cap": "Basseterre",
+  "flag": "@d:G,R;S:W@35,30,4;S:W@55,30,4"
+ },
+ "KOR": {
+  "cap": "Seoul",
+  "flag": "KR"
+ },
+ "KWT": {
+  "cap": "Kuwait City",
+  "flag": "@h:D,W,R;t:K"
+ },
+ "LAO": {
+  "cap": "Vientiane",
+  "flag": "@h:R,B2,R;c:W@45,30,9"
+ },
+ "LBN": {
+  "cap": "Beirut",
+  "flag": "@h:R,W2,R;c:D@45,30,9"
+ },
+ "LBR": {
+  "cap": "Monrovia",
+  "flag": "@h:R,W,R,W,R,W,R,W,R,W,R;k:B@0,0,28,27;S:W@14,13,7"
+ },
+ "LBY": {
+  "cap": "Tripoli",
+  "flag": "@h:R,K2,D;c:W@45,30,8"
+ },
+ "LCA": {
+  "cap": "Castries",
+  "flag": "@f:L;t:W@60;t:K@52;t:Y@68"
+ },
+ "LIE": {
+  "cap": "Vaduz",
+  "flag": "@h:B,R;c:Y@22,15,5"
+ },
+ "LKA": {
+  "cap": "Colombo (executive, judicial)",
+  "flag": "@f:M;k:O@8,6,12,48;k:D@22,6,12,48"
+ },
+ "LSO": {
+  "cap": "Maseru",
+  "flag": "@h:B,W2,D"
+ },
+ "LTU": {
+  "cap": "Vilnius",
+  "flag": "@h:Y,D,R"
+ },
+ "LUX": {
+  "cap": "Luxembourg",
+  "flag": "@h:R,W,L"
+ },
+ "LVA": {
+  "cap": "Riga",
+  "flag": "@h:M2,W1,M2"
+ },
+ "MAC": {
+  "cap": "Macau",
+  "flag": "@f:D;c:W@45,28,10"
+ },
+ "MAF": {
+  "cap": "Marigot",
+  "flag": "@v:B,W,R"
+ },
+ "MAR": {
+  "cap": "Rabat",
+  "flag": "@f:R;S:D@45,30,12"
+ },
+ "MCO": {
+  "cap": "Monaco",
+  "flag": "@h:R,W"
+ },
+ "MDA": {
+  "cap": "Chișinău",
+  "flag": "@v:B,Y,R;c:D@45,30,8"
+ },
+ "MDG": {
+  "cap": "Antananarivo",
+  "flag": "@h:R,D;k:W@0,0,30,60"
+ },
+ "MDV": {
+  "cap": "Malé",
+  "flag": "@f:R;k:D@15,10,60,40;c:W@50,30,9"
+ },
+ "MEX": {
+  "cap": "Mexico City",
+  "flag": "@v:D,W,R;c:M@45,30,6"
+ },
+ "MHL": {
+  "cap": "Majuro",
+  "flag": "@f:N;t:O@85;t:W@70;S:W@22,14,6"
+ },
+ "MKD": {
+  "cap": "Skopje",
+  "flag": "@f:R;S:Y@45,30,12"
+ },
+ "MLI": {
+  "cap": "Bamako",
+  "flag": "@v:G,Y,R"
+ },
+ "MLT": {
+  "cap": "Valletta",
+  "flag": "@v:W,R"
+ },
+ "MMR": {
+  "cap": "Naypyidaw",
+  "flag": "@h:Y,G,R;S:W@45,32,14"
+ },
+ "MNE": {
+  "cap": "Podgorica",
+  "flag": "@f:Y;k:R@3,3,84,54;c:Y@45,30,8"
+ },
+ "MNG": {
+  "cap": "Ulaanbaatar",
+  "flag": "@v:R,B,R;c:Y@15,30,5"
+ },
+ "MNP": {
+  "cap": "Saipan",
+  "flag": "@f:B;c:L@45,30,12;S:W@45,30,7"
+ },
+ "MOZ": {
+  "cap": "Maputo",
+  "flag": "@h:G,K,Y;t:R"
+ },
+ "MRT": {
+  "cap": "Nouakchott",
+  "flag": "@f:D;k:R@0,0,90,6;k:R@0,54,90,6;c:Y@45,30,12"
+ },
+ "MSR": {
+  "cap": "Brades (de facto)",
+  "flag": "@f:B;k:N@0,0,40,26"
+ },
+ "MUS": {
+  "cap": "Port Louis",
+  "flag": "@h:R,B,Y,D"
+ },
+ "MWI": {
+  "cap": "Lilongwe",
+  "flag": "@h:K,R,G"
+ },
+ "MYS": {
+  "cap": "Kuala Lumpur (de jure, legislative and royal)",
+  "flag": "@h:R,W,R,W,R,W,R,W,R,W,R,W,R,W;k:N@0,0,45,32;S:Y@22,16,8"
+ },
+ "NAM": {
+  "cap": "Windhoek",
+  "flag": "@d:B,D;S:Y@14,12,7"
+ },
+ "NCL": {
+  "cap": "Nouméa",
+  "flag": "@h:B,R,D"
+ },
+ "NER": {
+  "cap": "Niamey",
+  "flag": "@h:O,W,D;c:O@45,30,7"
+ },
+ "NFK": {
+  "cap": "Kingston",
+  "flag": "@v:G2,W3,G2;S:D@45,30,8"
+ },
+ "NGA": {
+  "cap": "Abuja",
+  "flag": "@v:D,W,D"
+ },
+ "NIC": {
+  "cap": "Managua",
+  "flag": "@h:B,W,B;c:Y@45,30,6"
+ },
+ "NIU": {
+  "cap": "Alofi",
+  "flag": "@f:Y;k:N@0,0,40,26;S:Y@20,13,6"
+ },
+ "NLD": {
+  "cap": "Amsterdam (official)",
+  "flag": "@h:R,W,B"
+ },
+ "NOR": {
+  "cap": "Oslo",
+  "flag": "@f:R;N:W@14;N:B@7"
+ },
+ "NPL": {
+  "cap": "Kathmandu",
+  "flag": "@f:N;t:R@70"
+ },
+ "NRU": {
+  "cap": "Yaren",
+  "flag": "@f:B;k:Y@0,26,90,7;S:W@18,42,6"
+ },
+ "NZL": {
+  "cap": "Wellington",
+  "flag": "NZ"
+ },
+ "OMN": {
+  "cap": "Muscat",
+  "flag": "@h:W,R,D;k:R@0,0,24,60"
+ },
+ "PAK": {
+  "cap": "Islamabad",
+  "flag": "@f:D;k:W@0,0,22,60;c:W@58,30,10"
+ },
+ "PAN": {
+  "cap": "Panama City",
+  "flag": "@f:W;k:R@45,0,45,30;k:B@0,30,45,30;S:B@22,15,8;S:R@67,45,8"
+ },
+ "PCN": {
+  "cap": "Adamstown",
+  "flag": "@f:B;k:N@0,0,40,26"
+ },
+ "PER": {
+  "cap": "Lima",
+  "flag": "@v:R,W,R"
+ },
+ "PHL": {
+  "cap": "Manila",
+  "flag": "@h:B,R;t:W@45;S:Y@10,30,5"
+ },
+ "PLW": {
+  "cap": "Ngerulmud",
+  "flag": "@f:L;c:Y@38,30,14"
+ },
+ "PNG": {
+  "cap": "Port Moresby",
+  "flag": "@d:R,K;S:W@62,42,8"
+ },
+ "POL": {
+  "cap": "Warsaw",
+  "flag": "@h:W,R"
+ },
+ "PRI": {
+  "cap": "San Juan",
+  "flag": "@h:R,W,R,W,R;t:B@45"
+ },
+ "PRK": {
+  "cap": "Pyongyang",
+  "flag": "@h:B,W,R4,W,B;c:W@35,30,10"
+ },
+ "PRT": {
+  "cap": "Lisbon",
+  "flag": "@v:D2,R3;c:Y@36,30,9"
+ },
+ "PRY": {
+  "cap": "Asunción",
+  "flag": "@h:R,W,B;c:G@45,30,7"
+ },
+ "PSE": {
+  "cap": "Ramallah",
+  "flag": "@h:K,W,G;t:R@36"
+ },
+ "PYF": {
+  "cap": "Papeete",
+  "flag": "@h:R,W2,R;c:M@45,30,7"
+ },
+ "QAT": {
+  "cap": "Doha",
+  "flag": "@f:M;k:W@0,0,30,60"
+ },
+ "ROU": {
+  "cap": "Bucharest",
+  "flag": "@v:B,Y,R"
+ },
+ "RUS": {
+  "cap": "Moscow",
+  "flag": "@h:W,B,R"
+ },
+ "RWA": {
+  "cap": "Kigali",
+  "flag": "@h:L2,Y,D;S:Y@72,16,6"
+ },
+ "SAU": {
+  "cap": "Riyadh",
+  "flag": "@f:D;k:W@18,38,54,5;c:W@45,22,6"
+ },
+ "SDN": {
+  "cap": "Khartoum",
+  "flag": "@h:R,W,K;t:D"
+ },
+ "SEN": {
+  "cap": "Dakar",
+  "flag": "@v:D,Y,R;S:D@45,30,9"
+ },
+ "SGP": {
+  "cap": "Singapore",
+  "flag": "@h:R,W;c:W@22,15,8;S:W@30,12,3"
+ },
+ "SGS": {
+  "cap": "King Edward Point",
+  "flag": "@f:B;k:N@0,0,40,26"
+ },
+ "SHN": {
+  "cap": "Jamestown",
+  "flag": "@f:B;k:N@0,0,40,26"
+ },
+ "SLB": {
+  "cap": "Honiara",
+  "flag": "@d:B,D;S:W@12,10,5"
+ },
+ "SLE": {
+  "cap": "Freetown",
+  "flag": "@h:D,W,B"
+ },
+ "SLV": {
+  "cap": "San Salvador",
+  "flag": "@h:B,W,B;k:G@38,22,14,16"
+ },
+ "SMR": {
+  "cap": "San Marino",
+  "flag": "@h:W,L;c:Y@45,30,7"
+ },
+ "SOM": {
+  "cap": "Mogadishu",
+  "flag": "@f:L;S:W@45,30,14"
+ },
+ "SPM": {
+  "cap": "St. Pierre",
+  "flag": "@v:B,W,R"
+ },
+ "SRB": {
+  "cap": "Belgrade",
+  "flag": "@h:R,B,W"
+ },
+ "SSD": {
+  "cap": "Juba",
+  "flag": "@h:K,W,R,W,D;t:B;S:Y@12,30,5"
+ },
+ "STP": {
+  "cap": "Sao Tome",
+  "flag": "@h:D,Y,D;t:R;S:K@55,30,5;S:K@68,30,5"
+ },
+ "SUR": {
+  "cap": "Paramaribo",
+  "flag": "@h:D,W,R2,W,D;S:Y@45,30,9"
+ },
+ "SVK": {
+  "cap": "Bratislava",
+  "flag": "@h:W,B,R;k:R@14,16,20,30;k:W@19,21,10,20"
+ },
+ "SVN": {
+  "cap": "Ljubljana",
+  "flag": "@h:W,B,R;k:B@10,12,16,22;S:Y@18,22,5"
+ },
+ "SWE": {
+  "cap": "Stockholm",
+  "flag": "@f:B;N:Y@10"
+ },
+ "SWZ": {
+  "cap": "Lobamba (royal and legislative)",
+  "flag": "@h:B,Y,M2,Y,B"
+ },
+ "SXM": {
+  "cap": "Philipsburg",
+  "flag": "@h:R,B;t:W@30"
+ },
+ "SYC": {
+  "cap": "Victoria",
+  "flag": "@f:B;t:Y@85;t:R@68;t:W@52;t:G@38"
+ },
+ "SYR": {
+  "cap": "Damascus",
+  "flag": "@h:R,W,K;S:D@30,30,5;S:D@60,30,5"
+ },
+ "TCA": {
+  "cap": "Cockburn Town",
+  "flag": "@f:B;k:N@0,0,40,26"
+ },
+ "TCD": {
+  "cap": "N'Djamena",
+  "flag": "@v:N,Y,R"
+ },
+ "TGO": {
+  "cap": "Lomé",
+  "flag": "@h:D,Y,D,Y,D;k:R@0,0,34,34;S:W@17,17,7"
+ },
+ "THA": {
+  "cap": "Bangkok",
+  "flag": "@h:R,W,B2,W,R"
+ },
+ "TJK": {
+  "cap": "Dushanbe",
+  "flag": "@h:R,W2,D"
+ },
+ "TKM": {
+  "cap": "Ashgabat",
+  "flag": "@f:D;k:M@10,0,14,60"
+ },
+ "TLS": {
+  "cap": "Dili",
+  "flag": "@f:R;t:Y@70;t:K@40"
+ },
+ "TON": {
+  "cap": "Nukuʻalofa",
+  "flag": "@f:R;k:W@0,0,38,28;k:R@15,6,6,16;k:R@9,12,18,5"
+ },
+ "TTO": {
+  "cap": "Port of Spain",
+  "flag": "@f:R;x:K"
+ },
+ "TUN": {
+  "cap": "Tunis",
+  "flag": "@f:R;c:W@45,30,15;c:R@45,30,9"
+ },
+ "TUR": {
+  "cap": "Ankara",
+  "flag": "@f:R;c:W@36,30,13;c:R@40,30,11"
+ },
+ "TWN": {
+  "cap": "Taipei",
+  "flag": "@f:R;k:B@0,0,45,30;c:W@22,15,7"
+ },
+ "TZA": {
+  "cap": "Dodoma",
+  "flag": "@d:D,L"
+ },
+ "UGA": {
+  "cap": "Kampala",
+  "flag": "@h:K,Y,R,K,Y,R;c:W@45,30,11"
+ },
+ "UKR": {
+  "cap": "Kyiv",
+  "flag": "@h:B,Y"
+ },
+ "URY": {
+  "cap": "Montevideo",
+  "flag": "@h:W,B,W,B,W,B,W,B,W;k:W@0,0,34,33;c:Y@17,16,8"
+ },
+ "USA": {
+  "cap": "Washington, D.C.",
+  "flag": "US"
+ },
+ "UZB": {
+  "cap": "Tashkent",
+  "flag": "@h:L,W,D"
+ },
+ "VCT": {
+  "cap": "Kingstown",
+  "flag": "@v:B,Y2,D;S:K@45,30,6"
+ },
+ "VEN": {
+  "cap": "Caracas",
+  "flag": "@h:Y,B,R"
+ },
+ "VGB": {
+  "cap": "Road Town",
+  "flag": "@f:B;k:N@0,0,40,26"
+ },
+ "VIR": {
+  "cap": "Charlotte Amalie",
+  "flag": "@f:W;c:B@45,30,10;S:Y@45,30,6"
+ },
+ "VNM": {
+  "cap": "Hanoi",
+  "flag": "@f:R;S:Y@45,30,16"
+ },
+ "VUT": {
+  "cap": "Port Vila",
+  "flag": "@h:R,D;t:K"
+ },
+ "WLF": {
+  "cap": "Mata Utu",
+  "flag": "@f:R;c:W@60,30,8"
+ },
+ "WSM": {
+  "cap": "Apia",
+  "flag": "@f:R;k:B@0,0,40,30;S:W@20,15,6"
+ },
+ "YEM": {
+  "cap": "Aden (de facto)",
+  "flag": "@h:R,W,K"
+ },
+ "ZAF": {
+  "cap": "Bloemfontein (judicial)",
+  "flag": "@h:R,B;t:Y@40;t:K@30"
+ },
+ "ZMB": {
+  "cap": "Lusaka",
+  "flag": "@f:D;k:R@58,30,8,30;k:K@66,30,8,30;k:O@74,30,8,30"
+ },
+ "ZWE": {
+  "cap": "Harare",
+  "flag": "@h:D,Y,R,K,R,Y,D;t:W"
+ }
+}
