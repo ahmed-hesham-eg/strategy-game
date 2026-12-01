@@ -114,8 +114,16 @@ function kind(t){t=t.toLowerCase();
   return['#ffffff','News']}
 function isAr3(){try{var d=document.documentElement;if(typeof PREF22!=='undefined'&&PREF22&&PREF22.lang==='ar')return true;if(/^ar/i.test(d.lang||''))return true;if(d.classList.contains('ar'))return true;if((d.dir||'').toLowerCase()==='rtl')return true}catch(e){}return false}
 var ARN3={};
-function arl3(k,iso,nm){if(!isAr3())return k+': '+nm;var K={War:'حرب',Sanction:'عقوبات',Disaster:'كارثة',Diplomacy:'دبلوماسية',Trade:'تجارة',Unrest:'اضطرابات',News:'أخبار'},n=nm;
-  try{if(ARN3[iso])n=ARN3[iso];else{var a2=(typeof AR22!=='undefined')&&AR22.I3&&AR22.I3[iso];if(a2){var v=new Intl.DisplayNames(['ar'],{type:'region'}).of(a2);if(v){n=v;ARN3[iso]=v}}}}catch(e){if(!arl3.w){arl3.w={}}if(!arl3.w[iso]){arl3.w[iso]=1;try{console.warn('map3 arl3: Arabic name lookup failed for '+nm+' ('+iso+'): '+e)}catch(x){}}window.ERR3=''+e}
+/* countries with no ISO2 code in AR22.I3 (Somaliland, N. Cyprus, Siachen Glacier) and subdivision codes that make
+   Intl.DisplayNames throw (TWN='CN-TW') get their Arabic name from the same name table lane 4 uses (ALIAS51/nameAr). */
+var AL51={'w. sahara':'الصحراء الغربية','s. sudan':'جنوب السودان','palestine':'فلسطين','taiwan':'تايوان','somaliland':'أرض الصومال','kosovo':'كوسوفو','french guiana':'غويانا الفرنسية','n. cyprus':'شمال قبرص','siachen glacier':'نهر سياتشين الجليدي'};
+function arn3(iso,nm){
+  if(ARN3[iso]!==undefined)return ARN3[iso];var r='';
+  try{var a2=(typeof AR22!=='undefined')&&AR22.I3&&AR22.I3[iso];if(a2){var v=new Intl.DisplayNames(['ar'],{type:'region'}).of(a2);if(v&&v!==a2&&/[\u0600-\u06ff]/.test(v))r=v}}catch(e){if(!arl3.w){arl3.w={}}if(!arl3.w[iso]){arl3.w[iso]=1;try{console.warn('map3 arl3: Arabic name lookup failed for '+nm+' ('+iso+'): '+e)}catch(x){}}window.ERR3=''+e}
+  if(!r)r=AL51[String(nm==null?'':nm).toLowerCase()]||'';
+  if(!r&&typeof AR4tu==='function'){try{var t3=AR4tu(nm);if(t3&&t3!==nm&&/[\u0600-\u06ff]/.test(t3))r=t3}catch(e2){}}
+  ARN3[iso]=r;return r}
+function arl3(k,iso,nm){if(!isAr3())return k+': '+nm;var K={War:'حرب',Sanction:'عقوبات',Disaster:'كارثة',Diplomacy:'دبلوماسية',Trade:'تجارة',Unrest:'اضطرابات',News:'أخبار'},n=arn3(iso,nm);
   return (K[k]||k)+': '+(n||nm)}
 function avoid3(lx,ly,lw,c){try{var cr=c.getBoundingClientRect(),ids=['flagbtn','avatarw','nav'];for(var q=0;q<ids.length;q++){var el=document.getElementById(ids[q]);if(!el)continue;var r=el.getBoundingClientRect();if(!r.width)continue;var L=r.left-cr.left-4,R=r.right-cr.left+4,T=r.top-cr.top-4,B=r.bottom-cr.top+4;if(lx+lw/2>L&&lx-lw/2<R&&ly+4>T&&ly-12<B){ly=(q===2)?T-2:B+14}}if(ly>H-8)ly=H-8;}catch(e){}return ly}
 var NR3=null,NR3t=0;
