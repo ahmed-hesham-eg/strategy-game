@@ -4,8 +4,8 @@
 (function(){try{
   var p=JSON.parse(localStorage.getItem('ws_pref')||'{}');
   /* fix73: first visit with no saved language on an Arabic browser starts in Arabic. A saved pref (ar or en) always wins. Written through the normal ws_pref key so every later reader (PREF22, lang22, settings) sees a plain 'ar'. */
-  if(p.lang===undefined){var nl=(navigator.languages&&navigator.languages[0])||navigator.language||'';
-    if(/^ar([-_]|$)/i.test(nl)){p.lang='ar';try{localStorage.setItem('ws_pref',JSON.stringify(p))}catch(e){}}}
+  /* FIX53be: Arabic-first. No saved language means Arabic whatever the browser locale is (a saved ar or en still wins, so a visitor who picks English keeps it). */
+  if(p.lang===undefined||p.lang===null||p.lang===''){p.lang='ar';try{localStorage.setItem('ws_pref',JSON.stringify(p))}catch(e){}}
   if(p.lang==='ar'){var d=document.documentElement;d.classList.add('ar','arfont');d.lang='ar';
     var s=document.createElement('style');s.id='arfont60';
     s.textContent='html.ar,html.ar *{font-family:Noto Naskh Arabic,Amiri,Scheherazade New,Geeza Pro,Traditional Arabic,Tahoma,serif!important}';
