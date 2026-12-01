@@ -1,6 +1,6 @@
-const VERSION="20261201024001";
+const VERSION="20261201024432";
 const CACHE="ws-"+VERSION;
-const FILES=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","prem/prem_data.js","prem/prem60.js","prem/prem60.css","prem/kit60.js","prem/kit60.css","prem/end60.js","map3/map3.js","map3/dossier3.js","map3/fix3.js"];
+const FILES=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","prem/prem_data.js","prem/prem60.js","prem/prem60.css","prem/kit60.js","prem/kit60.css","prem/end60.js","map3/map3.js","map3/dossier3.js","map3/fix3.js","prem/early60.css","prem/early60.js"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:"reload"})))))});
 self.addEventListener("message",e=>{if(e.data&&e.data.type==="SKIP_WAITING")self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k.startsWith("ws-")).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
