@@ -2810,18 +2810,18 @@ const E=[
 /* ---------------- ECONOMY ---------------- */
 {id:'e2_small_firms',cat:'economy',title:'Small firms ask for help',text:'Shop owners say rent and fuel are eating their margin. They want a grant or a tax break.',when:{coinsDays:{gt:35}},weight:2,cooldown:60,opts:[{t:'Give a grant',fx:{coins:-0.04,appr:+3},log:'You paid a grant to small firms.'},{t:'Cut their tax',fx:{taxr:-1,appr:+2},log:'Small firms pay less tax now.'}]},
 {id:'e2_port_crowded',cat:'economy',title:'The port is too crowded',text:'Ships wait days to unload. Trade is losing money every week.',when:{coinsDays:{gt:50}},weight:2,cooldown:70,next:{id:'e2_port_strike',days:18},opts:[{t:'Pay for extra shifts',fx:{coins:-0.05,appr:+1},log:'Port workers took extra shifts.'},{t:'Leave it to the market',fx:{appr:-2},log:'The port stayed crowded.'}]},
-{id:'e2_port_strike',cat:'economy',title:'Dockers strike',text:'The port strike has stopped most trade. Warehouses are full and ships turn away.',when:{},weight:3,cooldown:90,opts:[{t:'Meet their pay demand',fx:{coins:-0.07,appr:+3},log:'The strike ended with a pay deal.'},{t:'Send in police',fx:{appr:-5},log:'Police broke the strike. People are angry.'}]},
+{id:'e2_port_strike',chainOnly:1,cat:'economy',title:'Dockers strike',text:'The port strike has stopped most trade. Warehouses are full and ships turn away.',when:{},weight:3,cooldown:90,opts:[{t:'Meet their pay demand',fx:{coins:-0.07,appr:+3},log:'The strike ended with a pay deal.'},{t:'Send in police',fx:{appr:-5},log:'Police broke the strike. People are angry.'}]},
 {id:'e2_bakery_queue',cat:'economy',title:'Bread queues',text:'Flour is short in the cities. People queue before sunrise.',when:{short:'food'},weight:3,cooldown:45,opts:[{t:'Import grain now',fx:{coins:-0.06,appr:+3},log:'You bought grain abroad.'},{t:'Ration the bread',fx:{appr:-3},log:'Bread is rationed.'}]},
 {id:'e2_bank_run',cat:'economy',title:'A bank nearly failed',text:'A mid-sized bank ran out of cash and people queued to withdraw their savings.',when:{coinsDays:{gt:60},appr:{lt:55}},weight:2,cooldown:100,opts:[{t:'Guarantee the deposits',fx:{coins:-0.06,appr:+2},log:'You guaranteed savings. Calm returned.'},{t:'Let it fail',fx:{appr:-4},log:'The bank closed. Savers lost money.'}]},
 {id:'e2_rich_dodge',cat:'economy',title:'The rich dodge tax',text:'Reports show large firms moving profit abroad to pay less.',when:{taxr:{gt:24}},weight:2,cooldown:80,opts:[{t:'Close the loopholes',fx:{coins:+0.04,appr:+1},log:'New rules closed the loopholes.'},{t:'Leave them alone',fx:{appr:-3},log:'Big firms keep their tax breaks.'}]},
 {id:'e2_tourism_boom',cat:'economy',title:'A good tourist season',text:'Hotels are full and guides are booked for weeks.',when:{appr:{gt:62}},weight:2,cooldown:90,opts:[{t:'Invest in the coast',fx:{coins:-0.03,appr:+2},log:'You invested in tourism.'},{t:'Take the tax',fx:{coins:+0.05,appr:-1},log:'The treasury took the tourist tax.'}]},
 {id:'e2_builders_short',cat:'economy',title:'No cement to build with',text:'Sites have stopped. Builders wait for concrete that never comes.',when:{short:'concrete'},weight:3,cooldown:40,opts:[{t:'Buy concrete abroad',fx:{coins:-0.05,appr:+1},log:'You bought concrete from abroad.'},{t:'Slow the sites',fx:{appr:-2},log:'Building sites slowed down.'}]},
 {id:'e2_wage_demand',cat:'economy',title:'Unions demand higher wages',text:'Factory workers say prices rose but pay did not.',when:{appr:{lt:60}},weight:2,cooldown:55,next:{id:'e2_wage_strike',days:14},opts:[{t:'Raise the minimum wage',fx:{coins:-0.05,appr:+4},log:'The minimum wage went up.'},{t:'Refuse',fx:{appr:-3},log:'You refused the wage demand.'}]},
-{id:'e2_wage_strike',cat:'economy',title:'Factories stop',text:'The wage talks failed. Three big factories have stopped work.',when:{},weight:3,cooldown:90,opts:[{t:'Settle now',fx:{coins:-0.06,appr:+3},log:'A last-minute deal restarted the factories.'},{t:'Hold firm',fx:{appr:-4},log:'The factories stayed shut for weeks.'}]},
+{id:'e2_wage_strike',chainOnly:1,cat:'economy',title:'Factories stop',text:'The wage talks failed. Three big factories have stopped work.',when:{},weight:3,cooldown:90,opts:[{t:'Settle now',fx:{coins:-0.06,appr:+3},log:'A last-minute deal restarted the factories.'},{t:'Hold firm',fx:{appr:-4},log:'The factories stayed shut for weeks.'}]},
 {id:'e2_smuggling',cat:'economy',title:'Smuggling on the border',text:'Cheap goods come in without tax and local shops cannot compete.',when:{taxr:{gt:22}},weight:2,cooldown:75,opts:[{t:'Fund border patrols',fx:{coins:-0.03,appr:+2},log:'Border patrols were funded.'},{t:'Ignore it',fx:{appr:-2},log:'Smuggling continues.'}]},
 {id:'e2_good_books',cat:'economy',title:'The books balance',text:'For the first time in months the budget has room to breathe.',when:{coinsDays:{gt:120}},weight:2,cooldown:120,opts:[{t:'Save the surplus',fx:{coins:+0.03,appr:+1},log:'You saved the surplus.'},{t:'Spend it on services',fx:{appr:+4},log:'The surplus went into services.'}]},
 /* ---------------- ENERGY ---------------- */
-{id:'e2_blackout',cat:'energy',title:'Blackout in the capital',text:'The grid failed for four hours. Traffic stopped and hospitals ran on generators.',when:{elec:'deficit'},weight:3,cooldown:40,opts:[{t:'Pay for emergency power',fx:{coins:-0.05,appr:+2},log:'Emergency power kept the lights on.'},{t:'Ask people to save power',fx:{appr:-3},log:'You asked people to use less power.'}]},
+{id:'e2_blackout',chainOnly:1,cat:'energy',title:'Blackout in the capital',text:'The grid failed for four hours. Traffic stopped and hospitals ran on generators.',when:{elec:'deficit'},weight:3,cooldown:40,opts:[{t:'Pay for emergency power',fx:{coins:-0.05,appr:+2},log:'Emergency power kept the lights on.'},{t:'Ask people to save power',fx:{appr:-3},log:'You asked people to use less power.'}]},
 {id:'e2_grid_tight',cat:'energy',title:'The grid is at its limit',text:'Power use is close to supply. One accident or a hot summer could cause blackouts.',when:{elec:'tight'},weight:3,cooldown:35,next:{id:'e2_blackout',days:12},opts:[{t:'Build more power now',fx:{coins:-0.06,appr:+1},log:'You ordered more power plants.'},{t:'Wait and watch',fx:{appr:-1},log:'The grid stayed tight.'}]},
 {id:'e2_fuel_price',cat:'energy',title:'Fuel prices jump',text:'A supplier cut deliveries and diesel doubled in a week.',when:{},weight:2,cooldown:60,opts:[{t:'Subsidise fuel',fx:{coins:-0.06,appr:+3},log:'You subsidised fuel.'},{t:'Let the price rise',fx:{appr:-4},log:'Fuel prices rose without help.'}]},
 {id:'e2_hydro_low',cat:'energy',title:'The dam is low',text:'Little rain this year. The reservoir is far below its usual level.',when:{elec:'tight'},weight:2,cooldown:80,opts:[{t:'Cut water for farms',fx:{appr:-3},log:'Farms lost water to the dam.'},{t:'Buy power from a neighbour',fx:{coins:-0.04,appr:+1},log:'You bought power from a neighbour.'}]},
@@ -2850,7 +2850,7 @@ const E=[
 {id:'e2_border_incident',cat:'diplomacy',title:'A border incident',text:'A neighbour says your patrol crossed the line. They want an apology.',when:{war:'near'},weight:3,cooldown:45,opts:[{t:'Apologise',fx:{appr:-2,coins:0},log:'You apologised for the border incident.'},{t:'Deny it',fx:{appr:+2},log:'You denied the border incident.'}]},
 {id:'e2_trade_offer',cat:'diplomacy',title:'A trade offer',text:'A distant country offers a trade deal with low tariffs.',when:{},weight:2,cooldown:60,opts:[{t:'Sign the deal',fx:{coins:+0.04,appr:+1},log:'A trade deal was signed.'},{t:'Protect local industry',fx:{appr:+2,coins:-0.01},log:'You protected local industry.'}]},
 {id:'e2_embassy_attack',cat:'diplomacy',title:'An embassy was attacked',text:'A crowd broke the windows of a foreign embassy in the capital.',when:{appr:{lt:50}},weight:2,cooldown:70,next:{id:'e2_embassy_row',days:10},opts:[{t:'Pay for the damage',fx:{coins:-0.03,appr:+1},log:'You paid for the embassy damage.'},{t:'Say it was not your fault',fx:{appr:-2},log:'The embassy case stayed open.'}]},
-{id:'e2_embassy_row',cat:'diplomacy',title:'The embassy closes',text:'The wounded embassy has closed and its staff have gone home.',when:{},weight:2,cooldown:90,opts:[{t:'Send an envoy to talk',fx:{coins:-0.02,appr:+2},log:'An envoy was sent to reopen the embassy.'},{t:'Let it stay closed',fx:{appr:-2},log:'The embassy stayed closed.'}]},
+{id:'e2_embassy_row',chainOnly:1,cat:'diplomacy',title:'The embassy closes',text:'The wounded embassy has closed and its staff have gone home.',when:{},weight:2,cooldown:90,opts:[{t:'Send an envoy to talk',fx:{coins:-0.02,appr:+2},log:'An envoy was sent to reopen the embassy.'},{t:'Let it stay closed',fx:{appr:-2},log:'The embassy stayed closed.'}]},
 {id:'e2_aid_offer',cat:'diplomacy',title:'Aid with strings',text:'A rich country offers aid, but asks for a military base in return.',when:{coinsDays:{lt:30}},weight:2,cooldown:80,opts:[{t:'Take the aid',fx:{coins:+0.08,appr:-3},log:'You took the aid and the base.'},{t:'Refuse politely',fx:{appr:+2},log:'You refused the base.'}]},
 {id:'e2_summit',cat:'diplomacy',title:'A regional summit',text:'Neighbours meet next month and your seat is empty.',when:{},weight:2,cooldown:90,opts:[{t:'Go and speak',fx:{coins:-0.03,appr:+2},log:'You spoke at the summit.'},{t:'Stay home',fx:{appr:-2},log:'You skipped the summit.'}]},
 {id:'e2_spy_caught',cat:'diplomacy',title:'A spy was caught',text:'Security found a foreign agent with plans of your ports.',when:{},weight:2,cooldown:65,opts:[{t:'Show him to the press',fx:{appr:+3},log:'The spy was shown to the press.'},{t:'Trade him quietly',fx:{coins:+0.02,appr:-1},log:'The spy was traded quietly.'}]},
@@ -2861,7 +2861,7 @@ const E=[
 {id:'e2_ally_asks',cat:'diplomacy',title:'An ally asks for help',text:'An ally is in a small war and asks for supplies, not soldiers.',when:{},weight:2,cooldown:75,opts:[{t:'Send supplies',fx:{coins:-0.04,appr:+2},log:'Supplies went to your ally.'},{t:'Say no',fx:{appr:-2},log:'You refused your ally.'}]},
 /* ---------------- POLITICS ---------------- */
 {id:'e2_opposition',cat:'politics',title:'The opposition grows',text:'Opposition parties now fill the streets as well as the parliament.',when:{appr:{lt:45}},weight:3,cooldown:45,next:{id:'e2_no_confidence',days:20},opts:[{t:'Meet their leaders',fx:{appr:+3,coins:-0.02},log:'You met the opposition leaders.'},{t:'Ignore them',fx:{appr:-3},log:'The opposition was ignored.'}]},
-{id:'e2_no_confidence',cat:'politics',title:'A vote of no confidence',text:'The parliament will vote on your government next week.',when:{},weight:3,cooldown:90,opts:[{t:'Buy the votes',fx:{coins:-0.06,appr:-2},log:'The vote was won with money.'},{t:'Face the vote',fx:{appr:+2},log:'You faced the vote and survived.'}]},
+{id:'e2_no_confidence',chainOnly:1,cat:'politics',title:'A vote of no confidence',text:'The parliament will vote on your government next week.',when:{},weight:3,cooldown:90,opts:[{t:'Buy the votes',fx:{coins:-0.06,appr:-2},log:'The vote was won with money.'},{t:'Face the vote',fx:{appr:+2},log:'You faced the vote and survived.'}]},
 {id:'e2_corruption',cat:'politics',title:'A minister is accused',text:'A newspaper says a minister took money from a road contract.',when:{},weight:2,cooldown:60,opts:[{t:'Sack the minister',fx:{appr:+2},log:'The minister was sacked.'},{t:'Protect him',fx:{appr:-4},log:'The minister kept his post.'}]},
 {id:'e2_reform',cat:'politics',title:'A reform package',text:'Your advisors have a plan to make the state work faster.',when:{appr:{gt:55}},weight:2,cooldown:80,opts:[{t:'Push the reform',fx:{coins:-0.04,appr:+3},log:'The reform package passed.'},{t:'Wait a year',fx:{appr:-1},log:'The reform waits.'}]},
 {id:'e2_protest',cat:'politics',title:'Protest in the square',text:'Thousands are in the main square with the same demand: jobs.',when:{appr:{lt:50}},weight:3,cooldown:40,opts:[{t:'Announce a jobs plan',fx:{coins:-0.05,appr:+4},log:'A jobs plan was announced.'},{t:'Clear the square',fx:{appr:-5},log:'Police cleared the square.'}]},
@@ -2874,7 +2874,7 @@ const E=[
 {id:'e2_constitution',cat:'politics',title:'A constitutional change',text:'Your advisors want a longer term written into the constitution.',when:{appr:{gt:60}},weight:1,cooldown:120,opts:[{t:'Push the change',fx:{appr:-2},log:'The constitution was changed.'},{t:'Leave it alone',fx:{appr:+1},log:'The constitution was left alone.'}]},
 /* ---------------- DISASTER ---------------- */
 {id:'e2_flood',cat:'disaster',title:'Flood in the delta',text:'Heavy rain broke the banks and villages are under water.',when:{},weight:3,cooldown:50,next:{id:'e2_flood_after',days:16},opts:[{t:'Send the army to help',fx:{coins:-0.06,appr:+4},log:'The army helped in the flood.'},{t:'Leave it to the provinces',fx:{appr:-4},log:'The provinces handled the flood alone.'}]},
-{id:'e2_flood_after',cat:'disaster',title:'After the flood',text:'The water is gone but the fields are ruined and the roads are broken.',when:{},weight:2,cooldown:90,opts:[{t:'Rebuild the roads',fx:{coins:-0.06,appr:+3},log:'Roads were rebuilt after the flood.'},{t:'Wait for next year',fx:{appr:-3},log:'The flood damage was left.'}]},
+{id:'e2_flood_after',chainOnly:1,cat:'disaster',title:'After the flood',text:'The water is gone but the fields are ruined and the roads are broken.',when:{},weight:2,cooldown:90,opts:[{t:'Rebuild the roads',fx:{coins:-0.06,appr:+3},log:'Roads were rebuilt after the flood.'},{t:'Wait for next year',fx:{appr:-3},log:'The flood damage was left.'}]},
 {id:'e2_earthquake',cat:'disaster',title:'An earthquake',text:'A strong quake hit the south. Buildings fell in two towns.',when:{},weight:2,cooldown:100,opts:[{t:'Open the treasury',fx:{coins:-0.08,appr:+4},log:'The treasury paid for quake relief.'},{t:'Send what you can',fx:{coins:-0.02,appr:-2},log:'Only a little help reached the south.'}]},
 {id:'e2_drought',cat:'disaster',title:'Drought',text:'No rain for months. Farmers say the harvest will be half.',when:{short:'food'},weight:3,cooldown:60,opts:[{t:'Dig new wells',fx:{coins:-0.05,appr:+2},log:'New wells were dug.'},{t:'Import food early',fx:{coins:-0.06,appr:+2},log:'Food was imported early.'}]},
 {id:'e2_fire',cat:'disaster',title:'Fire in the old city',text:'A fire took a whole street of old wooden houses.',when:{},weight:2,cooldown:70,opts:[{t:'Rebuild the street',fx:{coins:-0.04,appr:+2},log:'The old street was rebuilt.'},{t:'Leave the site empty',fx:{appr:-2},log:'The burnt street stayed empty.'}]},
@@ -2913,15 +2913,15 @@ const E=[
 {id:'e2_poll',cat:'media',title:'A new poll',text:'A poll says most people think the country is going the wrong way.',when:{appr:{lt:45}},weight:2,cooldown:60,opts:[{t:'Change course',fx:{appr:+3,coins:-0.02},log:'You changed course after the poll.'},{t:'Say the poll is wrong',fx:{appr:-3},log:'You dismissed the poll.'}]},
 /* ---------------- CRISIS ---------------- */
 {id:'e2_debt',cat:'crisis',title:'The debt is due',text:'A large loan is due this month and the treasury is thin.',when:{coinsDays:{lt:20}},weight:3,cooldown:50,next:{id:'e2_debt_default',days:25},opts:[{t:'Borrow again',fx:{coins:+0.06,appr:-2},log:'You borrowed to pay the loan.'},{t:'Ask for more time',fx:{appr:-1},log:'You asked for more time on the debt.'}]},
-{id:'e2_debt_default',cat:'crisis',title:'The payment was missed',text:'The missed payment is in every paper and lenders want their money.',when:{},weight:3,cooldown:90,opts:[{t:'Sell state assets',fx:{coins:+0.09,appr:-4},log:'State assets were sold.'},{t:'Refuse to pay',fx:{appr:+1,coins:-0.02},log:'You refused to pay the lenders.'}]},
+{id:'e2_debt_default',chainOnly:1,cat:'crisis',title:'The payment was missed',text:'The missed payment is in every paper and lenders want their money.',when:{},weight:3,cooldown:90,opts:[{t:'Sell state assets',fx:{coins:+0.09,appr:-4},log:'State assets were sold.'},{t:'Refuse to pay',fx:{appr:+1,coins:-0.02},log:'You refused to pay the lenders.'}]},
 {id:'e2_generals',cat:'crisis',title:'The generals are talking',text:'Senior officers are meeting without telling the government.',when:{appr:{lt:40}},weight:3,cooldown:70,next:{id:'e2_coup_talk',days:20},opts:[{t:'Meet the generals',fx:{appr:-1,coins:-0.02},log:'You met the generals.'},{t:'Replace them',fx:{appr:+1},log:'You replaced the generals.'}]},
-{id:'e2_coup_talk',cat:'crisis',title:'A coup is rumoured',text:'Troops moved near the capital in the night and nobody will say why.',when:{},weight:3,cooldown:100,opts:[{t:'Address the nation',fx:{appr:+3},log:'You addressed the nation.'},{t:'Arrest the leaders',fx:{appr:-3},log:'The coup leaders were arrested.'}]},
+{id:'e2_coup_talk',chainOnly:1,cat:'crisis',title:'A coup is rumoured',text:'Troops moved near the capital in the night and nobody will say why.',when:{},weight:3,cooldown:100,opts:[{t:'Address the nation',fx:{appr:+3},log:'You addressed the nation.'},{t:'Arrest the leaders',fx:{appr:-3},log:'The coup leaders were arrested.'}]},
 {id:'e2_food_riot',cat:'crisis',title:'Bread riots',text:'People broke into bakeries when the bread ran out.',when:{short:'food'},weight:3,cooldown:45,opts:[{t:'Open emergency bakeries',fx:{coins:-0.05,appr:+3},log:'Emergency bakeries opened.'},{t:'Send police',fx:{appr:-5},log:'Police faced the bread riots.'}]},
 {id:'e2_currency',cat:'crisis',title:'The currency is sliding',text:'Prices in the market change every morning and people buy gold.',when:{coinsDays:{lt:15}},weight:3,cooldown:60,opts:[{t:'Raise interest rates',fx:{appr:-2,coins:+0.03},log:'Interest rates went up.'},{t:'Spend reserves',fx:{coins:-0.05,appr:+1},log:'The reserves held the currency.'}]},
 {id:'e2_ultimatum',cat:'crisis',title:'An ultimatum',text:'A neighbour gives you a week to hand over a disputed valley.',when:{war:'near'},weight:3,cooldown:80,opts:[{t:'Refuse and mobilise',fx:{appr:+3,coins:-0.05},log:'You refused the ultimatum.'},{t:'Negotiate',fx:{appr:-3},log:'You chose to negotiate.'}]},
 {id:'e2_strike_general',cat:'crisis',title:'A general strike',text:'Transport, ports and banks have all stopped for one day.',when:{appr:{lt:45}},weight:3,cooldown:65,opts:[{t:'Meet the unions',fx:{coins:-0.04,appr:+3},log:'You met the unions.'},{t:'Order them back to work',fx:{appr:-4},log:'The strike was ordered to end.'}]},
 {id:'e2_outbreak',cat:'crisis',title:'A new outbreak',text:'A fever is spreading in the crowded districts of the capital.',when:{},weight:3,cooldown:75,next:{id:'e2_outbreak_after',days:20},opts:[{t:'Close the schools',fx:{appr:-2,coins:-0.03},log:'Schools closed for the outbreak.'},{t:'Keep everything open',fx:{appr:-3},log:'Everything stayed open.'}]},
-{id:'e2_outbreak_after',cat:'crisis',title:'The outbreak slows',text:'New cases are falling but the hospitals are exhausted.',when:{},weight:2,cooldown:90,opts:[{t:'Pay the hospital staff',fx:{coins:-0.05,appr:+3},log:'Hospital staff got a bonus.'},{t:'Thank them and move on',fx:{appr:-2},log:'Hospital staff got only thanks.'}]},
+{id:'e2_outbreak_after',chainOnly:1,cat:'crisis',title:'The outbreak slows',text:'New cases are falling but the hospitals are exhausted.',when:{},weight:2,cooldown:90,opts:[{t:'Pay the hospital staff',fx:{coins:-0.05,appr:+3},log:'Hospital staff got a bonus.'},{t:'Thank them and move on',fx:{appr:-2},log:'Hospital staff got only thanks.'}]},
 {id:'e2_siege',cat:'crisis',title:'A city is cut off',text:'Flood water cut the road to a city of a million people.',when:{},weight:3,cooldown:85,opts:[{t:'Air-drop supplies',fx:{coins:-0.07,appr:+4},log:'Supplies were air-dropped.'},{t:'Wait for the water to fall',fx:{appr:-4},log:'The city waited for the water.'}]},
 {id:'e2_rumour_war',cat:'crisis',title:'War rumours',text:'Markets and people both believe a war starts next month.',when:{war:'near'},weight:2,cooldown:70,opts:[{t:'Speak to the nation',fx:{appr:+2},log:'You spoke to calm the country.'},{t:'Say nothing',fx:{appr:-2},log:'The rumours grew.'}]}
 ];
@@ -3076,7 +3076,7 @@ function openScene9(){const it=S.scene9;if(!it){openChron9();return}const c=card
  h+='</div>';fmodal(mdl(h,'min(640px,calc(100% - 16px))'))}
 function pick9(i){const it=S.scene9;if(!it)return;const c=card10(it);const o=c&&c.ev.opts[i];if(!o)return;
  if(o.cost&&o.cost.coins&&S.coins<amt10(o.cost.coins)){toast('Not enough money');return}
- if(o.cost&&o.cost.coins)S.coins-=amt10(o.cost.coins);window._relWhy='Your decision: '+c.title;try{fx10(o,it)}finally{window._relWhy=''}if(o.log)chron9(tok10(o.log,it.tk));
+ if(o.cost&&o.cost.coins)S.coins-=amt10(o.cost.coins);window._relWhy='Your decision: '+c.title;try{fx10(o,it)}finally{window._relWhy=''}if(c.ev&&c.ev.next){(S.chain10||(S.chain10=[])).push({id:c.ev.next.id,due:S.day+c.ev.next.days,tok:it.tk})}if(o.log)chron9(tok10(o.log,it.tk));
  const ib=(S.inbox10||[]).find(m=>m.ev===it.id);if(ib){ib.read=1;ib.body='<p class="pt">You chose: <b>'+tok10(o.t,it.tk)+'</b>.</p><p class="pt" style="font-size:12px">'+pv10(o,it.tk)+'</p>';ib.ev=null}
  wnews(tok10(o.log||c.title,it.tk));S.scene9=null;closeModal();S.agenda9=null;agenda9();badge10();if(o.go&&S.res)setTimeout(()=>openTrade(it.tk.res||(ident9()||{}).need),60);updHUD()}
 /* ---- weekly director + treasurer report ---- */
@@ -3599,7 +3599,7 @@ async function saveNow22(){try{await svSave(true);toast('Game saved.')}catch(e){
 async function loadNow22(){try{const d=await svLoad();if(!d){toast('No saved game found.');return}SV.pending=d;closeModal();svContinue()}catch(e){toast('Could not load the save.')}}
 function openSet22(){const o=(k,v,t)=>'<div class="btn '+((PREF22[k]||(k==='snd'?'off':''))===v?'green':'teal')+'" onclick="pref22(\''+k+'\',\''+v+'\');openSet22()">'+t+'</div>';
  infoModal('Settings','<div style="display:flex;flex-direction:column;gap:10px"><b>Sound</b><div style="display:flex;gap:8px">'+o('snd','on','On')+o('snd','off','Off')+'</div><b>Language</b><div style="display:flex;gap:8px"><div class="btn green">English</div></div><p class="pt">More languages are not available yet.</p><b>Text size</b><div style="display:flex;gap:8px">'+o('size','','Normal')+o('size','l','Large')+o('size','xl','Extra large')+'</div><b>Color-blind mode</b><div style="display:flex;gap:8px">'+(PREF22.cb?'<div class="btn green" onclick="pref22(\'cb\',0);openSet22()">On</div>':'<div class="btn teal" onclick="pref22(\'cb\',1);openSet22()">Off</div>')+'</div></div>','man')}
-openMenu=function(){infoModal('Menu','<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="btn green" onclick="saveNow22()">Save game</div><div class="btn green" onclick="loadNow22()">Load game</div><div class="btn green" onclick="openSet22()">Settings</div><div class="btn green" onclick="openQuests()">Quests</div><div class="btn green" onclick="popRules()">Population rules</div><div class="btn green" onclick="openRes(0)">Resources</div><div class="btn teal" onclick="newGame()">New Game</div></div>','man')};
+openMenu=function(){infoModal('Menu','<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="btn green" onclick="saveNow22()">Save game</div><div class="btn green" onclick="loadNow22()">Load game</div><div class="btn green" onclick="openSet22()">Settings</div><div class="btn green" onclick="openQuests()">Quests</div><div class="btn green" onclick="popRules()">Population rules</div><div class="btn green" onclick="openRes(0)">Resources</div><div class="btn gold" onclick="reportBug50()">Report a problem</div><div class="btn teal" onclick="newGame()">New Game</div></div>','man')};
 /* item 7 (light): node dialog says what it needs and what it unlocks */
 (function(){const _n=nodeClick;nodeClick=function(r,c){_n(r,c);try{const t=RTREE[RB],p=document.querySelector('.mdl .mbody .pt');if(!p)return;const prev=c>0?t.rows[r][c-1]:'nothing, it is a starting card',next=c<4?t.rows[r][c+1]:'nothing, it is the last card in the row';p.insertAdjacentHTML('beforeend','<br><b>Needs:</b> '+prev+'.<br><b>Unlocks:</b> '+next+'.')}catch(e){}}})();
 /* item 9: Government as illustrated cards */
@@ -6186,7 +6186,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261202000030';
+window.BUILD50='20261202003800';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -10059,5 +10059,105 @@ if(location.hash==='#pf12'){window.addEventListener('load',()=>{setTimeout(()=>{
   S.scene9=null;CFG10.expireDays=ed;
  }catch(e){err.push('EX '+(e&&e.message))}
  done(err)})()},4200)})}
+<script>/* chain9: event-level next schedules follow-ups; chainOnly events never fire alone */
+if(location.hash==='#chain9')setTimeout(()=>{const out={err:[]};window.onerror=(m,s,l)=>out.err.push(m+'@'+l);
+ try{S.name='T';S.pick=false;beginGame('EGY');closeModal();const m0=infoModal;infoModal=function(){};
+  try{if(window.P3&&P3.st&&P3.st().story)P3.st().story.nextDay=1e9}catch(e){}
+  /* 1. chainOnly events never drawn by pickEvent10 */
+  const bad=[];for(let i=0;i<400;i++){S.d24next=0;S.scene9=null;const it=pickEvent10();if(!it)break;const ev=EVENTS.find(e=>e.id===it.id);if(ev&&ev.chainOnly)bad.push(it.id);S.last10[it.id]=S.day}
+  if(bad.length)out.err.push('chainOnly drawn: '+bad.slice(0,3).join(','));
+  /* 2. event-level next schedules the follow-up */
+  S.chain10=[];S.scene9={id:'e2_flood',tk:{me:MY},d0:S.day};pick9(0);
+  const q=(S.chain10||[]).find(x=>x.id==='e2_flood_after');
+  if(!q)out.err.push('flood did not schedule flood_after');else if(q.due-q.tok!==0&&q.due-S.day!==16)out.err.push('wrong due '+(q.due-S.day));
+  /* 3. the follow-up fires through the chain queue */
+  if(q){S.day=q.due;S.scene9=null;const it2=pickEvent10();if(!it2||it2.id!=='e2_flood_after')out.err.push('chain did not fire flood_after, got '+(it2&&it2.id))}
+  /* 4. port chain works too */
+  S.chain10=[];S.coins=999999;S.scene9={id:'e2_port_crowded',tk:{me:MY},d0:S.day};pick9(0);
+  if(!(S.chain10||[]).find(x=>x.id==='e2_port_strike'))out.err.push('port_crowded did not schedule port_strike');
+  infoModal=m0;closeModal()}catch(e){out.err.push('EXC '+e.message)}
+ const p=document.createElement('pre');p.textContent='AUDIT '+JSON.stringify(out);document.body.appendChild(p)},600);
+</script>
+
+<script>
+/* batch5: Report a problem (FAST PATH) - copyable plain-text report: build, country, in-game date, screen, last 20 player actions, save size */
+(function(){
+window.__ACT50=[];
+function screen50(){try{if(window.UI70&&window.UI70.screen)return window.UI70.screen()}catch(e){}try{
+ const F2=document.getElementById('f2');if(F2&&F2.innerHTML&&F2.style.display!=='none'){const t=F2.querySelector('.bn,.ttl,h2,h3');return 'Window: '+(t?t.textContent.trim().slice(0,40):'dialog')}
+ const F1=document.getElementById('f1');if(F1&&F1.innerHTML&&F1.style.display!=='none'){const t=F1.querySelector('.bn,.ttl,h2,h3');return 'Screen: '+(t?t.textContent.trim().slice(0,40):'main')}
+ const st=document.getElementById('start');if(st&&st.offsetParent)return 'Start screen';
+ return 'Map'}catch(e){return 'unknown'}}
+window.screen50=screen50;
+document.addEventListener('click',e=>{try{
+ const b=e.target&&e.target.closest?e.target.closest('.btn,[data-act],button,#next23,[onclick]'):null;if(!b)return;
+ const t=(b.getAttribute('data-act')||b.textContent||'').replace(/\s+/g,' ').trim().slice(0,60);if(!t)return;
+ __ACT50.push({d:(window.S&&S.day)||0,s:screen50(),a:t});if(__ACT50.length>20)__ACT50.shift();
+}catch(x){}},true);
+window.reportBug50=function(){try{
+ const L=[];
+ L.push('Build: '+(window.BUILD50||'?'));
+ const hasG=(typeof S!=='undefined')&&S&&S.missions&&(typeof MY!=='undefined')&&(typeof CD!=='undefined')&&CD[MY];
+ L.push('Country: '+(hasG?CD[MY].name+' ('+MY+')':'none (no game running)'));
+ L.push('In-game date: '+(hasG?'Day '+S.day:'-'));
+ L.push('Screen: '+screen50());
+ let sz='-';try{if(hasG&&typeof svSnap==='function')sz=(Math.round(JSON.stringify(svSnap()).length/102.4)/10)+' KB'}catch(e){}
+ L.push('Save size: '+sz);
+ L.push('Last '+__ACT50.length+' actions (newest last):');
+ __ACT50.forEach(a=>L.push('  d'+a.d+' ['+a.s+'] '+a.a));
+ infoModal('Report a problem','<p class="pt">Copy this text and send it with a short description of what went wrong.</p><textarea id="rp50" readonly style="width:100%;height:200px;background:#0e1526;color:#dfe7f5;border:1px solid #345;border-radius:8px;padding:8px;font:11px monospace">'+L.join('\n').replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</textarea>','man',['Copy',"var t=document.getElementById('rp50');t.focus();t.select();try{var p=navigator.clipboard.writeText(t.value);if(p&&p.catch)p.catch(function(){try{document.execCommand('copy')}catch(e){}})}catch(e){try{document.execCommand('copy')}catch(e){}}"]);
+}catch(e){infoModal('Report a problem','Could not build the report: '+e,'man')}};
+try{const _os=window.openSet22;window.openSet22=function(){const r=_os&&_os.apply(this,arguments);try{const m=document.querySelector('#f2 .ibody')||document.querySelector('#f2 .mdl')||document.getElementById('f2');if(m&&!m.querySelector('.b50set')){const p=document.createElement('p');p.className='pt b50set';p.style.cssText='opacity:.7;margin:6px 0 0';p.textContent='Build '+(window.BUILD50||'?');m.appendChild(p)}}catch(e){}return r}}catch(e){}
+
+})();
+
+</script>
+<script>
+/* #rep50: Report-a-problem builds a complete copyable report */
+if(location.hash==='#rep50'){window.addEventListener('load',()=>{setTimeout(()=>{
+ const err=[];
+ try{S.name='T';S.pick=false;beginGame('EGY');closeModal();try{if(window.P3&&P3.st&&P3.st().story)P3.st().story.nextDay=1e9}catch(e){}
+  if(typeof reportBug50!=='function')err.push('reportBug50 missing');
+  if(typeof screen50!=='function')err.push('screen50 missing');
+  const sc0=screen50();if(sc0!=='Map')err.push('screen after start: '+sc0);
+  openMenu();const sc1=screen50();if(sc1.indexOf('Window')!==0)err.push('menu screen: '+sc1);
+  const mb=[...document.querySelectorAll('#f2 .btn')].map(b=>b.textContent.trim());
+  if(!mb.some(t=>t==='Report a problem'))err.push('menu has no Report button: '+mb.join('|'));
+  const n0=__ACT50.length;
+  const rb=[...document.querySelectorAll('#f2 .btn')].find(b=>b.textContent.trim()==='Report a problem');
+  if(rb)rb.click();
+  const ta=document.getElementById('rp50');
+  if(!ta)err.push('no report textarea');
+  else{const v=ta.value;
+   if(!/Build: \d{14}/.test(v))err.push('no build line');
+   if(v.indexOf('Country: Egypt (EGY)')<0)err.push('no country line');
+   if(!/In-game date: Day \d+/.test(v))err.push('no date line');
+   if(v.indexOf('Screen: Window: Menu')<0)err.push('screen line wrong: '+(v.match(/Screen: .*/)||['?'])[0]);
+   if(!/Save size: [\d.]+ KB/.test(v))err.push('no save size');
+   if(__ACT50.length<=n0)err.push('click not recorded');
+   if(v.indexOf('Report a problem')<0)err.push('actions not in report');}
+  openSet22();const st=document.getElementById('f2');if(st&&!/Build \d{14}/.test(st.textContent))err.push('build not in Settings');
+  /* acceptance: local copy only, strict fields, no free text, no network */
+  try{S.name='ZZTOPTEST'}catch(e){}
+  const db=document.createElement('button');db.className='btn';db.textContent='move';db.style.cssText='position:fixed;left:-99px;top:0';document.body.appendChild(db);
+  for(let i=0;i<25;i++)db.click();
+  if(__ACT50.length!==20)err.push('recorder kept '+__ACT50.length+' not 20');
+  let net=0;const _f=window.fetch,_xo=XMLHttpRequest.prototype.open,_ws=window.WebSocket;
+  window.fetch=function(){net++;return Promise.reject(new Error('net in test'))};
+  XMLHttpRequest.prototype.open=function(){net++};window.WebSocket=function(){net++};
+  closeModal();reportBug50();
+  const ta2=document.getElementById('rp50');
+  if(ta2){const v2=ta2.value;
+   if(v2.indexOf('ZZTOPTEST')>=0)err.push('report leaks typed name');
+   const lines=v2.split('\n');
+   lines.forEach((ln,ix)=>{const ok=/^(Build: |Country: |In-game date: |Screen: |Save size: |Last \d+ actions|  d\d+ \[)/.test(ln);if(!ok)err.push('unexpected line '+ix+': '+ln.slice(0,40))});
+   const cp=[...document.querySelectorAll('#f2 .btn')].find(b=>b.textContent.trim()==='Copy');if(cp)cp.click();
+  }
+  if(net!==0)err.push('network calls during report: '+net);
+  window.fetch=_f;XMLHttpRequest.prototype.open=_xo;window.WebSocket=_ws;db.remove();
+ }catch(e){err.push('EX '+(e&&e.message))}
+ const out='AUDIT '+JSON.stringify({err:err});document.title='rep50 '+JSON.stringify({err:err});
+ const pre=document.createElement('pre');pre.textContent=out;document.body.appendChild(pre);
+},4200)})}
 </script>
 </body></html>
