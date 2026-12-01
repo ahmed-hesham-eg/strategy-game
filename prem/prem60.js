@@ -105,7 +105,7 @@ const ARMW60=['Token','Weak','Average','Strong','Elite'];
 function armAbs60(n){return n>=2e6?'Elite':n>=5e5?'Strong':n>=1e5?'Average':n>=2e4?'Weak':'Token'}
 function armWord60(c){const b=armAbs60(c.army),bi=ARMW60.indexOf(b),ph=ARMW60.indexOf(word(C.army,pct(RAT,c.army/Math.max(1,c.pop))));
   return ph>=bi+2&&bi<ARMW60.length-1?ARMW60[bi+1]+' for its size':b}
-function arName(i){try{if(ar60()&&AR22&&AR22.I3&&AR22.I3[i]){const r=new Intl.DisplayNames(['ar'],{type:'region'}).of(AR22.I3[i]);if(r&&r!==AR22.I3[i])return r}}catch(e){}return CD[i].name}
+function arName(i){try{if(ar60()&&AR22&&AR22.I3&&AR22.I3[i]){const r=new Intl.DisplayNames(['ar'],{type:'region'}).of(AR22.I3[i]);if(r&&r!==AR22.I3[i])return r}}catch(e){}if(ar60()&&window.AR4tu){try{const q=AR4tu(CD[i].name);if(q&&/[\u0600-\u06ff]/.test(q))return q}catch(e){}}return CD[i].name}
 function nl(L){return (L||[]).map(x=>x.iso?arName(x.iso):x.name).join(ar60()?'، ':', ')}
 function plain(c){const w=resWords(c);const AND=' '+T('and')+' ';const nm=x=>T(x);const j=a=>a.length>1?a.slice(0,-1).map(nm).join(ar60()?'، ':', ')+AND+nm(a[a.length-1]):nm(a[0]);
   const sep=ar60()?'، ':', ',end='.';
