@@ -140,4 +140,26 @@ if(/^#p3t73/.test(location.hash)){setTimeout(function(){const out={err:[]};
   out.screenLeak=(t4.match(/[A-Za-z]{5,}/g)||[]).slice(0,6);
  }catch(e){out.err.push('x '+e.message)}
  P3.report('P3T73',out)},4200)}
+
+if(/^#p3t74/.test(location.hash)){setTimeout(function(){const out={err:[]};
+ window.addEventListener('error',function(e){out.err.push(String(e.message))});
+ try{
+  P3.testGame('EGY');P3.st().tut={i:0,done:1};closeModal();S.hoff=1;S.speed=0;ST.reg();
+  const AR=/[\u0600-\u06FF]/;
+  let n=0;while(S.day<30&&!S.over&&n++<90){tickDay();if(S.scene9&&ST.byId(S.scene9.id))break}
+  out.inbox=(S.inbox10||[]).slice(0,4).map(function(m){return (m.story||'-')+'/'+(m.ev||'-')});
+  const ix=(S.inbox10||[]).findIndex(function(m){return m.story});
+  if(ix<0){out.err.push('no story mail')}else{
+   const txt=function(){const e=document.querySelector('.ibody');return e?e.innerText:''};
+   PREF22.lang='ar';lang22();S.mtab11='all';S.msel11=ix;S.inbox10[ix].read=1;openMail(ix);
+   const a=document.querySelector('.dlg')?document.querySelector('.dlg').innerText:'';
+   out.ar=a.slice(0,500);out.arLeak=(a.split('\n').filter(function(l){return /لماذا|القرار|القَسَم|مكتبك|افتح/.test(l)}).join(' ').match(/[A-Za-z]{5,}/g)||[]).slice(0,6);if(out.arLeak.length)out.err.push('latin in arabic mail: '+out.arLeak.join(','));
+   if(!/لماذا الآن/.test(a))out.err.push('mail body not arabic');
+   PREF22.lang='en';lang22();out.dbg=[PREF22.lang,ST.mailOn,S.msel11,ix,(S.inbox10[ix].body||'').slice(0,80)];const e1=document.querySelector('.dlg')?document.querySelector('.dlg').innerText:'';
+   out.en=e1.slice(0,300);if(!/Why now/.test(e1)||AR.test(e1.replace(/[\u2066\u2069]/g,'')))out.err.push('mail did not swap to English');
+   PREF22.lang='ar';lang22();const a2=document.querySelector('.dlg')?document.querySelector('.dlg').innerText:'';
+   if(!/لماذا الآن/.test(a2))out.err.push('mail did not swap back');
+  }
+ }catch(e){out.err.push('x '+e.message)}
+ P3.report('P3T74',out)},4200)}
 })();

@@ -75,6 +75,7 @@ function show(b){const q=Q();const cx=ST.cx();
  S.scene9={id:b.id,tk:tk,d0:S.day};q.pending=b.id;P3.st().story=q;
  try{inbox10({cat:b.cat||'politics',title:tok10(b.title,tk),from:b.from||'Your office',story:b.id,
    body:'<p class="pt" style="font-size:12px">Why now: '+tok10('{cause}',tk)+'</p><p class="pt" style="font-size:12px;opacity:.85">The decision is open for '+(b.lapse||14)+' days. No answer is also an answer.</p><div class="btn gold" style="margin-top:6px" onclick="openScene9()">Open the chapter</div>'});
+  try{ST.mailStamp&&ST.mailStamp(b,tk)}catch(e){console.log('mail stamp',e)}
   wnews(tok10(b.title,tk)+'. Open it to decide.')}catch(e){console.log('story show',e)}}
 
 
