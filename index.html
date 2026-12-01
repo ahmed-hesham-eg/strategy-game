@@ -461,6 +461,8 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -6002,7 +6004,7 @@ window.NX51=function(t){const u=t.replace(/[\u2066-\u2069]/g,'').trim();const nu
 }catch(e){console.log('nx51',e)}})();
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261201090056';
+window.BUILD50='20261201090850';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6336,6 +6338,8 @@ window.addEventListener('load',function(){
 
 
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
+
 
 
 
@@ -7194,6 +7198,7 @@ var RULES=[
  [/^on your debt$/,function(){return 'على دينك'}],
  [/^Treasury: (.+)\. Raise taxes in State affairs, or trade and build to earn more\.$/,function(m){return 'الخزينة: '+sg(m[1])+'. ارفع الضرائب في شؤون الدولة، أو تاجر وابنِ لتكسب أكثر.'}],
  [/^Net per day: (.+)$/,function(m){return 'الصافي يوميًا: '+sg(m[1])}],
+ [/^Iron: (.+), wood: (.+)$/,function(m){return 'الحديد: '+sg(m[1])+'، الخشب: '+sg(m[2])}],
  [/^Allies counted: (.+)\.$/,function(m){return 'الحلفاء المحسوبون: '+m[1].split(', ').map(nm).join('، ')+'.'}],
  [/^More allies may join before arrival, for example (.+)\. Not counted in the odds\.$/,function(m){return 'قد ينضم حلفاء آخرون قبل الوصول، مثل '+nm(m[1])+'. غير محسوبين في الاحتمالات.'}],
  /* FIX53as: toast/banner/ticker class - wrappers whole, variable content translated at the source or through tu/nm */
