@@ -409,6 +409,8 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -5937,7 +5939,7 @@ window.NX51=function(t){const u=t.replace(/[\u2066-\u2069]/g,'').trim();const nu
 }catch(e){console.log('nx51',e)}})();
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261201071911';
+window.BUILD50='20261201072039';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6271,6 +6273,8 @@ window.addEventListener('load',function(){
 
 
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
+
 
 
 
@@ -10996,6 +11000,38 @@ if(/^#p3t88/.test(location.hash)){setTimeout(async function(){const out={err:[]}
   Object.keys(surf).forEach(function(k){if(surf[k].length)out.err.push(k+' latin: '+Array.from(new Set(surf[k])).slice(0,6).join(','))});
  }catch(e){out.err.push('x '+e.message)}
  P3.report('P3T88',out)},3000)}
+})();
+
+/* p3_89_loadfeed (lane 5): loading a save no longer leaves the news ticker of the discarded timeline on screen.
+   S (with S.log, S.hist, S.chron, S.inbox10) is saved and restored whole, so the data was right. The ticker text lives in the page (#wtick / #newsbar)
+   and was never redrawn on load. svRestore now clears both. Test #p3t89: save at day 121, play to 128, load. */
+(function(){
+function redraw(){try{
+  const w=document.querySelector('#wtick span');if(w&&w.textContent){w.textContent='';w.classList.remove('on')}
+ const n=document.querySelector('#newsbar span');if(n){n.textContent='';n.classList.remove('on')}
+}catch(e){console.log('p389',e)}}
+const _r=svRestore;svRestore=function(){const r=_r.apply(this,arguments);redraw();return r};
+P3.redrawFeed=redraw;
+
+if(/^#p3t89/.test(location.hash)){setTimeout(async function(){const out={err:[]};
+ try{
+  P3.testGame('EGY');closeModal();S.speed=0;S.hoff=1;S.d24next=1e12;
+  S.day=121;wnews('Early entry at day 121');inbox10({cat:'home',title:'Early mail',from:'x',body:'<p>e</p>'});chron9('early chron');
+  const snap=JSON.stringify(svSnap());const hist0=typeof hist!=='undefined'?hist.length:-1;
+  S.day=128;wnews('LATER entry at day 128');inbox10({cat:'home',title:'Later mail',from:'x',body:'<p>l</p>'});chron9('later chron');try{hist.push(['later',1])}catch(e){}
+  const before=(document.querySelector('#wtick span')||{}).textContent;out.before=before;
+  svRestore(JSON.parse(snap));
+  const wt=(document.querySelector('#wtick span')||{}).textContent||'',nb=(document.querySelector('#newsbar span')||{}).textContent||'';
+  out.day=S.day;out.wtick=wt;out.newsbar=nb;
+  if(S.day!==121)out.err.push('day not restored');
+  if(/LATER|128/.test(wt+nb))out.err.push('ticker still shows the discarded timeline: '+(wt+nb));
+  const late=function(a){return (a||[]).filter(function(x){return x&&x.d>S.day}).length};
+  out.rolling={log:late(S.log),hist:late(S.hist),chron:late(S.chron),inbox:late(S.inbox10)};
+  Object.keys(out.rolling).forEach(function(k){if(out.rolling[k])out.err.push('S.'+k+' has '+out.rolling[k]+' future entries after load')});
+  /* a rolling log outside S (global mission history) is not part of the save: report only */
+  out.globalHistGrew=(typeof hist!=='undefined'?hist.length:-1)-hist0;
+ }catch(e){out.err.push('x '+e.message)}
+ P3.report('P3T89',out)},3000)}
 })();
 
 </script>
