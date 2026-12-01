@@ -582,6 +582,7 @@ var RULES=[
 [/^Offer\ peace$/,function(m){return "اعرض السلام"}],
 [/^Peace\ deal:\ ((?:(?!\. [A-Z]).)+?)$/,function(m){return "اتفاق سلام: "+mx(m[1])}],
 [/^Front\ ((?:(?!\. [A-Z]).)+?)\.\ Better\ results\ need\ more\ progress\ on\ the\ front\.$/,function(m){return "الجبهة "+mx(m[1])+". النتائج الأفضل تحتاج تقدمًا أكبر على الجبهة."}],
+[/^Front\ ((?:(?!\. [A-Z]).)+?)\.\ The\ terms\ are\ at\ their\ maximum\.$/,function(m){return "الجبهة "+mx(m[1])+". الشروط وصلت إلى أقصاها."}],
 [/^Ceasefire$/,function(m){return "وقف إطلاق النار"}],
 [/^Stop\ fighting\.\ Nothing\ changes\ hands\.\ Exhaustion\ falls\.\ If\ you\ are\ losing\ it\ costs\ ((?:(?!\. [A-Z]).)+?)\ of\ your\ coins\ and\ 5\ reputation\.\ They\ may\ refuse\ while\ they\ are\ winning\.$/,function(m){return "أوقف القتال. لا شيء يتغير. يتراجع الإرهاق. إن كنت تخسر فهذا يكلّف "+mx(m[1])+" من عملاتك و5 سمعة. قد يرفضون وهم يربحون."}],
 [/^Sign$/,function(m){return "وقّع"}],
