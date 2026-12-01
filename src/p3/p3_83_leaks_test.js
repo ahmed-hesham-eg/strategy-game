@@ -74,4 +74,28 @@ if(/^#p3t83/.test(location.hash)){setTimeout(async function(){const out={err:[]}
     out['ok '+tag]=1}}
  }catch(e){out.err.push('x '+e.message+' '+(e.stack||'').slice(0,180))}
  P3.report('P3T83',out)},4200)}
+
+/* #p3t84: every chapter beat, Arabic: title, why-now (live numbers + country names), body, options, card, mail */
+if(/^#p3t84/.test(location.hash)){setTimeout(async function(){const out={err:[],ok:0,total:0};
+ const sl=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+ window.addEventListener('error',function(e){out.err.push(String(e.message))});
+ try{
+  P3.testGame('EGY');P3.st().tut={i:0,done:1};closeModal();S.hoff=1;S.speed=0;S.coins=9e8;S.day=Math.max(S.day,30);
+  PREF22.lang='ar';lang22();await sl(150);
+  const cx=ST.cx();
+  for(const b of ST.beats){out.total++;const tag=b.id+': ';
+   const tk=ST.tk(b,cx);tk.crisis=tk.crisis||'x';
+   const r=ST.res(b,tk);if(!r){out.err.push(tag+'no Arabic entry');continue}
+   const parts={title:r.title,text:r.text,cause:ST.cause(b,cx)};
+   (b.opts||[]).forEach(function(o,i){const x=r.opts[i];if(!x||!x[0]||!x[1])out.err.push(tag+'option '+i+' missing Arabic');parts['o'+i]=(x?x[0]+' '+x[1]:'')});
+   if(b.adv)for(const k in b.adv)if(!r.adv[k])out.err.push(tag+'adviser '+k+' missing Arabic');else parts['a'+k]=r.adv[k];
+   if(!parts.cause&&!b.chainOnly)out.err.push(tag+'no Arabic cause');
+   let bad=false;for(const k in parts){const l=lat(parts[k]);if(l.length){bad=true;out.err.push(tag+k+' latin '+l.slice(0,4).join(','))}}
+   if(!bad)out.ok++;
+   /* the mail the inbox would show */
+   S.inbox10=[{cat:b.cat||'politics',title:b.title,from:b.from||'Your office',story:b.id,body:'',sc:{en:ST.withLangCause?'':'e',ar:parts.cause},stk:tk,sfrom:b.from||'Your office',read:0,d:S.day}];
+   try{ST.mailSync()}catch(e){out.err.push(tag+'mailSync '+e.message)}
+   const m=S.inbox10[0];const ml=lat(m.title+' '+m.body.replace(/<[^>]+>/g,' ')+' '+m.from);if(ml.length)out.err.push(tag+'mail latin '+ml.slice(0,4).join(','))}
+ }catch(e){out.err.push('x '+e.message+' '+(e.stack||'').slice(0,160))}
+ P3.report('P3T84',out)},4200)}
 })();

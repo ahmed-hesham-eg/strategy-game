@@ -18,6 +18,7 @@ ST.arInstall=function(){try{
   if(a.c)b.causeAr=a.c});
  for(const k in A.alt)AR4.s[k]=A.alt[k];
  for(const k in A.vars)AR4.n[k.toLowerCase()]=A.vars[k];
+ AR4.n['supplies']=AR4.n['supplies']||'المؤن';AR4.n['goods']=AR4.n['goods']||'البضائع';
  ST.acts.forEach(function(a){if(A.acts[a.n])a.ar=A.acts[a.n]});
  if(isAr()&&window.AR4apply)AR4apply()}catch(e){console.log('story ar install',e)}};
 /* resolved chapter strings: the Arabic text with its tokens filled in for this firing, and the same
