@@ -12,7 +12,8 @@ ST.mailSync=function(){(S.inbox10||[]).forEach(function(m){if(!m.story||!m.sc)re
  const b=ST.byId(m.story);if(!b)return;const A=ar();
  const ev=(function(){try{return EVENTS.find(function(e){return e.id===b.id})}catch(e){return null}})();
  const tk=Object.assign({},m.stk||{});
- m.title=tok10((ev&&ev.title)||b.title,tk);
+ try{ST.res(b,tk)}catch(e){}
+ m.title=A?((ST.arTitle&&ST.arTitle(b,tk))||tok10((ev&&ev.title)||b.title,tk)):tok10((ev&&ev.title)||b.title,tk);
  m.from=A?(ST.AR&&ST.AR.alt[m.sfrom])||m.sfrom:m.sfrom;
  const lap=b.lapse||14;
  m.body='<p class="pt" style="font-size:12px">'+(A?'لماذا الآن: ':'Why now: ')+(A?m.sc.ar:m.sc.en)+'</p><p class="pt" style="font-size:12px;opacity:.85">'+(A?'القرار مفتوح '+ST.NAr(lap)+' يومًا. عدم الرد هو أيضًا رد.':'The decision is open for '+lap+' days. No answer is also an answer.')+'</p>'+(S.scene9&&S.scene9.id===b.id?'<div class="btn gold" style="margin-top:6px" onclick="openScene9()">'+(A?'افتح الحلقة':'Open the chapter')+'</div>':'')})};

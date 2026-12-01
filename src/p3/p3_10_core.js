@@ -17,14 +17,29 @@ P3.scale=function(){return Math.max(150000,Math.abs(P3.income())*30)};
 P3.live=function(){return Object.keys(CD).filter(i=>i!==MY&&!(S.cap&&S.cap[i]))};
 P3.hooks={day:[]};
 P3.onDay=function(fn){P3.hooks.day.push(fn)};
-P3.openHub=function(){
-  let h='<div style="font-size:11px;opacity:.8;margin-bottom:4px">Every system below reads your economy, mood, army and relations, and feeds your goals and endings.</div>';
+P3.isAr=function(){try{return PREF22&&PREF22.lang==='ar'}catch(e){return false}};
+P3.HAR={doctrine:['عقيدة الجيش ومرتبته','طوّر التدريب والإمداد والتقنية. اصعد من قوة إقليمية إلى قوة عظمى.'],
+ reports:['تقارير الحروب','ملخصات النصر أو الهزيمة في حروبك المنتهية.'],
+ tutorial:['البداية الموجَّهة','أعد دليل الدقائق الخمس الأولى (دون مكافأة عند الإعادة).'],
+ explain:['اشرح لي رقمًا','اضغط "؟" على اليمين ثم أي رقم لتعرف أسبابه الحية. أو اضغط مطولًا على أي رقم.'],
+ story:['الحملة القصصية','أربعة فصول من الحلقات. كل حلقة تبدأ من أرقام بلدك، وتذكر سببها، وتتذكر الفصول التالية اختياراتك.']};
+P3.sumAr=function(t){if(!t)return t;let m;const N=function(x){return '\u2066'+x+'\u2069'};
+ const TNA={'Regional power':'قوة إقليمية','Great power':'قوة كبرى','Superpower':'قوة عظمى'};
+ if((m=/^(Regional power|Great power|Superpower), doctrine (\d+)\/15$/.exec(t)))return TNA[m[1]]+'، العقيدة '+N(m[2]+'/15');
+ if((m=/^(\d+) reports$/.exec(t)))return N(m[1])+' تقارير';
+ if(t==='Finished')return 'اكتمل';if(t==='Skipped')return 'تم التخطي';
+ if((m=/^Step (\d+) of (\d+)$/.exec(t)))return 'الخطوة '+N(m[1])+' من '+N(m[2]);
+ if((m=/^(\d+) explanation rules$/.exec(t)))return N(m[1])+' قاعدة شرح';
+ return t};
+P3.openHub=function(){const A=P3.isAr();
+  let h='<div style="font-size:11px;opacity:.8;margin-bottom:4px">'+(A?'كل نظام أدناه يقرأ اقتصادك ورضا الناس وجيشك وعلاقاتك، ويغذي أهدافك ونهاياتك.':'Every system below reads your economy, mood, army and relations, and feeds your goals and endings.')+'</div>';
   P3.sys.forEach(function(s){let sm='';try{sm=s.sum?s.sum():''}catch(e){}
-    h+=P3.row('<b>'+s.title+'</b><br><span style="opacity:.8">'+s.desc+'</span>'+(sm?'<br><span style="color:#7a4a00">'+sm+'</span>':''),'',P3.btn('Open',"P3.go('"+s.id+"')"))});
-  P3.card('Grand strategy',h)};
+    const ar=A&&P3.HAR[s.id];const ti=ar?ar[0]:s.title,ds=ar?ar[1]:s.desc;if(A&&!/[\u0600-\u06ff]/.test(sm))sm=P3.sumAr(sm);
+    h+=P3.row('<b>'+ti+'</b><br><span style="opacity:.8">'+ds+'</span>'+(sm?'<br><span style="color:#7a4a00">'+sm+'</span>':''),'',P3.btn(A?'افتح':'Open',"P3.go('"+s.id+"')"))});
+  P3.card(A?'الاستراتيجية الكبرى':'Grand strategy',h)};
 P3.go=function(id){const s=P3.sys.find(x=>x.id===id);if(s){closeModal();s.fn()}};
 const _om=openMenu;
-openMenu=function(){_om.apply(this,arguments);try{const g=document.querySelector('.dlg [style*="grid-template-columns"]')||document.querySelector('[style*="grid-template-columns:1fr 1fr"]');if(g&&!g.querySelector('.p3hub')){const b=document.createElement('div');b.className='btn gold p3hub';b.textContent='Grand strategy';b.setAttribute('onclick','P3.openHub()');g.insertBefore(b,g.children[4]||null)}}catch(e){}};
+openMenu=function(){_om.apply(this,arguments);try{const g=document.querySelector('.dlg [style*="grid-template-columns"]')||document.querySelector('[style*="grid-template-columns:1fr 1fr"]');if(g&&!g.querySelector('.p3hub')){const b=document.createElement('div');b.className='btn gold p3hub';b.textContent=P3.isAr()?'الاستراتيجية الكبرى':'Grand strategy';b.setAttribute('onclick','P3.openHub()');g.insertBefore(b,g.children[4]||null)}}catch(e){}};
 const _td=tickDay;
 tickDay=function(){const r=_td.apply(this,arguments);try{if(MY&&!S.over&&S.day&&!S.pick){P3.st();P3.hooks.day.forEach(function(f){try{f()}catch(e){console.log('p3 day',e)}})}}catch(e){}return r};
 /* test helpers */

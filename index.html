@@ -333,6 +333,8 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -5823,7 +5825,7 @@ window.NX51=function(t){const u=t.replace(/[\u2066-\u2069]/g,'').trim();const nu
 }catch(e){console.log('nx51',e)}})();
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261201043020';
+window.BUILD50='20261201043341';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6426,6 +6428,24 @@ window.addEventListener('load',function(){
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <script id="p3">
 /* p3_10_core.js (builder 2, phase 3, ideas 21-32): shared helpers, state S.p3 and the "Grand strategy" hub (Menu > Grand strategy).
    Every phase-3 system registers a screen here with P3.reg(). All state lives in S.p3 so it is saved and loaded with the game. */
@@ -6446,14 +6466,29 @@ P3.scale=function(){return Math.max(150000,Math.abs(P3.income())*30)};
 P3.live=function(){return Object.keys(CD).filter(i=>i!==MY&&!(S.cap&&S.cap[i]))};
 P3.hooks={day:[]};
 P3.onDay=function(fn){P3.hooks.day.push(fn)};
-P3.openHub=function(){
-  let h='<div style="font-size:11px;opacity:.8;margin-bottom:4px">Every system below reads your economy, mood, army and relations, and feeds your goals and endings.</div>';
+P3.isAr=function(){try{return PREF22&&PREF22.lang==='ar'}catch(e){return false}};
+P3.HAR={doctrine:['عقيدة الجيش ومرتبته','طوّر التدريب والإمداد والتقنية. اصعد من قوة إقليمية إلى قوة عظمى.'],
+ reports:['تقارير الحروب','ملخصات النصر أو الهزيمة في حروبك المنتهية.'],
+ tutorial:['البداية الموجَّهة','أعد دليل الدقائق الخمس الأولى (دون مكافأة عند الإعادة).'],
+ explain:['اشرح لي رقمًا','اضغط "؟" على اليمين ثم أي رقم لتعرف أسبابه الحية. أو اضغط مطولًا على أي رقم.'],
+ story:['الحملة القصصية','أربعة فصول من الحلقات. كل حلقة تبدأ من أرقام بلدك، وتذكر سببها، وتتذكر الفصول التالية اختياراتك.']};
+P3.sumAr=function(t){if(!t)return t;let m;const N=function(x){return '\u2066'+x+'\u2069'};
+ const TNA={'Regional power':'قوة إقليمية','Great power':'قوة كبرى','Superpower':'قوة عظمى'};
+ if((m=/^(Regional power|Great power|Superpower), doctrine (\d+)\/15$/.exec(t)))return TNA[m[1]]+'، العقيدة '+N(m[2]+'/15');
+ if((m=/^(\d+) reports$/.exec(t)))return N(m[1])+' تقارير';
+ if(t==='Finished')return 'اكتمل';if(t==='Skipped')return 'تم التخطي';
+ if((m=/^Step (\d+) of (\d+)$/.exec(t)))return 'الخطوة '+N(m[1])+' من '+N(m[2]);
+ if((m=/^(\d+) explanation rules$/.exec(t)))return N(m[1])+' قاعدة شرح';
+ return t};
+P3.openHub=function(){const A=P3.isAr();
+  let h='<div style="font-size:11px;opacity:.8;margin-bottom:4px">'+(A?'كل نظام أدناه يقرأ اقتصادك ورضا الناس وجيشك وعلاقاتك، ويغذي أهدافك ونهاياتك.':'Every system below reads your economy, mood, army and relations, and feeds your goals and endings.')+'</div>';
   P3.sys.forEach(function(s){let sm='';try{sm=s.sum?s.sum():''}catch(e){}
-    h+=P3.row('<b>'+s.title+'</b><br><span style="opacity:.8">'+s.desc+'</span>'+(sm?'<br><span style="color:#7a4a00">'+sm+'</span>':''),'',P3.btn('Open',"P3.go('"+s.id+"')"))});
-  P3.card('Grand strategy',h)};
+    const ar=A&&P3.HAR[s.id];const ti=ar?ar[0]:s.title,ds=ar?ar[1]:s.desc;if(A&&!/[\u0600-\u06ff]/.test(sm))sm=P3.sumAr(sm);
+    h+=P3.row('<b>'+ti+'</b><br><span style="opacity:.8">'+ds+'</span>'+(sm?'<br><span style="color:#7a4a00">'+sm+'</span>':''),'',P3.btn(A?'افتح':'Open',"P3.go('"+s.id+"')"))});
+  P3.card(A?'الاستراتيجية الكبرى':'Grand strategy',h)};
 P3.go=function(id){const s=P3.sys.find(x=>x.id===id);if(s){closeModal();s.fn()}};
 const _om=openMenu;
-openMenu=function(){_om.apply(this,arguments);try{const g=document.querySelector('.dlg [style*="grid-template-columns"]')||document.querySelector('[style*="grid-template-columns:1fr 1fr"]');if(g&&!g.querySelector('.p3hub')){const b=document.createElement('div');b.className='btn gold p3hub';b.textContent='Grand strategy';b.setAttribute('onclick','P3.openHub()');g.insertBefore(b,g.children[4]||null)}}catch(e){}};
+openMenu=function(){_om.apply(this,arguments);try{const g=document.querySelector('.dlg [style*="grid-template-columns"]')||document.querySelector('[style*="grid-template-columns:1fr 1fr"]');if(g&&!g.querySelector('.p3hub')){const b=document.createElement('div');b.className='btn gold p3hub';b.textContent=P3.isAr()?'الاستراتيجية الكبرى':'Grand strategy';b.setAttribute('onclick','P3.openHub()');g.insertBefore(b,g.children[4]||null)}}catch(e){}};
 const _td=tickDay;
 tickDay=function(){const r=_td.apply(this,arguments);try{if(MY&&!S.over&&S.day&&!S.pick){P3.st();P3.hooks.day.forEach(function(f){try{f()}catch(e){console.log('p3 day',e)}})}}catch(e){}return r};
 /* test helpers */
@@ -6500,8 +6535,10 @@ function forecast(iso,units){
  for(let n=0;n<400;n++){const a=ap*b*(.85+((n*37)%100)/333),d=c.army*dm*(.85+((n*61)%100)/333);if(a>d){w++;lw+=Math.min(.8,d/a*.5)}else{ll+=Math.min(.95,.45+d/a*.3)}}
  const l=400-w;return{win:w/400,lossWin:w?lw/w:0,lossLose:l?ll/l:0,days:(typeof atkDays==='function'?atkDays(iso):0),ap:ap,def:c.army*dm}}
 P3.forecast=forecast;
-function fcHtml(){try{const f=forecast(AT.iso,AT.u);if(!f)return'';if(f.none)return'Pick units to see the win chance';
+function fcHtml(){try{const A=P3.isAr(),f=forecast(AT.iso,AT.u);if(!f)return'';if(f.none)return'';
  const col=f.win>=.7?'#2a8a3a':f.win>=.4?'#b8912f':'#b3261e';
+ if(A){const I=function(x){return '\u2066'+x+'\u2069'};
+  return 'فرصة الفوز <b style="color:'+col+'">'+I(Math.round(f.win*100)+'%')+'</b> &middot; الخسائر '+I(Math.round(f.lossWin*100)+'%')+' (عند الفوز) / '+I(Math.round(f.lossLose*100)+'%')+' (عند الخسارة) &middot; '+I(f.days)+' '+(f.days===1?'يوم':f.days>=3&&f.days<=10?'أيام':'يومًا')}
  return'Win chance <b style="color:'+col+'">'+Math.round(f.win*100)+'%</b> &middot; losses '+Math.round(f.lossWin*100)+'% (win) / '+Math.round(f.lossLose*100)+'% (lose) &middot; '+f.days+' d'}catch(e){return''}}
 function putFc(){try{const o=document.querySelector('.atk .odds');if(!o)return;let e=document.getElementById('p3fc');if(!e){e=document.createElement('div');e.id='p3fc';e.style.cssText='font-size:10px;line-height:1.15;white-space:nowrap';o.appendChild(e)}e.innerHTML=fcHtml()}catch(e){}}
 const _au=atUpd;atUpd=function(){const r=_au.apply(this,arguments);putFc();return r};
@@ -6575,9 +6612,9 @@ function nA(x){return '\u2066'+x+'\u2069'}
 function cnA(iso){try{return window.P3S&&P3S.cnAr?P3S.cnAr(iso):CD[iso].name}catch(e){return iso}}
 const ROLE_AR={'Prime Minister':'رئيس الوزراء','Chancellor':'المستشار','President':'الرئيس','Supreme Leader':'المرشد الأعلى','King':'الملك','Emir':'الأمير','General Secretary':'الأمين العام','Strongman President':'الرئيس القوي','Leader':'الزعيم'};
 const AR_STEPS={
- hello:{t:function(){return 'أهلًا يا '+S.name+'. أنت '+(ROLE_AR[role()]||role())+'، وبلدك '+cnA(MY)},txt:function(){let extra='';try{const p=profile(MY);const t=p.t;const lst=function(a){return (a||[]).map(function(x){return cnA(typeof x==='string'?x:(x&&x.iso)||x)}).join('، ')};if(t&&t.allies&&t.allies.length)extra+=' <b>الحلفاء:</b> '+lst(t.allies)+'.';if(t&&t.rivals&&t.rivals.length)extra+=' <b>الخصوم:</b> '+lst(t.rivals)+'.'}catch(e){}
+ hello:{t:function(){const nm=(S.name||'').trim();const def=!nm||/^commander$/i.test(nm);return (def?'أهلًا أيها القائد':'أهلًا يا '+nm)+'. أنت '+(ROLE_AR[role()]||role())+'، وبلدك '+cnA(MY)},txt:function(){let extra='';try{const p=profile(MY);const t=p.t;const lst=function(a){return (a||[]).map(function(x){return cnA(typeof x==='string'?x:(x&&x.iso)||x)}).join('، ')};if(t&&t.allies&&t.allies.length)extra+=' <b>الحلفاء:</b> '+lst(t.allies)+'.';if(t&&t.rivals&&t.rivals.length)extra+=' <b>الخصوم:</b> '+lst(t.rivals)+'.'}catch(e){}
    return 'القرار الآن بين يديك.'+extra+' البداية الموجَّهة تستغرق نحو '+nA(5)+' دقائق. الوقت متوقف حتى تضغط تشغيل.'},btn:'ابدأ الدليل'},
- top:{t:function(){return 'أرقامك'},txt:function(){return 'من اليسار إلى اليمين: <b>الهيبة</b> (الاحترام الذي تكسبه من الأهداف)، <b>الحديد</b>، <b>الخشب</b>، <b>السكان</b>، و<b>العملات</b> (مع التغيّر اليومي). اضغط مطولًا على أي رقم لترى ما الذي يحرّكه. الأخضر يعني نموًّا والأحمر يعني تراجعًا.'}},
+ top:{t:function(){return 'أرقامك'},txt:function(){return 'الشريط العلوي يعرض <b>الهيبة</b> (الاحترام الذي تكسبه من الأهداف)، <b>الحديد</b>، <b>الخشب</b>، <b>السكان</b>، و<b>العملات</b> (مع التغيّر اليومي). اضغط مطولًا على أي رقم لترى ما الذي يحرّكه. الأخضر يعني نموًّا والأحمر يعني تراجعًا.'}},
  power:{t:function(){return nA(1)+'. ابنِ الطاقة'},txt:function(){return 'المصانع والمناجم تحتاج إلى طاقة. افتح <b>البناء</b> (زر الرافعة) وابنِ <b>محطة طاقة حرارية</b> واحدة.'}},
  farm:{t:function(){return nA(2)+'. ابنِ مزرعة'},txt:function(){return 'الناس يحتاجون إلى الطعام وإلا رحلوا. من شاشة البناء ابنِ <b>مزرعة</b> واحدة.'}},
  research:{t:function(){return nA(3)+'. ابدأ بحثًا'},txt:function(){return 'افتح <b>المختبر</b> (زر القارورة أسفل اليسار) وابدأ أي بحث. يعمل في الخلفية ويجعل بلدك أقوى.'}},
@@ -6593,7 +6630,7 @@ function sB(s,d){if(isAr()){const a=AR_STEPS[s.id];if(a&&a.btn)return a.btn;retu
 function uA(en,ar){return isAr()?ar:en}
 const STEPS=[
  {id:'hello',t:function(){return'Welcome, '+S.name+'. You are the '+role()+' of '+CD[MY].name},big:1,txt:function(){let p;try{p=profile(MY);const t=p.t;return p.text+' <b>Allies:</b> '+relNames(t.allies)+'. <b>Rivals:</b> '+relNames(t.rivals)+'. A short guided start takes about 5 minutes. Time is paused until you press Play.'}catch(e){return'A short guided start takes about 5 minutes. Time is paused until you press Play.'}},btn:'Start the guide'},
- {id:'top',t:function(){return'Your numbers'},txt:function(){return'Left to right: <b>Prestige</b> (respect, earned by goals), <b>Iron</b>, <b>Wood</b>, <b>Population</b> and <b>Coins</b> (with the change per day). Hold your finger on any of them to see what moves it. Green means growing, red means falling.'},tgt:'#top',next:1},
+ {id:'top',t:function(){return'Your numbers'},txt:function(){return'The top bar shows <b>Prestige</b> (respect, earned by goals), <b>Iron</b>, <b>Wood</b>, <b>Population</b> and <b>Coins</b> (with the change per day). Hold your finger on any of them to see what moves it. Green means growing, red means falling.'},tgt:'#top',next:1},
  {id:'power',t:function(){return'1. Build power'},txt:function(){return'Machines and mines need power. Open <b>Construction</b> (crane button) and build 1 <b>Thermal Power Plant</b>.'},tgt:'.rb22[onclick*="openBuild"],.rb22[title="Construction"],.rb22[title="Build"]',done:function(){return cnt('thermal')>T().b0.thermal}},
  {id:'farm',t:function(){return'2. Build a farm'},txt:function(){return'People need food or they leave. In Construction, build 1 <b>Farm</b>.'},tgt:'.rb22[onclick*="openBuild"],.rb22[title="Construction"],.rb22[title="Build"]',done:function(){return cnt('farm')>T().b0.farm}},
  {id:'research',t:function(){return'3. Start research'},txt:function(){return'Open the <b>lab</b> (flask button, bottom left) and start any research. It runs in the background and makes your country stronger.'},tgt:'#bl [onclick="openResearch()"]',done:function(){return!!S.rcur||(S.rdone||0)>T().b0.rdone}},
@@ -6613,17 +6650,19 @@ function screenOpen(){try{const d=document.querySelector('.dlg');if(d&&d.offsetW
 function render(){
  const u=ensureUi();if(!active()){u.c.style.display='none';u.r.style.display='none';return}
  const t=T(),s=STEPS[t.i];if(!s){finish();return}
+ if(s.big&&screenOpen()){u.c.style.display='none';u.c._h=null;u.r.style.display='none';return}
  const open=screenOpen()&&!s.big,done=s.done?s.done():false,can=s.next||done||s.big;
  let h='';
  if(open){const side=innerWidth>innerHeight*1.5,ex=!!t.exp;h='<div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap"><b style="font-size:10px;color:#7a4a00;flex:1 1 100%">'+uA('Guide ','الدليل ')+nA(t.i+'/'+(STEPS.length-1))+'</b><span style="flex:1 1 100%;font-size:11px;line-height:1.25;cursor:pointer" onclick="P3TUT.exp()"><b>'+sT(s)+'</b>'+(ex||!side?': '+sX(s).replace(/<[^>]+>/g,''):' <u>'+uA('more','المزيد')+'</u>')+'</span>'+(can?P3.btn(uA('Next','التالي'),'P3TUT.next()','green'):'')+'<span style="font-size:10px;text-decoration:underline;cursor:pointer" onclick="P3TUT.skip()">'+uA('Skip','تخطَّ')+'</span></div>'}
- else{h='<div style="font-size:11px;color:#7a4a00;font-weight:700">'+(s.big?uA('WELCOME','أهلًا بك'):uA('GUIDE ','الدليل ')+nA(t.i+'/'+(STEPS.length-1)))+'</div><div style="font-size:'+(s.big?15:13)+'px;font-weight:700;margin:1px 0">'+sT(s)+'</div><div style="font-size:12px">'+sX(s)+'</div><div style="display:flex;gap:6px;justify-content:flex-end;align-items:center;margin-top:5px">'
+ else{h='<div style="font-size:11px;color:#7a4a00;font-weight:700">'+(s.big?uA('WELCOME','البداية'):uA('GUIDE ','الدليل ')+nA(t.i+'/'+(STEPS.length-1)))+'</div><div style="font-size:'+(s.big?15:13)+'px;font-weight:700;margin:1px 0">'+sT(s)+'</div><div style="font-size:12px">'+sX(s)+'</div><div style="display:flex;gap:6px;justify-content:flex-end;align-items:center;margin-top:5px">'
   +(done?'<span style="color:#2a8a3a;font-weight:700;font-size:12px;margin-right:auto">&#10003; '+uA('Done','تم')+'</span>':'')+'<span style="font-size:11px;text-decoration:underline;cursor:pointer;margin-right:auto" onclick="P3TUT.skip()">'+uA('Skip guide','تخطَّ الدليل')+'</span>'+(s.big&&t.i===0?'<span style="font-size:11px;text-decoration:underline;cursor:pointer" onclick="P3TUT.never()">'+uA('Never show','لا تعرضه ثانية')+'</span>':'')+(!s.big&&!can?'<span style="font-size:11px;text-decoration:underline;cursor:pointer" onclick="P3TUT.next()">'+uA('Skip step','تخطَّ الخطوة')+'</span>':'')
   +(can?P3.btn(sB(s,'Next'),'P3TUT.next()','gold'):'')+'</div>'}
  {const side=open&&innerWidth>innerHeight*1.5;u.c.style.top=side?'44px':open?'2px':'40px';u.c.style.left=side?'8px':'50%';u.c.style.transform=side?'none':'translateX(-50%)';u.c.style.maxWidth=side?(t.exp?'236px':'104px'):'min(520px,calc(100% - 16px))';u.c.style.minWidth=side?'0':'260px';u.c.style.width=side?(t.exp?'236px':'104px'):'';}u.c.dir=isAr()?'rtl':'ltr';if(u.c._h!==h){u.c.innerHTML=h;u.c._h=h}u.c.style.display='block';
  /* ring on the target */
  let el=null;if(s.tgt&&!open){try{el=document.querySelector(s.tgt)}catch(e){}}
  if(el){const b=el.getBoundingClientRect();if(b.width>0){u.r.style.display='block';u.r.style.left=(b.left-4)+'px';u.r.style.top=(b.top-4)+'px';u.r.style.width=(b.width+2)+'px';u.r.style.height=(b.height+2)+'px'}else u.r.style.display='none'}else u.r.style.display='none'}
-function advance(){const t=T();t.i++;t.d0=Math.max(t.d0,S.day);if(t.i>=STEPS.length){finish();return}
+window._p3guard=0;document.addEventListener('click',function(e){if(Date.now()<window._p3guard&&!(e.target.closest&&e.target.closest('#p3coach'))){e.stopPropagation();e.preventDefault()}},true);
+function advance(){window._p3guard=Date.now()+600;const t=T();t.i++;t.d0=Math.max(t.d0,S.day);if(t.i>=STEPS.length){finish();return}
  const s=STEPS[t.i];if(s.id==='wait'||s.id==='embassy')t.d0=S.day;render()}
 function finish(){const t=T();if(t.done)return;t.done=1;S.hoff=1;const r=Math.round(P3.scale()*.5/1000)*1000+20000;if(!t.replay){S.coins+=r;S.gems=(S.gems||0)+5}
  P3.inbox('home',uA('Guide complete','اكتمل الدليل'),isAr()?('أنهيتَ البداية الموجَّهة'+(t.replay?'.':'. المكافأة: '+nA(fmt(r))+' عملة و'+nA(5)+' هيبة.')+' في القائمة، الاستراتيجية الكبرى، أهدافك التالية.'):('You finished the guided start'+(t.replay?'.':'. Reward: '+fmt(r)+' coins and 5 prestige.')+' Menu, Grand strategy has your next goals.'),null,uA('Advisor','المستشار'));try{toast(uA('Guide complete','اكتمل الدليل'))}catch(e){}
@@ -6771,13 +6810,13 @@ X.explain=function(el){
  let h='<div style="font-size:12px;margin-bottom:4px">You tapped: <b>'+(r&&r.label||X.clean(c)||X.clean(own)||'This number').replace(/</g,'&lt;')+'</b>'+(num?' (<b>'+num.trim()+'</b>)':'')+'</div>'+(r?'<div style="font-size:12px;margin-bottom:4px">'+r.how+'</div>':'')+'<div style="font-size:12px;font-weight:700">Right now</div>'+lines.map(function(x){return'<div style="font-size:12px;margin:1px 0">&bull; '+x+'</div>'}).join('');
  X.last={key:r?r.key:'fallback',lines:lines};
  closeModal&&0;
- fmodal(mdl('<div class="bn"><span>'+(r?r.title:'About this number')+'</span></div><div style="padding:6px 12px;max-height:280px;overflow:auto">'+h+'</div><div class="mfoot">'+(r&&r.go?'<div class="btn gold" onclick="closeModal();'+r.go+'">'+r.btn+'</div>':'')+'<div class="btn green" onclick="closeModal()">Close</div></div>','min(500px,calc(100% - 16px))'));
+ fmodal(mdl('<div class="bn"><span>'+(r?r.title:(P3.isAr()?'عن هذا الرقم':'About this number'))+'</span></div><div style="padding:6px 12px;max-height:280px;overflow:auto">'+h+'</div><div class="mfoot">'+(r&&r.go?'<div class="btn gold" onclick="closeModal();'+r.go+'">'+r.btn+'</div>':'')+'<div class="btn green" onclick="closeModal()">Close</div></div>','min(500px,calc(100% - 16px))'));
  return X.last};
 /* entry: explain mode ("?" button) and long press */
 X.mode=false;
-function setMode(v){X.mode=v;document.body.classList.toggle('p3xon',v);const b=document.getElementById('p3xbtn');if(b)b.style.background=v?'#ffd24a':'rgba(20,30,45,.85)';if(v)toast('Explain mode: tap any number')}
+function setMode(v){X.mode=v;document.body.classList.toggle('p3xon',v);const b=document.getElementById('p3xbtn');if(b)b.style.background=v?'#ffd24a':'rgba(20,30,45,.85)';if(v)toast(P3.isAr()?'وضع الشرح: اضغط أي رقم':'Explain mode: tap any number')}
 X.toggle=function(){setMode(!X.mode)};
-function ensureBtn(){try{const h=document.getElementById('hudr');if(!h||document.getElementById('p3xbtn')||S.pick)return;const b=document.createElement('div');b.id='p3xbtn';b.className='fb';b.textContent='?';b.title='Explain a number';b.style.cssText='display:flex;align-items:center;justify-content:center;font:800 20px Georgia,serif;color:#fff;border:2px solid #b8912f;border-radius:50%;background:rgba(20,30,45,.85)';b.setAttribute('onclick','P3X.toggle()');h.appendChild(b)}catch(e){}}
+function ensureBtn(){try{const h=document.getElementById('hudr');const ex=document.getElementById('p3xbtn');if(ex){const tt=P3.isAr()?'اشرح رقمًا':'Explain a number';if(ex.title!==tt)ex.title=tt;return}if(!h||S.pick)return;const b=document.createElement('div');b.id='p3xbtn';b.className='fb';b.textContent='?';b.title=P3.isAr()?'اشرح رقمًا':'Explain a number';b.style.cssText='display:flex;align-items:center;justify-content:center;font:800 20px Georgia,serif;color:#fff;border:2px solid #b8912f;border-radius:50%;background:rgba(20,30,45,.85)';b.setAttribute('onclick','P3X.toggle()');h.appendChild(b)}catch(e){}}
 setInterval(ensureBtn,1500);
 document.addEventListener('click',function(e){if(X.swallow){X.swallow=0;e.stopPropagation();e.preventDefault();return}
  if(!X.mode)return;const t=e.target;if(!t||t.closest('#p3xbtn')||t.closest('#p3coach')||t.closest('.btn.green'))return;if(!t.closest||!(t.closest('.dlg')||t.closest('#top')||t.closest('#hudl')||t.closest('#stat')||t.closest('#fl')||t.closest('#f1')||t.closest('#f2')))return;
@@ -6787,7 +6826,7 @@ document.addEventListener('pointerdown',function(e){const t=e.target;if(!t.close
 ['pointerup','pointercancel'].forEach(function(k){document.addEventListener(k,function(){clearTimeout(lp)},true)});
 document.addEventListener('pointermove',function(e){if(Math.abs(e.clientX-lx)+Math.abs(e.clientY-ly)>12)clearTimeout(lp)},true);
 P3.reg('explain','Explain a number','Tap "?" on the right, then any number: you get its live causes. Or long-press any number.',function(){closeModal();setMode(true)},function(){return R.length+' explanation rules'});
-const _pc=pickCountry;pickCountry=function(){const r=_pc.apply(this,arguments);try{const b=document.querySelector('.dlg .bn');if(b&&!document.getElementById('p3cap')){const d=document.createElement('div');d.id='p3cap';d.style.cssText='font-size:11px;padding:2px 10px;opacity:.85;text-align:center';let m='?';try{m=n(RANK29.ranks().army.mine)}catch(e){}d.textContent='The number is each country\'s army power. Yours: '+m+'. Hold a row to see more.';b.parentNode.insertBefore(d,b.nextSibling)}}catch(e){}return r};
+const _pc=pickCountry;pickCountry=function(){const r=_pc.apply(this,arguments);try{const b=document.querySelector('.dlg .bn');if(b&&!document.getElementById('p3cap')){const d=document.createElement('div');d.id='p3cap';d.style.cssText='font-size:11px;padding:2px 10px;opacity:.85;text-align:center';let m='?';try{m=n(RANK29.ranks().army.mine)}catch(e){}d.textContent=P3.isAr()?'الرقم هو قوة جيش كل دولة. قوتك: '+m+'. اضغط مطولًا على أي صف لترى المزيد.':'The number is each country\'s army power. Yours: '+m+'. Hold a row to see more.';b.parentNode.insertBefore(d,b.nextSibling)}}catch(e){}return r};
 X.rules=R;
 /* ---- test ---- */
 if(/^#p3t40/.test(location.hash)){setTimeout(async function(){const out={err:[],cov:{}};window.addEventListener('error',function(e){out.err.push(String(e.message))});
@@ -6825,7 +6864,7 @@ const st=document.createElement('style');st.textContent='@keyframes p3emb{0%,100
 const _rs=renderSheet;
 renderSheet=function(){const r=_rs.apply(this,arguments);try{
  const iso=SH&&SH.iso;if(!iso||!(window.fl))return r;const f=fl(iso);if(f.embassy)return r;
- const c=document.querySelector('.acard[onclick*="actClick(\'embassy\')"]');if(c&&!c.classList.contains('p3emb')){c.classList.add('p3emb');const t=document.createElement('div');t.className='p3embtag';t.textContent='START HERE';c.appendChild(t)}
+ const c=document.querySelector('.acard[onclick*="actClick(\'embassy\')"]');if(c){if(!c.classList.contains('p3emb')){c.classList.add('p3emb');const t0=document.createElement('div');t0.className='p3embtag';c.appendChild(t0)}const tg=c.querySelector('.p3embtag');if(tg){const s1=P3.isAr()?'ابدأ من هنا':'START HERE';if(tg.textContent!==s1)tg.textContent=s1}}
 }catch(e){}return r};
 ['doRes','doBuild','doTrain','runAct'].forEach(function(k){try{const o=window[k];if(typeof o==='function')window[k]=function(){const r=o.apply(this,arguments);try{setTimeout(function(){window.NEXT23&&NEXT23.paint()},50)}catch(e){}return r}}catch(e){}});
 if(/^#p3t50/.test(location.hash)){setTimeout(function(){const out={err:[]};window.addEventListener('error',function(e){out.err.push(String(e.message))});
@@ -6915,9 +6954,12 @@ if(/^#p3t55/.test(location.hash)){setTimeout(function(){const out={err:[]};windo
 (function(){
  const _r=renderSheet;
  renderSheet=function(){_r();try{
-  const sb=document.querySelector('.dlg .stats');if(!sb||document.getElementById('p3war'))return;
-  const d=document.createElement('div');d.id='p3war';d.className='p3war';
-  d.innerHTML='<span class="btn p3wb" style="background:linear-gradient(#d84a3a,#8a1a1a);color:#fff" onclick="openAttack(SH.iso)">'+ic('swords',14)+' War</span><span class="btn p3wb p3wm" onclick="sheetPage((SH.pg+1)%4)">'+['More: spy, coup','More: gifts, aid','More: facts','Back to diplomacy'][SH.pg]+'</span>';
+  const sb=document.querySelector('.dlg .stats');if(!sb)return;
+  const A=P3.isAr();
+  const wl=A?['المزيد: تجسس، انقلاب','المزيد: هدايا، معونة','المزيد: حقائق','رجوع للدبلوماسية']:['More: spy, coup','More: gifts, aid','More: facts','Back to diplomacy'];
+  const hh='<span class="btn p3wb" style="background:linear-gradient(#d84a3a,#8a1a1a);color:#fff" onclick="openAttack(SH.iso)">'+ic('swords',14)+' '+(A?'حرب':'War')+'</span><span class="btn p3wb p3wm" onclick="sheetPage((SH.pg+1)%4)">'+wl[SH.pg]+'</span>';
+  let d=document.getElementById('p3war');if(d){if(d.innerHTML!==hh)d.innerHTML=hh;return}
+  d=document.createElement('div');d.id='p3war';d.className='p3war';d.innerHTML=hh;
   sb.parentNode.insertBefore(d,sb.nextSibling)}catch(e){}};
  const st=document.createElement('style');st.textContent='.p3war{display:flex;justify-content:center;gap:6px;margin:3px 0 2px}@media(max-width:600px){.dlg .stats{flex-wrap:wrap!important;white-space:normal!important;overflow:visible!important}}.p3wm{background:linear-gradient(#3a7a8a,#1f4a5a);color:#fff;margin-left:4px}.p3wb{display:inline-flex;gap:4px;align-items:center;padding:0 10px;min-height:24px;height:24px;font-size:12px}.p3wt{font-size:11px;color:#2a4a6a;text-decoration:underline}';document.head.appendChild(st);
  if(/^#p3t65/.test(location.hash)){setTimeout(function(){const out={err:[]};
@@ -6999,29 +7041,41 @@ pv10=function(o,tk){let s=_pv.apply(this,arguments);try{const f=(o&&o.fx)||{};co
 /* ---------- queue a chapter into the normal scene card ---------- */
 function entry(b){let EV=null;try{EV=EVENTS}catch(e){}if(!EV)EV=window.EVENTS2||[];
  for(let i=0;i<EV.length;i++)if(EV[i].id===b.id)return EV[i];return null}
+function isAr9(){try{return !!(window.PREF22&&PREF22.lang==='ar')}catch(e){return false}}
+/* the ticker line: build it in Arabic when the game is in Arabic, and register the exact
+   English sentence in AR4.s so the journal and the ticker translate after a language flip */
+function tickLine(b,tk){
+ const en=tok10(b.title,tk)+'. Open it to decide.';let ar='';
+ try{const ti=ST.arTitle?ST.arTitle(b,tk):'';if(ti)ar=ti+'. افتحها لتقرر.'}catch(e){}
+ let A=false;try{A=window.PREF22&&PREF22.lang==='ar'}catch(e){}
+ return (A&&ar)?ar:en}
+function en2ar(en,ar){window.AR4.s[en]=ar;return ar}
 function show(b){const q=Q();const cx=ST.cx();
  const e0=entry(b);
  if(b.optsFor){try{const o=b.optsFor(cx);if(e0&&o&&o.length){e0.opts=o;e0._en={title:b.title,text:b.text,opts:o.map(function(x){return{t:x.t,log:x.log}}),adv:Object.assign({},b.adv||{})};try{if(window.PREF22&&PREF22.lang==='ar'&&window.AR4apply)AR4apply()}catch(e){}}}catch(err){console.log('story opts',err)}}
  const tk=ST.tk(b,cx);
+ try{ST.res(b,tk)}catch(e){}
  S.scene9={id:b.id,tk:tk,d0:S.day};q.pending=b.id;P3.st().story=q;
  try{inbox10({cat:b.cat||'politics',title:tok10(b.title,tk),from:b.from||'Your office',story:b.id,
    body:'<p class="pt" style="font-size:12px">Why now: '+tok10('{cause}',tk)+'</p><p class="pt" style="font-size:12px;opacity:.85">The decision is open for '+(b.lapse||14)+' days. No answer is also an answer.</p><div class="btn gold" style="margin-top:6px" onclick="openScene9()">Open the chapter</div>'});
   try{ST.mailStamp&&ST.mailStamp(b,tk)}catch(e){console.log('mail stamp',e)}
-  wnews(tok10(b.title,tk)+'. Open it to decide.')}catch(e){console.log('story show',e)}}
+  wnews(tickLine(b,tk))}catch(e){console.log('story show',e)}}
 
 
 /* ---------- the chapter card: cause, text, advisers, and the options always in the footer ---------- */
 ST.card=function(){const it=S.scene9;const b=it&&ST.byId(it.id);if(!b)return false;
  const q=Q();const a=ST.actOf(q.act);const tk=it.tk||{};const t=function(x){return tok10(x||'',tk)};
  const idx=a?a.chapters.indexOf(b.id)+1:0;const n=a?a.chapters.length:0;
- let h='<div class="bn"><span style="display:flex;align-items:center;gap:6px;min-width:0"><span style="font-size:11px;opacity:.85;flex:none">Act '+(a?a.roman:'')+' &middot; '+idx+'/'+n+'</span><b style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+t(b.title)+'</b></span></div>';
+ const AR=isAr9();const rs=(function(){try{return ST.res?ST.res(b,tk):null}catch(e){return null}})()||{};
+ const T=function(x){return (AR&&rs.title&&x===b.title)?rs.title:(AR&&rs.text&&x===b.text)?rs.text:t(x)};
+ let h='<div class="bn"><span style="display:flex;align-items:center;gap:6px;min-width:0"><span style="font-size:11px;opacity:.85;flex:none">'+(AR?'الفصل ':'Act ')+(a?a.roman:'')+' &middot; '+idx+'/'+n+'</span><b style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+T(b.title)+'</b></span></div>';
  h+='<div style="padding:6px 10px;overflow:auto;max-height:calc(100% - 118px);font-size:12px">';
- h+='<div style="padding:4px 7px;background:rgba(255,244,214,.9);border-left:3px solid #b8912f;border-radius:4px;font-size:11px;line-height:1.3"><b>Why now:</b> '+t('{cause}')+'</div>';
- h+='<p class="pt" style="font-size:12px;margin:6px 0 4px">'+t(b.text)+'</p>';
- ['war','fin','for','spy','ppl'].forEach(function(k){if(b.adv&&b.adv[k])h+='<div style="font-size:11px;line-height:1.3;margin:2px 0"><b style="opacity:.7">'+({fin:'Treasurer',war:'General',for:'Foreign adviser',spy:'Spymaster',ppl:'Voice of the people'}[k])+':</b> '+t(b.adv[k])+'</div>'});
- h+='<div style="font-size:11px;opacity:.7;margin-top:5px">Open for '+(b.lapse||14)+' days. No answer is also an answer.</div>';
+ h+='<div style="padding:4px 7px;background:rgba(255,244,214,.9);border-left:3px solid #b8912f;border-radius:4px;font-size:11px;line-height:1.3"><b>'+(AR?'لماذا الآن':'Why now')+':</b> '+t('{cause}')+'</div>';
+ h+='<p class="pt" style="font-size:12px;margin:6px 0 4px">'+T(b.text)+'</p>';
+ ['war','fin','for','spy','ppl'].forEach(function(k){if(b.adv&&b.adv[k])h+='<div style="font-size:11px;line-height:1.3;margin:2px 0"><b style="opacity:.7">'+({fin:'Treasurer',war:'General',for:'Foreign adviser',spy:'Spymaster',ppl:'Voice of the people'}[k])+':</b> '+(AR&&rs.adv&&rs.adv[k]?rs.adv[k]:t(b.adv[k]))+'</div>'});
+ h+='<div style="font-size:11px;opacity:.7;margin-top:5px">'+(AR?('مفتوح '+ST.NAr(b.lapse||14)+' يومًا. عدم الرد هو أيضًا رد.'):('Open for '+(b.lapse||14)+' days. No answer is also an answer.'))+'</div>';
  h+='</div><div class="mfoot" style="flex-wrap:wrap;gap:6px">';
- (b.opts||[]).forEach(function(o,i){h+='<div class="btn '+(i?'green':'gold')+'" style="flex:1 1 180px;min-width:140px;flex-direction:column;line-height:1.2;padding:3px 8px;height:auto" onclick="pick9('+i+')"><b style="font-size:12px">'+t(o.t)+'</b><span style="font-size:11px;font-weight:700;background:rgba(255,248,224,.95);border-radius:6px;padding:1px 6px;margin-top:2px;text-shadow:none">'+pv10(o,tk)+'</span></div>'});
+ (b.opts||[]).forEach(function(o,i){h+='<div class="btn '+(i?'green':'gold')+'" style="flex:1 1 180px;min-width:140px;flex-direction:column;line-height:1.2;padding:3px 8px;height:auto" onclick="pick9('+i+')"><b style="font-size:12px">'+((AR&&rs.opts&&rs.opts[i]&&rs.opts[i][0])?rs.opts[i][0]:t(o.t))+'</b><span style="font-size:11px;font-weight:700;background:rgba(255,248,224,.95);border-radius:6px;padding:1px 6px;margin-top:2px;text-shadow:none">'+pv10(o,tk)+'</span></div>'});
  h+='</div>';
  fmodal(mdl(h,'min(680px,calc(100% - 12px))'));return true};
 const _os=openScene9;
@@ -7054,7 +7108,7 @@ function advance(){const q=Q();q.act=q.act+1;q.actDay=S.day;q.nextDay=S.day+3;
  P3.st().story=q;
  try{chron9('Act '+q.act+' begins: '+(a?a.name:''));
   if(a)inbox10({cat:'politics',title:'Act '+q.act+': '+a.name,from:'The story',body:'<p class="pt" style="font-size:12px">'+a.open+'</p>'});
-  if(a)wnews('Act '+q.act+': '+a.name)}catch(e){}}
+  if(a)wnews((window.PREF22&&PREF22.lang==='ar')?('الفصل \u2066'+q.act+'\u2069: '+((a.ar&&a.ar.name)||a.name)):('Act '+q.act+': '+a.name))}catch(e){}}
 
 /* ---------- which chapter is waiting for the slot, if any ---------- */
 ST.due=function(){const q=Q();if(!MY||!S.day||S.over)return null;
@@ -7086,6 +7140,15 @@ const _pe=pickEvent10;
 pickEvent10=function(){try{if(!S.scene9&&ST.due())return null}catch(e){}return _pe.apply(this,arguments)};
 const _td=tickDay;
 tickDay=function(){try{pre()}catch(e){console.log('story pre',e)}const r=_td.apply(this,arguments);return r};
+
+/* the red strip that announces a waiting decision: its title follows the language too */
+const _nb9=window.setNB9;
+if(typeof _nb9==='function')window.setNB9=function(){const r=_nb9.apply(this,arguments);
+ try{if(!S.scene9)return r;const b=ST.byId(S.scene9.id);if(!b)return r;
+  const sp=document.querySelector('#newsbar span');if(!sp)return r;const tk=S.scene9.tk||{};
+  const ti=isAr9()?(ST.arTitle?ST.arTitle(b,tk):''):'';if(!ti)return r;
+  sp.textContent=ti+'. اضغط هنا أو افتح الوارد.';sp.classList.add('on')}catch(e){}
+ return r};
 
 /* ---------- the screen ---------- */
 ST.sum=function(){const q=Q();const a=ST.actOf(q.act);if(!a)return'';
@@ -7591,7 +7654,7 @@ const ST=window.P3S;if(!ST)return;const A=ST.AR=ST.AR||{beats:{},vars:{},alt:{},
 const N=function(x){return '\u2066'+x+'\u2069'};
 const cn=function(iso){try{return tok10('{x}',{x:iso})}catch(e){return iso}};
 ST.cnAr=cn;ST.NAr=N;
-const R=function(r){try{return tok10('{res}',{res:r})}catch(e){return r}};
+const R=function(r){try{if(!r||r==='supplies')return 'المؤن';const q=tok10('{res}',{res:r});return /[A-Za-z]{3,}/.test(q)?'المؤن':q}catch(e){return r}};
 ST.RAr=R;
 Object.assign(A.ui,{'Act':'الفصل','Why now:':'لماذا الآن:','is locked':'مقفل','What the story reads right now':'ما تقرأه القصة الآن','Decide':'قرّر','waiting':'بانتظار دوره','No answer':'بلا رد','Next chapter starts when:':'تبدأ الحلقة التالية عندما:','The story so far':'القصة حتى الآن','Day':'يوم','begins':'يبدأ','Acts':'الفصول','now':'الآن','done':'انتهى','locked':'مقفل','after Act':'بعد الفصل','Story campaign':'الحملة القصصية','Chronicle':'السجل','Close':'إغلاق'});
 A.acts[1]={name:'الأيام الخمسون الأولى',open:'أنت الآن في الحكم. الدفاتر أسوأ مما قالت الحملة، والجيران يختبرونك، والجيش يراقب ما تدفعه له. لا شيء هنا للتجربة: كل قرار يترك علامة يقرؤها الفصل الثاني عليك.',goal:'اجلس على الكرسي، وواجه أول أزمة، وقرّر أي نوع من الحكومات هذه.'};
@@ -7897,8 +7960,25 @@ ST.arInstall=function(){try{
   if(a.c)b.causeAr=a.c});
  for(const k in A.alt)AR4.s[k]=A.alt[k];
  for(const k in A.vars)AR4.n[k.toLowerCase()]=A.vars[k];
+ AR4.n['supplies']=AR4.n['supplies']||'المؤن';AR4.n['goods']=AR4.n['goods']||'البضائع';
  ST.acts.forEach(function(a){if(A.acts[a.n])a.ar=A.acts[a.n]});
  if(isAr()&&window.AR4apply)AR4apply()}catch(e){console.log('story ar install',e)}};
+/* resolved chapter strings: the Arabic text with its tokens filled in for this firing, and the same
+   English/Arabic pair registered in AR4.s so every surface that renders the title (inbox row, card,
+   mail, ticker, banner) swaps language with the rest of the game */
+function arPut(en,ar){try{if(!en||!ar||en===ar)return;window.AR4.s[en]=ar}catch(e){}}
+ST.res=function(b,tk){try{
+ const A=ST.AR&&ST.AR.beats&&ST.AR.beats[b.id];if(!A)return null;const k=tk||{};
+ const tE=function(x){try{return tok10(x,k)}catch(e){return x}};
+ const o={title:A.ti?tE(A.ti):'',text:A.tx?tE(A.tx):'',opts:[],adv:{}};
+ (A.o||[]).forEach(function(x){o.opts.push(x?[x[0]?tE(x[0]):'',x[1]?tE(x[1]):'']:null)});
+ if(A.adv)for(const q in A.adv)o.adv[q]=tE(A.adv[q]);
+ arPut(tE(b.title),o.title);arPut(tE(b.text),o.text);
+ (b.opts||[]).forEach(function(op,i){const x=(A.o||[])[i];if(!x)return;if(x[0])arPut(tE(op.t),tE(x[0]));if(x[1]&&op.log)arPut(tE(op.log),tE(x[1]))});
+ if(A.adv&&b.adv)for(const q in A.adv)if(b.adv[q])arPut(tE(b.adv[q]),o.adv[q]);
+ return o}catch(e){return null}};
+ST.arTitle=function(b,tk){const r=ST.res(b,tk);return (r&&r.title)||''};
+ST.arText=function(b,tk){const r=ST.res(b,tk);return (r&&r.text)||''};
 ST.cause=function(b,cx){let c='';try{c=(isAr()&&b.causeAr)?b.causeAr(cx):(b.cause?b.cause(cx):'')}catch(e){}return c};
 ST.actT=function(a,k){return isAr()&&a.ar&&a.ar[k]?a.ar[k]:a[k]};
 const U=function(en){return ST.AR.ui[en]&&isAr()?ST.AR.ui[en]:en};
@@ -7983,7 +8063,7 @@ ST.open=function(){ST.reg();const q=ST.q();const cx=ST.cx();const a=ST.actOf(q.a
  let h='<div style="background:rgba(255,255,255,.5);border:1px solid rgba(120,90,30,.35);border-radius:8px;padding:6px 8px;margin-bottom:6px"><b style="font-size:13px">'+U('Act')+' '+a.roman+': '+ST.actT(a,'name')+'</b><div style="'+sm+';opacity:.85;margin-top:2px">'+ST.actT(a,'goal')+'</div></div>';
  const rv=cx.rival?(isAr()?ST.cnAr(cx.rival.iso):P3.name(cx.rival.iso)):'';
  h+='<div style="'+sm+';background:rgba(255,255,255,.4);border-radius:6px;padding:5px 7px;margin-bottom:4px"><b>'+U('What the story reads right now')+'</b><div style="margin-top:2px;line-height:1.5">'
-  +(isAr()?'الرضا الشعبي '+num(Math.round(cx.appr)+'%')+' &middot; الخزينة تكفي '+num(Math.round(cx.days))+' يومًا &middot; الجيش مقابل '+rv+' '+num(cx.ra.toFixed(2))+'x'+(cx.weak?' &middot; العلاقات مع '+ST.cnAr(cx.weak.iso)+' '+num(Math.round(cx.rel(cx.weak.iso))):'')
+  +(isAr()?'الرضا الشعبي '+num(Math.round(cx.appr)+'%')+' &middot; الخزينة تكفي '+num(Math.round(cx.days))+' يومًا &middot; <span style="white-space:nowrap">جيش '+rv+' يعادل '+num(Math.round(cx.ra*100)+'%')+' من جيشك</span>'+(cx.weak?' &middot; <span style="white-space:nowrap">العلاقات مع '+ST.cnAr(cx.weak.iso)+' '+num(Math.round(cx.rel(cx.weak.iso)))+'</span>':'')
   :'Mood '+Math.round(cx.appr)+'% &middot; treasury '+Math.round(cx.days)+' days &middot; army vs '+rv+' '+cx.ra.toFixed(2)+'x'+(cx.weak?' &middot; '+cx.weak.name+' relations '+Math.round(cx.rel(cx.weak.iso)):''))+'</div></div>';h+='<!--NX-->';
  a.chapters.forEach(function(id,i){const b=ST.byId(id);if(!b)return;const d=q.done[id];const tk=ST.tk(b,cx);
   let ev=null;try{ev=EVENTS.find(function(e){return e.id===id})}catch(e){}
@@ -8022,7 +8102,8 @@ ST.mailSync=function(){(S.inbox10||[]).forEach(function(m){if(!m.story||!m.sc)re
  const b=ST.byId(m.story);if(!b)return;const A=ar();
  const ev=(function(){try{return EVENTS.find(function(e){return e.id===b.id})}catch(e){return null}})();
  const tk=Object.assign({},m.stk||{});
- m.title=tok10((ev&&ev.title)||b.title,tk);
+ try{ST.res(b,tk)}catch(e){}
+ m.title=A?((ST.arTitle&&ST.arTitle(b,tk))||tok10((ev&&ev.title)||b.title,tk)):tok10((ev&&ev.title)||b.title,tk);
  m.from=A?(ST.AR&&ST.AR.alt[m.sfrom])||m.sfrom:m.sfrom;
  const lap=b.lapse||14;
  m.body='<p class="pt" style="font-size:12px">'+(A?'لماذا الآن: ':'Why now: ')+(A?m.sc.ar:m.sc.en)+'</p><p class="pt" style="font-size:12px;opacity:.85">'+(A?'القرار مفتوح '+ST.NAr(lap)+' يومًا. عدم الرد هو أيضًا رد.':'The decision is open for '+lap+' days. No answer is also an answer.')+'</p>'+(S.scene9&&S.scene9.id===b.id?'<div class="btn gold" style="margin-top:6px" onclick="openScene9()">'+(A?'افتح الحلقة':'Open the chapter')+'</div>':'')})};
@@ -8341,23 +8422,519 @@ if(/^#p3t76/.test(location.hash)){setTimeout(function(){const out={err:[]};
  P3.report('P3T76',out)},4200)}
 })();
 
+/* p3_80_events.js (lane 5, phase 3): event library top-up. 20 random events that are drawn only while their
+   cause is true. Each card opens with "Why now:" and the live numbers read when it fired, and every effect
+   chip is built from the same fx the choice applies. They join the normal EVENTS list (not chain-only), so the
+   weekly director, the inbox, the news bar, the chronicle and pick9 all work as for the older events.
+   Arabic is authored beside each event (ar:{...}) and installed into AR4.s, like the story. */
+(function(){
+const P3=window.P3,ST=window.P3S;if(!P3||!ST)return;
+const LB=window.P3LB=window.P3LB||{defs:[]};
+const r0=Math.round,N=function(x){return '\u2066'+x+'\u2069'};
+const nmE=function(i){try{return CD[i].name}catch(e){return i||''}};
+const nmA=function(i){try{return ST.cnAr(i)}catch(e){return i||''}};
+const resE=function(k){try{return RESN9[k]||k}catch(e){return k}};
+const resA=function(k){try{return ST.RAr(k)}catch(e){return k}};
+const fl=function(n){return !!(S.fl10&&S.fl10[n])};
+const isAr=function(){try{return PREF22&&PREF22.lang==='ar'}catch(e){return false}};
+function withLang(l,fn){const o=PREF22.lang;PREF22.lang=l;try{return fn()}finally{PREF22.lang=o}}
+LB.wl=withLang;
+LB.e=function(d){LB.defs.push(d);return d};
+LB.byId=function(id){for(let i=0;i<LB.defs.length;i++)if(LB.defs[i].id===id)return LB.defs[i];return null};
+
+/* live readings: the story's reader plus the tokens the event engine bound for this draw */
+LB.cx=function(c){const x=ST.cx();const k=c||(function(){try{return ctx10()||{}}catch(e){return{}}})();const t=k.tok||{};
+ x.nb=t.nb||null;x.rv=t.rival||(x.rival&&x.rival.iso)||null;x.pt=t.patron||(x.patron&&x.patron.iso)||null;
+ x.warNear=!!k.warNear;
+ const pk=S.peak10||{};x.fpct=pk.food>0&&S.res?r0(100*S.res.food/pk.food):100;
+ x.rs=null;['iron','oil','wood','concrete'].forEach(function(q){if(!x.rs&&(x.short||[]).indexOf(q)>=0)x.rs=q});
+ x.rpct=function(q){return pk[q]>0&&S.res?r0(100*S.res[q]/pk[q]):100};
+ x.hea=S.min&&S.min.hea!=null?S.min.hea:1;
+ return x};
+const ratio=function(x){return (Math.round(x.ra*10)/10).toFixed(1)};
+
+/* ================= the 20 events ================= */
+LB.e({id:'lb_bread',cat:'economy',w:2,cd:70,
+ when:function(x){return x.fpct<60&&x.appr<72},
+ c:function(x){return 'Your food stock is at '+x.fpct+'% of its peak and mood is '+r0(x.appr)+'%.'},
+ ca:function(x){return 'مخزون الغذاء عندك عند '+N(x.fpct+'%')+' من أعلى مستوى وصل إليه، والرضا '+N(r0(x.appr)+'%')+'.'},
+ t:'Bread prices jump',x:'Bakeries in the big cities have raised the price of bread twice this month. Queues form before dawn and the mood in the poor districts is turning.',
+ opts:[{t:'Subsidize bread',cost:{coins:.04},fx:{appr:+3},log:'You subsidized bread.'},
+       {t:'Import grain',cost:{coins:.06},fx:{res:{food:+0.2},appr:+1},log:'You imported grain to calm the bakeries.'},
+       {t:'Wait it out',fx:{appr:-3},log:'You left the bread price alone.'}],
+ ar:{t:'قفزة في سعر العيش',x:'رفعت المخابز في المدن الكبرى سعر العيش مرتين هذا الشهر. الطوابير تبدأ قبل الفجر، والمزاج في الأحياء الفقيرة يتغير.',
+  o:[['ادعم العيش','دعمت العيش.'],['استورد قمحًا','استوردت قمحًا لتهدئة المخابز.'],['انتظر','تركت سعر العيش على حاله.']]}});
+
+LB.e({id:'lb_invest',cat:'economy',w:1.5,cd:90,
+ when:function(x){return x.pt&&x.days>50&&x.rel(x.pt)>35&&!fl('lb_invest')},
+ c:function(x){return 'The treasury covers '+r0(x.days)+' days and relations with '+nmE(x.pt)+' stand at '+r0(x.rel(x.pt))+'.'},
+ ca:function(x){return 'الخزينة تكفي '+N(r0(x.days))+' يومًا، والعلاقات مع '+nmA(x.pt)+' عند '+N(r0(x.rel(x.pt)))+'.'},
+ t:'{patron} wants a stake in your ports',x:'A fund from {patron} offers to buy a share of your ports. The money would come at once, but the fund wants a seat on the board.',
+ opts:[{t:'Sell the stake',fx:{coins:+0.12,appr:-2,rel:{patron:+3},flag:'lb_invest'},log:'You sold a stake in the ports to {patron}.'},
+       {t:'Offer a smaller stake',fx:{coins:+0.05,rel:{patron:+1}},log:'You sold a small stake in the ports.'},
+       {t:'Decline',fx:{prestige:+1,appr:+1},log:'You kept the ports in national hands.'}],
+ ar:{t:'{patron} تريد حصة في موانئك',x:'يعرض صندوق من {patron} شراء حصة من موانئك. المال يصل فورًا، لكن الصندوق يطلب مقعدًا في مجلس الإدارة.',
+  o:[['بع الحصة','بعت حصة في الموانئ إلى {patron}.'],['اعرض حصة أصغر','بعت حصة صغيرة في الموانئ.'],['ارفض','أبقيت الموانئ في يد الدولة.']]}});
+
+LB.e({id:'lb_windfall',cat:'economy',w:1.5,cd:80,
+ when:function(x){return x.days>110},
+ c:function(x){return 'The treasury covers '+r0(x.days)+' days of spending, well above a safe cushion.'},
+ ca:function(x){return 'الخزينة تكفي '+N(r0(x.days))+' يومًا من الإنفاق، أكثر بكثير من الاحتياطي الآمن.'},
+ t:'A surplus after a strong quarter',x:'The finance ministry reports more money than the budget needs. Every ministry already has a plan for it.',
+ opts:[{t:'Cut taxes',fx:{taxr:-2,appr:+3},log:'You cut taxes from the surplus.'},
+       {t:'Fund schools and clinics',cost:{coins:.06},fx:{min:{edu:+1,hea:+1},appr:+1},log:'You spent the surplus on schools and clinics.'},
+       {t:'Keep it in reserve',fx:{prestige:+1},log:'You kept the surplus in reserve.'}],
+ ar:{t:'فائض بعد ربع قوي',x:'تقول وزارة المالية إن المال أكثر مما تحتاجه الميزانية. وكل وزارة عندها خطة له.',
+  o:[['اخفض الضرائب','خفضت الضرائب من الفائض.'],['موّل المدارس والعيادات','أنفقت الفائض على المدارس والعيادات.'],['احتفظ به احتياطيًا','أبقيت الفائض احتياطيًا.']]}});
+
+LB.e({id:'lb_taxcheat',cat:'economy',w:1.5,cd:70,
+ when:function(x){return x.tax>=24&&x.days<60},
+ c:function(x){return 'The tax rate is '+r0(x.tax)+'% and the treasury covers only '+r0(x.days)+' days.'},
+ ca:function(x){return 'معدل الضريبة '+N(r0(x.tax)+'%')+' والخزينة لا تكفي إلا '+N(r0(x.days))+' يومًا.'},
+ t:'Big firms pay less than shops',x:'The revenue office finds that large companies pay a smaller share of their profit than the corner shops do.',
+ opts:[{t:'Audit the big firms',fx:{coins:+0.06,appr:+1},log:'You ordered audits of the big firms.'},
+       {t:'Raise rates on everyone',fx:{taxr:+2,appr:-3},log:'You raised the tax rate on everyone.'},
+       {t:'Leave it',log:'You left the tax system as it was.'}],
+ ar:{t:'الشركات الكبرى تدفع أقل من المحلات',x:'يكتشف مكتب الضرائب أن الشركات الكبيرة تدفع من أرباحها نسبة أقل مما تدفعه المحلات الصغيرة.',
+  o:[['دقّق في حسابات الكبار','أمرت بتدقيق حسابات الشركات الكبرى.'],['ارفع النسبة على الجميع','رفعت الضريبة على الجميع.'],['اتركها','تركت نظام الضرائب كما هو.']]}});
+
+LB.e({id:'lb_youth',cat:'politics',w:2,cd:70,
+ when:function(x){return x.appr<62&&x.opp>40},
+ c:function(x){return 'Mood is '+r0(x.appr)+'% and the opposition holds '+r0(x.opp)+' points.'},
+ ca:function(x){return 'الرضا '+N(r0(x.appr)+'%')+' والمعارضة عند '+N(r0(x.opp))+' نقطة.'},
+ t:'Graduates write an open letter',x:'Thousands of graduates have no work. Their letter is read in every café, and the opposition has offered to carry it to parliament.',
+ opts:[{t:'Launch a jobs programme',cost:{coins:.05},fx:{appr:+4},log:'You launched a jobs programme for graduates.'},
+       {t:'Open army recruitment',cost:{coins:.03},fx:{army:+0.02,appr:+1},log:'You opened army recruitment to graduates.'},
+       {t:'Dismiss the letter',fx:{appr:-3,opp:+2},log:'You dismissed the graduates\' letter.'}],
+ ar:{t:'الخريجون يكتبون رسالة مفتوحة',x:'آلاف الخريجين بلا عمل. رسالتهم تُقرأ في كل مقهى، وعرضت المعارضة أن تحملها إلى البرلمان.',
+  o:[['أطلق برنامج وظائف','أطلقت برنامج وظائف للخريجين.'],['افتح التجنيد في الجيش','فتحت باب الجيش أمام الخريجين.'],['تجاهل الرسالة','تجاهلت رسالة الخريجين.']]}});
+
+LB.e({id:'lb_arrears',cat:'military',w:2,cd:60,
+ when:function(x){return x.loy<58},
+ c:function(x){return 'Army loyalty is '+r0(x.loy)+' out of 100.'},
+ ca:function(x){return 'ولاء الجيش '+N(r0(x.loy))+' من '+N(100)+'.'},
+ t:'The barracks report unpaid allowances',x:'A colonel tells your office that his men sell their boots to feed their families. Other units are asking if the same is true for them.',
+ opts:[{t:'Pay the arrears',cost:{coins:.05},fx:{loy:+8},log:'You paid the army its arrears.'},
+       {t:'Promise payment next month',fx:{loy:+2},log:'You promised the army its pay next month.'},
+       {t:'Ignore it',fx:{loy:-6},log:'You ignored the army\'s complaint about pay.'}],
+ ar:{t:'الثكنات تشكو بدلات متأخرة',x:'يقول عقيد لمكتبك إن جنوده يبيعون أحذيتهم ليطعموا أسرهم. وتسأل وحدات أخرى إن كان هذا حالها أيضًا.',
+  o:[['ادفع المتأخرات','دفعت للجيش متأخراته.'],['وعد بالدفع الشهر القادم','وعدت الجيش بدفع مستحقاته الشهر القادم.'],['تجاهل الأمر','تجاهلت شكوى الجيش من الرواتب.']]}});
+
+LB.e({id:'lb_vets',cat:'military',w:1.5,cd:80,
+ when:function(x){return x.exh>=15||x.atWar},
+ c:function(x){return (x.atWar?'Your country is at war and w':'W')+'ar exhaustion stands at '+r0(x.exh)+'.'},
+ ca:function(x){return (x.atWar?'بلدك في حرب، وإ':'إ')+'نهاك الحرب عند '+N(r0(x.exh))+'.'},
+ t:'Veterans march on the ministry',x:'Wounded soldiers and widows gather outside the defence ministry. They ask for pensions that were promised before the fighting began.',
+ opts:[{t:'Pay the pensions',cost:{coins:.04},fx:{loy:+4,appr:+2},log:'You paid the veterans\' pensions.'},
+       {t:'Offer land instead',fx:{appr:+1,loy:+1},log:'You offered the veterans land instead of pensions.'},
+       {t:'Refuse',fx:{appr:-3,loy:-3},log:'You refused the veterans\' demands.'}],
+ ar:{t:'المحاربون القدامى يتجهون إلى الوزارة',x:'يتجمع جنود مصابون وأرامل أمام وزارة الدفاع. يطلبون معاشات وُعدوا بها قبل بدء القتال.',
+  o:[['ادفع المعاشات','دفعت معاشات المحاربين القدامى.'],['اعرض أرضًا بدلًا منها','عرضت على المحاربين أرضًا بدل المعاش.'],['ارفض','رفضت مطالب المحاربين القدامى.']]}});
+
+LB.e({id:'lb_spyplane',cat:'military',w:2,cd:70,
+ when:function(x){return x.rv&&x.ra>0.8&&x.rel(x.rv)<35},
+ c:function(x){return nmE(x.rv)+'\'s army is '+ratio(x)+' times yours and relations stand at '+r0(x.rel(x.rv))+'.'},
+ ca:function(x){return 'جيش '+nmA(x.rv)+' يساوي '+N(ratio(x))+' من جيشك، والعلاقات عند '+N(r0(x.rel(x.rv)))+'.'},
+ t:'{rival} flies along your coast',x:'Surveillance aircraft from {rival} have followed your coastline for three days. Your air force asks for orders.',
+ opts:[{t:'Protest formally',fx:{rel:{rival:-2},prestige:+1},log:'You protested the {rival} flights.'},
+       {t:'Open quiet talks',cost:{coins:.02},fx:{rel:{rival:+4}},log:'You opened quiet talks with {rival}.'},
+       {t:'Raise the alert',fx:{army:+0.01,rel:{rival:-4}},log:'You raised the alert along the coast.'}],
+ ar:{t:'طائرات {rival} تحلق على طول ساحلك',x:'تتبعت طائرات استطلاع من {rival} خط ساحلك ثلاثة أيام. وتطلب قوتك الجوية تعليماتك.',
+  o:[['احتج رسميًا','احتججت على طلعات {rival}.'],['افتح محادثات هادئة','فتحت محادثات هادئة مع {rival}.'],['ارفع حالة التأهب','رفعت حالة التأهب على الساحل.']]}});
+
+LB.e({id:'lb_defector',cat:'military',w:1.5,cd:90,
+ when:function(x){return x.rv&&x.ra>1.05},
+ c:function(x){return nmE(x.rv)+'\'s army is '+ratio(x)+' times yours.'},
+ ca:function(x){return 'جيش '+nmA(x.rv)+' يساوي '+N(ratio(x))+' أضعاف جيشك.'},
+ t:'A colonel from {rival} crosses the line',x:'An officer from {rival} reached your border post at night with maps of his army\'s positions. He asks for protection.',
+ opts:[{t:'Grant him asylum',fx:{rel:{rival:-5},army:+0.01,prestige:+1},log:'You gave asylum to an officer from {rival}.'},
+       {t:'Hand him back',fx:{rel:{rival:+3},prestige:-1},log:'You handed the officer back to {rival}.'},
+       {t:'Hold him quietly',fx:{rel:{rival:-1},army:+0.005},log:'You held the officer without announcing it.'}],
+ ar:{t:'عقيد من {rival} يعبر الخط',x:'وصل ضابط من {rival} إلى نقطة حدودك ليلًا ومعه خرائط مواقع جيشه. يطلب الحماية.',
+  o:[['امنحه اللجوء','منحت ضابطًا من {rival} اللجوء.'],['سلّمه','سلّمت الضابط إلى {rival}.'],['احتجزه بهدوء','احتجزت الضابط دون إعلان.']]}});
+
+LB.e({id:'lb_transit',cat:'diplomacy',w:1.5,cd:60,
+ when:function(x){return x.nb&&x.rel(x.nb)>15},
+ c:function(x){return 'Relations with '+nmE(x.nb)+' stand at '+r0(x.rel(x.nb))+'.'},
+ ca:function(x){return 'العلاقات مع '+nmA(x.nb)+' عند '+N(r0(x.rel(x.nb)))+'.'},
+ t:'{nb} asks to move supplies through your land',x:'{nb} wants to send trucks of relief goods across your territory to a third country. The route saves it two weeks.',
+ opts:[{t:'Grant free transit',fx:{rel:{nb:+6},prestige:+1},log:'You allowed {nb} free transit.'},
+       {t:'Charge a toll',fx:{coins:+0.03,rel:{nb:+1}},log:'You allowed {nb} to cross for a toll.'},
+       {t:'Refuse',fx:{rel:{nb:-3}},log:'You refused {nb} transit.'}],
+ ar:{t:'{nb} تطلب نقل إمدادات عبر أرضك',x:'تريد {nb} إرسال شاحنات إغاثة عبر أراضيك إلى بلد ثالث. الطريق يوفر عليها أسبوعين.',
+  o:[['اسمح بالعبور مجانًا','سمحت بعبور {nb} مجانًا.'],['اشترط رسم عبور','سمحت بعبور {nb} مقابل رسم.'],['ارفض','رفضت عبور {nb}.']]}});
+
+LB.e({id:'lb_refugees',cat:'diplomacy',w:2,cd:80,
+ when:function(x){return x.warNear&&x.nb},
+ c:function(x){return 'There is a war near your borders and mood stands at '+r0(x.appr)+'%.'},
+ ca:function(x){return 'هناك حرب قرب حدودك والرضا عند '+N(r0(x.appr)+'%')+'.'},
+ t:'Families flee the fighting near {nb}',x:'Families from the war zone are gathering at your border crossings. Local towns are divided on what to do.',
+ opts:[{t:'Open the border',cost:{coins:.03},fx:{pop:+0.01,appr:-2,prestige:+2},log:'You opened the border to families fleeing the war.'},
+       {t:'Camps near the border only',cost:{coins:.02},fx:{prestige:+1},log:'You set up camps near the border.'},
+       {t:'Close the border',fx:{rel:{nb:-3},appr:+1},log:'You closed the border to refugees.'}],
+ ar:{t:'عائلات تفر من القتال قرب {nb}',x:'تتجمع عائلات من منطقة الحرب عند معابرك الحدودية. والبلدات المحلية منقسمة حول ما يجب فعله.',
+  o:[['افتح الحدود','فتحت الحدود أمام العائلات الفارة من الحرب.'],['مخيمات قرب الحدود فقط','أقمت مخيمات قرب الحدود.'],['أغلق الحدود','أغلقت الحدود أمام اللاجئين.']]}});
+
+LB.e({id:'lb_donor',cat:'health',w:1.5,cd:90,
+ when:function(x){return x.days>35&&x.appr>45},
+ c:function(x){return 'The treasury covers '+r0(x.days)+' days, enough to match a gift.'},
+ ca:function(x){return 'الخزينة تكفي '+N(r0(x.days))+' يومًا، وهذا يكفي لمجاراة التبرع.'},
+ t:'A foundation offers to build a university',x:'A foundation will pay for a new university if the state matches its gift. The ministry says the site is ready.',
+ opts:[{t:'Match the gift',cost:{coins:.06},fx:{min:{edu:+1},appr:+1,prestige:+1},log:'You matched the foundation\'s gift for a university.'},
+       {t:'Accept a smaller gift',cost:{coins:.02},fx:{prestige:+1},log:'You took a smaller gift for a college.'},
+       {t:'Decline',log:'You declined the foundation\'s offer.'}],
+ ar:{t:'مؤسسة تعرض بناء جامعة',x:'ستدفع مؤسسة ثمن جامعة جديدة إذا ساوت الدولة تبرعها. وتقول الوزارة إن الموقع جاهز.',
+  o:[['ساوِ التبرع','ساويت تبرع المؤسسة لإنشاء جامعة.'],['اقبل تبرعًا أصغر','قبلت تبرعًا أصغر لإنشاء كلية.'],['ارفض','رفضت عرض المؤسسة.']]}});
+
+LB.e({id:'lb_fever',cat:'health',w:1.5,cd:70,
+ when:function(x){return x.appr<70&&x.day>30&&x.hea<=2},
+ c:function(x){return 'The health ministry stands at level '+r0(x.hea)+' and mood is '+r0(x.appr)+'%.'},
+ ca:function(x){return 'وزارة الصحة عند المستوى '+N(r0(x.hea))+' والرضا '+N(r0(x.appr)+'%')+'.'},
+ t:'A fever spreads in the crowded districts',x:'Clinics in the old districts are full by noon. Doctors say it will reach the rest of the city within weeks.',
+ opts:[{t:'Open field hospitals',cost:{coins:.06},fx:{min:{hea:+1},appr:+2},log:'You opened field hospitals.'},
+       {t:'Quarantine the districts',fx:{min:{hea:+1},appr:-2},log:'You put the affected districts under quarantine.'},
+       {t:'Wait and watch',fx:{appr:-4,pop:-0.01},log:'You waited while the fever spread.'}],
+ ar:{t:'حمى تنتشر في الأحياء المزدحمة',x:'عيادات الأحياء القديمة تمتلئ قبل الظهر. ويقول الأطباء إنها ستصل إلى بقية المدينة خلال أسابيع.',
+  o:[['افتح مستشفيات ميدانية','فتحت مستشفيات ميدانية.'],['اعزل الأحياء المصابة','وضعت الأحياء المصابة في الحجر الصحي.'],['انتظر وراقب','انتظرت بينما انتشرت الحمى.']]}});
+
+LB.e({id:'lb_inquiry',cat:'media',w:2,cd:70,
+ when:function(x){return x.opp>50&&x.appr<62},
+ c:function(x){return 'The opposition holds '+r0(x.opp)+' points and mood is '+r0(x.appr)+'%.'},
+ ca:function(x){return 'المعارضة عند '+N(r0(x.opp))+' نقطة والرضا '+N(r0(x.appr)+'%')+'.'},
+ t:'A paper prints the contract figures',x:'A newspaper prints how state contracts were awarded. It names no one, but the whole capital is asking questions.',
+ opts:[{t:'Open an inquiry',fx:{appr:+2,prestige:+1,opp:-1},log:'You opened an inquiry into state contracts.'},
+       {t:'Press the editor',fx:{appr:-3,opp:-2},log:'You pressed the editor to stop.'},
+       {t:'Say nothing',fx:{opp:+2},log:'You said nothing about the contract story.'}],
+ ar:{t:'صحيفة تنشر أرقام العقود',x:'تنشر صحيفة كيف رُسيت عقود الدولة. لا تذكر اسمًا، لكن العاصمة كلها تسأل.',
+  o:[['افتح تحقيقًا','فتحت تحقيقًا في عقود الدولة.'],['اضغط على رئيس التحرير','ضغطت على رئيس التحرير ليتوقف.'],['اصمت','صمتُّ إزاء قصة العقود.']]}});
+
+LB.e({id:'lb_broadcast',cat:'media',w:1.5,cd:80,
+ when:function(x){return x.rv&&x.rel(x.rv)<28},
+ c:function(x){return 'Relations with '+nmE(x.rv)+' stand at '+r0(x.rel(x.rv))+'.'},
+ ca:function(x){return 'العلاقات مع '+nmA(x.rv)+' عند '+N(r0(x.rel(x.rv)))+'.'},
+ t:'{rival} starts a programme about you',x:'State television in {rival} has begun a daily programme in your language that mocks your government. Ratings are high.',
+ opts:[{t:'Jam the signal',fx:{rel:{rival:-3},appr:+1},log:'You jammed the {rival} broadcast.'},
+       {t:'Answer with your own programme',cost:{coins:.02},fx:{prestige:+1},log:'You answered with your own programme.'},
+       {t:'Ignore it',fx:{appr:-1},log:'You ignored the {rival} programme.'}],
+ ar:{t:'{rival} تبث برنامجًا عنك',x:'بدأ التلفزيون الرسمي في {rival} برنامجًا يوميًا بلغتك يسخر من حكومتك. ونسب المشاهدة عالية.',
+  o:[['شوّش على البث','شوّشت على بث {rival}.'],['رد ببرنامج من عندك','رددت ببرنامج من إنتاجك.'],['تجاهل','تجاهلت برنامج {rival}.']]}});
+
+LB.e({id:'lb_quake',cat:'disaster',w:1,cd:100,
+ when:function(x){return x.nb&&x.days>30},
+ c:function(x){return 'The treasury covers '+r0(x.days)+' days and relations with '+nmE(x.nb)+' stand at '+r0(x.rel(x.nb))+'.'},
+ ca:function(x){return 'الخزينة تكفي '+N(r0(x.days))+' يومًا، والعلاقات مع '+nmA(x.nb)+' عند '+N(r0(x.rel(x.nb)))+'.'},
+ t:'An earthquake strikes {nb}',x:'A quake hit {nb} overnight. Whole streets are down, and its government has asked the world for rescuers and supplies.',
+ opts:[{t:'Send aid and rescuers',cost:{coins:.04},fx:{rel:{nb:+8},prestige:+2},log:'You sent aid and rescuers to {nb}.'},
+       {t:'Send rescuers only',cost:{coins:.01},fx:{rel:{nb:+3}},log:'You sent rescuers to {nb}.'},
+       {t:'Stay out of it',fx:{prestige:-1},log:'You stayed out of the {nb} disaster.'}],
+ ar:{t:'زلزال يضرب {nb}',x:'ضرب زلزال {nb} ليلًا. شوارع كاملة انهارت، وطلبت حكومتها من العالم فرق إنقاذ وإمدادات.',
+  o:[['أرسل مساعدات وفرق إنقاذ','أرسلت مساعدات وفرق إنقاذ إلى {nb}.'],['أرسل فرق الإنقاذ فقط','أرسلت فرق إنقاذ إلى {nb}.'],['ابقَ بعيدًا','ابتعدت عن كارثة {nb}.']]}});
+
+LB.e({id:'lb_mine',cat:'disaster',w:2,cd:60,
+ when:function(x){return !!x.rs},
+ c:function(x){return 'Your '+resE(x.rs)+' stock is at '+x.rpct(x.rs)+'% of its peak, so sites are running extra shifts.'},
+ ca:function(x){return 'مخزون '+resA(x.rs)+' عندك عند '+N(x.rpct(x.rs)+'%')+' من أعلى مستوى، فالمواقع تعمل نوبات إضافية.'},
+ t:'A collapse at an overworked site',x:'A shaft caved in at a site working extra shifts to keep {res} flowing. Rescuers are digging and families wait at the gate.',
+ opts:[{t:'Tighten the safety rules',cost:{coins:.04},fx:{appr:+2},log:'You tightened safety rules after the collapse.'},
+       {t:'Pay compensation',cost:{coins:.02},fx:{appr:+1},log:'You paid compensation to the families.'},
+       {t:'Deny blame',fx:{appr:-3,prestige:-1},log:'You denied blame for the collapse.'}],
+ ar:{t:'انهيار في موقع مُرهَق',x:'انهار نفق في موقع يعمل نوبات إضافية ليبقى {res} متدفقًا. فرق الإنقاذ تحفر، والأسر تنتظر عند البوابة.',
+  o:[['شدّد قواعد السلامة','شددت قواعد السلامة بعد الانهيار.'],['ادفع تعويضات','دفعت تعويضات للأسر.'],['أنكر المسؤولية','أنكرت مسؤوليتي عن الانهيار.']]}});
+
+LB.e({id:'lb_fair',cat:'diplomacy',w:1.5,cd:90,
+ when:function(x){return x.pt&&x.rel(x.pt)>45},
+ c:function(x){return 'Relations with '+nmE(x.pt)+' stand at '+r0(x.rel(x.pt))+'.'},
+ ca:function(x){return 'العلاقات مع '+nmA(x.pt)+' عند '+N(r0(x.rel(x.pt)))+'.'},
+ t:'{patron} invites you to its trade fair',x:'{patron} asks you to open its national trade fair. Cameras will be there, and so will your rivals\' envoys.',
+ opts:[{t:'Attend in person',cost:{coins:.02},fx:{prestige:+2,rel:{patron:+3}},log:'You opened the trade fair in {patron}.'},
+       {t:'Send a deputy',fx:{prestige:+1},log:'You sent a deputy to the {patron} trade fair.'},
+       {t:'Decline politely',fx:{rel:{patron:-1}},log:'You declined the {patron} trade fair.'}],
+ ar:{t:'{patron} تدعوك إلى معرضها التجاري',x:'تطلب {patron} أن تفتتح معرضها التجاري الوطني. ستكون الكاميرات هناك، ومعها مبعوثو خصومك.',
+  o:[['احضر بنفسك','افتتحت المعرض التجاري في {patron}.'],['أرسل نائبًا','أرسلت نائبًا إلى المعرض التجاري في {patron}.'],['اعتذر بلطف','اعتذرت عن معرض {patron} التجاري.']]}});
+
+LB.e({id:'lb_rally',cat:'politics',w:2,cd:60,
+ when:function(x){return x.opp>55},
+ c:function(x){return 'The opposition holds '+r0(x.opp)+' points.'},
+ ca:function(x){return 'المعارضة عند '+N(r0(x.opp))+' نقطة.'},
+ t:'The opposition asks to march',x:'The opposition has asked for permission to march on the main square on Friday. Both sides say they want it peaceful.',
+ opts:[{t:'Allow the march',fx:{appr:+1,opp:+1,prestige:+1},log:'You allowed the opposition march.'},
+       {t:'Ban it',fx:{appr:-3,opp:-2},log:'You banned the opposition march.'},
+       {t:'Meet the organisers',cost:{coins:.01},fx:{prestige:+1,opp:-2},log:'You met the march organisers.'}],
+ ar:{t:'المعارضة تطلب تنظيم مسيرة',x:'طلبت المعارضة إذنًا بالسير إلى الميدان الرئيسي يوم الجمعة. ويقول الطرفان إنهما يريدانها سلمية.',
+  o:[['اسمح بالمسيرة','سمحت بمسيرة المعارضة.'],['امنعها','منعت مسيرة المعارضة.'],['قابل المنظمين','قابلت منظمي المسيرة.']]}});
+
+LB.e({id:'lb_power',cat:'energy',w:1.5,cd:70,
+ when:function(x){return x.nb&&x.pw>0},
+ c:function(x){return 'You generate '+r0(x.pw)+' more power than you use.'},
+ ca:function(x){return 'تولّد '+N(r0(x.pw))+' من الطاقة أكثر مما تستهلك.'},
+ t:'{nb} asks to buy your spare power',x:'{nb} faces shortages and asks to buy power from your grid through the border lines.',
+ opts:[{t:'Sell at market price',fx:{coins:+0.04,rel:{nb:+3}},log:'You sold spare power to {nb}.'},
+       {t:'Sell at cost',fx:{coins:+0.01,rel:{nb:+6},prestige:+1},log:'You sold power to {nb} at cost.'},
+       {t:'Keep it for industry',log:'You kept the spare power for your own industry.'}],
+ ar:{t:'{nb} تطلب شراء فائض كهربائك',x:'تعاني {nb} من نقص وتطلب شراء كهرباء من شبكتك عبر خطوط الحدود.',
+  o:[['بع بسعر السوق','بعت فائض الكهرباء إلى {nb}.'],['بع بسعر التكلفة','بعت الكهرباء إلى {nb} بسعر التكلفة.'],['احتفظ بها للصناعة','احتفظت بفائض الكهرباء لصناعتي.']]}});
+
+/* ================= install ================= */
+const EN_WHY='<b>Why now:</b> ',AR_WHY='<b>لماذا الآن:</b> ';
+LB.reg=function(){let EV=null;try{EV=EVENTS}catch(e){}if(!EV)return;
+ LB.defs.forEach(function(d){for(let i=0;i<EV.length;i++)if(EV[i].id===d.id)return;
+  EV.push({id:d.id,cat:d.cat,lib:1,title:d.t,text:EN_WHY+'{why}<br>'+d.x,when:{custom:function(c){try{return !!d.when(LB.cx(c))}catch(e){return false}}},
+   weight:(d.w||1)*3,cooldown:d.cd||60,adv:{},opts:d.opts.map(function(o){const q={t:o.t,log:o.log};if(o.cost)q.cost=o.cost;if(o.fx)q.fx=o.fx;return q})})})};
+LB.arInstall=function(){try{if(!window.AR4)return;AR4.s=AR4.s||{};
+ LB.defs.forEach(function(d){const a=d.ar;if(!a)return;
+  AR4.s[d.t]=a.t;AR4.s[EN_WHY+'{why}<br>'+d.x]=AR_WHY+'{why}<br>'+a.x;
+  (a.o||[]).forEach(function(x,i){const o=d.opts[i];if(!o)return;AR4.s[o.t]=x[0];if(o.log&&x[1])AR4.s[o.log]=x[1]})});
+ if(isAr()&&window.AR4apply)AR4apply()}catch(e){console.log('lb ar',e)}};
+LB.reg();LB.arInstall();
+
+/* the cause words bound at draw time: both languages are stored, so a card keeps its numbers when the language flips */
+const _t0=tok10;
+tok10=function(t,tk){if(tk&&tk.whyE!==undefined&&typeof t==='string'&&t.indexOf('{why}')>=0){t=t.replace(/\{why\}/g,isAr()?tk.whyA:tk.whyE)}return _t0.apply(this,arguments)};
+/* resolved strings (names filled in) are kept in both languages, so news, toast, chronicle and journal lines made in one language read right after a switch */
+LB.bind=function(d,tk){try{if(!window.AR4)return;AR4.s=AR4.s||{};
+ const en=function(x){return withLang('en',function(){return tok10(x,tk)})},ar=function(x){return withLang('ar',function(){return tok10(x,tk)})};
+ const pair=function(e,a){const E=en(e),A=ar(a);if(E&&A&&E!==A)AR4.s[E]=A};
+ pair(d.t,d.ar.t);d.opts.forEach(function(o,i){const q=d.ar.o[i];if(!q)return;pair(o.t,q[0]);if(o.log&&q[1])pair(o.log,q[1])})}catch(e){console.log('lb bind',e)}};
+const _pe=pickEvent10;
+pickEvent10=function(){const it=_pe.apply(this,arguments);try{const d=it&&LB.byId(it.id);if(d){const x=LB.cx();
+  it.tk.whyE=withLang('en',function(){return d.c(x)});it.tk.whyA=withLang('ar',function(){return d.ca(x)});if(x.rs)it.tk.res=x.rs;LB.bind(d,it.tk)}}catch(e){console.log('lb pick',e)}return it};
+const _ib=inbox10;
+inbox10=function(m){try{if(m&&m.ev&&LB.byId(m.ev)&&S.scene9&&S.scene9.id===m.ev)m.lbk={id:m.ev,tk:Object.assign({},S.scene9.tk)}}catch(e){}return _ib.apply(this,arguments)};
+const _p9=pick9;
+pick9=function(i){const it=S.scene9;const d=it&&LB.byId(it.id);const r=_p9.apply(this,arguments);
+ try{if(d&&!S.scene9){const ib=(S.inbox10||[]).find(function(m){return m.lbk&&m.lbk.id===d.id&&!m.lbd});if(ib){ib.lbd={i:i};LB.sync()}}}catch(e){console.log('lb pick9',e)}return r};
+/* inbox titles and decided answers follow the language */
+LB.sync=function(){const A=isAr();let ev;
+ (S.inbox10||[]).forEach(function(m){if(!m.lbk)return;const d=LB.byId(m.lbk.id);if(!d)return;
+  try{ev=EVENTS.find(function(e){return e.id===d.id})}catch(e){ev=null}if(!ev)return;
+  m.title=tok10(ev.title,m.lbk.tk);
+  if(m.lbd&&ev.opts[m.lbd.i]){const o=ev.opts[m.lbd.i];
+   m.body='<p class="pt">'+(A?'اخترت: ':'You chose: ')+'<b>'+tok10(o.t,m.lbk.tk)+'</b>.</p><p class="pt" style="font-size:12px">'+pv10(d.opts[m.lbd.i],m.lbk.tk)+'</p>'}})};
+const _ms=ST.mailSync;
+ST.mailSync=function(){try{_ms&&_ms.apply(this,arguments)}catch(e){}try{LB.sync()}catch(e){console.log('lb sync',e)}};
+const _l=window.lang22;
+window.lang22=function(){const r=_l&&_l.apply(this,arguments);try{LB.sync()}catch(e){}return r};
+})();
+
+/* p3_82_events_test.js (lane 5): #p3t80 tests the event library top-up: data lint, every event reachable from
+   some state and not from all, the cause line carries live numbers in both languages, no Latin on the Arabic card,
+   and every option's real effect matches the preview fx. */
+(function(){
+const LB=window.P3LB;if(!LB)return;
+if(/^#p3t80/.test(location.hash)){setTimeout(function(){const out={err:[]};
+ window.addEventListener('error',function(e){out.err.push(String(e.message))});
+ try{
+  P3.testGame('EGY');P3.st().tut={i:0,done:1};closeModal();S.hoff=1;S.speed=0;
+  const D=LB.defs;out.n=D.length;if(D.length<20)out.err.push('only '+D.length+' events');
+  const ids={};D.forEach(function(d){if(ids[d.id])out.err.push('dupe '+d.id);ids[d.id]=1;
+   if(!d.t||!d.x||typeof d.c!=='function'||typeof d.ca!=='function'||typeof d.when!=='function')out.err.push('missing field '+d.id);
+   if(!d.opts||d.opts.length<2||d.opts.length>3)out.err.push('options '+d.id);
+   if(!d.ar||!d.ar.t||!d.ar.x||!d.ar.o||d.ar.o.length!==d.opts.length)out.err.push('arabic incomplete '+d.id);
+   d.opts.forEach(function(o,i){if(!o.t||!o.log)out.err.push('opt '+d.id+i);if(!d.ar||!d.ar.o||!d.ar.o[i]||!d.ar.o[i][0]||!d.ar.o[i][1])out.err.push('opt ar '+d.id+i)});
+   const e=EVENTS.find(function(q){return q.id===d.id});if(!e||e.chainOnly)out.err.push('not a random event '+d.id)});
+  /* reachable from some state, and not from every state */
+  const base=LB.cx();const rel=function(v){return function(){return v}};
+  const V=[{},
+   {appr:40,opp:60,loy:40,exh:30,atWar:true,days:20,tax:28,fpct:30,rs:'iron',ra:1.3,warNear:true,pw:50,hea:1,rel:rel(30),day:60},
+   {appr:75,opp:30,loy:80,exh:0,atWar:false,days:150,tax:18,fpct:100,rs:null,ra:0.5,warNear:false,pw:-20,hea:4,rel:rel(10)}];
+  const X=V.map(function(v){const x=Object.assign({},base,v);x.nb=x.nb||'SAU';x.rv=x.rv||'ISR';x.pt=x.pt||'USA';x.rpct=function(){return 20};return x});
+  D.forEach(function(d){let t=0,f=0;X.forEach(function(x){let r=false;try{r=!!d.when(x)}catch(e){out.err.push('when threw '+d.id+' '+e.message)}if(r)t++;else f++});
+   if(!t)out.err.push('never reachable '+d.id);if(!f)out.err.push('always true '+d.id)});
+  /* card in both languages with the cause */
+  const mk=function(d,x){return {id:d.id,tk:{me:MY,rival:x.rv,patron:x.pt,nb:x.nb,nb2:x.nb,res:'iron',whyE:LB.wl('en',function(){return d.c(x)}),whyA:LB.wl('ar',function(){return d.ca(x)})},d0:S.day}};
+  const x1=X[1];out.sample=null;
+  D.forEach(function(d){PREF22.lang='en';lang22();const it=mk(d,x1);const c=card10(it);
+   if(!c||!/Why now:/.test(c.text)||!/\d/.test(c.text))out.err.push('en cause '+d.id);
+   if(/\{\w+\}/.test(c.text+c.title))out.err.push('en token left '+d.id);
+   PREF22.lang='ar';lang22();const a=card10(it);const ta=(a.text+' '+a.title).replace(/<[^>]+>/g,'').replace(/[\u2066\u2069]/g,'');
+   if(!/لماذا الآن/.test(a.text)||!/[\u0660-\u0669\d]/.test(a.text))out.err.push('ar cause '+d.id);
+   const lk=(ta.match(/[A-Za-z]{3,}/g)||[]);if(lk.length)out.err.push('latin on arabic '+d.id+': '+lk.join(','));
+   a.ev.opts.forEach(function(o,i){const q=(tok10(o.t,a.tk)+' '+tok10(o.log||'',a.tk)).replace(/[\u2066\u2069]/g,'');const l2=q.match(/[A-Za-z]{3,}/g);if(l2)out.err.push('latin option '+d.id+i+': '+l2.join(','));
+    const pv=pv10(d.opts[i],a.tk).replace(/<[^>]+>/g,'').replace(/&\w+;/g,' ').replace(/[\u2066\u2069]/g,'');const l3=pv.match(/[A-Za-z]{3,}/g);if(l3)out.err.push('latin chip '+d.id+i+': '+l3.join(','))})});
+  PREF22.lang='en';lang22();out.sample=card10(mk(D[0],x1)).text.replace(/<[^>]+>/g,' ').slice(0,200);
+  /* true effects: apply each option for real and compare with its fx */
+  D.forEach(function(d){d.opts.forEach(function(o,i){
+   S.coins=5e6;S.appr=55;S.taxr=22;S.opp=45;S.gems=100;S.min=S.min||{};S.min.edu=3;S.min.hea=3;try{w47().loy=60}catch(e){}
+   const it=mk(d,x1);S.scene9=it;S.inbox10=S.inbox10||[];const f=o.fx||{};
+   const c0=S.coins,a0=S.appr,t0=S.taxr,g0=S.gems,o0=S.opp,l0=w47().loy,ar0=CD[MY].army,m0=Object.assign({},S.min),r0=S.rel[x1.nb];
+   const cost=o.cost&&o.cost.coins?amt10(o.cost.coins):0;const wantC=(f.coins?(f.coins>0?1:-1)*amt10(f.coins):0)-cost;
+   if(f.coins&&cost)out.err.push('cost and gain together '+d.id+i);
+   pick9(i);
+   const ex=function(k,got,want,tol){if(Math.abs(got-want)>(tol||0.51))out.err.push('effect '+d.id+i+' '+k+' got '+got+' want '+want)};
+   ex('coins',S.coins-c0,wantC,1);
+   ex('appr',S.appr-a0,f.appr||0);ex('tax',S.taxr-t0,f.taxr||0);ex('prestige',S.gems-g0,f.prestige||0);
+   if(f.opp)ex('opp',S.opp-o0,f.opp);if(f.loy)ex('loy',w47().loy-l0,f.loy);
+   if(f.army)ex('army',(CD[MY].army/ar0-1)*100,f.army*100,0.2);
+   if(f.min)for(const k in f.min)ex('min'+k,S.min[k]-m0[k],f.min[k]);
+   if(!f.army&&CD[MY].army!==ar0)out.err.push('army changed without fx '+d.id+i);
+   if(S.scene9)out.err.push('scene not closed '+d.id+i);
+   closeModal();S.scene9=null})});
+  out.done=1;
+ }catch(e){out.err.push('x '+e.message+' '+(e.stack||'').slice(0,200))}
+ P3.report('P3T80',out)},4200)}
+
+if(/^#p3t81/.test(location.hash)){setTimeout(function(){const out={err:[]};
+ window.addEventListener('error',function(e){out.err.push(String(e.message))});
+ try{
+  P3.testGame('EGY');P3.st().tut={i:0,done:1};closeModal();S.hoff=1;S.speed=0;S.coins=9e8;
+  const seen={},lib={};let n=0;
+  for(let i=0;i<900&&!S.over;i++){tickDay();
+   if(S.scene9){const it=S.scene9;n++;seen[it.id]=(seen[it.id]||0)+1;
+    if(LB.byId(it.id)){lib[it.id]=1;const c=card10(it);if(!/Why now:/.test(c.text)||!/\d/.test(it.tk.whyE||''))out.err.push('natural card without cause '+it.id);
+     const m=(S.inbox10||[]).find(function(q){return q.lbk&&q.lbk.id===it.id});if(!m)out.err.push('no mail stamp '+it.id)}
+    if(!ST_isStory(it.id)){try{pick9(0)}catch(e){out.err.push('pick '+e.message)}}
+    else{try{pick9(0)}catch(e){}}
+    S.coins=Math.max(S.coins,9e8);S.appr=Math.min(60,S.appr)}}
+  out.scenes=n;out.seen=JSON.stringify(seen).slice(0,900);out.libFired=Object.keys(lib).length;out.lib=Object.keys(lib).join(',');
+  /* draws are random: also sample the director directly in a strained state */
+  S.scene9=null;S.appr=45;S.opp=60;try{w47().loy=40}catch(e){}const dr={};
+  for(let i=0;i<400;i++){S.last10={};S.scene9=null;P3.st().story.nextDay=1e9;const it=pickEvent10();if(it&&LB.byId(it.id)){dr[it.id]=1;if(!it.tk.whyE||!it.tk.whyA)out.err.push('draw without cause '+it.id)}}
+  out.drawn=Object.keys(dr).length;if(out.drawn<6)out.err.push('director drew only '+out.drawn+' library events in 400 samples');
+  /* language flip with a pending card and its mail */
+  const d=LB.defs[0];const x=LB.cx();S.scene9={id:d.id,tk:{me:MY,rival:x.rv,patron:x.pt,nb:x.nb,nb2:x.nb,res:'iron',whyE:'E',whyA:'A'},d0:S.day};
+  inbox10({cat:d.cat,title:tok10(d.t,S.scene9.tk),from:'Economy',ev:d.id});
+  PREF22.lang='ar';lang22();openMail();const mt=document.body.innerText;if(!/لماذا الآن/.test(mt))out.err.push('mail has no arabic why-now');
+  PREF22.lang='en';lang22();
+ }catch(e){out.err.push('x '+e.message)}
+ P3.report('P3T81',out)},4200)}
+
+if(/^#p3t82/.test(location.hash)){setTimeout(async function(){const out={err:[]};
+ window.addEventListener('error',function(e){out.err.push(String(e.message))});
+ const sl=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+ const lat=function(t){return ((t||'').replace(/[\u2066\u2069]/g,'').match(/[A-Za-z]{3,}/g)||[])};
+ try{
+  P3.testGame('EGY');P3.st().tut={i:0,done:1};closeModal();S.hoff=1;S.speed=0;S.coins=9e8;
+  const real=pickEvent10;
+  for(const mode of ['ar','en>ar']){
+   for(const id of ['lb_spyplane','lb_transit']){
+    closeModal();S.scene9=null;S.inbox10=[];S.chron=[];S.day=Math.max(S.day,10);S.d24next=1;P3.st().story.nextDay=1e9;
+    PREF22.lang=mode==='ar'?'ar':'en';lang22();await sl(60);
+    const d=LB.byId(id);const x=LB.cx();x.rv=x.rv||'ISR';
+    pickEvent10=function(){const tk={me:MY,rival:x.rv,patron:x.pt,nb:x.nb||x.rv,nb2:x.nb||x.rv,res:'iron'};tk.whyE=LB.wl('en',function(){return d.c(x)});tk.whyA=LB.wl('ar',function(){return d.ca(x)});LB.bind(d,tk);return{id:id,tk:tk,d0:S.day}};
+    let called=0;const pf=pickEvent10;pickEvent10=function(){called++;return pf.apply(this,arguments)};tickDay();pickEvent10=real;out['called '+id+mode]=called+' sc='+(S.scene9&&S.scene9.id);
+    if(!S.scene9||S.scene9.id!==id){out.err.push('did not fire '+id+' '+mode+' got '+(S.scene9&&S.scene9.id)+' day '+S.day+' d24 '+S.d24next+' inb '+(S.inbox10||[]).length+' '+JSON.stringify((S.inbox10||[]).map(function(m){return [m.title,m.ev]})).slice(0,200));continue}
+    await sl(120);if(mode!=='ar'){PREF22.lang='ar';lang22();await sl(150)}
+    const tag=mode+' '+id+': ';
+    const toastT=document.getElementById('toast').textContent;const nb=(document.querySelector('#newsbar span')||{}).textContent||'';
+    const hist=lat(toastT);if(hist.length)out.err.push(tag+'toast latin '+hist.join(',')+' | '+toastT);
+    const nl=lat(nb);if(nl.length)out.err.push(tag+'newsbar latin '+nl.join(',')+' | '+nb);
+    const mm=S.inbox10.find(function(m){return m.lbk&&m.lbk.id===id});if(!mm)out.err.push(tag+'no stamped mail');const row=mm?mm.title:'';const rl=lat(row);if(rl.length)out.err.push(tag+'inbox row title latin '+row);
+    openMail();await sl(150);const dl=[].slice.call(document.querySelectorAll('.dlg')).pop();const mt=dl?dl.innerText:'';
+    const ml=lat(mt);if(ml.length)out.err.push(tag+'mail dialog latin '+ml.slice(0,5).join(','));
+    closeModal();
+    pick9(0);await sl(100);
+    const lg=(S.chron&&S.chron[0]&&S.chron[0].t)||'';openChron9();await sl(150);const cd=[].slice.call(document.querySelectorAll('.dlg')).pop();const ct=cd?cd.innerText:'';
+    const key=d.ar.o[0][1].replace(/\{\w+\}/g,'').trim().slice(0,5);const mine=ct.split('\n').filter(function(l){return l.indexOf(key)>=0});if(!mine.length)out.err.push(tag+'chronicle line not found');const cl=lat(mine.join(' '));if(cl.length)out.err.push(tag+'chronicle latin '+cl.slice(0,5).join(',')+' | '+lg);
+    const nb2=(document.querySelector('#newsbar span')||{}).textContent||'';const nl2=lat(nb2);if(nl2.length)out.err.push(tag+'news after pick latin '+nb2);
+    closeModal();out['ok '+tag]=1}}
+ }catch(e){out.err.push('x '+e.message)}
+ P3.report('P3T82',out)},4200)}
+function ST_isStory(id){try{return !!window.P3S.byId(id)}catch(e){return false}}
+})();
+
+/* p3_83_leaks_test.js (lane 5): #p3t83 checks the Arabic mode for English leaks on the surfaces testers hit:
+   the START HERE badge, the war button and its "more" label, the explain button title, the battle forecast line
+   under the unit picker (once, in Arabic), the story ticker, the inbox row, the chapter card and its mail,
+   after firing in Arabic and after an English->Arabic flip. */
+(function(){
+const ST=window.P3S;if(!ST)return;
+const lat=function(t){return ((t||'').replace(/[\u2066\u2069]/g,'').match(/[A-Za-z]{3,}/g)||[])};
+function force(id){const b=ST.byId(id);if(!b)return 'no beat '+id;
+ const st=P3.st();st.story=st.story||{};const q=st.story;q.done=q.done||{};q.log=q.log||[];q.held=null;
+ let ai=-1;ST.acts.forEach(function(a,i){if((a.chapters||[]).indexOf(id)>=0)ai=i});
+ if(ai<0)return 'beat not in an act '+id;
+ const a=ST.acts[ai];q.act=a.n;delete q.done[id];
+ a.chapters.forEach(function(c){if(c===id)return;if((a.chapters||[]).indexOf(c)<(a.chapters||[]).indexOf(id))q.done[c]=q.done[c]||{day:S.day,c:'none',t:'No answer'}});
+ q.nextDay=0;S.scene9=null;S.day=Math.max(S.day,(b.hard||1)+1);
+ return null}
+if(/^#p3t83/.test(location.hash)){setTimeout(async function(){const out={err:[]};
+ const sl=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+ window.addEventListener('error',function(e){out.err.push(String(e.message))});
+ try{
+  P3.testGame('EGY');P3.st().tut={i:0,done:1};closeModal();S.hoff=1;S.speed=0;S.coins=9e8;
+  /* ---- 1..3: static labels ---- */
+  PREF22.lang='ar';lang22();await sl(150);
+  openSheet('IND',0);await sl(200);
+  const tg=document.querySelector('.p3embtag');out.start=tg?tg.textContent:'none';
+  if(!tg)out.err.push('no start-here badge');else if(lat(out.start).length)out.err.push('start badge latin: '+out.start);
+  const wb=document.querySelector('#p3war .p3wb'),wm=document.querySelector('#p3war .p3wm');
+  out.war=wb?wb.innerText.replace(/\n/g,' '):'none';out.more=wm?wm.innerText:'none';
+  if(!wb)out.err.push('no war button');else if(lat(out.war).length)out.err.push('war button latin: '+out.war);
+  if(!wm)out.err.push('no more label');else if(lat(out.more).length)out.err.push('more label latin: '+out.more);
+  closeModal();await sl(150);
+  const xb=document.getElementById('p3xbtn');out.xtitle=xb?xb.title:'none';
+  if(!xb)out.err.push('no explain button');else if(lat(out.xtitle).length)out.err.push('explain title latin: '+out.xtitle);
+  /* ---- 4: the forecast line under the picker, once and in Arabic ---- */
+  try{openAttack('ISR')}catch(e){out.err.push('openAttack '+e.message)}
+  await sl(500);let od=document.querySelector('.atk .odds');
+  if(!od){try{renderAttack('ISR')}catch(e){}await sl(400);od=document.querySelector('.atk .odds')}
+  if(!od)out.err.push('no odds block');
+  else{const ll=lat(od.innerText);out.odds=od.innerText.replace(/\n+/g,' | ').slice(0,160);
+   if(ll.length)out.err.push('odds latin: '+ll.join(','));
+   const lines=od.innerText.split('\n').map(function(s){return s.trim()}).filter(Boolean);
+   if(lines.length!==1)out.err.push('odds shows '+lines.length+' lines: '+lines.join(' / '))}
+  closeModal();await sl(150);
+  /* ---- 5..6: a fired chapter, ticker, inbox, card, mail ---- */
+  for(const mode of ['ar','en>ar']){
+   for(const id of ['a1_oath','a1_books','a1_neighbour']){
+    closeModal();S.scene9=null;S.inbox10=[];S.chron=[];
+    PREF22.lang=mode==='ar'?'ar':'en';lang22();await sl(120);
+    const bad=force(id);if(bad){out.err.push(bad);continue}
+    tickDay();await sl(200);
+    if(!S.scene9||S.scene9.id!==id){out.err.push('did not fire '+id+' '+mode+' got '+(S.scene9&&S.scene9.id));continue}
+    if(mode!=='ar'){PREF22.lang='ar';lang22();await sl(200)}
+    const tag=mode+' '+id+': ';
+    const toastT=document.getElementById('toast').textContent;
+    const nb=(document.querySelector('#newsbar span')||{}).textContent||'';
+    const tl=lat(toastT);if(tl.length)out.err.push(tag+'toast latin '+tl.join(',')+' | '+toastT);
+    const nl=lat(nb);if(nl.length)out.err.push(tag+'ticker latin '+nl.join(',')+' | '+nb);
+    out['ticker '+tag]=nb.slice(0,80);
+    const mm=(S.inbox10||[]).find(function(m){return m.story===id||(m.lbk&&m.lbk.id===id)});
+    if(!mm)out.err.push(tag+'no inbox mail');
+    openMail();await sl(250);
+    const md=[].slice.call(document.querySelectorAll('.dlg')).pop();const mt=md?md.innerText:'';
+    const ml=lat(mt);if(ml.length)out.err.push(tag+'mail pane latin '+ml.slice(0,6).join(','));
+    if(mm){const rl=lat(mm.title);if(rl.length)out.err.push(tag+'inbox row latin '+mm.title);out['row '+tag]=mm.title}
+    const rowEl=md?[].slice.call(md.querySelectorAll('*')).filter(function(e){return e.children.length===0&&mm&&(e.textContent||'').indexOf(mm.title.slice(0,12))>=0})[0]:null;
+    if(!rowEl)out.err.push(tag+'inbox row not on screen');
+    closeModal();await sl(120);
+    openScene9();await sl(250);
+    const cd=[].slice.call(document.querySelectorAll('.dlg')).pop();const ct=cd?cd.innerText:'';
+    const cl=lat(ct);if(cl.length)out.err.push(tag+'card latin '+cl.slice(0,6).join(','));
+    out['card '+tag]=ct.replace(/\n+/g,' | ').slice(0,120);
+    closeModal();await sl(100);
+    pick9(0);await sl(150);
+    const nb2=(document.querySelector('#newsbar span')||{}).textContent||'';const n2=lat(nb2);if(n2.length)out.err.push(tag+'ticker after pick latin '+nb2);
+    out['ok '+tag]=1}}
+ }catch(e){out.err.push('x '+e.message+' '+(e.stack||'').slice(0,180))}
+ P3.report('P3T83',out)},4200)}
+
+/* #p3t84: every chapter beat, Arabic: title, why-now (live numbers + country names), body, options, card, mail */
+if(/^#p3t84/.test(location.hash)){setTimeout(async function(){const out={err:[],ok:0,total:0};
+ const sl=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+ window.addEventListener('error',function(e){out.err.push(String(e.message))});
+ try{
+  P3.testGame('EGY');P3.st().tut={i:0,done:1};closeModal();S.hoff=1;S.speed=0;S.coins=9e8;S.day=Math.max(S.day,30);
+  PREF22.lang='ar';lang22();await sl(150);
+  const cx=ST.cx();
+  for(const b of ST.beats){out.total++;const tag=b.id+': ';
+   const tk=ST.tk(b,cx);tk.crisis=tk.crisis||'x';
+   const r=ST.res(b,tk);if(!r){out.err.push(tag+'no Arabic entry');continue}
+   const parts={title:r.title,text:r.text,cause:ST.cause(b,cx)};
+   (b.opts||[]).forEach(function(o,i){const x=r.opts[i];if(!x||!x[0]||!x[1])out.err.push(tag+'option '+i+' missing Arabic');parts['o'+i]=(x?x[0]+' '+x[1]:'')});
+   if(b.adv)for(const k in b.adv)if(!r.adv[k])out.err.push(tag+'adviser '+k+' missing Arabic');else parts['a'+k]=r.adv[k];
+   if(!parts.cause&&!b.chainOnly)out.err.push(tag+'no Arabic cause');
+   let bad=false;for(const k in parts){const l=lat(parts[k]);if(l.length){bad=true;out.err.push(tag+k+' latin '+l.slice(0,4).join(','))}}
+   if(!bad)out.ok++;
+   /* the mail the inbox would show */
+   S.inbox10=[{cat:b.cat||'politics',title:b.title,from:b.from||'Your office',story:b.id,body:'',sc:{en:ST.withLangCause?'':'e',ar:parts.cause},stk:tk,sfrom:b.from||'Your office',read:0,d:S.day}];
+   try{ST.mailSync()}catch(e){out.err.push(tag+'mailSync '+e.message)}
+   const m=S.inbox10[0];const ml=lat(m.title+' '+m.body.replace(/<[^>]+>/g,' ')+' '+m.from);if(ml.length)out.err.push(tag+'mail latin '+ml.slice(0,4).join(','))}
+ }catch(e){out.err.push('x '+e.message+' '+(e.stack||'').slice(0,160))}
+ P3.report('P3T84',out)},4200)}
+})();
+
 </script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <!--L4-BEGIN--><script>/* lane4/art4.js  (Lane 4: art and sound). One self-contained file, injected after the normal build by inject.py.
    Adds: event picture variety, minister portraits, building category pictures, big full-screen moments,
    a newspaper front page, layered synthesized sound (calm and tense music, new effects), and a haptics switch.
