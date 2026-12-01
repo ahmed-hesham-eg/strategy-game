@@ -908,6 +908,7 @@ var RULES=[
  [/^Battle lost at (.+)$/,function(m){return 'خسارة معركة في '+nameAr(m[1])}],
  [/^Battle won at (.+)$/,function(m){return 'فوز في معركة في '+nameAr(m[1])}],
  [/^Message from (.+)$/,function(m){return 'رسالة من '+nameAr(m[1])}],
+ [/^Challenge from (.+)$/,function(m){return 'تحدٍّ من '+nameAr(m[1])}],
  [/^Open the inbox$/,function(){return 'افتح البريد'}],
  [/^Start a research$/,function(){return 'ابدأ بحثاً'}],
  [/^Your lab is idle$/,function(){return 'مختبرك متوقف'}],
