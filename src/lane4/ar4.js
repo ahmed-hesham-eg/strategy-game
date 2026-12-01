@@ -117,7 +117,7 @@ var RULES=[
 [/^(Friendly|Warm|Neutral|Cold|Defeated)$/,function(m){return ({Friendly:'ودي',Warm:'دافئ',Neutral:'محايد',Cold:'بارد',Defeated:'مهزوم'})[m[1]]}],
 [/^Sign a non-aggression pact first$/,function(){return 'وقّع معاهدة عدم اعتداء أولاً'}],
 [/^No battle with (.+) for (\d+) days\. Send troops or offer peace\.$/,function(m){return 'لا معارك مع '+nameAr(m[1])+' منذ '+sg(m[2])+' أيام. أرسل قوات أو اعرض السلام.'}],
-[/^Achievement: (.+) \(\+(\d+) Prestige\)\.?$/,function(m){var A={'First Deal':'الصفقة الأولى',Allied:'متحالف','Open Doors':'أبواب مفتوحة',Builder:'البنّاء','Lights On':'الأنوار مضاءة',Conqueror:'الفاتح','Beloved Leader':'القائد المحبوب','One Year in Office':'عام في الحكم',Experienced:'ذو خبرة','Steady Hands':'أيادٍ ثابتة','In the Black':'في المنطقة الخضراء','First Battle':'المعركة الأولى'};return 'إنجاز: '+(A[m[1]]||m[1])+' (+'+sg(m[2])+' مكانة)'}],
+[/^Achievement: (.+) \(\+(\d+) Prestige\)\.?$/,function(m){var A={'First Deal':'الصفقة الأولى',Allied:'متحالف','Open Doors':'أبواب مفتوحة',Builder:'البنّاء','Lights On':'الأنوار مضاءة',Conqueror:'الفاتح','Beloved Leader':'القائد المحبوب','One Year in Office':'عام في الحكم',Experienced:'ذو خبرة','Steady Hands':'أيادٍ ثابتة','In the Black':'في المنطقة الخضراء','First Battle':'المعركة الأولى'};return 'إنجاز: '+(A[m[1]]||m[1])+' ('+sg('+'+m[2])+' مكانة)'}],
 [/^(Embassy opened|Trade agreement signed|Non-aggression pact signed|Defensive alliance signed|Research contract signed): (.+)$/,function(m){return ({'Embassy opened':'افتُتحت السفارة','Trade agreement signed':'تم توقيع اتفاقية تجارة','Non-aggression pact signed':'تم توقيع معاهدة عدم اعتداء','Defensive alliance signed':'تم توقيع تحالف دفاعي','Research contract signed':'تم توقيع عقد بحث'})[m[1]]+': '+nameAr(m[2])}],
 [/^(Embassy opened|Trade agreement signed|Non-aggression pact signed|Defensive alliance signed|Research contract signed) with (.+)\.$/,function(m){return ({'Embassy opened':'افتُتحت السفارة','Trade agreement signed':'تم توقيع اتفاقية تجارة','Non-aggression pact signed':'تم توقيع معاهدة عدم اعتداء','Defensive alliance signed':'تم توقيع تحالف دفاعي','Research contract signed':'تم توقيع عقد بحث'})[m[1]]+' مع '+nameAr(m[2])+'.'}],
 [/^Bonus: (.+)$/,function(m){var B={'Better relations and new options with this country.':'علاقات أفضل وخيارات جديدة مع هذا البلد.','Buy their goods at a 15% discount.':'اشترِ بضائعهم بخصم \u206615%\u2069.','Neither side will attack the other.':'لن يهاجم أي طرف الآخر.','Allies send troops if you are attacked. Relations with them rise.':'يرسل الحلفاء قوات إذا تعرضت للهجوم. وترتفع العلاقات معهم.','Adds 1% to every research branch.':'يضيف \u20661%\u2069 إلى كل فرع بحثي.'};return 'المكافأة: '+(B[m[1]]||m[1])}],
@@ -851,7 +851,7 @@ var RULES=[
  [/^(.+)\.$/,function(m){var a=G.AR4&&AR4.s&&AR4.s[m[1]];return a?a+'.':null}],
  [/^Tier (\w+)\. Level (\d)\/5\.$/,function(m){return 'الفئة '+m[1]+'. المستوى '+m[2]+'/5.'}],
  [/^Effect:$/,function(){return 'الأثر:'}],[/^Opens:$/,function(){return 'يفتح:'}],[/^Needs:$/,function(){return 'يتطلب:'}],[/^Time:$/,function(){return 'الوقت:'}],
- [/^(.+)\. Now: \+(\d+)%\.$/,function(m){var e=effT(m[1].replace(/^\+/,'+'));return e?e+'. الآن: +'+m[2]+'%.':null}],
+ [/^(.+)\. Now: \+(\d+)%\.$/,function(m){var e=effT(m[1].replace(/^\+/,'+'));return e?e+'. الآن: '+sg('+'+m[2]+'%')+'.':null}],
  [/^nothing, a starting card\.$/,function(){return 'لا شيء، بطاقة بداية.'}],
  [/^nothing, last tier\.$/,function(){return 'لا شيء، آخر فئة.'}],
  [/^(.+ \(\d\/5\))\.$/,function(m){return nl(m[1])+'.'}],
@@ -861,7 +861,7 @@ var RULES=[
  [/^(\d+) d\.$/,function(m){return ard(m[1])}],
  [/^(\d+)\/(\d+) cards$/,function(m){return m[1]+'/'+m[2]+' بطاقة'}],
  [/^Cost (.+)$/,function(m){return 'التكلفة '+LRM+m[1]}],
- [/^Prestige \+(\d+)$/,function(m){return 'المكانة '+LRM+'+'+m[1]}],
+ [/^Prestige \+(\d+)$/,function(m){return 'المكانة '+sg('+'+m[1])}],
  [/^Mood ((?:\+|-)?\d+)$/,function(m){return 'المزاج '+sg(m[1])}],
  [/^Army ((?:\+|-)?[\d.]+)%$/,function(m){return 'الجيش '+sg(m[1])+'%'}],
  [/^Tax rate ((?:\+|-)\d+)$/,function(m){return 'معدل الضريبة '+sg(m[1])}],
@@ -914,12 +914,12 @@ function tseg(t){if(t.indexOf(' | ')<0||!/^Lab \d/.test(t))return null;var ch=0;
 
 function nl(x){return x.split(', ').map(function(y){var m=/^(.+?)( \((\d+)\/5\))?$/.exec(y),n=m[1],a=(G.AR4&&AR4.s&&AR4.s[n])||nm(n);return a+(m[3]!==undefined?' ('+m[3]+'/5)':'')}).join('، ')}
 function effT(e){var m;
- if((m=/^\+(\d+)% (.+) output per level$/.exec(e)))return '+'+m[1]+'% إنتاج '+nm(m[2])+' لكل مستوى';
- if((m=/^\+(\d+)% tax income per level$/.exec(e)))return '+'+m[1]+'% دخل الضرائب لكل مستوى';
- if((m=/^\+(\d+)% production on all buildings per level$/.exec(e)))return '+'+m[1]+'% إنتاج كل المباني لكل مستوى';
- if((m=/^\+(\d+)% power for (.+) per level$/.exec(e)))return '+'+m[1]+'% قوة '+nm(m[2])+' لكل مستوى';
- if((m=/^\+(\d+)% attack power per level$/.exec(e)))return '+'+m[1]+'% قوة الهجوم لكل مستوى';
- if((m=/^\+(\d+)% relation gains per level$/.exec(e)))return '+'+m[1]+'% مكاسب العلاقات لكل مستوى';
+ if((m=/^\+(\d+)% (.+) output per level$/.exec(e)))return sg('+'+m[1]+'%')+' إنتاج '+nm(m[2])+' لكل مستوى';
+ if((m=/^\+(\d+)% tax income per level$/.exec(e)))return sg('+'+m[1]+'%')+' دخل الضرائب لكل مستوى';
+ if((m=/^\+(\d+)% production on all buildings per level$/.exec(e)))return sg('+'+m[1]+'%')+' إنتاج كل المباني لكل مستوى';
+ if((m=/^\+(\d+)% power for (.+) per level$/.exec(e)))return sg('+'+m[1]+'%')+' قوة '+nm(m[2])+' لكل مستوى';
+ if((m=/^\+(\d+)% attack power per level$/.exec(e)))return sg('+'+m[1]+'%')+' قوة الهجوم لكل مستوى';
+ if((m=/^\+(\d+)% relation gains per level$/.exec(e)))return sg('+'+m[1]+'%')+' مكاسب العلاقات لكل مستوى';
  if((m=/^Moves your space program forward \((\d+) step per level\)$/.exec(e)))return 'يدفع برنامج الفضاء خطوة إلى الأمام ('+m[1]+' لكل مستوى)';
  return null}
 
@@ -937,7 +937,7 @@ function ttpl(t){var cs=[],k=t,r=cre();
 
 function thead(t){if(!/^(Branch b|B)onus /.test(t)||t.indexOf(' \u00b7 ')<0)return null;
  return t.split(' \u00b7 ').map(function(p){var m;
-  if((m=/^(?:Branch b|B)onus \+(\d+)%$/.exec(p)))return (/^Branch/.test(p)?'مكافأة الفرع +':'المكافأة +')+m[1]+'%';
+  if((m=/^(?:Branch b|B)onus \+(\d+)%$/.exec(p)))return (/^Branch/.test(p)?'مكافأة الفرع ':'المكافأة ')+sg('+'+m[1]+'%');
   if((m=/^Labs (\d)\/(\d)( \(2nd lab after 8 researches\))?$/.exec(p)))return 'المختبرات '+m[1]+'/'+m[2]+(m[3]?' (المختبر الثاني بعد 8 أبحاث)':'');
   if((m=/^Labs busy: (\d) of (\d)$/.exec(p)))return 'المختبرات المشغولة: '+m[1]+' من '+m[2];
   if((m=/^Lab 2 opens after 8 different cards \((\d)\/8\)$/.exec(p)))return 'المختبر الثاني يفتح بعد 8 بطاقات مختلفة ('+m[1]+'/8)';
