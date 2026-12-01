@@ -18,8 +18,25 @@ ST.arInstall=function(){try{
   if(a.c)b.causeAr=a.c});
  for(const k in A.alt)AR4.s[k]=A.alt[k];
  for(const k in A.vars)AR4.n[k.toLowerCase()]=A.vars[k];
+ AR4.n['supplies']=AR4.n['supplies']||'المؤن';AR4.n['goods']=AR4.n['goods']||'البضائع';
  ST.acts.forEach(function(a){if(A.acts[a.n])a.ar=A.acts[a.n]});
  if(isAr()&&window.AR4apply)AR4apply()}catch(e){console.log('story ar install',e)}};
+/* resolved chapter strings: the Arabic text with its tokens filled in for this firing, and the same
+   English/Arabic pair registered in AR4.s so every surface that renders the title (inbox row, card,
+   mail, ticker, banner) swaps language with the rest of the game */
+function arPut(en,ar){try{if(!en||!ar||en===ar)return;window.AR4.s[en]=ar}catch(e){}}
+ST.res=function(b,tk){try{
+ const A=ST.AR&&ST.AR.beats&&ST.AR.beats[b.id];if(!A)return null;const k=tk||{};
+ const tE=function(x){try{return tok10(x,k)}catch(e){return x}};
+ const o={title:A.ti?tE(A.ti):'',text:A.tx?tE(A.tx):'',opts:[],adv:{}};
+ (A.o||[]).forEach(function(x){o.opts.push(x?[x[0]?tE(x[0]):'',x[1]?tE(x[1]):'']:null)});
+ if(A.adv)for(const q in A.adv)o.adv[q]=tE(A.adv[q]);
+ arPut(tE(b.title),o.title);arPut(tE(b.text),o.text);
+ (b.opts||[]).forEach(function(op,i){const x=(A.o||[])[i];if(!x)return;if(x[0])arPut(tE(op.t),tE(x[0]));if(x[1]&&op.log)arPut(tE(op.log),tE(x[1]))});
+ if(A.adv&&b.adv)for(const q in A.adv)if(b.adv[q])arPut(tE(b.adv[q]),o.adv[q]);
+ return o}catch(e){return null}};
+ST.arTitle=function(b,tk){const r=ST.res(b,tk);return (r&&r.title)||''};
+ST.arText=function(b,tk){const r=ST.res(b,tk);return (r&&r.text)||''};
 ST.cause=function(b,cx){let c='';try{c=(isAr()&&b.causeAr)?b.causeAr(cx):(b.cause?b.cause(cx):'')}catch(e){}return c};
 ST.actT=function(a,k){return isAr()&&a.ar&&a.ar[k]?a.ar[k]:a[k]};
 const U=function(en){return ST.AR.ui[en]&&isAr()?ST.AR.ui[en]:en};
@@ -104,7 +121,7 @@ ST.open=function(){ST.reg();const q=ST.q();const cx=ST.cx();const a=ST.actOf(q.a
  let h='<div style="background:rgba(255,255,255,.5);border:1px solid rgba(120,90,30,.35);border-radius:8px;padding:6px 8px;margin-bottom:6px"><b style="font-size:13px">'+U('Act')+' '+a.roman+': '+ST.actT(a,'name')+'</b><div style="'+sm+';opacity:.85;margin-top:2px">'+ST.actT(a,'goal')+'</div></div>';
  const rv=cx.rival?(isAr()?ST.cnAr(cx.rival.iso):P3.name(cx.rival.iso)):'';
  h+='<div style="'+sm+';background:rgba(255,255,255,.4);border-radius:6px;padding:5px 7px;margin-bottom:4px"><b>'+U('What the story reads right now')+'</b><div style="margin-top:2px;line-height:1.5">'
-  +(isAr()?'الرضا الشعبي '+num(Math.round(cx.appr)+'%')+' &middot; الخزينة تكفي '+num(Math.round(cx.days))+' يومًا &middot; الجيش مقابل '+rv+' '+num(cx.ra.toFixed(2))+'x'+(cx.weak?' &middot; العلاقات مع '+ST.cnAr(cx.weak.iso)+' '+num(Math.round(cx.rel(cx.weak.iso))):'')
+  +(isAr()?'الرضا الشعبي '+num(Math.round(cx.appr)+'%')+' &middot; الخزينة تكفي '+num(Math.round(cx.days))+' يومًا &middot; <span style="white-space:nowrap">جيش '+rv+' يعادل '+num(Math.round(cx.ra*100)+'%')+' من جيشك</span>'+(cx.weak?' &middot; <span style="white-space:nowrap">العلاقات مع '+ST.cnAr(cx.weak.iso)+' '+num(Math.round(cx.rel(cx.weak.iso)))+'</span>':'')
   :'Mood '+Math.round(cx.appr)+'% &middot; treasury '+Math.round(cx.days)+' days &middot; army vs '+rv+' '+cx.ra.toFixed(2)+'x'+(cx.weak?' &middot; '+cx.weak.name+' relations '+Math.round(cx.rel(cx.weak.iso)):''))+'</div></div>';h+='<!--NX-->';
  a.chapters.forEach(function(id,i){const b=ST.byId(id);if(!b)return;const d=q.done[id];const tk=ST.tk(b,cx);
   let ev=null;try{ev=EVENTS.find(function(e){return e.id===id})}catch(e){}

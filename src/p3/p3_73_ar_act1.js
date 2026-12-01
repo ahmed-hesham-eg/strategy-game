@@ -4,7 +4,7 @@ const ST=window.P3S;if(!ST)return;const A=ST.AR=ST.AR||{beats:{},vars:{},alt:{},
 const N=function(x){return '\u2066'+x+'\u2069'};
 const cn=function(iso){try{return tok10('{x}',{x:iso})}catch(e){return iso}};
 ST.cnAr=cn;ST.NAr=N;
-const R=function(r){try{return tok10('{res}',{res:r})}catch(e){return r}};
+const R=function(r){try{if(!r||r==='supplies')return 'المؤن';const q=tok10('{res}',{res:r});return /[A-Za-z]{3,}/.test(q)?'المؤن':q}catch(e){return r}};
 ST.RAr=R;
 Object.assign(A.ui,{'Act':'الفصل','Why now:':'لماذا الآن:','is locked':'مقفل','What the story reads right now':'ما تقرأه القصة الآن','Decide':'قرّر','waiting':'بانتظار دوره','No answer':'بلا رد','Next chapter starts when:':'تبدأ الحلقة التالية عندما:','The story so far':'القصة حتى الآن','Day':'يوم','begins':'يبدأ','Acts':'الفصول','now':'الآن','done':'انتهى','locked':'مقفل','after Act':'بعد الفصل','Story campaign':'الحملة القصصية','Chronicle':'السجل','Close':'إغلاق'});
 A.acts[1]={name:'الأيام الخمسون الأولى',open:'أنت الآن في الحكم. الدفاتر أسوأ مما قالت الحملة، والجيران يختبرونك، والجيش يراقب ما تدفعه له. لا شيء هنا للتجربة: كل قرار يترك علامة يقرؤها الفصل الثاني عليك.',goal:'اجلس على الكرسي، وواجه أول أزمة، وقرّر أي نوع من الحكومات هذه.'};

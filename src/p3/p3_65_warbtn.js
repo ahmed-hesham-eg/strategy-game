@@ -2,9 +2,12 @@
 (function(){
  const _r=renderSheet;
  renderSheet=function(){_r();try{
-  const sb=document.querySelector('.dlg .stats');if(!sb||document.getElementById('p3war'))return;
-  const d=document.createElement('div');d.id='p3war';d.className='p3war';
-  d.innerHTML='<span class="btn p3wb" style="background:linear-gradient(#d84a3a,#8a1a1a);color:#fff" onclick="openAttack(SH.iso)">'+ic('swords',14)+' War</span><span class="btn p3wb p3wm" onclick="sheetPage((SH.pg+1)%4)">'+['More: spy, coup','More: gifts, aid','More: facts','Back to diplomacy'][SH.pg]+'</span>';
+  const sb=document.querySelector('.dlg .stats');if(!sb)return;
+  const A=P3.isAr();
+  const wl=A?['المزيد: تجسس، انقلاب','المزيد: هدايا، معونة','المزيد: حقائق','رجوع للدبلوماسية']:['More: spy, coup','More: gifts, aid','More: facts','Back to diplomacy'];
+  const hh='<span class="btn p3wb" style="background:linear-gradient(#d84a3a,#8a1a1a);color:#fff" onclick="openAttack(SH.iso)">'+ic('swords',14)+' '+(A?'حرب':'War')+'</span><span class="btn p3wb p3wm" onclick="sheetPage((SH.pg+1)%4)">'+wl[SH.pg]+'</span>';
+  let d=document.getElementById('p3war');if(d){if(d.innerHTML!==hh)d.innerHTML=hh;return}
+  d=document.createElement('div');d.id='p3war';d.className='p3war';d.innerHTML=hh;
   sb.parentNode.insertBefore(d,sb.nextSibling)}catch(e){}};
  const st=document.createElement('style');st.textContent='.p3war{display:flex;justify-content:center;gap:6px;margin:3px 0 2px}@media(max-width:600px){.dlg .stats{flex-wrap:wrap!important;white-space:normal!important;overflow:visible!important}}.p3wm{background:linear-gradient(#3a7a8a,#1f4a5a);color:#fff;margin-left:4px}.p3wb{display:inline-flex;gap:4px;align-items:center;padding:0 10px;min-height:24px;height:24px;font-size:12px}.p3wt{font-size:11px;color:#2a4a6a;text-decoration:underline}';document.head.appendChild(st);
  if(/^#p3t65/.test(location.hash)){setTimeout(function(){const out={err:[]};
