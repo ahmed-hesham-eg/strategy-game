@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="icon" href="../icon-192.png"><link rel="stylesheet" href="kit.css">
+<title>High Office - Choose a country</title>
+<style>
+.bgd{background:url(../assets/prem/load2.webp) center/cover;filter:brightness(.38) saturate(.8);animation:none;inset:0}
+.bar{position:absolute;left:0;right:0;top:0;height:3.3rem;min-height:48px;display:flex;align-items:center;gap:.6rem;padding:0 .6rem;border-bottom:1px solid #8a6522;z-index:3}
+.bar h1{margin:0;font-size:1.15rem;flex:1;text-align:center}
+.wrap{position:absolute;left:.6rem;right:.6rem;top:calc(max(3.3rem,48px) + .5rem);bottom:.6rem;display:flex;gap:.6rem}
+.list{width:37%;padding:.35rem}
+.list .scroll{position:absolute;inset:.35rem}
+.item{display:flex;align-items:center;gap:.55rem;width:100%;min-height:52px;padding:.3rem .45rem;text-align:left;font:inherit;color:var(--ink);background:rgba(255,248,225,.35);border:1px solid rgba(90,60,20,.35);border-radius:.3rem;margin-bottom:.3rem;cursor:pointer}
+.item .n{font-weight:700;font-size:1rem;line-height:1.1}.item .r{font-size:.74rem;color:var(--ink2)}
+.item .d{margin-left:auto;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.15rem .35rem;border-radius:.2rem;color:#fff}
+.d1{background:#3f7a46}.d2{background:#a07a1c}.d3{background:#8c2a20}
+.item.sel{background:linear-gradient(180deg,#f6e3a4,#d9b25f);border-color:#6b4a14;box-shadow:inset 0 0 0 1px #fff3c4,0 .1rem .4rem rgba(0,0,0,.4)}
+.dos{flex:1;padding:.6rem .8rem;display:flex;flex-direction:column;min-width:0}
+.hd{display:flex;align-items:center;gap:.7rem}
+.hd h2{margin:0;font-size:1.5rem;line-height:1}
+.hd .sub{font-size:.8rem;color:var(--ink2)}
+.why{font-size:.82rem;margin:.35rem 0 .3rem;line-height:1.25}
+.why b{color:#fff;padding:.1rem .4rem;border-radius:.2rem;margin-right:.4rem;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem;flex:1;min-height:0}
+.cell{background:rgba(255,248,225,.4);border:1px solid rgba(90,60,20,.3);border-radius:.25rem;padding:.25rem .4rem;overflow:hidden}
+.cell .l{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.cell .v{font-size:1.2rem;font-weight:700;line-height:1.1}
+.cell .c{font-size:.7rem;line-height:1.15;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.act{display:flex;gap:.5rem;margin-top:.45rem}.act .btn{flex:1}
+</style></head><body>
+<div class="stage">
+ <div class="bg bgd"></div><div class="vig"></div><div class="grain"></div>
+ <header class="bar dark"><a class="btn sec" id="back" href="intro.html">Back</a><h1 class="emb">Choose your country</h1><span style="width:4.2rem"></span></header>
+ <div class="wrap">
+  <section class="list parch" aria-label="Countries"><div class="scroll" id="list"></div></section>
+  <section class="dos parch" id="dos" aria-live="polite"></section>
+ </div>
+</div>
+<script src="mock.js"></script>
+<script>
+/* Country data is MOCK (mock.js). Each stat shows its cause line. Wire to real country data later. */
+var sel=(new URLSearchParams(location.search).get('c'))||'BRA';
+var L=document.getElementById('list'),D=document.getElementById('dos');
+function render(){
+ L.innerHTML=HO_MOCK.countries.map(function(c){return '<button class="item'+(c.id===sel?' sel':'')+'" data-id="'+c.id+'" data-mock="wire:country-list">'+HO_SEAL(c,34)+'<span><div class="n">'+c.name+'</div><div class="r">'+c.region+'</div></span><span class="d d'+c.diff+'">'+HO_MOCK.diffName[c.diff]+'</span></button>'}).join('');
+ var c=HO_MOCK.byId(sel);
+ D.innerHTML='<div class="hd">'+HO_SEAL(c,48)+'<div><h2 class="emb-ink">'+c.name+'</h2><div class="sub">'+c.lead+' &middot; '+c.region+'</div></div></div><hr class="rule">'+
+ '<div class="why"><b class="d'+c.diff+'">'+HO_MOCK.diffName[c.diff]+'</b>'+c.diffWhy+'</div>'+
+ '<div class="grid" data-mock="wire:country-stats">'+c.stats.map(function(s){return '<div class="cell"><div class="l">'+s[0]+'</div><div class="v">'+s[1]+'</div><div class="c">'+s[2]+'</div></div>'}).join('')+'</div>'+
+ '<div class="act"><a class="btn sec" href="dossier.html?c='+c.id+'">Full dossier</a><a class="btn" href="loading.html?c='+c.id+'">Take office</a></div>';
+ D.classList.remove('fade-in');void D.offsetWidth;D.classList.add('fade-in');
+}
+L.addEventListener('click',function(e){var b=e.target.closest('.item');if(b){sel=b.dataset.id;var y=L.scrollTop;render();L.scrollTop=y}});
+HO_BACK(function(){location.href='intro.html'});
+if(/dev=1/.test(location.search))document.body.classList.add('dev');
+render();var s0=L.querySelector('.sel');if(s0)s0.scrollIntoView({block:'nearest'});
+</script></body></html>
