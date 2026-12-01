@@ -7,7 +7,7 @@ var G=window;
 function V(n){try{return (0,eval)(n)}catch(e){return undefined}}
 function isAr(){return !!(G.PREF22&&G.PREF22.lang==='ar')}
 var NM=null;
-var ALIAS51={'w. sahara':'الصحراء الغربية','s. sudan':'جنوب السودان','palestine':'فلسطين','taiwan':'تايوان','somaliland':'أرض الصومال','kosovo':'كوسوفو','french guiana':'غويانا الفرنسية','n. cyprus':'شمال قبرص','siachen glacier':'نهر سياتشين الجليدي'};
+var ALIAS51={'ashmore and cartier is.':'جزر أشمور وكارتييه','indian ocean ter.':'أقاليم المحيط الهندي','w. sahara':'الصحراء الغربية','s. sudan':'جنوب السودان','palestine':'فلسطين','taiwan':'تايوان','somaliland':'أرض الصومال','kosovo':'كوسوفو','french guiana':'غويانا الفرنسية','n. cyprus':'شمال قبرص','siachen glacier':'نهر سياتشين الجليدي'};
 function names(){
  if(NM)return NM;NM=Object.assign({},ALIAS51);
  try{var cd=V('CD'),dn=new Intl.DisplayNames(['ar'],{type:'region'});
