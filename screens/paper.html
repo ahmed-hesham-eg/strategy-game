@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <link rel="icon" href="../icon-192.png"><link rel="stylesheet" href="kit.css">
-<title>The Daily Ledger - Front page</title>
+<title>The Meridian Courier - Front page</title>
 <style>
 .bgd{background:#120d08;animation:none;inset:0}
 .sheet{position:absolute;left:.6rem;top:.5rem;bottom:.5rem;right:4.4rem;padding:0;animation:stamp .9s cubic-bezier(.2,.9,.3,1) both}
@@ -29,7 +29,7 @@
 <div class="stage">
  <div class="bg bgd"></div><div class="vig"></div><div class="grain"></div>
  <article class="sheet parch" aria-label="Newspaper front page"><div class="scroll" id="sc">
-  <header class="mast"><h1>The Daily Ledger</h1>
+  <header class="mast"><h1>The Meridian Courier</h1>
    <div class="dl"><span id="dd" data-mock="wire:game-date">Day 147</span><span>Price: free</span><span id="ed" data-mock="wire:country-name">Brazil edition</span></div></header>
   <section class="lead"><div class="ph" id="ph"></div><div><h2 id="hl"></h2><div class="by" id="by"></div><p id="lt"></p><p id="lt2"></p></div></section>
   <section class="cols" id="cols"></section>
@@ -42,14 +42,14 @@
 /* All stories and prices are MOCK placeholders. Every number carries its cause in the same line.
    Wire: story type, headline, numbers and market lines come from the game's news engine. */
 var V={
- deals:{img:"paper_deals",h:"New grain deal lowers bread prices",by:"Trade desk",l:"Brazil signed a three year wheat deal with Argentina. Ships leave next week.",l2:"Cause: the deal you signed on day 140. Flour costs fall about 6% once the first ships dock.",cols:[["Port queues grow","Cause: two ships waiting for the one free dock. Wait time is 3 days."],["Farm unions press","Cause: cheaper imports lower the price farmers get."],["Council meets Friday","Cause: the vote on the grain deal is due in 5 days."]]},
- war:{img:"paper_war",h:"Border clash. Troops move north",by:"World desk",l:"Two armies faced each other at the river on Tuesday. Talks start at dawn.",l2:"Cause: the border treaty ended on day 144. Oil rose 4% on fear of closed routes.",cols:[["Allies call for calm","Cause: three allies have trade at risk."],["Refugees cross south","Cause: the clash hit two towns near the river."],["Defence budget up","Cause: parliament voted a 2% rise last week."]]},
- un:{img:"paper_un",h:"Council votes on sanctions",by:"Diplomacy desk",l:"Nine of fifteen members back the motion. Two may use a veto.",l2:"Cause: reports of broken limits on the border treaty, filed on day 141.",cols:[["Trade may slow","Cause: a ban on arms and oil covers two ports."],["Allies split","Cause: two allies need the same oil."],["Envoy returns home","Cause: the talks ended without a deal."]]},
- nuclear:{img:"paper_nuclear",h:"Reactor plan moves ahead",by:"Energy desk",l:"The first plant site is chosen. Work needs 900 days and a large loan.",l2:"Cause: power covers only 92% of demand, so cuts hit factories each summer.",cols:[["Neighbours watch","Cause: any reactor plan draws close checks."],["Loan terms set","Cause: the bank asks for a 12 year payback."],["Workers needed","Cause: the site needs 4,000 skilled staff."]]},
- victory:{img:"paper_victory",h:"A year of calm growth",by:"Home desk",l:"Food is cheap, work is steady and the border is quiet.",l2:"Cause: full storage on day 120 and no open treaty disputes.",cols:[["Wages rise","Cause: more jobs than workers in three regions."],["Schools expand","Cause: the education budget grew 3%."],["Mood at a high","Cause: bread price is down 6% since spring."]]}
+ deals:{img:"events/oil_price_shock",h:"New grain deal lowers bread prices",by:"Trade desk",l:"Brazil signed a three year wheat deal with Argentina. Ships leave next week.",l2:"Cause: the deal you signed on day 140. Flour costs fall about 6% once the first ships dock.",cols:[["Port queues grow","Cause: two ships waiting for the one free dock. Wait time is 3 days."],["Farm unions press","Cause: cheaper imports lower the price farmers get."],["Council meets Friday","Cause: the vote on the grain deal is due in 5 days."]]},
+ war:{img:"events/naval_patrol",h:"Fleet sails as border talks fail",by:"World desk",l:"Two navies met near the strait on Tuesday. Talks restart at dawn.",l2:"Cause: the border treaty ended on day 144. Oil rose 4% on fear of closed routes.",cols:[["Allies call for calm","Cause: three allies have trade at risk."],["Refugees cross south","Cause: the clash hit two towns near the coast."],["Defence budget up","Cause: parliament voted a 2% rise last week."]]},
+ un:{img:"events/un_assembly",h:"Council votes on sanctions",by:"Diplomacy desk",l:"Nine of fifteen members back the motion. Two may use a veto.",l2:"Cause: reports of broken limits on the border treaty, filed on day 141.",cols:[["Trade may slow","Cause: a ban on arms and oil covers two ports."],["Allies split","Cause: two allies need the same oil."],["Envoy returns home","Cause: the talks ended without a deal."]]},
+ nuclear:{img:"l4/paper_nuclear",h:"Reactor plan moves ahead",by:"Energy desk",l:"The first plant site is chosen. Work needs 900 days and a large loan.",l2:"Cause: power covers only 92% of demand, so cuts hit factories each summer.",cols:[["Neighbours watch","Cause: any reactor plan draws close checks."],["Loan terms set","Cause: the bank asks for a 12 year payback."],["Workers needed","Cause: the site needs 4,000 skilled staff."]]},
+ victory:{img:"ui/victory",h:"A year of calm growth",by:"Home desk",l:"Food is cheap, work is steady and the border is quiet.",l2:"Cause: full storage on day 120 and no open treaty disputes.",cols:[["Wages rise","Cause: more jobs than workers in three regions."],["Schools expand","Cause: the education budget grew 3%."],["Mood at a high","Cause: bread price is down 6% since spring."]]}
 };
 var q=new URLSearchParams(location.search),v=V[q.get('v')]||V.deals;
-document.getElementById('ph').style.backgroundImage='url(../assets/l4/'+v.img+'.webp)';
+document.getElementById('ph').style.backgroundImage='url(../assets/'+v.img+'.webp)';
 document.getElementById('hl').textContent=v.h;document.getElementById('by').textContent=v.by;
 document.getElementById('lt').textContent=v.l;document.getElementById('lt2').textContent=v.l2;
 document.getElementById('cols').innerHTML=v.cols.map(function(c){return '<div class="col" data-mock="wire:news-items"><h3>'+c[0]+'</h3><p>'+c[1]+'</p></div>'}).join('');
