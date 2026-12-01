@@ -560,6 +560,8 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -1429,8 +1431,10 @@ function costRows(cost){let h='';for(const r in cost){const have=r==='coins'?S.c
 function PST(s){return '<svg class="ic" viewBox="0 0 32 32" style="font-size:'+(s||14)+'px"><path d="M16 2l4.2 8.8 9.8 1.2-7.2 6.7 1.9 9.7L16 23.6 7.3 28.4l1.9-9.7L2 12l9.8-1.2z" fill="#ffd84a" stroke="#7a4a08" stroke-width="2" stroke-linejoin="round"/></svg>'}
 function infoModal(title,body,kind,btn){fmodal(mdl('<div class="bn"><span>'+title+'</span></div><div class="ibody"><div class="char">'+charSVG(kind)+'</div><div class="itext">'+body+'</div></div><div class="mfoot"><div class="btn green" onclick="closeModal()">Close</div>'+(btn?'<div class="btn gold" onclick="closeModal();'+btn[1]+'">'+btn[0]+'</div>':'')+'</div>','min(560px,calc(100% - 16px))'))}
 function actTruth22(a,c){
-  if(a.k==='giftarmy'){const n=Math.round(S.units.inf*.02);const rb=rbonus('dip'),g=14*(1+rb);
-    const relTxt='Relations +'+fmt(Math.round(g*10)/10)+' (14 base'+(rb>0?' + '+Math.round(rb*100)+'% from your Diplomacy research bonus':'')+').';
+  if(a.k==='giftarmy'){const n=Math.round(S.units.inf*.02);const rb=rbonus('dip'),mf=.1*((S.min&&S.min.for)||0);let xr=0;try{xr=window.sum?sum((e,l)=>e.t==='dip'?e.pct*l/100:0):0}catch(e){}
+    const g=14*(1+xr)*(1+rb+mf);
+    const parts=['14 base'];if(mf>0)parts.push('+'+Math.round(mf*100)+'% Foreign minister level '+S.min.for);if(rb+xr>0)parts.push('+'+Math.round((rb+xr)*100)+'% Diplomacy research');
+    const relTxt='Relations +'+fmt(Math.round(g*10)/10)+' ('+parts.join(', ')+').';
     if(n<=0)return '<div class="crow"><span class="ci">'+ic('helmet',20)+'</span><span class="cv">'+fmt(S.units.inf)+'</span></div>'
      +'<div class="pt" style="font-size:12px">Exact cost: 2% of your infantry, but 2% of '+fmt(S.units.inf)+' rounds to 0. You have no infantry to send, so nothing is sent and relations do not change.</div>';
     return '<div class="crow"><span class="ci">'+ic('helmet',20)+'</span><span class="cv">'+fmt(S.units.inf)+'<span class="red">-'+fmt(n)+'</span></span></div>'
@@ -3193,11 +3197,11 @@ openMail=function(sel){const b=S.inbox10||[];const tab=S.mtab11||'all';const L=b
  if(sel===undefined||typeof sel!=='number')sel=S.msel11;const cur=L.find(x=>x[1]===sel)||L[0];S.msel11=cur?cur[1]:undefined;if(cur&&!cur[0].read){cur[0].read=1}badge10();
  let t='';TABS11.forEach(x=>{const n=b.filter(m=>(x[0]==='all'||tabOf11(m)===x[0])&&!m.read).length;t+='<div onclick="S.mtab11=\''+x[0]+'\';S.msel11=undefined;openMail()" style="padding:3px 8px;font:700 12px Georgia,serif;border-radius:6px 6px 0 0;cursor:pointer;white-space:nowrap;background:'+(x[0]===tab?'#f6efd8':'rgba(255,255,255,.3)')+';border:1px solid #9a7a2a;border-bottom:0">'+x[1]+(n?' <span style="background:#c8102e;color:#fff;border-radius:7px;padding:0 4px;font-size:11px">'+n+'</span>':'')+'</div>'});
  let l='';if(!L.length)l='<p style="font-size:12px;padding:8px;margin:0">Nothing here.</p>';
- L.forEach(x=>{const m=x[0],i=x[1];const pend=m.ev&&S.scene9&&S.scene9.id===m.ev;l+='<div onclick="mailPick11('+i+')" style="display:flex;gap:7px;align-items:center;padding:5px;border-bottom:1px solid rgba(120,90,30,.3);cursor:pointer;background:'+(cur&&cur[1]===i?'rgba(255,224,130,.75)':m.read?'transparent':'rgba(255,255,255,.55)')+'">'+senderIcon11(m)+'<div style="flex:1;min-width:0"><div style="font-size:12px;line-height:1.2;font-weight:'+(m.read?'400':'700')+'">'+m.title+'</div><div style="font-size:11px;opacity:.75">'+dd10(m.d)+'</div>'+(pend?'<div style="font-size:11px;font-weight:700;color:#a81818">Reply needed by '+dd10(S.scene9.d0+scene9Lapse22())+'</div>':'')+'<div style="display:none">'+'</div></div>'+(m.read?'':'<i style="width:8px;height:8px;border-radius:50%;background:#c8102e;flex:none"></i>')+'</div>'});
+ L.forEach(x=>{const m=x[0],i=x[1];const pend=m.ev&&S.scene9&&S.scene9.id===m.ev;l+='<div onclick="mailPick11('+i+')" style="display:flex;gap:7px;align-items:center;padding:5px;border-bottom:1px solid rgba(120,90,30,.3);cursor:pointer;background:'+(cur&&cur[1]===i?'rgba(255,224,130,.75)':m.read?'transparent':'rgba(255,255,255,.55)')+'">'+senderIcon11(m)+'<div style="flex:1;min-width:0"><div style="font-size:12px;line-height:1.2;font-weight:'+(m.read?'400':'700')+'">'+m.title+'</div><div style="font-size:11px;opacity:.75">'+dd10(m.d)+'</div>'+(pend?'<div style="font-size:11px;font-weight:700;color:#a81818">Reply needed by '+dd10(S.scene9.d0+scene9Lapse22()-1)+'</div>':'')+'<div style="display:none">'+'</div></div>'+(m.read?'':'<i style="width:8px;height:8px;border-radius:50%;background:#c8102e;flex:none"></i>')+'</div>'});
  let r='<p style="font-size:12px;padding:10px;margin:0">Select a message.</p>';
  if(cur){const m=cur[0];const pend=m.ev&&S.scene9&&S.scene9.id===m.ev,c=pend?card10(S.scene9):null;
   r='<div style="display:flex;gap:8px;align-items:center;margin-bottom:5px">'+senderIcon11(m)+'<div><b style="font-size:13px;line-height:1.2">'+m.title+'</b><div style="font-size:11px;opacity:.75">'+(m.from||'')+' &middot; '+dd10(m.d)+'</div></div></div>';
-  if(pend){const left=Math.max(1,scene9Lapse22()-(S.day-S.scene9.d0));r+='<div style="font-size:11px;font-weight:700;color:'+(left<=7?'#a81818':'#7a4e00')+';margin-bottom:4px">Reply by '+dd10(S.scene9.d0+scene9Lapse22())+' ('+left+' days left)</div>'}
+  if(pend){const left=Math.max(0,scene9Lapse22()-(S.day-S.scene9.d0));r+='<div style="font-size:11px;font-weight:700;color:'+(left<=7?'#a81818':'#7a4e00')+';margin-bottom:4px">Reply by '+dd10(S.scene9.d0+scene9Lapse22()-1)+' ('+left+' days left)</div>'}
   r+='<div style="height:128px;border-radius:6px;overflow:hidden;border:1.5px solid #b8912f;display:flex;justify-content:center;background:#2a3a4a;margin-bottom:6px"><div style="width:100%;height:128px">'+actThumb(evArt13(m.ev,m.cat),104).replace('slice','meet')+'</div></div>';
   if(c){r+='<p class="pt" style="font-size:12px;margin:0 0 4px">'+c.text+'</p>';for(const k of ['war','fin','for','spy','ppl'])if(c.ev.adv&&c.ev.adv[k])r+=adv9(k,tok10(c.ev.adv[k],c.tk));
    c.ev.opts.forEach((o,j)=>r+='<div class="btn '+(j?'green':'gold')+'" style="margin:4px 0 0;flex-direction:column;line-height:1.25;padding:3px 8px;height:auto" onclick="pickMail11('+j+')"><b style="font-size:12px">'+tok10(o.t,c.tk)+'</b><span style="font-size:11px;font-weight:700;background:rgba(255,248,224,.95);border-radius:6px;padding:2px 6px;margin-top:2px">'+pv10(o,c.tk)+'</span></div>')}
@@ -4228,7 +4232,7 @@ if(location.hash==='#lead26'){setTimeout(function(){
    Before trouble with a hostile neighbour there are two clear warnings and a deadline.
    Calm: inbox messages only, no popups. If the deadline passes with relations still bad, relations fall. */
 (function(){
-function left27(){try{if(S.scene9){const l=Math.max(1,scene9Lapse22()-(S.day-S.scene9.d0));const c=(typeof card10==='function')?card10(S.scene9):null;return{k:'dec',l:l,t:(c?c.title:'Decision')+': '+l+' day'+(l===1?'':'s')+' left'}}}catch(e){}return null}
+function left27(){try{if(S.scene9){const l=Math.max(0,scene9Lapse22()-(S.day-S.scene9.d0));const c=(typeof card10==='function')?card10(S.scene9):null;return{k:'dec',l:l,t:(c?c.title:'Decision')+': '+l+' day'+(l===1?'':'s')+' left'}}}catch(e){}return null}
 function ten27(){const t=S.t27;if(!t||t.done)return null;const l=Math.max(0,t.d0+t.dl-S.day);return{k:'ten',l:l,iso:t.iso,t:CD[t.iso].name+': '+(t.st>=2?'final warning, ':'warning, ')+l+(l===1?' day':' days')}}
 function chip27(){
   try{
@@ -4289,7 +4293,7 @@ function snap27(){try{return{at:Date.now(),day:S.day,coins:S.coins,pop:CD[MY].po
 function waits27(){
   const w=[];
   try{
-    if(S.scene9){const c=card10(S.scene9);if(c)w.push({t:'Decision waiting: '+c.title,s:Math.max(1,scene9Lapse22()-(S.day-S.scene9.d0))+' days left',go:'openScene9()'})}
+    if(S.scene9){const c=card10(S.scene9);if(c)w.push({t:'Decision waiting: '+c.title,s:Math.max(0,scene9Lapse22()-(S.day-S.scene9.d0))+' days left',go:'openScene9()'})}
     const t=window.TENS27&&TENS27.ten();if(t)w.push({t:'Border crisis: '+CD[t.iso].name,s:t.l+' days left',go:'openLeader26(\''+t.iso+'\')'});
     if(!S.rcur&&!S.rcur2)w.push({t:'Your lab is idle',s:'Start a research',go:'openResearch()'});
     const un=(S.inbox10||[]).filter(m=>!m.read).length;if(un)w.push({t:un+' unread message'+(un>1?'s':''),s:'Open the inbox',go:'openMail()'});
@@ -6158,7 +6162,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261201210539';
+window.BUILD50='20261201211210';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6374,7 +6378,7 @@ if(location.hash==='#truth22')setTimeout(()=>{const out={err:[]};try{
  const iso='FRA',c=CD[iso];
  SH.iso=iso;const ga=ACTS.find(x=>x.k==='giftarmy');openActModal(ga,c,0);
  const t0=document.body.innerText;
- out.card={noFree:t0.indexOf('Costs nothing')<0?1:0,pct:/2% of your infantry/.test(t0)?1:0,always:/100%/.test(t0)?1:0,dbl:/double/.test(t0)?1:0,rel14:/\+14/.test(t0)?1:0};
+ out.card={noFree:t0.indexOf('Costs nothing')<0?1:0,pct:/2% of your infantry/.test(t0)?1:0,always:/100%/.test(t0)?1:0,dbl:/double/.test(t0)?1:0,rel14:/Relations \+[0-9.]+ \(14 base/.test(t0)?1:0};
  closeModal();
  const inf0=S.units.inf,army0=c.army,r0=S.rel[iso]||0,n=Math.round(inf0*.02);
  runAct('giftarmy',0,1);
@@ -7083,26 +7087,33 @@ if(location.hash==='#exp22')setTimeout(()=>{const out={err:[]};try{
  S.scene9={id:'zz_none',d0:S.day-3,tk:{}};
  out.lapseLib=scene9Lapse22();out.isStory2=isStory9()?1:0;
  const c2=window.TENS27.left();out.chipLib=(c2&&c2.l)||-1;
- S.scene9={id:'a1_books',d0:S.day-14,tk:{},seen:S.day-14};tickDay();
- out.storyGoneAt14=(!S.scene9||S.scene9.id!=='a1_books')?1:0;
+ /* story: open days show lapse..1, expiry at the end of the day showing 1 */
+ S.scene9={id:'a1_books',d0:S.day-13,tk:{},seen:S.day-13};
+ const c3=window.TENS27.left();out.storyChip1=(c3&&c3.l===1)?1:0;
+ tickDay();out.storyGoneAfter1=(!S.scene9||S.scene9.id!=='a1_books')?1:0;
+ S.scene9={id:'a1_books',d0:S.day-12,tk:{},seen:S.day-12};tickDay();
+ out.storyAliveAt12=(!S.scene9||S.scene9.id!=='a1_books')?0:1;
+ const c4=window.TENS27.left();out.storyAliveChip1=(c4&&c4.l===1)?1:0;
+ tickDay();out.storyGoneNext=(!S.scene9||S.scene9.id!=='a1_books')?1:0;
+ /* oath (lapse 12): last open day shows 1 */
+ S.scene9={id:'a1_oath',d0:S.day-11,tk:{},seen:S.day-11};
+ const c5=window.TENS27.left();out.oathChip1=(c5&&c5.l===1)?1:0;
+ tickDay();out.oathGone=(!S.scene9||S.scene9.id!=='a1_oath')?1:0;
+ /* library: alive at 14, gone at 21 (unchanged path) */
  S.scene9={id:'zz_none',d0:S.day-14,tk:{},seen:S.day-14};tickDay();
  out.libAliveAt14=(S.scene9&&S.scene9.id==='zz_none')?1:0;
  S.scene9={id:'zz_none',d0:S.day-22,tk:{},seen:S.day-22};tickDay();
  out.libGoneAt21=(!S.scene9||S.scene9.id!=='zz_none')?1:0;
- /* last open day shows 1, then it lapses */
- S.scene9={id:'a1_oath',d0:S.day-12,tk:{},seen:S.day-12};
- const c3=window.TENS27.left();out.lastDayShowsOne=(c3&&c3.l===1)?1:0;
- tickDay();out.lastDayThenGone=(!S.scene9||S.scene9.id!=='a1_oath')?1:0;
- /* hold cap: a due story chapter force-expires a seen library decision at holdSince+10, and the chip says so */
+ /* hold cap: chip shows the real earlier deadline; expires right after the day showing 1 */
  const d=S.day;const q=P3.st().story;q.nextDay=0;q.holdSince=d-6;P3.st().story=q;
  S.scene9={id:'zz_hold',d0:d-5,tk:{},seen:d-5};
- const c4=window.TENS27.left();out.chipHold=(c4&&c4.l)||-1;
- for(let i=0;i<4;i++)tickDay();
- out.holdAliveAt4=(S.scene9&&S.scene9.id==='zz_hold')?1:0;
- const c5=window.TENS27.left();out.holdChip1=(c5&&c5.l===1)?1:0;
+ const c6=window.TENS27.left();out.chipHold=(c6&&c6.l)||-1;
+ for(let i=0;i<3;i++)tickDay();
+ out.holdAliveAt3=(S.scene9&&S.scene9.id==='zz_hold')?1:0;
+ const c7=window.TENS27.left();out.holdChip1=(c7&&c7.l===1)?1:0;
  tickDay();
- out.holdGoneAt5=(!S.scene9||S.scene9.id!=='zz_hold')?1:0;
- out.pass=(out.lapseStory===14&&out.isStory===1&&out.chipStory===11&&out.lapseLib===21&&out.isStory2===0&&out.chipLib===18&&out.storyGoneAt14===1&&out.libAliveAt14===1&&out.libGoneAt21===1&&out.lastDayShowsOne===1&&out.lastDayThenGone===1&&out.chipHold===4&&out.holdAliveAt4===1&&out.holdChip1===1&&out.holdGoneAt5===1)?1:0;
+ out.holdGoneAt4=(!S.scene9||S.scene9.id!=='zz_hold')?1:0;
+ out.pass=(out.lapseStory===14&&out.isStory===1&&out.chipStory===11&&out.lapseLib===21&&out.isStory2===0&&out.chipLib===18&&out.storyChip1===1&&out.storyGoneAfter1===1&&out.storyAliveAt12===1&&out.storyAliveChip1===1&&out.storyGoneNext===1&&out.oathChip1===1&&out.oathGone===1&&out.libAliveAt14===1&&out.libGoneAt21===1&&out.chipHold===4&&out.holdAliveAt3===1&&out.holdChip1===1&&out.holdGoneAt4===1)?1:0;
 }catch(e){out.err.push(String(e))}
  const p=document.createElement('pre');p.id='exp22';p.textContent='EXP22 '+JSON.stringify(out);document.body.appendChild(p)},1500);
 </script>
@@ -7113,26 +7124,39 @@ if(location.hash==='#nit22')setTimeout(()=>{const out={err:[]};try{
  S.name='T';S.pick=false;beginGame('EGY');closeModal();S.speed=0;
  const st=document.getElementById('start');if(st){st.classList.add('gone');st.style.display='none'}
  const a=ACTS.find(x=>x.k==='giftarmy'),c=CD.FRA;
- /* bonus shown truthfully */
- S.rs.dip=[[5,5,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]];S.rbonus=0;
+ const exp=function(){const rb=rbonus('dip'),mf=.1*((S.min&&S.min.for)||0);let xr=0;try{xr=window.sum?sum((e,l)=>e.t==='dip'?e.pct*l/100:0):0}catch(e){}
+  return 14*(1+xr)*(1+rb+mf)};
+ S.rs.dip=[[5,5,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]];S.rbonus=0;S.min.for=0;
+ const e1=exp();
  openActModal(a,c);const t1=document.body.innerText;closeModal();
- out.card154=t1.indexOf('Relations +15.4')>=0?1:0;
- out.cardWhy=t1.indexOf('10% from your Diplomacy research bonus')>=0?1:0;
- /* zero soldiers: no free relations, card says so */
- S.units.inf=10;const r0=S.rel.FRA;
+ out.cardNum1=t1.indexOf('Relations +'+fmt(Math.round(e1*10)/10))>=0?1:0;
+ out.cardWhy=t1.indexOf('Diplomacy research')>=0?1:0;
+ S.min.for=2;const e2=exp();
  openActModal(a,c);const t2=document.body.innerText;closeModal();
- out.zeroCard=t2.indexOf('nothing is sent and relations do not change')>=0?1:0;
+ out.cardNum2=t2.indexOf('Relations +'+fmt(Math.round(e2*10)/10))>=0?1:0;
+ out.cardMin=t2.indexOf('Foreign minister level 2')>=0?1:0;
+ /* display equals the real effect */
+ const r0=S.rel.FRA,n0=S.units.inf;a.eff(c);
+ out.realMatch=(Math.abs((S.rel.FRA-r0)-e2)<0.051)?1:0;
+ S.units.inf=n0;S.rel.FRA=r0;
+ /* zero soldiers: no free relations, card says so */
+ S.units.inf=10;
+ openActModal(a,c);const t3=document.body.innerText;closeModal();
+ out.zeroCard=t3.indexOf('nothing is sent and relations do not change')>=0?1:0;
  a.eff(c);out.zeroNoRel=(S.rel.FRA===r0&&S.units.inf===10)?1:0;
  /* space: bar and text agree, 20 is the Venus rule */
  S.rs.space=[[5,5,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]];
- openVictory();const t3=document.body.innerText;closeModal();
- out.vicPct=t3.indexOf('Space victory (10%)')>=0?1:0;
- out.vicLv=t3.indexOf('Level 10 of 20 needed for Venus')>=0?1:0;
- out.vicSteps=t3.indexOf('5 equal steps of 20%')>=0?1:0;
- out.pass=(out.card154&&out.cardWhy&&out.zeroCard&&out.zeroNoRel&&out.vicPct&&out.vicLv&&out.vicSteps)?1:0;
+ openVictory();const t4=document.body.innerText;closeModal();
+ out.vicPct=t4.indexOf('Space victory (10%)')>=0?1:0;
+ out.vicLv=t4.indexOf('Level 10 of 20 needed for Venus')>=0?1:0;
+ out.vicSteps=t4.indexOf('5 equal steps of 20%')>=0?1:0;
+ out.e1=Math.round(e1*10)/10;out.e2=Math.round(e2*10)/10;
+ out.pass=(out.cardNum1&&out.cardWhy&&out.cardNum2&&out.cardMin&&out.realMatch&&out.zeroCard&&out.zeroNoRel&&out.vicPct&&out.vicLv&&out.vicSteps)?1:0;
 }catch(e){out.err.push(String(e))}
  const p=document.createElement('pre');p.id='nit22';p.textContent='NIT22 '+JSON.stringify(out);document.body.appendChild(p)},1500);
 </script>
+
+
 <!--L4-BEGIN--><script>window.AR4=window.AR4||{s:{},n:{}};
 /* lane4/art4.js  (Lane 4: art and sound). One self-contained file, injected after the normal build by inject.py.
    Adds: event picture variety, minister portraits, building category pictures, big full-screen moments,
@@ -8170,12 +8194,12 @@ function restore(){const q=Q();if(!q.held)return;const h=q.held;q.held=null;P3.s
  if(!S.scene9){S.scene9=h;try{setNB9()}catch(e){}}}
 function pre(){if(!MY||S.over||!S.day||S.pick||!CD[MY])return;ST.reg();const q=Q();
  if(S.scene9){const b=ST.byId(S.scene9.id);
-  if(b){const d0=S.scene9.d0==null?S.day:S.scene9.d0;if(S.day-d0>=(b.lapse||14))lapse(b);return}
+  if(b){const d0=S.scene9.d0==null?S.day:S.scene9.d0;if(S.day-d0>=(b.lapse||14)-1)lapse(b);return}
   /* a pending decision (random or library) is never displaced by a chapter. The chapter waits for the answer.
      Cap: after HOLDCAP game days of waiting, the decision expires through the normal expiry path (its own expiry mail), then the chapter shows. */
   const d=ST.due();
   if(d){if(q.holdSince==null)q.holdSince=S.day;
-   if(S.day-q.holdSince>=ST.HOLDCAP&&S.scene9.seen){q.holdSince=null;S.scene9.d0=S.day-CFG10.expireDays;P3.st().story=q;q.holdLog=(q.holdLog||0)+1}}
+   if(S.day-q.holdSince>=ST.HOLDCAP-1&&S.scene9.seen){q.holdSince=null;S.scene9.d0=S.day-CFG10.expireDays;P3.st().story=q;q.holdLog=(q.holdLog||0)+1}}
   else q.holdSince=null;
   return}
  q.holdSince=null;
