@@ -12,6 +12,9 @@ if(/^#p3t80/.test(location.hash)){setTimeout(function(){const out={err:[]};
    if(!d.t||!d.x||typeof d.c!=='function'||typeof d.ca!=='function'||typeof d.when!=='function')out.err.push('missing field '+d.id);
    if(!d.opts||d.opts.length<2||d.opts.length>3)out.err.push('options '+d.id);
    if(!d.ar||!d.ar.t||!d.ar.x||!d.ar.o||d.ar.o.length!==d.opts.length)out.err.push('arabic incomplete '+d.id);
+   const av=d.adv?Object.keys(d.adv):[];if(av.length<2)out.err.push('advisers missing '+d.id);
+   if(!d.ar||!d.ar.adv)out.err.push('advisers ar missing '+d.id);else{const aav=Object.keys(d.ar.adv);if(aav.length!==av.length)out.err.push('advisers ar count '+d.id);
+    av.forEach(function(k){if(!d.ar.adv[k])out.err.push('adviser ar '+d.id+' '+k);else if(/[A-Za-z]{3,}/.test(d.ar.adv[k]))out.err.push('adviser ar latin '+d.id+' '+k)})}
    d.opts.forEach(function(o,i){if(!o.t||!o.log)out.err.push('opt '+d.id+i);if(!d.ar||!d.ar.o||!d.ar.o[i]||!d.ar.o[i][0]||!d.ar.o[i][1])out.err.push('opt ar '+d.id+i)});
    const e=EVENTS.find(function(q){return q.id===d.id});if(!e||e.chainOnly)out.err.push('not a random event '+d.id)});
   /* reachable from some state, and not from every state */
@@ -31,6 +34,7 @@ if(/^#p3t80/.test(location.hash)){setTimeout(function(){const out={err:[]};
    PREF22.lang='ar';lang22();const a=card10(it);const ta=(a.text+' '+a.title).replace(/<[^>]+>/g,'').replace(/[\u2066\u2069]/g,'');
    if(!/لماذا الآن/.test(a.text)||!/[\u0660-\u0669\d]/.test(a.text))out.err.push('ar cause '+d.id);
    const lk=(ta.match(/[A-Za-z]{3,}/g)||[]);if(lk.length)out.err.push('latin on arabic '+d.id+': '+lk.join(','));
+   Object.keys(d.adv||{}).forEach(function(k){const q=tok10(d.adv[k],a.tk).replace(/[\u2066\u2069]/g,'');const l4=q.match(/[A-Za-z]{3,}/g);if(l4)out.err.push('adviser line latin '+d.id+' '+k+': '+l4.join(','))});
    a.ev.opts.forEach(function(o,i){const q=(tok10(o.t,a.tk)+' '+tok10(o.log||'',a.tk)).replace(/[\u2066\u2069]/g,'');const l2=q.match(/[A-Za-z]{3,}/g);if(l2)out.err.push('latin option '+d.id+i+': '+l2.join(','));
     const pv=pv10(d.opts[i],a.tk).replace(/<[^>]+>/g,'').replace(/&\w+;/g,' ').replace(/[\u2066\u2069]/g,'');const l3=pv.match(/[A-Za-z]{3,}/g);if(l3)out.err.push('latin chip '+d.id+i+': '+l3.join(','))})});
   PREF22.lang='en';lang22();out.sample=card10(mk(D[0],x1)).text.replace(/<[^>]+>/g,' ').slice(0,200);
