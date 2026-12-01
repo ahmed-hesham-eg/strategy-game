@@ -177,6 +177,73 @@ Status values: TODO / DONE. DONE needs: implemented + tested in running game + o
 - Lane1 fix51k DONE: battle inbox reports now retain player lost units and strength plus enemy lost strength for wins and losses, using the real resolver deltas. Proof: tests/battle51.py ran real lost/won battles, opened both mails in EN/AR; loss case 9.5k units/19k strength and 80M enemy strength. Pixels inspected at 390x844 in battle-False-en.png, battle-False-ar.png and battle-True-ar.png. Existing Arabic casualty rule handles the new paragraph.
 - Lane1 fix51l DONE: Israel/diplomacy mail answer line and Open country button translated, ceasefire refusal including retry date translated after EN-to-AR switch, battle sent-unit IDs localized (inf/can/apc/tank/heli/bomb/sub/ship/carr), report-inbox toast sentence translated. Proof: tests/mailref51.py and tests/battle51.py; actual 390x844 pixels inspected in israel-mail-ar.png, refusal-ar.png and battle-False-ar.png. flow/menu22 err:[].
 - Lane1 fix51m DONE: newspaper request/offer lead template, power-shortage grid template and trade shortage reasons translated. Removed nested New Game confirmation by taking the existing approved Yes directly to enterPick. Proof: tests/papernw51.py opens a request-headline newspaper with 93% power kicker, then day-46 New Game and one Yes yields S.pick=true with empty modal. Actual 1280x720 pixels inspected in request-paper-ar.png and newgame-picker-ar.png.
+- Lane1 fix51n DONE: war-confirm split text, dynamic force totals and Pick units labels, at-war badge/trade/peace buttons, peace/truce newspaper, defense-spending kicker/reason and First Battle achievement translated. Translator now revisits changed text nodes instead of treating previously seen nodes as immutable. Proof: tests/warcopy51.py real Laos confirm/unit picker/at-war sheet and newspaper at 1280x720; actual four screenshots inspected. Added cinematic full-phrase rules for lane4 pre-typewriter use; cinematic rendering remains lane4-owned.
+
+## Lane 1 Arabic save and newspaper verification
+- DONE: Sanctions newspaper headline and overwrite-save title, body, and action now Arabic. Running-game test `tests/sanbuild51.py` creates a real local occupied slot (Kazakhstan day 7), then previews replacement (Mauritania day 147). Pixel proof inspected: sanctions-paper-ar.png and overwrite-ar.png. No overwrite committed.
+- DONE: Power Build locked research names visually verified Arabic for hydroelectric and nuclear plants. Pixel proof inspected: build-research-ar.png.
+- Save mode deliberately retains Load this on occupied rows: openLoad50 uses one shared row function with independent save and load controls. No behavior change.
+
+## Lane 1 war legend Arabic repeat
+- DONE: Their army vs yours prefix now remains Arabic even when legacy translation changes vs first. Running-game reproduction confirmed mixed prefix before fix, fully Arabic after fix. 844x390 screenshot legend-844-ar.png inspected at pixel level. Test: tests/legend51.py.
+
+## Lane 1 numbered diplomacy relations
+- DONE: Allied 92 picker row now Arabic. Added numbered label coverage for Allied, Friendly, Neutral, Tense, Hostile, and At war. Fresh Canada game running at 1280x720 shows US allied 92 and Saint Pierre neutral 46 in Arabic. Pixel proof picker-allied-ar.png inspected. Test: tests/picker51.py includes all relation label checks.
+
+## Lane 1 alliance reasons and abbreviated countries
+- DONE: W. Sahara / S. Sudan aliases now translate inside Arabic sentences. Newspaper defense headline/reason proof fully Arabic. Added standalone Tension with fragment. Pixel proof alliance-reason-ar.png inspected, tests/alliance51.py.
+- DONE: AI alliance reason excludes either alliance member and fixes reason-expression precedence. Running-game decide44 forced Argentina/Brazil threat case emits alliance without Brazil-as-own-threat; helper also excludes Argentina and retains third-party USA. Rendered newspaper proof has no self-reason. tests/alliance51.py.
+
+QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unverified after 100s and 113s timeouts.
+
+## Lane 1 espionage copy
+- DONE: Espionage description, action-under-way notices (including Embassy), In progress countdown and standalone d-left format translated. Running-game portrait starts timed espionage, then Embassy: dialog description and tile countdown pixels inspected in spy-description-ar.png and spy-progress-ar.png; Embassy notice DOM Arabic and header countdown Arabic in embassy-underway-ar.png. tests/spycopy51.py checks exact six-day Embassy variant too.
+
+## Lane 1 deadline, battle, trade and cost copy
+- DONE: Pension mail reply deadlines and list subtitle Arabic; signed cost such as -2.4k stays intact beside mood +3. Running mail proof deadline-mail-ar.png inspected. EN switch reminder chip returned English correctly in test (original stale-subject report not reproduced).
+- DONE: Newspaper deadline-passed template and commodity token (Food/Oil via shared trade template) Arabic. Pixel proof deadline-trade-paper-ar.png inspected.
+- DONE: Attack resource costs, including have suffix, Arabic; battle Occupied percentage Arabic even after partial legacy translation. Pixel proofs attack-cost-ar.png and battle-occupied-ar.png inspected. tests/deadline51.py records all four running-game paths.
+
+## Lane 1 treaty mails, build names, research durations
+- DONE: Embassy/trade/pact/alliance inbox titles, bodies and Bonus lines, monthly prestige mail, Build locked research names, Stock/Deposits/No deposit labels, Cold/Warm stance, achievement toast and no-battle hint Arabic. Duplicate English Chance of acceptance line removed. Running game proof treaty-mail-ar.png and build-x-ar.png inspected, tests/treaty52.py.
+- DONE: Research card durations 1.4y/N mo/N wk now Arabic years/months/weeks (was 1.4س). Proof research-dur-ar.png inspected, tests/resdur52.py.
+QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unverified after 100s and 113s timeouts.
+
+## Lane 1 flag info card and Palestine
+- DONE: Foreign flag card (Holds, Army, spy-network hint, People, Relations band) Arabic; Palestine name Arabic (فلسطين) in picker/card path. Running-game pixel proof flagcard-ar.png inspected. tests/flagcard52.py.
+- FIX53 DONE: Army footer capital names (Abuja, Tripoli...) and troop-select banner now Arabic. Proof tests/cap53.py, shot dep53.png pixel-checked (طرابلس), atk53 banner Arabic.
+
+QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unverified after 100s and 113s timeouts.
+- FIX53b DONE: no-deposit warning, You chose prefix, treasurer monthly body, power repaired toast Arabic. Proof tests/misc53.py (inbox53.png, toast53.png).
+- FIX53c DONE: bottom-left Paused pill (CSS content in kit60.css) now متوقفة in Arabic via lane1 override. Proof tests/pill53.py, pz53.png.
+- FIX53d DONE: country names (Bosnia and Herz. etc, +6 aliases), own-country panel religion/area, tu name fallback. Proof tests/ctry53.py ctry53.png; tests/warm53.py (stance mail already Arabic); battle mail figures consistent in current build.
+
+QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unverified after 100s and 113s timeouts.
+- FIX53e DONE: real capitals for ~160 generated states (Zagreb etc, Arabic names), minister names Arabic, rejection mail sentence breaks. Proof tests/cap53b.py cap53.png, gov53.png, tip53.png (locked tooltip Arabic), reply53.py.
+
+QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unverified after 100s and 113s timeouts.
+- FIX53f DONE: Spies tab '0 / 5' order and 'ترقية الشبكة 2k' bidi. Proof tests/spy53.py spy53.png.
+- FIX53g DONE: Settings default selection mark for Text size, Digits, Color-blind. Proof tests/set53.py set53.png.
+
+QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unverified after 100s and 113s timeouts.
+- FIX53h: war-confirm title uses Arabic alias (البوسنة والهرسك؟), attack Need label, battle mail force line + loss basis unified. Proof tests/war53.py, tests/loss53.py, shots war53.png pick53c.png mail53.png
+
+QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unverified after 100s and 113s timeouts.
+- FIX53i: own-country rename input prefills localized name (كرواتيا) until custom rename; custom shown as-is; unchanged save is no-op. Proof tests/ren53.py, ren53.png
+- FIX53j: first-contact mail 'لنر ... الشركاء' (source was correct; dropped fatha), battle mail 'المرسل:' -> 'القوة المرسلة:'. Proof /tmp/q54.py AR4tu
+- FIX53k: 844x390 'Scroll for more' pill of the sheet showed through the war-confirm dialog over the button; pill now hides when covered. Entry path to troops: tap enemy country -> sheet -> war/attack button. Proof tests/tap844.py, pick844.png
+
+QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unverified after 100s and 113s timeouts.
+- FIX53f DONE: Spies tab '0 / 5' order and 'ترقية الشبكة 2k' bidi. Proof tests/spy53.py spy53.png.
+- FIX53l: scroll pill suppressed while title/menu is up (half-boot leftover overflow strip). Proof tests/title390.py (injected #fl strip, no pill)
+
+QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unverified after 100s and 113s timeouts.
+- FIX53f DONE: Spies tab '0 / 5' order and 'ترقية الشبكة 2k' bidi. Proof tests/spy53.py spy53.png.
+- FIX53m: start-picker dossier (prem card) re-renders on language switch so body/button follow Arabic; was stale English when lang changed after pick. Proof tests/pk390.py, pick390fix.png
+
+QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unverified after 100s and 113s timeouts.
+- FIX53f DONE: Spies tab '0 / 5' order and 'ترقية الشبكة 2k' bidi. Proof tests/spy53.py spy53.png.
+- FIX53n: Oil shock/Pandemic/Famine event mail localized; loss line reworded (no mismatched parenthetical). Not bugs: mil tab empty = intel tab shown (counts sum), first-contact hamza intact. Lang pref persists (ws_pref). Proof tests/ev53.py mil53.py lang53.py
 
 QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unverified after 100s and 113s timeouts.
 - FIX53f DONE: Spies tab '0 / 5' order and 'ترقية الشبكة 2k' bidi. Proof tests/spy53.py spy53.png.
