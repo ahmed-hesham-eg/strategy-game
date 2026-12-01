@@ -28,7 +28,11 @@ var THEMES=[
  ['food_shortage','empty_shelves','drought'],
  ['refugees_border','terror_aftermath','riot_police'],
  ['school_reform','new_law_signing','parliament']];
-G.L4={THEMES:THEMES};
+/* fixed pictures: some events fell back to a shared category photo (the port jam and the factory
+   halt both showed the bank queue), and world-crisis mails had no photo at all and showed the
+   plain category symbol. These ids always get their own picture, no pool, no hash. */
+var FIX4={'e2_port_crowded':'l4/port_crowded','e2_port_strike':'l4/port_strike','e2_wage_strike':'events/factory_closed','a4_pandemic':'l4/pandemic_world','a4_oilshock':'events/oil_price_shock','a4_famine':'events/food_shortage'};
+G.L4={THEMES:THEMES,FIX:FIX4};
 /* extra leader portraits: widen the prem60 pools with the lane-4 additions */
 safe(function(){
  var L26=V('LEAD26');if(typeof G.portrait60!=='function'||!L26)return;
@@ -38,6 +42,7 @@ safe(function(){
  var old=G.evArt13;
  if(typeof old!=='function'||!G.IMG13)return;
  G.evArt13=function(id,cat){
+  var fx=FIX4[id];if(fx)return 'ev:'+fx+':'+cat;
   var p=G.IMG13.ev[id]||G.IMG13.cat[cat];
   if(!p||p.indexOf('events/')!==0)return old(id,cat);
   var name=p.slice(7),pool=null;
@@ -48,6 +53,22 @@ safe(function(){
   /* the picture that was made for the event stays the most likely one */
   var pick=(H(id+':'+Math.floor(day/3))%100<40)?name:all[H(id+'#'+day)%all.length];
   return 'ev:events/'+pick+':'+cat;
+ };
+})();
+
+/* world-crisis mails (pandemic, oil shock, famine) arrive with no event id, so they used to show the
+   bare category symbol. Tag them at the door so they get a real photo like every other mail. */
+safe(function(){
+ var o=G.inbox10;if(typeof o!=='function')return;
+ G.inbox10=function(m){
+  try{
+   if(m&&!m.ev){
+    var t=String(m.title||'');
+    var k=/pandemic|epidemic|plague|virus|جائحة|وباء|طاعون/i.test(t)?'a4_pandemic':/^oil shock|oil prices jump/i.test(t)?'a4_oilshock':/^famine|harvests fail/i.test(t)?'a4_famine':'';
+    if(k)m.ev=k;
+   }
+  }catch(e){}
+  return o.apply(this,arguments);
  };
 })();
 
