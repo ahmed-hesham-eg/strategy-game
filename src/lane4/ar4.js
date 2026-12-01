@@ -686,6 +686,10 @@ var RULES=[
 [/^Build in (.+) \(rel (\d+)%\)$/,function(m){return 'ابنِ في '+nm(m[1])+' (العلاقات \u2066'+m[2]+'%\u2069)'}],
 [/^Build \((\S+)\)$/,function(m){return 'ابنِ (\u2066'+m[1]+'\u2069)'}],
 [/^Hostile$/,function(){return 'عدائية'}],[/^Gifts$/,function(){return 'الهدايا'}],
+[/^(! )?(.+): (final warning|warning), (\d+) days?$/,function(m){return (m[1]?'\u200f! ':'')+(m[3]==='warning'?'تحذير':'تحذير أخير')+': '+nm(m[2])+'\u060c '+ard(m[4])}],
+[/^(! )?(.+): (\d+) days? left$/,function(m){var q=tu(m[2]);return (m[1]?'\u200f! ':'')+((q&&q.trim())||m[2])+': متبقي '+ard(m[3])}],
+[/^Win chance$/,function(){return 'فرصة الفوز'}],
+[/^\u00b7 losses (\d+)% \(win\) \/ (\d+)% \(lose\) \u00b7 (\d+) d$/,function(m){return '\u00b7 الخسائر \u2066'+m[1]+'%\u2069 (عند الفوز) / \u2066'+m[2]+'%\u2069 (عند الخسارة) \u00b7 '+ard(m[3])}],
 [/^Strait of Hormuz: (.+) charges you extra because relations are bad \((\d+)%\)\.$/,function(m){return 'مضيق هرمز: '+nm(m[1])+' تفرض عليك رسومًا إضافية لأن العلاقات سيئة (\u2066'+m[2]+'%\u2069).'}],
 [/^Strait of Hormuz: (.+) is at war and searches ships\. Shipping costs rise\.$/,function(m){return 'مضيق هرمز: '+nm(m[1])+' في حالة حرب وتفتش السفن. ترتفع تكاليف الشحن.'}],
 [/^(.+) and (.+) formed a coalition against (.+)\.$/,function(m){return nm(m[1])+' و'+nm(m[2])+' شكّلتا تحالفًا ضد '+nm(m[3])+'.'}],
@@ -942,7 +946,7 @@ function SWR54(t){var m,I='\u2066',P='\u2069';var z=SWT54run(t);if(z)return z;
  if((m=/^Your spies were caught\. (.+) is angry and your reputation dropped\.$/.exec(t)))return 'تم القبض على جواسيسك. '+nm(m[1])+' غاضب وتراجعت سمعتك.';
  if((m=/^Spies of (.+) were caught in (.+)\.$/.exec(t)))return 'تم القبض على جواسيس '+nm(m[1])+' في '+nm(m[2])+'.';
  return null}
-function tu(s){var t=s.trim();if(!t)return null;var dm=/^Day ([\d\u0660-\u0669]+): ([\s\S]+)$/.exec(t);if(dm){var dq=tu(dm[2]);if(dq)return 'يوم '+dm[1]+': '+dq.trim()}var rn=/^Researching now: (\d+) d left \(\u2066?(\d+)%\u2069?\)$/.exec(t);if(rn)return 'قيد البحث الآن: متبقي '+ard(rn[1])+' (\u2066'+rn[2]+'%\u2069)';var wm=/^Why: (.+)$/.exec(t);if(wm){var wq=tu(wm[1]);if(wq)return 'السبب: '+wq.trim()}var sm=/^Shortage: (.+?)(?:\. (Power deficit))?$/.exec(t);if(sm){var sp=sm[1].split(', ').map(function(x){var y=tu(x)||ru(x.toLowerCase());return y&&y.trim()||x});return 'نقص: '+sp.join('، ')+(sm[2]?'. عجز الطاقة':'')}if(t==='Power deficit')return 'عجز الطاقة';if(t==='Strike.')return 'إضراب.';
+function tu(s){var t=s.trim();if(!t)return null;if(/^! \S/.test(t)){var bq=tu(t.slice(2));if(bq)return '\u200f! '+bq.trim()}var dm=/^Day ([\d\u0660-\u0669]+): ([\s\S]+)$/.exec(t);if(dm){var dq=tu(dm[2]);if(dq)return 'يوم '+dm[1]+': '+dq.trim()}var rn=/^Researching now: (\d+) d left \(\u2066?(\d+)%\u2069?\)$/.exec(t);if(rn)return 'قيد البحث الآن: متبقي '+ard(rn[1])+' (\u2066'+rn[2]+'%\u2069)';var wm=/^Why: (.+)$/.exec(t);if(wm){var wq=tu(wm[1]);if(wq)return 'السبب: '+wq.trim()}var sm=/^Shortage: (.+?)(?:\. (Power deficit))?$/.exec(t);if(sm){var sp=sm[1].split(', ').map(function(x){var y=tu(x)||ru(x.toLowerCase());return y&&y.trim()||x});return 'نقص: '+sp.join('، ')+(sm[2]?'. عجز الطاقة':'')}if(t==='Power deficit')return 'عجز الطاقة';if(t==='Strike.')return 'إضراب.';
  if(SW54[t])return s.replace(t,SW54[t]);
  var w54=SWR54(t);if(w54)return s.replace(t,w54);
  if(G.CAP51&&G.CAPAR53&&!G._cm53){for(var ck in G.CAPAR53)if(!G.CAP51[ck])G.CAP51[ck]=G.CAPAR53[ck];G._cm53=1}
