@@ -1,0 +1,4 @@
+#!/bin/sh
+# pre-commit: refuse conflict markers in game files
+bad=$(git diff --cached --name-only --diff-filter=ACM | while read -r f; do case "$f" in index.html|sw.js|src/*.js|src/*/*.js|src/*/*.py|src/*/*.sh|prem/*.js|map3/*.js) git show ":$f" 2>/dev/null | grep -nE "^(<<<<<<<|>>>>>>>|=======)$" | sed "s|^|$f:|";; esac; done)
+if [ -n "$bad" ]; then echo "COMMIT REFUSED: conflict markers found:"; echo "$bad"; exit 1; fi; exit 0
