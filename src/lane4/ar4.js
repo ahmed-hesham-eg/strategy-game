@@ -138,7 +138,7 @@ var RULES=[
 [/^(\d+) \/ (\d+)$/,function(m){return '\u2066'+m[1]+' / '+m[2]+'\u2069'}],
 [/^Need$/,function(){return 'يلزم'}],
 [/^(Pandemic|Oil shock|Famine) hits the world(: all countries are affected\.)?$/,function(m){var N={'Pandemic':'جائحة','Oil shock':'صدمة النفط','Famine':'مجاعة'};return N[m[1]]+' تضرب العالم'+(m[2]?': كل الدول متأثرة.':'')}],
-[/^(A new disease spreads\. Hospitals are full\.|Oil prices jump\. Budgets shrink everywhere\.|Harvests fail in many regions\. Food is short\.) AI countries are hit too, and many change plans for about (\d+) days\.$/,function(m){var B={'A':'ينتشر مرض جديد. المستشفيات ممتلئة.','O':'ترتفع أسعار النفط. تنكمش الميزانيات في كل مكان.','H':'تفشل المحاصيل في مناطق كثيرة. الغذاء شحيح.'};return B[m[1].charAt(0)]+' الدول التي يقودها الذكاء الاصطناعي متأثرة أيضًا، وكثير منها يغيّر خططه لنحو \u2066'+m[2]+'\u2069 يومًا.'}],
+[/^(A new disease spreads\. Hospitals are full\.|Oil prices jump\. Budgets shrink everywhere\.|Harvests fail in many regions\. Food is short\.) AI countries are hit too, and many change plans for about (\d+) days\.$/,function(m){var B={'A':'ينتشر مرض جديد. المستشفيات ممتلئة.','O':'ترتفع أسعار النفط. تنكمش الميزانيات في كل مكان.','H':'تفشل المحاصيل في مناطق كثيرة. الغذاء شحيح.'};return B[m[1].charAt(0)]+' الدول التي يقودها الذكاء الاصطناعي متأثرة أيضًا، وكثير منها يغيّر خططها لنحو \u2066'+m[2]+'\u2069 يومًا.'}],
 [/^Your losses: strength (\S+) \((\S+) units\)\. Enemy losses: strength (\S+)\.$/,function(m){return 'خسائرك: قوة \u2066'+m[1]+'\u2069 (\u2066'+m[2]+'\u2069 وحدة). خسائر العدو: \u2066'+m[3]+'\u2069 من قوته القتالية.'}],
 [/^Your losses: (\S+) units \(strength (\S+)\)\. Enemy losses: strength (\S+)\.$/,function(m){return 'خسائرك: \u2066'+m[1]+'\u2069 وحدة (تعادل قوة \u2066'+m[2]+'\u2069). خسائر العدو: \u2066'+m[3]+'\u2069 من قوته القتالية.'}],
 /* hand ui rules (lane1) */
@@ -667,7 +667,7 @@ var RULES=[
 [/^Expect\ sanctions\ and\ pacts\ against\ you\.$/,function(m){return "توقع عقوبات واتفاقيات ضدك."}],
 [/^Three\ of\ them\ put\ sanctions\ on\ you\ for\ 120\ days\.$/,function(m){return "فرضت ثلاث منها عقوبات عليك لمدة 120 يومًا."}],
 [/^((?:(?!\. [A-Z]).)+?)\ hits\ the\ world$/,function(m){return mx(m[1])+" يضرب العالم"}],
-[/^((?:(?!\. [A-Z]).)+?)\ AI\ countries\ are\ hit\ too,\ and\ many\ change\ plans\ for\ about\ 60\ days\.$/,function(m){return "الدول التي يديرها الحاسوب ("+mx(m[1])+") تتأثر أيضًا، وكثير منها يغيّر خططه نحو 60 يومًا."}],
+[/^((?:(?!\. [A-Z]).)+?)\ AI\ countries\ are\ hit\ too,\ and\ many\ change\ plans\ for\ about\ 60\ days\.$/,function(m){return "الدول التي يديرها الحاسوب ("+mx(m[1])+") تتأثر أيضًا، وكثير منها يغيّر خططها نحو 60 يومًا."}],
 [/^Your\ flag\ reaches\ ((?:(?!\. [A-Z]).)+?)$/,function(m){return "علمك يصل إلى "+mx(m[1])}],
 [/^The\ mission\ to\ ((?:(?!\. [A-Z]).)+?)\ succeeded\.$/,function(m){return "نجحت المهمة إلى "+mx(m[1])+"."}],
 [/^Prestige\ \+25\.$/,function(m){return "الهيبة +25."}],
