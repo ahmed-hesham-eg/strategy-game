@@ -3593,7 +3593,7 @@ async function saveNow22(){try{await svSave(true);toast('Game saved.')}catch(e){
 async function loadNow22(){try{const d=await svLoad();if(!d){toast('No saved game found.');return}SV.pending=d;closeModal();svContinue()}catch(e){toast('Could not load the save.')}}
 function openSet22(){const o=(k,v,t)=>'<div class="btn '+((PREF22[k]||(k==='snd'?'off':''))===v?'green':'teal')+'" onclick="pref22(\''+k+'\',\''+v+'\');openSet22()">'+t+'</div>';
  infoModal('Settings','<div style="display:flex;flex-direction:column;gap:10px"><b>Sound</b><div style="display:flex;gap:8px">'+o('snd','on','On')+o('snd','off','Off')+'</div><b>Language</b><div style="display:flex;gap:8px"><div class="btn green">English</div></div><p class="pt">More languages are not available yet.</p><b>Text size</b><div style="display:flex;gap:8px">'+o('size','','Normal')+o('size','l','Large')+o('size','xl','Extra large')+'</div><b>Color-blind mode</b><div style="display:flex;gap:8px">'+(PREF22.cb?'<div class="btn green" onclick="pref22(\'cb\',0);openSet22()">On</div>':'<div class="btn teal" onclick="pref22(\'cb\',1);openSet22()">Off</div>')+'</div></div>','man')}
-openMenu=function(){infoModal('Menu','<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="btn green" onclick="saveNow22()">Save game</div><div class="btn green" onclick="loadNow22()">Load game</div><div class="btn green" onclick="openSet22()">Settings</div><div class="btn green" onclick="openQuests()">Quests</div><div class="btn green" onclick="popRules()">Population rules</div><div class="btn green" onclick="openRes(0)">Resources</div><div class="btn teal" onclick="newGame()">New Game</div></div>','man')};
+openMenu=function(){infoModal('Menu','<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="btn green" onclick="saveNow22()">Save game</div><div class="btn green" onclick="loadNow22()">Load game</div><div class="btn green" onclick="openSet22()">Settings</div><div class="btn green" onclick="openQuests()">Quests</div><div class="btn green" onclick="popRules()">Population rules</div><div class="btn green" onclick="openRes(0)">Resources</div><div class="btn gold" onclick="reportBug50()">Report a problem</div><div class="btn teal" onclick="newGame()">New Game</div></div>','man')};
 /* item 7 (light): node dialog says what it needs and what it unlocks */
 (function(){const _n=nodeClick;nodeClick=function(r,c){_n(r,c);try{const t=RTREE[RB],p=document.querySelector('.mdl .mbody .pt');if(!p)return;const prev=c>0?t.rows[r][c-1]:'nothing, it is a starting card',next=c<4?t.rows[r][c+1]:'nothing, it is the last card in the row';p.insertAdjacentHTML('beforeend','<br><b>Needs:</b> '+prev+'.<br><b>Unlocks:</b> '+next+'.')}catch(e){}}})();
 /* item 9: Government as illustrated cards */
@@ -9970,5 +9970,70 @@ if(location.hash==='#chain9')setTimeout(()=>{const out={err:[]};window.onerror=(
   if(!(S.chain10||[]).find(x=>x.id==='e2_port_strike'))out.err.push('port_crowded did not schedule port_strike');
   infoModal=m0;closeModal()}catch(e){out.err.push('EXC '+e.message)}
  const p=document.createElement('pre');p.textContent='AUDIT '+JSON.stringify(out);document.body.appendChild(p)},600);
+</script>
+
+<script>
+/* batch5: Report a problem (FAST PATH) - copyable plain-text report: build, country, in-game date, screen, last 20 player actions, save size */
+(function(){
+window.__ACT50=[];
+function screen50(){try{
+ const F2=document.getElementById('f2');if(F2&&F2.innerHTML&&F2.style.display!=='none'){const t=F2.querySelector('.bn,.ttl,h2,h3');return 'Window: '+(t?t.textContent.trim().slice(0,40):'dialog')}
+ const F1=document.getElementById('f1');if(F1&&F1.innerHTML&&F1.style.display!=='none'){const t=F1.querySelector('.bn,.ttl,h2,h3');return 'Screen: '+(t?t.textContent.trim().slice(0,40):'main')}
+ const st=document.getElementById('start');if(st&&st.offsetParent)return 'Start screen';
+ return 'Map'}catch(e){return 'unknown'}}
+window.screen50=screen50;
+document.addEventListener('click',e=>{try{
+ const b=e.target&&e.target.closest?e.target.closest('.btn,[data-act],button,#next23,[onclick]'):null;if(!b)return;
+ const t=(b.getAttribute('data-act')||b.textContent||'').replace(/\s+/g,' ').trim().slice(0,60);if(!t)return;
+ __ACT50.push({d:(window.S&&S.day)||0,s:screen50(),a:t});if(__ACT50.length>20)__ACT50.shift();
+}catch(x){}},true);
+window.reportBug50=function(){try{
+ const L=['PROBLEM REPORT - Nations game'];
+ L.push('Build: '+(window.BUILD50||'?'));
+ const hasG=(typeof S!=='undefined')&&S&&S.missions&&(typeof MY!=='undefined')&&(typeof CD!=='undefined')&&CD[MY];
+ L.push('Country: '+(hasG?CD[MY].name+' ('+MY+')':'none (no game running)'));
+ L.push('In-game date: '+(hasG?'Day '+S.day:'-'));
+ L.push('Screen: '+screen50());
+ let sz='-';try{if(hasG&&typeof svSnap==='function')sz=(Math.round(JSON.stringify(svSnap()).length/102.4)/10)+' KB'}catch(e){}
+ L.push('Save size: '+sz);
+ L.push('Last '+__ACT50.length+' actions (newest last):');
+ __ACT50.forEach(a=>L.push('  d'+a.d+' ['+a.s+'] '+a.a));
+ L.push('---');L.push('Describe the problem: ');
+ infoModal('Report a problem','<p class="pt">Copy this text and send it with a short description of what went wrong.</p><textarea id="rp50" readonly style="width:100%;height:200px;background:#0e1526;color:#dfe7f5;border:1px solid #345;border-radius:8px;padding:8px;font:11px monospace">'+L.join('\n').replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</textarea>','man',['Copy',"var t=document.getElementById('rp50');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}"]);
+}catch(e){infoModal('Report a problem','Could not build the report: '+e,'man')}};
+try{const _os=window.openSet22;window.openSet22=function(){const r=_os&&_os.apply(this,arguments);try{const m=document.querySelector('#f2 .ibody')||document.querySelector('#f2 .mdl')||document.getElementById('f2');if(m&&!m.querySelector('.b50set')){const p=document.createElement('p');p.className='pt b50set';p.style.cssText='opacity:.7;margin:6px 0 0';p.textContent='Build '+(window.BUILD50||'?');m.appendChild(p)}}catch(e){}return r}}catch(e){}
+
+})();
+
+</script>
+<script>
+/* #rep50: Report-a-problem builds a complete copyable report */
+if(location.hash==='#rep50'){window.addEventListener('load',()=>{setTimeout(()=>{
+ const err=[];
+ try{S.name='T';S.pick=false;beginGame('EGY');closeModal();try{if(window.P3&&P3.st&&P3.st().story)P3.st().story.nextDay=1e9}catch(e){}
+  if(typeof reportBug50!=='function')err.push('reportBug50 missing');
+  if(typeof screen50!=='function')err.push('screen50 missing');
+  const sc0=screen50();if(sc0!=='Map')err.push('screen after start: '+sc0);
+  openMenu();const sc1=screen50();if(sc1.indexOf('Window')!==0)err.push('menu screen: '+sc1);
+  const mb=[...document.querySelectorAll('#f2 .btn')].map(b=>b.textContent.trim());
+  if(!mb.some(t=>t==='Report a problem'))err.push('menu has no Report button: '+mb.join('|'));
+  const n0=__ACT50.length;
+  const rb=[...document.querySelectorAll('#f2 .btn')].find(b=>b.textContent.trim()==='Report a problem');
+  if(rb)rb.click();
+  const ta=document.getElementById('rp50');
+  if(!ta)err.push('no report textarea');
+  else{const v=ta.value;
+   if(!/Build: \d{14}/.test(v))err.push('no build line');
+   if(v.indexOf('Country: Egypt (EGY)')<0)err.push('no country line');
+   if(!/In-game date: Day \d+/.test(v))err.push('no date line');
+   if(v.indexOf('Screen: Window: Menu')<0)err.push('screen line wrong: '+(v.match(/Screen: .*/)||['?'])[0]);
+   if(!/Save size: [\d.]+ KB/.test(v))err.push('no save size');
+   if(__ACT50.length<=n0)err.push('click not recorded');
+   if(v.indexOf('Report a problem')<0)err.push('actions not in report');}
+  openSet22();const st=document.getElementById('f2');if(st&&!/Build \d{14}/.test(st.textContent))err.push('build not in Settings');
+ }catch(e){err.push('EX '+(e&&e.message))}
+ const out='AUDIT '+JSON.stringify({err:err});document.title='rep50 '+JSON.stringify({err:err});
+ const pre=document.createElement('pre');pre.textContent=out;document.body.appendChild(pre);
+},4200)})}
 </script>
 </body></html>
