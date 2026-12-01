@@ -33,9 +33,13 @@ function openDoctrine(){
 /* forecast */
 function forecast(iso,units){
  const c=CD[iso];if(!c)return null;let ap=0;UNITS.forEach(u=>ap+=(units[u.id]||0)*u.pw);if(!ap)return{win:0,none:1};
- const b=1+rbonus('war')+(S.callBonus||0),dm=1.25*((fl(iso).alliance)?1.3:1);let w=0,lw=0,ll=0,nw=0,nl=0;
- for(let n=0;n<400;n++){const a=ap*b*(.85+((n*37)%100)/333),d=c.army*dm*(.85+((n*61)%100)/333);if(a>d){w++;lw+=Math.min(.8,d/a*.5)}else{ll+=Math.min(.95,.45+d/a*.3)}}
- const l=400-w;return{win:w/400,lossWin:w?lw/w:0,lossLose:l?ll/l:0,days:(typeof atkDays==='function'?atkDays(iso):0),ap:ap,def:c.army*dm}}
+ const m=(typeof mod18==='function')?mod18():1;
+ const b=1+rbonus('war')+(S.callBonus||0)+(m-1);
+ let add=0;try{allies11(iso).forEach(i=>{if(i!==MY&&CD[i]&&!S.cap[i]&&(S.rel[i]||50)<75)add+=(CD[i].army||0)*CFG16.enemyAllyShare})}catch(e){}
+ const dm=1.25*((fl(iso).alliance)?1.3:1),def=(c.army+add)*dm;let w=0,lw=0,ll=0,nw=0,nl=0;
+ for(let n=0;n<400;n++){const a=ap*b*(.85+((n*37)%100)/333),d=def*(.85+((n*61)%100)/333);if(a>d){w++;lw+=Math.min(.8,d/a*.5)}else{ll+=Math.min(.95,.45+d/a*.3)}}
+ const l=400-w;const win=(typeof winP22==='function')?winP22(ap*b,def):w/400;
+ return{win:win,lossWin:w?lw/w:0,lossLose:l?ll/l:0,days:(typeof atkDays==='function'?atkDays(iso):0),ap:ap,def:def}}
 P3.forecast=forecast;
 function fcHtml(){try{const f=forecast(AT.iso,AT.u);if(!f)return'';if(f.none)return'';
  const col=f.win>=.7?'#2a8a3a':f.win>=.4?'#b8912f':'#b3261e';

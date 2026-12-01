@@ -150,12 +150,12 @@ function restore(){const q=Q();if(!q.held)return;const h=q.held;q.held=null;P3.s
  if(!S.scene9){S.scene9=h;try{setNB9()}catch(e){}}}
 function pre(){if(!MY||S.over||!S.day||S.pick||!CD[MY])return;ST.reg();const q=Q();
  if(S.scene9){const b=ST.byId(S.scene9.id);
-  if(b){const d0=S.scene9.d0==null?S.day:S.scene9.d0;if(S.day-d0>=(b.lapse||14))lapse(b);return}
+  if(b){const d0=S.scene9.d0==null?S.day:S.scene9.d0;if(S.day-d0>=(b.lapse||14)-1)lapse(b);return}
   /* a pending decision (random or library) is never displaced by a chapter. The chapter waits for the answer.
      Cap: after HOLDCAP game days of waiting, the decision expires through the normal expiry path (its own expiry mail), then the chapter shows. */
   const d=ST.due();
   if(d){if(q.holdSince==null)q.holdSince=S.day;
-   if(S.day-q.holdSince>=ST.HOLDCAP&&S.scene9.seen){q.holdSince=null;S.scene9.d0=S.day-CFG10.expireDays;P3.st().story=q;q.holdLog=(q.holdLog||0)+1}}
+   if(S.day-q.holdSince>=ST.HOLDCAP-1&&S.scene9.seen){q.holdSince=null;S.scene9.d0=S.day-CFG10.expireDays;P3.st().story=q;q.holdLog=(q.holdLog||0)+1}}
   else q.holdSince=null;
   return}
  q.holdSince=null;

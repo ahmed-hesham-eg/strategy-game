@@ -542,6 +542,26 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -944,13 +964,13 @@ const ACTS=[
  {k:'sanction',pg:0,n:'Impose Sanctions',off:'Lift Sanctions',art:'sanction',coins:10000,days:2,flag:'sanction',info:'Cut their trade. Their treasury shrinks every day and relations fall.',need:()=>null,eff:(c)=>{rel(c.iso,-15)}},
  {k:'attack',pg:1,n:'Declare war',art:'attack',coins:0,days:0,info:'Declare war and send an army. Attacking a country with no reason hurts your reputation.',need:()=>null,eff:null,special:'attack'},
  {k:'spy',pg:1,n:'Espionage',art:'spy',coins:12000,days:3,info:'Learn the true size of their army.',need:()=>null,eff:(c)=>{fl(c.iso).spied=S.day;note('Espionage report: '+c.name+' fields '+fmt(c.army)+' power.');try{inbox10({cat:'military',tab:'int',iso:c.iso,title:'Espionage report: '+c.name,from:'Intelligence',body:'<p class="pt" style="font-size:12px">Our agents confirm the army of '+c.name+': '+fmt(c.army)+' power. It will show on the map and on their card.</p>'})}catch(e){}}},
- {k:'sabotage',pg:1,n:'Sabotage',art:'sabotage',coins:25000,days:4,info:'Blow up their arsenals. Costs them 10% of their army. May fail and hurt relations.',need:()=>null,eff:(c)=>{if(Math.random()<.65){c.army=Math.round(c.army*.9);note('Sabotage worked. '+c.name+' lost 10% of its army.');rel(c.iso,-12)}else{note('Sabotage failed. Your agents were caught.');rel(c.iso,-25)}}},
+ {k:'sabotage',pg:1,n:'Sabotage',art:'sabotage',coins:25000,days:4,info:'Blow up their arsenals. Costs them 10% of their army. May fail and hurt relations.',need:()=>null,eff:(c)=>{if(Math.random()<.65){c.army=Math.round(c.army*.9);note('Sabotage worked. '+c.name+' lost 10% of its army.');window._relWhy='Sabotage of the arsenals of '+c.name;rel(c.iso,-12)}else{note('Sabotage failed. Your agents were caught.');window._relWhy='Sabotage agents caught in '+c.name;rel(c.iso,-25)}}},
  {k:'nuke',pg:1,n:'Nuclear War',art:'nuke',coins:0,days:6,info:'Fire one warhead. The target is destroyed and the world reacts. Needs a warhead from the Nuclear Program.',need:()=>S.nukes<1?'You need a warhead (Military, Nuclear Program)':null,eff:(c)=>{nuke(c)}},
- {k:'coup',pg:1,n:'Stage Coup',art:'coup',coins:60000,days:5,info:'Topple their government. 40% chance to work. If it does, they adopt your ideology and love you.',need:()=>null,eff:(c)=>{if(Math.random()<.4){c.ide=CD[MY].ide;S.rel[c.iso]=90;note('The coup in '+c.name+' succeeded.');recount()}else{rel(c.iso,-35);note('The coup in '+c.name+' failed.')}}},
+ {k:'coup',pg:1,n:'Stage Coup',art:'coup',coins:60000,days:5,info:'Topple their government. 40% chance to work. If it does, they adopt your ideology and love you.',need:()=>null,eff:(c)=>{if(Math.random()<.4){c.ide=CD[MY].ide;const r0=S.rel[c.iso]||0;S.rel[c.iso]=90;try{rlog22(c.iso,90-r0,'A successful coup in '+c.name)}catch(e){}note('The coup in '+c.name+' succeeded.');recount()}else{window._relWhy='A failed coup in '+c.name;rel(c.iso,-35);note('The coup in '+c.name+' failed.')}}},
  {k:'annex',pg:1,n:'Demand Annexation',art:'annex',coins:0,days:3,info:'Demand their land. If your army is ten times theirs, they give in.',need:()=>null,eff:(c)=>{if(armyPower()>c.army*10&&!S.cap[c.iso]){capture(c,true);try{inbox10({cat:'diplomacy',title:'Annexation accepted: '+c.name,from:'Foreign office',body:'<p class="pt" style="font-size:12px">'+c.name+' gave in to your demand because your army is more than ten times theirs. Their land is now yours.</p>'})}catch(e){}}else{const r0=Math.round(S.rel[c.iso]||0);rel(c.iso,-30);note(c.name+' refused to give up its land.');try{inbox10({cat:'diplomacy',title:'Annexation refused: '+c.name,from:'Foreign office',body:'<p class="pt" style="font-size:12px">'+c.name+' refused your demand. They give in only if your army is ten times theirs; yours is '+Math.round(armyPower()/Math.max(1,c.army)*10)/10+' times theirs. Relations fell from '+r0+' to '+Math.round(S.rel[c.iso]||0)+'. No war has started.</p>'})}catch(e){}}}},
  {k:'askatk',pg:1,n:'Ask to Attack a State',art:'askattack',coins:15000,days:4,info:'An ally strikes a state of your choice. Needs an alliance.',need:(c)=>!fl(c.iso).alliance?'Only allies join your wars':null,eff:(c)=>{const e=Object.values(CD).filter(x=>S.rel[x.iso]<25&&!S.cap[x.iso]&&x.iso!==MY);if(e.length){const t=e[hash(S.day+c.iso)%e.length];t.army=Math.round(t.army*.93);note(c.name+' struck '+t.name+'. Its army is down 7%.')}}},
  {k:'insult',pg:1,n:'Insult',art:'insult',coins:0,days:1,info:'Free. Relations drop. Why would you?',need:()=>null,eff:(c)=>{rel(c.iso,-8)}},
- {k:'giftarmy',pg:2,n:'Give Army',art:'giftarmy',coins:0,days:3,info:'Gives them 2% of your infantry. They remember it.',need:()=>null,eff:(c)=>{const n=Math.round(S.units.inf*.02);S.units.inf-=n;c.army+=n*2;rel(c.iso,14)}},
+ {k:'giftarmy',pg:2,n:'Give Army',art:'giftarmy',coins:0,days:3,info:'Gives them 2% of your infantry. They always take it, and their army gains double what you send.',need:()=>null,eff:(c)=>{const n=Math.round(S.units.inf*.02);if(n<=0)return;S.units.inf-=n;c.army+=n*2;rel(c.iso,14)}},
  {k:'gift',pg:2,n:'Send Gift',art:'gift',coins:10000,days:2,info:'Ten thousand coins as a present.',need:()=>null,eff:(c)=>{rel(c.iso,6);c.coins+=10000}},
  {k:'improve',pg:2,n:'Improve Relations',art:'improve',coins:6000,days:4,info:'Quiet diplomacy. Relations rise.',need:()=>null,eff:(c)=>{rel(c.iso,7)}},
  {k:'sov',pg:2,n:'Support Sovereignty',art:'sov',coins:20000,days:3,info:'Publicly back their borders. They like it.',need:()=>null,eff:(c)=>{rel(c.iso,12)}},
@@ -1038,28 +1058,32 @@ function actCost(a,c){return a.k==='gift'?{coins:10000}:a.coins?{coins:a.coins}:
 function recount(){S.relig=0;S.ideo=0;Object.values(CD).forEach(c=>{if(c.iso===MY)return;if(c.rel===CD[MY].rel)S.relig++;if(c.ide===CD[MY].ide)S.ideo++});S.relig=Math.min(181,S.relig+31-base0.r);S.ideo=Math.min(181,S.ideo+127-base0.i)}
 const base0={r:0,i:0};Object.values(CD).forEach(c=>{if(c.iso===MY)return;if(c.rel===CD[MY].rel)base0.r++;if(c.ide===CD[MY].ide)base0.i++});
 function capture(c,peace){
-  S.cap[c.iso]=1;S.pop+=Math.round(c.pop*.3);S.coins+=c.coins;S.rel[c.iso]=0;c.army=Math.round(c.army*.2);
-  Object.keys(CD).forEach(i=>{if(i!==c.iso&&i!==MY)S.rel[i]=Math.max(0,S.rel[i]-(peace?2:4))});
+  const rc0=S.rel[c.iso]||0;S.cap[c.iso]=1;S.pop+=Math.round(c.pop*.3);S.coins+=c.coins;S.rel[c.iso]=0;try{rlog22(c.iso,S.rel[c.iso]-rc0,'Your conquest of '+c.name)}catch(e){}c.army=Math.round(c.army*.2);
+  const _w44=window._relWhy;window._relWhy='The world reacts to your conquest of '+c.name;try{Object.keys(CD).forEach(i=>{if(i!==c.iso&&i!==MY)rel(i,-(peace?2:4))})}finally{window._relWhy=_w44}
   note(c.name+' is now yours. '+fmt(Math.round(c.pop*.3))+' people joined.');
   S.stars+=3;checkEnd()}
 function nuke(c){
   S.nukes--;S.cap[c.iso]=1;c.pop=Math.round(c.pop*.1);
-  Object.keys(CD).forEach(i=>{if(i!==MY)S.rel[i]=Math.max(0,S.rel[i]-40)});
+  const _w45=window._relWhy;window._relWhy='Your nuclear strike on '+c.name;try{Object.keys(CD).forEach(i=>{if(i!==MY)rel(i,-40)})}finally{window._relWhy=_w45}
   let n=0;NUKERS.forEach(i=>{if(i!==c.iso&&!S.cap[i]&&S.rel[i]<45){n++;S.pop=Math.round(S.pop*.5)}});
   note('Nuclear strike on '+c.name+'. '+n+' states answered with missiles.');checkEnd()}
+function vicState(){const caps=Object.keys(S.cap||{}).length;let fr=0,venus=false;try{venus=!!(S.sp35&&S.sp35.done&&S.sp35.done.venus);fr=(window.VIC35&&VIC35.frac)?VIC35.frac():spaceProg()}catch(e){try{fr=spaceProg()}catch(e2){}}return{caps:caps,relig:S.relig||0,ide:S.ideo||0,tot:Object.keys(CD).length-1,space:fr,venus:venus}}
 function checkEnd(){
   if(S.over)return;
   if(S.pop<S.pop0/10){S.over='revolt';showEnd('revolt');return}
-  const caps=Object.keys(S.cap).length;
-  if(caps>=180||S.relig>=181||S.ideo>=181||spaceProg()>=1){S.over='win';showEnd('win')}
+  const v=vicState();
+  if(v.caps>=WIN.mil||v.relig>=WIN.rel||v.ide>=WIN.ide||v.venus){S.over='win';showEnd('win')}
 }
-function spaceProg(){const l=branchLv('space');return Math.min(1,l/25)}
+function spaceProg(){const l=branchLv('space');return Math.min(1,l/20)}
+function winP22(att,def){if(att<=0)return 0;if(def<=0)return 1;const a=att*.85,b=att*1.15,c=def*.85,d=def*1.15;if(a>=d)return 1;if(b<=c)return 0;let s=0;const N=500;for(let i=0;i<N;i++){const x=a+(b-a)*(i+.5)/N;const p=(x-c)/(d-c);s+=p<0?0:p>1?1:p}return s/N}
 function resolveAttack(it){
   const c=CD[it.iso];let ap=0;UNITS.forEach(u=>ap+=(it.u[u.id]||0)*u.pw);
   const bonus=1+rbonus('war')+it.call;const att=ap*bonus*(.85+Math.random()*.3);const def=c.army*1.25*(.85+Math.random()*.3)*(fl(c.iso).alliance?1.3:1);
   const win=att>def;const lossF=win?Math.min(.8,def/att*.5):Math.min(.95,.45+def/att*.3);
   const lost={};UNITS.forEach(u=>{const n=it.u[u.id]||0;const l=Math.round(n*lossF);lost[u.id]=l;S.units[u.id]+=n-l});
-  if(win)capture(c);else{c.army=Math.round(c.army*.92);S.rel[c.iso]=Math.max(0,S.rel[c.iso]-10)}
+  window._relWhy='Your attack on '+c.name;try{
+  if(win)capture(c);else{c.army=Math.round(c.army*.92);rel(c.iso,-10)}
+  }finally{window._relWhy=''}
   S.callBonus=0;S.war.last={win,iso:c.iso,lost,att:Math.round(att),def:Math.round(def)};
   showBattle(S.war.last);updHUD()}
 /* ================= REALISTIC RELATIONS (world as of 2025) ================= */
@@ -1254,7 +1278,7 @@ function atCost(){const p=atPower();return{coins:Math.ceil(p*.01),oil:Math.ceil(
 function atGo(){const p=atPower();if(!p){toast('Send at least one unit');return}const cs=atCost();if(!canPay({coins:cs.coins,oil:cs.oil})){toast('Not enough coins or oil for this attack');return}
   const f=fl(AT.iso);if(f.alliance||f.pact){if(!confirmBreak()){return}}
   pay({coins:cs.coins,oil:cs.oil});const u={};UNITS.forEach(x=>{u[x.id]=AT.u[x.id]||0;S.units[x.id]-=u[x.id]});const d=atkDays(AT.iso);S.q.push({t:'attack',iso:AT.iso,u,left:d,call:S.callBonus});toast('Army marching on '+CD[AT.iso].name+': arrives in '+d+' days');closeMain();updHUD()}
-function confirmBreak(){const f=fl(AT.iso);f.pact=false;f.alliance=false;S.rel[AT.iso]=Math.max(0,S.rel[AT.iso]-30);toast('You broke your treaties to attack');return true}
+function confirmBreak(){const f=fl(AT.iso);f.pact=false;f.alliance=false;window._relWhy='You broke your treaties to attack '+CD[AT.iso].name;try{rel(AT.iso,-30)}finally{window._relWhy=''}toast('You broke your treaties to attack');return true}
 function showBattle(r){const c=CD[r.iso];let rows='';UNITS.forEach(u=>{if(r.lost[u.id])rows+='<div class="row" style="height:40px;margin-bottom:5px;font-size:21px"><span>'+u.n+'</span><span class="red">-'+fc(r.lost[u.id])+'</span></div>'});
   infoModal(r.win?'Victory! '+c.name+' is yours':'Defeat at '+c.name,'<p class="pt">'+(r.win?'Your army broke their defence ('+fmt(r.att)+' against '+fmt(r.def)+'). The country joins yours: its people and treasury are now yours.':'Your army was not strong enough ('+fmt(r.att)+' against '+fmt(r.def)+'). The survivors came home.')+'</p><div class="pt">Losses</div>'+(rows||'<p class="pt">None.</p>'),r.win?'doc':'man')}
 /* ================= MILITARY ================= */
@@ -1383,7 +1407,7 @@ measure();buildMap();initUI();setNav(null);updHUD();
 function openResearch(){
   let h='<div class="bn"><span>Research</span></div><div class="sbody"><div class="rgrid">';
   Object.keys(RTREE).forEach(k=>{const t=RTREE[k];const lv=branchLv(k);let nxt='',cost='';outer:for(let c=0;c<5;c++)for(let r=0;r<5;r++){if(nlv(k,r,c)<5&&!nlocked(k,r,c)){nxt=t.rows[r][c];cost=rcost(k,r,c);break outer}}
-    h+='<div class="rcard'+(k==='space'&&lv===0?' gray':'')+'" onclick="openBranch(\''+k+'\')"><div class="rimg">'+researchPhoto(t.art,k)+'</div><div class="rstrip">'+nxt+'<b>'+(cost>=120?daysTxt42(cost).replace(' years','y').replace(' months',' mo').replace(' weeks',' wk'):cost+' d.')+'</b></div><div class="rname">'+t.n+'</div><div class="rcost">'+lv+'/25</div><div class="pbar"><i style="width:'+(lv*4)+'%"></i></div></div>'});
+    h+='<div class="rcard'+(k==='space'&&lv===0?' gray':'')+'" onclick="openBranch(\''+k+'\')"><div class="rimg">'+researchPhoto(t.art,k)+'</div><div class="rstrip">'+nxt+'<b>'+(cost>=120?daysTxt42(cost).replace(' years','y').replace(' months',' mo').replace(' weeks',' wk'):cost+' d.')+'</b></div><div class="rname">'+t.n+'</div><div class="rcost">'+lv+'/25'+(k==='space'?' · Venus needs 20':'')+'</div><div class="pbar"><i style="width:'+(lv*4)+'%"></i></div></div>'});
   h+='</div><div class="rstat">'+(S.rcur?'Researching: '+RTREE[S.rcur.b].rows[S.rcur.r][S.rcur.c]+' ('+S.rcur.left+' d. left)':'Lab is idle. Pick a branch.')+'</div></div>';
   fshow('research',dlg(h,{cls:'res',w:'min(640px,calc(100% - 16px))'}),{re:openResearch});setNavMain(4)}
 function renderBranch(){const t=RTREE[RB];
@@ -1406,8 +1430,18 @@ function twoBtn(a,b){return '<div class="mfoot">'+a+b+'</div>'}
 function costRows(cost){let h='';for(const r in cost){const have=r==='coins'?S.coins:r==='gems'?S.gems:S.res[r];const ok=have>=cost[r];h+='<div class="crow"><span class="ci">'+ic(r==='coins'?'coin':r==='gems'?'gem':r,20)+'</span><span class="cv">'+(ok?'':'<span class="red">')+fmt(have)+(ok?'':'</span>')+'<span class="red">-'+fmt(cost[r])+'</span></span><span class="plus" onclick="openTrade(\''+r+'\')">+</span></div>'}return h}
 function PST(s){return '<svg class="ic" viewBox="0 0 32 32" style="font-size:'+(s||14)+'px"><path d="M16 2l4.2 8.8 9.8 1.2-7.2 6.7 1.9 9.7L16 23.6 7.3 28.4l1.9-9.7L2 12l9.8-1.2z" fill="#ffd84a" stroke="#7a4a08" stroke-width="2" stroke-linejoin="round"/></svg>'}
 function infoModal(title,body,kind,btn){fmodal(mdl('<div class="bn"><span>'+title+'</span></div><div class="ibody"><div class="char">'+charSVG(kind)+'</div><div class="itext">'+body+'</div></div><div class="mfoot"><div class="btn green" onclick="closeModal()">Close</div>'+(btn?'<div class="btn gold" onclick="closeModal();'+btn[1]+'">'+btn[0]+'</div>':'')+'</div>','min(560px,calc(100% - 16px))'))}
-function openActModal(a,c,off){const cost=off?{}:actCost(a,c),dd=actDays(a,c),gm=Math.max(1,Math.ceil(dd*.7));
-  const h='<div class="bn"><span>'+(off?a.off:a.n)+' · '+c.name+'</span></div><div class="mbody"><div class="mth">'+actThumb(a.art,'m'+a.k)+'</div><div class="mcol">'+costRows(cost)+(Object.keys(cost).length?'':'<div class="pt">Costs nothing.</div>')+'</div></div><div class="pt mpad">'+a.info+'</div>'
+function actTruth22(a,c){
+  if(a.k==='giftarmy'){const n=Math.round(S.units.inf*.02);const rb=rbonus('dip'),mf=.1*((S.min&&S.min.for)||0);let xr=0;try{xr=window.sum?sum((e,l)=>e.t==='dip'?e.pct*l/100:0):0}catch(e){}
+    const g=14*(1+xr)*(1+rb+mf);
+    const parts=['14 base'];if(mf>0)parts.push('+'+Math.round(mf*100)+'% Foreign minister level '+S.min.for);if(rb+xr>0)parts.push('+'+Math.round((rb+xr)*100)+'% Diplomacy research');
+    const relTxt='Relations +'+fmt(Math.round(g*10)/10)+' ('+parts.join(', ')+').';
+    if(n<=0)return '<div class="crow"><span class="ci">'+ic('helmet',20)+'</span><span class="cv">'+fmt(S.units.inf)+'</span></div>'
+     +'<div class="pt" style="font-size:12px">Exact cost: 2% of your infantry, but 2% of '+fmt(S.units.inf)+' rounds to 0. You have no infantry to send, so nothing is sent and relations do not change.</div>';
+    return '<div class="crow"><span class="ci">'+ic('helmet',20)+'</span><span class="cv">'+fmt(S.units.inf)+'<span class="red">-'+fmt(n)+'</span></span></div>'
+     +'<div class="pt" style="font-size:12px">Exact cost: 2% of your infantry ('+fmt(n)+' soldiers now). Chance they take the gift: 100%, they always take it. Their army then gains '+fmt(n*2)+' power, exactly double what you send. '+relTxt+'</div>'}
+  return ''}
+function openActModal(a,c,off){const cost=off?{}:actCost(a,c),dd=actDays(a,c),gm=Math.max(1,Math.ceil(dd*.7));const truth22=actTruth22(a,c);
+  const h='<div class="bn"><span>'+(off?a.off:a.n)+' · '+c.name+'</span></div><div class="mbody"><div class="mth">'+actThumb(a.art,'m'+a.k)+'</div><div class="mcol">'+costRows(cost)+(Object.keys(cost).length?'':(truth22||'<div class="pt">Costs nothing.</div>'))+'</div></div><div class="pt mpad">'+a.info+'</div>'
   +twoBtn('<div class="btn gold two" onclick="runAct(\''+a.k+'\','+(off?1:0)+',1)">Instantly<span class="sub">'+PST(15)+gm+' prestige</span></div>','<div class="btn green two" onclick="runAct(\''+a.k+'\','+(off?1:0)+',0)">Start<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
   fmodal(mdl(h))}
 function pickCountry(title,cb,filter){window._pk=cb;const list=Object.values(CD).filter(c=>c.iso!==MY&&!S.cap[c.iso]&&(!filter||filter(c))).sort((a,b)=>b.pop-a.pop).slice(0,60);
@@ -1523,12 +1557,12 @@ function rtStep(t,force){if(!force&&(document.hidden||t-rtLast<40))return;rtLast
 (function loop(t){requestAnimationFrame(loop);rtStep(t)})(0);
 /* ---- game events that react to play ---- */
 function evOpen(){return F2.style.display==='block'}
-function evEnvoys(){if(S.coins<5000){toast('You need 5,000 coins to send envoys');return}S.coins-=5000;Object.keys(CD).forEach(i=>{if(i!==MY&&!S.cap[i]&&S.rel[i]<55)rel(i,3)});note('Envoys calmed the region: relations improved.');updHUD()}
+function evEnvoys(){if(S.coins<5000){toast('You need 5,000 coins to send envoys');return}S.coins-=5000;window._relWhy='You sent envoys to calm the region';try{Object.keys(CD).forEach(i=>{if(i!==MY&&!S.cap[i]&&S.rel[i]<55)rel(i,3)})}finally{window._relWhy=''}note('Envoys calmed the region: relations improved.');updHUD()}
 function evGrain(){if(S.coins<8000){toast('You need 8,000 coins to buy grain');return}S.coins-=8000;S.res.food+=2000000;note('2M food bought. The shortage is over for now.');updHUD()}
 function evSpy(){S.xp+=2;note('Counter-intelligence tightened. +2 experience.');updHUD()}
 function gameEvents(){const d=S.day;if(!d||S.over)return;if(d%3===0)worldTick();
   if(d%15===0){const n=Object.keys(S.fl).filter(i=>S.fl[i].trade&&!S.cap[i]&&i!==MY).length;if(n){const g=n*6000;S.coins+=g;note('Trade boom: '+n+' partner'+(n>1?'s':'')+' brought in '+fmt(g)+' coins.')}}
-  Object.keys(S.fl).forEach(i=>{const f=S.fl[i];if(!CD[i]||i===MY)return;if(f.sanction){if(!f._sr)f._sr=d;else if(d-f._sr===6&&!S.cap[i]){rel(i,-5);S.coins=Math.max(0,S.coins-3000);note(CD[i].name+' answered your sanctions with a trade ban (-3,000 coins).')}}else f._sr=0});
+  Object.keys(S.fl).forEach(i=>{const f=S.fl[i];if(!CD[i]||i===MY)return;if(f.sanction){if(!f._sr)f._sr=d;else if(d-f._sr===6&&!S.cap[i]){window._relWhy=CD[i].name+' answered your sanctions with a trade ban';rel(i,-5);window._relWhy='';S.coins=Math.max(0,S.coins-3000);note(CD[i].name+' answered your sanctions with a trade ban (-3,000 coins).')}}else f._sr=0});
   const caps=Object.keys(S.cap);if(caps.length>(S._ncap||0)){S._ncap=caps.length;const c=CD[caps[caps.length-1]];
     if(!evOpen())infoModal('The world reacts','<p class="pt">The fall of '+c.name+' alarmed its neighbours. Several capitals demand an explanation.</p><p class="pt">Send envoys to calm the region, or ignore it and let relations cool.</p>','doc',['Send envoys (5,000)','evEnvoys()']);else note('Neighbours of '+c.name+' are alarmed.')}
   if(d%7===0&&foodSurplus()<0)if(!evOpen()&&!S.scene9&&d%21===0)infoModal('Food shortage','<p class="pt">Your people eat more than your farms produce. The population is shrinking.</p><p class="pt">Buy grain now, or build farms and food plants.</p>','doc',['Buy 2M food (8,000)','evGrain()']);else note('Food shortage: the population is shrinking.');
@@ -1786,8 +1820,8 @@ function doSab(iso,k){const o=SABOPS.find(x=>x[0]===k),c=CD[iso];if(S.coins<o[3]
   if(Math.random()<sabChance(iso)){if(k==='power'){c.army=Math.round(c.army*.94);note('Blackout in '+c.name+': their army power fell 6%.')}
     else if(k==='food'){c.pop=Math.round(c.pop*.99);S.refugeesIn=(S.refugeesIn||0)+Math.round(c.pop*.0004);note('Grain fire in '+c.name+': population down 1%, refugees on the move.')}
     else{const w=W();const n0=w.r.length;w.r=w.r.filter(x=>x.kind!=='trade'||(x.a!==iso&&x.b!==iso));note('Shipping sunk: '+c.name+' lost '+(n0-w.r.length)+' trade routes.')}
-    rel(iso,-6);if(Math.random()<.2){note('Foreign press suspects you in '+c.name+'.');S.appr=Math.max(0,S.appr-1)}}
-  else{rel(iso,-25);S.appr=Math.max(0,S.appr-2);note('Your agents were caught in '+c.name+'. Relations fell by 25.');if(Math.random()<.5&&c.army>2e5){S.retal=S.retal||[];S.retal.push({iso,day:S.day+4})}}
+    window._relWhy='Your covert operation in '+c.name;rel(iso,-6);window._relWhy='';if(Math.random()<.2){note('Foreign press suspects you in '+c.name+'.');S.appr=Math.max(0,S.appr-1)}}
+  else{window._relWhy='Your agents were caught in '+c.name;rel(iso,-25);window._relWhy='';S.appr=Math.max(0,S.appr-2);note('Your agents were caught in '+c.name+'. Relations fell by 25.');if(Math.random()<.5&&c.army>2e5){S.retal=S.retal||[];S.retal.push({iso,day:S.day+4})}}
   updHUD();drawMap()}
 const _ie=innerEvents;innerEvents=function(){_ie();(S.retal||[]).filter(r=>r.day<=S.day).forEach(r=>{S.bo={left:5,loss:.1};popup('Retaliation','<p class="pt">'+CD[r.iso].name+' answered your sabotage by hitting your grid: -10% power for 5 days.</p>')});S.retal=(S.retal||[]).filter(r=>r.day>S.day)};
 
@@ -1866,7 +1900,7 @@ function spyAgent(){pickCountry('Place an agent where?',iso=>{const U=UNIT();if(
   infoModal('Agent report: '+c.name,'<p class="pt">Army '+fmt(c.army)+', population '+fmt(c.pop)+'.<br>Relations with you: '+Math.round(S.rel[iso])+'%.<br>Allies: '+(al.join(', ')||'none')+'.<br>At war: '+(wr?'yes':'no')+'.<br>Raid chance on your sabotage: '+Math.round((1-sabChance(iso))*100)+'%.</p>','doc');fl(iso).spied=S.day;updHUD()})}
 function rpolSwap(){const X=ex();X.rpol=X.rpol==='open'?'closed':'open';openNation()}
 function unVote(v){const X=ex();const u=X.un;if(!u)return;const c=CD[u.iso];let yes=0,tot=0;Object.values(CD).forEach(k=>{if(k.iso===MY)return;const w=Math.sqrt(k.pop/1e6);tot+=w;const r=relBase(k.iso,u.iso);if(r<45)yes+=w});const pass=yes/tot>.5;
-  if(v===1){rel(u.iso,-14);note('You voted for the sanctions on '+c.name+'.')}else if(v===-1){rel(u.iso,6);S.appr-=0}
+  if(v===1){window._relWhy='You voted for the UN sanctions on '+c.name;rel(u.iso,-14);window._relWhy='';note('You voted for the sanctions on '+c.name+'.')}else if(v===-1){window._relWhy='You voted against the UN sanctions on '+c.name;rel(u.iso,6);window._relWhy='';S.appr-=0}
   if(pass){const w=W();w.r=w.r.filter(x=>x.kind!=='trade'||(x.a!==u.iso&&x.b!==u.iso));w.r.push({a:'USA',b:u.iso,kind:'embargo',res:'oil',left:120});popup('UN resolution passed','<p class="pt">Sanctions on '+c.name+' pass. All their trade routes end for now.</p>')}else popup('UN resolution failed','<p class="pt">The vote on '+c.name+' did not reach a majority.</p>');
   X.un=null;X.unNext=S.day+45;updHUD();drawMap()}
 function unPropose(){pickCountry('Sanction which country?',iso=>{const U=UNIT();if(!nspend(U))return;ex().un={iso,t:'Impose UN sanctions on '+CD[iso].name};unVote(1)})}
@@ -1875,7 +1909,7 @@ function vaccine(c){if(!nspend(c))return;const X=ex();if(X.pan)X.pan.left=Math.m
 function smuggle(){const X=ex();if(S.res.oil<500){toast('Need 500 oil');return}S.res.oil-=500;const v=Math.round(500*RPRICE.oil*1.4*X.pidx);if(Math.random()<.3*(1-.2*S.min.sec)){const f=v*2;S.coins=Math.max(0,S.coins-f);X.bm+=4;note('Police raided the smuggling. Fine: '+fmt(f)+' coins.')}else{S.coins+=v;X.bm+=3;note('Smuggled oil sold for '+fmt(v)+' coins.')}updHUD();openNation()}
 function bmBuy(){const X=ex();const p=Math.round(2000*RPRICE.iron*1.8*X.pidx);if(!nspend(p))return;S.res.iron+=2000;X.bm+=2;note('2,000 iron bought on the black market for '+fmt(p)+'.');updHUD();openNation()}
 function propHome(c){if(!nspend(c))return;const X=ex();S.appr=Math.min(100,S.appr+5);X.prop+=10;X.bm+=1;note('State media lifted approval by 5.');updHUD();openNation()}
-function propAbroad(){pickCountry('Run propaganda in which country?',iso=>{if(!nspend(UNIT()))return;rel(iso,7);ex().bm+=1;note('Your campaign improved opinion in '+CD[iso].name+'.');updHUD();drawMap()})}
+function propAbroad(){pickCountry('Run propaganda in which country?',iso=>{if(!nspend(UNIT()))return;window._relWhy='Your propaganda campaign in '+CD[iso].name;rel(iso,7);window._relWhy='';ex().bm+=1;note('Your campaign improved opinion in '+CD[iso].name+'.');updHUD();drawMap()})}
 /* ---- daily wiring ---- */
 const _pd2=perDay;perDay=function(){const o=_pd2(),X=ex();o.coins-=X.debt*.0004*(1+X.rate/10);if(X.sanc>0)o.coins*=.85;if(X.dis&&X.dis.left>0&&X.dis.k==='drought')o.food-=X.dis.f*(o.food+S.pop/1e6*100);if(X.rpol==='open')o.food-=X.ref*.4;if(X.rate>8)o.coins*=1-.01*(X.rate-8);return o};
 const _lh2=laborHave;laborHave=function(){const X=ex();return _lh2()*(X.pan&&X.pan.left>0?1-X.pan.sev:1)*(X.rpol==='open'?1+Math.min(.08,X.ref/4000):1)};
@@ -1989,7 +2023,7 @@ carr:'<ellipse cx="60" cy="62" rx="54" ry="3.400" fill="url(#uS)"/><path d="M2 4
 const IMP=/^(Election|UN sanctions|Retaliation|Revolt)/;
 popup=function(t,b,btn){if(IMP.test(t)&&!evOpen())infoModal(t,b,'doc',btn);else note(t+'.')};
 gameEvents=function(){const d=S.day;if(!d||S.over)return;if(d%6===0)worldTick();
-  Object.keys(S.fl).forEach(i=>{const f=S.fl[i];if(!CD[i]||i===MY)return;if(f.sanction){if(!f._sr)f._sr=d;else if(d-f._sr===9&&!S.cap[i]){rel(i,-5);S.coins=Math.max(0,S.coins-3000);note(CD[i].name+' answered your sanctions with a trade ban.')}}else f._sr=0});
+  Object.keys(S.fl).forEach(i=>{const f=S.fl[i];if(!CD[i]||i===MY)return;if(f.sanction){if(!f._sr)f._sr=d;else if(d-f._sr===9&&!S.cap[i]){window._relWhy=CD[i].name+' answered your sanctions with a trade ban';rel(i,-5);window._relWhy='';S.coins=Math.max(0,S.coins-3000);note(CD[i].name+' answered your sanctions with a trade ban.')}}else f._sr=0});
   const caps=Object.keys(S.cap);if(caps.length>(S._ncap||0)){S._ncap=caps.length;note('The fall of '+CD[caps[caps.length-1]].name+' alarmed its neighbours.')}
   if(d%14===0&&foodSurplus()<0)note('Food is short. People eat more than your farms grow.');
   if(d%70===0){const r=['oil','iron','wood','concrete'][hash('ev'+d)%4],q=(1+hash('q'+d)%4)*1500;S.res[r]+=q;note('Survey: '+fc(q)+' '+RNAME[r]+' found in your land.')}}
@@ -2059,7 +2093,7 @@ function routeInfo(idx){const r=RT[idx];if(!r)return;const d=r.deal||{},A=CD[r.a
 /* ---- proposals can be refused ---- */
 function acceptChance(k,iso){const r=S.rel[iso],f=fl(iso);const need={embassy:30,pact:42,alliance:62,trade:48,research:50}[k];let p=.25+(r-need)/45;if(r<need)p=.08;if(k==='alliance'&&!f.pact)p=0;p+=(f.embassy?.08:0)+(f.trade&&k==='alliance'?.05:0);return Math.max(.03,Math.min(.95,p))}
 function refuseWhy(k,iso){const c=CD[iso],r=S.rel[iso];if(r<35)return c.name+' does not trust you yet.';if(c.ide!==CD[MY].ide&&r<55)return c.name+' is wary of your politics.';return c.name+' is not ready. Improve relations and ask again.'}
-const _fin3=finish;finish=function(it){if(it.t==='act'&&!it.off&&['embassy','pact','alliance','trade','research'].includes(it.k)){const p=acceptChance(it.k,it.iso);if(Math.random()>p){const c=CD[it.iso];rel(it.iso,-2);note(c.name+' refused your '+ACTS.find(x=>x.k===it.k).n+'. '+refuseWhy(it.k,it.iso));if(!S.refus)S.refus=0;S.refus++;updHUD();return}
+const _fin3=finish;finish=function(it){if(it.t==='act'&&!it.off&&['embassy','pact','alliance','trade','research'].includes(it.k)){const p=acceptChance(it.k,it.iso);if(Math.random()>p){const c=CD[it.iso];window._relWhy=c.name+' refused your '+ACTS.find(x=>x.k===it.k).n;rel(it.iso,-2);window._relWhy='';note(c.name+' refused your '+ACTS.find(x=>x.k===it.k).n+'. '+refuseWhy(it.k,it.iso));if(!S.refus)S.refus=0;S.refus++;updHUD();return}
     if(it.k==='alliance')fl(it.iso).as=S.day}
   _fin3(it)};
 (function(){const e=ACTS.find(x=>x.k==='embassy');e.need=c=>S.rel[c.iso]<30?'Relations must be at least 30. Improve them first':null;e.info='Open an embassy here. They can refuse. Needs relations of 30 or more.';
@@ -2071,7 +2105,7 @@ raidProb=function(iso){iso=iso||TR.iso;const a=CD[MY].m,b=CD[iso].m,mx=(a.cx+b.c
   Object.values(CD).forEach(c=>{if(c.iso===MY||c.iso===iso)return;const d=Math.hypot(c.m.cx-mx,c.m.cy-my);if(d<650){const r=S.rel[c.iso];if(r<28&&c.army>2e5&&(!foe||c.army>foe.army))foe=c;if(r>=75)ally=true}});
   if(S.rel[iso]<28)p+=.1;if(foe)p+=.16;if(ally)p*=.65;const need=(S.res[TR.res]||0)<5000?1.25:1;p*=need;const st=Math.min(1,armyPower()/(CD[MY].army*3+1));p*=(1-.7*st);p*=Math.pow(.88,ex().spy);return Math.max(.01,Math.min(.8,p))};
 pirates=function(){S.q.forEach(it=>{if(it.t!=='trade'||it.chk)return;if(it.left<=2){it.chk=1;if(it.esc)return;const p=raidProb(it.iso);if(Math.random()<p){const a=CD[MY].m,b=CD[it.iso].m,mx=(a.cx+b.cx)/2,my=(a.cy+b.cy)/2;let foe=null;Object.values(CD).forEach(c=>{if(c.iso===MY)return;if(Math.hypot(c.m.cx-mx,c.m.cy-my)<650&&S.rel[c.iso]<28&&c.army>2e5&&(!foe||c.army>foe.army))foe=c});
-  const lost=Math.round(it.qty*(.4+Math.random()*.4));it.qty-=lost;it.raided=1;if(foe)rel(foe.iso,-3);note('Raiders'+(foe?' from '+foe.name:'')+' looted '+fc(lost)+' '+RNAME[it.res]+' from your convoy near '+(foe?foe.name:'the coast')+'.');S.appr=Math.max(0,S.appr-1)}}})};
+  const lost=Math.round(it.qty*(.4+Math.random()*.4));it.qty-=lost;it.raided=1;if(foe){window._relWhy='Raiders from '+foe.name+' looted your convoy';rel(foe.iso,-3);window._relWhy=''}note('Raiders'+(foe?' from '+foe.name:'')+' looted '+fc(lost)+' '+RNAME[it.res]+' from your convoy near '+(foe?foe.name:'the coast')+'.');S.appr=Math.max(0,S.appr-1)}}})};
 /* ---- start ladder ---- */
 buildMissions=function(){const c=CD[MY],s=S.s||1,t=relTable(MY);const k=s>.5?4:2;const near=Object.values(CD).filter(x=>x.iso!==MY&&dist(x.iso)<1300&&x.pop>1e6);
   const friend=near.filter(x=>S.rel[x.iso]>=50).sort((a,b)=>S.rel[b.iso]-S.rel[a.iso])[0]||near.sort((a,b)=>S.rel[b.iso]-S.rel[a.iso])[0];
@@ -2116,7 +2150,7 @@ function viceTick(){const V=vv();if(!V.lvl||S.over)return;const B=UNIT()*2*V.lvl
   if(V.on.food&&foodSurplus()<0){buy('food',Math.ceil(-foodSurplus()*8),1.2);if(V.lvl>=2&&!S.q.some(i=>i.t==='build'&&i.id==='farm')&&canPay(BYID.farm.cost)){pay(BYID.farm.cost);S.q.push({t:'build',id:'farm',qty:1,left:BYID.farm.days});S.bq.farm=(S.bq.farm||0)+1;viceLog('Ordered a farm to fix the food shortage.')}}
   Object.keys(V.stock).forEach(r=>{const mn=V.stock[r];if((S.res[r]||0)<mn)buy(r,Math.min(mn-(S.res[r]||0),Math.round(mn*.5)),1.15)});
   if(V.on.repair&&S.bo&&S.bo.left>2&&left>=UNIT()*.4){S.bo.left=1;V.spent+=Math.round(UNIT()*.4);S.coins-=Math.round(UNIT()*.4);viceLog('Repaired the damaged grid.')}
-  if(V.on.embassy&&V.lvl>=2&&S.day%10===0&&S.coins>30000&&left>=20000){const c=Object.values(CD).find(x=>x.iso!==MY&&!S.cap[x.iso]&&dist(x.iso)<1200&&S.rel[x.iso]>=55&&!fl(x.iso).embassy);if(c){S.coins-=20000;V.spent+=20000;fl(c.iso).embassy=true;rel(c.iso,6);viceLog('Opened an embassy in '+c.name+'.')}}}
+  if(V.on.embassy&&V.lvl>=2&&S.day%10===0&&S.coins>30000&&left>=20000){const c=Object.values(CD).find(x=>x.iso!==MY&&!S.cap[x.iso]&&dist(x.iso)<1200&&S.rel[x.iso]>=55&&!fl(x.iso).embassy);if(c){S.coins-=20000;V.spent+=20000;fl(c.iso).embassy=true;window._relWhy='Your administration opened an embassy in '+c.name;rel(c.iso,6);window._relWhy='';viceLog('Opened an embassy in '+c.name+'.')}}}
 const _ie3=innerEvents;innerEvents=function(){_ie3();viceTick()};
 function viceUp(){const V=vv(),c=UNIT()*3*(V.lvl+1);if(V.lvl>=3||!nspend(c))return;V.lvl++;updHUD();openNation('vice')}
 function viceTog(k){const V=vv();V.on[k]=V.on[k]?0:1;openNation('vice')}
@@ -2223,7 +2257,7 @@ function react(i){const w=W(),d=S.day,c=CD[i],a=agr(i);const st=S._react||(S._re
  const n=a>=70?4:2,acts=[];
  hostile.slice(0,n).forEach(x=>{w.r.push({a:x.iso,b:i,kind:'embargo',res:'oil',since:d,until:d+150,why:x.name+' boycotts '+c.name+' because it keeps fighting wars.'});acts.push(x.name)});
  if(acts.length)wnews('Boycott against '+c.name+' by '+acts.join(', ')+'. Reason: too many wars.');
- if(i===MY){hostile.slice(0,n).forEach(x=>{rel(x.iso,-6);if(fl(x.iso).trade){fl(x.iso).trade=false;note(x.name+' cancelled its trade with you.')}});ex().sanc=Math.max(ex().sanc||0,60);note('The world sees you as '+threat(i).toLowerCase()+'. Boycotts have begun.')}
+ if(i===MY){hostile.slice(0,n).forEach(x=>{window._relWhy='The world boycotts you as a threat';rel(x.iso,-6);window._relWhy='';if(fl(x.iso).trade){fl(x.iso).trade=false;note(x.name+' cancelled its trade with you.')}});ex().sanc=Math.max(ex().sanc||0,60);note('The world sees you as '+threat(i).toLowerCase()+'. Boycotts have begun.')}
  if(a>=70){const cut=w.r.filter(x=>x.kind==='trade'&&(x.a===i||x.b===i));if(cut.length){cut.forEach(x=>x.until=S.day);wnews('Resource cut-off: '+cut.length+' trade deals with '+c.name+' were stopped.')}
   const co=hostile.slice(0,3);if(co.length>=2&&!w.r.some(x=>x.kind==='alliance'&&x.coal===i)){w.r.push({a:co[0].iso,b:co[1].iso,kind:'alliance',coal:i,since:d,until:d+300,why:'A coalition against '+c.name+', which is seen as a threat to the region.'});wnews(co[0].name+' and '+co[1].name+' formed a coalition against '+c.name+'.')}}
  S.unWatch=i}
@@ -2243,7 +2277,7 @@ function resolveRes(){const r=S.unr;if(!r||r.done)return;const cn=council();cons
  if(r.v[MY]===null)r.v[MY]='abstain';const t=tally(r),T=CD[r.target],w=W();r.done=S.day;if(!S.unLast)S.unLast={};S.unLast[r.target]=S.day;S.unHist=(S.unHist||[]);
  let res;if(t.veto){res='Vetoed by '+CD[t.veto].name+'. '+CD[t.veto].name+' protects its partner.'}else if(t.y>=9){res='Passed ('+t.y+' yes). Sanctions on '+T.name+' for 150 days.';
   Object.keys(r.v).filter(m=>r.v[m]==='yes'&&m!==MY).forEach(m=>w.r.push({a:m,b:r.target,kind:'embargo',res:'oil',since:S.day,until:S.day+150,why:'UN Security Council sanctions after the vote of day '+S.day+'.'}));
-  if(r.target===MY){ex().sanc=Math.max(ex().sanc||0,90);note('UN sanctions on you: trade costs more for 90 days.')}else if(r.v[MY]==='yes')rel(r.target,-10);agrAdd(r.target)}
+  if(r.target===MY){ex().sanc=Math.max(ex().sanc||0,90);note('UN sanctions on you: trade costs more for 90 days.')}else if(r.v[MY]==='yes'){window._relWhy='You voted for UN sanctions on '+CD[r.target].name;rel(r.target,-10);window._relWhy=''}agrAdd(r.target)}
  else res='Failed ('+t.y+' yes, needed 9).';
  S.unHist.unshift({day:S.day,t:T.name,res});S.unHist=S.unHist.slice(0,8);wnews('UN vote on '+T.name+': '+res)}
 function agrAdd(i){addAgr(i,-10)}
@@ -2353,7 +2387,7 @@ function seaTick(){SEA7.forEach(x=>{const [id,n,o]=x,s=sea(id);if(o===MY||S.cap[
   else if(hot){st='restricted';why=CD[o].name+' is seen as a threat and ships avoid its waters.'}
   if(st!==s.st){wnews(n+': '+(st==='open'?'open again.':why));}s.st=st;s.why=why})}
 function seaToll(id,d){const s=sea(id);s.toll=Math.max(0,Math.min(3,s.toll+d));openNation('mil')}
-function seaEase(id){const s=sea(id),o=SEA7.find(x=>x[0]===id)[2];const c=UNIT();if(!nspend(c))return;if(S.rel[o]>=35&&Math.random()<.5+(S.rel[o]-35)/100){s.ease=S.day+90;s.st='open';s.why='Open for 90 days after talks.';note(CD[o].name+' agreed to ease passage for 90 days.')}else{rel(o,-1);note(CD[o].name+' refused. Improve relations first.')}updHUD();openNation('mil')}
+function seaEase(id){const s=sea(id),o=SEA7.find(x=>x[0]===id)[2];const c=UNIT();if(!nspend(c))return;if(S.rel[o]>=35&&Math.random()<.5+(S.rel[o]-35)/100){s.ease=S.day+90;s.st='open';s.why='Open for 90 days after talks.';note(CD[o].name+' agreed to ease passage for 90 days.')}else{window._relWhy=CD[o].name+' refused to ease passage';rel(o,-1);window._relWhy='';note(CD[o].name+' refused. Improve relations first.')}updHUD();openNation('mil')}
 /* ---- cabinet ---- */
 function cab(){if(!S.cab)S.cab={};return S.cab}
 const ROLES7={fin:['Finance minister','coin','Raises income. A bad one can steal.'],war:['War minister','helmet','Cuts raid losses on your convoys.'],for:['Foreign minister','shake','Makes other countries more willing to say yes.'],spy:['Spy chief','eye','Makes intel reports more reliable and finds corrupt ministers.']};
@@ -2406,10 +2440,10 @@ const _atGo7=atGo;atGo=function(){const iso=AT&&AT.iso,cs=atCost(),n=S.q.length;
 /* ---- aid and loans ---- */
 function good(i){if(!S.good)S.good={};return S.good[i]||0}
 function aidGive(i,kind){const c=Math.round(UNIT()*(kind==='food'?1.5:3));if(!nspend(c))return;if(kind==='food'&&S.res.food<3000){S.coins+=c;toast('You need 3,000 food');return}if(kind==='food')S.res.food-=3000;const C=CD[i];
- if(S.rel[i]<35){rel(i,3);note(C.name+' took the aid but sees it as interference.')}else{rel(i,8);if(!S.good)S.good={};S.good[i]=good(i)+1;note(C.name+' thanks you for the '+(kind==='food'?'food':'gift of coins')+'.')}updHUD();openNation('aid')}
-function aidLoan(i){const a=Math.round(UNIT()*5);if(!nspend(a))return;if(!S.loans)S.loans=[];S.loans.push({iso:i,amt:a,due:S.day+120});rel(i,4);note('You lent '+fmt(a)+' to '+CD[i].name+'. Due in 120 days.');updHUD();openNation('aid')}
+ if(S.rel[i]<35){window._relWhy='Your aid to '+C.name+' was seen as interference';rel(i,3);window._relWhy='';note(C.name+' took the aid but sees it as interference.')}else{window._relWhy='Your aid to '+C.name;rel(i,8);window._relWhy='';if(!S.good)S.good={};S.good[i]=good(i)+1;note(C.name+' thanks you for the '+(kind==='food'?'food':'gift of coins')+'.')}updHUD();openNation('aid')}
+function aidLoan(i){const a=Math.round(UNIT()*5);if(!nspend(a))return;if(!S.loans)S.loans=[];S.loans.push({iso:i,amt:a,due:S.day+120});window._relWhy='You lent money to '+CD[i].name;rel(i,4);window._relWhy='';note('You lent '+fmt(a)+' to '+CD[i].name+'. Due in 120 days.');updHUD();openNation('aid')}
 function aidPick(k){pickCountry(k==='loan'?'Lend to which country?':k==='food'?'Send food to which country?':'Send coins to which country?',i=>{closeModal();if(k==='loan')aidLoan(i);else aidGive(i,k)},c=>!S.cap[c.iso])}
-function loanTick(){(S.loans||[]).forEach(l=>{if(l.done||S.day<l.due)return;l.done=1;const e=ecoState(l.iso),ok=e.g>-2&&S.rel[l.iso]>=35;if(ok){const v=Math.round(l.amt*1.1);S.coins+=v;if(!S.good)S.good={};S.good[l.iso]=good(l.iso)+2;rel(l.iso,5);note(CD[l.iso].name+' repaid '+fmt(v)+'. Trust grows.')}else{const v=Math.round(l.amt*.4);S.coins+=v;rel(l.iso,-10);note(CD[l.iso].name+' could not repay. You got back '+fmt(v)+'.')}});S.loans=(S.loans||[]).filter(l=>!l.done||S.day-l.due<60)}
+function loanTick(){(S.loans||[]).forEach(l=>{if(l.done||S.day<l.due)return;l.done=1;const e=ecoState(l.iso),ok=e.g>-2&&S.rel[l.iso]>=35;if(ok){const v=Math.round(l.amt*1.1);S.coins+=v;if(!S.good)S.good={};S.good[l.iso]=good(l.iso)+2;window._relWhy=CD[l.iso].name+' repaid its loan';rel(l.iso,5);window._relWhy='';note(CD[l.iso].name+' repaid '+fmt(v)+'. Trust grows.')}else{const v=Math.round(l.amt*.4);S.coins+=v;window._relWhy=CD[l.iso].name+' could not repay its loan';rel(l.iso,-10);window._relWhy='';note(CD[l.iso].name+' could not repay. You got back '+fmt(v)+'.')}});S.loans=(S.loans||[]).filter(l=>!l.done||S.day-l.due<60)}
 /* ---- hooks into existing systems ---- */
 const _vo7=voteOf;voteOf=function(m,t,p){let v=_vo7(m,t,p);if(t===MY&&m!==MY){const g=good(m);if(g>=4&&(v==='abstain'||v==='yes'))v='no';else if(g>=2&&v==='yes')v='abstain'}return v};
 const _ec7=ecoCalc;ecoCalc=function(i){const r=_ec7(i);let n=0;SEA7.forEach(x=>{const s=sea(x[0]);if(s.st!=='open')n++});if(n){r.g=Math.max(-6,r.g-.4*n);r.why.push(['Shipping lane trouble',-.4*n])}return r};
@@ -2422,7 +2456,7 @@ const _ie7=innerEvents;innerEvents=function(){_ie7();const d=S.day;if(S.over||!d
  const pd=perDay().coins,C=cab();
  if(C.fin&&pd>0){S.coins+=pd*(.006*C.fin.skill-(C.fin.bad?.012:0))}
  if(C.fin&&C.fin.bad&&!C.fin.known&&d-C.fin.day>40&&(C.spy&&C.spy.skill>=3||ex().spy>=2)){C.fin.known=1;note('Spy report: '+C.fin.name+' is skimming money from the treasury.')}
- SEA7.forEach(x=>{if(x[2]===MY){const s=sea(x[0]);if(s.toll>0)S.coins+=UNIT()*.015*s.toll;if(s.toll>=3&&d%30===0){const t=Object.keys(S.fl).filter(i=>S.fl[i].trade&&!S.cap[i]).slice(0,2);t.forEach(i=>rel(i,-2));if(t.length)note('Traders complain about your high canal tolls.')}}});
+ SEA7.forEach(x=>{if(x[2]===MY){const s=sea(x[0]);if(s.toll>0)S.coins+=UNIT()*.015*s.toll;if(s.toll>=3&&d%30===0){const t=Object.keys(S.fl).filter(i=>S.fl[i].trade&&!S.cap[i]).slice(0,2);t.forEach(i=>{window._relWhy='Traders complain about your high canal tolls';rel(i,-2);window._relWhy=''});if(t.length)note('Traders complain about your high canal tolls.')}}});
  S.q.forEach(it=>{if(it.t==='attack'&&it.sup){if(S.res.oil>=it.sup)S.res.oil-=it.sup;else{it.left+=.6;if(!it.warned){it.warned=1;note('Fuel shortage slows your army on its way to '+CD[it.iso].name+'.')}}}});
  Object.keys(bases()).forEach(b=>{S.coins-=UNIT()*.02;if(d%30===0&&bases()[b].ready<=d){const riv=Object.values(CD).filter(c=>c.iso!==MY&&c.iso!==b&&!S.cap[c.iso]&&relBase(b,c.iso)<30).slice(0,2);riv.forEach(c=>rel(c.iso,-1));if(riv.length&&!bases()[b].told){bases()[b].told=1;note('Your base in '+CD[b].name+' annoys '+riv.map(c=>c.name).join(' and ')+'.')}
   if(S.rel[b]<45){delete bases()[b];note(CD[b].name+' asked you to close the base. Relations fell.')}}});
@@ -3024,12 +3058,16 @@ function openScene9(){const it=S.scene9;if(!it){openChron9();return}const c=card
  h+='</div>';fmodal(mdl(h,'min(640px,calc(100% - 16px))'))}
 function pick9(i){const it=S.scene9;if(!it)return;const c=card10(it);const o=c&&c.ev.opts[i];if(!o)return;
  if(o.cost&&o.cost.coins&&S.coins<amt10(o.cost.coins)){toast('Not enough money');return}
- if(o.cost&&o.cost.coins)S.coins-=amt10(o.cost.coins);fx10(o,it);if(o.log)chron9(tok10(o.log,it.tk));
+ if(o.cost&&o.cost.coins)S.coins-=amt10(o.cost.coins);window._relWhy='Your decision: '+c.title;try{fx10(o,it)}finally{window._relWhy=''}if(o.log)chron9(tok10(o.log,it.tk));
  const ib=(S.inbox10||[]).find(m=>m.ev===it.id);if(ib){ib.read=1;ib.body='<p class="pt">You chose: <b>'+tok10(o.t,it.tk)+'</b>.</p><p class="pt" style="font-size:12px">'+pv10(o,it.tk)+'</p>';ib.ev=null}
  wnews(tok10(o.log||c.title,it.tk));S.scene9=null;closeModal();S.agenda9=null;agenda9();badge10();if(o.go&&S.res)setTimeout(()=>openTrade(it.tk.res||(ident9()||{}).need),60);updHUD()}
 /* ---- weekly director + treasurer report ---- */
+window.scene9Lapse22=function(){try{const it=S.scene9;if(!it)return CFG10.expireDays;const b=(window.P3S&&window.P3S.byId)?window.P3S.byId(it.id):null;if(b)return b.lapse||14;
+  try{if(it.seen&&window.P3S&&P3S.due&&P3S.due()){const q=(window.P3&&P3.st)?P3.st().story:null;const hs=(q&&q.holdSince!=null)?q.holdSince:S.day;return Math.max(1,(hs+10)-it.d0)}}catch(e){}
+ }catch(e){}return CFG10.expireDays};
+window.isStory9=function(){try{const it=S.scene9;return !!(it&&window.P3S&&window.P3S.byId&&window.P3S.byId(it.id))}catch(e){return false}};
 const _td10=tickDay;tickDay=function(){snap10();_td10();if(S.over||!MY)return;try{
- if(S.scene9&&S.day-S.scene9.d0>=CFG10.expireDays){const c=card10(S.scene9);if(c)chron9('You let the matter of "'+c.title+'" pass.');const ib=(S.inbox10||[]).find(m=>m.ev===S.scene9.id);if(ib){ib.ev=null;ib.body='<p class="pt">No answer was given. The matter passed.</p>'}if(c)inbox10({cat:'politics',title:'Decision expired: '+c.title,from:'Your office',body:'<p class="pt" style="font-size:12px">You did not answer in time, so the matter passed. No option was applied and nothing changed.</p>'});S.scene9=null}
+ if(S.scene9&&!isStory9()&&S.day-S.scene9.d0>=CFG10.expireDays){const c=card10(S.scene9);if(c)chron9('You let the matter of "'+c.title+'" pass.');const ib=(S.inbox10||[]).find(m=>m.ev===S.scene9.id);if(ib){ib.ev=null;ib.body='<p class="pt">No answer was given. The matter passed.</p>'}if(c)inbox10({cat:'politics',title:'Decision expired: '+c.title,from:'Your office',body:'<p class="pt" style="font-size:12px">You did not answer in time, so the matter passed. No option was applied and nothing changed.</p>'});S.scene9=null}
  if(S.day>=7&&S.day>=(S.d24next||0)&&!S.scene9){const it=pickEvent10();if(it){const c=card10(it);S.scene9=it;S.lastWk9=S.day;try{S.d24next=S.day+(23+(hash('d24'+S.day)%24))}catch(e){}inbox10({cat:c.cat,title:c.title,from:CATNAME10[c.cat],ev:it.id});wnews(c.title+'. Tap this bar or open the Inbox.')}else{try{S.d24next=S.day+5}catch(e){}}}
  if(S.day>=CFG10.reportEveryDays&&S.day%CFG10.reportEveryDays===0&&S.lastRp10!==S.day){S.lastRp10=S.day;const pd=perDay(),g=Math.round(elecGen()),u=Math.round(elecUse());
   inbox10({cat:'economy',title:'Treasurer: monthly report',from:'Treasurer',body:'<p class="pt" style="font-size:12px">Treasury: <b>'+fmt(S.coins)+'</b>. Income per day: <b>'+fmt(Math.round(pd.coins))+'</b>.</p><p class="pt" style="font-size:12px">Power: '+g+' made, '+u+' used'+(u>g?' (<b style="color:#b02020">short</b>)':'')+'. Mood: '+Math.round(S.appr)+'%. Tax rate: '+(S.taxr||20)+'.</p>'+((ctx10()||{short:[]}).short.length?'<p class="pt" style="font-size:12px;color:#b02020">Short of: '+ctx10().short.map(r=>RESN9[r]||r).join(', ')+'.</p>':'')})}
@@ -3159,11 +3197,11 @@ openMail=function(sel){const b=S.inbox10||[];const tab=S.mtab11||'all';const L=b
  if(sel===undefined||typeof sel!=='number')sel=S.msel11;const cur=L.find(x=>x[1]===sel)||L[0];S.msel11=cur?cur[1]:undefined;if(cur&&!cur[0].read){cur[0].read=1}badge10();
  let t='';TABS11.forEach(x=>{const n=b.filter(m=>(x[0]==='all'||tabOf11(m)===x[0])&&!m.read).length;t+='<div onclick="S.mtab11=\''+x[0]+'\';S.msel11=undefined;openMail()" style="padding:3px 8px;font:700 12px Georgia,serif;border-radius:6px 6px 0 0;cursor:pointer;white-space:nowrap;background:'+(x[0]===tab?'#f6efd8':'rgba(255,255,255,.3)')+';border:1px solid #9a7a2a;border-bottom:0">'+x[1]+(n?' <span style="background:#c8102e;color:#fff;border-radius:7px;padding:0 4px;font-size:11px">'+n+'</span>':'')+'</div>'});
  let l='';if(!L.length)l='<p style="font-size:12px;padding:8px;margin:0">Nothing here.</p>';
- L.forEach(x=>{const m=x[0],i=x[1];const pend=m.ev&&S.scene9&&S.scene9.id===m.ev;l+='<div onclick="mailPick11('+i+')" style="display:flex;gap:7px;align-items:center;padding:5px;border-bottom:1px solid rgba(120,90,30,.3);cursor:pointer;background:'+(cur&&cur[1]===i?'rgba(255,224,130,.75)':m.read?'transparent':'rgba(255,255,255,.55)')+'">'+senderIcon11(m)+'<div style="flex:1;min-width:0"><div style="font-size:12px;line-height:1.2;font-weight:'+(m.read?'400':'700')+'">'+m.title+'</div><div style="font-size:11px;opacity:.75">'+dd10(m.d)+'</div>'+(pend?'<div style="font-size:11px;font-weight:700;color:#a81818">Reply needed by '+dd10(S.scene9.d0+CFG10.expireDays)+'</div>':'')+'<div style="display:none">'+'</div></div>'+(m.read?'':'<i style="width:8px;height:8px;border-radius:50%;background:#c8102e;flex:none"></i>')+'</div>'});
+ L.forEach(x=>{const m=x[0],i=x[1];const pend=m.ev&&S.scene9&&S.scene9.id===m.ev;l+='<div onclick="mailPick11('+i+')" style="display:flex;gap:7px;align-items:center;padding:5px;border-bottom:1px solid rgba(120,90,30,.3);cursor:pointer;background:'+(cur&&cur[1]===i?'rgba(255,224,130,.75)':m.read?'transparent':'rgba(255,255,255,.55)')+'">'+senderIcon11(m)+'<div style="flex:1;min-width:0"><div style="font-size:12px;line-height:1.2;font-weight:'+(m.read?'400':'700')+'">'+m.title+'</div><div style="font-size:11px;opacity:.75">'+dd10(m.d)+'</div>'+(pend?'<div style="font-size:11px;font-weight:700;color:#a81818">Reply needed by '+dd10(S.scene9.d0+scene9Lapse22()-1)+'</div>':'')+'<div style="display:none">'+'</div></div>'+(m.read?'':'<i style="width:8px;height:8px;border-radius:50%;background:#c8102e;flex:none"></i>')+'</div>'});
  let r='<p style="font-size:12px;padding:10px;margin:0">Select a message.</p>';
  if(cur){const m=cur[0];const pend=m.ev&&S.scene9&&S.scene9.id===m.ev,c=pend?card10(S.scene9):null;
   r='<div style="display:flex;gap:8px;align-items:center;margin-bottom:5px">'+senderIcon11(m)+'<div><b style="font-size:13px;line-height:1.2">'+m.title+'</b><div style="font-size:11px;opacity:.75">'+(m.from||'')+' &middot; '+dd10(m.d)+'</div></div></div>';
-  if(pend){const left=Math.max(0,CFG10.expireDays-(S.day-S.scene9.d0));r+='<div style="font-size:11px;font-weight:700;color:'+(left<=7?'#a81818':'#7a4e00')+';margin-bottom:4px">Reply by '+dd10(S.scene9.d0+CFG10.expireDays)+' ('+left+' days left)</div>'}
+  if(pend){const left=Math.max(0,scene9Lapse22()-(S.day-S.scene9.d0));r+='<div style="font-size:11px;font-weight:700;color:'+(left<=7?'#a81818':'#7a4e00')+';margin-bottom:4px">Reply by '+dd10(S.scene9.d0+scene9Lapse22()-1)+' ('+left+' days left)</div>'}
   r+='<div style="height:128px;border-radius:6px;overflow:hidden;border:1.5px solid #b8912f;display:flex;justify-content:center;background:#2a3a4a;margin-bottom:6px"><div style="width:100%;height:128px">'+actThumb(evArt13(m.ev,m.cat),104).replace('slice','meet')+'</div></div>';
   if(c){r+='<p class="pt" style="font-size:12px;margin:0 0 4px">'+c.text+'</p>';for(const k of ['war','fin','for','spy','ppl'])if(c.ev.adv&&c.ev.adv[k])r+=adv9(k,tok10(c.ev.adv[k],c.tk));
    c.ev.opts.forEach((o,j)=>r+='<div class="btn '+(j?'green':'gold')+'" style="margin:4px 0 0;flex-direction:column;line-height:1.25;padding:3px 8px;height:auto" onclick="pickMail11('+j+')"><b style="font-size:12px">'+tok10(o.t,c.tk)+'</b><span style="font-size:11px;font-weight:700;background:rgba(255,248,224,.95);border-radius:6px;padding:2px 6px;margin-top:2px">'+pv10(o,c.tk)+'</span></div>')}
@@ -3521,8 +3559,9 @@ if(location.hash==='#rel22')setTimeout(()=>{try{S.name='T';S.pick=false;beginGam
 /* Relations: itemised causes and drift toward a natural value. */
 const RSRC22={runAct:'Your diplomatic action',finish:'Response to your proposal',ask19:'Request to an ally',reply19:'Answer to an ally request',lobby17:'UN lobbying',unVote:'UN vote',sabotage:'Espionage',raid:'Convoy raid',capture:'Conquest in the region',nuke:'Nuclear strike',resolveAttack:'Military attack',tickDay:'Daily events'};
 function rlog22(i,v,src){if(!v)return;const L=S.rl22||(S.rl22={});const a=L[i]||(L[i]=[]);const l=a[a.length-1];if(l&&l.src===src&&S.day-l.d<30){l.v+=v}else a.push({d:S.day,v,src});if(a.length>20)a.shift()}
-function relEv22(i,v){const o=S.rel[i]!==undefined?S.rel[i]:relBase(MY,i);S.rel[i]=Math.max(0,Math.min(100,o+v));rlog22(i,S.rel[i]-o,'An event that affected the region')}
-(function(){const _r=rel;rel=function(i,d){const o=S.rel[i];_r.apply(this,arguments);try{let src='Diplomatic incident';const st=(new Error().stack||'').split('\n').slice(2,9).join(' ');for(const k in RSRC22){if(st.indexOf(k)>=0){src=RSRC22[k];break}}rlog22(i,S.rel[i]-o,src)}catch(e){}}})();
+function relEv22(i,v){const o=S.rel[i]!==undefined?S.rel[i]:relBase(MY,i);S.rel[i]=Math.max(0,Math.min(100,o+v));rlog22(i,S.rel[i]-o,window._relWhy||'An event that affected the region')}
+(function(){const _r=rel;rel=function(i,d){const o=S.rel[i];_r.apply(this,arguments);try{let src=window._relWhy||'';if(!src){src='Diplomatic incident';const st=(new Error().stack||'').split('\n').slice(2,9).join(' ');for(const k in RSRC22){if(st.indexOf(k)>=0){src=RSRC22[k];break}}}rlog22(i,S.rel[i]-o,src)}catch(e){}}})();
+(function(){const _f=finish;finish=function(it){let w=0;try{if(it&&it.t==='act'){const a=ACTS.find(x=>x.k===it.k);if(a){window._relWhy=it.off?(a.off||a.n):a.n;w=1}}}catch(e){}try{return _f.apply(this,arguments)}finally{if(w)window._relWhy=''}}})();
 (function(){const _t=tickDay;tickDay=function(){_t();if(S.over||!MY)return;try{if(!S.rel0)S.rel0=Object.assign({},S.rel);for(const i in CD){if(i===MY||S.cap[i])continue;let st=0;try{st=relWhy11(i).R.filter(x=>!/^Starting|^Past|^Drift/.test(x[1])).reduce((a,x)=>a+x[0],0)}catch(e){}const nat=Math.max(0,Math.min(100,(S.rel0[i]!==undefined?S.rel0[i]:40)+Math.max(-30,Math.min(30,st*.4))));const g=nat-S.rel[i];const step=Math.max(-.6,Math.min(.6,g*.006));S.rel[i]+=step}}catch(e){console.log('rd22',e)}}})();
 (function(){const _w=relWhy11;relWhy11=function(i){const r=_w.apply(this,arguments);try{const L=(S.rl22&&S.rl22[i])||[];const k=r.R.findIndex(x=>/^Past actions/.test(x[1]));let tot=0;const rows=L.slice(-4).map(x=>{tot+=x.v;return[Math.round(x.v*10)/10,x.src+' ('+dd10(x.d)+')']}).filter(x=>Math.abs(x[0])>=.5);if(k>=0){const rest=r.R[k][0]-Math.round(tot);r.R.splice(k,1,...rows);if(Math.abs(rest)>=1)r.R.push([rest,rest>0?'Slow drift toward the natural level':'Slow drift toward the natural level (loss)'])}}catch(e){}return r}})();
 if(location.hash==='#rel22b')setTimeout(()=>{try{S.name='T';S.pick=false;beginGame('EGY');closeModal();const m0=infoModal;infoModal=function(){};tickDay();S.rel.SAU=74;S.rel0.SAU=74;for(let i=0;i<5;i++)relEv22('SAU',-15);const a=S.rel.SAU;for(let i=0;i<200;i++)tickDay();const pre=document.createElement('pre');pre.textContent='REL22B '+JSON.stringify({after:a,d200:S.rel.SAU,why:relWhy11('SAU').R});document.body.appendChild(pre)}catch(e){document.body.innerHTML='<pre>REL22BERR '+e+'</pre>'}},1500);
@@ -4193,7 +4232,7 @@ if(location.hash==='#lead26'){setTimeout(function(){
    Before trouble with a hostile neighbour there are two clear warnings and a deadline.
    Calm: inbox messages only, no popups. If the deadline passes with relations still bad, relations fall. */
 (function(){
-function left27(){try{if(S.scene9){const l=Math.max(0,CFG10.expireDays-(S.day-S.scene9.d0));const c=(typeof card10==='function')?card10(S.scene9):null;return{k:'dec',l:l,t:(c?c.title:'Decision')+': '+l+' day'+(l===1?'':'s')+' left'}}}catch(e){}return null}
+function left27(){try{if(S.scene9){const l=Math.max(0,scene9Lapse22()-(S.day-S.scene9.d0));const c=(typeof card10==='function')?card10(S.scene9):null;return{k:'dec',l:l,t:(c?c.title:'Decision')+': '+l+' day'+(l===1?'':'s')+' left'}}}catch(e){}return null}
 function ten27(){const t=S.t27;if(!t||t.done)return null;const l=Math.max(0,t.d0+t.dl-S.day);return{k:'ten',l:l,iso:t.iso,t:CD[t.iso].name+': '+(t.st>=2?'final warning, ':'warning, ')+l+(l===1?' day':' days')}}
 function chip27(){
   try{
@@ -4213,7 +4252,7 @@ tickDay=function(){const r=_td.apply(this,arguments);
     if(t&&!t.done){
       const c=CD[t.iso],age=S.day-t.d0,rel=S.rel[t.iso];
       if(rel>=45){t.done=1;inbox10({cat:'diplomacy',title:'Tension eased with '+c.name,from:'Foreign office',body:'<p class="pt" style="font-size:12px">Talks worked. '+c.name+' pulled its troops back from the border.</p>'});wnews('Tension eased with '+c.name+'.');S.t27next=S.day+40+Math.floor(Math.random()*30)}
-      else if(age>=t.dl){t.done=1;S.rel[t.iso]=Math.max(0,rel-10);S.t27fail=(S.t27fail||0)+1;inbox10({cat:'diplomacy',title:'Deadline passed: '+c.name,from:'Foreign office',body:'<p class="pt" style="font-size:12px">You did not calm things down in time. Relations with '+c.name+' fell by 10, to '+Math.round(S.rel[c.iso])+'. No war has been declared and no army is moving against you. If relations keep falling, the next crisis can lead to war. Gifts, a pact or an embassy can still repair them.</p>'});wnews('Deadline passed. Relations with '+c.name+' fell.');S.t27next=S.day+40+Math.floor(Math.random()*30)}
+      else if(age>=t.dl){t.done=1;S.rel[t.iso]=Math.max(0,rel-10);try{rlog22(t.iso,S.rel[t.iso]-rel,'Deadline passed: '+c.name)}catch(e){}S.t27fail=(S.t27fail||0)+1;inbox10({cat:'diplomacy',title:'Deadline passed: '+c.name,from:'Foreign office',body:'<p class="pt" style="font-size:12px">You did not calm things down in time. Relations with '+c.name+' fell by 10, to '+Math.round(S.rel[c.iso])+'. No war has been declared and no army is moving against you. If relations keep falling, the next crisis can lead to war. Gifts, a pact or an embassy can still repair them.</p>'});wnews('Deadline passed. Relations with '+c.name+' fell.');S.t27next=S.day+40+Math.floor(Math.random()*30)}
       else if(age>=Math.floor(t.dl/2)&&t.st<2){t.st=2;inbox10({cat:'diplomacy',title:'FINAL warning: '+c.name+' ('+(t.dl-age)+' days)',from:'Foreign office',body:'<p class="pt" style="font-size:12px">'+c.name+' is moving forces. You have '+(t.dl-age)+' days. Raise relations above 45 with a gift, a pact or an embassy.</p>'});wnews('Final warning from '+c.name+'.')}
     }else if(S.day>=(S.t27next||(S.t27next=S.day+30))&&!evOpen()){
       const ids=Object.keys(CD).filter(i=>i!==MY&&!(S.cap&&S.cap[i])&&CD[i].army&&S.rel[i]<35).sort((a,b)=>CD[b].army-CD[a].army).slice(0,6);
@@ -4254,7 +4293,7 @@ function snap27(){try{return{at:Date.now(),day:S.day,coins:S.coins,pop:CD[MY].po
 function waits27(){
   const w=[];
   try{
-    if(S.scene9){const c=card10(S.scene9);if(c)w.push({t:'Decision waiting: '+c.title,s:Math.max(0,CFG10.expireDays-(S.day-S.scene9.d0))+' days left',go:'openScene9()'})}
+    if(S.scene9){const c=card10(S.scene9);if(c)w.push({t:'Decision waiting: '+c.title,s:Math.max(0,scene9Lapse22()-(S.day-S.scene9.d0))+' days left',go:'openScene9()'})}
     const t=window.TENS27&&TENS27.ten();if(t)w.push({t:'Border crisis: '+CD[t.iso].name,s:t.l+' days left',go:'openLeader26(\''+t.iso+'\')'});
     if(!S.rcur&&!S.rcur2)w.push({t:'Your lab is idle',s:'Start a research',go:'openResearch()'});
     const un=(S.inbox10||[]).filter(m=>!m.read).length;if(un)w.push({t:un+' unread message'+(un>1?'s':''),s:'Open the inbox',go:'openMail()'});
@@ -4525,7 +4564,7 @@ openActModal=function(a,c,off){
     fmodal(mdl(h))}catch(e){console.log('emb33',e);return _oa.apply(this,arguments)}};
 const _fi=finish;
 finish=function(it){const was=it&&it.t==='act'&&it.k==='embassy'&&it.off;const r=_fi.apply(this,arguments);
-  try{if(was){const f=fl(it.iso);['trade','research','pact','alliance'].forEach(function(k){if(f[k]){f[k]=0;if(k==='research'&&S.rbonus>0)S.rbonus--}});rel(it.iso,-18);note('Embassy closed in '+CD[it.iso].name+'. Treaties that needed it have ended.')}}catch(e){}
+  try{if(was){const f=fl(it.iso);['trade','research','pact','alliance'].forEach(function(k){if(f[k]){f[k]=0;if(k==='research'&&S.rbonus>0)S.rbonus--}});window._relWhy='You closed the embassy in '+CD[it.iso].name;rel(it.iso,-18);window._relWhy='';note('Embassy closed in '+CD[it.iso].name+'. Treaties that needed it have ended.')}}catch(e){}
   return r};
 const _rs=renderSheet;
 renderSheet=function(){const r=_rs.apply(this,arguments);
@@ -4602,8 +4641,8 @@ function btn(t,fn){return'<div class="btn gold" style="display:inline-block;marg
 function pane(k){
   ensure();const me=CD[MY];let h='';
   if(k==='id'){h+=row('Country',me.name)+row('Capital',me.cap||'-')+row('People',Math.round(S.pop).toLocaleString('en-US'))+row('Army',fmt(Math.round(me.army||0)))+row('Area',area34(MY).toLocaleString('en-US')+' km&sup2; (estimate)')+row('Religion',me.rel)+row('Ideology',me.ide)+btn('Population screen','popRules()')+btn('World ranking','openRank29()')}
-  else if(k==='vic'){const tot=Object.keys(CD).length-1,caps=Object.keys(S.cap||{}).length,rs=Object.keys(CD).filter(function(i){return i!==MY&&CD[i].rel===me.rel}).length,is=Object.keys(CD).filter(function(i){return i!==MY&&CD[i].ide===me.ide}).length,A34=(function(){try{return window.PREF22&&PREF22.lang==='ar'}catch(e){return false}})(),SG=function(v){try{return sg(v)}catch(e){return v}},OF=function(a,b){return SG(a+' of '+b)},RN=function(x){return x},IDN=function(x){if(!A34)return x;try{return (P3.arIdeology&&P3.arIdeology[x])||x}catch(e){return x}};
-   h+=row('Military: countries captured',OF(caps,tot))+bar(caps/tot*100,1)+row('Religious: share your religion ('+me.rel+')',OF(rs,tot))+bar(rs/tot*100,1)+row('Ideological: share your ideology ('+me.ide+')',OF(is,tot))+bar(is/tot*100,1)+row('Space: program',SG(Math.round((typeof spaceProg==='function'?spaceProg():0)*100)+'%'))+bar((typeof spaceProg==='function'?spaceProg():0)*100,1)+btn('Victory screen','openVictory()')}
+  else if(k==='vic'){const vs=vicState(),A34=(function(){try{return window.PREF22&&PREF22.lang==='ar'}catch(e){return false}})(),SG=function(v){try{return sg(v)}catch(e){return v}},OF=function(a,b){return SG(a+' of '+b)};
+   h+=row('Military: countries captured',OF(vs.caps,WIN.mil))+bar(vs.caps/WIN.mil,1)+row('Religious: share your religion ('+me.rel+')',OF(vs.relig,WIN.rel))+bar(vs.relig/WIN.rel,1)+row('Ideological: share your ideology ('+me.ide+')',OF(vs.ide,WIN.ide))+bar(vs.ide/WIN.ide,1)+row('Space: program',SG(Math.round(vs.space*100)+'%'))+bar(vs.space,1)+btn('Victory screen','openVictory()')}
   else if(k==='eco'){const pd=perDay().coins,A34=(function(){try{return window.PREF22&&PREF22.lang==='ar'}catch(e){return false}})(),SG=function(v){try{return sg(v)}catch(e){return v}};
    h+=row('Treasury',SG(fmt(S.coins)))+row('Net per day',SG((pd>=0?'+':'-')+fmt(Math.abs(Math.round(pd)))))+row('Taxes',SG((S.taxr||20)+'%'))+row('Army upkeep per day',SG('-'+fmt(Math.round(upkeep18()))))+row('Culture and sports funding per day',SG('-'+fmt(cost34())))+btn('State affairs','openNation()')+btn('Where money goes','incomeTip22()')}
   else if(k==='cul'){const f=S.cf34,A34=(function(){try{return window.PREF22&&PREF22.lang==='ar'}catch(e){return false}})(),SG=function(v){try{return sg(v)}catch(e){return v}},lv=function(n,key){return'<div style="margin:3px 0"><div style="display:flex;justify-content:space-between;align-items:center;font-size:12px"><span><b>'+n[0]+'</b> '+'level '+SG(f[key]+'/5')+'</span><span><span class="btn teal" style="display:inline-block;padding:0 12px" onclick="cf34(\''+key+'\',-1)">-</span> <span class="btn green" style="display:inline-block;padding:0 12px" onclick="cf34(\''+key+'\',1)">+</span></span></div>'+bar(f[key]*20,1)+'</div>'};
@@ -4655,7 +4694,7 @@ if(location.hash==='#st34'){setTimeout(function(){
    Military: capture 180 countries. Religious: 181 countries share your religion. Ideological: 181 share your ideology.
    Space: research the Space branch, build a Spaceport, then reach the Moon, Mars and Venus in that order. */
 (function(){
-const WIN={mil:180,rel:181,ide:181};
+const WIN={mil:180,rel:181,ide:181};window.WIN=WIN;
 const MIS=[{k:'moon',n:'Moon',lv:8,cost:300000,days:20},{k:'mars',n:'Mars',lv:14,cost:600000,days:30},{k:'venus',n:'Venus',lv:20,cost:900000,days:40}];
 const PORT_LV=3;
 if(window.ASSETS13&&ASSETS13.bld&&!ASSETS13.bld.spaceport)ASSETS13.bld.spaceport='airbase';
@@ -4686,15 +4725,15 @@ tickDay=function(){const r=_td.apply(this,arguments);
 function bar(v){return'<div style="height:9px;border-radius:5px;background:rgba(0,0,0,.18);overflow:hidden;margin:3px 0"><div style="height:100%;width:'+Math.round(Math.max(0,Math.min(1,v))*100)+'%;background:#2a8a3a"></div></div>'}
 function card(t,rule,x,mx,tot){return'<div style="flex:1;min-width:0;background:rgba(255,255,255,.6);border:1px solid #b8912f;border-radius:8px;padding:5px 7px"><div style="font-size:12px;font-weight:800">'+t+'</div><div style="font-size:11px;min-height:44px">'+rule+'</div><div style="font-size:15px;font-weight:800">'+x+' <span style="font-size:11px;font-weight:600">of '+mx+' needed</span></div>'+bar(x/mx)+'<div style="font-size:11px;opacity:.75">'+(function(){var A=(window.PREF22&&PREF22.lang==='ar'),g=function(v){try{return sg(v)}catch(e){return v}};return g(Math.round(x/mx*100))+'% &middot; '+(mx-x>0?g(mx-x)+' to go':'done')})()+'</div></div>'}
 openVictory=function(){
-  try{const me=CD[MY],caps=Object.keys(S.cap||{}).length,tot=Object.keys(CD).length-1,s=sp(),d=s.done,l=lv(),nx=nextMis();
+  try{const me=CD[MY],vs=vicState(),caps=vs.caps,tot=vs.tot,s=sp(),d=s.done,l=lv(),nx=nextMis();
     let h='<div class="bn"><span>Victory</span></div><div style="padding:6px 10px;max-height:296px;overflow:auto"><div style="display:flex;gap:6px">'
      +card('Military','Capture '+WIN.mil+' of the '+tot+' countries.',caps,WIN.mil)
-     +card('Religious','Get '+WIN.rel+' countries to share '+me.rel+'. Send missionaries.',S.relig,WIN.rel)
-     +card('Ideological','Get '+WIN.ide+' countries to share '+me.ide+'. Spread it with coups and aid.',S.ideo,WIN.ide)+'</div>'
-     +'<div style="font-size:13px;font-weight:800;margin:8px 0 2px">Space victory <span style="font-size:11px;font-weight:600">('+Math.round(spaceFrac()*100)+'%)</span></div>'+bar(spaceFrac())
-     +'<div style="font-size:11px;margin-bottom:3px">Win by doing all of this: research the Space branch, build a Spaceport, then reach the Moon, Mars and Venus in that order.</div>'
+     +card('Religious','Get '+WIN.rel+' countries to share '+me.rel+'. Send missionaries.',vs.relig,WIN.rel)
+     +card('Ideological','Get '+WIN.ide+' countries to share '+me.ide+'. Spread it with coups and aid.',vs.ide,WIN.ide)+'</div>'
+     +'<div style="font-size:13px;font-weight:800;margin:8px 0 2px">Space victory <span style="font-size:11px;font-weight:600">('+Math.round(vs.space*100)+'%)</span></div>'+bar(vs.space)
+     +'<div style="font-size:11px;margin-bottom:3px">Win by doing all of this: research the Space branch to level '+MIS[2].lv+', build a Spaceport, then reach the Moon, Mars and Venus in that order. The bar counts 5 equal steps of 20%: Space level '+MIS[2].lv+', the Spaceport, the Moon, Mars and Venus.</div>'
      +'<div style="display:flex;gap:6px;flex-wrap:wrap">';
-    h+='<div style="flex:1;min-width:150px;background:rgba(255,255,255,.6);border:1px solid #b8912f;border-radius:8px;padding:4px 7px;font-size:12px"><b>1. Space research</b><br>Level '+l+' of '+MIS[2].lv+' (needed for Venus)</div>';
+    h+='<div style="flex:1;min-width:150px;background:rgba(255,255,255,.6);border:1px solid #b8912f;border-radius:8px;padding:4px 7px;font-size:12px"><b>1. Space research</b><br>Level '+l+' of '+MIS[2].lv+' needed for Venus (the branch goes to 25)</div>';
     h+='<div style="flex:1;min-width:150px;background:rgba(255,255,255,.6);border:1px solid #b8912f;border-radius:8px;padding:4px 7px;font-size:12px"><b>2. Spaceport</b><br>'+(hasPort()?'<span style="color:#2a8a3a">Built</span>':'Not built. Needs Space level '+PORT_LV+'.')+'</div>';
     MIS.forEach(function(m,i){const done=d[m.k],fly=s.cur&&s.cur.k===m.k,ready=nx&&nx.k===m.k&&!s.cur;
       h+='<div style="flex:1;min-width:150px;background:rgba(255,255,255,.6);border:1px solid #b8912f;border-radius:8px;padding:4px 7px;font-size:12px"><b>'+(i+3)+'. '+m.n+'</b><br>'+(done?'<span style="color:#2a8a3a">Reached on '+dd10(done)+'</span>':fly?'Flying: '+s.cur.left+' days left':'Needs Space level '+m.lv+', cost '+fmt(m.cost)+', '+m.days+' days')
@@ -6017,7 +6056,8 @@ window.peaceRow74=function(p,cls){const d=document.createElement('div');d.classN
  const _au3=atUpd;atUpd=function(){const r=_au3.apply(this,arguments);try{const iso=AT.iso,c=CD[iso],p=atPower();if(!p){return r}
   const m=(typeof mod18==='function')?mod18():1;let add=0;try{allies11(iso).forEach(i=>{if(i!==MY&&CD[i]&&!S.cap[i]&&(S.rel[i]||50)<75)add+=(CD[i].army||0)*CFG16.enemyAllyShare})}catch(e){}
   const att=p*(1+rbonus('war')+S.callBonus+(m-1)),def=(c.army+add)*1.25*(fl(iso).alliance?1.3:1);
-  window._atq50=att/p;window._atf50=fmt(att>=1000?att:Math.round(att));window._atd50=fmt(def>=1000?def:Math.round(def));const od=$('#atodds');if(od)od.textContent='Your attack force '+fmt(att>=1000?att:Math.round(att))+' vs defending force '+fmt(def>=1000?def:Math.round(def))+' (each swings 15% by luck)';
+  const wp=(typeof winP22==='function')?winP22(att,def):0;window._atwp50=wp;
+  window._atq50=att/p;window._atf50=fmt(att>=1000?att:Math.round(att));window._atd50=fmt(def>=1000?def:Math.round(def));const od=$('#atodds');if(od)od.textContent='Your attack force '+fmt(att>=1000?att:Math.round(att))+' vs defending force '+fmt(def>=1000?def:Math.round(def))+' (each swings 15% by luck). Win chance: '+Math.round(wp*100)+'%'+(wp>=1?', victory is certain':wp<=0?', no chance to win':'')+'.';
   /* FIX53ay: defender allies can change during the march; say what is counted and who could join (words only, win chance untouched) */
   try{let jb=document.getElementById('atjoin');const cur=[...allies11(iso)].filter(i=>i!==MY&&CD[i]&&!S.cap[i]&&(S.rel[i]||50)<75&&(CD[i].army||0)>0);const have=new Set(allies11(iso));const sh=(typeof CFG16!=='undefined'&&CFG16.enemyAllyShare)||.2;
    const cand=Object.values(CD).filter(x=>x.iso!==MY&&x.iso!==iso&&!S.cap[x.iso]&&(x.army||0)>0&&(S.rel[x.iso]||50)<75&&!have.has(x.iso)&&((relBase(iso,x.iso)>=74&&x.pop>1e6)||(allies44(iso).length<2&&relBase(iso,x.iso)>=58&&allies44(x.iso).length<5&&P44(x)>P44(c)*1.2))).sort((a,b)=>b.army-a.army);
@@ -6122,7 +6162,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261201201025';
+window.BUILD50='20261201211210';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6332,6 +6372,71 @@ function demoSetup(){S.coins=900000;
  AT={iso:'CUB',u:{inf:200000,tank:2000}};atGo();
  const p=mproj(-25,38);V.k=.3;V.x=MW/2-p[0]*V.k;V.y=MH/2-p[1]*V.k;clampV();drawMap();wnews('Germany declared war on Poland.')}
 function startTest(){const out={};const s=$('#start');s.style.display='flex';s.classList.remove('gone');$('#stbtn').addEventListener('click',startGame);out.before=getComputedStyle(s).display;$('#stbtn').click();out.speed=S.speed;setTimeout(()=>{out.after=getComputedStyle(s).display;const pre=document.createElement('pre');pre.textContent='AUDIT '+JSON.stringify(out);document.body.appendChild(pre)},600)}
+/* batch 3 truth tests (lane 6) */
+if(location.hash==='#truth22')setTimeout(()=>{const out={err:[]};try{
+ S.name='T';S.pick=false;beginGame('EGY');closeModal();S.speed=0;S.gems=500;S.coins=1e7;
+ const iso='FRA',c=CD[iso];
+ SH.iso=iso;const ga=ACTS.find(x=>x.k==='giftarmy');openActModal(ga,c,0);
+ const t0=document.body.innerText;
+ out.card={noFree:t0.indexOf('Costs nothing')<0?1:0,pct:/2% of your infantry/.test(t0)?1:0,always:/100%/.test(t0)?1:0,dbl:/double/.test(t0)?1:0,rel14:/Relations \+[0-9.]+ \(14 base/.test(t0)?1:0};
+ closeModal();
+ const inf0=S.units.inf,army0=c.army,r0=S.rel[iso]||0,n=Math.round(inf0*.02);
+ runAct('giftarmy',0,1);
+ out.effect={n:n,infLost:inf0-S.units.inf,armyGain:c.army-army0,relGain:Math.round(((S.rel[iso]||0)-r0)*10)/10};
+ const L0=(S.rl22&&S.rl22[iso])||[];out.logGift=L0.length?L0[L0.length-1].src:'';
+ runAct('sanction',0,1);runAct('gift',0,1);
+ const L=(S.rl22&&S.rl22[iso])||[];
+ out.logAll=L.map(x=>x.src+'='+x.v);
+ setMode11('rel');S.rt37='past';modeCard11(iso);const pt=document.body.innerText;
+ out.past={showsGiftArmy:pt.indexOf('Give Army')>=0?1:0,showsSanction:pt.indexOf('Impose Sanctions')>=0?1:0,showsGift:pt.indexOf('Send Gift')>=0?1:0,noIncident:pt.indexOf('Diplomatic incident')<0?1:0};
+ closeModal();
+}catch(e){out.err.push(String(e))}
+ const p=document.createElement('pre');p.id='truth22';p.textContent='TRUTH22 '+JSON.stringify(out);document.body.appendChild(p)},2000);
+if(location.hash==='#vic22')setTimeout(()=>{const out={err:[]};try{
+ S.name='T';S.pick=false;beginGame('EGY');closeModal();S.speed=0;
+ const vs=vicState();
+ openVictory();const t1=document.body.innerText;closeModal();
+ openCountry34('vic');const t2=document.body.innerText;closeModal();
+ out.match={mil:t1.indexOf(vs.caps+' of '+WIN.mil)>=0&&t2.indexOf(vs.caps+' of '+WIN.mil)>=0?1:0,
+  rel:t1.indexOf(vs.relig+' of '+WIN.rel)>=0&&t2.indexOf(vs.relig+' of '+WIN.rel)>=0?1:0,
+  ide:t1.indexOf(vs.ide+' of '+WIN.ide)>=0&&t2.indexOf(vs.ide+' of '+WIN.ide)>=0?1:0,
+  space:t1.indexOf(Math.round(vs.space*100)+'%')>=0&&t2.indexOf(Math.round(vs.space*100)+'%')>=0?1:0};
+ S.over=null;for(let i=0;i<180;i++)S.cap['X'+i]=1;checkEnd();out.winMil=S.over==='win'?1:0;S.over=null;S.cap={};closeModal();
+ S.relig=181;checkEnd();out.winRel=S.over==='win'?1:0;S.over=null;S.relig=0;closeModal();
+ S.ideo=181;checkEnd();out.winIde=S.over==='win'?1:0;S.over=null;S.ideo=0;closeModal();
+ const s35=S.sp35||(S.sp35={done:{},cur:null});s35.done.venus=S.day||1;checkEnd();out.winVenus=S.over==='win'?1:0;S.over=null;delete s35.done.venus;closeModal();
+ S.rs.space=[[5,5,5,5,5],[5,5,5,5,5],[5,5,5,5,5],[5,5,5,5,5],[5,5,5,5,5]];checkEnd();out.noWinLv25=S.over?0:1;S.over=null;S.rs.space=[[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]];closeModal();
+}catch(e){out.err.push(String(e))}
+ const p=document.createElement('pre');p.textContent='VIC22 '+JSON.stringify(out);document.body.appendChild(p)},2000);
+if(location.hash==='#winp22')setTimeout(()=>{const out={err:[],rows:[]};try{
+ S.name='T';S.pick=false;beginGame('EGY');closeModal();S.speed=0;
+ const iso='FRA',c=CD[iso];
+ const _sb=showBattle,_nt=window.note,_uh=updHUD;showBattle=function(){};window.note=function(){};updHUD=function(){};
+ const snap=()=>JSON.stringify({u:S.units,war:S.war,cap:S.cap,rel:S.rel,pop:S.pop,coins:S.coins,warw:S.warw,w18:S.w18,cb:S.callBonus,ca:c.army,cp:c.pop,cc:c.coins,f:S.fl[iso]});
+ const rst=j=>{const o=JSON.parse(j);S.units=o.u;S.war=o.war;S.cap=o.cap;S.rel=o.rel;S.pop=o.pop;S.coins=o.coins;S.warw=o.warw;S.w18=o.w18;S.callBonus=o.cb;c.army=o.ca;c.pop=o.cp;c.coins=o.cc;S.fl[iso]=o.f};
+ S.w18={ready:100,morale:70,exh:0,hist:[]};S.callBonus=0;
+ const m=mod18(),bonus=1+rbonus('war')+(m-1),pw=UBYID.inf.pw;
+ let add=0;allies11(iso).forEach(i=>{if(i!==MY&&CD[i]&&!S.cap[i]&&(S.rel[i]||50)<75)add+=(CD[i].army||0)*CFG16.enemyAllyShare});
+ const defb=(c.army+add)*1.25*(fl(iso).alliance?1.3:1);
+ [0.5,0.8,1.0,1.3,2.0].forEach(r=>{
+  const n=Math.max(1,Math.round(r*defb/(bonus*pw)));
+  const att=n*pw*bonus,P=winP22(att,defb);
+  const j0=snap();let wins=0;
+  for(let i=0;i<1000;i++){rst(j0);resolveAttack({t:'attack',iso:iso,u:{inf:n},call:0});if(S.war.last&&S.war.last.win)wins++}
+  rst(j0);
+  out.rows.push({r:r,n:n,att:Math.round(att),def:Math.round(defb),p:Math.round(P*1000)/1000,wins:wins});
+ });
+ const ng=Math.ceil(defb*1.15/(.85*bonus*pw))+10,attg=ng*pw*bonus,Pg=winP22(attg,defb);
+ const jg=snap();let wg=0;for(let i=0;i<1000;i++){rst(jg);resolveAttack({t:'attack',iso:iso,u:{inf:ng},call:0});if(S.war.last&&S.war.last.win)wg++}
+ rst(jg);out.guaranteed={p:Pg,wins:wg};
+ openAttack(iso);AT.u.inf=Math.max(1,Math.round(1.0*defb/(bonus*pw)));atUpd();
+ const od=document.getElementById('atodds');out.display=od?od.textContent:'NO-ODDS';
+ const Pd=winP22(AT.u.inf*pw*bonus,defb);
+ out.displayMatch=out.display.indexOf('Win chance: '+Math.round(Pd*100)+'%')>=0?1:0;
+ closeMain();
+ showBattle=_sb;window.note=_nt;updHUD=_uh;
+}catch(e){out.err.push(String(e))}
+ const p=document.createElement('pre');p.textContent='WINP22 '+JSON.stringify(out);document.body.appendChild(p)},2500);
 </script><script>
 (function(){if(!('serviceWorker' in navigator))return;
 var prompted=false;
@@ -6951,6 +7056,107 @@ window.addEventListener('load',function(){
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+if(location.hash==='#exp22')setTimeout(()=>{const out={err:[]};try{
+ S.name='T';S.pick=false;beginGame('EGY');closeModal();S.speed=0;S.day=10;
+ S.scene9={id:'a1_books',d0:S.day-3,tk:{}};
+ out.lapseStory=scene9Lapse22();out.isStory=isStory9()?1:0;
+ const c1=window.TENS27.left();out.chipStory=(c1&&c1.l)||-1;
+ S.scene9={id:'zz_none',d0:S.day-3,tk:{}};
+ out.lapseLib=scene9Lapse22();out.isStory2=isStory9()?1:0;
+ const c2=window.TENS27.left();out.chipLib=(c2&&c2.l)||-1;
+ /* story: open days show lapse..1, expiry at the end of the day showing 1 */
+ S.scene9={id:'a1_books',d0:S.day-13,tk:{},seen:S.day-13};
+ const c3=window.TENS27.left();out.storyChip1=(c3&&c3.l===1)?1:0;
+ tickDay();out.storyGoneAfter1=(!S.scene9||S.scene9.id!=='a1_books')?1:0;
+ S.scene9={id:'a1_books',d0:S.day-12,tk:{},seen:S.day-12};tickDay();
+ out.storyAliveAt12=(!S.scene9||S.scene9.id!=='a1_books')?0:1;
+ const c4=window.TENS27.left();out.storyAliveChip1=(c4&&c4.l===1)?1:0;
+ tickDay();out.storyGoneNext=(!S.scene9||S.scene9.id!=='a1_books')?1:0;
+ /* oath (lapse 12): last open day shows 1 */
+ S.scene9={id:'a1_oath',d0:S.day-11,tk:{},seen:S.day-11};
+ const c5=window.TENS27.left();out.oathChip1=(c5&&c5.l===1)?1:0;
+ tickDay();out.oathGone=(!S.scene9||S.scene9.id!=='a1_oath')?1:0;
+ /* library: alive at 14, gone at 21 (unchanged path) */
+ S.scene9={id:'zz_none',d0:S.day-14,tk:{},seen:S.day-14};tickDay();
+ out.libAliveAt14=(S.scene9&&S.scene9.id==='zz_none')?1:0;
+ S.scene9={id:'zz_none',d0:S.day-22,tk:{},seen:S.day-22};tickDay();
+ out.libGoneAt21=(!S.scene9||S.scene9.id!=='zz_none')?1:0;
+ /* hold cap: chip shows the real earlier deadline; expires right after the day showing 1 */
+ const d=S.day;const q=P3.st().story;q.nextDay=0;q.holdSince=d-6;P3.st().story=q;
+ S.scene9={id:'zz_hold',d0:d-5,tk:{},seen:d-5};
+ const c6=window.TENS27.left();out.chipHold=(c6&&c6.l)||-1;
+ for(let i=0;i<3;i++)tickDay();
+ out.holdAliveAt3=(S.scene9&&S.scene9.id==='zz_hold')?1:0;
+ const c7=window.TENS27.left();out.holdChip1=(c7&&c7.l===1)?1:0;
+ tickDay();
+ out.holdGoneAt4=(!S.scene9||S.scene9.id!=='zz_hold')?1:0;
+ out.pass=(out.lapseStory===14&&out.isStory===1&&out.chipStory===11&&out.lapseLib===21&&out.isStory2===0&&out.chipLib===18&&out.storyChip1===1&&out.storyGoneAfter1===1&&out.storyAliveAt12===1&&out.storyAliveChip1===1&&out.storyGoneNext===1&&out.oathChip1===1&&out.oathGone===1&&out.libAliveAt14===1&&out.libGoneAt21===1&&out.chipHold===4&&out.holdAliveAt3===1&&out.holdChip1===1&&out.holdGoneAt4===1)?1:0;
+}catch(e){out.err.push(String(e))}
+ const p=document.createElement('pre');p.id='exp22';p.textContent='EXP22 '+JSON.stringify(out);document.body.appendChild(p)},1500);
+</script>
+
+
+<script>
+if(location.hash==='#nit22')setTimeout(()=>{const out={err:[]};try{
+ S.name='T';S.pick=false;beginGame('EGY');closeModal();S.speed=0;
+ const st=document.getElementById('start');if(st){st.classList.add('gone');st.style.display='none'}
+ const a=ACTS.find(x=>x.k==='giftarmy'),c=CD.FRA;
+ const exp=function(){const rb=rbonus('dip'),mf=.1*((S.min&&S.min.for)||0);let xr=0;try{xr=window.sum?sum((e,l)=>e.t==='dip'?e.pct*l/100:0):0}catch(e){}
+  return 14*(1+xr)*(1+rb+mf)};
+ S.rs.dip=[[5,5,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]];S.rbonus=0;S.min.for=0;
+ const e1=exp();
+ openActModal(a,c);const t1=document.body.innerText;closeModal();
+ out.cardNum1=t1.indexOf('Relations +'+fmt(Math.round(e1*10)/10))>=0?1:0;
+ out.cardWhy=t1.indexOf('Diplomacy research')>=0?1:0;
+ S.min.for=2;const e2=exp();
+ openActModal(a,c);const t2=document.body.innerText;closeModal();
+ out.cardNum2=t2.indexOf('Relations +'+fmt(Math.round(e2*10)/10))>=0?1:0;
+ out.cardMin=t2.indexOf('Foreign minister level 2')>=0?1:0;
+ /* display equals the real effect */
+ const r0=S.rel.FRA,n0=S.units.inf;a.eff(c);
+ out.realMatch=(Math.abs((S.rel.FRA-r0)-e2)<0.051)?1:0;
+ S.units.inf=n0;S.rel.FRA=r0;
+ /* zero soldiers: no free relations, card says so */
+ S.units.inf=10;
+ openActModal(a,c);const t3=document.body.innerText;closeModal();
+ out.zeroCard=t3.indexOf('nothing is sent and relations do not change')>=0?1:0;
+ a.eff(c);out.zeroNoRel=(S.rel.FRA===r0&&S.units.inf===10)?1:0;
+ /* space: bar and text agree, 20 is the Venus rule */
+ S.rs.space=[[5,5,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]];
+ openVictory();const t4=document.body.innerText;closeModal();
+ out.vicPct=t4.indexOf('Space victory (10%)')>=0?1:0;
+ out.vicLv=t4.indexOf('Level 10 of 20 needed for Venus')>=0?1:0;
+ out.vicSteps=t4.indexOf('5 equal steps of 20%')>=0?1:0;
+ out.e1=Math.round(e1*10)/10;out.e2=Math.round(e2*10)/10;
+ out.pass=(out.cardNum1&&out.cardWhy&&out.cardNum2&&out.cardMin&&out.realMatch&&out.zeroCard&&out.zeroNoRel&&out.vicPct&&out.vicLv&&out.vicSteps)?1:0;
+}catch(e){out.err.push(String(e))}
+ const p=document.createElement('pre');p.id='nit22';p.textContent='NIT22 '+JSON.stringify(out);document.body.appendChild(p)},1500);
+</script>
+
+
 <!--L4-BEGIN--><script>window.AR4=window.AR4||{s:{},n:{}};
 /* lane4/art4.js  (Lane 4: art and sound). One self-contained file, injected after the normal build by inject.py.
    Adds: event picture variety, minister portraits, building category pictures, big full-screen moments,
@@ -7296,8 +7502,7 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END-->
-<script id="p3">
+</script><!--L4-END--><script id="p3">
 /* p3_10_core.js (builder 2, phase 3, ideas 21-32): shared helpers, state S.p3 and the "Grand strategy" hub (Menu > Grand strategy).
    Every phase-3 system registers a screen here with P3.reg(). All state lives in S.p3 so it is saved and loaded with the game. */
 (function(){
@@ -7371,9 +7576,13 @@ function openDoctrine(){
 /* forecast */
 function forecast(iso,units){
  const c=CD[iso];if(!c)return null;let ap=0;UNITS.forEach(u=>ap+=(units[u.id]||0)*u.pw);if(!ap)return{win:0,none:1};
- const b=1+rbonus('war')+(S.callBonus||0),dm=1.25*((fl(iso).alliance)?1.3:1);let w=0,lw=0,ll=0,nw=0,nl=0;
- for(let n=0;n<400;n++){const a=ap*b*(.85+((n*37)%100)/333),d=c.army*dm*(.85+((n*61)%100)/333);if(a>d){w++;lw+=Math.min(.8,d/a*.5)}else{ll+=Math.min(.95,.45+d/a*.3)}}
- const l=400-w;return{win:w/400,lossWin:w?lw/w:0,lossLose:l?ll/l:0,days:(typeof atkDays==='function'?atkDays(iso):0),ap:ap,def:c.army*dm}}
+ const m=(typeof mod18==='function')?mod18():1;
+ const b=1+rbonus('war')+(S.callBonus||0)+(m-1);
+ let add=0;try{allies11(iso).forEach(i=>{if(i!==MY&&CD[i]&&!S.cap[i]&&(S.rel[i]||50)<75)add+=(CD[i].army||0)*CFG16.enemyAllyShare})}catch(e){}
+ const dm=1.25*((fl(iso).alliance)?1.3:1),def=(c.army+add)*dm;let w=0,lw=0,ll=0,nw=0,nl=0;
+ for(let n=0;n<400;n++){const a=ap*b*(.85+((n*37)%100)/333),d=def*(.85+((n*61)%100)/333);if(a>d){w++;lw+=Math.min(.8,d/a*.5)}else{ll+=Math.min(.95,.45+d/a*.3)}}
+ const l=400-w;const win=(typeof winP22==='function')?winP22(ap*b,def):w/400;
+ return{win:win,lossWin:w?lw/w:0,lossLose:l?ll/l:0,days:(typeof atkDays==='function'?atkDays(iso):0),ap:ap,def:def}}
 P3.forecast=forecast;
 function fcHtml(){try{const f=forecast(AT.iso,AT.u);if(!f)return'';if(f.none)return'';
  const col=f.win>=.7?'#2a8a3a':f.win>=.4?'#b8912f':'#b3261e';
@@ -7985,12 +8194,12 @@ function restore(){const q=Q();if(!q.held)return;const h=q.held;q.held=null;P3.s
  if(!S.scene9){S.scene9=h;try{setNB9()}catch(e){}}}
 function pre(){if(!MY||S.over||!S.day||S.pick||!CD[MY])return;ST.reg();const q=Q();
  if(S.scene9){const b=ST.byId(S.scene9.id);
-  if(b){const d0=S.scene9.d0==null?S.day:S.scene9.d0;if(S.day-d0>=(b.lapse||14))lapse(b);return}
+  if(b){const d0=S.scene9.d0==null?S.day:S.scene9.d0;if(S.day-d0>=(b.lapse||14)-1)lapse(b);return}
   /* a pending decision (random or library) is never displaced by a chapter. The chapter waits for the answer.
      Cap: after HOLDCAP game days of waiting, the decision expires through the normal expiry path (its own expiry mail), then the chapter shows. */
   const d=ST.due();
   if(d){if(q.holdSince==null)q.holdSince=S.day;
-   if(S.day-q.holdSince>=ST.HOLDCAP&&S.scene9.seen){q.holdSince=null;S.scene9.d0=S.day-CFG10.expireDays;P3.st().story=q;q.holdLog=(q.holdLog||0)+1}}
+   if(S.day-q.holdSince>=ST.HOLDCAP-1&&S.scene9.seen){q.holdSince=null;S.scene9.d0=S.day-CFG10.expireDays;P3.st().story=q;q.holdLog=(q.holdLog||0)+1}}
   else q.holdSince=null;
   return}
  q.holdSince=null;
@@ -9709,11 +9918,6 @@ svSave=async function(force,slot){slot=slot||'auto';
 SV.max=400000;
 
 </script>
-
-
-
-
-
 
 
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/strings_en.js"></script><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
