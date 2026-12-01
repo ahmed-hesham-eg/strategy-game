@@ -75,6 +75,21 @@ function ru(x){x=String(x).trim();if(x==='coins')return 'عملة';var R={concre
 function mx(x){x=String(x).replace(/[\u2066-\u2069]/g,'');if(/^[\d.,%\-+ kKM]+$/.test(x))return x;var q=nm(x);if(q===x&&/[A-Za-z]/.test(x)){var t2=tu(x);if(t2)return t2.trim()}return q}
 function pr2(x){var p=x.split(' and '),best=null;for(var i=1;i<p.length;i++){var A=p.slice(0,i).join(' and '),B=p.slice(i).join(' and ');var a=nm(A),b2=nm(B);if(a&&b2&&!/[A-Za-z]{3,}/.test(a+b2))return a+' و'+b2;best=best||(a||A)+' و'+(b2||B)}return best||x}
 var RULES=[
+ /* FIX53ar: menus sweep tip 2 - economy status modal, resources unit, income advice, leader index */
+ [/^Economy status$/,function(){return 'حالة الاقتصاد'}],
+ [/^Power made \/ used$/,function(){return 'الطاقة المنتَجة \/ المستهلكة'}],
+ [/^Workers staffed$/,function(){return 'العمال المشغّلون'}],
+ [/^Food per day$/,function(){return 'الغذاء يوميًا'}],
+ [/^Opposition seats$/,function(){return 'مقاعد المعارضة'}],
+ [/^What this means$/,function(){return 'ماذا يعني هذا'}],
+ [/^Food is short\. Population shrinks and approval falls\. Build farms or buy food\.$/,function(){return 'الغذاء شحيح. السكان يتقلصون والتأييد ينخفض. ابنِ مزارع أو اشترِ غذاءً.'}],
+ [/^Power plants$/,function(){return 'محطات الطاقة'}],
+ [/^Macro$/,function(){return 'الاقتصاد الكلي'}],
+ [/^index$/,function(){return 'المؤشر'}],
+ [/^(.+) \/ mo$/,function(m){return m[1]+' شهريًا'}],
+ [/^Income is ([\d.,]+[kMB]?) coins a day\. (Food surplus|Food deficit): ([\d.,]+[kMB]?) a day\.$/,function(m){return 'الدخل '+m[1]+' عملة في اليوم. '+(m[2]==='Food surplus'?'فائض الغذاء: ':'عجز الغذاء: ')+m[3]+' في اليوم.'}],
+ [/^Food deficit: ([\d.,]+[kMB]?)$/,function(m){return 'عجز الغذاء: '+m[1]}],
+ [/^Food surplus: ([\d.,]+[kMB]?)$/,function(m){return 'فائض الغذاء: '+m[1]}],
  /* FIX53aq: war room, doctrine, war reports, war picker (English-left sweep tip 1) */
  [/^Declare war on which country\?$/,function(){return 'إعلان الحرب على أي دولة؟'}],
  [/^Army on the way: arrives in (\d+) days(?: \(includes (\d+) days of mobilization\))?$/,function(m){return 'الجيش في الطريق: يصل بعد '+m[1]+' يومًا'+(m[2]?' (منها '+m[2]+' يوم تعبئة)':'')}],
