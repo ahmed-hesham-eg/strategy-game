@@ -298,6 +298,13 @@ const _ag=atGo;atGo=function(){const iso=AT&&AT.iso;const r=_ag.apply(this,argum
   const m=(typeof mod18==='function')?mod18():1;let add=0;try{allies11(iso).forEach(i=>{if(i!==MY&&CD[i]&&!S.cap[i]&&(S.rel[i]||50)<75)add+=(CD[i].army||0)*CFG16.enemyAllyShare})}catch(e){}
   const att=p*(1+rbonus('war')+S.callBonus+(m-1)),def=(c.army+add)*1.25*(fl(iso).alliance?1.3:1);
   window._atq50=att/p;window._atf50=fmt(att>=1000?att:Math.round(att));window._atd50=fmt(def>=1000?def:Math.round(def));const od=$('#atodds');if(od)od.textContent='Your attack force '+fmt(att>=1000?att:Math.round(att))+' vs defending force '+fmt(def>=1000?def:Math.round(def))+' (each swings 15% by luck)';
+  /* FIX53ay: defender allies can change during the march; say what is counted and who could join (words only, win chance untouched) */
+  try{let jb=document.getElementById('atjoin');const cur=[...allies11(iso)].filter(i=>i!==MY&&CD[i]&&!S.cap[i]&&(S.rel[i]||50)<75&&(CD[i].army||0)>0);const have=new Set(allies11(iso));const sh=(typeof CFG16!=='undefined'&&CFG16.enemyAllyShare)||.2;
+   const cand=Object.values(CD).filter(x=>x.iso!==MY&&x.iso!==iso&&!S.cap[x.iso]&&(x.army||0)>0&&(S.rel[x.iso]||50)<75&&!have.has(x.iso)&&((relBase(iso,x.iso)>=74&&x.pop>1e6)||(allies44(iso).length<2&&relBase(iso,x.iso)>=58&&allies44(x.iso).length<5&&P44(x)>P44(c)*1.2))).sort((a,b)=>b.army-a.army);
+   const top=cand[0],fm=(fl(iso).alliance?1.3:1);const flip=top&&att>def&&def+top.army*sh*1.25*fm>att;
+   if(od&&(cur.length||flip)){if(!jb){jb=document.createElement('div');jb.id='atjoin';const ft0=document.querySelector('.afoot');if(!ft0)return r;jb.style.cssText='flex:none;font:600 11px/1.3 system-ui,sans-serif;text-align:center;padding:2px 10px;background:#f3e8cc;color:#5a3b10;border-top:1px solid #b8912f';ft0.parentNode.insertBefore(jb,ft0)}
+    jb.textContent='';if(cur.length){const l1=document.createElement('div');l1.textContent='Allies counted: '+cur.map(i=>CD[i].name).join(', ')+'.';jb.appendChild(l1)}if(flip){const l2=document.createElement('div');l2.textContent='More allies may join before arrival, for example '+top.name+'. Not counted in the odds.';jb.appendChild(l2)}}
+   else if(jb)jb.remove()}catch(e){window.ERRATK50=(window.ERRATK50||'')+' join:'+e}
   const bar=$('#atbar');if(bar)bar.style.width=Math.round(att/(att+def||1)*100)+'%'}catch(e){window.ERRATK50=''+e}return r};
 }catch(e){window.ERRATK50=''+e}})();
 /* fix50 (Brazil S13, Arabic): signed numbers and percentages keep their order inside RTL text (bidi isolate); missing sea names; tax line */
