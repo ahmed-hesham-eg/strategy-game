@@ -18,6 +18,8 @@ m.addEventListener('click',function(e){try{if(typeof S==='undefined'||!S||!S.pic
 
 /* world edge: never show the void past the map's left/right edge */
 try{if(typeof clampV==='function'&&!clampV.f3){var _cv3=clampV;clampV=function(){_cv3.apply(this,arguments);try{var w=7200*V.k;V.x=w>=MW?Math.min(0,Math.max(MW-w,V.x)):(MW-w)/2}catch(e){window.ERR3f=''+e}};clampV.f3=1}}catch(e){window.ERR3f=''+e}
+/* flags stay fixed: no wave animation on map flags */
+try{var stf=document.createElement('style');stf.id='f3flagfix';stf.textContent='#ov g[data-i]>svg{animation:none!important;transform:none!important}';document.head.appendChild(stf)}catch(e){window.ERR3f=''+e}
 /* routes: by default only the 6 busiest trade routes; cargo icons hidden when zoomed out (k<.4) */
 try{if(typeof buildRoutes==='function'&&!buildRoutes.f3){var _br3=buildRoutes;buildRoutes=function(){var L=_br3.apply(this,arguments);try{if(!S.rlayer){var sel=S.sel&&S.sel!==MY&&!S.pick?S.sel:null;var tr=L.filter(function(r){return r.kind!=='war'&&r.kind!=='army'&&!(sel&&(r.a===sel||r.b===sel))});if(tr.length>6){var val=function(r){var o=r.a===MY?r.b:r.a;return CD[o]?CD[o].coins||CD[o].pop||0:0};tr.sort(function(a,b){return val(b)-val(a)});var drop=tr.slice(6);L=L.filter(function(r){return drop.indexOf(r)<0})}}}catch(e){window.ERR3f=''+e}return L};buildRoutes.f3=1}}catch(e){window.ERR3f=''+e}
 try{if(typeof routesBind==='function'&&!routesBind.f3){var _rb3b=routesBind;routesBind=function(){var o=_rb3b.apply(this,arguments);try{if(V.k<.4&&typeof CG!=='undefined')CG.forEach(function(c){var r=RT[c.r];if(r&&r.kind!=='army'&&r.kind!=='war')c.el.style.display='none'})}catch(e){window.ERR3f=''+e}return o};routesBind.f3=1}}catch(e){window.ERR3f=''+e}
