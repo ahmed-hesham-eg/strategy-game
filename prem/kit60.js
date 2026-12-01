@@ -112,7 +112,7 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
    if(best){best.scrollTop+=ev.deltaY;ev.preventDefault()}},{passive:false,capture:true})}catch(e){}})();
 /* fix12: "Choose a country" list with search, Neighbours / Rivals / Allies chips and relations */
 (function(){try{
-  var NEAR_D=900;
+  var NEAR_D=900,SEA_D=250;
   function relWord(v){return v>=75?['Allied','#17701f']:v>=60?['Friendly','#3a7a1f']:v>=42?['Neutral','#7a5a00']:v>=25?['Tense','#a8541a']:['Hostile','#8a0c0c']}
   var BD60={};
   function verts(d){var out=[],x=0,y=0,t=d.match(/[MmLlHhVvZz]|-?\d+(?:\.\d+)?/g)||[],i=0,c='M';while(i<t.length){var k=t[i];if(/[A-Za-z]/.test(k)){c=k;i++;if(c==='z'||c==='Z')continue}
@@ -122,7 +122,7 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
       var mine=MAP.find(function(m){return m.id===iso});if(!mine)return null;var res={},seen={};
       verts(mine.d).forEach(function(p){var cx=Math.round(p[0]/G),cy=Math.round(p[1]/G);for(var a=-1;a<=1;a++)for(var b=-1;b<=1;b++){var g=grid[(cx+a)+'_'+(cy+b)];if(g)for(var o in g)if(o!==iso&&!seen[o]){seen[o]=1;var c=CD[o],mm=CD[iso].m;res[o]=Math.hypot(c.m.cx-mm.cx,c.m.cy-mm.cy)}}});
       if(!Object.keys(res).length)return null;BD60[iso]=res;return res}catch(e){return null}}
-  function sets(){var s={near:{},riv:{},ally:{}};try{var L=Object.values(CD),m=CD[MY].m,bd=borders(MY);L.forEach(function(c){if(c.iso===MY||!c.m)return;var d=Math.hypot(c.m.cx-m.cx,c.m.cy-m.cy);if(bd){if(bd[c.iso]!==undefined)s.near[c.iso]=bd[c.iso]}else if(d<NEAR_D)s.near[c.iso]=d;
+  function sets(){var s={near:{},riv:{},ally:{}};try{var L=Object.values(CD),m=CD[MY].m,bd=borders(MY);L.forEach(function(c){if(c.iso===MY||!c.m)return;var d=Math.hypot(c.m.cx-m.cx,c.m.cy-m.cy);if(bd&&bd[c.iso]!==undefined)s.near[c.iso]=bd[c.iso];else if(d<(bd?SEA_D:NEAR_D))s.near[c.iso]=d;
      var v=S.rel[c.iso];if(v!==undefined&&v<=30)s.riv[c.iso]=1;var f=(S.fl||{})[c.iso]||{};if(f.alliance||v>=72)s.ally[c.iso]=1});
      var t=relTable(MY);t.rivals.forEach(function(x){s.riv[x.iso]=1});t.allies.forEach(function(x){s.ally[x.iso]=1})}catch(e){}return s}
   var st={q:'',f:''};
@@ -133,7 +133,7 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
   pickCountry=function(title,cb,filter){try{
     window._pk=cb;st={q:'',f:''};var SS=sets();
     var base=Object.values(CD).filter(function(c){return c.iso!==MY&&!S.cap[c.iso]&&(!filter||filter(c))});
-    if(base.some(function(c){return SS.near[c.iso]!==undefined}))st.f='near';function list(){var q=st.q.trim().toLowerCase();var l=base.filter(function(c){return(!q||c.name.toLowerCase().indexOf(q)>=0)&&(!st.f||(st.f==='near'?SS.near[c.iso]!==undefined:st.f==='riv'?SS.riv[c.iso]:SS.ally[c.iso]))});
+    /* no default chip: the search must find ANY country; chips stay opt-in */function list(){var q=st.q.trim().toLowerCase();var l=base.filter(function(c){return(!q||c.name.toLowerCase().indexOf(q)>=0)&&(!st.f||(st.f==='near'?SS.near[c.iso]!==undefined:st.f==='riv'?SS.riv[c.iso]:SS.ally[c.iso]))});
       if(st.f==='near')l.sort(function(a,b){return SS.near[a.iso]-SS.near[b.iso]});else if(st.f==='riv')l.sort(function(a,b){return(S.rel[a.iso]||0)-(S.rel[b.iso]||0)});else l.sort(function(a,b){return b.pop-a.pop});
       return l.slice(0,60)}
     var chips=[['near','Neighbours'],['riv','Rivals'],['ally','Allies']];
