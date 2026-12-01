@@ -140,3 +140,18 @@ S. Sudan	جنوب السودان
 Leader	القائد
 Commander	القائد
 My routes only	مساراتي فقط
+# fix68: Government hub (Cabinet/Factions/Laws/Society) remaining English strings
+(Level {n})	(المستوى {n})
+Privatization	الخصخصة
+Leader level rises with experience from missions and time in office. Higher levels unlock laws. One law change per {n} days.	يرتفع مستوى القائد بالخبرة من المهام والمدة في المنصب. المستويات الأعلى تفتح قوانين جديدة. تغيير قانون واحد فقط كل {n} يومًا.
+Likes: A strong army, order, conscription.	يحب: جيشًا قويًا والنظام والتجنيد الإلزامي.
+Likes: Low taxes, privatization, open trade.	يحب: الضرائب المنخفضة والخصخصة والتجارة المفتوحة.
+Likes: Jobs, healthcare, subsidies.	يحب: الوظائف والرعاية الصحية والإعانات.
+Likes: Stable order, education, restrained media.	يحب: استقرار النظام والتعليم والإعلام المضبوط.
+Likes: A strong army, order, conscription. Demand: Raise the defence budget.	يحب: جيشًا قويًا والنظام والتجنيد الإلزامي. يطالب: برفع ميزانية الدفاع.
+Likes: Low taxes, privatization, open trade. Demand: Lower taxes.	يحب: الضرائب المنخفضة والخصخصة والتجارة المفتوحة. يطالب: بخفض الضرائب.
+Likes: Jobs, healthcare, subsidies. Demand: Create jobs and cut unemployment.	يحب: الوظائف والرعاية الصحية والإعانات. يطالب: بخلق وظائف وخفض البطالة.
+Likes: Stable order, education, restrained media. Demand: Limit corrosive media.	يحب: استقرار النظام والتعليم والإعلام المضبوط. يطالب: بتقييد الإعلام المُفسد.
+Media freedom	حرية الإعلام
+Free media raises public mood and the standing of religious leaders falls. Restricted media lowers mood but protects order.	الإعلام الحر يرفع مزاج الناس وتنخفض مكانة رجال الدين. الإعلام المقيَّد يخفض المزاج لكنه يحمي النظام.
+Coup risk	خطر الانقلاب
