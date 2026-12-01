@@ -437,6 +437,8 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -4487,7 +4489,8 @@ function pane(k){
   if(k==='id'){h+=row('Country',me.name)+row('Capital',me.cap||'-')+row('People',Math.round(S.pop).toLocaleString('en-US'))+row('Army',fmt(Math.round(me.army||0)))+row('Area',area34(MY).toLocaleString('en-US')+' km&sup2; (estimate)')+row('Religion',me.rel)+row('Ideology',me.ide)+btn('Population screen','popRules()')+btn('World ranking','openRank29()')}
   else if(k==='vic'){const tot=Object.keys(CD).length-1,caps=Object.keys(S.cap||{}).length,rs=Object.keys(CD).filter(function(i){return i!==MY&&CD[i].rel===me.rel}).length,is=Object.keys(CD).filter(function(i){return i!==MY&&CD[i].ide===me.ide}).length,A34=(function(){try{return window.PREF22&&PREF22.lang==='ar'}catch(e){return false}})(),SG=function(v){try{return sg(v)}catch(e){return v}},OF=function(a,b){return A34?SG(a+' من '+b):SG(a+' of '+b)},RN=function(x){if(!A34)return x;var R={Christianity:'المسيحية',Protestantism:'البروتستانتية',Catholicism:'الكاثوليكية',Islam:'الإسلام',Orthodoxy:'الأرثوذكسية',Judaism:'اليهودية',Atheism:'الإلحاد',Hinduism:'الهندوسية',Buddhism:'البوذية'};return R[x]||x},IDN=function(x){if(!A34)return x;try{return (P3.arIdeology&&P3.arIdeology[x])||x}catch(e){return x}};
    h+=row(A34?'عسكري: الدول المحتلة':'Military: countries captured',OF(caps,tot))+bar(caps/tot*100,1)+row(A34?'ديني: انشر دينك ('+RN(me.rel)+')':'Religious: share your religion ('+me.rel+')',OF(rs,tot))+bar(rs/tot*100,1)+row(A34?'فكري: انشر أيديولوجيتك ('+IDN(me.ide)+')':'Ideological: share your ideology ('+me.ide+')',OF(is,tot))+bar(is/tot*100,1)+row(A34?'الفضاء: البرنامج':'Space: program',SG(Math.round((typeof spaceProg==='function'?spaceProg():0)*100)+'%'))+bar((typeof spaceProg==='function'?spaceProg():0)*100,1)+btn(A34?'شاشة النصر':'Victory screen','openVictory()')}
-  else if(k==='eco'){const pd=perDay().coins;h+=row('Treasury',fmt(S.coins))+row('Net per day',(pd>=0?'+':'-')+fmt(Math.abs(Math.round(pd))))+row('Taxes',(S.taxr||20)+'%')+row('Army upkeep per day','-'+fmt(Math.round(upkeep18())))+row('Culture and sports funding per day','-'+fmt(cost34()))+btn('State affairs','openNation()')+btn('Where money goes','incomeTip22()')}
+  else if(k==='eco'){const pd=perDay().coins,A34=(function(){try{return window.PREF22&&PREF22.lang==='ar'}catch(e){return false}})(),SG=function(v){try{return sg(v)}catch(e){return v}};
+   h+=row(A34?'الخزينة':'Treasury',SG(fmt(S.coins)))+row(A34?'الصافي في اليوم':'Net per day',SG((pd>=0?'+':'-')+fmt(Math.abs(Math.round(pd)))))+row(A34?'الضرائب':'Taxes',SG((S.taxr||20)+'%'))+row(A34?'صيانة الجيش في اليوم':'Army upkeep per day',SG('-'+fmt(Math.round(upkeep18()))))+row(A34?'تمويل الثقافة والرياضة في اليوم':'Culture and sports funding per day',SG('-'+fmt(cost34())))+btn(A34?'شؤون الدولة':'State affairs','openNation()')+btn(A34?'أين يذهب المال':'Where money goes','incomeTip22()')}
   else if(k==='cul'){const f=S.cf34,A34=(function(){try{return window.PREF22&&PREF22.lang==='ar'}catch(e){return false}})(),SG=function(v){try{return sg(v)}catch(e){return v}},lv=function(n,key){return'<div style="margin:3px 0"><div style="display:flex;justify-content:space-between;align-items:center;font-size:12px"><span><b>'+(A34?n[1]:n[0])+'</b> '+(A34?'المستوى ':'level ')+SG(f[key]+'/5')+'</span><span><span class="btn teal" style="display:inline-block;padding:0 12px" onclick="cf34(\''+key+'\',-1)">-</span> <span class="btn green" style="display:inline-block;padding:0 12px" onclick="cf34(\''+key+'\',1)">+</span></span></div>'+bar(f[key]*20,1)+'</div>'};
    h+=lv(['Culture','الثقافة'],'cul')+lv(['Sports','الرياضة'],'spo')+row(A34?'التكلفة اليومية':'Cost per day',SG('-'+fmt(cost34())))+'<div class="pt" style="font-size:12px">'+(A34?'ترفع الثقافة هيبة بلدك على المدى الطويل، وتُحسّن مزاج الناس. والرياضة ترفع المزاج والصحة. كلتاهما تكلّف عملات كل يوم، وتتوقف إذا فرغت الخزينة.':'Culture gives prestige over time and lifts mood. Sports lift mood and health. Both cost coins every day and stop if the treasury is empty.')+'</div>'}
   else if(k==='env'){const e=S.env31,A34=(function(){try{return window.PREF22&&PREF22.lang==='ar'}catch(e){return false}})(),SG=function(v){try{return sg(v)}catch(e){return v}};
@@ -5974,7 +5977,7 @@ window.NX51=function(t){const u=t.replace(/[\u2066-\u2069]/g,'').trim();const nu
 }catch(e){console.log('nx51',e)}})();
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261201075918';
+window.BUILD50='20261201080151';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6308,6 +6311,8 @@ window.addEventListener('load',function(){
 
 
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
+
 
 
 
