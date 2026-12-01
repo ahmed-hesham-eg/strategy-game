@@ -78,6 +78,8 @@ var RULES=[
  /* FIX53au: one percent convention - digits then % - for bare percent value nodes */
  [/^%\s*(\d[\d.,]*)\s*%?$/,function(m){return sg(m[1]+'%')}],
  [/^(\d[\d.,]*)\s*%$/,function(m){return sg(m[1]+'%')}],
+ [/^\u2212(\d[\d.,]*[kMB]?)$/,function(m){return sg('\u2212'+m[1])}],
+ [/^-(\d[\d.,]*[kMB]?)$/,function(m){return sg('-'+m[1])}],
  /* FIX53at: treasury/explain panel + money tooltip batch */
  [/^INCOME$/,function(){return 'الدخل'}],
  [/^EXPENSES$/,function(){return 'المصروفات'}],
