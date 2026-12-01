@@ -5904,7 +5904,7 @@ window.NX51=function(t){const u=t.replace(/[\u2066-\u2069]/g,'').trim();const nu
 }catch(e){console.log('nx51',e)}})();
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261201060720';
+window.BUILD50='20261201060919';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6238,10 +6238,6 @@ window.addEventListener('load',function(){
 
 
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
-
-
-
-
 
 
 
@@ -6987,6 +6983,52 @@ function ru(x){x=String(x).trim();if(x==='coins')return 'عملة';var R={concre
 function mx(x){x=String(x).replace(/[\u2066-\u2069]/g,'');if(/^[\d.,%\-+ kKM]+$/.test(x))return x;var q=nm(x);if(q===x&&/[A-Za-z]/.test(x)){var t2=tu(x);if(t2)return t2.trim()}return q}
 function pr2(x){var p=x.split(' and '),best=null;for(var i=1;i<p.length;i++){var A=p.slice(0,i).join(' and '),B=p.slice(i).join(' and ');var a=nm(A),b2=nm(B);if(a&&b2&&!/[A-Za-z]{3,}/.test(a+b2))return a+' و'+b2;best=best||(a||A)+' و'+(b2||B)}return best||x}
 var RULES=[
+ /* FIX53at: treasury/explain panel + money tooltip batch */
+ [/^INCOME$/,function(){return 'الدخل'}],
+ [/^EXPENSES$/,function(){return 'المصروفات'}],
+ [/^rate (\d+)% on your economy$/,function(m){return 'بمعدل '+m[1]+'% على اقتصادك'}],
+ [/^Buildings, trade, other$/,function(){return 'المباني والتجارة وأخرى'}],
+ [/^soldiers and equipment$/,function(){return 'الجنود والعتاد'}],
+ [/^on your debt$/,function(){return 'على دينك'}],
+ [/^Treasury: (.+)\. Raise taxes in State affairs, or trade and build to earn more\.$/,function(m){return 'الخزينة: '+m[1]+'. ارفع الضرائب في شؤون الدولة، أو تاجر وابنِ لتكسب أكثر.'}],
+ [/^Net per day: (.+)$/,function(m){return 'الصافي يوميًا: '+sg(m[1])}],
+ [/^\u2212(\d[\d.,]*[kMB]?)$/,function(m){return sg('\u2212'+m[1])}],
+ [/^-(\d[\d.,]*[kMB]?)$/,function(m){return sg('-'+m[1])}],
+ /* FIX53as: toast/banner/ticker class - wrappers whole, variable content translated at the source or through tu/nm */
+ [/^Battle won at (.+)\. See the report in your inbox\.$/,function(m){return 'فوز في معركة في '+(nm(m[1])||m[1])+'. راجع التقرير في صندوق الوارد.'}],
+ [/^Battle lost at (.+)\. See the report in your inbox\.$/,function(m){return 'خسارة معركة في '+(nm(m[1])||m[1])+'. راجع التقرير في صندوق الوارد.'}],
+ [/^Mission complete: (.+)\. Claim your reward\.$/,function(m){var q=tu(m[1]);return 'اكتملت المهمة: '+(q?q.trim():m[1])+'. استلم مكافأتك.'}],
+ [/^Quest started: (.+)$/,function(m){var q=tu(m[1]);return 'بدأت المهمة: '+(q?q.trim():m[1])}],
+ [/^First research: (.+)$/,function(m){return 'ابحث أولاً في: '+m[1].split(', ').map(function(x){return nm(x)||x}).join('، ')}],
+ [/^Deputy: ([\d.,]+[kMB]?) workers idle$/,function(m){return 'النائب: '+m[1]+' عمال معطلون'}],
+ [/^Deputy: (.+)$/,function(m){var q=tu(m[1]);return 'النائب: '+(q?q.trim():m[1])}],
+ [/^Success! Your country reached space level (\d+)$/,function(m){return 'نجاح! وصلت دولتك إلى مستوى الفضاء '+m[1]}],
+ [/^Success! Your country reached (.+)$/,function(m){var q=tu(m[1]);return 'نجاح! وصلت دولتك إلى '+(q?q.trim():m[1])}],
+ [/^Scenario: (.+)$/,function(m){var q=tu(m[1]);return 'السيناريو: '+(q?q.trim():m[1])}],
+ [/^Training: ([\d.,]+[kMB]?) troops$/,function(m){return 'تدريب: '+m[1]+' جندي'}],
+ [/^Mobilization: ([\d.,]+[kMB]?) extra days before the army leaves$/,function(m){return 'تعبئة: '+m[1]+' أيام إضافية قبل تحرك الجيش'}],
+ [/^Supply short: needs (.+)$/,function(m){return 'الإمداد شحيح: يحتاج '+m[1]}],
+ [/^Ceasefire signed\. You paid (.+) coins$/,function(m){return 'أُوقفت الأعمال القتالية. دفعت '+m[1]+' عملة'}],
+ [/^Saved to slot (\d+)$/,function(m){return 'حُفظ في الخانة '+m[1]}],
+ [/^Danger: revolt in (.+)$/,function(m){return 'خطر: ثورة في '+(nm(m[1])||m[1])}],
+ [/^A coalition formed against (.+)$/,function(m){return 'تشكّل تحالف ضد '+(nm(m[1])||m[1])}],
+ [/^Your army is now a (.+)$/,function(m){var q=tu(m[1]);return 'جيشك الآن '+(q?q.trim():m[1])}],
+ [/^Bought ([\d.,]+[kMB]?) (.+)$/,function(m){return 'اشتريت '+m[1]+' '+(nm(m[2])||(typeof RNAME!=='undefined'&&RNAME[m[2]])||m[2])}],
+ [/^Bought (.+)$/,function(m){return 'اشتريت '+m[1]}],
+ [/^Not enough coins to buy the missing resources\.$/,function(){return 'لا توجد عملات كافية لشراء الموارد الناقصة.'}],
+ [/^Not enough coins \(need (.+)\)$/,function(m){return 'لا توجد عملات كافية (تحتاج '+m[1]+')'}],
+ [/^Resource cut-off: (.+)$/,function(m){return 'قطع إمداد: '+(nm(m[1])||m[1])}],
+ [/^UN vote on sanctions$/,function(){return 'تصويت الأمم المتحدة على عقوبات'}],
+ [/^UN vote on (.+)$/,function(m){return 'تصويت الأمم المتحدة على '+(nm(m[1])||m[1])}],
+ [/^Peace with (.+)$/,function(m){return 'سلام مع '+(nm(m[1])||m[1])}],
+ [/^Army paid (.+) coins$/,function(m){return 'دُفع للجيش '+m[1]+' عملة'}],
+ [/^Spies of (.+) caught$/,function(m){return 'قُبض على جواسيس '+(nm(m[1])||m[1])}],
+ [/^Your country: (.+)$/,function(m){return 'دولتك: '+(nm(m[1])||m[1])}],
+ [/^Reach ([\d.,]+[kMB]?) coins$/,function(m){return 'ابلغ '+m[1]+' عملة'}],
+ [/^Reach (.+)$/,function(m){var q=tu(m[1]);return 'ابلغ '+(q?q.trim():m[1])}],
+ [/^Troops back from (.+)$/,function(m){return 'عادت القوات من '+(nm(m[1])||m[1])}],
+ [/^Standing deal with (.+)$/,function(m){return 'اتفاق قائم مع '+(nm(m[1])||m[1])}],
+ [/^Embassy plan cancelled by war, (.+)$/,function(m){return 'أُلغي مشروع السفارة بسبب الحرب، '+(nm(m[1])||m[1])}],
  /* FIX53ar: menus sweep tip 2 - economy status modal, resources unit, income advice, leader index */
  [/^Economy status$/,function(){return 'حالة الاقتصاد'}],
  [/^Power made \/ used$/,function(){return 'الطاقة المنتَجة \/ المستهلكة'}],
