@@ -317,3 +317,14 @@ renderBuild=function(){var r=_rb.apply(this,arguments);try{document.querySelecto
   document.addEventListener('pointerdown',function(e){if(e.target&&e.target.closest&&e.target.closest('#toast'))return;clr()},true);
   var n0=0;setInterval(function(){var n=document.querySelectorAll('#f1 .dlg,#f2 .dlg,#fl .dlg').length;if(n>n0)clr();n0=n},120);
   var rs=window.renderSheet;if(typeof rs==='function'){window.renderSheet=renderSheet=function(){clr();return rs.apply(this,arguments)}}}catch(e){}})();
+/* fix64: on the two-row portrait top bar (fix61 band, 381-480px) the natural flex wrap splits 4+1 and the lone pill on row 2 looks like a mistake. A zero-height full-width break before the 4th counter forces a deliberate 3+2 split; both rows stay centered via the fix61 justify-content. CSS gates the break to the band, so other sizes are untouched. */
+(function(){try{
+  function br(){var t=document.querySelector('#topin');if(!t)return;
+    var c=t.querySelectorAll(':scope>.cnt'),old=t.querySelector('.br64');
+    if(c.length<4){if(old)old.remove();return}
+    if(old)return;
+    var b=document.createElement('i');b.className='br64';b.setAttribute('aria-hidden','true');
+    t.insertBefore(b,c[3].previousSibling||c[3])}
+  var _u2=updHUD;updHUD=function(){var r=_u2.apply(this,arguments);try{br()}catch(e){}return r};
+  setInterval(br,500);window.addEventListener('resize',br);br()
+}catch(e){}})();
