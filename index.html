@@ -469,6 +469,8 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -6021,7 +6023,7 @@ window.NX51=function(t){const u=t.replace(/[\u2066-\u2069]/g,'').trim();const nu
 }catch(e){console.log('nx51',e)}})();
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261201105134';
+window.BUILD50='20261201111532';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6355,6 +6357,8 @@ window.addEventListener('load',function(){
 
 
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
+
 
 
 
@@ -7204,7 +7208,7 @@ function l4name(full){
  return ws.map(l4trw).join(' ')}
 var _cnre=null;function cnames(s){try{if(!_cnre){var N=names(),ks=Object.keys(N).filter(function(k){return k.length>3&&/^[a-z .'-]+$/.test(k)}).sort(function(a,b){return b.length-a.length});_cnre=[new RegExp('\\b('+ks.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('|')+')\\b','gi'),N]}return s.replace(_cnre[0],function(x){return _cnre[1][x.toLowerCase()]||x})}catch(e){return s}}
 function ru(x){x=String(x).trim();if(x==='coins')return 'عملة';var R={concrete:'الخرسانة',wood:'الخشب',iron:'الحديد',oil:'النفط',coal:'الفحم',steel:'الصلب',rubber:'المطاط',water:'المياه',salt:'الملح',food:'الغذاء',gold:'الذهب',copper:'النحاس',stone:'الحجر',sand:'الرمل',uranium:'اليورانيوم',gas:'الغاز',silver:'الفضة',sulfur:'الكبريت',wheat:'القمح',cotton:'القطن',lumber:'الأخشاب',bricks:'الطوب',cement:'الإسمنت',glass:'الزجاج',fuel:'الوقود',electronics:'الإلكترونيات','rare earths':'المعادن النادرة'};if(R[x.toLowerCase()])return R[x.toLowerCase()];var q=tu(x.charAt(0).toUpperCase()+x.slice(1));return q?q.trim():x}
-function mx(x){x=unmask(x).replace(/[\u2066-\u2069]/g,'');if(/^[\d.,%\-+ kKM]+$/.test(x))return x;var q=nm(x);if(q===x&&/[A-Za-z]/.test(x)){var t2=tu(x);if(t2)return t2.trim()}return q}
+function mx(x){x=unmask(x).replace(/[\u2066-\u2069]/g,'');if(/^[\d.,%\-+ kKM]+$/.test(x))return /^[\-+]\d/.test(x)?sg(x):x;var q=nm(x);if(q===x&&/[A-Za-z]/.test(x)){var t2=tu(x);if(t2)return t2.trim()}return q}
 function pr2(x){var p=x.split(' and '),best=null;for(var i=1;i<p.length;i++){var A=p.slice(0,i).join(' and '),B=p.slice(i).join(' and ');var a=nm(A),b2=nm(B);if(a&&b2&&!/[A-Za-z]{3,}/.test(a+b2))return a+' و'+b2;best=best||(a||A)+' و'+(b2||B)}return best||x}
 var ARDIG='٠١٢٣٤٥٦٧٨٩';
 function arCnt4(v,one,two,few,many){var t=String(v).replace(/[٠-٩]/g,function(c){return String(ARDIG.indexOf(c))}),n=parseInt(t,10);if(isNaN(n))return null;if(n===1)return one;if(n===2)return two;if(n>=3&&n<=10)return t+' '+few;return t+' '+many}
@@ -7961,8 +7965,8 @@ var RULES=[
 [/^Build in (.+) \(rel (\d+)%\)$/,function(m){return 'ابنِ في '+nm(m[1])+' (العلاقات \u2066'+m[2]+'%\u2069)'}],
 [/^Build \((\S+)\)$/,function(m){return 'ابنِ (\u2066'+m[1]+'\u2069)'}],
 [/^Hostile$/,function(){return 'عدائية'}],[/^Gifts$/,function(){return 'الهدايا'}],
-[/^(! )?(.+): (final warning|warning), (\d+) days?$/,function(m){return (m[1]?'\u200f! ':'')+(m[3]==='warning'?'تحذير':'تحذير أخير')+': '+nm(m[2])+'\u060c '+ard(m[4])}],
-[/^(! )?(.+): (\d+) days? left$/,function(m){var q=tu(m[2]);return '\u2067'+(m[1]?'! ':'')+((q&&q.trim())||m[2])+': متبقي '+ard(m[3])+'\u2069'}],
+[/^(! )?(.+): (final warning|warning), (\d+) days?$/,function(m){return '\u2067'+nm(m[2])+': '+(m[3]==='warning'?'تحذير':'تحذير أخير')+'\u060c '+ard(m[4])+(m[1]?'!':'')+'\u2069'}],
+[/^(! )?(.+): (\d+) days? left$/,function(m){var q=tu(m[2]);return '\u2067'+((q&&q.trim())||m[2])+': متبقي '+ard(m[3])+(m[1]?'!':'')+'\u2069'}],
 [/^([\d.,]+[kKMB]?) coins \(have ([\d.,]+[kKMB]?)\)$/,function(m){return '\u2066'+m[1]+'\u2069 عملة (المتوفر \u2066'+m[2]+'\u2069)'}],
 [/^Strait of Hormuz: (.+) charges you extra because relations are bad \((\d+)%\)\.$/,function(m){return 'مضيق هرمز: '+nm(m[1])+' تفرض عليك رسومًا إضافية لأن العلاقات سيئة (\u2066'+m[2]+'%\u2069).'}],
 [/^Strait of Hormuz: (.+) is at war and searches ships\. Shipping costs rise\.$/,function(m){return 'مضيق هرمز: '+nm(m[1])+' في حالة حرب وتفتش السفن. ترتفع تكاليف الشحن.'}],
@@ -8232,7 +8236,7 @@ function SWR54(t){var m,I='\u2066',P='\u2069';var z=SWT54run(t);if(z)return z;
 var ABBR=/(\b[A-Z]|\b(?:Rep|Is|Ter|Geo|Br|Dem|Fed|Dist|St|Mt|Fr|Eq))\. (?=[A-Z])/g;
 function unmask(x){return String(x).replace(/\u0004/g,'.')}
 function tu(s){var m=String(s).replace(ABBR,'$1\u0004 ');if(m===s)return tuCore(s);var r=tuCore(m);return r==null?r:r.replace(/\u0004/g,'.')}
-function tuCore(s){var t=s.trim();if(!t)return null;var mt54=/^(New mail|Decision expired): ([\s\S]+)$/.exec(t);if(mt54){var q9=tu(mt54[2]);if(q9)return (mt54[1]==='New mail'?'\u0628\u0631\u064a\u062f \u062c\u062f\u064a\u062f: ':'\u0627\u0646\u062a\u0647\u062a \u0645\u0647\u0644\u0629 \u0627\u0644\u0642\u0631\u0627\u0631: ')+q9.trim()}var tb54=/^([\s\S]+)\. (Tap this bar|Tap here) or open the Inbox\.$/.exec(t)||/^([\s\S]+)\. (Open it to decide)\.$/.exec(t);if(tb54){var q8=tu(tb54[1]);if(q8)return q8.trim().replace(/\.$/,'')+'. '+(tb54[2]==='Open it to decide'?'\u0627\u0641\u062a\u062d\u0647\u0627 \u0644\u062a\u0642\u0631\u0631.':'\u0627\u0636\u063a\u0637 \u0647\u0630\u0627 \u0627\u0644\u0634\u0631\u064a\u0637 \u0623\u0648 \u0627\u0641\u062a\u062d \u0627\u0644\u0628\u0631\u064a\u062f.')}if(typeof EVENTS!=='undefined'&&!tu._tt&&G.AR4&&AR4.s){tu._tt=[];EVENTS.forEach(function(e){var ar=AR4.s[e.title];if(!ar||!/\{/.test(e.title))return;var re=new RegExp('^'+e.title.replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace(/\{[a-z]+\}/g,'(.+?)')+'$');tu._tt.push([re,ar])})}if(tu._tt){for(var ti=0;ti<tu._tt.length;ti++){var tm=tu._tt[ti][0].exec(t);if(!tm)continue;var tv=tm[1];if(/[:\u00b7]/.test(tv))continue;return tu._tt[ti][1].replace(/\{[a-z]+\}/,(/[A-Za-z]/.test(tv)&&nm(tv))||tv)}}if(/^! \S/.test(t)){var bq=tu(t.slice(2));if(bq)return '\u200f! '+bq.trim()}var dm=/^Day ([\d\u0660-\u0669]+): ([\s\S]+)$/.exec(t);if(dm){var dq=tu(dm[2]);if(dq)return 'يوم '+dm[1]+': '+dq.trim()}var rn=/^Researching now: (\d+) d left \(\u2066?(\d+)%\u2069?\)$/.exec(t);if(rn)return 'قيد البحث الآن: متبقي '+ard(rn[1])+' (\u2066'+rn[2]+'%\u2069)';var wm=/^Why: (.+)$/.exec(t);if(wm){var wq=tu(wm[1]);if(wq)return 'السبب: '+wq.trim()}var sm=/^Shortage: (.+?)(?:\. (Power deficit))?$/.exec(t);if(sm){var sp=sm[1].split(', ').map(function(x){var y=tu(x)||ru(x.toLowerCase());return y&&y.trim()||x});return 'نقص: '+sp.join('، ')+(sm[2]?'. عجز الطاقة':'')}if(t==='Power deficit')return 'عجز الطاقة';if(t==='Strike.')return 'إضراب.';
+function tuCore(s){var t=s.trim();if(!t)return null;if(/^[+][0-9][0-9.,]*[kKMB%]?$/.test(t))return '\u2066'+t+'\u2069';var pdm=/^Population now: (\S+), change ([+\-\u2212]?[0-9][0-9.,]*[kKMB]?) per day$/.exec(t);if(pdm)return '\u0639\u062f\u062f \u0627\u0644\u0633\u0643\u0627\u0646 \u0627\u0644\u0622\u0646: \u2066'+pdm[1]+'\u2069\u060c \u0627\u0644\u062a\u063a\u064a\u0631 '+sg(pdm[2])+' \u0641\u064a \u0627\u0644\u064a\u0648\u0645';var mt54=/^(New mail|Decision expired): ([\s\S]+)$/.exec(t);if(mt54){var q9=tu(mt54[2]);if(q9)return (mt54[1]==='New mail'?'\u0628\u0631\u064a\u062f \u062c\u062f\u064a\u062f: ':'\u0627\u0646\u062a\u0647\u062a \u0645\u0647\u0644\u0629 \u0627\u0644\u0642\u0631\u0627\u0631: ')+q9.trim()}var tb54=/^([\s\S]+)\. (Tap this bar|Tap here) or open the Inbox\.$/.exec(t)||/^([\s\S]+)\. (Open it to decide)\.$/.exec(t);if(tb54){var q8=tu(tb54[1]);if(q8)return q8.trim().replace(/\.$/,'')+'. '+(tb54[2]==='Open it to decide'?'\u0627\u0641\u062a\u062d\u0647\u0627 \u0644\u062a\u0642\u0631\u0631.':'\u0627\u0636\u063a\u0637 \u0647\u0630\u0627 \u0627\u0644\u0634\u0631\u064a\u0637 \u0623\u0648 \u0627\u0641\u062a\u062d \u0627\u0644\u0628\u0631\u064a\u062f.')}if(typeof EVENTS!=='undefined'&&!tu._tt&&G.AR4&&AR4.s){tu._tt=[];EVENTS.forEach(function(e){var ar=AR4.s[e.title];if(!ar||!/\{/.test(e.title))return;var re=new RegExp('^'+e.title.replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace(/\{[a-z]+\}/g,'(.+?)')+'$');tu._tt.push([re,ar])})}if(tu._tt){for(var ti=0;ti<tu._tt.length;ti++){var tm=tu._tt[ti][0].exec(t);if(!tm)continue;var tv=tm[1];if(/[:\u00b7]/.test(tv))continue;return tu._tt[ti][1].replace(/\{[a-z]+\}/,(/[A-Za-z]/.test(tv)&&nm(tv))||tv)}}if(/^! \S/.test(t)){var bq=tu(t.slice(2));if(bq){bq=bq.trim();return /\u2069$/.test(bq)?bq.slice(0,-1)+'!\u2069':'\u2067'+bq+'!\u2069'}}var dm=/^Day ([\d\u0660-\u0669]+): ([\s\S]+)$/.exec(t);if(dm){var dq=tu(dm[2]);if(dq)return 'يوم '+dm[1]+': '+dq.trim()}var rn=/^Researching now: (\d+) d left \(\u2066?(\d+)%\u2069?\)$/.exec(t);if(rn)return 'قيد البحث الآن: متبقي '+ard(rn[1])+' (\u2066'+rn[2]+'%\u2069)';var wm=/^Why: (.+)$/.exec(t);if(wm){var wq=tu(wm[1]);if(wq)return 'السبب: '+wq.trim()}var sm=/^Shortage: (.+?)(?:\. (Power deficit))?$/.exec(t);if(sm){var sp=sm[1].split(', ').map(function(x){var y=tu(x)||ru(x.toLowerCase());return y&&y.trim()||x});return 'نقص: '+sp.join('، ')+(sm[2]?'. عجز الطاقة':'')}if(t==='Power deficit')return 'عجز الطاقة';if(t==='Strike.')return 'إضراب.';
  if(SW54[t])return s.replace(t,SW54[t]);
  var w54=SWR54(t);if(w54)return s.replace(t,w54);
  if(G.CAP51&&G.CAPAR53&&!G._cm53){for(var ck in G.CAPAR53)if(!G.CAP51[ck])G.CAP51[ck]=G.CAPAR53[ck];G._cm53=1}
@@ -8268,7 +8272,7 @@ function ustart(){
  else{var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),x;while((x=w.nextNode()))if(uo.has(x)){x.nodeValue=uo.get(x);uo.delete(x)}}}
 var l1=G.lang22;
 G.lang22=function(){try{ustart()}catch(e){}return l1&&l1.apply(this,arguments)};
-G.AR4tu=tu;
+G.AR4tu=function(x){var r=tu(x);return typeof r==='string'?r.replace(/\u0001/g,'\u2066').replace(/\u0002/g,'\u2069'):r};
 G.AR4apply=apply;
 if(isAr()){setTimeout(apply,0);setTimeout(function(){try{ustart()}catch(e){}},0);document.addEventListener('DOMContentLoaded',function(){try{if(isAr())ustart()}catch(e){}});window.addEventListener('load',function(){try{if(isAr())ustart()}catch(e){}})}
 G.AR4cov=function(){var EV=V('EVENTS')||[],n=0,m=0;EV.forEach(function(e){var o0=e._en||{title:e.title,text:e.text,opts:e.opts,adv:e.adv||{}};var L=[o0.title,o0.text];(o0.opts||[]).forEach(function(o){L.push(o.t);if(o.log)L.push(o.log)});Object.keys(o0.adv||{}).forEach(function(k){L.push(o0.adv[k])});L.forEach(function(s){n++;if(!(G.AR4&&AR4.s&&AR4.s[s]))m++})});return{total:n,missing:m}};
@@ -8903,6 +8907,7 @@ ST.beats=ST.beats||[];ST.acts=ST.acts||[];
 ST.b=function(b){ST.beats.push(b);return b};
 ST.a=function(a){ST.acts.push(a);return a};
 ST.byId=function(id){for(let i=0;i<ST.beats.length;i++)if(ST.beats[i].id===id)return ST.beats[i];return null};
+ST.actW=function(a){try{if(window.PREF22&&PREF22.lang==='ar')return({I:'الأول',II:'الثاني',III:'الثالث',IV:'الرابع'})[a.roman]||a.roman}catch(e){}return a.roman};
 ST.actOf=function(n){for(let i=0;i<ST.acts.length;i++)if(ST.acts[i].n===n)return ST.acts[i];return null};
 function Q(){const s=P3.st();if(!s.story)s.story={act:1,actDay:1,nextDay:2,done:{},log:[],pending:null,held:null};const q=s.story;
  if(!q.done)q.done={};if(!q.log)q.log=[];if(!q.nextDay)q.nextDay=2;if(!q.act)q.act=1;if(!q.actDay)q.actDay=1;return q}
@@ -8987,7 +8992,7 @@ ST.card=function(){const it=S.scene9;const b=it&&ST.byId(it.id);if(!b)return fal
  const idx=a?a.chapters.indexOf(b.id)+1:0;const n=a?a.chapters.length:0;
  const AR=isAr9();const rs=(function(){try{return ST.res?ST.res(b,tk):null}catch(e){return null}})()||{};
  const T=function(x){return (AR&&rs.title&&x===b.title)?rs.title:(AR&&rs.text&&x===b.text)?rs.text:t(x)};
- let h='<div class="bn"><span style="display:flex;align-items:center;gap:6px;min-width:0"><span style="font-size:11px;opacity:.85;flex:none">'+(AR?'الفصل ':'Act ')+(a?a.roman:'')+' &middot; '+idx+'/'+n+'</span><b style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+T(b.title)+'</b></span></div>';
+ let h='<div class="bn"><span style="display:flex;align-items:center;gap:6px;min-width:0"><span style="font-size:11px;opacity:.85;flex:none">'+(AR?'الفصل ':'Act ')+(a?ST.actW(a):'')+' &middot; '+idx+'/'+n+'</span><b style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+T(b.title)+'</b></span></div>';
  h+='<div style="padding:6px 10px;overflow:auto;max-height:calc(100% - 118px);font-size:12px">';
  h+='<div style="padding:4px 7px;background:rgba(255,244,214,.9);border-left:3px solid #b8912f;border-radius:4px;font-size:11px;line-height:1.3"><b>'+(AR?'لماذا الآن':'Why now')+':</b> '+t('{cause}')+'</div>';
  h+='<p class="pt" style="font-size:12px;margin:6px 0 4px">'+T(b.text)+'</p>';
@@ -9963,7 +9968,7 @@ ST.card=function(){const it=S.scene9;const b=it&&ST.byId(it.id);if(!b)return fal
  const t=function(x){return tok10(x||'',tk)};
  const idx=a?a.chapters.indexOf(b.id)+1:0,n=a?a.chapters.length:0;
  const title=t((ev&&ev.title)||b.title),text=t((ev&&ev.text)||b.text);
- let h='<div class="bn"><span style="display:flex;align-items:center;gap:6px;min-width:0"><span style="font-size:11px;opacity:.85;flex:none">'+U('Act')+' '+(a?a.roman:'')+' &middot; '+num(idx+'/'+n)+'</span><b style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+title+'</b></span></div>';
+ let h='<div class="bn"><span style="display:flex;align-items:center;gap:6px;min-width:0"><span style="font-size:11px;opacity:.85;flex:none">'+U('Act')+' '+(a?ST.actW(a):'')+' &middot; '+num(idx+'/'+n)+'</span><b style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+title+'</b></span></div>';
  h+='<div style="padding:6px 10px;overflow:auto;max-height:calc(100% - 118px);font-size:12px">';
  h+='<div style="padding:4px 7px;background:rgba(255,244,214,.9);border-'+(isAr()?'right':'left')+':3px solid #b8912f;border-radius:4px;font-size:11px;line-height:1.3"><b>'+U('Why now:')+'</b> '+ST.cause(b,c)+'</div>';
  h+='<p class="pt" style="font-size:12px;margin:6px 0 4px">'+text+'</p>';
@@ -9979,13 +9984,13 @@ window.lang22=function(){const r=_l&&_l.apply(this,arguments);try{if(ST.cardOn&&
 
 /* ---------- the screen: one scrolling body between a fixed header and footer, stacked readings ---------- */
 ST.sum=function(){const q=ST.q();const a=ST.actOf(q.act);if(!a)return'';
- if(a.stub)return U('Act')+' '+a.roman+' '+U('is locked');
+ if(a.stub)return U('Act')+' '+ST.actW(a)+' '+U('is locked');
  const n=a.chapters.filter(function(id){return q.done[id]}).length;
- return isAr()?'الفصل '+a.roman+'، الحلقة '+num(Math.min(n+1,a.chapters.length)+' / '+a.chapters.length):'Act '+a.roman+', chapter '+Math.min(n+1,a.chapters.length)+' of '+a.chapters.length};
+ return isAr()?'الفصل '+ST.actW(a)+'، الحلقة '+num(Math.min(n+1,a.chapters.length))+' من '+num(a.chapters.length):'Act '+a.roman+', chapter '+Math.min(n+1,a.chapters.length)+' of '+a.chapters.length};
 ST.open=function(){ST.reg();const q=ST.q();const cx=ST.cx();const a=ST.actOf(q.act);if(!a)return;
  const row=function(l,r){return '<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;padding:4px 0;border-bottom:1px solid rgba(120,90,30,.25)"><div style="min-width:0;flex:1 1 auto">'+l+'</div><div style="flex:none;max-width:48%;text-align:'+(isAr()?'left':'right')+'">'+(r||'')+'</div></div>'};
  const sm='font-size:11px';
- let h='<div style="background:rgba(255,255,255,.5);border:1px solid rgba(120,90,30,.35);border-radius:8px;padding:6px 8px;margin-bottom:6px"><b style="font-size:13px">'+U('Act')+' '+a.roman+': '+ST.actT(a,'name')+'</b><div style="'+sm+';opacity:.85;margin-top:2px">'+ST.actT(a,'goal')+'</div></div>';
+ let h='<div style="background:rgba(255,255,255,.5);border:1px solid rgba(120,90,30,.35);border-radius:8px;padding:6px 8px;margin-bottom:6px"><b style="font-size:13px">'+U('Act')+' '+ST.actW(a)+': '+ST.actT(a,'name')+'</b><div style="'+sm+';opacity:.85;margin-top:2px">'+ST.actT(a,'goal')+'</div></div>';
  const rv=cx.rival?(isAr()?ST.cnAr(cx.rival.iso):P3.name(cx.rival.iso)):'';
  h+='<div style="'+sm+';background:rgba(255,255,255,.4);border-radius:6px;padding:5px 7px;margin-bottom:4px"><b>'+U('What the story reads right now')+'</b><div style="margin-top:2px;line-height:1.5">'
   +(isAr()?'الرضا الشعبي '+num(Math.round(cx.appr)+'%')+' &middot; الخزينة تكفي '+num(Math.round(cx.days))+' يومًا &middot; <span style="white-space:nowrap">جيش '+rv+' يعادل '+num(Math.round(cx.ra*100)+'%')+' من جيشك</span>'+(cx.weak?' &middot; <span style="white-space:nowrap">العلاقات مع '+ST.cnAr(cx.weak.iso)+' '+num(Math.round(cx.rel(cx.weak.iso)))+'</span>':'')
@@ -10005,7 +10010,7 @@ ST.open=function(){ST.reg();const q=ST.q();const cx=ST.cx();const a=ST.actOf(q.a
  h+='<div style="margin-top:7px"><b style="font-size:12px">'+U('Acts')+'</b></div>';
  ST.acts.forEach(function(x){const cur=x.n===q.act;const done=x.chapters&&x.chapters.length&&x.chapters.every(function(id){return q.done[id]});
   const state=cur?'<b style="color:#8a5a00">'+U('now')+'</b>':(done?'<span style="color:#2e6a2a">'+U('done')+'</span>':(x.stub?'<span style="opacity:.55">'+U('locked')+'</span>':'<span style="opacity:.55">'+U('after Act')+' '+(x.n-1)+'</span>'));
-  h+=row('<span>'+U('Act')+' '+x.roman+': '+ST.actT(x,'name')+'</span>',state)});
+  h+=row('<span>'+U('Act')+' '+ST.actW(x)+': '+ST.actT(x,'name')+'</span>',state)});
  if(ST.ended&&ST.ended())h+='<div style="margin-top:8px"><div class="btn gold" onclick="closeModal();P3S.ending()">'+(isAr()?'اقرأ النهاية':'Read the ending')+'</div></div>';
  const dlg='<div class="dlg mdl" style="width:min(600px,calc(100% - 12px));height:calc(100% - 10px)"><div class="bn"><span>'+U('Story campaign')+'</span></div><div style="flex:1;min-height:0;overflow:auto;padding:6px 10px;font-size:12px">'+h+'</div><div class="mfoot" style="flex:none"><div class="btn green" onclick="closeModal();openChron9()">'+U('Chronicle')+'</div><div class="btn green" onclick="closeModal()">'+U('Close')+'</div></div><div class="xb" onclick="closeModal()">'+ic('x',16)+'</div></div>';
  fmodal(dlg)};
@@ -10199,7 +10204,7 @@ if(/^#p3t70/.test(location.hash)){setTimeout(function(){const out={err:[]};
   S.fl10.crackdown=0;
   /* 7. the screen */
   ST.open();const sc=document.querySelector('.dlg')?document.querySelector('.dlg').innerText:'';
-  out.sc=sc.slice(0,160);out.screen=/Story campaign|حملة/.test(sc)&&/Act I|الفصل|الفصول|المرحلة|الفصل الأول/.test(sc)&&/Act II|\bII\b/.test(sc);
+  out.sc=sc.slice(0,160);out.screen=/Story campaign|حملة/.test(sc)&&/Act I|الفصل|الفصول|المرحلة|الفصل الأول/.test(sc)&&/Act II|\bII\b|الثاني/.test(sc);
   if(!out.screen)out.err.push('story screen did not render');closeModal();
  }catch(e){out.err.push('x '+e.message+' @'+(e.stack||'').split('\n')[1])}
  P3.report('P3T70',out)},4200)}
@@ -10671,16 +10676,20 @@ pickEvent10=function(){const it=_pe.apply(this,arguments);try{const d=it&&LB.byI
   it.tk.whyE=withLang('en',function(){return d.c(x)});it.tk.whyA=withLang('ar',function(){return d.ca(x)});if(x.rs)it.tk.res=x.rs;LB.bind(d,it.tk)}}catch(e){console.log('lb pick',e)}return it};
 const _ib=inbox10;
 inbox10=function(m){try{if(m&&m.ev&&LB.byId(m.ev)&&S.scene9&&S.scene9.id===m.ev)m.lbk={id:m.ev,tk:Object.assign({},S.scene9.tk)}}catch(e){}return _ib.apply(this,arguments)};
+/* A coin amount in a decision is a share of the treasury (amt10). The option chip shows it before the choice, but the charge, any coin effect and the result line were computed after the cost came off, so the result line could read a different figure (-2.8k against a -2.9k chip). Inside a pick, and when the result line is rebuilt later, amt10 now reads the treasury as it was when the option was chosen. */
+let SNAP=null;const _a10=amt10;
+amt10=function(f){if(SNAP===null)return _a10(f);const c=S.coins;S.coins=SNAP;try{return _a10(f)}finally{S.coins=c}};
+function withSnap(c0,fn){const o=SNAP;SNAP=(typeof c0==='number')?c0:null;try{return fn()}finally{SNAP=o}}
 const _p9=pick9;
-pick9=function(i){const it=S.scene9;const d=it&&LB.byId(it.id);const r=_p9.apply(this,arguments);
- try{if(d&&!S.scene9){const ib=(S.inbox10||[]).find(function(m){return m.lbk&&m.lbk.id===d.id&&!m.lbd});if(ib){ib.lbd={i:i};LB.sync()}}}catch(e){console.log('lb pick9',e)}return r};
+pick9=function(i){const it=S.scene9;const d=it&&LB.byId(it.id);const c0=S.coins;const o=SNAP;SNAP=c0;let r;try{r=_p9.apply(this,arguments)}finally{SNAP=o}
+ try{if(d&&!S.scene9){const ib=(S.inbox10||[]).find(function(m){return m.lbk&&m.lbk.id===d.id&&!m.lbd});if(ib){ib.lbd={i:i,c0:c0};LB.sync()}}}catch(e){console.log('lb pick9',e)}return r};
 /* inbox titles and decided answers follow the language */
 LB.sync=function(){const A=isAr();let ev;
  (S.inbox10||[]).forEach(function(m){if(!m.lbk)return;const d=LB.byId(m.lbk.id);if(!d)return;
   try{ev=EVENTS.find(function(e){return e.id===d.id})}catch(e){ev=null}if(!ev)return;
   m.title=tok10(A&&d.ar&&d.ar.t?d.ar.t:d.t,m.lbk.tk);
   if(m.lbd&&ev.opts[m.lbd.i]){const o=ev.opts[m.lbd.i];
-   m.body='<p class="pt">'+(A?'اخترت: ':'You chose: ')+'<b>'+tok10(A&&d.ar&&d.ar.o&&d.ar.o[m.lbd.i]?d.ar.o[m.lbd.i][0]:o.t,m.lbk.tk)+'</b>.</p><p class="pt" style="font-size:12px">'+pv10(d.opts[m.lbd.i],m.lbk.tk)+'</p>'}})};
+   m.body='<p class="pt">'+(A?'اخترت: ':'You chose: ')+'<b>'+tok10(A&&d.ar&&d.ar.o&&d.ar.o[m.lbd.i]?d.ar.o[m.lbd.i][0]:o.t,m.lbk.tk)+'</b>.</p><p class="pt" style="font-size:12px">'+withSnap(m.lbd.c0,function(){return pv10(d.opts[m.lbd.i],m.lbk.tk)})+'</p>'}})};
 const _ms=ST.mailSync;
 ST.mailSync=function(){try{_ms&&_ms.apply(this,arguments)}catch(e){}try{LB.sync()}catch(e){console.log('lb sync',e)}};
 const _l=window.lang22;
