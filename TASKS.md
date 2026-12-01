@@ -252,3 +252,4 @@ QA 2026-12-01: one-year sim412 variant passes. Full five-year sim412 remains unv
 - FIX53q: autosave toast skipped while any panel/dialog (.dlg/.mdl/F1/FL) is open. Proof tests/auto54.py (panel 0 toasts, no panel 1)
 - FIX53r: Arabic sweep: ~270 literals (event mail, options, locked hints, toasts, flavour lines) + dynamic rules (strike body, trade blocked, raid risk); picker footer #atf50 RTL base. Proof tests/sweep54.py crawl54.py strike54.py foot54.py
 - FIX53s: Arabic closers: Settings haptics label, audit war line, 8 advisor names transliterated. Proof tests/last54.py, shots adv54 set54
+- FIX53t: Arabic gap fix (Peace deal + ~28 button labels, found by btn55.py/sweep55b.py), settings haptics row inside scroller, attack button oil state readable. Proof pd55.py oil55.py set55.py

@@ -377,7 +377,7 @@ if(typeof openWar18==='function'){const _o=openWar18;openWar18=function(){_o.app
 (function(){const s=document.createElement('style');s.textContent='.mdl .sel{height:auto!important;min-height:30px;padding-top:3px!important;padding-bottom:3px!important;line-height:1.15!important;overflow:visible!important}';document.head.appendChild(s)})();
 /* embassy/treaty completion mail + Arabic "5 d." bidi (lane1) */
 (function(){try{
-const st=document.createElement('style');st.textContent='.btn .sub,.btn.two .sub{direction:ltr;unicode-bidi:isolate}';document.head.appendChild(st);
+const st=document.createElement('style');st.textContent='.btn .sub,.btn.two .sub{direction:ltr;unicode-bidi:isolate}#atgo{min-width:132px;height:auto;min-height:44px}#atgo .sub{font-size:12px;white-space:nowrap}#atgo[style*="opacity"]{opacity:.8!important}#atgo[style*="opacity"] .sub{color:#7a1a10;font-weight:700}';document.head.appendChild(st);
 const _f=finish;finish=function(it){const a=it&&it.t==='act'&&!it.off&&['embassy','pact','alliance','trade','research'].includes(it.k);let had=0,rf=0;
  if(a){const A=ACTS.find(x=>x.k===it.k);had=A&&A.flag?!!fl(it.iso)[A.flag]:0;rf=S.refus||0}
  const r=_f.apply(this,arguments);

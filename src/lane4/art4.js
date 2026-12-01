@@ -97,11 +97,13 @@ safe(function(){
   try{
    var m=document.querySelector('.mdl');if(!m||m.querySelector('.l4hap'))return;
    var hdr=[].slice.call(m.querySelectorAll('b')).filter(function(e){return /^Sound$/.test(e.textContent.trim())})[0];
-   var anchor=hdr?hdr.parentNode:m.querySelector('.ibody')||m;
+   var anchor=m.querySelector('#setsc')||(hdr?hdr.parentNode:m.querySelector('.ibody')||m);
    var on=G.PREF22.hap==='on';
    var w=document.createElement('div');w.className='l4hap';w.style.cssText='display:flex;flex-direction:column;gap:8px;margin-top:10px';
    w.innerHTML='<b>Haptics (vibration)</b><div style="display:flex;gap:8px"><div class="btn '+(on?'green':'teal')+'" onclick="pref22(\'hap\',\'on\');L4.vib(40);openSet22()">On</div><div class="btn '+(on?'teal':'green')+'" onclick="pref22(\'hap\',\'off\');openSet22()">Off</div></div>'+(navigator.vibrate?'':'<p class="pt">This device does not support vibration.</p>');
    anchor.appendChild(w);
+   var sc=m.querySelector('#setsc'),ft=m.querySelector('.mfoot');
+   if(sc&&ft){sc.style.maxHeight='none';var k=sc.offsetHeight?sc.getBoundingClientRect().height/sc.offsetHeight:1,room=(ft.getBoundingClientRect().top-sc.getBoundingClientRect().top-8)/k;sc.style.maxHeight=Math.max(120,Math.floor(room))+'px'}
   }catch(e){}
  };
 })();
