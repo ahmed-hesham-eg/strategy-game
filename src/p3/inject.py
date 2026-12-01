@@ -20,7 +20,15 @@ if "const UF=(function(){" not in h:
 h=h.replace("f=FIRST[((h>>>3)%FIRST.length)]","f=UF(iso)",1)
 js=''.join(open(f,encoding='utf-8').read()+'\n' for f in sorted(glob.glob(os.path.join(here,'p3_*.js'))))
 assert '</script>' not in js
-i=h.rindex('</body>')
-h=h[:i]+'<script id="p3">\n'+js+'</script>\n'+h[i:]
+blk='<script id="p3">\n'+js+'</script>\n'
+# deterministic position: directly after the lane4 block (<!--L4-END-->) so window.AR4 exists when p3 loads; else before </body>
+j=h.find('<!--L4-END-->')
+if j>=0:
+    j+=len('<!--L4-END-->')
+    if h[j:j+1]=='\n':j+=1
+    h=h[:j]+blk+h[j:]
+else:
+    i=h.rindex('</body>')
+    h=h[:i]+blk+h[i:]
 open(path,'w',encoding='utf-8').write(h)
 print('p3 injected',len(js),'bytes into',path)
