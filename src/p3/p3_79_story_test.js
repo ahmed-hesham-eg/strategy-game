@@ -52,6 +52,7 @@ if(/^#p3t70/.test(location.hash)){setTimeout(function(){const out={err:[]};
   out.act2=done2+'/'+a2.chapters.length;if(done2!==a2.chapters.length)out.err.push('act II not finished: '+out.act2);
   if(!(S.inbox10||[]).some(function(m){return /^Act 2/.test(m.title)}))out.err.push('no act II message in the inbox');
   /* 4. a follow-up from a chain is reachable */
+  {const q4=S.p3.story;q4.act=1;q4.nextDay=99999;q4.pending=null;S.scene9=null}
   S.scene9={id:'a1_books',tk:ST.tk(ST.byId('a1_books'),ST.cx()),d0:S.day};openScene9();
   S.chain10=[];pick9(1);const q0=(S.chain10||[])[0];
   out.chainQ=q0&&q0.id;if(!q0||q0.id!=='a1_books_due')out.err.push('loan follow-up not queued');
@@ -123,6 +124,16 @@ if(/^#p3t73/.test(location.hash)){setTimeout(function(){const out={err:[]};
    if(!AR.test(e.text)||LAT.test(strip(e.text)))bad.push('text '+b.id);
    (e.opts||[]).forEach(function(o,i){if(!AR.test(o.t)||LAT.test(strip(o.t)))bad.push('opt '+b.id+'#'+i+': '+o.t);if(o.log&&(!AR.test(o.log)||LAT.test(strip(o.log))))bad.push('log '+b.id+'#'+i)});
    Object.keys(b.adv||{}).forEach(function(k){const v=e.adv&&e.adv[k];if(v&&(!AR.test(v)||LAT.test(strip(v))))bad.push('adv '+b.id+'.'+k)})});
+  /* every string a vars() can return has an authored Arabic line, under all flags and under none */
+  const miss=[];const FL=['tone_law','tone_bread','tone_iron','audit','debt','cut_payroll','bad_debt','boast','honest','crackdown','ban','cover_up','dirty','held','rebuild','silent','guarantee','second_bailout','purge_army','young_officers','path_industry','path_army','path_trade','foreign_plant','treaty','fair_vote','postponed','managed_vote','heir_party','heir_open','heir_none','plan_ok','plan_honest','plan_blame','archive_open','archive_sealed','end_handover','end_reform','end_stay','base_deal','last_bailout','gen_loyal','gen_civil'];
+  const base=JSON.stringify(S.fl10||{});
+  [0,1,2].forEach(function(mode){S.fl10={};if(mode===1)FL.forEach(function(f){S.fl10[f]=1});
+   if(mode===2)FL.forEach(function(f,i){if(i%2)S.fl10[f]=1});
+   [{appr:30,pw:-5,loy:30,days:10},{appr:70,pw:5,loy:80,days:200}].forEach(function(ov){
+    ST.beats.forEach(function(b){if(!b.vars)return;let v={};try{const c=Object.assign({},ST.cx(),ov);v=b.vars(c)||{}}catch(e){return}
+     for(const k in v){const key=String(v[k]).toLowerCase();if(!(AR4.n&&AR4.n[key]))miss.push(b.id+': '+String(v[k]).slice(0,40))}})})});
+  S.fl10=JSON.parse(base);
+  out.varsMissing=miss.filter(function(x,i){return miss.indexOf(x)===i}).slice(0,10);if(miss.length)out.err.push('vars without Arabic: '+miss.length);
   out.beats=ST.beats.length;out.bad=bad.slice(0,12);out.nbad=bad.length;if(bad.length)out.err.push('english left in '+bad.length+' fields');
   /* 2. the open card is Arabic with a live cause and swaps back on toggle */
   let n=0;while(S.day<30&&!S.over&&n++<90){tickDay();if(S.scene9&&ST.byId(S.scene9.id))break}
@@ -162,4 +173,20 @@ if(/^#p3t74/.test(location.hash)){setTimeout(function(){const out={err:[]};
   }
  }catch(e){out.err.push('x '+e.message)}
  P3.report('P3T74',out)},4200)}
+
+if(/^#p3t75/.test(location.hash)){setTimeout(function(){const out={err:[]};
+ window.addEventListener('error',function(e){out.err.push(String(e.message))});
+ try{
+  P3.testGame('EGY');P3.st().tut={i:0,done:1};closeModal();S.hoff=1;S.speed=0;ST.reg();
+  const seen={},acts=[];let guard=0,k=0;
+  while(S.day<460&&!S.over&&guard++<900){tickDay();
+   if(S.scene9&&ST.byId(S.scene9.id)){const id=S.scene9.id;const b=ST.byId(id);seen[id]=(seen[id]||0)+1;openScene9();pick9((k++)%(b.opts.length))}
+   const a=S.p3.story.act;if(acts[acts.length-1]!==a)acts.push(a)}
+  out.acts=acts.join('>');out.day=S.day;out.over=S.over||'';out.played=Object.keys(seen).length;
+  [3,4].forEach(function(n){const a=ST.actOf(n);const d=a.chapters.filter(function(id){return S.p3.story.done[id]}).length;out['act'+n]=d+'/'+a.chapters.length;if(d!==a.chapters.length)out.err.push('act '+n+' not finished '+d+'/'+a.chapters.length)});
+  const fu=ST.beats.filter(function(b){return b.chainOnly&&seen[b.id]}).map(function(b){return b.id});out.followups=fu.length;
+  out.fl=Object.keys(S.fl10||{}).filter(function(f){return /^(end_|heir_)/.test(f)}).join(',');
+  if(!/end_/.test(out.fl))out.err.push('no ending flag set');
+ }catch(e){out.err.push('x '+e.message)}
+ P3.report('P3T75',out)},4200)}
 })();

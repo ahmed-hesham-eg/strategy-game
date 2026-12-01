@@ -146,7 +146,7 @@ function pre(){if(!MY||S.over||!S.day||S.pick||!CD[MY])return;ST.reg();const q=Q
   if(d&&S.day-(S.scene9.d0==null?S.day:S.scene9.d0)>=2){q.held=S.scene9;S.scene9=null;P3.st().story=q}
   else return}
  const a=ST.actOf(q.act);if(!a||a.stub)return;
- if(a.chapters.every(function(id){return q.done[id]})){advance();return}
+ if(a.chapters.every(function(id){return q.done[id]})){if(ST.actOf(q.act+1))advance();return}
  const b=ST.due();if(!b)return;
  if(S.day<q.nextDay)return;
  show(b)}

@@ -17,8 +17,8 @@ ST.b({id:'a2_pressure',cat:'military',from:'Defence ministry',gap:7,hard:72,laps
  cause:function(c){return c.rival?(c.rival.name+' fields about '+c.ra.toFixed(1)+' times your army. Relations stand at '+Math.round(c.rel(c.rival.iso))+'.'):'A larger neighbour is moving units near your border.'},
  need:function(c){return !!(c.rival&&(c.ra>1||c.rel(c.rival.iso)<50))},
  adv:{war:'Reinforce the line or they will read silence as permission.',for:'A phone call costs nothing and buys a week.',fin:'Every brigade on the border is money not spent on the payroll.'},
- opts:[{t:'Reinforce the border',cost:{coins:.05},fx:{army:+0.03,rel:{rival:-5},loy:+3},log:'You reinforced the border against {rival}.'},
-       {t:'Call their chief of staff',fx:{rel:{rival:+7},appr:-2},log:'You phoned the chief of staff of {rival}.'},
+ opts:[{t:'Reinforce the border',next:{id:'a2_pressure_after',days:16},cost:{coins:.05},fx:{army:+0.03,rel:{rival:-5},loy:+3},log:'You reinforced the border against {rival}.'},
+       {t:'Call their chief of staff',next:{id:'a2_pressure_after',days:20},fx:{rel:{rival:+7},appr:-2},log:'You phoned the chief of staff of {rival}.'},
        {t:'Ask {patron} for a guarantee',cost:{coins:.02},fx:{rel:{patron:+5,rival:-3},flag:'guarantee'},log:'You asked {patron} for a security guarantee.'}]});
 
 ST.b({id:'a2_price',cat:'economy',from:'Treasury',gap:7,hard:80,lapse:12,
@@ -41,12 +41,12 @@ ST.b({id:'a2_square',cat:'politics',from:'Interior ministry',gap:7,hard:88,lapse
  optsFor:function(c){const base=[
    {t:'Invite their leaders into the government',cost:{coins:.04},fx:{opp:-4,appr:+2},log:'You invited the opposition leaders into the government.'},
    {t:'Debate them on television',fx:{appr:+3,opp:-2},log:'You debated the opposition on television.'},
-   {t:'Ban the rally',fx:{appr:-5,opp:+5,flag:'ban'},log:'You banned the opposition rally.'}];
+   {t:'Ban the rally',next:{id:'a2_square_after',days:10},fx:{appr:-5,opp:+5,flag:'ban'},log:'You banned the opposition rally.'}];
   if(F('crackdown'))base[1]={t:'Lift the ban and talk',fx:{appr:+4,opp:-3,clearflag:'crackdown'},log:'You lifted the ban from the spring and opened talks.'};
   return base},
  opts:[{t:'Invite their leaders into the government',cost:{coins:.04},fx:{opp:-4,appr:+2},log:'You invited the opposition leaders into the government.'},
        {t:'Debate them on television',fx:{appr:+3,opp:-2},log:'You debated the opposition on television.'},
-       {t:'Ban the rally',fx:{appr:-5,opp:+5,flag:'ban'},log:'You banned the opposition rally.'}]});
+       {t:'Ban the rally',next:{id:'a2_square_after',days:10},fx:{appr:-5,opp:+5,flag:'ban'},log:'You banned the opposition rally.'}]});
 
 ST.b({id:'a2_favour',cat:'diplomacy',from:'Foreign ministry',gap:7,hard:96,lapse:12,
  title:'{patron} asks for a favour',
@@ -54,7 +54,7 @@ ST.b({id:'a2_favour',cat:'diplomacy',from:'Foreign ministry',gap:7,hard:96,lapse
  cause:function(c){return c.patron?(c.patron.name+' is your closest partner at '+Math.round(c.rel(c.patron.iso))+' relations.'+(F('debt')||F('bad_debt')?' You still owe them money.':'')):'Your closest partner is asking for something.'},
  need:function(c){return !!(c.patron&&c.rel(c.patron.iso)>44)},
  adv:{for:'A favour today is a claim on you tomorrow.',fin:'Their contracts are worth more than the vote.',ppl:'Nobody votes on this and everybody reads about it.'},
- opts:[{t:'Vote with {patron}',fx:{rel:{patron:+8},appr:-2},log:'You voted with {patron} at the council.'},
+ opts:[{t:'Vote with {patron}',next:{id:'a2_favour_due',days:18},fx:{rel:{patron:+8},appr:-2},log:'You voted with {patron} at the council.'},
        {t:'Stay neutral and say so',fx:{rel:{patron:-5},appr:+1},log:'You stayed neutral at the council and said so.'},
        {t:'Trade the vote for a contract',cost:{coins:.02},fx:{coins:+0.08,rel:{patron:-2}},log:'You traded your vote to {patron} for a contract.'}]});
 
@@ -66,8 +66,8 @@ ST.b({id:'a2_scandal',cat:'media',from:'Your office',gap:7,hard:104,lapse:12,
  vars:function(c){return{scandal:F('cut_payroll')?'The minister cut the payroll in your name and kept the difference in a second account.':'The minister signed contracts with a company owned by his brother in law.'}},
  adv:{spy:'The leak came from inside the building.',ppl:'They expect one of two things: a resignation or a cover up.',fin:'The contracts will be renegotiated either way.'},
  opts:[{t:'Sack the minister on the same day',fx:{appr:+4,opp:-2,min:{eco:+1}},log:'You sacked the minister the day the files appeared.'},
-       {t:'Stand by him and investigate slowly',fx:{appr:-4,opp:+3,flag:'cover_up'},log:'You stood by the minister and opened a slow investigation.'},
-       {t:'Publish everything and prosecute',cost:{coins:.03},fx:{appr:+2,min:{sec:+1}},log:'You published the files and sent the case to court.'}]});
+       {t:'Stand by him and investigate slowly',next:{id:'a2_scandal_after',days:14},fx:{appr:-4,opp:+3,flag:'cover_up'},log:'You stood by the minister and opened a slow investigation.'},
+       {t:'Publish everything and prosecute',next:{id:'a2_scandal_after',days:16},cost:{coins:.03},fx:{appr:+2,min:{sec:+1}},log:'You published the files and sent the case to court.'}]});
 
 ST.b({id:'a2_storm',cat:'crisis',from:'Your office',gap:8,hard:112,lapse:12,
  title:'The second crisis: {crisis}',
@@ -129,13 +129,4 @@ ST.b({id:'a2_scandal_after',cat:'media',chainOnly:1,from:'Your office',
  opts:[{t:'Prosecute everyone named',fx:{appr:+3,opp:-2,min:{sec:+1}},log:'You prosecuted everyone the commission named.'},
        {t:'Prosecute the officials and spare the company',fx:{coins:+0.05,appr:-3,flag:'dirty'},log:'You prosecuted the officials and spared the company.'}]});
 
-/* act III and IV exist as structure only: the next unit writes their chapters */
-ST.a({n:3,roman:'III',name:'The long game',stub:1,
- open:'The pressure of the second act is behind you. What you built in two years either compounds or rots.',
- goal:'Turn survival into a plan: the economy, the region and the succession.',
- chapters:[]});
-ST.a({n:4,roman:'IV',name:'What you leave',stub:1,
- open:'The last act is the country after you, and the file the historians will read.',
- goal:'Settle the country and decide what outlasts this government.',
- chapters:[]});
 })();

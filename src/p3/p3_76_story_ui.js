@@ -51,7 +51,16 @@ function pvAr(o,tk){const P=[],G='#17701f',R0='#a81818',A='#7a4e00';
  if(f.pop)g('السكان '+sg(Math.round(f.pop*100))+'%',f.pop>0?G:R0);
  if(o.go)g('يفتح شاشة التجارة',A);
  return P.join(' &middot; ')||'<span style="opacity:.7">لا تأثير مباشر</span>'}
-pv10=function(o,tk){if(isAr()){try{return pvAr(o||{},tk||{})}catch(e){}}let s=_pv.apply(this,arguments);if(!isAr())return s;
+pv10=function(o,tk){if(isAr()){try{return pvAr(o||{},tk||{})}catch(e){}}let s=_pv.apply(this,arguments);if(!isAr()){
+  try{const f=(o&&o.fx)||{};const e=[];const sp=function(t,ok){return '<span style="color:'+(ok?'#17701f':'#a81818')+';display:inline-block;unicode-bidi:isolate">'+t+'</span>'};const sg=function(v){return (v>0?'+':'\u2212')+Math.abs(v)};
+   if(f.loy)e.push(sp('Army loyalty '+sg(f.loy),f.loy>0));
+   if(f.exh)e.push(sp('War exhaustion '+sg(f.exh),f.exh<0));
+   if(f.opp)e.push(sp('Opposition '+sg(f.opp)+' points',f.opp<0));
+   if(f.pop)e.push(sp('Population '+sg(Math.round(f.pop*100))+'%',f.pop>0));
+   if(e.length){const keep=s.replace(/ &middot; (Army loyalty|War exhaustion|Opposition|Population)[^&]*/g,'').replace(/^(Army loyalty|War exhaustion|Opposition|Population)[^&]*$/,'');
+    s=(keep&&!/No direct effect/.test(keep)?keep+' &middot; ':'')+e.join(' &middot; ')}
+  }catch(err){}
+  return s}
  try{const f=(o&&o.fx)||{};const e=[];const sg=function(v){return num((v>0?'+':'\u2212')+Math.abs(v))};
   if(f.loy)e.push('ولاء الجيش '+sg(f.loy));
   if(f.exh)e.push('إنهاك الحرب '+sg(f.exh));
