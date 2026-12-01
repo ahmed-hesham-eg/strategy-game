@@ -5781,7 +5781,7 @@ window.NX51=function(t){const u=t.replace(/[\u2066-\u2069]/g,'').trim();const nu
 }catch(e){console.log('nx51',e)}})();
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261201015808';
+window.BUILD50='20261201020143';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6105,6 +6105,8 @@ window.addEventListener('load',function(){
 
 
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
+
 
 
 
@@ -6811,7 +6813,7 @@ var RULES=[
 [/^Power shortage: grid at (\d+)%, factories run at that rate\.?$/,function(m){return 'نقص الكهرباء: الشبكة تعمل بنسبة '+m[1]+'%، وتعمل المصانع بهذه النسبة.'}],
 
 [/^Friendly$/,function(){return 'ودود'}],
-[/^Sent: (.+)\.$/,function(m){var U={inf:'مشاة',can:'مدافع',apc:'ناقلات جنود',tank:'دبابات',heli:'مروحيات',bomb:'قاذفات',sub:'غواصات',ship:'سفن',carr:'حاملات طائرات'};return 'المرسل: '+m[1].replace(/\b(inf|can|apc|tank|heli|bomb|sub|ship|carr)\b/g,function(k){return U[k]})+'.'}],
+[/^Sent: (.+)\.$/,function(m){var U={inf:'مشاة',can:'مدافع',apc:'ناقلات جنود',tank:'دبابات',heli:'مروحيات',bomb:'قاذفات',sub:'غواصات',ship:'سفن',carr:'حاملات طائرات'};return 'القوة المرسلة: '+m[1].replace(/\b(inf|can|apc|tank|heli|bomb|sub|ship|carr)\b/g,function(k){return U[k]})+'.'}],
 [/^(.+) refused\. They are winning and not tired of war yet\. Try after (\d+) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) or when the front moves\.$/,function(m){var M={Jan:'يناير',Feb:'فبراير',Mar:'مارس',Apr:'أبريل',May:'مايو',Jun:'يونيو',Jul:'يوليو',Aug:'أغسطس',Sep:'سبتمبر',Oct:'أكتوبر',Nov:'نوفمبر',Dec:'ديسمبر'};return nameAr(m[1])+' رفضت. إنها تتقدم ولم ترهقها الحرب بعد. حاول بعد '+m[2]+' '+M[m[3]]+' أو عندما تتحرك الجبهة.'}],
 [/^\.?\s*Open their country to answer\.$/,function(){return '. افتح صفحة الدولة للرد.'}],
 [/^Attitude:\s*$/,function(){return 'الموقف: '}],
@@ -7159,7 +7161,7 @@ var RULES=[
 [/^Battle\ lost\ at\ ((?:(?!\. [A-Z]).)+?)$/,function(m){return "خسارة في معركة "+mx(m[1])}],
 [/^Your\ troops\ won\.$/,function(m){return "انتصرت قواتك."}],
 [/^Your\ attack\ was\ repelled\.$/,function(m){return "تم صد هجومك."}],
-[/^Sent:\ ((?:(?!\. [A-Z]).)+?)\.$/,function(m){return "المرسل: "+mx(m[1])+"."}],
+[/^Sent:\ ((?:(?!\. [A-Z]).)+?)\.$/,function(m){return "القوة المرسلة: "+mx(m[1])+"."}],
 [/^Front\ ((?:(?!\. [A-Z]).)+?)%\.$/,function(m){return "الجبهة "+mx(m[1])+"%."}],
 [/^Surviving\ troops\ return\ to\ your\ army\.$/,function(m){return "القوات الناجية تعود إلى جيشك."}],
 [/^Aid\ received\ from\ ((?:(?!\. [A-Z]).)+?)$/,function(m){return "مساعدات واردة من "+mx(m[1])}],
@@ -7499,7 +7501,7 @@ var SEG=[
  [/^We have heard good things about you\. Let us get to know each other\.$/,function(){return 'سمعنا عنكم كلاماً طيباً. دعونا نتعارف.'}],
  [/^Friendly states:$/,function(){return 'دول صديقة:'}],
  [/^We remember the war\. Do not expect warm words from us yet\.$/,function(){return 'نتذكر الحرب. لا تتوقعوا منا كلمات دافئة بعد.'}],
- [/^We have not dealt with you before\. Let us see what kind of partner you will be\.$/,function(){return 'لم نتعامل معكم من قبل. لنرَ أي نوع من الشركاء ستكونون.'}],
+ [/^We have not dealt with you before\. Let us see what kind of partner you will be\.$/,function(){return 'لم نتعامل معكم من قبل. لنر أي نوع من الشركاء ستكونون.'}],
  [/^Research: (.+)$/,function(m){return 'بحث: '+(tu(m[1])||m[1])}],
  [/^Aid received from (.+)$/,function(m){return 'وصلت مساعدة من '+m[1]}],
  [/^Other income and modifiers$/,function(){return 'دخل آخر وتعديلات'}],
