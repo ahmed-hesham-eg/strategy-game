@@ -74,7 +74,7 @@ if(/^#p3t87/.test(location.hash)){setTimeout(async function(){const out={err:[]}
   let n=0,bad=[],mails=0,seenExp=0;
   for(const B of ['en','ar']){setL(B);
    for(const A of ['en','ar']){for(const id of ids){const s=store[A][id];if(!s)continue;n++;
-    for(const set of [s.exp].concat(s.outs)){S.inbox10=JSON.parse(JSON.stringify(set.m));S.chron=JSON.parse(JSON.stringify(set.c));
+    for(const set of [s.exp].concat(s.outs)){S.inbox10=JSON.parse(JSON.stringify(set.m)).filter(function(m){return m.eid});/* system mails the tick adds (power, treasury) are not decisions */S.chron=JSON.parse(JSON.stringify(set.c));
      if(set===s.exp)seenExp+=S.inbox10.some(function(m){return m.kind==='exp'})?1:0;
      const txt=[];
      for(let i=0;i<S.inbox10.length;i++){mails++;S.msel11=i;openMail(i);const d=[].slice.call(document.querySelectorAll('.dlg')).pop();try{AR4apply()}catch(e){};txt.push(tx(d));closeModal()}
