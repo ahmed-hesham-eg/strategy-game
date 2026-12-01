@@ -74,6 +74,8 @@ var _cnre=null;function cnames(s){try{if(!_cnre){var N=names(),ks=Object.keys(N)
 function ru(x){x=String(x).trim();if(x==='coins')return 'عملة';var R={concrete:'الخرسانة',wood:'الخشب',iron:'الحديد',oil:'النفط',coal:'الفحم',steel:'الصلب',rubber:'المطاط',water:'المياه',salt:'الملح',food:'الغذاء',gold:'الذهب',copper:'النحاس',stone:'الحجر',sand:'الرمل',uranium:'اليورانيوم',gas:'الغاز',silver:'الفضة',sulfur:'الكبريت',wheat:'القمح',cotton:'القطن',lumber:'الأخشاب',bricks:'الطوب',cement:'الإسمنت',glass:'الزجاج',fuel:'الوقود',electronics:'الإلكترونيات','rare earths':'المعادن النادرة'};if(R[x.toLowerCase()])return R[x.toLowerCase()];var q=tu(x.charAt(0).toUpperCase()+x.slice(1));return q?q.trim():x}
 function mx(x){x=String(x).replace(/[\u2066-\u2069]/g,'');if(/^[\d.,%\-+ kKM]+$/.test(x))return x;var q=nm(x);if(q===x&&/[A-Za-z]/.test(x)){var t2=tu(x);if(t2)return t2.trim()}return q}
 function pr2(x){var p=x.split(' and '),best=null;for(var i=1;i<p.length;i++){var A=p.slice(0,i).join(' and '),B=p.slice(i).join(' and ');var a=nm(A),b2=nm(B);if(a&&b2&&!/[A-Za-z]{3,}/.test(a+b2))return a+' و'+b2;best=best||(a||A)+' و'+(b2||B)}return best||x}
+var ARDIG='٠١٢٣٤٥٦٧٨٩';
+function arCnt4(v,one,two,few,many){var t=String(v).replace(/[٠-٩]/g,function(c){return String(ARDIG.indexOf(c))}),n=parseInt(t,10);if(isNaN(n))return null;if(n===1)return one;if(n===2)return two;if(n>=3&&n<=10)return t+' '+few;return t+' '+many}
 var RULES=[
  /* FIX53au: one percent convention - digits then % - for bare percent value nodes */
  [/^%\s*(\d[\d.,]*)\s*%?$/,function(m){return sg(m[1]+'%')}],
@@ -911,7 +913,7 @@ var RULES=[
  [/^\(([\d.,kM]+) per unit\)$/,function(m){return '('+m[1]+' للوحدة)'}],
  [/^Standing buy and sell need an embassy in (.+?)\.{1,2} Open one from its country card\.$/,function(m){var n=nameAr(m[1])!==m[1]?nameAr(m[1]):nameAr(m[1]+'.');return 'الشراء والبيع الدائمان يحتاجان سفارة في '+n+'. افتح واحدة من بطاقة الدولة.'}],
  [/^([A-Z][A-Za-z ]+)\.$/,function(m){var a=nm(m[1]);return a&&a!==m[1]?a+'.':null}],
- [/^Open Build, Food: build ([\d٠-٩]+) Farms\.$/,function(m){return 'افتح البناء، الغذاء: ابنِ '+m[1]+' مزارع.'}],
+ [/^Open Build, Food: build ([\d٠-٩]+) Farms\.$/,function(m){return 'افتح البناء، الغذاء: ابنِ '+(arCnt4(m[1],'مزرعة واحدة','مزرعتين','مزارع','مزرعة')||m[1]+' مزارع')+'.'}],
  [/^You were away for\s*$/,function(){return 'غبت لمدة '}],
  [/^(\d+) (minute|minutes|hour|hours|day|days)$/,function(m){var u={minute:'دقيقة',minutes:'دقيقة',hour:'ساعة',hours:'ساعة',day:'يوم',days:'يوماً'}[m[2]];return (m[2]==='day'||m[2]==='days')?ard(m[1]):m[1]+' '+u}],
  [/^\. Your country waited for you, on day (\d+)\.$/,function(m){return '. بلدك كان بانتظارك، في اليوم '+m[1]+'.'}],
@@ -924,7 +926,7 @@ var RULES=[
  [/^Your lab is idle$/,function(){return 'مختبرك متوقف'}],
  [/^Nothing is being built$/,function(){return 'لا يُبنى شيء حالياً'}],
  [/^(\d+) unread messages?$/,function(m){return m[1]+' رسائل غير مقروءة'}],
- [/^Open Build, Power: build ([\d٠-٩]+) Thermal Power Plants\.$/,function(m){return 'افتح البناء، الطاقة: ابنِ '+m[1]+' محطات طاقة حرارية.'}],
+ [/^Open Build, Power: build ([\d٠-٩]+) Thermal Power Plants\.$/,function(m){return 'افتح البناء، الطاقة: ابنِ '+(arCnt4(m[1],'محطة طاقة حرارية واحدة','محطتين حراريتين','محطات طاقة حرارية','محطة طاقة حرارية')||m[1]+' محطات طاقة حرارية')+'.'}],
  [/^(.+), day ([\d٠-٩]+)( \(.+\))?$/,function(m){return nameAr(m[1])+'، اليوم '+m[2]+(m[3]||'')}],
  [/^(.+) \u00b7 (.+)$/,function(m){var a=tu(m[1])||nm(m[1]),b=tu(m[2]);return a?a+' \u00b7 '+(b||m[2]):null}],
  [/^Embassy: (\d+) days left$/,function(m){return '\u0627\u0644\u0633\u0641\u0627\u0631\u0629: \u2066'+m[1]+'\u2069 \u064a\u0648\u0645\u0627\u064b \u0645\u062a\u0628\u0642\u064a\u0629'}],
@@ -1012,7 +1014,7 @@ var SEG=[
  [/^Country under threat$/,function(){return 'دولة تحت التهديد'}],
  [/^Russia masses troops on your border\. Allies send aid, but your factories and power grid are under pressure\.$/,function(){return 'روسيا تحشد قواتها على حدودكم. الحلفاء يرسلون المساعدات، لكن مصانعكم وشبكة الكهرباء تحت الضغط.'}],
  [/^Next, people need food\. Build (\d+) Farms the same way\.$/,function(m){return 'بعد ذلك، يحتاج الناس إلى الغذاء. ابنوا '+m[1]+' مزارع بالطريقة نفسها.'}],
- [/^Open Build, Power: build ([\d٠-٩]+) Thermal Power Plants\.$/,function(m){return 'افتح البناء، الطاقة: ابنِ '+m[1]+' محطات طاقة حرارية.'}],
+ [/^Open Build, Power: build ([\d٠-٩]+) Thermal Power Plants\.$/,function(m){return 'افتح البناء، الطاقة: ابنِ '+(arCnt4(m[1],'محطة طاقة حرارية واحدة','محطتين حراريتين','محطات طاقة حرارية','محطة طاقة حرارية')||m[1]+' محطات طاقة حرارية')+'.'}],
  [/^Electricity deficit: ([\d.,]+)$/,function(m){return 'عجز الكهرباء: '+m[1]}],
  [/^Electricity surplus: (-?[\d.,]+)$/,function(m){return 'فائض الكهرباء: '+m[1]}],
  [/^Delivery:$/,function(){return 'التسليم:'}],
