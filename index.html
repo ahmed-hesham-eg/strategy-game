@@ -5886,8 +5886,7 @@ setInterval(async()=>{try{if(ISTEST&&!/svt/.test(location.hash))return;if(!S||S.
   const r=_r.apply(this,arguments);try{S.savedBy50=2;S.rs50=0;setSpeed(0);updHUD()}catch(e){}return r}})();
 /* auto-pause while any dialog or full panel is open; resume the saved speed when all are closed */
 (function(){
-function chip(){let e=document.getElementById('pz50');if(!e){e=document.createElement('div');e.id='pz50';e.style.cssText='position:fixed;left:50%;top:44px;transform:translateX(-50%);z-index:9998;background:#10202ccc;color:#f2c14e;border:1px solid #f2c14e;border-radius:12px;padding:3px 10px;font:600 11px system-ui;pointer-events:none;display:none';document.body.appendChild(e)}
- const on=S&&S.rs50&&!titleUp();e.textContent=on?'Paused while open':'';e.style.display=on?'block':'none'}
+function chip(){try{const e=document.getElementById('pz50');if(e)e.remove()}catch(e){}}
 function titleUp(){try{const vis=e=>{if(!e)return false;const c=getComputedStyle(e),r=e.getBoundingClientRect();return c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>.05&&r.width>200&&r.height>150&&!e.classList.contains('gone')};return vis(document.getElementById('start'))||vis(document.getElementById('menu60'))||vis(document.getElementById('intro60'))}catch(e){return false}}
 function overlayOpen(){try{
   if(titleUp())return false;
@@ -5895,7 +5894,8 @@ function overlayOpen(){try{
   if(typeof F1!=='undefined'&&F1.style.display!=='none'&&F1.innerHTML)return true;
   if(typeof FL!=='undefined'&&FL.style.display!=='none'&&FL.innerHTML)return true;
   return false}catch(e){return false}}
-window.decisionOpen50=function(){try{return !!(F2&&F2.innerHTML&&/pick9\(/.test(F2.innerHTML))}catch(e){return false}};
+window.decisionOpen50=function(){try{return !!(F2&&F2.innerHTML&&/pick(9|Mail11)\(/.test(F2.innerHTML))}catch(e){return false}};
+window.STdue50=function(){try{return !!(window.P3S&&P3S.due&&P3S.due())}catch(e){return null}};
 window.evalPause50=function(){try{
   if(!S||S.pick||!S.missions||S.over||titleUp()){if(S&&S.rs50&&titleUp()){const s=S.rs50;S.rs50=0;window.__apr50=0;resume50(s)}chip();return}
   const pm=(window.PREF22&&PREF22.pause)||'dec';
@@ -6186,7 +6186,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261202003800';
+window.BUILD50='20261202010000';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -8229,6 +8229,7 @@ ST.due=function(){const q=Q();if(!MY||!S.day||S.over)return null;
  if(!b||S.day<q.nextDay)return null;
  const cx=ST.cx();let ok=true;try{ok=b.need?!!b.need(cx):true}catch(e){ok=true}
  const hard=b.hard?S.day>=b.hard:false;
+ if(S.day<(S.calm50||0))return null;
  return (ok||hard)?b:null};
 
 /* ---------- the director: one chapter at a time, from real state ---------- */
@@ -8242,7 +8243,7 @@ function pre(){if(!MY||S.over||!S.day||S.pick||!CD[MY])return;ST.reg();const q=Q
      Cap: after HOLDCAP game days of waiting, the decision expires through the normal expiry path (its own expiry mail), then the chapter shows. */
   const d=ST.due();
   if(d){if(q.holdSince==null)q.holdSince=S.day;
-   if(S.day-q.holdSince>=ST.HOLDCAP-1&&S.scene9.seen){q.holdSince=null;S.scene9.d0=S.day-CFG10.expireDays;P3.st().story=q;q.holdLog=(q.holdLog||0)+1}}
+   if(S.day-q.holdSince>=ST.HOLDCAP-1&&S.scene9.seen){q.holdSince=null;S.scene9.d0=S.day-CFG10.expireDays;S.scene9.openAt=0;S.scene9.words=0;P3.st().story=q;q.holdLog=(q.holdLog||0)+1}}
   else q.holdSince=null;
   return}
  q.holdSince=null;
@@ -9685,7 +9686,7 @@ if(/^#p3t85/.test(location.hash)){setTimeout(function(){const out={err:[]};
   tick(3);out.A1=S.scene9&&S.scene9.id;if(out.A1!==pid)out.err.push('A: chapter displaced the pending decision, scene is '+out.A1);
   if(q.done[first])out.err.push('A: chapter was recorded while the decision was pending');
   out.holdSince=q.holdSince;if(q.holdSince==null)out.err.push('A: hold not started');
-  pick9(0);out.A2=S.scene9&&S.scene9.id;
+  pick9(0);S.calm50=0;out.A2=S.scene9&&S.scene9.id;
   tick(2);out.A3=S.scene9&&S.scene9.id;if(out.A3!==first)out.err.push('A: chapter did not show after the answer, scene is '+out.A3);
   /* B */
   q=fresh(out);const first2=ST.actOf(q.act).chapters[0];S.scene9=null;
@@ -9852,7 +9853,7 @@ if(/^#p3t89/.test(location.hash)){setTimeout(async function(){const out={err:[]}
   try{const it=S.scene9;if(it&&!it.seen&&!S.over&&MY){held=it;if(it.d0==null)it.d0=S.day;it.d0++;
    try{const q=Q();if(q&&q.holdSince!=null)q.holdSince=S.day+1}catch(e){}}}catch(e){console.log('unseen hold',e)}
   const r=_td.apply(this,arguments);
-  try{const it=S.scene9;if(it&&!it.seen&&!it.pz90){it.pz90=1;if(S.speed){setSpeed(0);try{toast('A decision is waiting. Open it to read it.')}catch(e){}}}}catch(e){}
+  try{const it=S.scene9;if(it&&!it.seen&&!it.pz90){it.pz90=1;if(S.speed){try{toast('A decision is waiting. Open it to read it.')}catch(e){}}}}catch(e){}
   return r};
 })();
 
@@ -10000,7 +10001,7 @@ window.anyWin50=function(){try{return !!((typeof F2!=='undefined'&&F2&&F2.style.
 window.deadlineGuard50=function(){try{const it=(typeof S!=='undefined'&&S)&&S.scene9;
  if(it&&!(window.isStory9&&isStory9())){
   if(!it.seen){if(it.d0!==S.day)it.d0=S.day}
-  else{const open=(typeof F2!=='undefined'&&F2)&&/pick9\(/.test(F2.innerHTML||'');
+  else{const open=(typeof F2!=='undefined'&&F2)&&/pick(9|Mail11)\(/.test(F2.innerHTML||'');
    const floor=it.openAt?(Date.now()-it.openAt)<(30000+Math.ceil((it.words||0)/4)*1000):false;
    if((open||floor)&&S.day-it.d0>=CFG10.expireDays-1)it.d0=S.day-CFG10.expireDays+2}}
  }catch(e){}};
@@ -10044,6 +10045,24 @@ if(location.hash==='#pf12'){window.addEventListener('load',()=>{setTimeout(()=>{
   const dB=S.day;await wait(6000);
   const adv=S.day-dB;if(adv<1||adv>4)err.push('resume rate wrong: '+adv+' days in 6s at speed 1 (expected 1-4)');
   setSpeed(0);S.scene9=null;
+  /* arrival path (verifier 2b): a decision arriving while time runs must not force-pause; opening it pauses with reason; closing resumes */
+  PREF22.pause='dec';setSpeed(1);S.scene9=null;S.calm50=0;S.d24next=S.day;
+  tickDay();
+  const arrived=S.scene9;
+  if(!arrived)err.push('arrival: no decision delivered on tick');
+  else{
+   if(S.speed!==1)err.push('arrival: waiting decision force-paused the clock (speed '+S.speed+')');
+   openScene9();evalPause50();
+   if(S.speed!==0||window.__apr50!=='decision'||S.rs50!==1)err.push('arrival: open decision did not pause with reason (speed '+S.speed+', apr '+window.__apr50+', rs '+S.rs50+')');
+   closeModal();await wait(700);evalPause50();
+   if(S.speed!==1)err.push('arrival: close did not resume to saved speed (speed '+S.speed+')');
+   S.scene9=null}
+  /* single chip (verifier): old #pz50 indicator must never exist beside the time chip */
+  if(document.getElementById('pz50'))err.push('old pz50 chip still present');
+  /* story calm (verifier 4a/4b): story chapters queue behind the same calm gap */
+  try{const q0=P3.st().story;q0.nextDay=0;S.calm50=S.day+35;
+   if(STdue50())err.push('story calm: chapter due during calm gap');
+   S.calm50=0}catch(e){err.push('story calm check failed: '+e.message)}
 
   /* every management screen stays unpaused in default mode */
   const mgmt=[['mail','openMail()'],['settings','openSet22()'],['menu','openMenu()'],['resources','openRes(0)'],['research','openResearch()'],['trade','openTrade()'],['army','openArmy()'],['sheet','openSheet(\'FRA\')']];
