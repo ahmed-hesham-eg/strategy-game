@@ -52,7 +52,7 @@ resolveAttack=function(it){const hadWar=!!(S.w47&&S.w47.wars.find(x=>x.e===it.is
 const _e47=end47;
 end47=function(i,how){let s=null;try{s=(S.p3&&S.p3.ws&&S.p3.ws[i])||{d0:S.day,b:0,w:0,lost:0}}catch(e){}const r=(S.w47&&S.w47.wars.find(x=>x.e===i))||{};const ret=_e47.apply(this,arguments);
  try{const win=/territory|tribute|reparations|asked for a ceasefire|they pay/.test(how||'')&&!/you lost/.test(how||'');const lose=/you lost/.test(how||'');
-  const verdict=lose?'DEFEAT':win?'VICTORY':'DRAW';const days=S.day-(s.d0||S.day);
+  const verdict=lose?'DEFEAT':win?'VICTORY':'DRAW';const days=S.day-((r.d0!==undefined)?r.d0:(s.d0||S.day));
   const rep={iso:i,verdict:verdict,how:how,days:days,battles:s.b,won:s.w,lost:Math.round(s.lost),front:r.front||0,day:S.day};
   P3.sub('reports',[]).unshift(rep);if(S.p3.reports.length>12)S.p3.reports.pop();delete S.p3.ws[i];
   P3.inbox('military','War report: '+verdict+' against '+P3.name(i),'Result: '+how+'. The war lasted '+days+' days with '+s.b+' battles ('+s.w+' won). Front at the end: '+(r.front||0)+'%.',i,'General staff');
