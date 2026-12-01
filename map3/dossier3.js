@@ -94,7 +94,7 @@ function foreign(iso){
   var chip=function(t,v){return'<div style="flex:1;min-width:0;background:rgba(255,255,255,.6);border:1px solid #b8912f;border-radius:8px;padding:2px 6px"><div style="font-size:11px;opacity:.8">'+t+'</div><div style="font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+v+'</div></div>'};
   h+='<div class="bn"><span>'+esc(c.name)+' dossier</span></div><div style="padding:4px 8px 0"><div style="display:flex;gap:6px;align-items:center;margin-bottom:4px"><div style="width:34px;height:23px;flex:none">'+flag(iso,34,23)+'</div><b style="font-size:14px">'+esc(c.name)+'</b><span style="font-size:12px;opacity:.8">capital '+esc(c.cap||'-')+'</span></div>'
    +'<div style="display:flex;gap:4px">'+chip('People',fmt(Math.round(c.pop||0)))+chip('Army',fmt(Math.round(c.army||0)))+chip('Treasury',fmt(Math.round(c.coins||0)))+chip('Relations',r+' / 100')+chip('Religion',esc(c.rel))+chip('Ideology',esc(c.ide))+'</div></div>'
-   +'<div style="padding:6px 10px;max-height:min(215px,calc(100vh - 240px));overflow:auto">'
+   +'<div style="padding:6px 10px;max-height:min(215px,calc(100vh - 240px));overflow:auto;border-top:1px solid rgba(184,145,47,.35)">'
    +head('Standing')+row('Population rank',frank(iso,'pop'))+row('Army rank',frank(iso,'army'))+row('Votes in the UN',c.votes!=null?c.votes:'-')
    +row('Area',(typeof area34==='function'?area34(iso).toLocaleString('en-US')+' km&sup2;':'-'))
    +head('Towards you')+row('Formal status',war?'<span style="color:#b3261e">At war</span>':ally?'<span style="color:#2a8a3a">Allied</span>':(S.cap[iso]?'Captured':'No treaty'))
