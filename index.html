@@ -399,6 +399,8 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -5914,7 +5916,7 @@ window.NX51=function(t){const u=t.replace(/[\u2066-\u2069]/g,'').trim();const nu
 }catch(e){console.log('nx51',e)}})();
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261201062828';
+window.BUILD50='20261201063101';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6248,6 +6250,8 @@ window.addEventListener('load',function(){
 
 
 <!--map3--><script src="map3/map3.js"></script><script src="map3/dossier3.js"></script><script src="map3/fix3.js"></script><!--/map3-->
+
+
 
 
 
@@ -10748,8 +10752,199 @@ if(/^#p3t85/.test(location.hash)){setTimeout(function(){const out={err:[]};
   setTimeout(function(){try{
   const bad=[];rows.forEach(function(r){const t=r[1].textContent;if(/[A-Za-z]{2,}/.test(t))bad.push(r[0]+' -> '+t.slice(0,50))});
   out.names=Object.keys(names).length;out.surfaces=rows.length;out.leaks=bad.length;if(bad.length)out.err.push('latin left: '+bad.slice(0,5).join(' | '));
-  const d=document.querySelector('.dlg');out.sheet=!!d&&/الملكية/.test(d.innerText);if(!out.sheet)out.err.push('dossier chip not Arabic');closeModal()}catch(e){out.err.push('y '+e.message)}P3.report('P3T86',out)},600);return
+  const d=document.querySelector('.dlg');out.sheet=!!d&&/الملكية/.test(d.innerText);if(!out.sheet)out.err.push('dossier chip not Arabic');closeModal();
+  /* the country's own sheet (openCountry34) is a different render path */
+  openCountry34();AR4apply();setTimeout(function(){try{AR4apply();const od=[].slice.call(document.querySelectorAll('.dlg')).pop();const ot=od?od.innerText:'';
+   const lat=(ot.replace(/[\u0600-\u06FF]+/g,' ').match(/[A-Za-z]{3,}/g)||[]);out.ownArabic=/\u0627\u0644\u0623\u064a\u062f\u064a\u0648\u0644\u0648\u062c\u064a\u0627/.test(ot);out.ownLatin=lat.slice(0,6).join(',');
+   if(lat.indexOf(CD[MY].ide)>=0||!out.ownArabic)out.err.push('own sheet ideology not Arabic: '+out.ownLatin);closeModal()}catch(e){out.err.push('o '+e.message)}P3.report('P3T86',out)},700);return}catch(e){out.err.push('y '+e.message)}P3.report('P3T86',out)},600);return
  }catch(e){out.err.push('x '+e.message)}P3.report('P3T86',out)},4000)}
+})();
+
+/* p3_87_titles (lane 5): a decision's mail rows, expired mail, outcome mail and chronicle lines follow the UI language.
+   The core stores the title and the body as text once, in the language of that moment. Here each mail and chronicle line is tagged with
+   its decision id (and the option picked); on every inbox / chronicle open the text is rebuilt in the current language from the decision's
+   authored English / Arabic text. Test #p3t87 walks every decision in EVENTS through arrival, expiry and answer, in both languages. */
+(function(){
+const ar=function(){try{return PREF22&&PREF22.lang==='ar'}catch(e){return false}};
+const evOf=function(id){return (typeof EVENTS!=='undefined'?EVENTS:[]).find(function(e){return e.id===id})};
+const A={exp:'\u0627\u0646\u062a\u0647\u062a \u0645\u0647\u0644\u0629 \u0627\u0644\u0642\u0631\u0627\u0631: ',
+ expBody:'<p class="pt" style="font-size:12px">\u0644\u0645 \u062a\u062c\u0628 \u0641\u064a \u0627\u0644\u0648\u0642\u062a \u0627\u0644\u0645\u0646\u0627\u0633\u0628\u060c \u0641\u0627\u0646\u0642\u0636\u0649 \u0627\u0644\u0623\u0645\u0631. \u0644\u0645 \u064a\u064f\u0637\u0628\u0651\u0642 \u0623\u064a \u062e\u064a\u0627\u0631 \u0648\u0644\u0645 \u064a\u062a\u063a\u064a\u0651\u0631 \u0634\u064a\u0621.</p>',
+ expBody1:'<p class="pt">\u0644\u0645 \u064a\u064f\u0642\u062f\u0651\u0645 \u062c\u0648\u0627\u0628. \u0627\u0646\u0642\u0636\u0649 \u0627\u0644\u0623\u0645\u0631.</p>',
+ chose:'\u0627\u062e\u062a\u0631\u062a: ',
+ pass:function(t){return '\u062a\u0631\u0643\u062a \u0623\u0645\u0631 \u00ab'+t+'\u00bb \u064a\u0645\u0636\u064a.'}};
+const E={exp:'Decision expired: ',expBody:'<p class="pt" style="font-size:12px">You did not answer in time, so the matter passed. No option was applied and nothing changed.</p>',
+ expBody1:'<p class="pt">No answer was given. The matter passed.</p>',chose:'You chose: ',pass:function(t){return 'You let the matter of "'+t+'" pass.'}};
+function T(){return ar()?A:E}
+const story=function(id){try{return !!(window.P3S&&P3S.byId&&P3S.byId(id))}catch(e){return false}};
+function loc(m){try{if(!m||!m.eid||story(m.eid))return;const ev=evOf(m.eid);if(!ev)return;const t=tok10(ev.title,m.tk||{}),L=T();
+ if(m.kind==='in')m.title=t;
+ else if(m.kind==='exp'){m.title=L.exp+t;m.body=L.expBody}
+ else if(m.kind==='exp1'){m.title=t;m.body=L.expBody1}
+ else if(m.kind==='out'){m.title=t;const o=ev.opts&&ev.opts[m.oi];if(o)m.body='<p class="pt">'+L.chose+'<b>'+tok10(o.t,m.tk||{})+'</b>.</p><p class="pt" style="font-size:12px">'+pv10(o,m.tk||{})+'</p>'}
+ }catch(e){}}
+function locChron(c){try{if(!c||!c.eid||story(c.eid))return;const ev=evOf(c.eid);if(!ev)return;
+ if(c.kind==='exp')c.t=T().pass(tok10(ev.title,c.tk||{}));
+ else if(c.kind==='out'){const o=ev.opts&&ev.opts[c.oi];if(o&&o.log)c.t=tok10(o.log,c.tk||{})}}catch(e){}}
+P3.locMail=loc;
+const _i=inbox10;inbox10=function(m){
+ try{if(m&&m.ev&&S.scene9&&S.scene9.id===m.ev&&!story(m.ev)){m.eid=m.ev;m.kind='in';m.tk=Object.assign({},S.scene9.tk||{})}
+ else if(m&&/^Decision expired: /.test(m.title||'')&&S.scene9&&!story(S.scene9.id)){m.eid=S.scene9.id;m.kind='exp';m.tk=Object.assign({},S.scene9.tk||{});
+  (S.inbox10||[]).forEach(function(x){if(x.eid===m.eid&&x.kind==='in'&&!x.ev)x.kind='exp1'})}}catch(e){}
+ return _i.apply(this,arguments)};
+const _c=chron9;chron9=function(t){const r=_c.apply(this,arguments);try{const c=S.chron&&S.chron[0];if(c&&c.t===t&&S.scene9&&!story(S.scene9.id)&&/^You let the matter of "/.test(t)){c.eid=S.scene9.id;c.kind='exp';c.tk=Object.assign({},S.scene9.tk||{})}}catch(e){}return r};
+const _p=pick9;pick9=function(i){const it=S.scene9;const ib=it&&(S.inbox10||[]).find(function(m){return m.ev===it.id});const c0=S.chron&&S.chron[0];const r=_p.apply(this,arguments);
+ try{if(it&&ib&&ib.ev===null&&!story(it.id)){ib.eid=it.id;ib.kind='out';ib.oi=i;ib.tk=Object.assign({},it.tk||{})}
+  const c=S.chron&&S.chron[0];if(it&&!story(it.id)&&c&&c!==c0){c.eid=it.id;c.kind='out';c.oi=i;c.tk=Object.assign({},it.tk||{})}}catch(e){}return r};
+const _om=openMail;openMail=function(){(S.inbox10||[]).forEach(loc);return _om.apply(this,arguments)};
+
+/* chronicle: agenda and briefing sentences are built from names; give them authored Arabic forms */
+const cn=function(iso){try{return tok10('{c}',{c:iso})}catch(e){return iso}};
+const rn=function(r){try{return tok10('{res}',{res:r})}catch(e){return r}};
+const _id=ident9;ident9=function(){const r=_id.apply(this,arguments);
+ try{if(r&&ar()&&r.agenda){if(/^Deter /.test(r.agenda)&&r.rival)r.agenda='\u0631\u062f\u0639 '+cn(r.rival.iso);else if(/^Secure /.test(r.agenda)&&r.need)r.agenda='\u062a\u0623\u0645\u064a\u0646 '+rn(r.need);else if(r.agenda==='Grow the economy')r.agenda='\u062a\u0646\u0645\u064a\u0629 \u0627\u0644\u0627\u0642\u062a\u0635\u0627\u062f'}}catch(e){}return r};
+const _b9=brief9;brief9=function(){if(!ar())return _b9.apply(this,arguments);
+ try{const I=ident9();if(!I)return[];const me=CD[MY];
+  const sz=me.pop>1e8?'\u0642\u0648\u0629 \u0639\u0638\u0645\u0649':me.pop>3e7?'\u0642\u0648\u0629 \u0625\u0642\u0644\u064a\u0645\u064a\u0629':me.pop>5e6?'\u062f\u0648\u0644\u0629 \u0645\u062a\u0648\u0633\u0637\u0629':'\u062f\u0648\u0644\u0629 \u0635\u063a\u064a\u0631\u0629';
+  const o=['\u0623\u0646\u062a \u062a\u0642\u0648\u062f '+cn(MY)+'\u060c '+sz+' \u064a\u0628\u0644\u063a \u0639\u062f\u062f \u0633\u0643\u0627\u0646\u0647\u0627 '+fmt(me.pop)+' \u0646\u0633\u0645\u0629.'];
+  if(I.rival)o.push('\u0623\u0643\u0628\u0631 \u0645\u0627 \u064a\u0642\u0644\u0642\u0643 \u0647\u0648 '+cn(I.rival.iso)+(I.rival.army>me.army?'\u060c \u0648\u062c\u064a\u0634\u0647\u0627 \u0623\u0643\u0628\u0631 \u0645\u0646 \u062c\u064a\u0634\u0643.':'\u060c \u062f\u0648\u0644\u0629 \u0645\u062c\u0627\u0648\u0631\u0629 \u0639\u0644\u064a\u0643 \u0623\u0646 \u062a\u0631\u0627\u0642\u0628\u0647\u0627.'));
+  if(I.patron)o.push('\u0623\u0642\u0631\u0628 \u0623\u0635\u062f\u0642\u0627\u0626\u0643 \u0647\u0648 '+cn(I.patron.iso)+' (\u0627\u0644\u0639\u0644\u0627\u0642\u0627\u062a '+Math.round(I.rel(I.patron.iso))+').');
+  o.push(I.need?'\u064a\u0646\u0642\u0635\u0643 '+rn(I.need)+'.':'\u0644\u062f\u064a\u0643 \u0627\u0644\u0645\u0648\u0627\u0631\u062f \u0627\u0644\u0623\u0633\u0627\u0633\u064a\u0629.');
+  if(I.give)o.push('\u064a\u0645\u0643\u0646\u0643 \u0628\u064a\u0639 '+rn(I.give)+'.');
+  return o}catch(e){return _b9.apply(this,arguments)}};
+/* the chronicle agenda line is stored text: rebuild it when the language changed since it was stored */
+const _ag=agenda9;agenda9=function(){const L=ar()?'ar':'en';if(S.agenda9&&(S.agLang||'en')!==L)S.agenda9=null;const r=_ag.apply(this,arguments);S.agLang=L;return r};
+const _oc=openChron9;openChron9=function(){try{agenda9()}catch(e){}(S.chron||[]).forEach(locChron);return _oc.apply(this,arguments)};
+
+if(/^#p3t87/.test(location.hash)){setTimeout(async function(){const out={err:[]};
+ const sl=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+ window.addEventListener('error',function(e){out.err.push(String(e.message))});
+ try{
+  P3.testGame('EGY');closeModal();S.hoff=1;S.speed=0;S.coins=1e12;S.d24next=1e12;try{P3.st().story.nextDay=1e9}catch(e){}
+  const setL=function(l){PREF22.lang=l;try{lang22()}catch(e){};try{AR4apply()}catch(e){}};
+  const lat=function(s){return (s.replace(/<[^>]*>/g,' ').replace(/\b[A-Z][A-Z0-9]{1,}\b/g,'').replace(/\b\d[\w.,%]*\b/g,'').replace(/\b[a-z]\b/g,'').match(/[A-Za-z]{3,}/g)||[])};
+  const AR=/[\u0600-\u06FF]/;
+  const ids=EVENTS.map(function(e){return e.id}).filter(function(id){return !(window.P3S&&P3S.byId&&P3S.byId(id))});out.storySkipped=EVENTS.length-ids.length;
+  const tx=function(d){if(!d)return '';const w=document.createTreeWalker(d,NodeFilter.SHOW_TEXT);const a=[];let n;while(n=w.nextNode()){let t=n.nodeValue;if(PREF22.lang==='ar'&&window.AR4tu){const r=(t.trim()&&AR4tu(t.trim()))||(window.P3&&P3.arUiFix&&P3.arUiFix(t));if(r)t=r}a.push(t)}return a.join(' ')};const store={en:{},ar:{}};
+  for(const L of ['en','ar']){setL(L);
+   for(const id of ids){const ev=evOf(id);if(!ev)continue;
+    const tk0=(function(){const o={};JSON.stringify([ev.title,ev.text,ev.opts,ev.adv]).replace(/\{(\w+)\}/g,function(m,k){o[k]=(k==='res'||k==='give')?'wood':'FRA'});return o})();
+    const mk=function(){S.inbox10=[];S.chron=[];S.scene9={id:id,d0:S.day,tk:Object.assign({},tk0)};const c=card10(S.scene9);inbox10({cat:c.cat,title:c.title,from:'x',ev:id})};
+    mk();S.scene9.d0=S.day-40;S.d24next=1e12;try{tickDay()}catch(e){out.err.push('tick '+id+' '+e.message)}
+    const exp=JSON.parse(JSON.stringify({m:S.inbox10,c:S.chron||[]}));
+    const outs=[];const n=(ev.opts||[]).length;[0,n-1].filter(function(v,i,a){return v>=0&&a.indexOf(v)===i}).forEach(function(oi){mk();S.coins=1e12;try{pick9(oi)}catch(e){out.err.push('pick '+id+' '+e.message)}outs.push(JSON.parse(JSON.stringify({m:S.inbox10,c:S.chron||[]})))});
+    store[L][id]={exp:exp,outs:outs}}}
+  let n=0,bad=[],mails=0,seenExp=0;
+  for(const B of ['en','ar']){setL(B);
+   for(const A of ['en','ar']){for(const id of ids){const s=store[A][id];if(!s)continue;n++;
+    for(const set of [s.exp].concat(s.outs)){S.inbox10=JSON.parse(JSON.stringify(set.m));S.chron=JSON.parse(JSON.stringify(set.c));
+     if(set===s.exp)seenExp+=S.inbox10.some(function(m){return m.kind==='exp'})?1:0;
+     const txt=[];
+     for(let i=0;i<S.inbox10.length;i++){mails++;S.msel11=i;openMail(i);const d=[].slice.call(document.querySelectorAll('.dlg')).pop();try{AR4apply()}catch(e){};txt.push(tx(d));closeModal()}
+     openChron9();const d=[].slice.call(document.querySelectorAll('.dlg')).pop();try{AR4apply()}catch(e){};txt.push(tx(d));closeModal();
+     const all=txt.join('\n');
+     if(B==='en'&&AR.test(all))bad.push('A'+A+'>en '+id+': arabic '+(all.match(/.{0,20}[\u0600-\u06FF]+.{0,12}/)||[''])[0]);
+     if(B==='ar'){const w=lat(all.replace(/[\u0600-\u06FF]+/g,' ').replace(/\b(Inbox|All|Diplomacy|Military|Research|Home|Intel|Close|Delete|messages|Select|message)\b/g,''));if(w.length)bad.push('A'+A+'>ar '+id+': '+w.slice(0,4).join(',')+' @ '+all.replace(/\s+/g,' ').split(w[0])[0].slice(-25)+'['+w[0]+']'+(all.split(w[0])[1]||'').slice(0,25))}}}}}
+  /* the Treasurer monthly report (a stored English body, not a decision) with the short-power and short-of lines, which only appear in some games */
+  setL('ar');S.inbox10=[];S.chron=[];inbox10({cat:'economy',title:'Treasurer: monthly report',from:'Treasurer',body:'<p class="pt" style="font-size:12px">Treasury: <b>5.0k</b>. Income per day: <b>120</b>.</p><p class="pt" style="font-size:12px">Power: 90 made, 95 used (<b style="color:#b02020">short</b>). Mood: 55%. Tax rate: 20.</p><p class="pt" style="font-size:12px;color:#b02020">Short of: iron, wood.</p>'});
+  S.msel11=0;openMail(0);{const d=[].slice.call(document.querySelectorAll('.dlg')).pop();const w=lat(tx(d).replace(/[\u0600-\u06FF]+/g,' ').replace(/\b(Inbox|All|Diplomacy|Military|Research|Home|Intel|Close|Delete|messages|Select|message)\b/g,''));out.treasurer=w.join(',');if(w.length)bad.push('treasurer mail: '+w.slice(0,5).join(','))}closeModal();
+  out.decisions=ids.length;out.walks=n;out.mails=mails;out.expiredMails=seenExp;out.leaks=bad.length;const cat={};bad.forEach(function(b){const k=b.replace(/^A\w+>(en|ar) [^:]+: /,'').slice(0,100);cat[k]=(cat[k]||0)+1});out.cats=Object.keys(cat).sort(function(a,b){return cat[b]-cat[a]}).slice(0,14).map(function(k){return cat[k]+'x '+k});out.sample=bad.slice(0,3);
+  if(bad.length)out.err.push(bad.length+' leaks, first: '+bad[0]);
+  if(seenExp<ids.length*2*0.9)out.err.push('expiry mails missing: '+seenExp);
+ }catch(e){out.err.push('x '+e.message)}
+ P3.report('P3T87',out)},3000)}
+})();
+
+/* p3_88_ar_ui (lane 5): Arabic for the last English strings seen in Arabic mode on the relations panel, the stance and personality words,
+   the reason line "Slow drift toward the natural level" and the victory bars ("to go"). They are built inside core screens (core7 and the explain
+   panel are not touched), so a text-node pass runs while the UI is Arabic and replaces exact strings and numeric patterns. English mode is never touched. */
+(function(){
+const ar=function(){try{return PREF22&&PREF22.lang==='ar'}catch(e){return false}};
+const X={
+ 'short':'\u0646\u0642\u0635',
+ 'Why':'\u0627\u0644\u0633\u0628\u0628',
+ 'Slow drift toward the natural level':'\u0627\u0646\u062c\u0631\u0627\u0641 \u0628\u0637\u064a\u0621 \u0646\u062d\u0648 \u0627\u0644\u0645\u0633\u062a\u0648\u0649 \u0627\u0644\u0637\u0628\u064a\u0639\u064a',
+ 'Relations with you:':'\u0627\u0644\u0639\u0644\u0627\u0642\u0627\u062a \u0645\u0639\u0643:',
+ 'Hostility':'\u0639\u062f\u0627\u0621','Tension':'\u062a\u0648\u062a\u0631','Neutral':'\u062d\u064a\u0627\u062f','Friendship':'\u0635\u062f\u0627\u0642\u0629','Alliance':'\u062a\u062d\u0627\u0644\u0641',
+ /* stance (stance17) */
+ 'Hawkish':'\u0645\u062a\u0634\u062f\u062f\u0629','Friendly partner':'\u0634\u0631\u064a\u0643 \u0648\u062f\u0651\u064a','Hostile':'\u0645\u0639\u0627\u062f\u064a\u0629','Pragmatic power':'\u0642\u0648\u0629 \u0639\u0645\u0644\u064a\u0629','Cautious':'\u062d\u0630\u0631\u0629',
+ 'Strong army and cool relations. It may test you.':'\u062c\u064a\u0634 \u0642\u0648\u064a \u0648\u0639\u0644\u0627\u0642\u0627\u062a \u0641\u0627\u062a\u0631\u0629. \u0642\u062f \u062a\u062e\u062a\u0628\u0631\u0643.',
+ 'Shared ideology and good relations. Open to deals.':'\u0623\u064a\u062f\u064a\u0648\u0644\u0648\u062c\u064a\u0627 \u0645\u0634\u062a\u0631\u0643\u0629 \u0648\u0639\u0644\u0627\u0642\u0627\u062a \u062c\u064a\u062f\u0629. \u0645\u0646\u0641\u062a\u062d\u0629 \u0639\u0644\u0649 \u0627\u0644\u0635\u0641\u0642\u0627\u062a.',
+ 'It sees you as a rival and may support your enemies.':'\u062a\u0631\u0649 \u0641\u064a\u0643 \u062e\u0635\u0645\u0627\u064b \u0648\u0642\u062f \u062a\u062f\u0639\u0645 \u0623\u0639\u062f\u0627\u0621\u0643.',
+ 'Weighs every deal by its own interest and its rivals.':'\u062a\u0632\u0646 \u0643\u0644 \u0635\u0641\u0642\u0629 \u0628\u0645\u0635\u0644\u062d\u062a\u0647\u0627 \u0648\u0645\u0635\u0627\u0644\u062d \u062e\u0635\u0648\u0645\u0647\u0627.',
+ 'Looks for safe agreements and avoids quarrels.':'\u062a\u0628\u062d\u062b \u0639\u0646 \u0627\u062a\u0641\u0627\u0642\u0627\u062a \u0622\u0645\u0646\u0629 \u0648\u062a\u062a\u062c\u0646\u0628 \u0627\u0644\u062e\u0644\u0627\u0641\u0627\u062a.',
+ /* personalities (PERS44) */
+ 'Opportunist':'\u0627\u0646\u062a\u0647\u0627\u0632\u064a\u0629','Aggressive':'\u0639\u062f\u0648\u0627\u0646\u064a\u0629','Trader':'\u062a\u062c\u0627\u0631\u064a\u0629','Isolationist':'\u0627\u0646\u0639\u0632\u0627\u0644\u064a\u0629',
+ 'Avoids risk, arms only when threatened':'\u062a\u062a\u062c\u0646\u0628 \u0627\u0644\u0645\u062e\u0627\u0637\u0631\u0629 \u0648\u0644\u0627 \u062a\u062a\u0633\u0644\u062d \u0625\u0644\u0627 \u0639\u0646\u062f \u0627\u0644\u062a\u0647\u062f\u064a\u062f',
+ 'Strikes when a neighbour is weak':'\u062a\u0636\u0631\u0628 \u062d\u064a\u0646 \u064a\u0636\u0639\u0641 \u062c\u0627\u0631',
+ 'Pressures and expands':'\u062a\u0636\u063a\u0637 \u0648\u062a\u062a\u0648\u0633\u0639',
+ 'Looks for trade and growth':'\u062a\u0628\u062d\u062b \u0639\u0646 \u0627\u0644\u062a\u062c\u0627\u0631\u0629 \u0648\u0627\u0644\u0646\u0645\u0648',
+ 'Avoids treaties and foreign trouble':'\u062a\u062a\u062c\u0646\u0628 \u0627\u0644\u0645\u0639\u0627\u0647\u062f\u0627\u062a \u0648\u0645\u062a\u0627\u0639\u0628 \u0627\u0644\u062e\u0627\u0631\u062c'};
+const SUB=[
+ ['Industrial','\u0635\u0646\u0627\u0639\u064a'],
+ ['Diplomatic','\u062f\u0628\u0644\u0648\u0645\u0627\u0633\u064a'],
+ ['Scientific','\u0639\u0644\u0645\u064a'],
+ ['Agrarian','\u0632\u0631\u0627\u0639\u064a'],
+ ['Goal:','\u0627\u0644\u0647\u062f\u0641:'],
+ ['Character:','\u0627\u0644\u0637\u0627\u0628\u0639:'],
+ ['Army (estimate): about','\u0627\u0644\u062c\u064a\u0634 (\u062a\u0642\u062f\u064a\u0631): \u0646\u062d\u0648'],
+ ['Nuclear: Yes','\u0646\u0648\u0648\u064a: \u0646\u0639\u0645'],
+ ['Nuclear: No','\u0646\u0648\u0648\u064a: \u0644\u0627'],
+ ['Recent decisions','\u0627\u0644\u0642\u0631\u0627\u0631\u0627\u062a \u0627\u0644\u0623\u062e\u064a\u0631\u0629'],
+ ['Nothing yet.','\u0644\u0627 \u0634\u064a\u0621 \u0628\u0639\u062f.'],
+ ['Grow the economy','\u062a\u0646\u0645\u064a\u0629 \u0627\u0644\u0627\u0642\u062a\u0635\u0627\u062f'],
+ ['Secure its borders','\u062a\u0623\u0645\u064a\u0646 \u062d\u062f\u0648\u062f\u0647\u0627'],
+ ['Win regional influence','\u0643\u0633\u0628 \u0627\u0644\u0646\u0641\u0648\u0630 \u0627\u0644\u0625\u0642\u0644\u064a\u0645\u064a'],
+ ['Become self-sufficient','\u062a\u062d\u0642\u064a\u0642 \u0627\u0644\u0627\u0643\u062a\u0641\u0627\u0621 \u0627\u0644\u0630\u0627\u062a\u064a'],
+ ['Build a stronger army','\u0628\u0646\u0627\u0621 \u062c\u064a\u0634 \u0623\u0642\u0648\u0649']];
+P3.arUi=X;
+const LV=X;
+function fix(t){
+ const s=t.trim();if(!s||!/[A-Za-z]/.test(s))return t;
+ if(X.hasOwnProperty(s)){const i=t.indexOf(s);return t.slice(0,i)+X[s]+t.slice(i+s.length)}
+ let m;
+ if((m=/^(\d+) \/ 100, (Hostility|Tension|Neutral|Friendship|Alliance)$/.exec(s)))return m[1]+' / 100\u060c '+LV[m[2]];
+ if((m=/^(.*?\d+%)\s*\u00b7\s*(?:(\d+) to go|done)$/.exec(s)))return m[1]+' \u00b7 '+(m[2]?'\u0645\u062a\u0628\u0642\u0651\u064d '+m[2]:'\u0627\u0643\u062a\u0645\u0644');
+ if((m=/^Slow drift toward the natural level \((loss|gain)\)$/.exec(s)))return X['Slow drift toward the natural level']+' ('+(m[1]==='loss'?'\u062e\u0633\u0627\u0631\u0629':'\u0645\u0643\u0633\u0628')+')';
+ /* Treasurer monthly report (core10 mail body, stored English): "Power: N made, M used (short). Mood: ..." split over three text nodes */
+ const I=function(v){return '\u2066'+v+'\u2069'};
+ if((m=/^Power: (\d+) made, (\d+) used \($/.exec(s)))return '\u0627\u0644\u0637\u0627\u0642\u0629: \u0627\u0644\u0645\u0646\u062a\u064e\u062c '+I(m[1])+'\u060c \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u064e\u0645 '+I(m[2])+' (';
+ if((m=/^\)\. Mood: (\d+)%\. Tax rate: (\d+)\.$/.exec(s)))return '). \u0627\u0644\u0645\u0632\u0627\u062c: '+I(m[1]+'%')+'. \u0627\u0644\u0636\u0631\u064a\u0628\u0629: '+I(m[2])+'.';
+ if((m=/^Short of: (.+)\.$/.exec(s))){const R=(typeof RESN9!=='undefined')?RESN9:{};const names=m[1].split(', ').map(function(n){const k=Object.keys(R).find(function(x){return R[x]===n})||n;try{return tok10('{res}',{res:k})}catch(e){return n}});return '\u064a\u0646\u0642\u0635\u0643: '+names.join('\u060c ')+'.'}
+ if((m=/^(\d+) to go$/.exec(s)))return '\u0645\u062a\u0628\u0642\u0651\u064d '+m[1];
+ /* phrases inside a longer text node (the country card: "Aggressive (Pressures and expands)", "Goal: ...") */
+ let o=t,ch=false;
+ Object.keys(X).filter(function(k){return (k.length>=7||/^(Trader|Cautious|Aggressive|Opportunist|Isolationist)$/.test(k))&&k!=='Relations with you:'&&k!=='Slow drift toward the natural level'}).sort(function(a,b){return b.length-a.length}).concat(SUB.map(function(x){return x[0]})).forEach(function(k){if(o.indexOf(k)>=0&&!/^(Why|Neutral|Tension|Hostile|Cautious)$/.test(k)){const v=X.hasOwnProperty(k)?X[k]:SUB.find(function(x){return x[0]===k})[1];o=o.split(k).join(v);ch=true}});
+ return ch?o:t}
+P3.arUiFix=fix;
+function pass(root){if(!ar()||!root)return;try{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const a=[];let n;while(n=w.nextNode())a.push(n);
+ a.forEach(function(n){const v=n.nodeValue;if(!v||!/[A-Za-z]/.test(v))return;const r=fix(v);if(r!==v)n.nodeValue=r})}catch(e){}}
+P3.arUiPass=pass;
+try{const mo=new MutationObserver(function(ms){if(!ar())return;ms.forEach(function(m){if(m.type==='characterData'){const v=m.target.nodeValue,r=v&&/[A-Za-z]/.test(v)?fix(v):v;if(r!==v)m.target.nodeValue=r}else m.addedNodes.forEach(function(n){if(n.nodeType===3){const v=n.nodeValue,r=fix(v);if(r!==v)n.nodeValue=r}else if(n.nodeType===1)pass(n)})})});
+ mo.observe(document.body,{childList:true,subtree:true,characterData:true})}catch(e){}
+const _l=window.lang22;if(typeof _l==='function')window.lang22=function(){const r=_l.apply(this,arguments);try{pass(document.body)}catch(e){}return r};
+
+if(/^#p3t88/.test(location.hash)){setTimeout(async function(){const out={err:[]};const sl=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+ try{P3.testGame('DZA');closeModal();
+  const strings=Object.keys(X).concat(SUB.map(function(x){return x[0]}));out.strings=strings.length;
+  /* A: every fixed string, bare, in both languages */
+  const box=document.createElement('div');box.id='t88';document.body.appendChild(box);
+  const mkbox=function(){box.innerHTML='';const nodes=strings.concat(['52 / 100, Neutral','12 / 100, Tension','70% \u00b7 54 to go','100% \u00b7 done','5 to go','Power: 90 made, 95 used (','). Mood: 55%. Tax rate: 20.','Short of: iron, wood.']).map(function(s){const e=document.createElement('span');e.textContent=s;box.appendChild(e);return[s,e]});return nodes};
+  PREF22.lang='en';try{lang22()}catch(e){};let nodes=mkbox();await sl(50);
+  nodes.forEach(function(x){if(x[1].textContent!==x[0])out.err.push('english changed: '+x[0])});
+  PREF22.lang='ar';try{lang22()}catch(e){};try{AR4apply()}catch(e){};nodes=mkbox();await sl(80);
+  const bad=[];nodes.forEach(function(x){const t=x[1].textContent;if(/[A-Za-z]{3,}/.test(t))bad.push(x[0]+' -> '+t)});
+  if(bad.length)out.err.push('bare latin: '+bad.slice(0,4).join(' | '));
+  /* B: real surfaces in Arabic: stance + personality on every country sheet, relation card tabs, victory */
+  const surf={};const rd=function(tag,root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),a=[];let n;while(n=w.nextNode()){let t=n.nodeValue;const r=t.trim()&&window.AR4tu&&AR4tu(t.trim());a.push(r||t)}
+   const full=a.join(' ');const lat=full.replace(/[\u0600-\u06FF]+/g,' ').replace(/\b[A-Z][A-Z0-9]{1,}\b/g,'').match(/[A-Za-z]{3,}/g)||[];(surf[tag]=surf[tag]||[]).push.apply(surf[tag],lat.map(function(w){const k=full.indexOf(w);return w+'@'+full.slice(Math.max(0,k-25),k+25).replace(/\s+/g,' ')}))};
+  const isos=Object.keys(CD).filter(function(i){return i!==MY&&CD[i].m}).slice(0,40);
+  for(const i of isos){openSheet(i,3);await sl(30);const d=[].slice.call(document.querySelectorAll('.dlg')).pop();if(d)rd('sheet',d);closeModal()}
+  S.mm10='rel';for(const i of isos.slice(0,12)){try{modeCard11(i);await sl(30);const d=[].slice.call(document.querySelectorAll('.dlg,#mc11,.mcard')).pop();if(d)rd('relcard',d)}catch(e){}}
+  openVictory();await sl(100);{const d=[].slice.call(document.querySelectorAll('.dlg')).pop();if(d)rd('victory',d)}closeModal();
+  out.surfaces=Object.keys(surf).map(function(k){return k+':'+surf[k].length});
+  Object.keys(surf).forEach(function(k){if(surf[k].length)out.err.push(k+' latin: '+Array.from(new Set(surf[k])).slice(0,6).join(','))});
+ }catch(e){out.err.push('x '+e.message)}
+ P3.report('P3T88',out)},3000)}
 })();
 
 </script>
