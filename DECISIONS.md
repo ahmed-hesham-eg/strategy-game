@@ -15,3 +15,17 @@ Decisions made under "do not ask, choose the most reasonable option, record it" 
 
 ## #12 — Item 4 ships in slices (2026-12-02)
 Item 4 (diplomatic inbox) is the largest player-feel item. Slice 1, shipped with item 3: the Diplomacy tab groups letters by country (flag, leader, unread, deadline badge) with a per-country thread and interleaved relation-reason lines. Slice 2 (next batch): structured message cards per type (want/offer/deadline/consequences) and reply choices (accept/counter/decline) with a likely-reaction preview. Reason: a single mega-batch would delay the verifier loop; the slices are independently shippable, matching Ahmed's "the rest follow in next batches" rule for item 3 content.
+
+## #13 - Item 3 batch 2 + item 4 slice 3 (2026-12-02)
+- Item 3 batch 2: two-sentence "What it means for you" lines for the next 30 most frequent events (9 weight-3 + 21 weight-2). 50 of 241 events now carry means; the rest follow in later batches.
+- Item 4 slice 3 (lt22): typed letters offer/request/proposal/ultimatum/thank-you/complaint, voice per LEAD26 personality (hawk/trader/prince/scholar/fox), replies Accept/Counter/Decline as buttons, counter success probability shown on the button (personality + relations).
+- Letters never lapse while unseen (Ahmed's standing rule from item 2, applied to letters); the clock starts at first thread render. Silence costs stated on the card.
+- Ultimatum triggers: a repeated failed crisis with the same country (tens27) or an AI buildup left standing 10 days (war44 press). Accepting an ultimatum raises relations enough to resolve the tens27 crisis naturally.
+- Counter probabilities: hawk .35, prince .45, fox .5, scholar .6, trader .65, plus (relations-50)/200, clamped 15-90%.
+
+## #14 - Item 3 batch 3 + card compaction (2026-12-02)
+- Item 3 batch 3: two-sentence means for the next 30 weight-2 events (80 of 241 total now).
+- Letter cards (lt22 + a19) compacted to fit 844x390 without scrolling: 11px info lines, merged accept/decline line, counter probability shown as "Counter ~NN%" on the button. Sticky-button approach tried and reverted (it overlayed the text).
+
+## #15 - Item 3 batch 4 (2026-12-02)
+- Two-sentence means for the next 30 weight-2 events (110 of 241 total). Remaining 131 (mostly weight-1) continue in later batches.
