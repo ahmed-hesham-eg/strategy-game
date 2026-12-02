@@ -185,3 +185,6 @@ All dialogs now size to min(62vw, 830px) (full width under 700px). Banner title 
 - Known open: gate reports Army chips=0 in its dirty sequence (clean runs pass at all sizes); under investigation.
 - Verifier (b) answer: ref03 info page = openSheet(iso,3) (SH.pg===3); pg 0-2 are action pages. openSheet('EGY',3) matches ref03 (deposits, UN votes, religion, ideology, balance of forces, attractions, stance, lobby).
 - Embassy gating (verifier 3): kept - actions needing an embassy route to the embassy dialog first; matches dead-tile pattern.
+
+## #56 chips wipe fix (2026-12-02)
+- explain_gate's Army chips=0 root cause: fshow('army',...,{re:renderArmy}) re-renders the hub on every game tick, wiping inserted chips. Fix: renderArmy/renderGov wrapped to re-run chips() synchronously after each re-render; MutationObserver re-adds chips if any other wipe removes them. explain_gate BAD [] at 844x390.

@@ -11111,9 +11111,11 @@ function chips(){try{var ds=document.querySelectorAll('.dlg.mdl, .dlg');for(var 
  var P=document.querySelectorAll('#stat .sc');if(P.length<4)continue;var h='<div class="m9chips">';
  for(var i=0;i<4;i++){h+='<div class="m9c" data-i="'+i+'"><span>'+NM[i]+'</span><b>'+P[i].textContent.replace(/[^0-9a-zA-Z.%\/ ]/g,'').trim()+'</b></div>'}
  h+='</div>';bn.insertAdjacentHTML('afterend',h);
+ if(d._m9mo)d._m9mo.disconnect();var mo=new MutationObserver(function(){if(!d.querySelector('.m9chips')&&d.isConnected){mo.disconnect();d._m9mo=null;chips()}});mo.observe(d,{childList:true,subtree:true});d._m9mo=mo;
  d.querySelectorAll('.m9c').forEach(function(c){c.onclick=function(e){e.stopPropagation();var P2=document.querySelectorAll('#stat .sc');P2[+c.dataset.i].click()}})}}catch(e){}}
 ['openGov','openArmy','openCountry34'].forEach(function(n){var f=window[n];if(!f)return;window[n]=function(){var r=f.apply(this,arguments);try{chips();setTimeout(chips,250)}catch(e){}return r}});
 setInterval(function(){try{chips()}catch(e){}},400);
+['renderArmy','renderGov'].forEach(function(n){try{var f=window[n];if(typeof f==='function'&&!f._m9){window[n]=function(){var r=f.apply(this,arguments);try{chips()}catch(e){}return r};window[n]._m9=1}}catch(e){}});
 var st=document.createElement('style');st.id='m9chipcss';
 st.textContent='.m9chips{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px 8px 2px}.m9c{background:linear-gradient(#f6ecd2,#ead9ad);border:1px solid #cdb67f;border-radius:6px;text-align:center;color:#2b2418;padding:2px 2px 3px;cursor:pointer;min-height:40px}.m9c span{display:block;font-size:10px;opacity:.8}.m9c b{display:block;font-size:13px}';
 document.head.appendChild(st);
