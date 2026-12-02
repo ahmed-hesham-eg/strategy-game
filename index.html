@@ -10538,6 +10538,21 @@ window.ltReply22=function(act){
    if(rel>=60&&!hasPact&&(k==='scholar'||k==='fox')&&(A.cd[iso+':proposal']||-99)+60<S.day&&roll>=.11&&roll<.16){ltSend22(iso,'proposal',{line:'Their diplomats drafted the text already.'});break}}}
  }catch(e){try{const E=window.__lt22err||(window.__lt22err=[]);E.push(String(e&&e.message||e));if(E.length>20)E.shift()}catch(e2){}console.log('lt22',e)}return r}})();
 function iso0(p){return p.iso}
+/* item 6a: a monthly "State of the nation" letter from the cabinet. Every number has its cause beside it. */
+(function(){const _t=tickDay;tickDay=function(){const r=_t.apply(this,arguments);try{if(!MY||S.over||!S.day||S.day%30!==0)return r;
+ const sn=S.sn22,now={day:S.day,coins:S.coins,pop:S.pop,appr:S.appr};S.sn22=now;if(!sn)return r;
+ let pd=0;try{pd=(perDay()||{}).coins||0}catch(e){}
+ const dC=now.coins-sn.coins,dP=now.pop-sn.pop,dA=now.appr-sn.appr;
+ let top=null;const agg={};for(const iso in (S.rl22||{})){(S.rl22[iso]||[]).forEach(x=>{if(x.d>=sn.day){const k=iso+'|'+x.src;agg[k]=(agg[k]||0)+x.v}})}
+ for(const k in agg){if(!top||Math.abs(agg[k])>Math.abs(agg[top]))top=k}
+ const rel=top?(CD[top.split('|')[0]].name+' '+(agg[top]>0?'+':'')+Math.round(agg[top])+': '+top.split('|')[1]):'no big change this month';
+ const row=(a,b,c)=>'<p class="pt" style="font-size:12px;margin:0 0 4px"><b>'+a+':</b> '+b+' <span style="opacity:.8">Cause: '+c+'</span></p>';
+ const body=row('Treasury',(dC>=0?'+':'-')+fmt(Math.abs(dC))+' this month','net income is '+(pd>=0?'+':'-')+fmt(Math.abs(pd))+' a day at a tax rate of '+(S.taxr||20)+'%.')
+  +row('Mood',Math.round(now.appr)+'% ('+(dA>=0?'+':'')+dA.toFixed(1)+' points)','taxes at '+(S.taxr||20)+'% and the decisions you took.')
+  +row('Population',fmt(now.pop)+' ('+(dP>=0?'+':'-')+fmt(Math.abs(dP))+')','food supply and the growth of the economy.')
+  +row('Relations','the biggest move was',rel+'.');
+ inbox10({cat:'politics',title:'State of the nation: '+dd10(S.day),from:'Cabinet',body:body})
+ }catch(e){try{(window.__lt22err||(window.__lt22err=[])).push('sotn '+e)}catch(e2){}}return r}})();
 /* slice 4: the round close button's icon was 5px wider than the button and widened the dialog scroll area */
 (function(){const st=document.createElement('style');st.id='xb22';st.textContent='.xb{overflow:hidden}';document.head.appendChild(st)})();
 

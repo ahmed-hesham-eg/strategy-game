@@ -64,3 +64,6 @@ Slice definition (parent gave ordering authority): the three typed letters missi
 - By design a drop of 6 or more sends only a complaint (the damage is large and the reason is on the card); a warning needs a drop of 4 to 5.9 with relations under 40, so the two do not stack on the same day.
 - Warning card: shorter accept/decline text, and the answer buttons are sticky at the bottom of the pane so they never clip at 844x390. The dialog 5px horizontal overflow was the close button icon; fixed. tests/slice4_layout.py asserts for offer, request, proposal, ultimatum and warning that the buttons end inside the pane and there is no horizontal overflow.
 - a2_price "You import undefined": the cause line now falls back to "goods" when no resource is set. A scan of all story beats (cause line and text) finds no "undefined", "NaN", "[object" or "null".
+
+## 25. Item 6a: monthly State of the nation letter (challenge floor and leader soul, first part)
+Every 30 days the cabinet sends a letter: treasury, mood, population, biggest relations move, each with its cause. Information only, no forced choice. The warning ladder (#24) is the challenge floor. Full leader memory is deferred to the roadmap phases.
