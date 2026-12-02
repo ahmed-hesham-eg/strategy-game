@@ -10471,8 +10471,8 @@ function ltCard22(k){
  else{want='Payment of '+amt+' coins within the deadline'+(p.data.cause?' (cause: '+p.data.cause+')':'');acc='Relations +15, the crisis ends';dec='Relations -12, and the pressure continues';counter='Negotiate a smaller sum (they accept in about '+PACC+'% of cases)'}
  let h='<div style="background:rgba(255,244,214,.95);border:1.5px solid #b8912f;border-radius:8px;padding:4px 7px;margin:0 0 6px">';
  h+='<div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px"><div style="font-size:12px;font-weight:700">'+(p.type==='ultimatum'?'Ultimatum: '+nm:nm+' - '+p.type)+'</div><div style="font-size:10px;font-weight:700;color:#a81818;flex:none">Answer by '+by+'</div></div>';
- h+='<div style="font-size:11px;margin-top:1px;line-height:1.3"><b>'+(p.type==='offer'?'They offer:':'They want:')+'</b> '+want+'. <b>'+(p.type==='ultimatum'?'If you pay:':'If you accept:')+'</b> '+acc+'; <b>'+(p.type==='ultimatum'?'If you refuse:':'If you decline:')+'</b> '+dec+'; silence costs relations -'+(p.type==='request'?4:p.type==='ultimatum'?5:p.type==='warning'?3:2)+'.</div>';
- h+='<div style="display:flex;gap:6px;margin-top:3px;margin-bottom:2px"><div class="btn green" style="flex:1;font-size:11px;padding-top:4px;padding-bottom:4px" onclick="ltReply22(1)">'+(p.type==='ultimatum'?'Pay':'Accept')+'</div><div class="btn gold" style="flex:1;font-size:11px;padding-top:4px;padding-bottom:4px" title="Likely reaction: '+(PACC>=50?'accepts':'resists')+'" onclick="ltReply22(2)">Counter ~'+PACC+'%</div><div class="btn red" style="flex:1;font-size:11px;padding-top:4px;padding-bottom:4px" onclick="ltReply22(0)">'+(p.type==='ultimatum'?'Refuse':'Decline')+'</div></div></div>';
+ h+='<div style="display:flex;gap:6px;margin-top:3px;margin-bottom:3px"><div class="btn green" style="flex:1;font-size:11px;padding-top:4px;padding-bottom:4px" onclick="ltReply22(1)">'+(p.type==='ultimatum'?'Pay':'Accept')+'</div><div class="btn gold" style="flex:1;font-size:11px;padding-top:4px;padding-bottom:4px" title="Likely reaction: '+(PACC>=50?'accepts':'resists')+'" onclick="ltReply22(2)">Counter ~'+PACC+'%</div><div class="btn red" style="flex:1;font-size:11px;padding-top:4px;padding-bottom:4px" onclick="ltReply22(0)">'+(p.type==='ultimatum'?'Refuse':'Decline')+'</div></div>';
+h+='<div style="font-size:11px;margin-top:1px;line-height:1.3"><b>'+(p.type==='offer'?'They offer:':'They want:')+'</b> '+want+'. <b>'+(p.type==='ultimatum'?'If you pay:':'If you accept:')+'</b> '+acc+'; <b>'+(p.type==='ultimatum'?'If you refuse:':'If you decline:')+'</b> '+dec+'; silence costs relations -'+(p.type==='request'?4:p.type==='ultimatum'?5:p.type==='warning'?3:2)+'.</div></div>';
  return h}
 const _rc22=window.reqCard22;window.reqCard22=function(k){return (ltCard22(k)||'')+(_rc22?_rc22(k):'')};
 window.ltReply22=function(act){
@@ -10540,17 +10540,17 @@ window.ltReply22=function(act){
 function iso0(p){return p.iso}
 /* item 6a: a monthly "State of the nation" letter from the cabinet. Every number has its cause beside it. */
 (function(){const _t=tickDay;tickDay=function(){const r=_t.apply(this,arguments);try{if(!MY||S.over||!S.day||S.day%30!==0)return r;
- const sn=S.sn22,now={day:S.day,coins:S.coins,pop:S.pop,appr:S.appr};S.sn22=now;if(!sn)return r;
+ const now={day:S.day,coins:S.coins,pop:S.pop,appr:S.appr};const sn=S.sn22||{day:Math.max(0,S.day-30),coins:S.coins0||now.coins,pop:S.pop0||now.pop,appr:S.appr0||now.appr};S.sn22=now;
  let pd=0;try{pd=(perDay()||{}).coins||0}catch(e){}
  const dC=now.coins-sn.coins,dP=now.pop-sn.pop,dA=now.appr-sn.appr;
  let top=null;const agg={};for(const iso in (S.rl22||{})){(S.rl22[iso]||[]).forEach(x=>{if(x.d>=sn.day){const k=iso+'|'+x.src;agg[k]=(agg[k]||0)+x.v}})}
  for(const k in agg){if(!top||Math.abs(agg[k])>Math.abs(agg[top]))top=k}
- const rel=top?(CD[top.split('|')[0]].name+' '+(agg[top]>0?'+':'')+Math.round(agg[top])+': '+top.split('|')[1]):'no big change this month';
+ const rel=top?('the biggest move was '+CD[top.split('|')[0]].name+' '+(agg[top]>0?'+':'')+Math.round(agg[top])+', because '+top.split('|')[1]):'no big change this month';
  const row=(a,b,c)=>'<p class="pt" style="font-size:12px;margin:0 0 4px"><b>'+a+':</b> '+b+' <span style="opacity:.8">Cause: '+c+'</span></p>';
  const body=row('Treasury',(dC>=0?'+':'-')+fmt(Math.abs(dC))+' this month','net income is '+(pd>=0?'+':'-')+fmt(Math.abs(pd))+' a day at a tax rate of '+(S.taxr||20)+'%.')
   +row('Mood',Math.round(now.appr)+'% ('+(dA>=0?'+':'')+dA.toFixed(1)+' points)','taxes at '+(S.taxr||20)+'% and the decisions you took.')
   +row('Population',fmt(now.pop)+' ('+(dP>=0?'+':'-')+fmt(Math.abs(dP))+')','food supply and the growth of the economy.')
-  +row('Relations','the biggest move was',rel+'.');
+  +row('Relations',top?'moved this month':'steady',''+rel+'.');
  inbox10({cat:'politics',title:'State of the nation: '+dd10(S.day),from:'Cabinet',body:body})
  }catch(e){try{(window.__lt22err||(window.__lt22err=[])).push('sotn '+e)}catch(e2){}}return r}})();
 /* slice 4: the round close button's icon was 5px wider than the button and widened the dialog scroll area */

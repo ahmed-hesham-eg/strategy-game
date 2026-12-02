@@ -10,11 +10,11 @@ try:
     res={}
     for typ in ['offer','request','proposal','ultimatum','warning']:
         r=b.ev("""(()=>{try{const iso='ITA',A=lt22();A.pend=null;S.rel[iso]=30;
-          ltSend22(iso,'%s',{amount:123456,cause:'You embargoed their goods and closed the Suez route to their ships',line:'x'});
+          ltSend22(iso,'%s',{amount:123456,cause:'You embargoed their goods and closed the Suez route to their ships and seized a cargo vessel in the strait and refused every offer of talks',line:'x'});
           A.pend&&(A.pend.seen=null);S.mtab11='dip';openMail(iso);
           const btns=[...document.querySelectorAll('.dlg .btn')].filter(x=>/^(Accept|Pay|Counter|Decline|Refuse)/.test((x.textContent||'').trim()));
           if(!btns.length)return {err:'no buttons'};
-          let pane=btns[0].parentElement;while(pane&&!(pane.scrollHeight>pane.clientHeight+2&&/auto|scroll/.test(getComputedStyle(pane).overflowY)))pane=pane.parentElement;
+          let pane=btns[0].parentElement;while(pane&&!/auto|scroll|hidden/.test(getComputedStyle(pane).overflowY))pane=pane.parentElement;
           const pr=(pane||document.querySelector('.dlg')).getBoundingClientRect();
           const bb=Math.max(...btns.map(x=>x.getBoundingClientRect().bottom));
           const d=document.querySelector('.dlg');
