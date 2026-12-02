@@ -6232,7 +6232,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261202110000';
+window.BUILD50='20261202111400';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -8493,7 +8493,7 @@ ST.b({id:'a2_pressure',m:'Moving troops answers force with force; talking keeps 
 ST.b({id:'a2_price',m:'The price of {res} reaches factories and households alike. Absorb it, pass it on, or look for another supplier.',cat:'economy',from:'Treasury',gap:7,hard:80,lapse:12,
  title:'The price of {res}',
  text:'The world price of {res} moved against you this month. Your factories buy it, your households feel it, and the dealers know exactly how many days of stock you hold.',
- cause:function(c){return 'You import '+c.res+'. Stocks are '+(c.short.indexOf('food')>=0?'under a third of their peak':'thin')+', and the treasury covers '+Math.round(c.days)+' days.'},
+ cause:function(c){return 'You import '+(c.res?((window.RNAME&&RNAME[c.res])||c.res):'goods')+'. Stocks are '+(c.short.indexOf('food')>=0?'under a third of their peak':'thin')+', and the treasury covers '+Math.round(c.days)+' days.'},
  need:function(c){return c.short.length>0||!!c.res},
  adv:{fin:'Buy the dip or pay the peak. Waiting is a decision too.',ppl:'Bread and fuel are the two prices people can quote from memory.',for:'{nb} has stock and needs friends.'},
  opts:[{t:'Buy a stockpile now',cost:{coins:.07},fx:{res:{oil:+0.2,food:+0.2}},log:'You bought a stockpile of {res} while the price was low.'},
@@ -10467,8 +10467,8 @@ function ltCard22(k){
  if(p.type==='offer'){want='A standing trade deal at a friendly price';acc='A trade route opens (200 days), relations +6';dec='Relations -2';counter='Ask for better terms (they accept in about '+PACC+'% of cases)'}
  else if(p.type==='request'){want='A loan of '+amt+' coins';acc='Relations +6, and they remember it';dec='Relations -4';counter='Send half ('+fmt((p.data.amount||0)/2)+'): always accepted, relations +3'}
  else if(p.type==='proposal'){want='A non-aggression pact for 200 days';acc='The pact is signed, relations +3';dec='Relations -2';counter='Ask for a research pact instead (they accept in about '+PACC+'% of cases)'}
- else if(p.type==='warning'){want='You to stop: '+(p.data.cause||'your recent actions');acc='You promise to ease off: relations +3, the warning is withdrawn';dec='Relations -3, and the next letter is an ultimatum';counter='Explain your side (they accept in about '+PACC+'% of cases)'}
- else{want='Payment of '+amt+' coins within the deadline';acc='Relations +15, the crisis ends';dec='Relations -12, and the pressure continues';counter='Negotiate a smaller sum (they accept in about '+PACC+'% of cases)'}
+ else if(p.type==='warning'){want='You to stop: '+(p.data.cause||'your recent actions');acc='Ease off: relations +3, warning withdrawn';dec='Relations -3, then an ultimatum';counter='Explain your side (they accept in about '+PACC+'% of cases)'}
+ else{want='Payment of '+amt+' coins within the deadline'+(p.data.cause?' (cause: '+p.data.cause+')':'');acc='Relations +15, the crisis ends';dec='Relations -12, and the pressure continues';counter='Negotiate a smaller sum (they accept in about '+PACC+'% of cases)'}
  let h='<div style="background:rgba(255,244,214,.95);border:1.5px solid #b8912f;border-radius:8px;padding:4px 7px;margin:0 0 6px">';
  h+='<div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px"><div style="font-size:12px;font-weight:700">'+(p.type==='ultimatum'?'Ultimatum: '+nm:nm+' - '+p.type)+'</div><div style="font-size:10px;font-weight:700;color:#a81818;flex:none">Answer by '+by+'</div></div>';
  h+='<div style="font-size:11px;margin-top:1px;line-height:1.3"><b>'+(p.type==='offer'?'They offer:':'They want:')+'</b> '+want+'. <b>'+(p.type==='ultimatum'?'If you pay:':'If you accept:')+'</b> '+acc+'; <b>'+(p.type==='ultimatum'?'If you refuse:':'If you decline:')+'</b> '+dec+'; silence costs relations -'+(p.type==='request'?4:p.type==='ultimatum'?5:p.type==='warning'?3:2)+'.</div>';
@@ -10500,7 +10500,7 @@ window.ltReply22=function(act){
   if(p.type==='offer'){why('You declined the trade offer from '+nm);relEv22(iso,-2);out='You declined the offer from '+nm+'.'}
   else if(p.type==='request'){why('You declined the loan to '+nm);relEv22(iso,-4);out='You declined the request from '+nm+'.'}
   else if(p.type==='proposal'){why('You declined the pact with '+nm);relEv22(iso,-2);out='You declined the proposal from '+nm+'.'}
-  else if(p.type==='warning'){why('You dismissed the warning from '+nm);relEv22(iso,-3);A.ultOk[iso]=1;out='You dismissed the warning from '+nm+'. Expect an ultimatum if this continues.'}
+  else if(p.type==='warning'){why('You dismissed the warning from '+nm);relEv22(iso,-3);A.ultOk[iso]=1;(A.esc||(A.esc={}))[iso]={d0:S.day,cause:p.data.cause||'your recent actions'};out='You dismissed the warning from '+nm+'. Expect an ultimatum if this continues.'}
   else{why('You refused the ultimatum from '+nm);relEv22(iso,-12);out='You refused the ultimatum from '+nm+'. The pressure continues.'}
  }
  A.pend=null;window._relWhy='';
@@ -10514,6 +10514,8 @@ window.ltReply22=function(act){
  for(const iso in (S.rl22||{})){const a=S.rl22[iso];const last=a[a.length-1];if(!last)continue;if(last.v<=-6&&(A.cmpl[iso]||-99)+60<S.day&&S.day-last.d<2){A.cmpl[iso]=S.day;if(!S.cap[iso])ltSend22(iso,'complaint',{line:'Relations '+Math.round(last.v)+': '+last.src+'.'})}}
  /* warning: a drop in a cool relationship caused by the player, one step before an ultimatum */
  for(const iso in (S.rl22||{})){const a=S.rl22[iso];const last=a[a.length-1];if(!last||A.pend||S.cap[iso])continue;if(last.v<=-4&&(S.rel[iso]||50)<40&&S.day-last.d<2&&A.cmpl[iso]!==S.day&&(A.cd[iso+':warning']||-99)+90<S.day&&S.day>40){ltSend22(iso,'warning',{cause:last.src,line:'Relations '+Math.round(last.v)+': '+last.src+'. This is the step before an ultimatum.'});break}}
+ /* escalation: a dismissed or ignored warning becomes an ultimatum if relations stay under 35 for 20 days; it lapses after 60 days */
+ for(const iso in (A.esc||{})){const e=A.esc[iso];if(S.cap[iso]||S.day-e.d0>60||((S.rel[iso]||50)>=35&&S.day-e.d0>=20)){delete A.esc[iso];continue}if(S.day-e.d0>=20&&!A.pend&&(S.rel[iso]||50)<35){delete A.esc[iso];ltSend22(iso,'ultimatum',{amount:Math.round(UNIT()*1.5),cause:e.cause,line:'You ignored our warning about: '+e.cause+'. Relations are still '+Math.round(S.rel[iso]||0)+'. This is the last demand before worse.'});break}}
  /* news: a friendly third country reports a new war or alliance, at most once in 15 days */
  if(S.day>30&&S.day%5===0&&S.day-(A.newsLast||-99)>=15){const ev=(W().r||[]).find(x=>(x.kind==='war'||x.kind==='alliance')&&x.a!==MY&&x.b!==MY&&x.since>=S.day-15&&CD[x.a]&&CD[x.b]);if(ev){const cs=Object.keys(CD).filter(i=>i!==MY&&i!==ev.a&&i!==ev.b&&!S.cap[i]&&(S.rel[i]||40)>=50&&(A.cd[i+':news']||-99)+45<S.day).sort();const src=cs[hash('nw'+S.day)%Math.max(1,cs.length)];if(src){A.newsLast=S.day;ltSend22(src,'news',{line:CD[ev.a].name+(ev.kind==='war'?' and '+CD[ev.b].name+' are at war. ':' and '+CD[ev.b].name+' signed an alliance. ')+'Cause: '+((ev.why||'').toString().slice(0,80).replace(/[.]+$/,'')||'rising tension between them')+'. No reply is needed. It may change your options with both.'})}}}
  /* ultimatum triggers: a repeated crisis with the same country, or an AI buildup left standing */
@@ -10522,7 +10524,7 @@ window.ltReply22=function(act){
  try{if(window.A44){const u=(A44().ult||[]).find(x=>x.b===MY&&S.day-x.d0>=10&&!x.lt22);if(u&&!A.pend&&!S.cap[u.a]){u.lt22=1;ltSend22(u.a,'ultimatum',{amount:Math.round(UNIT()*1.5),line:'Their army stands near your border. Pay, or they will take what they want.'})}}}catch(e){}
  /* lapse: only after the letter was seen */
  if(A.pend&&A.pend.seen&&S.day-A.pend.seen>=A.pend.lapse){const p=A.pend;A.pend=null;const nm=CD[p.iso].name;
-  const cost=p.type==='request'?4:p.type==='ultimatum'?5:p.type==='warning'?3:2;if(p.type==='warning')A.ultOk[p.iso]=1;window._relWhy='You never answered the '+p.type+' from '+nm;relEv22(iso0(p),-cost);window._relWhy='';
+  const cost=p.type==='request'?4:p.type==='ultimatum'?5:p.type==='warning'?3:2;if(p.type==='warning'){A.ultOk[p.iso]=1;(A.esc||(A.esc={}))[p.iso]={d0:S.day,cause:p.data.cause||'your recent actions'}}window._relWhy='You never answered the '+p.type+' from '+nm;relEv22(iso0(p),-cost);window._relWhy='';
   inbox10({cat:'diplomacy',tab:'dip',iso:p.iso,title:'No answer to '+nm,from:'Your office',body:'<p class="pt" style="font-size:12px">You never answered the '+p.type+' from '+nm+'. Relations -'+cost+'.</p>'})}
  /* generation: calm cadence, one choice letter at a time, not while a decision waits */
  if(!A.pend&&S.day>40&&S.day-A.last>=10&&!(S.scene9&&S.scene9.id)&&!(window.a19&&a19().req)){
@@ -10536,6 +10538,8 @@ window.ltReply22=function(act){
    if(rel>=60&&!hasPact&&(k==='scholar'||k==='fox')&&(A.cd[iso+':proposal']||-99)+60<S.day&&roll>=.11&&roll<.16){ltSend22(iso,'proposal',{line:'Their diplomats drafted the text already.'});break}}}
  }catch(e){try{const E=window.__lt22err||(window.__lt22err=[]);E.push(String(e&&e.message||e));if(E.length>20)E.shift()}catch(e2){}console.log('lt22',e)}return r}})();
 function iso0(p){return p.iso}
+/* slice 4: the round close button's icon was 5px wider than the button and widened the dialog scroll area */
+(function(){const st=document.createElement('style');st.id='xb22';st.textContent='.xb{overflow:hidden}';document.head.appendChild(st)})();
 
 /* dip42: the diplomatic inbox on NATURAL ticks - real letters must group by country */
 if(location.hash==='#dip42'){setTimeout(()=>{const out={err:[]};try{

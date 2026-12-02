@@ -17,6 +17,14 @@ try:
       o.sample=(H.match(/They want:[^\\n]{0,160}/)||[''])[0];
       const r0=S.rel[iso];ltReply22(3);o.after3=[Math.round(S.rel[iso]-r0),!!A.ultOk[iso],A.pend];
       ltSend22(iso,'warning',{cause:'test',line:'x'});const r1=S.rel[iso];ltReply22(1);o.after1=Math.round(S.rel[iso]-r1);
+      ltSend22('ITA','warning',{cause:'You embargoed their goods',line:'x'});S.rel['ITA']=28;ltReply22(3);
+      const A2=lt22();o.esc=!!(A2.esc&&A2.esc['ITA']);
+      const d0=S.day;for(let n=0;n<22;n++){S.rel['ITA']=Math.min(S.rel['ITA'],28);tickDay()}
+      o.ult=A2.pend&&A2.pend.type;o.ultCause=A2.pend&&A2.pend.data&&A2.pend.data.cause;
+      o.ultMail=(S.inbox10||[]).filter(x=>x.ltype==='ultimatum').map(x=>x.title);
+      A2.pend=null;
+      ltSend22('FRA','warning',{cause:'test2',line:'x'});S.rel['FRA']=60;const pp=lt22().pend;pp.seen=S.day-30;tickDay();
+      o.lapseEsc=!!(lt22().esc&&lt22().esc['FRA']);
       const W0=W().r.length;W().r.push({a:'FRA',b:'DEU',kind:'war',since:S.day,until:S.day+90,why:'Border dispute'});
       S.rel['CAN']=70;A.newsLast=-99;S.day=Math.ceil(S.day/5)*5-1;tickDay();
       o.news=(S.inbox10||[]).filter(x=>x.ltype==='news').map(x=>x.title+' | '+(x.body||'').replace(/<[^>]+>/g,'').slice(0,160));
