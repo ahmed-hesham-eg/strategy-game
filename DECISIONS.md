@@ -158,3 +158,6 @@ The map ticker moved to the top under the top bar (one line, clipped) so it neve
 
 ## #49 M9-HUD3
 Own-country panel chips fixed (they were not shown because of a wrong global check); entry points: tap the flag at the top right, or openCountry34(). Bottom-left grid and the centre strip are now dark translucent icon-only buttons (no gold frame, no labels; titles stay as tooltips). The centre strip stays for reachability (Leader, Govt, Build, World have no entry in the menu). 360x640 top bar: values 12px, arrows and small deltas hidden so five chips fit. Government dialog is limited to the screen height and scrolls inside.
+
+## #50 M9a3 map base
+Same single SVG filter, retuned: land is tan in deserts and green where vegetated (hue turn removed, saturation 2.5, warmer curve); fine noise texture on land (fractal noise, low alpha) for a forest/relief grain; coastal shallows are brighter cyan (#5fd3f2 at 70%). No new tiles.
