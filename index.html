@@ -1650,10 +1650,13 @@ function selectStart(i){const c=CD[i];if(!c)return;S.sel=i;const p=profile(i),t=
   pb.innerHTML='<div class="pkflag">'+flag(i,54,36)+'</div><div class="pkmid"><div class="pkname">'+c.name+' <span>'+p.title+'</span></div><div class="pkstat">'+ic('head',14)+fmt(c.pop)+'<span style="width:12px;display:inline-block"></span>'+ic('arm',14)+fmt(c.army)+'<span style="width:12px;display:inline-block"></span>'+ic('coin',14)+fmt(c.coins)+'</div><div class="pktxt">'+p.text+'</div><div class="pkrel"><b>Friendly states:</b> '+relNames(t.allies)+'. <b>Rivals:</b> '+relNames(t.rivals)+'. <b>Tense:</b> '+relNames(t.tense)+'</div></div><div class="btn gold pkgo" onclick="beginGame(\''+i+'\')">Play as<br>'+c.name+'</div>';
   drawMap()}
 function seedAlliances(){const c=CD[MY],L=Object.values(CD).filter(x=>x.iso!==MY).map(x=>({iso:x.iso,v:S.rel[x.iso],pop:x.pop,d:Math.hypot(x.m.cx-c.m.cx,x.m.cy-c.m.cy)}));
-  L.filter(x=>x.v>=78).sort((a,b)=>b.v-a.v).slice(0,4).forEach(x=>{fl(x.iso).alliance=true;fl(x.iso).embassy=true});
-  L.filter(x=>x.v>=62&&x.pop>5e6).sort((a,b)=>b.v-a.v).slice(0,6).forEach(x=>{fl(x.iso).embassy=true});
-  L.filter(x=>x.v>=66&&x.pop>5e6).sort((a,b)=>a.d-b.d).slice(0,3).forEach(x=>{fl(x.iso).trade=true});
+  S._sd={};const sd=(i,k)=>{(S._sd[i]=S._sd[i]||{})[k]=1};
+  L.filter(x=>x.v>=78).sort((a,b)=>b.v-a.v).slice(0,4).forEach(x=>{fl(x.iso).alliance=true;fl(x.iso).embassy=true;sd(x.iso,'alliance');sd(x.iso,'embassy')});
+  L.filter(x=>x.v>=62&&x.pop>5e6).sort((a,b)=>b.v-a.v).slice(0,6).forEach(x=>{fl(x.iso).embassy=true;sd(x.iso,'embassy')});
+  L.filter(x=>x.v>=66&&x.pop>5e6).sort((a,b)=>a.d-b.d).slice(0,3).forEach(x=>{fl(x.iso).trade=true;sd(x.iso,'trade')});
   L.filter(x=>x.v<=8&&x.pop>5e6).slice(0,2).forEach(x=>{});}
+/* real player contact: excludes start-seeded ties; adjacency, war, a tie made in play */
+function metMe26(iso){const f=(S.fl&&S.fl[iso])||{},sd=(S._sd&&S._sd[iso])||{};if(Object.keys(f).some(k=>f[k]&&k!=='spied'&&k!=='ts'&&k!=='sd'&&k!=='as'&&k[0]!=='_'&&!sd[k]))return true;const A=window.ADJ22;const adj=(Array.isArray(A)?A:((A||{})[MY]||[])).includes(iso);if(adj)return true;if(S._wd&&S._wd[iso]!==undefined)return true;if(window.war47of&&war47of(iso))return true;return false}
 function applyProfile(){const c=CD[MY];const s=Math.max(.004,Math.pow(c.pop/332.6e6,.85));S.s=s;
   S.pop=c.pop;S.pop0=c.pop;S.popDelta=Math.round(c.pop*3.9e-6);
   const dep=c.dep||[];const bo={derrick:'oil',iron:'iron',sawmill:'wood',concrete:'concrete',gold:'gold',rubber:'rubber',rare:'rare',uranium:'uranium'};
@@ -4223,7 +4226,7 @@ function openLeader26(iso){
   try{
     const L=leader(iso),m=mood(iso),c=CD[iso];
     const likes={army:'Likes a strong army.',trade:'Likes trade and open ports.',gift:'Likes gifts and respect.',research:'Likes research and peace.',any:'Hard to read.'}[L.p.up];
-    const fl0=(S.fl&&S.fl[iso])||{},met=Object.keys(fl0).some(k=>fl0[k])||(S.q||[]).some(q=>q&&q.iso===iso)||!!(S.mact&&Object.keys(S.mact).length&&false);const wd=(S._wd&&S._wd[iso]!==undefined)||(window.war47of&&war47of(iso));const msg=wd?'We remember the war. Do not expect warm words from us yet.':!met?(m.r>=55?'We have heard good things about you. Let us get to know each other.':'We have not dealt with you before. Show us what kind of neighbour you will be.'):m.r<40?L.p.ch:(m.r>=55?L.p.fr:'We are watching. Nothing more to say for now.');
+    const fl0=(S.fl&&S.fl[iso])||{},met=metMe26(iso)||(S.q||[]).some(q=>q&&q.iso===iso);const wd=(S._wd&&S._wd[iso]!==undefined)||(window.war47of&&war47of(iso));const msg=wd?'We remember the war. Do not expect warm words from us yet.':!met?(m.r>=55?'We have heard good things about you. Let us get to know each other.':'We have not dealt with you before. Show us what kind of neighbour you will be.'):m.r<40?L.p.ch:(m.r>=55?L.p.fr:'We are watching. Nothing more to say for now.');
     const h='<div class="bn">'+flag(iso,22,15)+'<span>'+L.title+' '+L.name+'</span></div>'
      +'<div class="mbody" style="display:flex;gap:10px;align-items:flex-start;padding:8px">'
      +'<div style="flex:none;width:96px;height:96px;border:2px solid #b8912f;border-radius:6px;overflow:hidden">'+(window.portrait60?'<img src="assets/prem/leader'+portrait60(iso).n+'.webp" alt="" style="width:100%;height:100%;object-fit:cover">':face(L,96))+'</div>'
@@ -4253,7 +4256,7 @@ tickDay=function(){const r=_td.apply(this,arguments);
     S.l26next=S.day+14+H('n26'+S.day)%13;
     const ids=Object.keys(CD).filter(i=>i!==MY&&!(S.cap&&S.cap[i])&&CD[i].army).sort((a,b)=>CD[b].army-CD[a].army).slice(0,12);
     if(!ids.length)return r;
-    const iso=ids[H('p26'+S.day)%ids.length],L=leader(iso),m=mood(iso),adj26=((window.ADJ22||{})[MY]||[]).includes(iso),fk26=(S.fl&&S.fl[iso])||{},known26=adj26||Object.keys(fk26).some(k=>fk26[k])||(S._wd&&S._wd[iso]!==undefined),hostile=m.r<35&&known26;
+    const iso=ids[H('p26'+S.day)%ids.length],L=leader(iso),m=mood(iso),known26=metMe26(iso),hostile=m.r<35&&known26;
     inbox10({cat:'diplomacy',title:hostile?'Challenge from '+CD[iso].name:'Message from '+CD[iso].name,from:L.title+' '+L.name,
       body:'<p class="pt" style="font-size:12px">'+(hostile?L.p.ch:(!known26||m.r<35?'We have not dealt with you before. Let us see what kind of partner you will be.':L.p.fr))+'</p><p class="pt" style="font-size:12px">Attitude: <b>'+m.t+'</b>. Open their country to answer.</p>'});
     S.l26log=(S.l26log||0)+1;
@@ -6007,8 +6010,9 @@ trDays=function(){const d=dist(TR.iso)||0;return Math.max(2,Math.min(30,Math.rou
 /* fix50: unaffordable actions: grey buttons plus a red "Not enough" line that names what is missing */
 function gate50(cost,sel){try{const miss=[];for(const r in cost){const have=r==='coins'?S.coins:S.res[r]||0;if(have<cost[r])miss.push('Not enough '+(r==='coins'?'coins':(RNAME[r]||r))+' (need '+fmt(Math.ceil(cost[r]))+', have '+fmt(Math.floor(have))+')')}
  if(!miss.length)return;const bs=[...document.querySelectorAll('#f2 .btn.two,#f1 .btn.two')].filter(b=>/^(runAct|doBuild|doTrade|doTrain)\(/.test(b.getAttribute('onclick')||''));if(!bs.length||document.querySelector('.un50'))return;
- bs.forEach(b=>{b.style.filter='grayscale(1)';b.style.opacity='.55';b.style.pointerEvents='none';b.setAttribute('aria-disabled','true')});
+ bs.forEach(b=>{b.style.filter='grayscale(1)';b.style.opacity='.55';b.setAttribute('aria-disabled','true');b._miss50=miss.join('. ')});
  const p=bs[0].parentNode;p.insertAdjacentHTML('beforebegin','<div class="un50" style="color:#b01818;font-weight:700;font-size:12px;text-align:center;padding:4px 8px;background:#fbe9e7;border-radius:6px;margin:4px 8px">'+miss.join('. ')+'</div>')}catch(e){}}
+if(!window._grey50){window._grey50=1;document.addEventListener('click',function(e){try{const t=e.target&&e.target.closest?e.target.closest('.btn.two[aria-disabled="true"]'):null;if(t&&t._miss50){e.preventDefault();e.stopPropagation();toast(t._miss50)}}catch(_){}},true)}
 window.gateRun50=function(){try{if(document.querySelector('.un50'))return;const b=[...document.querySelectorAll('#f2 .btn.two,#f1 .btn.two')].map(x=>x.getAttribute('onclick')||'').find(x=>/^(runAct|doBuild|doTrade|doTrain)\(/.test(x));if(!b)return;
  if(b[2]==='B'){gate50(bmCost())}else if(/^doBuild/.test(b))gate50(bmCost());else if(/^doTrade/.test(b))gate50({coins:trPrice()});else if(/^doTrain/.test(b))gate50(tuCost());else{const m=/runAct\('([^']+)',(\d)/.exec(b);if(m){const a=ACTS.find(x=>x.k===m[1]),c=CD[SH.iso];gate50(m[2]==='1'?{}:actCost(a,c))}}}catch(e){}};setInterval(function(){gateRun50()},300);(function(){let t=0;const mo=new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){gateRun50()},30)});['f1','f2'].forEach(function(id){const el=document.getElementById(id);if(el)mo.observe(el,{childList:true,subtree:true})})})();
 /* fix50: build missions count every plant finished after acceptance, even if the building counter was rebased or reset */
@@ -6221,7 +6225,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261202085340';
+window.BUILD50='20261202091500';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -8204,7 +8208,7 @@ function show(b){const q=Q();const cx=ST.cx();
  try{ST.res(b,tk)}catch(e){}
  S.scene9={id:b.id,tk:tk,d0:S.day};q.pending=b.id;P3.st().story=q;
  try{inbox10({cat:b.cat||'politics',title:tok10(b.title,tk),from:b.from||'Your office',story:b.id,
-   body:'<p class="pt" style="font-size:12px">Why now: '+tok10('{cause}',tk)+'</p><p class="pt" style="font-size:12px;opacity:.85">It waits for you until you read it. After that, you have '+(b.lapse||14)+' days; silence is an answer.</p><div class="btn gold" style="margin-top:6px" onclick="openScene9()">Open the chapter</div>'});
+   body:'<p class="pt" style="font-size:12px">Why now: '+tok10('{cause}',tk)+'</p><p class="pt" style="font-size:12px;opacity:.85">It waits for you until you read it. After that, you have '+(typeof scene9Lapse22==='function'?scene9Lapse22():(b.lapse||14))+' days; silence is an answer.</p><div class="btn gold" style="margin-top:6px" onclick="openScene9()">Open the chapter</div>'});
   try{ST.mailStamp&&ST.mailStamp(b,tk)}catch(e){console.log('mail stamp',e)}
   wnews(tickLine(b,tk))}catch(e){console.log('story show',e)}}
 
@@ -8936,7 +8940,7 @@ ST.mailSync=function(){(S.inbox10||[]).forEach(function(m){if(!m.story||!m.sc)re
  try{ST.res(b,tk)}catch(e){}
  m.title=tok10((ev&&ev.title)||b.title,tk);
  m.from=m.sfrom;
- const lap=b.lapse||14;
+ const lap=(S.scene9&&S.scene9.id===b.id&&typeof scene9Lapse22==='function'?scene9Lapse22():(b.lapse||(window.CFG10&&window.CFG10.expireDays)||14));
  m.body='<p class="pt" style="font-size:12px">'+'Why now: '+m.sc.en+'</p><p class="pt" style="font-size:12px;opacity:.85">'+'It waits for you until you read it. After that, you have '+lap+' days; silence is an answer.'+'</p>'+(S.scene9&&S.scene9.id===b.id?'<div class="btn gold" style="margin-top:6px" onclick="openScene9()">'+'Open the chapter'+'</div>':'')})};
 /* is the inbox on screen? the list buttons, or the Inbox title in either language */
 ST.mailShown=function(){const ds=document.querySelectorAll('.dlg');const d=ds[ds.length-1];if(!d)return false;
@@ -10048,8 +10052,8 @@ try{const _pe=pickEvent10;pickEvent10=function(){
   return null}}catch(e){}
  return _pe.apply(this,arguments)}}catch(e){}
 /* deadline floor: never expires while unseen or open; after opening, at least 30s + 1s per 4 words before it can lapse */
-try{const _os9=openScene9;openScene9=function(){const it=S.scene9;const r=_os9.apply(this,arguments);
- try{if(it&&!it.seen){it.seen=1;it.d0=S.day;const c=card10(it);const txt=c?(c.title+' '+(c.ev&&c.ev.opts?c.ev.opts.map(o=>o.t||'').join(' '):'')+' '+(c.body||'')):'';it.words=txt.split(/\s+/).filter(Boolean).length;it.openAt=Date.now()}}catch(e){}return r}}catch(e){}
+try{const _os9=openScene9;openScene9=function(){const it=S.scene9;try{if(it&&!it.seen){it.seen=1;it.d0=S.day}}catch(e){}const r=_os9.apply(this,arguments);
+ try{if(it){const c=card10(it);const txt=c?(c.title+' '+(c.ev&&c.ev.opts?c.ev.opts.map(o=>o.t||'').join(' '):'')+' '+(c.body||'')):'';it.words=txt.split(/\s+/).filter(Boolean).length;it.openAt=Date.now()}}catch(e){}return r}}catch(e){}
 window.anyWin50=function(){try{return !!((typeof F2!=='undefined'&&F2&&F2.style.display!=='none'&&F2.innerHTML)||(typeof F1!=='undefined'&&F1&&F1.style.display!=='none'&&F1.innerHTML)||document.querySelector('.dlg'))}catch(e){return false}};
 window.deadlineGuard50=function(){try{const it=(typeof S!=='undefined'&&S)&&S.scene9;
  if(it&&!(window.isStory9&&isStory9())){
@@ -10453,12 +10457,10 @@ function ltCard22(k){
  else if(p.type==='request'){want='A loan of '+amt+' coins';acc='Relations +6, and they remember it';dec='Relations -4';counter='Send half ('+fmt((p.data.amount||0)/2)+'): always accepted, relations +3'}
  else if(p.type==='proposal'){want='A non-aggression pact for 200 days';acc='The pact is signed, relations +3';dec='Relations -2';counter='Ask for a research pact instead (they accept in about '+PACC+'% of cases)'}
  else{want='Payment of '+amt+' coins within the deadline';acc='Relations +15, the crisis ends';dec='Relations -12, and the pressure continues';counter='Negotiate a smaller sum (they accept in about '+PACC+'% of cases)'}
- let h='<div style="background:rgba(255,244,214,.95);border:1.5px solid #b8912f;border-radius:8px;padding:5px 7px;margin:0 0 6px">';
- h+='<div style="font-size:12px;font-weight:700">'+(p.type==='ultimatum'?'Ultimatum: '+nm:nm+' - '+p.type)+'</div>';
- h+='<div style="font-size:11px;margin-top:1px"><b>'+(p.type==='offer'?'They offer:':'They want:')+'</b> '+want+'</div>';
- h+='<div style="font-size:11px"><b>'+(p.type==='ultimatum'?'If you pay:':'If you accept:')+'</b> '+acc+' &middot; <b>'+(p.type==='ultimatum'?'If you refuse:':'If you decline:')+'</b> '+dec+'</div>';
- h+='<div style="font-size:11px;font-weight:700;color:#a81818;margin-top:1px">Answer by '+by+'; silence costs relations -'+(p.type==='request'?4:p.type==='ultimatum'?5:2)+'.</div>';
- h+='<div style="display:flex;gap:6px;margin-top:4px;margin-bottom:8px"><div class="btn green" style="flex:1;font-size:11px;padding-top:4px;padding-bottom:4px" onclick="ltReply22(1)">'+(p.type==='ultimatum'?'Pay':'Accept')+'</div><div class="btn gold" style="flex:1;font-size:11px;padding-top:4px;padding-bottom:4px" title="Likely reaction: '+(PACC>=50?'accepts':'resists')+'" onclick="ltReply22(2)">Counter ~'+PACC+'%</div><div class="btn red" style="flex:1;font-size:11px;padding-top:4px;padding-bottom:4px" onclick="ltReply22(0)">'+(p.type==='ultimatum'?'Refuse':'Decline')+'</div></div></div>';
+ let h='<div style="background:rgba(255,244,214,.95);border:1.5px solid #b8912f;border-radius:8px;padding:4px 7px;margin:0 0 6px">';
+ h+='<div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px"><div style="font-size:12px;font-weight:700">'+(p.type==='ultimatum'?'Ultimatum: '+nm:nm+' - '+p.type)+'</div><div style="font-size:10px;font-weight:700;color:#a81818;flex:none">Answer by '+by+'</div></div>';
+ h+='<div style="font-size:11px;margin-top:1px;line-height:1.3"><b>'+(p.type==='offer'?'They offer:':'They want:')+'</b> '+want+'. <b>'+(p.type==='ultimatum'?'If you pay:':'If you accept:')+'</b> '+acc+'; <b>'+(p.type==='ultimatum'?'If you refuse:':'If you decline:')+'</b> '+dec+'; silence costs relations -'+(p.type==='request'?4:p.type==='ultimatum'?5:2)+'.</div>';
+ h+='<div style="display:flex;gap:6px;margin-top:3px;margin-bottom:2px"><div class="btn green" style="flex:1;font-size:11px;padding-top:4px;padding-bottom:4px" onclick="ltReply22(1)">'+(p.type==='ultimatum'?'Pay':'Accept')+'</div><div class="btn gold" style="flex:1;font-size:11px;padding-top:4px;padding-bottom:4px" title="Likely reaction: '+(PACC>=50?'accepts':'resists')+'" onclick="ltReply22(2)">Counter ~'+PACC+'%</div><div class="btn red" style="flex:1;font-size:11px;padding-top:4px;padding-bottom:4px" onclick="ltReply22(0)">'+(p.type==='ultimatum'?'Refuse':'Decline')+'</div></div></div>';
  return h}
 const _rc22=window.reqCard22;window.reqCard22=function(k){return (ltCard22(k)||'')+(_rc22?_rc22(k):'')};
 window.ltReply22=function(act){
@@ -10613,6 +10615,22 @@ if(location.hash==='#dip43'){setTimeout(()=>{const out={err:[]},o={};try{
  const r3=S.rel.RUS!==undefined?S.rel.RUS:relBase(MY,'RUS');
  ltReply22(0);
  if(!(r3-S.rel.RUS>=10))out.err.push('refusal did not cost relations enough');
+ /* F: card buttons fit inside the scroll pane at 844x390 for every letter type */
+ o.fit={};
+ ['offer','request','proposal','ultimatum'].forEach(tp=>{try{
+  if(lt22().pend)ltReply22(0);
+  ltSend22('FRA',tp,{amount:1000,line:'test'});
+  S.mtab11='dip';openMail('FRA');
+  const bs=[...F2.querySelectorAll('[onclick^="ltReply22"]')];
+  if(!bs.length){out.err.push(tp+': no card buttons');return}
+  let pane=bs[0].parentElement;while(pane&&pane!==F2){const oy=getComputedStyle(pane).overflowY;if(oy==='auto'||oy==='scroll')break;pane=pane.parentElement}
+  if(!pane||pane===F2){out.err.push(tp+': no scroll pane');return}
+  const pb=pane.getBoundingClientRect().bottom;
+  bs.forEach(x=>{const bb=x.getBoundingClientRect().bottom;if(bb>pb+0.5)out.err.push(tp+': button bottom '+Math.round(bb)+' past pane bottom '+Math.round(pb))});
+  o.fit[tp]=Math.round(pb-bs[0].getBoundingClientRect().bottom)
+ }catch(e){out.err.push(tp+' fit: '+String(e))}});
+ try{if(lt22().pend)ltReply22(0)}catch(e){}
+ try{closeModal()}catch(e){}
  if(out.err.length)out.err.push('DIP43 FAIL');
 }catch(e){out.err.push(String(e))}
  const p=document.createElement('pre');p.id='auditout';p.textContent='AUDIT '+JSON.stringify(out)+'\nNAT '+JSON.stringify(o.natural||{});document.body.appendChild(p)},1400)}

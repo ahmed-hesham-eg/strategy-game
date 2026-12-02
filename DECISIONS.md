@@ -38,3 +38,9 @@ Playtester S24: a food contract delivered with only a toast. Decision: every con
 
 ## #18 — oath/decision copy says the decHold9 truth on both surfaces (2026-12-02)
 Letter and chapter screen contradicted each other ("does not expire" vs "Open for 12 days"). Both now say the same rule: unread = waits forever; once read = lapse days, silence is an answer. Chapter screen computes the true remaining days.
+
+## #19 — start-seeded ties are not "contact" (2026-12-02)
+seedAlliances() gives the player embassies/trade/alliances at game start with high-relation countries; those flags made the leader letter say "Your kindness is remembered" to a country the player never touched. Decision: seeded flags are recorded in S._sd and greetings/known26 use metMe26() = adjacency, war, or a tie earned in play. Seeded flags still drive treaties and trade mechanics as before.
+
+## #20 — decision mail lapse number comes from scene9Lapse22() (2026-12-02)
+The story letter hardcoded b.lapse||14 while the chapter screen computed the true window (story lapse, HOLDCAP force-expiry, or CFG10.expireDays), so a letter could say 14 days when the real window was 12. Both mail builders now call scene9Lapse22() with the just-created S.scene9, so the letter and the chapter screen always agree.
