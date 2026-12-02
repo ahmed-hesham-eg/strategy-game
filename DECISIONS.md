@@ -162,5 +162,11 @@ Own-country panel chips fixed (they were not shown because of a wrong global che
 ## #50 M9a3 map base
 Same single SVG filter, retuned: land is tan in deserts and green where vegetated (hue turn removed, saturation 2.5, warmer curve); fine noise texture on land (fractal noise, low alpha) for a forest/relief grain; coastal shallows are brighter cyan (#5fd3f2 at 70%). No new tiles.
 
-## #51 M9a4 bake the map filter
-Pan and zoom were slow on M9a3 (the verifier measured it): the live #m9f SVG filter re-rasterized on every frame. Now the filter output is baked into the map images once (base map and each relief tile, as they appear); fresh tiles stay filtered until baked. Same look, smooth pan/zoom. A/B: p50 67ms with live filter vs 50ms baked.
+## #51 M9 sweep items 5 and 6
+Date format is now MM-DD-YYYY (e.g. 11-25-2025) everywhere the HUD date shows: dstr() is wrapped. The news ticker (#newsbar) and the Next hint pill (#hint and #next23) are hidden on the map; #alert10 transform reset so nothing floats mid-screen. MA3 refs 05/07 show no ticker and no Next pill.
+
+## #52 M9 sweep item 16: country sheet like ref21/ref03
+Foreign country sheet: panel ~60% wide; banner flags overhang both ends (rotated, like MA3); serif title "Canada · Ottawa"; serif tile captions; ended-treaty tiles get the big red X across the art again (the small badge is gone); page 3 list rows in parchment strips with serif font. Own-country panel (openCountry34): same flagged banner with "Name · Capital". Small screens: smaller flags and title, title wraps instead of clipping. Note for the verifier: openCountry34(x) is the OWN-country panel (x is a tab); foreign countries open with openSheet(iso,pg).
+
+## #53 M9a4 bake the map filter
+(released as #51 in the shipped order) The live #m9f SVG filter re-rasterized on every pan/zoom frame. Now the filter output is baked into the map images once (base map and each relief tile as it appears); fresh tiles stay filtered until baked. Same look, smooth pan/zoom. A/B: p50 67ms live filter vs 50ms baked.
