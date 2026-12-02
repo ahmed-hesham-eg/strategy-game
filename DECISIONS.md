@@ -133,3 +133,5 @@ Gold remains the premium currency for now. The MA3 parity spec may revisit it. N
 - Trees already match ref06/10/17: 5 tier columns I..V, named techs, level pips 0/5, rising tier costs, fast-forward on the active row.
 - Our trees have more rows than MA3's 5. Not cut: removing techs would change balance, which strict parity forbids. Recorded as a known difference.
 - 640px: research tree cells drop the icon and use smaller wrapped names so no mid-word breaks (verifier finding).
+
+40. M6b research visual parity (ref04/06/10/17): tall portrait hub cards with a photo-style image (assets/tech/c_*.webp, no real people), 148 distinct per-tech icons (assets/tech/t0..t147.webp), cells rebuilt as icon-left / name / clock+time / bar / n/5 / tier chip, dashed right-angle connectors, floating back arrow plus info button at the right edge. At 640px wide the tree scrolls sideways so names stay whole. Windows never pause the game: tests/nopause_gate.py opens 12 panels with the clock running (setSpeed 2) and checks the day advances and the speed stays. Result: all 12 pass. Earlier screenshots used S.speed without a timer; now they use setSpeed.
