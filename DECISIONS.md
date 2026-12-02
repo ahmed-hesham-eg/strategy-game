@@ -127,3 +127,8 @@ Gold remains the premium currency for now. The MA3 parity spec may revisit it. N
 - Build dialog already matched ref05/07 (cost rows, quantity, Max/+10, Rush, Build).
 - Bug fix: the service worker no longer skips waiting on install and the page only reloads after the player taps Update. A new deploy can no longer reload the page mid-play.
 - Bug fix: guide says Build (bottom bar), banner uses singular Plant at 1; leader portrait falls back to the drawn face if the image fails; leader images are precached.
+
+## 39. M6 research (parity)
+- Branch cards already show current research, days and progress. Progress now reads "n/total" like ref04 (the word "cards" removed).
+- Trees already match ref06/10/17: 5 tier columns I..V, named techs, level pips 0/5, rising tier costs, fast-forward on the active row.
+- Our trees have more rows than MA3's 5. Not cut: removing techs would change balance, which strict parity forbids. Recorded as a known difference.
