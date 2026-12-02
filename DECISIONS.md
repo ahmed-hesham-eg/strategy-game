@@ -86,3 +86,6 @@ S.fl22 tracks calm days. Calm means no pending letter, mood 45 or more, coins ab
 
 ## 30. Slice B built (leader soul)
 S.mem22[iso] keeps the last 5 answers (accepted, negotiated, declined) to a leader letters. New letters from that leader end with a Memory line naming the day and what you did. Trust shifts the counter chance by 4 points per net favour (max +-12). Probe: tests/mem_probe.py.
+
+## 31. Floor fix (batch 18)
+The floor stays quiet while: at war (a war record with you), food under 3000, a loan overdue, a blackout, a crisis chain pending, or a pending crisis/disaster/health/military scene. War, food, loan and blackout cap the calm counter at 30 days, so the first pressure comes at least 30 calm days after trouble ends. A crisis only delays the fire. If the buildup slot has no rival it falls to the next valid kind (shortage, then creditors); if none is valid nothing fires and the rotation is kept. Probe: tests/floor2_probe.py.

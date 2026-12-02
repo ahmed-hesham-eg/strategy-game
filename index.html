@@ -6232,7 +6232,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261202141000';
+window.BUILD50='20261202142000';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -10564,12 +10564,22 @@ toast=function(t){try{const now=Date.now();const ck=(window.event&&window.event.
 window.toastQ22=function(){return q.length}})();
 /* item 6b slice A: the challenge floor. If nothing hard has happened for 60 days and the nation is comfortable, one scaled pressure event fires (max one per 45 days). Every effect shows its cause. */
 (function(){const _t=tickDay;tickDay=function(){const r=_t.apply(this,arguments);try{floor22()}catch(e){try{(window.__lt22err||(window.__lt22err=[])).push('floor '+e)}catch(e2){}}return r};
+function trouble22(){try{
+ if(W().r.some(r=>r.kind==='war'&&(r.a===MY||r.b===MY)))return 'war';
+ if((S.res.food||0)<3000)return 'food';
+ if((S.loans||[]).some(l=>!l.done&&S.day>=l.due))return 'loan';
+ if((S.chain10||[]).length||(S.scene9&&/^(crisis|disaster|health|military)$/.test(S.scene9.cat||'')))return 'crisis';
+ if(S.bo&&S.bo.left>0)return 'blackout';
+ if(S.sc9&&S.sc9.open)return 'crisis'}catch(e){}return ''}
+window.trouble22=trouble22;
 function floor22(){if(!MY||S.over||!S.day||S.day<40)return;const F=S.fl22||(S.fl22={last:0,k:0,calm:0});
  const A=lt22();const hard=(A.pend)||S.appr<45||S.coins<=0;
- if(hard){F.calm=0;return}F.calm++;
- if(F.calm<60||S.day-F.last<45)return;
- const sc=1+Math.min(1.5,S.day/700);const me=CD[MY],id=ident9()||{};const kinds=['buildup','shortage','debt'];
- const kind=kinds[F.k%3];F.k++;F.last=S.day;F.calm=30;
+ if(hard){F.calm=0;return}
+ const tr=trouble22();if(tr&&tr!=='crisis'){F.calm=Math.min(F.calm,30);return}
+ F.calm++;
+ if(F.calm<60||S.day-F.last<45||tr)return;
+ const sc=1+Math.min(1.5,S.day/700);const me=CD[MY],id=ident9()||{};const kinds=['buildup','shortage','debt'];let kind=null;for(let i=0;i<3&&!kind;i++){const c=kinds[(F.k+i)%3];if(c==='buildup'&&!id.rival)continue;if(c==='debt'&&!(S.coins>0))continue;if(c==='shortage'&&!Object.keys(S.res||{}).length)continue;kind=c;F.k+=i}
+ if(!kind)return;F.k++;F.last=S.day;F.calm=30;
  let title,body;
  if(kind==='buildup'&&id.rival){const rv=id.rival,u=Math.round(8*sc);rv.army=Math.round(rv.army*(1+u/100));
   window._relWhy='A rival buildup near your border';relEv22(rv.iso,-3);window._relWhy='';
