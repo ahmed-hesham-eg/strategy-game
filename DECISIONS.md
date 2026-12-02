@@ -110,3 +110,9 @@ Gold remains the premium currency for now. The MA3 parity spec may revisit it. N
 - Research: 4 branch cards fully visible (art cropped to 60px), no clipped footer.
 - Menu: Resources and Population rows removed (duplicates of top chips). Top chips and left chips that shared one handler keep it on the first only; the rest are read-only until M7 gives each its (i) popup.
 - Trade dialog layout is left to M5 (needs its own rebuild). Build, State affairs, Treasury already share the parchment + teal header grammar.
+
+## #36 M3 country panel (5 tabs) from the spec
+- Tab order follows the MA3 refs: Diplomacy, Hostile, Gifts, Dossier, Relations, as the hex strip at the bottom (it was being overwritten by the hub row; fixed).
+- Removed from the panel as duplicates: War, "More", Trade with X, Declare war, Diplomacy/Hostile/Gifts button row, Dossier button, "START HERE" and "Open an embassy first" lines. Same actions stay as tiles (Trade Agreement, Attack Country). Blocked reasons still show as toast on tap.
+- Header carries a flag on both sides like MA3. 8 tiles per tab fit in a 4x2 grid at 844x390.
+- Content kept as ours: leader name and embassy chip in the stats row.
