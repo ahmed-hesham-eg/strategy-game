@@ -92,3 +92,6 @@ The floor stays quiet while: at war (a war record with you), food under 3000, a 
 
 ## 32. Floor fix 2 (batch 19)
 Food trouble is now relative: stock under 25% of its peak (absolute floor 3000). A war counts only while active: left above 0 and until in the future; ended wars are removed by the game anyway, and any war in the w47 list counts. Probe floor2 covers famine at 12% of peak and an ended war record.
+
+## #33 Gold stays our premium currency (parent decision, 2026-12-02 15:48)
+Gold remains the premium currency for now. The MA3 parity spec may revisit it. No code change.
