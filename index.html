@@ -2833,7 +2833,7 @@ const E=[
 {id:'e2_grid_tight',cat:'energy',title:'The grid is at its limit',text:'Power use is close to supply. One accident or a hot summer could cause blackouts.',mean:'Running this close to the limit risks real blackouts within days. Order new capacity now or accept the dark.',when:{elec:'tight'},weight:3,cooldown:35,next:{id:'e2_blackout',mean:'Four dark hours cost a day of work and a measure of patience. Repeated failures turn annoyance into anger.',days:12},opts:[{t:'Build more power now',fx:{coins:-0.06,appr:+1},log:'You ordered more power plants.'},{t:'Wait and watch',fx:{appr:-1},log:'The grid stayed tight.'}]},
 {id:'e2_fuel_price',cat:'energy',title:'Fuel prices jump',text:'A supplier cut deliveries and diesel doubled in a week.',mean:'Dear diesel raises the price of everything that moves, bread first. Subsidies calm the market and drain the treasury; high prices drain the mood.',when:{},weight:2,cooldown:60,opts:[{t:'Subsidise fuel',fx:{coins:-0.06,appr:+3},log:'You subsidised fuel.'},{t:'Let the price rise',fx:{appr:-4},log:'Fuel prices rose without help.'}]},
 {id:'e2_hydro_low',cat:'energy',title:'The dam is low',text:'Little rain this year. The reservoir is far below its usual level.',mean:'A low reservoir is a choice between thirsty farms and dark cities. Cut one, or buy power from a neighbour and pay for both.',when:{elec:'tight'},weight:2,cooldown:80,opts:[{t:'Cut water for farms',fx:{appr:-3},log:'Farms lost water to the dam.'},{t:'Buy power from a neighbour',fx:{coins:-0.04,appr:+1},log:'You bought power from a neighbour.'}]},
-{id:'e2_solar_farm',cat:'energy',title:'A solar offer',text:'A company offers to build a solar farm on empty land at its own cost.',mean:'Free power capacity at no build cost is rare; the land is the only price. Refusing keeps empty land and the current bill.',when:{elec:'tight'},weight:2,cooldown:90,opts:[{t:'Accept the offer',fx:{appr:+2,coins:-0.02},log:'The solar farm was approved.'},{t:'Refuse, keep the land',fx:{appr:-1},log:'You refused the solar farm.'}]},
+{id:'e2_solar_farm',cat:'energy',title:'A solar offer',text:'A company offers to build a solar farm on empty land at its own cost.',mean:'Accepting adds 10% power capacity (at least +40) at no build cost; the land is the only price. Refusing keeps empty land and the current bill.',when:{elec:'tight'},weight:2,cooldown:90,opts:[{t:'Accept the offer',fx:{appr:+2,coins:-0.02,solar:1},log:'The solar farm was approved: power capacity +10% (at least +40).'},{t:'Refuse, keep the land',fx:{appr:-1},log:'You refused the solar farm.'}]},
 {id:'e2_nuclear_debate',cat:'energy',title:'Nuclear debate',text:'Engineers want a nuclear plant. Others remember the accidents abroad.',mean:'A nuclear plant ends fuel imports for decades; an accident ends more than that. Gas and oil stay familiar and stay expensive.',when:{elec:'deficit'},weight:2,cooldown:100,opts:[{t:'Approve the plant',fx:{coins:-0.08,appr:-2},log:'The nuclear plant was approved.'},{t:'Stay with gas and oil',fx:{appr:+1},log:'You kept the old power mix.'}]},
 {id:'e2_meter_fraud',cat:'energy',title:'Meters are being cheated',text:'Thousands of households bypass the electricity meter.',mean:'Every bypassed meter is revenue the grid needs and a fine the honest pay for. New meters cost money; an amnesty costs principle.',when:{coinsDays:{lt:30}},weight:2,cooldown:70,opts:[{t:'Replace the meters',fx:{coins:-0.04,appr:-1},log:'New meters were installed.'},{t:'Amnesty for cheats',fx:{appr:+2,coins:+0.02},log:'A meter amnesty brought money in.'}]},
 {id:'e2_heat_wave',cat:'energy',title:'Heat wave',text:'Air conditioners run all day and demand breaks the record.',mean:'Extra demand strains the grid, and failing power in a heat wave is dangerous. Open cooling halls or ration electricity.',when:{elec:'tight'},weight:3,cooldown:50,opts:[{t:'Open cool public halls',fx:{coins:-0.03,appr:+3},log:'Cool halls opened for the public.'},{t:'Limit air conditioning',fx:{appr:-2},log:'Air conditioning was limited.'}]},
@@ -3091,7 +3091,7 @@ function openScene9(){const it=S.scene9;if(!it){openChron9();return}const c=card
  if(why)h+='<p class="pt" style="font-size:12px"><b>Why now:</b> '+why+' <span style="text-decoration:underline;cursor:pointer;opacity:.8" onclick="whyChain9()">Why is this happening?</span></p>';
  if(ev.mean)h+='<p class="pt" style="font-size:12px"><b>What it means for you:</b> '+tok10(ev.mean,tk)+'</p>';
  const AORD=({economy:['fin','ppl','war'],military:['war','for','fin'],politics:['ppl','for','fin'],energy:['fin','ppl','war'],disaster:['ppl','fin','war'],health:['ppl','fin','war'],diplomacy:['for','fin','war'],media:['ppl','spy','for'],crisis:['for','war','fin']})[c.cat]||['war','fin','for'];
- let shown=0;for(const k of AORD.concat(['war','fin','for','spy','ppl'])){if(shown>=3)break;if(ev.adv&&ev.adv[k]){h+=adv9(k,tok10(ev.adv[k],tk));shown++}}
+ let shown=0;const sn9={};for(const k of AORD.concat(['war','fin','for','spy','ppl'])){if(shown>=3)break;if(sn9[k])continue;sn9[k]=1;if(ev.adv&&ev.adv[k]){h+=adv9(k,tok10(ev.adv[k],tk));shown++}}
  h+='</div></div><div class="mfoot" style="flex-wrap:wrap;gap:6px">';
  ev.opts.forEach((o,i)=>{const nx=o.next?(((EVENTS.find(x=>x.id===o.next.id)||{}).title)||''):'';
   h+='<div class="btn '+(i?'green':'gold')+'" style="flex:1;min-width:150px;flex-direction:column;line-height:1.25;padding:4px 8px;height:auto" onclick="pick9('+i+')"><b style="font-size:12px">'+tok10(o.t,tk)+'</b><span style="font-size:11px;font-weight:700;background:rgba(255,248,224,.95);border-radius:6px;padding:2px 6px;margin-top:3px;text-shadow:none">'+pv10(o,tk)+(nx?' &middot; <span style="color:#7a4e00">Later: '+tok10(nx,tk)+'</span>':'')+'</span></div>'});
@@ -3254,7 +3254,7 @@ openMail=function(sel){const b=S.inbox10||[];const tab=S.mtab11||'all';const L=b
    if(tk3.whyE)r+='<p class="pt" style="font-size:12px;margin:0 0 4px"><b>Why now:</b> '+tk3.whyE+' <span style="text-decoration:underline;cursor:pointer;opacity:.8" onclick="whyChain9()">Why is this happening?</span></p>';
    if(c.ev.mean)r+='<p class="pt" style="font-size:12px;margin:0 0 4px"><b>What it means for you:</b> '+tok10(c.ev.mean,tk3)+'</p>';
    const AO3=({economy:['fin','ppl','war'],military:['war','for','fin'],politics:['ppl','for','fin'],energy:['fin','ppl','war'],disaster:['ppl','fin','war'],health:['ppl','fin','war'],diplomacy:['for','fin','war'],media:['ppl','spy','for'],crisis:['for','war','fin']})[m.cat]||['war','fin','for'];let sh3=0;
-   for(const k of AO3.concat(['war','fin','for','spy','ppl'])){if(sh3>=3)break;if(c.ev.adv&&c.ev.adv[k]){r+=adv9(k,tok10(c.ev.adv[k],c.tk));sh3++}}
+   const sn3={};for(const k of AO3.concat(['war','fin','for','spy','ppl'])){if(sh3>=3)break;if(sn3[k])continue;sn3[k]=1;if(c.ev.adv&&c.ev.adv[k]){r+=adv9(k,tok10(c.ev.adv[k],c.tk));sh3++}}
    r+='<div style="position:sticky;bottom:-7px;background:#f6efd8;padding-top:3px;margin:0 -2px">';
    c.ev.opts.forEach((o,j)=>{const nx=o.next?(((EVENTS.find(x=>x.id===o.next.id)||{}).title)||''):'';r+='<div class="btn '+(j?'green':'gold')+'" style="margin:4px 0 0;flex-direction:column;line-height:1.25;padding:3px 8px;height:auto" onclick="pickMail11('+j+')"><b style="font-size:12px">'+tok10(o.t,c.tk)+'</b><span style="font-size:11px;font-weight:700;background:rgba(255,248,224,.95);border-radius:6px;padding:2px 6px;margin-top:2px">'+pv10(o,c.tk)+(nx?' &middot; <span style="color:#7a4e00">Later: '+tok10(nx,c.tk)+'</span>':'')+'</span></div>'});
    r+='</div>'}
@@ -4907,7 +4907,7 @@ const UNK=[['cannon','can'],['officer','inf'],['exoskeleton','inf'],['armor','ta
 function eff22(b,r,c){const n=RTREE[b].rows[r][c].toLowerCase();
  if(b==='eco'){for(const k of RESK)if(n.includes(k[0]))return{t:'res',k:k[1],pct:5,txt:'+5% '+(RNAME[k[1]]||k[1])+' output per level'};if(/tax|value|trade|zone|port|rail/.test(n))return{t:'coin',pct:3,txt:'+3% tax income per level'};return{t:'prod',pct:1,txt:'+1% production on all buildings per level'}}
  if(b==='war'){for(const k of UNK)if(n.includes(k[0])){const u=UBYID[k[1]];return{t:'unit',k:k[1],pct:4,txt:'+4% power for '+u.n+' per level'}}return{t:'army',pct:1,txt:'+1% attack power per level'}}
- if(b==='dip')return{t:'dip',pct:2,txt:'+2% relation gains per level'};
+ if(b==='dip'){if(n==='benefits for embassy')return{t:'dip0',pct:5,txt:'Embassies cost 5% less per level (up to 25%)'};if(n==='negotiator')return{t:'dip0',pct:5,txt:'Pacts, alliances and trade deals cost 5% less per level'};return{t:'dip',pct:2,txt:'+2% relation gains per level'}}
  return{t:'space',pct:1,txt:'Moves your space program forward ('+(1)+' step per level)'}}
 window.eff22=eff22;window.nlocked=nlocked;
 function sum(f){let s=0;for(const b in RTREE)for(let r=0;r<NR;r++)for(let c=0;c<5;c++){const l=nlv(b,r,c);if(l){const e=eff22(b,r,c);s+=f(e,l,b)||0}}return s}
@@ -6232,7 +6232,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261202112200';
+window.BUILD50='20261202131500';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -10553,6 +10553,9 @@ function iso0(p){return p.iso}
   +row('Relations',top?'moved this month':'steady',''+rel+'.');
  inbox10({cat:'politics',title:'State of the nation: '+dd10(S.day),from:'Cabinet',body:body})
  }catch(e){try{(window.__lt22err||(window.__lt22err=[])).push('sotn '+e)}catch(e2){}}return r}})();
+/* batch 13: solar offer really adds power capacity, visible in the Treasury and a toast */
+(function(){const _eg=elecGen;elecGen=function(){return _eg.apply(this,arguments)+(S&&S.sol22||0)};
+const _f=fx10;fx10=function(o,it){const r=_f.apply(this,arguments);try{if(o&&o.fx&&o.fx.solar){const add=Math.max(40,Math.round(_eg()*0.10));S.sol22=(S.sol22||0)+add;toast('Solar farm built: power capacity +'+add)}}catch(e){}return r}})();
 /* slice 4: the round close button's icon was 5px wider than the button and widened the dialog scroll area */
 (function(){const st=document.createElement('style');st.id='xb22';st.textContent='.xb{overflow:hidden}';document.head.appendChild(st)})();
 

@@ -67,3 +67,6 @@ Slice definition (parent gave ordering authority): the three typed letters missi
 
 ## 25. Item 6a: monthly State of the nation letter (challenge floor and leader soul, first part)
 Every 30 days the cabinet sends a letter: treasury, mood, population, biggest relations move, each with its cause. Information only, no forced choice. The warning ladder (#24) is the challenge floor. Full leader memory is deferred to the roadmap phases.
+
+## 26. Batch 13 playtester fixes
+Solar offer now adds +10% power capacity (min +40) via S.sol22 in elecGen, with a toast and a log line. Duplicate adviser lines removed (both card renderers dedupe roles). Embassy and Negotiator research effect lines now match their unlock (5% cost cut per level). Known: the "Why now" line of an energy card is written when the event fires and is not refreshed when opened.
