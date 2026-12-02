@@ -588,6 +588,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -6251,7 +6252,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261202212426';
+window.BUILD50='20261202214105';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -11079,15 +11080,32 @@ st.textContent=[
 'html body #br #date{order:-1;width:100%;text-align:right;color:#fff;font-weight:700;font-size:12px;text-shadow:0 1px 2px #000,0 0 3px #000;margin:0 0 -1px}',
 'html body #br #pfchip{display:none!important}',
 'html body #br .qb{width:44px!important;height:40px!important}',
-'html body #newsbar{bottom:56px!important;left:156px!important;right:160px!important;width:auto!important}',
-'@media (max-height:400px){html body #bot #bl{grid-template-columns:repeat(3,40px);grid-auto-rows:40px;gap:3px!important}html body #bot #bl .qb:not(.q1):not(.q2):not(.q3){width:40px!important;height:40px!important}html body #newsbar{bottom:52px!important}}',
-'@media (max-width:420px){html body #bl{grid-template-columns:repeat(3,40px);grid-auto-rows:40px;gap:3px!important}html body #bot #bl .qb:not(.q1):not(.q2):not(.q3){width:40px!important;height:40px!important}html body #bot #nav{bottom:84px!important;left:6px!important;transform:none!important}html body #newsbar{bottom:166px!important;left:6px!important;right:6px!important}html body #br{width:136px}html body #br .qb{width:40px!important;height:36px!important}}'
+'html body #newsbar{top:48px!important;bottom:auto!important;left:60px!important;right:64px!important;width:auto!important}',
+'@media (max-height:400px){html body #bot #bl{grid-template-columns:repeat(3,40px);grid-auto-rows:40px;gap:3px!important}html body #bot #bl .qb:not(.q1):not(.q2):not(.q3){width:40px!important;height:40px!important}html body #newsbar{bottom:auto!important}}',
+'@media (max-width:420px){html body #bl{grid-template-columns:repeat(3,40px);grid-auto-rows:40px;gap:3px!important}html body #bot #bl .qb:not(.q1):not(.q2):not(.q3){width:40px!important;height:40px!important}html body #alert10{transform:translateY(34px)!important}html body #bot #nav{bottom:98px!important;left:6px!important;transform:none!important}html body #app #newsbar{top:48px!important;bottom:auto!important;left:58px!important;right:62px!important;height:22px!important;overflow:hidden!important;white-space:nowrap!important;text-overflow:ellipsis!important}html body #app #newsbar span{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;max-width:100%}html body #br{width:136px}html body #br .qb{width:40px!important;height:36px!important}}'
 ].join('');
 document.head.appendChild(st);
 setTimeout(function(){try{window.dispatchEvent(new Event('resize'))}catch(e){}},300);
 })();
 </script>
 
+
+<script>
+/* M9-HUD: the four figures of the old left pills are reachable from Government, Army and the own Country panel */
+(function(){
+var NM=['Power','Workers','Approval','Army power'];
+function chips(){try{var d=document.querySelector('.dlg.mdl, .dlg');if(!d||d.querySelector('.m9chips'))return;var bn=d.querySelector('.bn');if(!bn)return;
+ var t=(bn.textContent||'');var ok=/Government|^\s*Army/.test(t)||(window.CD&&window.MY&&t.indexOf(CD[MY].name)>=0&&!/Government/.test(t));if(!ok)return;
+ var P=document.querySelectorAll('#stat .sc');if(P.length<4)return;var h='<div class="m9chips">';
+ for(var i=0;i<4;i++){h+='<div class="m9c" data-i="'+i+'"><span>'+NM[i]+'</span><b>'+P[i].textContent.replace(/[^0-9a-zA-Z.%\/ ]/g,'').trim()+'</b></div>'}
+ h+='</div>';bn.insertAdjacentHTML('afterend',h);
+ d.querySelectorAll('.m9c').forEach(function(c){c.onclick=function(e){e.stopPropagation();var P2=document.querySelectorAll('#stat .sc');P2[+c.dataset.i].click()}})}catch(e){}}
+['openGov','openArmy','openCountry34'].forEach(function(n){var f=window[n];if(!f)return;window[n]=function(){var r=f.apply(this,arguments);try{chips();setTimeout(chips,250)}catch(e){}return r}});
+var st=document.createElement('style');st.id='m9chipcss';
+st.textContent='.m9chips{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px 8px 2px}.m9c{background:linear-gradient(#f6ecd2,#ead9ad);border:1px solid #cdb67f;border-radius:6px;text-align:center;color:#2b2418;padding:2px 2px 3px;cursor:pointer;min-height:40px}.m9c span{display:block;font-size:10px;opacity:.8}.m9c b{display:block;font-size:13px}';
+document.head.appendChild(st);
+})();
+</script>
 
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/strings_en.js"></script><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
 </body></html>
