@@ -44,3 +44,6 @@ seedAlliances() gives the player embassies/trade/alliances at game start with hi
 
 ## #20 — decision mail lapse number comes from scene9Lapse22() (2026-12-02)
 The story letter hardcoded b.lapse||14 while the chapter screen computed the true window (story lapse, HOLDCAP force-expiry, or CFG10.expireDays), so a letter could say 14 days when the real window was 12. Both mail builders now call scene9Lapse22() with the just-created S.scene9, so the letter and the chapter screen always agree.
+
+## #21 — construction/training rush pays Gold, not prestige (2026-12-02)
+Ahmed (10:24): remove the prestige Instantly rush on construction and training; replace with a rush paid in jewels or another scarce resource, with real cost logic, a cap or cooldown, and a visible cause for every number. Decision: the rush pays Gold (the scarce jewel-like resource; the game has no literal jewels). Build: max(2, ceil(days x 1.5 x qty^0.8)); training: max(2, ceil(days x 1.2)) — scaled by time and size, each factor named in the tooltip and the reason toast. A shared 20-day cooldown (S.rushCd) after any rush keeps it rare; the button shows the remaining rest days. Greyed rush buttons stay clickable and toast the reason (not enough gold, or crews resting). Research and diplomatic actions keep prestige Instantly, as Ahmed scoped the change to construction and training.
