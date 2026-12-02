@@ -584,6 +584,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -6247,7 +6248,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261202201156';
+window.BUILD50='20261202202844';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -11011,6 +11012,18 @@ document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closes
 })();
 </script>
 
+
+<script>
+/* M9a: MA3-style base map colours. Deep navy sea, vivid terrain. Same relief data, restyled by one filter. */
+(function(){
+var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('width','0');s.setAttribute('height','0');s.setAttribute('aria-hidden','true');s.style.cssText='position:absolute;width:0;height:0';
+s.innerHTML='<filter id="m9f" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix in="SourceGraphic" type="saturate" values="3.2" result="sat"/><feComponentTransfer in="sat" result="con"><feFuncR type="linear" slope="1.2" intercept="-.1"/><feFuncG type="linear" slope="1.32" intercept="-.1"/><feFuncB type="linear" slope="1.2" intercept="-.12"/></feComponentTransfer><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -9 0 9 0 -0.55" result="mask"/><feFlood flood-color="#0b3566" flood-opacity=".78"/><feComposite in2="mask" operator="in" result="navy"/><feMerge><feMergeNode in="con"/><feMergeNode in="navy"/></feMerge></filter>';
+document.body.appendChild(s);
+var st=document.createElement('style');st.id='m9acss';
+st.textContent='#world>image,#rtiles{filter:url(#m9f)}#vig22{opacity:.3}';
+document.head.appendChild(st);
+})();
+</script>
 
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/strings_en.js"></script><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
 </body></html>
