@@ -132,3 +132,4 @@ Gold remains the premium currency for now. The MA3 parity spec may revisit it. N
 - Branch cards already show current research, days and progress. Progress now reads "n/total" like ref04 (the word "cards" removed).
 - Trees already match ref06/10/17: 5 tier columns I..V, named techs, level pips 0/5, rising tier costs, fast-forward on the active row.
 - Our trees have more rows than MA3's 5. Not cut: removing techs would change balance, which strict parity forbids. Recorded as a known difference.
+- 640px: research tree cells drop the icon and use smaller wrapped names so no mid-word breaks (verifier finding).
