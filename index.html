@@ -585,6 +585,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -6248,7 +6249,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261202202844';
+window.BUILD50='20261202203931';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -11024,6 +11025,36 @@ st.textContent='#world>image,#rtiles{filter:url(#m9f)}#vig22{opacity:.3}';
 document.head.appendChild(st);
 })();
 </script>
+
+<script>
+/* M9 art pass: rendered 3D-look icons (own art) */
+(function(){
+var A9={wood:1,concrete:1,oil:1,iron:1,rare:1,rubber:1,uranium:1,water:1,salt:1,food:1,armor:1,barrel:1,engine:1};
+function im(f,s,c){return '<img class="a9 '+(c||'')+'" src="assets/art9/'+f+'.webp" width="'+s+'" height="'+s+'" alt="" draggable="false">'}
+var _ic=window.ic;
+window.ic=function(n,s,st){if(A9[n]&&!st)return im(n,s||22);return _ic.apply(this,arguments)};
+var _pd=window.pdot;
+window.pdot=function(k){return /^(moon|mars|venus|mercury|jupiter)$/.test(k)?'<i class="a9p">'+im('p_'+k,64)+'</i>':_pd(k)};
+var VM={helmet:'v_mil',book:'v_rel',embassy:'v_ide'};
+function fixV(){document.querySelectorAll('.vx .vt3 .vi').forEach(function(v,i){var k=['v_mil','v_rel','v_ide'][i];if(k&&!v.dataset.a9){v.dataset.a9=1;v.innerHTML=im(k,44)}})}
+function fixP(){document.querySelectorAll('.vx .pt2').forEach(function(d){var i=d.querySelector('i'),sp=d.querySelector('span');if(!i||i.dataset.a9)return;var k=(sp.textContent||'').trim().toLowerCase();if(/^(moon|mars|venus|mercury|jupiter)$/.test(k)){i.dataset.a9=1;i.className='a9p';i.innerHTML=im('p_'+k,64)}});var b=document.querySelector('.spx .big i'),t=document.querySelector('.bn span');if(b&&!b.dataset.a9&&t){var k2=t.textContent.trim().toLowerCase();if(/^(moon|mars|venus|mercury|jupiter)$/.test(k2)){b.dataset.a9=1;b.className='a9p';b.innerHTML=im('p_'+k2,64)}}}
+var _os=window.openSpace;window.openSpace=function(){var r=_os.apply(this,arguments);try{fixP()}catch(e){}return r};
+var _ov=window.openVictory;
+window.openVictory=function(){var r=_ov.apply(this,arguments);try{fixV();fixP()}catch(e){}return r};
+/* playtester S27 fixes: same Allies everywhere, thermal chip = per plant, info dialog starts at top */
+var _rt=window.relTable,RTC={};window.relTable=function(i){return RTC[i]||(RTC[i]=_rt.apply(this,arguments))};
+var _ib=window.infoBld;if(_ib)window.infoBld=function(){var r=_ib.apply(this,arguments);try{document.querySelectorAll('.mbody,.sbody,.dlg').forEach(function(e){e.scrollTop=0})}catch(e){}return r};
+function fixChip(){document.querySelectorAll('.bgrid .bcard').forEach(function(c){var m=(c.getAttribute('onclick')||'').match(/openBuildModal\('(\w+)'/);if(!m)return;var b=BYID[m[1]];if(!b||b.cat!=='p'||!b.elec)return;var ch=c.querySelector('.bchip');if(ch&&!ch.dataset.a9){ch.dataset.a9=1;ch.innerHTML=ic('bolt',16)+' +'+b.elec}})}
+setInterval(fixChip,400);
+var st=document.createElement('style');st.id='m9artcss';
+st.textContent='img.a9{display:inline-block;object-fit:contain;vertical-align:middle;flex:none;pointer-events:none}body .vx .pt2 i.a9p{background:none!important;overflow:visible}body .vx .pt2 i.a9p img,body .spx .big i.a9p img{width:100%;height:100%;filter:drop-shadow(0 2px 3px #0005)}body .spx .big i.a9p{background:none!important}'
++'body .stk .sr img.a9{width:26px;height:26px}'
++'@media (max-width:420px){body .vx .pt2 em{display:block!important;font-size:9px;margin-left:auto;white-space:nowrap}body .vx .pt2{gap:3px;padding:2px 3px}body .vx .pt2 span{font-size:10.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}'
++'@media (max-height:400px){body .vx{max-height:calc(100vh - 150px)}body .vx .vt3 .vi img.a9{width:34px;height:34px}body .vx h3{margin:2px 0}body .vx .pt2{min-height:30px;padding:1px 6px}body .vx .vt3{padding:2px 4px 3px}body .rkbar{height:24px;margin-top:2px}}';
+document.head.appendChild(st);
+})();
+</script>
+
 
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/strings_en.js"></script><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
 </body></html>
