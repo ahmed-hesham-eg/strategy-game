@@ -22,3 +22,7 @@ Item 4 (diplomatic inbox) is the largest player-feel item. Slice 1, shipped with
 - Letters never lapse while unseen (Ahmed's standing rule from item 2, applied to letters); the clock starts at first thread render. Silence costs stated on the card.
 - Ultimatum triggers: a repeated failed crisis with the same country (tens27) or an AI buildup left standing 10 days (war44 press). Accepting an ultimatum raises relations enough to resolve the tens27 crisis naturally.
 - Counter probabilities: hawk .35, prince .45, fox .5, scholar .6, trader .65, plus (relations-50)/200, clamped 15-90%.
+
+## #14 - Item 3 batch 3 + card compaction (2026-12-02)
+- Item 3 batch 3: two-sentence means for the next 30 weight-2 events (80 of 241 total now).
+- Letter cards (lt22 + a19) compacted to fit 844x390 without scrolling: 11px info lines, merged accept/decline line, counter probability shown as "Counter ~NN%" on the button. Sticky-button approach tried and reverted (it overlayed the text).
