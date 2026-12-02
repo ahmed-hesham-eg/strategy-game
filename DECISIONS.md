@@ -116,3 +116,8 @@ Gold remains the premium currency for now. The MA3 parity spec may revisit it. N
 - Removed from the panel as duplicates: War, "More", Trade with X, Declare war, Diplomacy/Hostile/Gifts button row, Dossier button, "START HERE" and "Open an embassy first" lines. Same actions stay as tiles (Trade Agreement, Attack Country). Blocked reasons still show as toast on tap.
 - Header carries a flag on both sides like MA3. 8 tiles per tab fit in a 4x2 grid at 844x390.
 - Content kept as ours: leader name and embassy chip in the stats row.
+
+## #37 M4 army + attack
+- Attack setup already matched ref01 (9 unit sliders, odds bar in the intel slot, cost row, Cancel, Attack X d.). No change.
+- Army: tapping a unit card opens a radial menu like ref11 (unit circle with Info, Train, Close). Disband is not in our game, so no disband button (no new features).
+- Verifier finding fixed (M1): at 640x360 the hub row no longer overlaps play/pause. Scroll-fade band removed on Government hub, Army and Research so it no longer cuts text. Government and Research tiles shrink at heights under 400px.
