@@ -3241,13 +3241,15 @@ openMail=function(sel){const b=S.inbox10||[];const tab=S.mtab11||'all';const L=b
  if(cur){const m=cur[0];const pend=m.ev&&S.scene9&&S.scene9.id===m.ev,c=pend?card10(S.scene9):null;
   r='<div style="display:flex;gap:8px;align-items:center;margin-bottom:5px">'+senderIcon11(m)+'<div><b style="font-size:13px;line-height:1.2">'+m.title+'</b><div style="font-size:11px;opacity:.75">'+(m.from||'')+' &middot; '+dd10(m.d)+'</div></div></div>';
   if(pend){if(window.decHold9&&decHold9()){r+='<div style="font-size:11px;font-weight:700;color:#7a4e00;margin-bottom:4px">This decision waits for you. It does not expire.</div>'}else{const left=Math.max(0,scene9Lapse22()-(S.day-S.scene9.d0));r+='<div style="font-size:11px;font-weight:700;color:'+(left<=7?'#a81818':'#7a4e00')+';margin-bottom:4px">Reply by '+dd10(S.scene9.d0+scene9Lapse22()-1)+' ('+left+' days left)</div>'}}
-  r+='<div style="height:128px;border-radius:6px;overflow:hidden;border:1.5px solid #b8912f;display:flex;justify-content:center;background:#2a3a4a;margin-bottom:6px"><div style="width:100%;height:128px">'+actThumb(evArt13(m.ev,m.cat),104).replace('slice','meet')+'</div></div>';
+  r+='<div style="height:64px;border-radius:6px;overflow:hidden;border:1.5px solid #b8912f;display:flex;justify-content:center;background:#2a3a4a;margin-bottom:4px"><div style="width:100%;height:64px">'+actThumb(evArt13(m.ev,m.cat),52).replace('slice','meet')+'</div></div>';
   if(c){const tk3=c.tk||{};r+='<p class="pt" style="font-size:12px;margin:0 0 4px">'+c.text+'</p>';
    if(tk3.whyE)r+='<p class="pt" style="font-size:12px;margin:0 0 4px"><b>Why now:</b> '+tk3.whyE+' <span style="text-decoration:underline;cursor:pointer;opacity:.8" onclick="whyChain9()">Why is this happening?</span></p>';
    if(c.ev.mean)r+='<p class="pt" style="font-size:12px;margin:0 0 4px"><b>What it means for you:</b> '+tok10(c.ev.mean,tk3)+'</p>';
    const AO3=({economy:['fin','ppl','war'],military:['war','for','fin'],politics:['ppl','for','fin'],energy:['fin','ppl','war'],disaster:['ppl','fin','war'],health:['ppl','fin','war'],diplomacy:['for','fin','war'],media:['ppl','spy','for'],crisis:['for','war','fin']})[m.cat]||['war','fin','for'];let sh3=0;
    for(const k of AO3.concat(['war','fin','for','spy','ppl'])){if(sh3>=3)break;if(c.ev.adv&&c.ev.adv[k]){r+=adv9(k,tok10(c.ev.adv[k],c.tk));sh3++}}
-   c.ev.opts.forEach((o,j)=>{const nx=o.next?(((EVENTS.find(x=>x.id===o.next.id)||{}).title)||''):'';r+='<div class="btn '+(j?'green':'gold')+'" style="margin:4px 0 0;flex-direction:column;line-height:1.25;padding:3px 8px;height:auto" onclick="pickMail11('+j+')"><b style="font-size:12px">'+tok10(o.t,c.tk)+'</b><span style="font-size:11px;font-weight:700;background:rgba(255,248,224,.95);border-radius:6px;padding:2px 6px;margin-top:2px">'+pv10(o,c.tk)+(nx?' &middot; <span style="color:#7a4e00">Later: '+tok10(nx,c.tk)+'</span>':'')+'</span></div>'})}
+   r+='<div style="position:sticky;bottom:-7px;background:#f6efd8;padding-top:3px;margin:0 -2px">';
+   c.ev.opts.forEach((o,j)=>{const nx=o.next?(((EVENTS.find(x=>x.id===o.next.id)||{}).title)||''):'';r+='<div class="btn '+(j?'green':'gold')+'" style="margin:4px 0 0;flex-direction:column;line-height:1.25;padding:3px 8px;height:auto" onclick="pickMail11('+j+')"><b style="font-size:12px">'+tok10(o.t,c.tk)+'</b><span style="font-size:11px;font-weight:700;background:rgba(255,248,224,.95);border-radius:6px;padding:2px 6px;margin-top:2px">'+pv10(o,c.tk)+(nx?' &middot; <span style="color:#7a4e00">Later: '+tok10(nx,c.tk)+'</span>':'')+'</span></div>'});
+   r+='</div>'}
   else r+=(m.body||(m.ev?'<p class="pt">No answer was given. The matter passed.</p>':'<p class="pt" style="font-size:12px">'+(m.text||'')+'</p>'))}
  fmodal('<div class="dlg mdl" style="width:min(720px,calc(100% - 12px));height:calc(100% - 10px)"><div class="bn"><span>Inbox</span></div><div style="display:flex;gap:3px;padding:4px 8px 0;overflow-x:auto;flex:none">'+t+'</div><div style="display:flex;flex:1;min-height:0;margin:0 8px;border:1px solid #9a7a2a;background:#f6efd8"><div style="width:42%;overflow:auto;border-right:1px solid #9a7a2a">'+l+'</div><div style="flex:1;overflow:auto;padding:7px">'+r+'</div></div><div class="mfoot" style="flex:none"><div class="btn green" onclick="closeModal()">Close</div><div class="btn gold" onclick="delMail11()">Delete all messages</div></div><div class="xb" onclick="closeModal()">'+ic('x',16)+'</div></div>')};
 function mailPick11(i){const m=(S.inbox10||[])[i];if(!m)return;m.read=1;S.msel11=i;badge10();openMail(i)}
@@ -10342,7 +10344,7 @@ if(location.hash==='#ref4'){setTimeout(()=>{const out={err:[]};try{
  const k=S.mdipIso;
  if(k&&G[k]){
   const lead=(k!=='_other'&&window.LEAD26)?LEAD26.leader(k):null;
-  if(lead)r+='<div style="display:flex;gap:8px;align-items:center;margin-bottom:6px">'+LEAD26.face(lead,44)+'<div><b style="font-size:13px;line-height:1.2">'+lead.title+' '+lead.name+'</b><div style="font-size:11px;opacity:.75">'+CD[k].name+' &middot; Relations: <b>'+Math.round(S.rel[k]!==undefined?S.rel[k]:relBase(MY,k))+'</b></div></div></div>';
+  if(lead)r+='<div style="display:flex;gap:7px;align-items:center;margin-bottom:4px">'+LEAD26.face(lead,34)+'<div style="font-size:12px;line-height:1.25"><b>'+lead.title+' '+lead.name+'</b> <span style="opacity:.75">&middot; '+CD[k].name+' &middot; Relations: <b>'+Math.round(S.rel[k]!==undefined?S.rel[k]:relBase(MY,k))+'</b></span></div></div>';
   r+=(window.reqCard22?reqCard22(k):'');
   const E=[];
   G[k].forEach(z=>{E.push({d:z[0].d||0,kind:'m',m:z[0],i:z[1]});z[0].read=1});
@@ -10369,8 +10371,7 @@ window.reqCard22=function(k){try{const A=a19();const q=A&&A.req;if(!q||q.iso!==k
  const gain=q.kind==='stay'?'Relations +'+Math.round(CFG16.helpRel*.5)+', trust +2':'Relations +'+CFG16.helpRel+', trust +4';
  let h='<div style="background:rgba(255,244,214,.95);border:1.5px solid #b8912f;border-radius:8px;padding:7px;margin:0 0 6px">';
  h+='<div style="font-size:12px;font-weight:700">'+CD[k].name+' '+(q.kind==='aid'?'asks for aid':q.kind==='join'?'asks you to join its war':'asks you to stay out of its dispute')+'</div>';
- h+='<div style="font-size:12px;margin-top:3px"><b>They want:</b> '+want+'</div>';
- h+='<div style="font-size:12px"><b>It costs:</b> '+cost+'</div>';
+ h+='<div style="font-size:12px;margin-top:2px"><b>They want:</b> '+want+' &middot; <b>It costs:</b> '+cost+'</div>';
  h+='<div style="font-size:12px"><b>If you agree:</b> '+gain+'</div>';
  h+='<div style="font-size:12px"><b>If you decline:</b> Relations -'+CFG16.declineRel+', trust -4</div>';
  h+='<div style="font-size:11px;font-weight:700;color:#a81818;margin-top:2px">Answer by '+dd10(q.d+20)+'; silence costs relations -2 and trust -2.</div>';
