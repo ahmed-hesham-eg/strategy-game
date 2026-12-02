@@ -121,3 +121,9 @@ Gold remains the premium currency for now. The MA3 parity spec may revisit it. N
 - Attack setup already matched ref01 (9 unit sliders, odds bar in the intel slot, cost row, Cancel, Attack X d.). No change.
 - Army: tapping a unit card opens a radial menu like ref11 (unit circle with Info, Train, Close). Disband is not in our game, so no disband button (no new features).
 - Verifier finding fixed (M1): at 640x360 the hub row no longer overlaps play/pause. Scroll-fade band removed on Government hub, Army and Research so it no longer cuts text. Government and Research tiles shrink at heights under 400px.
+
+## 38. M5 trade and build dialogs, playtester fixes (20261202 build)
+- Trade dialog: Instantly button (prestige, same rule as other Instantly actions) next to Sign contract; Delivery and Your stock rows hidden, escort row compacted so the quantity row fits at 844x390.
+- Build dialog already matched ref05/07 (cost rows, quantity, Max/+10, Rush, Build).
+- Bug fix: the service worker no longer skips waiting on install and the page only reloads after the player taps Update. A new deploy can no longer reload the page mid-play.
+- Bug fix: guide says Build (bottom bar), banner uses singular Plant at 1; leader portrait falls back to the drawn face if the image fails; leader images are precached.
