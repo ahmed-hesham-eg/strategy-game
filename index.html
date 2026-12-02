@@ -601,6 +601,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -1427,7 +1428,7 @@ function renderSheet(){
   b+='<div style="padding:6px 10px 0"><div class="btn gold" style="text-align:center" onclick="tradeWith50(SH.iso)">Trade with '+c.name+'</div></div>';
   b+='<div class="sbody">';
   if(SH.pg<=2){b+='<div class="agrid">';ACTS.filter(a=>a.pg===SH.pg).forEach(a=>{const dead=a.flag&&fg[a.flag];
-    b+='<div class="acard'+(dead?' dead':'')+'" onclick="actClick(\''+a.k+'\')"><div class="th">'+actThumb(a.art,a.k)+'<i class="abadge">'+ic(AIC[a.k]||'info',15)+'</i></div><div class="cap">'+(dead?a.off:a.n)+'</div></div>'});b+='</div>'}
+    b+='<div class="acard'+(dead?' dead':'')+'" onclick="actClick(\''+a.k+'\')"><div class="th">'+actThumb(a.art,a.k)+'<i class="abadge">'+ic(AIC[a.k]||'info',15)+'</i></div><div class="cap">'+a.n+'</div></div>'});b+='</div>'}
   else if(SH.pg===3){
     let rows=[['Resource Deposits:','<span style="display:flex;gap:6px">'+c.dep.map(d=>ic(d==='gold'?'coin':d,20)).join('')+'</span>'],['Number of votes in the UN:',ic('thumb',18)+' '+c.votes],['Religion:',ic(c.rel==='Islam'?'islam':'cross',18)+' '+c.rel],['Ideology:',ic('sstar',18)+' '+c.ide]];
     rows.forEach(x=>{b+='<div class="row"><span>'+x[0]+'</span><span class="rv">'+x[1]+'</span></div>'});
@@ -6264,7 +6265,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261202225413';
+window.BUILD50='20261202232510';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -11282,15 +11283,63 @@ var _oc=window.openCountry34;if(_oc){window.openCountry34=function(){var r=_oc.a
 (function(){try{
 var st=document.createElement('style');st.id='m9num7';st.textContent=[
 'html body .dlg .bn{min-height:0!important}',
-'html body .dlg .bn>span:not(.m3fl){font-size:clamp(15px,2vw,25px)!important}',
+'html body .dlg .bn>span:not(.m3fl){font-size:clamp(13px,2vw,25px)!important}',
+'html body .dlg .bn{font-size:clamp(13px,2vw,25px)!important}',
 'html body .dlg .bn .m3fl{top:clamp(0px,.4vw,5px)!important;width:clamp(50px,7.8vw,100px)!important}',
 'html body .dlg .xb,html body .dlg.sheet>.xb{top:calc(0px - clamp(12px,3vw,38px))!important;right:calc(0px - clamp(12px,3vw,38px))!important}',
 'html body .dlg.sheet .agrid{grid-template-columns:repeat(4,minmax(0,clamp(44px,11.5vw,147px)))!important;justify-content:center!important}',
-'html body .dlg.sheet .agrid .th{aspect-ratio:1.336!important}',
+'html body .dlg.sheet .agrid .th{aspect-ratio:1.67!important}',
 'html body .dlg.sheet .agrid .cap{font-size:clamp(11px,1.35vw,17px)!important}',
 'html body .dlg.sheet{margin-top:clamp(-24px,-1.4vw,-6px)!important}'
 ].join('');document.head.appendChild(st);
 }catch(e){console.log('m9num7',e)}})();
+</script>
+
+
+<script>
+/* m9fix17c: verifier pk17b small-screen + numeric fixes */
+(function(){try{
+var st=document.createElement('style');st.id='m9fix17c';st.textContent=[
+/* 1. Army hub: 3 big cards per row at all sizes (ref02 ~230x160 at 1280) */
+'html body .dlg.armydlg .sbody>.ugrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(8px,1.2vw,14px)!important}',
+'html body .dlg.armydlg .sbody>.ugrid .ucard{min-height:clamp(84px,8.2vw,105px)!important}',
+'html body .dlg.armydlg .sbody>.ugrid .uart>div{width:100%!important;max-width:clamp(64px,9vw,115px)!important}',
+'html body .dlg.armydlg .sbody>.ugrid .pcard2{height:auto!important;margin-top:0!important;padding:4px!important}',
+'html body .dlg.armydlg .sbody>.ugrid .bcnt{font-size:clamp(12px,1.5vw,18px)!important;line-height:1.1!important}',
+'html body .dlg.armydlg .sbody>.ugrid .bname{font-size:clamp(10px,1.1vw,14px)!important}',
+'html body .dlg.armydlg .sbody>.ugrid .bname{font-size:clamp(11px,1.4vw,18px)!important}',
+'html body .dlg.armydlg .sbody>.ugrid .bcnt{font-size:clamp(13px,1.9vw,24px)!important}',
+'html body .dlg.armydlg{max-height:calc(100% - 14px)!important}',
+'html body .dlg.armydlg .sbody{overflow:auto!important;min-height:0}',
+/* 3. close X must stay on screen at short heights */
+'@media (max-height:430px){html body .dlg .xb,html body .dlg.sheet>.xb{top:calc(0px - clamp(4px,1vw,10px))!important;right:calc(0px - clamp(4px,1vw,10px))!important}}',
+/* 2. own country panel at narrow widths: wrap title + facts 3+3, slim tabs, pane scrolls */
+'@media (max-width:700px){',
+'html body .dlg.mdl:has(input#cn34) .bn>span{font-size:12px!important;white-space:normal!important;line-height:1.15!important;padding:0 4px!important;overflow:visible!important;text-overflow:clip!important}',
+'html body .dlg.mdl:has(input#cn34) .bn{height:auto!important;min-height:30px!important;padding:4px 42px!important}',
+'html body .dlg.mdl:has(input#cn34) .bn .m3fl{width:30px!important}',
+'html body .dlg.mdl:has(input#cn34) .bn .m3fl svg.fl{width:30px!important;height:20px!important}',
+'html body .dlg.mdl:has(input#cn34) .bn .m3fl.m3l{left:2px!important}',
+'html body .dlg.mdl:has(input#cn34) .bn .m3fl.m3r{right:4px!important}',
+'html body .dlg.mdl:has(input#cn34)>div:has(input#cn34)>div:nth-child(2){flex-wrap:wrap!important}',
+'html body .dlg.mdl:has(input#cn34)>div:has(input#cn34)>div:nth-child(2)>div{flex:1 1 28%!important}',
+'html body .dlg.mdl:has(input#cn34) div[style*="128px"]{width:84px!important}',
+'html body .dlg.mdl:has(input#cn34) div[style*="128px"]+div{font-size:10px!important}',
+'html body .dlg.mdl:has(input#cn34) div[style*="128px"]+div>div{height:auto!important;min-height:0!important;padding:1px 2px!important}',
+'html body .dlg.mdl:has(input#cn34) div[style*="178px"]{max-height:clamp(70px,24vh,178px)!important;overflow:auto!important}',
+'html body .dlg.mdl:has(input#cn34) div[style*="178px"] .row{font-size:10px!important;height:auto!important;min-height:0!important;padding:1px 2px!important;gap:2px!important}',
+'}',
+/* 7. caption contrast */
+'html body .dlg.sheet .agrid .cap{color:#241c10!important;text-shadow:0 1px 0 #f8eecd,0 0 8px #f6ecd2!important}',
+/* 8. no selection frame on tiles */
+'html body .dlg.sheet .acard,html body .dlg.sheet .acard:focus,html body .dlg.sheet .acard:focus-visible,html body .dlg.sheet .acard.sel{outline:none!important}',
+/* 9. info rows ~34px at 1280 */
+'html body .dlg.sheet .sbody .row{height:clamp(22px,2.7vw,34px)!important;min-height:0!important}',
+/* 6. build cards 200x150 */
+'html body .dlg.bdlg .bcard{height:clamp(120px,11.7vw,150px)!important}',
+'html body .dlg.bdlg .bcard .bart{height:60%!important}'
+].join('');document.head.appendChild(st);
+}catch(e){console.log('m9fix17c',e)}})();
 </script>
 
 

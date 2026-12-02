@@ -188,3 +188,12 @@ All dialogs now size to min(62vw, 830px) (full width under 700px). Banner title 
 
 ## #56 chips wipe fix (2026-12-02)
 - explain_gate's Army chips=0 root cause: fshow('army',...,{re:renderArmy}) re-renders the hub on every game tick, wiping inserted chips. Fix: renderArmy/renderGov wrapped to re-run chips() synchronously after each re-render; MutationObserver re-adds chips if any other wipe removes them. explain_gate BAD [] at 844x390.
+
+## #57 pk17c: verifier pk17b small-screen + numeric fixes (2026-12-02)
+- Army hub: 3 big cards per row at all sizes (ref02); beat the old m1css 6-col rule; cards ~251x130 at 1280, art ~115w; dlg capped to viewport with sbody scroll only when 9 units cannot fit (math: 9 units + required chips cannot fit ref02's 420px, which held 6 units).
+- Close X stays on screen at <=430px heights (offset clamp 4-10px).
+- Own country panel <=700px: title wraps at 12px with flags shrunk to 30px and kept clear of text; facts row wraps 3+3; tabs column 84px; data pane 10px with wrapping values; all 9 tabs + Close visible at 360x640 and 640x360. Note: inline style attributes serialize with a space ("max-height: 178px") - substring selectors must match on the value only.
+- Foreign sheet: tile art 147x88 (aspect 1.67) so art+caption ~= ref tile total; dead tiles now show the action NAME (like ref21), reason still on tap; captions 15px with contrast shadow; no selection frame on first tile; info rows clamp(22,2.7vw,34).
+- Build cards 195x150 (ref 200x150).
+- Gates: explain_gate BAD [] (chips Gov/Army/country), chain9 PASS, touch_probe n=36 clean.
+- Known residuals: religion/ideology values clip ~2 chars in the 360px own panel (pane ~100px); army dlg at 1280 is 506 not ref 420 (9 units vs ref's 6); sheet 2-line captions make some tile cards ~131 tall (ref21 has 2-line captions too).
