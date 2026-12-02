@@ -89,3 +89,6 @@ S.mem22[iso] keeps the last 5 answers (accepted, negotiated, declined) to a lead
 
 ## 31. Floor fix (batch 18)
 The floor stays quiet while: at war (a war record with you), food under 3000, a loan overdue, a blackout, a crisis chain pending, or a pending crisis/disaster/health/military scene. War, food, loan and blackout cap the calm counter at 30 days, so the first pressure comes at least 30 calm days after trouble ends. A crisis only delays the fire. If the buildup slot has no rival it falls to the next valid kind (shortage, then creditors); if none is valid nothing fires and the rotation is kept. Probe: tests/floor2_probe.py.
+
+## 32. Floor fix 2 (batch 19)
+Food trouble is now relative: stock under 25% of its peak (absolute floor 3000). A war counts only while active: left above 0 and until in the future; ended wars are removed by the game anyway, and any war in the w47 list counts. Probe floor2 covers famine at 12% of peak and an ended war record.
