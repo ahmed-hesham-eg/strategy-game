@@ -70,3 +70,6 @@ Every 30 days the cabinet sends a letter: treasury, mood, population, biggest re
 
 ## 26. Batch 13 playtester fixes
 Solar offer now adds +10% power capacity (min +40) via S.sol22 in elecGen, with a toast and a log line. Duplicate adviser lines removed (both card renderers dedupe roles). Embassy and Negotiator research effect lines now match their unlock (5% cost cut per level). Known: the "Why now" line of an energy card is written when the event fires and is not refreshed when opened.
+
+## 27. Batch 14 UI leftovers
+Toast queue: a new toast waits until the shown one has had 1.6s, max 3 waiting, repeats dropped. Touch targets: measured every clickable element at 844x390, none under 40px, so no change. Z-index scale documented, not renumbered (risk of breaking dialogs): toast 200 < news bar 95 is overridden to 99999 while a dialog is open (#28 rule).
