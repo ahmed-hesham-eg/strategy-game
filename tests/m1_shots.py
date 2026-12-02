@@ -14,5 +14,7 @@ try:
     shot('map')
     b.ev("openMenu()");time.sleep(.5);shot('menu')
     b.ev("closeModal();openLayers1()");time.sleep(.5);shot('layers')
+    for n,f in [('gov','openGov()'),('army','openArmy()'),('mil','openMil()'),('build','openBuild()'),('research','openResearch()'),('trade','openTrade()'),('nation','openNation()'),('treasury','openTreasury()')]:
+        b.ev('closeMain();closeModal();'+f);time.sleep(.7);shot(n)
     print('errs',b.logs[:5])
 finally: b.close()

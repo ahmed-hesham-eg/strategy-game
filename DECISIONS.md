@@ -103,3 +103,10 @@ Gold remains the premium currency for now. The MA3 parity spec may revisit it. N
 - Hidden by CSS, not deleted, so existing probes and logic keep working.
 - Hub set kept as the six MA3 hubs shown in refs 20-25; the spec's text list (Gov/Diplomacy/Military/Build/Research/State) maps onto them: Leader=State affairs, World=Diplomacy, Army=Military. Research stays beside Menu.
 - Tutorial ring for the research step now points at the research button.
+
+## #35 M2 one panel system, first pass
+- Government hub tiles: 4 in a row, art 64px, fits above the fold (like MA3 hub tiles). Ministers grid stays below.
+- Army: unit cards in one 6-wide row (9 units, second row scrolls), labels fully visible, same card grammar as MA3 ref02.
+- Research: 4 branch cards fully visible (art cropped to 60px), no clipped footer.
+- Menu: Resources and Population rows removed (duplicates of top chips). Top chips and left chips that shared one handler keep it on the first only; the rest are read-only until M7 gives each its (i) popup.
+- Trade dialog layout is left to M5 (needs its own rebuild). Build, State affairs, Treasury already share the parchment + teal header grammar.
