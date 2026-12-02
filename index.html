@@ -6232,7 +6232,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261202134500';
+window.BUILD50='20261202140000';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -10562,6 +10562,24 @@ function drain(){tm=0;const m=q.shift();if(m===undefined)return;last=Date.now();
 toast=function(t){try{const now=Date.now();const ck=(window.event&&window.event.type==='click')||/resting|not enough|first research|cannot|can.t |not available|needs? |locked|blocked|cooldown|too (low|few|many)|already/i.test(String(t));if(ck||(now-last>=1600&&!q.length)){if(ck){q.length=0;if(tm){clearTimeout(tm);tm=0}}last=now;return _t(t)}
  if(q.indexOf(t)>=0)return;if(q.length>=3)q.shift();q.push(t);if(!tm)tm=setTimeout(drain,Math.max(100,1700-(now-last)))}catch(e){return _t(t)}};
 window.toastQ22=function(){return q.length}})();
+/* item 6b slice A: the challenge floor. If nothing hard has happened for 60 days and the nation is comfortable, one scaled pressure event fires (max one per 45 days). Every effect shows its cause. */
+(function(){const _t=tickDay;tickDay=function(){const r=_t.apply(this,arguments);try{floor22()}catch(e){try{(window.__lt22err||(window.__lt22err=[])).push('floor '+e)}catch(e2){}}return r};
+function floor22(){if(!MY||S.over||!S.day||S.day<40)return;const F=S.fl22||(S.fl22={last:0,k:0,calm:0});
+ const A=lt22();const hard=(A.pend)||S.appr<45||S.coins<=0;
+ if(hard){F.calm=0;return}F.calm++;
+ if(F.calm<60||S.day-F.last<45)return;
+ const sc=1+Math.min(1.5,S.day/700);const me=CD[MY],id=ident9()||{};const kinds=['buildup','shortage','debt'];
+ const kind=kinds[F.k%3];F.k++;F.last=S.day;F.calm=30;
+ let title,body;
+ if(kind==='buildup'&&id.rival){const rv=id.rival,u=Math.round(8*sc);rv.army=Math.round(rv.army*(1+u/100));
+  window._relWhy='A rival buildup near your border';relEv22(rv.iso,-3);window._relWhy='';
+  title='Pressure: '+rv.name+' is arming';body='<p class="pt" style="font-size:12px"><b>What happened:</b> '+rv.name+' raised its army by '+u+'%. <b>Cause:</b> your country has been calm and rich for two months, and neighbours read that as weakness. <b>Effect:</b> relations with '+rv.name+' -3. <b>What you can do:</b> train troops, sign a pact, or pay them respect with a gift.</p>'}
+ else if(kind==='shortage'){const pk=S.peak10||{},k=S.res.food!==undefined?'food':Object.keys(S.res)[0],u=Math.round(6*sc);S.res[k]=Math.max(0,S.res[k]-Math.round((pk[k]||1000)*u/100));
+  title='Pressure: a shortage of '+k;body='<p class="pt" style="font-size:12px"><b>What happened:</b> your '+k+' stock fell by about '+u+'% of its peak. <b>Cause:</b> a storm and spoilage hit the stores while demand kept growing. <b>What you can do:</b> build more production, trade for '+k+', or ration by raising prices.</p>'}
+ else{const u=Math.round(Math.min(5,2*sc)),c=Math.round(S.coins*u/100);S.coins-=c;
+  title='Pressure: creditors want payment';body='<p class="pt" style="font-size:12px"><b>What happened:</b> you paid '+fmt(c)+' coins ('+u+'% of the treasury). <b>Cause:</b> foreign banks called in part of old loans because the treasury looked full. <b>What you can do:</b> keep income higher than spending so the next call is smaller.</p>'}
+ inbox10({cat:'politics',title:title,from:'Cabinet',body:body});try{toast(title)}catch(e){}}
+window.floor22=floor22;window.floorState22=function(){return S.fl22}})();
 /* slice 4: the round close button's icon was 5px wider than the button and widened the dialog scroll area */
 (function(){const st=document.createElement('style');st.id='xb22';st.textContent='.xb{overflow:hidden}';document.head.appendChild(st)})();
 

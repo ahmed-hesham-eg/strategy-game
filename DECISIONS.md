@@ -80,3 +80,6 @@ Slice B, leader soul: each rival leader keeps a memory list (last 5 choices of y
 Slice C: gates and a 5-line Arabic checklist for Ahmed's point 6.
 
 Toast rule (batch 15): reason toasts (blocked click, cooldown, not enough, locked, needs) and any toast raised inside a click show at once and clear the queue; only info toasts queue.
+
+## 29. Slice A built (challenge floor)
+S.fl22 tracks calm days. Calm means no pending letter, mood 45 or more, coins above 0. After 60 calm days, and 45 days after the last one, a pressure event fires in rotation: rival buildup (army +8% scaled, relations -3), shortage (6% of peak stock), creditors call (2% of the treasury, max 5%). Scale = 1 + day/700, capped 2.5. Each mail states what happened, the cause, and what you can do. Probe: tests/floor_probe.py.
