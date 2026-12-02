@@ -15,6 +15,12 @@ try:
         print(sel,i,r)
         if not r.startswith('ok') or 'fitfalse' in r:bad.append((sel,i,r))
         b.ev("closeModal()")
+    for fn in ['openGov','openArmy','openCountry34']:
+        b.ev('closeModal();'+fn+'()');time.sleep(1.3)
+        n=b.ev("document.querySelectorAll('.dlg .m9chips .m9c').length")
+        print(fn,'chips',n)
+        if (n or 0)<4:bad.append((fn,'chips',n))
+        b.ev('closeModal()')
     time.sleep(3)
     d1=b.ev("S.day");print('day',d0,'->',d1)
     if d1==d0:bad.append('paused')

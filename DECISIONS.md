@@ -173,3 +173,15 @@ Foreign country sheet: panel ~60% wide; banner flags overhang both ends (rotated
 
 ## #54 M9 sweep item 7: dialogs at MA3 proportions (pixel-level pass vs ref21 at 1280x576)
 All dialogs now size to min(62vw, 830px) (full width under 700px). Banner title is fluid Georgia (clamp 13-26px), banner height fluid (28-48px). Close button is the MA3 dark teal round button, half outside the panel corner (dialog overflow is visible now). Country sheet tiles: fluid art (aspect 2.05), fluid serif captions (11-18px), fluid stats line (11-20px), banner flags scale with viewport (38-90px, hang over the banner ends). Measured at 1280x576 vs ref21: panel 794px vs ref ~810; banner 718x47 vs ref ~775x47; title 25.6px vs ref ~27; tiles 185x90 vs ref ~170x82 (same 2.05 ratio); captions 17.9px vs ref ~20; close 44px dark teal half-outside like ref.
+
+## #55 pk17: verifier pk16 fixes + numeric pass (2026-12-02)
+- Restored stat chips (regression): own-country banner now "Name - Capital" so the chips matcher accepts name prefix; chips() scans ALL .dlg nodes (leftover dialogs shadowed the match); 400ms interval re-check defeats wrapper rebinds (dossier3-style) and node replacement.
+- Own panel at <=430px height: compressed via .dlg.mdl:has(input#cn34) rules (banner 26px, chips 30px, tab buttons 20px) - all 9 tabs + Close visible at 640x360.
+- Stats line = 4 large figures only (ref21/ref03); embassy/leader chips moved to a small .sub16 line below.
+- Sheet numerics at 1280x576 (verifier): tiles 147x110 (aspect 1.336, centered grid), captions 17px, banner min-height freed (was forced 44px), title 25px, flags 100x75 with ~30px overhang, close button +22px further out, dlg 810x437 at y~75 (margin-top shift).
+- Panel width 62vw->63.3vw (dlg7 + sheet), banner side margins 1.2vw.
+- explain_gate: now requires 4 chips in Gov, Army and country panel per run.
+- Item 11 (build list): cost chip with resource icon, "+N each" power line under name, dlg 70vw/920px, fluid type, full-width Bonuses bar.
+- Known open: gate reports Army chips=0 in its dirty sequence (clean runs pass at all sizes); under investigation.
+- Verifier (b) answer: ref03 info page = openSheet(iso,3) (SH.pg===3); pg 0-2 are action pages. openSheet('EGY',3) matches ref03 (deposits, UN votes, religion, ideology, balance of forces, attractions, stance, lobby).
+- Embassy gating (verifier 3): kept - actions needing an embassy route to the embassy dialog first; matches dead-tile pattern.
