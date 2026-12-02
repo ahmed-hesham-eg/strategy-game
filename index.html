@@ -1036,7 +1036,7 @@ S.baseLoad=0;S.baseLoad=elecGen()-19-BLD.filter(b=>b.cat!=='p').reduce((a,b)=>a+
 function foodSurplus(){return Math.round(perDay().food)}
 function bgems(b,q){return Math.max(1,Math.ceil(b.days*.8*Math.pow(q,.8)))}
 /* jewel rush (DECISIONS #21): construction/training rush pays Gold, scaled by days and size; a shared 20-day cooldown keeps it rare */
-function rushCost50(kind){if(kind==='build'){const b=BYID[BM.id];return Math.max(2,Math.ceil(b.days*1.5*Math.pow(BM.q,.8)))}return Math.max(2,Math.ceil(tuDays()*1.2))}
+function rushCost50(kind){if(kind==='build'){const b=BYID[BM.id];return Math.max(2,Math.ceil(b.days*1.5*Math.pow(BM.q,.8)))}return Math.max(2,Math.ceil(tuDays()*1.2*Math.pow(TU.q,.8)))}
 function rushBlock50(){if(S.rushCd&&S.day<S.rushCd)return 'Rush crews are resting: available in '+(S.rushCd-S.day)+' days (last rush Day '+(S.rushCd-20)+', cooldown 20 days)';return null}
 function canPay(cost){for(const r in cost){if((r==='coins'?S.coins:S.res[r])<cost[r])return false}return true}
 function pay(cost){for(const r in cost){if(r==='coins')S.coins-=cost[r];else S.res[r]-=cost[r]}}
@@ -1287,7 +1287,7 @@ function tuCost(){const u=UBYID[TU.id],c={coins:u.coin*TU.q};for(const e in u.eq
 function tuDays(){const u=UBYID[TU.id];return u.d+Math.floor(Math.log10(TU.q+1)*2)}
 function tuUpd(){renderTrain();const e=$('#tuq');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}}
 function tuMax(){const u=UBYID[TU.id];let n=Math.floor(S.coins/u.coin);for(const e in u.eq)n=Math.min(n,Math.floor(S.res[e]/u.eq[e]));TU.q=Math.max(1,n);renderTrain()}
-function doTrain(inst){const cost=tuCost(),dd=tuDays(),gm=Math.max(1,Math.ceil(dd*.9));if(!canPay(cost)){toast('Not enough coins or equipment');return}if(inst){const _rb=rushBlock50();if(_rb){toast(_rb);return}const _rg=rushCost50('train');if((S.res.gold||0)<_rg){toast('Not enough gold: need '+_rg+', have '+Math.floor(S.res.gold||0)+' (rush costs 1.2 gold per training-day)');return}}pay(cost);const u=UBYID[TU.id];
+function doTrain(inst){const cost=tuCost(),dd=tuDays(),gm=Math.max(1,Math.ceil(dd*.9));if(!canPay(cost)){toast('Not enough coins or equipment');return}if(inst){const _rb=rushBlock50();if(_rb){toast(_rb);return}const _rg=rushCost50('train');if((S.res.gold||0)<_rg){toast('Not enough gold: need '+_rg+', have '+Math.floor(S.res.gold||0)+' (rush costs 1.2 gold per training-day, more for larger batches)');return}}pay(cost);const u=UBYID[TU.id];
   if(inst){S.res.gold-=rushCost50('train');S.rushCd=S.day+20;S.units[u.id]+=TU.q;if(u.id==='tank')S.trained.tank+=TU.q;toast(TU.q+' '+u.n+' trained')}else{S.q.push({t:'train',id:u.id,qty:TU.q,left:dd});S.bq['u'+u.id]=(S.bq['u'+u.id]||0)+TU.q;toast('Training: '+dd+' days')}closeModal();updHUD();refreshOpen()}
 /* ================= ATTACK ================= */
 let AT={iso:'CAN',u:{}};
@@ -1511,7 +1511,7 @@ function renderTrain(){const u=UBYID[TU.id],cost=tuCost(),dd=tuDays();
   const h='<div class="bn"><span>'+u.n+'</span></div><div class="mbody"><div class="mth bart" style="aspect-ratio:16/10">'+unitArt(u.art,160,100)+'</div><div class="mcol">'+costRows(cost)+'</div></div>'
    +bar2(0,TU.q,'tuq','TU.q=Math.max(1,Math.floor(+this.value||1));tuUpd()','tuMax()','+10','TU.q+=10;renderTrain()')
    +'<div class="mrows"><div class="row"><span>Power added:</span><span class="rv">'+fc(u.pw*TU.q)+' '+ic('arm',16)+'</span></div><div class="row"><span>In service now:</span><span>'+fc(S.units[u.id])+'</span></div></div>'
-   +twoBtn('<div class="btn gold two" onclick="doTrain(1)" title="Rush: finishes now for gold. 1.2 gold per training-day. 20-day cooldown after each rush.">Rush<span class="sub">'+ic('gold',14)+rushCost50('train')+' gold'+(S.rushCd&&S.day<S.rushCd?' · rests '+(S.rushCd-S.day)+' d':'')+'</span></div>','<div class="btn green two" onclick="doTrain(0)">Train<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
+   +twoBtn('<div class="btn gold two" onclick="doTrain(1)" title="Rush: finishes now for gold. 1.2 gold per training-day, more for larger batches. 20-day cooldown after each rush.">Rush<span class="sub">'+ic('gold',14)+rushCost50('train')+' gold'+(S.rushCd&&S.day<S.rushCd?' · rests '+(S.rushCd-S.day)+' d':'')+'</span></div>','<div class="btn green two" onclick="doTrain(0)">Train<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
   fmodal(mdl(h,'min(540px,calc(100% - 16px))'))}
 function showEnd(k){const w=k==='win';fmodal(mdl('<div class="bn" style="background:linear-gradient(#'+(w?'4a9b98,#1b5352':'b85a4a,#6a2a20')+')"><span>'+(w?'Victory':'Revolt')+'</span></div><div class="pt" style="padding:14px 20px;text-align:center;font-size:15px">'+(w?'You hold the world. Your name goes into the books of '+dstr()+'.':'The people fell below a tenth of what they were. They rose against you and the government is gone. The game is over.')+'</div><div class="mfoot"><div class="btn green" onclick="newGame()">New Game</div><div class="btn gold" onclick="closeModal()">Close</div></div>','min(480px,calc(100% - 16px))'))}
 /* ================= VICTORY ================= */
@@ -5729,14 +5729,14 @@ if(location.hash==='#sim412')setTimeout(()=>{const out={err:[]},o={};try{S.name=
   if(n%365===0)y['y'+n/365]=ks.filter(i=>CD[i].pop<st0[i].pop*.5).length}
  o.wars=seenW.size;o.warsSample=warLog.slice(0,6);o.alliancesFormed=seenA.size;o.alliancesBroken=brokenA;o.allyPeak=allyPeak;o.collapsedByYear=y;
  const A=A44();o.nukeStates=ks.filter(i=>(CD[i].nuke||0)>0||(A.nuke&&A.nuke[i])).length;
- const ratio=ks.map(i=>CD[i].army/Math.max(1,st0[i].army));ratio.sort((a,b)=>a-b);o.armyRatio={min:+ratio[0].toFixed(2),med:+ratio[ratio.length>>1].toFixed(2),max:+ratio[ratio.length-1].toFixed(2)};
+ const ratio=ks.map(i=>CD[i].army/Math.max(1000,st0[i].army));ratio.sort((a,b)=>a-b);o.armyRatio={min:+ratio[0].toFixed(2),med:+ratio[ratio.length>>1].toFixed(2),max:+ratio[ratio.length-1].toFixed(2)};
  const pr=ks.map(i=>CD[i].pop/st0[i].pop).sort((a,b)=>a-b);o.popRatio={min:+pr[0].toFixed(2),med:+pr[pr.length>>1].toFixed(2),max:+pr[pr.length-1].toFixed(2)};
  const bad=ks.filter(i=>!isFinite(CD[i].pop)||!isFinite(CD[i].army)||CD[i].army<0||CD[i].pop<0||!isFinite(CD[i].coins||0));o.bad=bad.slice(0,5);if(bad.length)out.err.push('bad values '+bad.length);
  const stuck=ks.filter(i=>CD[i].pop===st0[i].pop&&CD[i].army===st0[i].army).length;o.stuck=stuck;if(stuck>ks.length*.5)out.err.push('stuck '+stuck);
  const dead=live44().length;o.live=dead;o.total=ks.length;if(dead<ks.length*.7)out.err.push('too many dead');
  const top=top49().slice(0,3).map(x=>x[0]+':'+Math.round(x[1]));o.top=top;
  if(o.wars>ks.length*2)out.err.push('too many wars');if(o.wars===0)out.err.push('no wars');if(o.alliancesFormed===0)out.err.push('no alliances');
- if(o.armyRatio.max>20)out.err.push('army runaway');
+ o.armyTop=ks.map(i=>[i,Math.round(st0[i].army),Math.round(CD[i].army),Math.round(CD[i].army0||0),!!S.cap[i]]).sort((a,b)=>b[2]/Math.max(1000,b[1])-a[2]/Math.max(1000,a[1])).slice(0,3);if(o.armyRatio.max>20)out.err.push('army runaway');
 }catch(e){out.err.push(String(e)+(e.stack||'').slice(0,240))}
  const p=document.createElement('pre');p.textContent='AUDIT '+JSON.stringify({err:out.err})+'\nSIM412 '+JSON.stringify(o);document.body.appendChild(p)},1500);
 /* audit C: 1-year typical-player playtest (hash #play1y) */
@@ -6232,7 +6232,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261202103600';
+window.BUILD50='20261202105500';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -8181,7 +8181,7 @@ ST.tk=function(b,cx){const c=cx||ST.cx();const t={me:MY};
 /* ---------- register the chapters as chain-only events ---------- */
 ST.reg=function(){let EV=null;try{EV=EVENTS}catch(e){}if(!EV)EV=window.EVENTS2||[];
  ST.beats.forEach(function(b){for(let i=0;i<EV.length;i++)if(EV[i].id===b.id)return;
-  EV.push({id:b.id,cat:b.cat||'politics',chainOnly:1,title:b.title,text:b.text,adv:b.adv||{},opts:b.opts,weight:0})})};
+  EV.push({id:b.id,cat:b.cat||'politics',chainOnly:1,title:b.title,text:b.text,mean:b.m||'',adv:b.adv||{},opts:b.opts,weight:0})})};
 
 /* ---------- extra effect keys used by the story: army loyalty, exhaustion, seats, population ---------- */
 const _fx=fx10;
@@ -8230,6 +8230,7 @@ ST.card=function(){const it=S.scene9;const b=it&&ST.byId(it.id);if(!b)return fal
  h+='<div style="padding:6px 10px;overflow:auto;max-height:calc(100% - 118px);font-size:12px">';
  h+='<div style="padding:4px 7px;background:rgba(255,244,214,.9);border-left:3px solid #b8912f;border-radius:4px;font-size:11px;line-height:1.3"><b>'+'Why now'+':</b> '+t('{cause}')+'</div>';
  h+='<p class="pt" style="font-size:12px;margin:6px 0 4px">'+T(b.text)+'</p>';
+ if(b.m)h+='<p class="pt" style="font-size:12px;margin:0 0 4px"><b>What it means for you:</b> '+t(b.m)+'</p>';
  (function(){const AORD=({economy:['fin','ppl','war'],military:['war','for','fin'],politics:['ppl','for','fin'],energy:['fin','ppl','war'],disaster:['ppl','fin','war'],health:['ppl','fin','war'],diplomacy:['for','fin','war'],media:['ppl','spy','for'],crisis:['for','war','fin']})[b.cat]||['war','fin','for'];let shown=0;AORD.concat(['war','fin','for','spy','ppl']).forEach(function(k){if(shown>=3)return;if(b.adv&&b.adv[k]){h+='<div style="font-size:11px;line-height:1.3;margin:2px 0"><b style="opacity:.7">'+({fin:'Treasurer',war:'General',for:'Foreign adviser',spy:'Spymaster',ppl:'Voice of the people'}[k])+':</b> '+(AR&&rs.adv&&rs.adv[k]?rs.adv[k]:t(b.adv[k]))+'</div>';shown++}})})();
  h+='<div style="font-size:11px;opacity:.7;margin-top:5px">'+((window.decHold9&&decHold9())?'It waits for you. It does not expire until you read it.':('Open for '+Math.max(0,(b.lapse||14)-(S.day-(S.scene9&&S.scene9.d0||S.day)))+' more days. No answer is also an answer.'))+'</div>';
  h+='</div><div class="mfoot" style="flex-wrap:wrap;gap:6px">';
@@ -8365,7 +8366,7 @@ ST.a({n:1,roman:'I',name:'The first fifty days',
  goal:'Take the chair, meet the first crisis, and decide what kind of government this is.',
  chapters:['a1_oath','a1_books','a1_neighbour','a1_generals','a1_street','a1_test','a1_review']});
 
-ST.b({id:'a1_oath',cat:'politics',from:'Your office',gap:6,hard:8,lapse:12,
+ST.b({id:'a1_oath',m:'The tone of your first speech sets how the army, the street and your neighbours read you for the whole term.',cat:'politics',from:'Your office',gap:6,hard:8,lapse:12,
  title:'The oath',
  text:'The hall is full and the square outside is fuller. Three drafts of the first speech are on the desk and the country is listening for one sentence: what this government is for.',
  cause:function(c){return 'Day '+c.day+'. Mood stands at '+Math.round(c.appr)+'% and the treasury covers about '+Math.round(c.days)+' days of spending.'},
@@ -8374,7 +8375,7 @@ ST.b({id:'a1_oath',cat:'politics',from:'Your office',gap:6,hard:8,lapse:12,
        {t:'Promise work and bread',fx:{appr:+2,coins:-0.03,flag:'tone_bread'},log:'You promised work and bread.'},
        {t:'Promise order and strength',fx:{appr:-1,army:+0.02,flag:'tone_iron'},log:'You promised order and strength.'}]});
 
-ST.b({id:'a1_books',cat:'economy',from:'Treasury',gap:6,hard:15,lapse:14,
+ST.b({id:'a1_books',m:'The treasury decides what you can promise for months. An audit finds money and enemies, a loan buys time and a debt, a payroll cut saves coins and costs mood.',cat:'economy',from:'Treasury',gap:6,hard:15,lapse:14,
  title:'The books you inherited',
  text:'The outgoing finance minister left three folders and no explanation. Revenue is short, the payroll is due in eleven days, and two ministries have stopped answering the phone.',
  cause:function(c){return 'The treasury holds '+fmt(c.coins)+', about '+Math.round(c.days)+' days of spending at today\'s income. The tax rate is '+c.tax+'%.'},
@@ -8384,14 +8385,14 @@ ST.b({id:'a1_books',cat:'economy',from:'Treasury',gap:6,hard:15,lapse:14,
        {t:'Borrow from {patron}',fx:{coins:+0.2,rel:{patron:-2},flag:'debt'},next:{id:'a1_books_due',days:35},log:'You borrowed from {patron} to meet the payroll.'},
        {t:'Cut the payroll now',fx:{coins:+0.06,appr:-4,flag:'cut_payroll'},log:'You cut the public payroll to close the gap.'}]});
 
-ST.b({id:'a1_books_due',cat:'economy',chainOnly:1,from:'Foreign ministry',
+ST.b({id:'a1_books_due',m:'Paying on time keeps {patron} willing to lend again. Asking to reschedule costs trust that is hard to earn back.',cat:'economy',chainOnly:1,from:'Foreign ministry',
  title:'The first payment to {patron}',
  text:'{patron} sends a short note: the first instalment of the loan is due. There is no threat in the wording, which is worse.',
  adv:{fin:'Late payment closes the door on the next loan.',for:'They will remember whether you were good for it.'},
  opts:[{t:'Pay it in full',cost:{coins:.08},fx:{rel:{patron:+4},clearflag:'debt'},log:'You paid {patron} the first instalment on time.'},
        {t:'Ask to reschedule',fx:{rel:{patron:-6},flag:'bad_debt'},log:'You asked {patron} to reschedule the loan.'}]});
 
-ST.b({id:'a1_neighbour',cat:'diplomacy',from:'Foreign ministry',gap:6,hard:24,lapse:14,
+ST.b({id:'a1_neighbour',m:'Your answer on the border market sets the tone with {nb} for the whole term. Warm now means easier deals later.',cat:'diplomacy',from:'Foreign ministry',gap:6,hard:24,lapse:14,
  title:'The letter from {nb}',
  text:'{nb} sends congratulations and, in the second paragraph, a request about a border market that both countries claim. The file on it is older than your government.',
  cause:function(c){return c.weak?('Relations with '+c.weak.name+' stand at '+Math.round(c.rel(c.weak.iso))+', the lowest of your neighbours.'):'Your neighbours are waiting to see who you answer first.'},
@@ -8401,7 +8402,7 @@ ST.b({id:'a1_neighbour',cat:'diplomacy',from:'Foreign ministry',gap:6,hard:24,la
        {t:'Reject the claim in public',fx:{rel:{nb:-6},appr:+2},log:'You rejected the border claim of {nb} in public.'},
        {t:'Leave the letter unanswered',fx:{rel:{nb:-2}},log:'You left the letter from {nb} unanswered.'}]});
 
-ST.b({id:'a1_generals',cat:'military',from:'Defence ministry',gap:7,hard:33,lapse:14,
+ST.b({id:'a1_generals',m:'The generals decide whether you lead the army or it leads you. Each answer buys loyalty at a price.',cat:'military',from:'Defence ministry',gap:7,hard:33,lapse:14,
  title:'The generals ask for a meeting',
  text:'Three corps commanders want to see you together. Officially it is about equipment. In practice it is about whether this government pays on time and who it promotes.',
  cause:function(c){return 'Army loyalty is at '+Math.round(c.loy)+' of 100.'+(c.rival?(' '+c.rival.name+' fields about '+c.ra.toFixed(1)+' times your army.'):'')},
@@ -8411,14 +8412,14 @@ ST.b({id:'a1_generals',cat:'military',from:'Defence ministry',gap:7,hard:33,laps
        {t:'Promote the young officers',fx:{loy:-4,army:+0.03,appr:+1,flag:'young_officers'},log:'You promoted young officers over the old guard.'},
        {t:'Retire the three commanders',fx:{loy:-12,appr:-2,flag:'purge_army'},next:{id:'a1_generals_plot',days:25},log:'You retired the three corps commanders.'}]});
 
-ST.b({id:'a1_generals_plot',cat:'military',chainOnly:1,from:'Interior ministry',
+ST.b({id:'a1_generals_plot',m:'Quiet talk in the barracks becomes a coup only if it is ignored. Acting early is cheaper than acting late.',cat:'military',chainOnly:1,from:'Interior ministry',
  title:'Officers talk in the barracks',
  text:'Retired officers still have friends in uniform. A colonel is said to be collecting signatures. Nobody has proof and everybody has a name.',
  adv:{spy:'Act now and you are decisive. Wait and you are weak.',war:'Half the officer corps is watching what you do to one colonel.'},
  opts:[{t:'Arrest the colonel and his circle',fx:{loy:-10,appr:-4,flag:'arrests'},log:'You arrested the colonel and his circle.'},
        {t:'Buy them back with promotions',cost:{coins:.05},fx:{loy:+7},log:'You bought the plotters back with promotions.'}]});
 
-ST.b({id:'a1_street',cat:'politics',from:'Interior ministry',gap:7,hard:42,lapse:14,
+ST.b({id:'a1_street',m:'Demands met cost coins; demands refused cost calm. The list comes back larger if it is ignored.',cat:'politics',from:'Interior ministry',gap:7,hard:42,lapse:14,
  title:'A list of demands',
  text:'Unions, students and shopkeepers send one page with four demands: wages, the price of {res}, housing, and a date for elections. They are polite. The page has been copied thousands of times.',
  cause:function(c){return 'Mood is at '+Math.round(c.appr)+'% and the opposition holds '+Math.round(c.opp)+'% of the seats.'+(c.short.length?(' Stocks of '+c.short.join(', ')+' are below a third of their peak.'):'')},
@@ -8428,14 +8429,14 @@ ST.b({id:'a1_street',cat:'politics',from:'Interior ministry',gap:7,hard:42,lapse
        {t:'Offer a committee and a date',fx:{appr:+1,opp:-1},log:'You offered the unions a committee and a date.'},
        {t:'Refuse and hold the line',fx:{appr:-5,opp:+3},next:{id:'a1_street_anger',days:18},log:'You refused the demands and held the line.'}]});
 
-ST.b({id:'a1_street_anger',cat:'politics',chainOnly:1,from:'Interior ministry',
+ST.b({id:'a1_street_anger',m:'A crowd that keeps coming back is a signal. Talk, pay or push, and each choice shapes the next protest.',cat:'politics',chainOnly:1,from:'Interior ministry',
  title:'The square fills again',
  text:'The committee produced a report. The street produced a crowd. Shops have closed in the centre and the police are standing very still.',
  adv:{ppl:'They are not asking for much. They are asking again.',war:'The army is not eager to clear a square for you.'},
  opts:[{t:'Settle now, at a higher price',cost:{coins:.07},fx:{appr:+4,opp:-2},log:'You settled with the street at a higher price.'},
        {t:'Clear the square',fx:{appr:-6,opp:+4,flag:'crackdown'},log:'You cleared the square.'}]});
 
-ST.b({id:'a1_test',cat:'crisis',from:'Your office',gap:7,hard:50,lapse:12,
+ST.b({id:'a1_test',m:'This is the first proof of how you govern under pressure. The country remembers what you did on day one of it.',cat:'crisis',from:'Your office',gap:7,hard:50,lapse:12,
  title:'The first crisis: {crisis}',
  text:'It arrived on a Tuesday and it was not the crisis in the plan. {crisisline} The country is watching how fast you answer.',
  cause:function(c){return 'Mood '+Math.round(c.appr)+'%, treasury '+Math.round(c.days)+' days, power balance '+(c.pw>=0?'+':'')+Math.round(c.pw)+' units.'},
@@ -8448,14 +8449,14 @@ ST.b({id:'a1_test',cat:'crisis',from:'Your office',gap:7,hard:50,lapse:12,
        {t:'Send the ministers to manage it',fx:{appr:+1,min:{eco:+1}},log:'You sent ministers to manage {crisis}.'},
        {t:'Wait for it to pass',fx:{appr:-4},next:{id:'a1_test_after',days:12},log:'You waited for {crisis} to pass.'}]});
 
-ST.b({id:'a1_test_after',cat:'crisis',chainOnly:1,from:'Your office',
+ST.b({id:'a1_test_after',m:'Waiting made it worse, and every extra day costs more. Act now or the crisis defines your term.',cat:'crisis',chainOnly:1,from:'Your office',
  title:'The second week of {crisis}',
  text:'Waiting made it worse. The papers now lead with the number of days since it started, and the ministers have started avoiding the cameras.',
  adv:{ppl:'The country has stopped asking what happened and started asking who is in charge.'},
  opts:[{t:'Take over the response yourself',cost:{coins:.05},fx:{appr:+3},log:'You took over the response to {crisis} yourself.'},
        {t:'Blame the last government',fx:{appr:-3},log:'You blamed the last government for {crisis}.'}]});
 
-ST.b({id:'a1_review',cat:'politics',from:'Your office',gap:5,hard:64,lapse:14,
+ST.b({id:'a1_review',m:'The first review sets your first reputation. It decides which promises people hold you to.',cat:'politics',from:'Your office',gap:5,hard:64,lapse:14,
  title:'The first review',
  text:'Fifty days in. The offices answer the phone again and the country has formed its first opinion of you. The cabinet wants to know what to tell the press.',
  cause:function(c){return 'Day '+c.day+'. Mood '+Math.round(c.appr)+'%, treasury '+Math.round(c.days)+' days, army loyalty '+Math.round(c.loy)+(c.weak?(', '+c.weak.name+' relations '+Math.round(c.rel(c.weak.iso))):'')+'.'},
@@ -8479,7 +8480,7 @@ ST.a({n:2,roman:'II',name:'The test',
  goal:'Hold the country together while the pressure lands, and keep the army, the street and your friends abroad on the same side.',
  chapters:['a2_pressure','a2_price','a2_square','a2_favour','a2_scandal','a2_storm','a2_verdict']});
 
-ST.b({id:'a2_pressure',cat:'military',from:'Defence ministry',gap:7,hard:72,lapse:12,
+ST.b({id:'a2_pressure',m:'Moving troops answers force with force; talking keeps room to manoeuvre. {rival} reads every choice as a measure of you.',cat:'military',from:'Defence ministry',gap:7,hard:72,lapse:12,
  title:'{rival} moves on the border',
  text:'{rival} has moved two brigades closer to the line and calls it an exercise. Your own commanders ask for orders before the weekend.',
  cause:function(c){return c.rival?(c.rival.name+' fields about '+c.ra.toFixed(1)+' times your army. Relations stand at '+Math.round(c.rel(c.rival.iso))+'.'):'A larger neighbour is moving units near your border.'},
@@ -8489,7 +8490,7 @@ ST.b({id:'a2_pressure',cat:'military',from:'Defence ministry',gap:7,hard:72,laps
        {t:'Call their chief of staff',next:{id:'a2_pressure_after',days:20},fx:{rel:{rival:+7},appr:-2},log:'You phoned the chief of staff of {rival}.'},
        {t:'Ask {patron} for a guarantee',cost:{coins:.02},fx:{rel:{patron:+5,rival:-3},flag:'guarantee'},log:'You asked {patron} for a security guarantee.'}]});
 
-ST.b({id:'a2_price',cat:'economy',from:'Treasury',gap:7,hard:80,lapse:12,
+ST.b({id:'a2_price',m:'The price of {res} reaches factories and households alike. Absorb it, pass it on, or look for another supplier.',cat:'economy',from:'Treasury',gap:7,hard:80,lapse:12,
  title:'The price of {res}',
  text:'The world price of {res} moved against you this month. Your factories buy it, your households feel it, and the dealers know exactly how many days of stock you hold.',
  cause:function(c){return 'You import '+c.res+'. Stocks are '+(c.short.indexOf('food')>=0?'under a third of their peak':'thin')+', and the treasury covers '+Math.round(c.days)+' days.'},
@@ -8499,7 +8500,7 @@ ST.b({id:'a2_price',cat:'economy',from:'Treasury',gap:7,hard:80,lapse:12,
        {t:'Ration it and hold the price',fx:{appr:-4,opp:+2},log:'You rationed {res} and held the retail price.'},
        {t:'Sign a supply deal with {nb}',cost:{coins:.03},fx:{rel:{nb:+6},res:{oil:+0.12,food:+0.12}},log:'You signed a supply deal for {res} with {nb}.'}]});
 
-ST.b({id:'a2_square',cat:'politics',from:'Interior ministry',gap:7,hard:88,lapse:12,
+ST.b({id:'a2_square',m:'How you meet the opposition now sets how big the next rally is. Force, talk or delay each have a price.',cat:'politics',from:'Interior ministry',gap:7,hard:88,lapse:12,
  title:'The opposition fills the square',
  text:'{past} The opposition has called a rally and it is larger than the one in the spring. Their speakers now use your own first speech against you.',
  cause:function(c){return 'Mood '+Math.round(c.appr)+'% and the opposition holds '+Math.round(c.opp)+'% of the seats. Their last rally filled the square.'},
@@ -8516,7 +8517,7 @@ ST.b({id:'a2_square',cat:'politics',from:'Interior ministry',gap:7,hard:88,lapse
        {t:'Debate them on television',fx:{appr:+3,opp:-2},log:'You debated the opposition on television.'},
        {t:'Ban the rally',next:{id:'a2_square_after',days:10},fx:{appr:-5,opp:+5,flag:'ban'},log:'You banned the opposition rally.'}]});
 
-ST.b({id:'a2_favour',cat:'diplomacy',from:'Foreign ministry',gap:7,hard:96,lapse:12,
+ST.b({id:'a2_favour',m:'A quiet favour for {patron} buys goodwill and a debt you may be asked to repay. Refusing keeps your hands clean and a cooler friend.',cat:'diplomacy',from:'Foreign ministry',gap:7,hard:96,lapse:12,
  title:'{patron} asks for a favour',
  text:'{patron} wants your vote at the next council session, and wants it quietly. They remind you, in a friendly way, of everything they have done for you.',
  cause:function(c){return c.patron?(c.patron.name+' is your closest partner at '+Math.round(c.rel(c.patron.iso))+' relations.'+(F('debt')||F('bad_debt')?' You still owe them money.':'')):'Your closest partner is asking for something.'},
@@ -8526,7 +8527,7 @@ ST.b({id:'a2_favour',cat:'diplomacy',from:'Foreign ministry',gap:7,hard:96,lapse
        {t:'Stay neutral and say so',fx:{rel:{patron:-5},appr:+1},log:'You stayed neutral at the council and said so.'},
        {t:'Trade the vote for a contract',cost:{coins:.02},fx:{coins:+0.08,rel:{patron:-2}},log:'You traded your vote to {patron} for a contract.'}]});
 
-ST.b({id:'a2_scandal',cat:'media',from:'Your office',gap:7,hard:104,lapse:12,
+ST.b({id:'a2_scandal',m:'A scandal handled openly costs a minister; hidden, it costs your name. The papers already have the files.',cat:'media',from:'Your office',gap:7,hard:104,lapse:12,
  title:'A minister\'s files reach the press',
  text:'{scandal} The papers have the documents and the minister has an explanation that does not survive one question.',
  cause:function(c){return F('audit')?'Your own audit from the first weeks produced the paper trail the press is now reading.':'Nobody knows who leaked the files, only that they are real.'},
@@ -8537,7 +8538,7 @@ ST.b({id:'a2_scandal',cat:'media',from:'Your office',gap:7,hard:104,lapse:12,
        {t:'Stand by him and investigate slowly',next:{id:'a2_scandal_after',days:14},fx:{appr:-4,opp:+3,flag:'cover_up'},log:'You stood by the minister and opened a slow investigation.'},
        {t:'Publish everything and prosecute',next:{id:'a2_scandal_after',days:16},cost:{coins:.03},fx:{appr:+2,min:{sec:+1}},log:'You published the files and sent the case to court.'}]});
 
-ST.b({id:'a2_storm',cat:'crisis',from:'Your office',gap:8,hard:112,lapse:12,
+ST.b({id:'a2_storm',m:'This crisis is yours and nobody will blame the past. The way you handle it is the way you will be remembered.',cat:'crisis',from:'Your office',gap:8,hard:112,lapse:12,
  title:'The second crisis: {crisis}',
  text:'{crisisline} This time nobody can say it was inherited, because it happened on your watch and the country knows the difference.',
  cause:function(c){return 'Mood '+Math.round(c.appr)+'%, treasury '+Math.round(c.days)+' days, army loyalty '+Math.round(c.loy)+', power balance '+(c.pw>=0?'+':'')+Math.round(c.pw)+'.'},
@@ -8551,7 +8552,7 @@ ST.b({id:'a2_storm',cat:'crisis',from:'Your office',gap:8,hard:112,lapse:12,
        {t:'Let the market and the ministers handle it',fx:{appr:-2,coins:+0.04},log:'You left {crisis} to the market and the ministers.'},
        {t:'Ask {patron} for emergency help',fx:{coins:+0.15,rel:{patron:-4},flag:'second_bailout'},log:'You asked {patron} for emergency help with {crisis}.'}]});
 
-ST.b({id:'a2_verdict',cat:'politics',from:'Your office',gap:5,hard:126,lapse:14,
+ST.b({id:'a2_verdict',m:'The verdict closes the second act and sets which road the third act takes. Choose the story you can defend.',cat:'politics',from:'Your office',gap:5,hard:126,lapse:14,
  title:'The verdict of the second act',
  text:'{past} The pressure has not broken the government and it has not passed either. Your office prepares one page for the record, and the next act will be written from it.',
  cause:function(c){return 'Day '+c.day+'. Mood '+Math.round(c.appr)+'%, opposition '+Math.round(c.opp)+'%, army loyalty '+Math.round(c.loy)+(c.rival?(', '+c.rival.name+' relations '+Math.round(c.rel(c.rival.iso))):'')+'.'},
@@ -8569,28 +8570,28 @@ ST.b({id:'a2_verdict',cat:'politics',from:'Your office',gap:5,hard:126,lapse:14,
        {t:'Write nothing and move on',fx:{appr:-2,flag:'silent'},log:'You wrote nothing and moved on.'}]});
 
 /* follow-ups */
-ST.b({id:'a2_pressure_after',cat:'military',chainOnly:1,from:'Defence ministry',
+ST.b({id:'a2_pressure_after',m:'A patrol that crossed once will cross again. How you answer now decides whether {rival} tests you a third time.',cat:'military',chainOnly:1,from:'Defence ministry',
  title:'{rival} tests the line again',
  text:'A patrol crossed the disputed ground at night, stayed twenty minutes, and left. {rival} says it was a navigation error. Your commanders say it was a message.',
  adv:{war:'Answer once, clearly, and it stops. Answer twice and it becomes a war.',for:'A joint patrol is the cheapest way out.'},
  opts:[{t:'Agree a joint patrol',cost:{coins:.02},fx:{rel:{rival:+6}},log:'You agreed a joint patrol with {rival} on the disputed ground.'},
        {t:'Fire a warning and publish it',fx:{rel:{rival:-6},appr:+3,loy:+2},log:'You fired a warning at the {rival} patrol and published the footage.'}]});
 
-ST.b({id:'a2_square_after',cat:'politics',chainOnly:1,from:'Interior ministry',
+ST.b({id:'a2_square_after',m:'A ban moves the crowd; it does not end it. The next step either calms the square or pushes it into the streets.',cat:'politics',chainOnly:1,from:'Interior ministry',
  title:'After the ban',
  text:'The rally is banned and the organisers have moved to a smaller square, then to a football stadium, then online. Each move is reported as a victory for them.',
  adv:{ppl:'A ban does not empty a square. It moves it.',spy:'Their new money is coming from abroad.'},
  opts:[{t:'Lift the ban and open talks',fx:{appr:+4,opp:-3,clearflag:'ban'},log:'You lifted the ban on the opposition rally and opened talks.'},
        {t:'Extend the ban to the stadium',fx:{appr:-5,opp:+4,flag:'crackdown'},log:'You extended the ban to the stadium and the online broadcasts.'}]});
 
-ST.b({id:'a2_favour_due',cat:'diplomacy',chainOnly:1,from:'Foreign ministry',
+ST.b({id:'a2_favour_due',m:'A second, larger request from {patron} shows what the first favour really cost. Paying again deepens the tie, refusing breaks it.',cat:'diplomacy',chainOnly:1,from:'Foreign ministry',
  title:'{patron} calls in the favour',
  text:'{patron} has a second request, larger than the first, and mentions the word friendship twice in one paragraph.',
  adv:{for:'This is how a partner becomes a landlord.'},
  opts:[{t:'Comply again',fx:{rel:{patron:+7},appr:-3},log:'You complied with the second request from {patron}.'},
        {t:'Refuse and take the hit',fx:{rel:{patron:-8},appr:+2},log:'You refused the second request from {patron}.'}]});
 
-ST.b({id:'a2_scandal_after',cat:'media',chainOnly:1,from:'Your office',
+ST.b({id:'a2_scandal_after',m:'The report names names. Acting on it costs allies now and buys trust later; ignoring it protects friends and spends credibility.',cat:'media',chainOnly:1,from:'Your office',
  title:'The investigation reports',
  text:'The commission finished faster than anyone expected. It names the minister, two officials and a company that has donated to every party in the country.',
  adv:{ppl:'They want a name and a sentence.',fin:'The company has contracts in three ministries.'},
@@ -8612,7 +8613,7 @@ ST.a({n:3,roman:'III',name:'The long game',
  goal:'Turn survival into a plan: the economy, the region and the vote.',
  chapters:['a3_plan','a3_factory','a3_border','a3_vote','a3_graft','a3_winter','a3_verdict']});
 
-ST.b({id:'a3_plan',cat:'politics',from:'Your office',gap:7,hard:134,lapse:14,
+ST.b({id:'a3_plan',m:'The plan commits the coins and the years ahead. A bold plan can fail visibly; a safe plan leaves the country where it is.',cat:'politics',from:'Your office',gap:7,hard:134,lapse:14,
  title:'The plan',
  text:'{past} Your office has drawn up a five year plan and it fits on one page, which is the problem: it can only lead with one thing.',
  cause:function(c){return 'Day '+c.day+'. Mood '+Math.round(c.appr)+'%, treasury '+Math.round(c.days)+' days, army loyalty '+Math.round(c.loy)+'.'},
@@ -8623,7 +8624,7 @@ ST.b({id:'a3_plan',cat:'politics',from:'Your office',gap:7,hard:134,lapse:14,
        {t:'Lead with the army and the border',cost:{coins:.05},fx:{army:+0.03,loy:+3,appr:-1,flag:'path_army'},log:'You made the army and the border the lead of the plan.'},
        {t:'Lead with trade and treaties',fx:{rel:{patron:+4,nb:+4},min:{for:+1},flag:'path_trade'},log:'You made trade and treaties the lead of the plan.'}]});
 
-ST.b({id:'a3_factory',cat:'economy',from:'Treasury',gap:7,hard:146,lapse:14,
+ST.b({id:'a3_factory',m:'The plant brings jobs and taxes years away, and costs land and a tax holiday now. The terms decide who really benefits.',cat:'economy',from:'Treasury',gap:7,hard:146,lapse:14,
  title:'The factory question',
  text:'A consortium offers to build a large plant outside the capital. It needs land, a tax holiday and a decision on who owns it. {path}',
  cause:function(c){return 'The treasury holds '+fmt(c.coins)+', about '+Math.round(c.days)+' days of spending. Tax is '+c.tax+'%.'+(F('debt')||F('bad_debt')?' The loan is still on the books.':'')},
@@ -8634,7 +8635,7 @@ ST.b({id:'a3_factory',cat:'economy',from:'Treasury',gap:7,hard:146,lapse:14,
        {t:'Let the consortium own it',next:{id:'a3_factory_after',days:20},fx:{coins:+0.05,appr:+1,rel:{patron:+5},flag:'foreign_plant'},log:'You let the foreign consortium own the plant.'},
        {t:'Decline and keep the land',fx:{appr:-2,coins:+0.02},log:'You declined the plant and kept the land.'}]});
 
-ST.b({id:'a3_border',cat:'military',from:'Defence ministry',gap:7,hard:158,lapse:14,
+ST.b({id:'a3_border',m:'{rival} is asking what you want. Your answer sets the border for years, and it will be remembered.',cat:'military',from:'Defence ministry',gap:7,hard:158,lapse:14,
  title:'The line, again',
  text:'{rival} is no longer testing the border. It is asking what you want. {past}',
  cause:function(c){return c.rival?(c.rival.name+' fields about '+c.ra.toFixed(1)+' times your army. Relations stand at '+Math.round(c.rel(c.rival.iso))+', and your army loyalty is '+Math.round(c.loy)+'.'):'Your largest neighbour is waiting for a position.'},
@@ -8645,7 +8646,7 @@ ST.b({id:'a3_border',cat:'military',from:'Defence ministry',gap:7,hard:158,lapse
        {t:'Offer a non aggression treaty',next:{id:'a3_border_after',days:24},fx:{rel:{rival:+9},appr:+1,flag:'treaty'},log:'You offered {rival} a non aggression treaty.'},
        {t:'Bring {patron} into the talks',fx:{rel:{patron:+4,rival:+3}},log:'You brought {patron} into the border talks.'}]});
 
-ST.b({id:'a3_vote',cat:'politics',from:'Interior ministry',gap:7,hard:172,lapse:14,
+ST.b({id:'a3_vote',m:'The date of the election is also the date of your judgment. Early, on time or late each carries a political price.',cat:'politics',from:'Interior ministry',gap:7,hard:172,lapse:14,
  title:'The election date',
  text:'{past} The constitution says the vote is due this year and the opposition has begun to say the date out loud.',
  cause:function(c){return 'Mood '+Math.round(c.appr)+'% and the opposition holds '+Math.round(c.opp)+'% of the seats.'},
@@ -8656,7 +8657,7 @@ ST.b({id:'a3_vote',cat:'politics',from:'Interior ministry',gap:7,hard:172,lapse:
        {t:'Postpone it for a year',next:{id:'a3_vote_after',days:12},fx:{appr:-5,opp:+5,flag:'postponed'},log:'You postponed the election by a year.'},
        {t:'Hold it and manage the campaign',cost:{coins:.04},next:{id:'a3_vote_after',days:12},fx:{appr:-1,opp:-4,flag:'managed_vote'},log:'You held the election and managed the campaign.'}]});
 
-ST.b({id:'a3_graft',cat:'media',from:'Your office',gap:7,hard:186,lapse:14,
+ST.b({id:'a3_graft',m:'This time the file came from your own side. Protecting your people or the law shapes how much anyone trusts the next promise.',cat:'media',from:'Your office',gap:7,hard:186,lapse:14,
  title:'Your own people',
  text:'{scandal} It is not the opposition this time. The file came from your own party and it names someone who has stood beside you since the oath.',
  cause:function(c){return F('dirty')?'You spared a company in the last investigation, and it is the same company.':(F('cover_up')?'You stood by one minister before, and the party remembers the precedent.':'The party has never had to choose between loyalty and the law before.')},
@@ -8667,7 +8668,7 @@ ST.b({id:'a3_graft',cat:'media',from:'Your office',gap:7,hard:186,lapse:14,
        {t:'Move him quietly to another post',fx:{appr:-3,opp:+3,flag:'cover_up'},log:'You moved him quietly to another post.'},
        {t:'Let the courts decide',fx:{appr:+1,min:{sec:+1}},log:'You left the matter to the courts.'}]});
 
-ST.b({id:'a3_winter',cat:'crisis',from:'Your office',gap:7,hard:200,lapse:14,
+ST.b({id:'a3_winter',m:'The cold tests whether the plan was real. Spending now protects people and the treasury; saving leaves them cold.',cat:'crisis',from:'Your office',gap:7,hard:200,lapse:14,
  title:'The hard winter',
  text:'The cold came three weeks early. {winterline} It is the kind of crisis that checks whether the plan was real.',
  cause:function(c){return 'Treasury '+Math.round(c.days)+' days, mood '+Math.round(c.appr)+'%, power balance '+(c.pw>=0?'+':'')+Math.round(c.pw)+(c.short.length?', and '+c.short.join(' and ')+' stocks are low.':'.')},
@@ -8678,7 +8679,7 @@ ST.b({id:'a3_winter',cat:'crisis',from:'Your office',gap:7,hard:200,lapse:14,
        {t:'Import fuel at any price',cost:{coins:.09},fx:{appr:+2,res:{oil:+0.15}},log:'You imported fuel at any price.'},
        {t:'Open the army depots',fx:{appr:+4,loy:-4,res:{oil:+0.1}},log:'You opened the army depots to the cities.'}]});
 
-ST.b({id:'a3_verdict',cat:'politics',from:'Your office',gap:5,hard:226,lapse:14,
+ST.b({id:'a3_verdict',m:'The verdict sets the last act. What you chose in the plan, the border and the vote shapes what comes next.',cat:'politics',from:'Your office',gap:5,hard:226,lapse:14,
  title:'The verdict of the third act',
  text:'{past} The plan has had its year. Your office prepares one page for the record, and the final act will be written from it.',
  cause:function(c){return 'Day '+c.day+'. Mood '+Math.round(c.appr)+'%, opposition '+Math.round(c.opp)+'%, army loyalty '+Math.round(c.loy)+', treasury '+Math.round(c.days)+' days.'},
@@ -8690,7 +8691,7 @@ ST.b({id:'a3_verdict',cat:'politics',from:'Your office',gap:5,hard:226,lapse:14,
        {t:'Blame the winter and move on',fx:{appr:-2,opp:+2,flag:'plan_blame'},log:'You blamed the winter and moved on.'}]});
 
 /* act III follow-ups */
-ST.b({id:'a3_factory_after',cat:'economy',chainOnly:1,from:'Treasury',
+ST.b({id:'a3_factory_after',m:'The plant is open and the numbers are in. The next step sets whether it feeds the country or only the shareholders.',cat:'economy',chainOnly:1,from:'Treasury',
  title:'The plant opens',
  text:'{fline} The first shift started at six and the cameras were there at five.',
  vars:function(c){return{fline:F('foreign_plant')?'The foreign consortium runs it, and the workers have already asked whose rules apply on the floor.':'It is a state plant, and every delay in it is now your delay.'}},
@@ -8698,14 +8699,14 @@ ST.b({id:'a3_factory_after',cat:'economy',chainOnly:1,from:'Treasury',
  opts:[{t:'Raise wages and keep the shifts full',cost:{coins:.03},fx:{appr:+3,min:{eco:+1}},log:'You raised wages at the plant.'},
        {t:'Hold wages and bank the profit',fx:{coins:+0.07,appr:-3},log:'You held wages at the plant and banked the profit.'}]});
 
-ST.b({id:'a3_border_after',cat:'military',chainOnly:1,from:'Defence ministry',
+ST.b({id:'a3_border_after',m:'{rival} has read your move. Your reply either calms the line or tells them you will go further.',cat:'military',chainOnly:1,from:'Defence ministry',
  title:'{rival} answers',
  text:'The answer came through the ambassador and was one paragraph long. {rival} has read your move and is choosing its own.',
  adv:{war:'A neighbour that answers is a neighbour that listens.',for:'Take the first concession in writing.'},
  opts:[{t:'Meet them halfway',fx:{rel:{rival:+7},appr:+1},log:'You met {rival} halfway on the border.'},
        {t:'Hold your position',fx:{rel:{rival:-3},loy:+3,appr:+1},log:'You held your position with {rival}.'}]});
 
-ST.b({id:'a3_vote_after',cat:'politics',chainOnly:1,from:'Interior ministry',
+ST.b({id:'a3_vote_after',m:'The count decides who holds power. Accept it, challenge it or delay it, and the country will read the choice.',cat:'politics',chainOnly:1,from:'Interior ministry',
  title:'The count',
  text:'{vline} The ballots are in boxes and the boxes are in a hall with too many cameras.',
  vars:function(c){return{vline:F('postponed')?'The postponement has not calmed anyone. The streets have started to count their own days.':(F('managed_vote')?'The managed campaign delivered a majority and a story about how.':'The observers reported on the day and their report was short and fair.')}},
@@ -8719,7 +8720,7 @@ ST.a({n:4,roman:'IV',name:'What you leave',
  goal:'Settle the country and decide what outlasts this government.',
  chapters:['a4_heir','a4_generals','a4_debt','a4_archive','a4_last','a4_final']});
 
-ST.b({id:'a4_heir',cat:'politics',from:'Your office',gap:7,hard:244,lapse:14,
+ST.b({id:'a4_heir',m:'Naming a successor secures the country after you and weakens you today. Silence keeps power and leaves a gap.',cat:'politics',from:'Your office',gap:7,hard:244,lapse:14,
  title:'The question of who comes next',
  text:'{past} For the first time someone has said the word succession in a room you were not in.',
  cause:function(c){return 'Day '+c.day+'. Mood '+Math.round(c.appr)+'%, opposition '+Math.round(c.opp)+'%, army loyalty '+Math.round(c.loy)+'.'},
@@ -8730,7 +8731,7 @@ ST.b({id:'a4_heir',cat:'politics',from:'Your office',gap:7,hard:244,lapse:14,
        {t:'Set a date for an open contest',fx:{appr:+3,opp:-2,flag:'heir_open'},next:{id:'a4_heir_after',days:14},log:'You set a date for an open succession contest.'},
        {t:'Say nothing yet',fx:{appr:-2,loy:-3,flag:'heir_none'},next:{id:'a4_heir_after',days:14},log:'You said nothing about the succession.'}]});
 
-ST.b({id:'a4_generals',cat:'military',from:'Defence ministry',gap:7,hard:258,lapse:14,
+ST.b({id:'a4_generals',m:'This time the generals ask about the end of your government. Your answer decides whether you leave on your terms.',cat:'military',from:'Defence ministry',gap:7,hard:258,lapse:14,
  title:'The generals ask again',
  text:'{past} They have come back, and this time they ask about the end of your government rather than the start.',
  cause:function(c){return 'Army loyalty '+Math.round(c.loy)+' of 100.'+(c.rival?' '+c.rival.name+' fields about '+c.ra.toFixed(1)+' times your army.':'')},
@@ -8741,7 +8742,7 @@ ST.b({id:'a4_generals',cat:'military',from:'Defence ministry',gap:7,hard:258,lap
        {t:'Put the army under a civilian council',fx:{loy:-5,appr:+3,min:{sec:+1},flag:'gen_civil'},log:'You put the army under a civilian council.'},
        {t:'Retire the oldest three',fx:{loy:-2,army:-0.01,appr:+1},log:'You retired the three oldest generals.'}]});
 
-ST.b({id:'a4_debt',cat:'diplomacy',from:'Foreign ministry',gap:7,hard:272,lapse:14,
+ST.b({id:'a4_debt',m:'The reckoning with {patron} is about money and about what you owe beyond it. Settle now or carry the debt to the next government.',cat:'diplomacy',from:'Foreign ministry',gap:7,hard:272,lapse:14,
  title:'The reckoning with {patron}',
  text:'{past} {patron} has sent a delegation to settle accounts, and the agenda is not only money.',
  cause:function(c){return c.patron?(c.patron.name+' is your closest partner at '+Math.round(c.rel(c.patron.iso))+' relations, and the treasury covers '+Math.round(c.days)+' days.'):'Your closest partner is asking for a settlement.'},
@@ -8752,7 +8753,7 @@ ST.b({id:'a4_debt',cat:'diplomacy',from:'Foreign ministry',gap:7,hard:272,lapse:
        {t:'Renegotiate the terms',fx:{rel:{patron:-3},coins:+0.04,appr:+1},log:'You renegotiated the terms with {patron}.'},
        {t:'Trade a base for the debt',fx:{rel:{patron:+8},appr:-4,coins:+0.08,flag:'base_deal'},log:'You gave {patron} a base in exchange for the debt.'}]});
 
-ST.b({id:'a4_archive',cat:'media',from:'Your office',gap:7,hard:286,lapse:14,
+ST.b({id:'a4_archive',m:'Opening the files rewrites your record and costs allies. Keeping them shut protects the present and gives the historians a story.',cat:'media',from:'Your office',gap:7,hard:286,lapse:14,
  title:'The historians ask for the files',
  text:'{past} A commission of historians wants the archive opened, and the date they have in mind is before you leave.',
  cause:function(c){return F('audit')?'Your own audit is in the archive and it names people.':(F('cover_up')?'The file on the protected minister is in the archive.':'The archive holds eight years of decisions, none of them labelled.')},
@@ -8763,7 +8764,7 @@ ST.b({id:'a4_archive',cat:'media',from:'Your office',gap:7,hard:286,lapse:14,
        {t:'Open it with names removed',fx:{appr:+1},log:'You opened the archive with names removed.'},
        {t:'Seal it for thirty years',fx:{appr:-4,opp:+3,flag:'archive_sealed'},log:'You sealed the archive for thirty years.'}]});
 
-ST.b({id:'a4_last',cat:'crisis',from:'Your office',gap:7,hard:300,lapse:14,
+ST.b({id:'a4_last',m:'The last crisis lands in the quiet month, and the country is looking at you. It is the last test and the one people will retell.',cat:'crisis',from:'Your office',gap:7,hard:300,lapse:14,
  title:'The last crisis: {crisis}',
  text:'{crisisline} It lands in the one month you hoped would be quiet, and the country is looking at who is in the chair.',
  cause:function(c){return 'Mood '+Math.round(c.appr)+'%, treasury '+Math.round(c.days)+' days, army loyalty '+Math.round(c.loy)+', opposition '+Math.round(c.opp)+'%.'},
@@ -8777,7 +8778,7 @@ ST.b({id:'a4_last',cat:'crisis',from:'Your office',gap:7,hard:300,lapse:14,
        {t:'Hand it to the ministries and the council',fx:{appr:+1,loy:+2},log:'You handed {crisis} to the ministries and the council.'},
        {t:'Ask {patron} for help and call it a loan',fx:{coins:+0.14,rel:{patron:-3},appr:-1,flag:'last_bailout'},log:'You asked {patron} for help with {crisis}.'}]});
 
-ST.b({id:'a4_final',cat:'politics',from:'Your office',gap:5,hard:330,lapse:20,
+ST.b({id:'a4_final',m:'The last page is the first line anyone will read about this government. Choose what you want written.',cat:'politics',from:'Your office',gap:5,hard:330,lapse:20,
  title:'What you leave',
  text:'{past} The last page is yours. It will be the first line anyone reads about this government.',
  cause:function(c){return 'Day '+c.day+'. Mood '+Math.round(c.appr)+'%, opposition '+Math.round(c.opp)+'%, army loyalty '+Math.round(c.loy)+', treasury '+Math.round(c.days)+' days.'},
@@ -8789,7 +8790,7 @@ ST.b({id:'a4_final',cat:'politics',from:'Your office',gap:5,hard:330,lapse:20,
        {t:'Stay one more term to finish the work',next:{id:'a4_final_after',days:4},fx:{appr:-4,opp:+5,loy:+3,flag:'end_stay'},log:'You stayed one more term to finish the work.'}]});
 
 /* act IV follow-ups */
-ST.b({id:'a4_heir_after',cat:'politics',chainOnly:1,from:'Your office',
+ST.b({id:'a4_heir_after',m:'The next government is arranging itself already. Your move decides whether it keeps your work or undoes it.',cat:'politics',chainOnly:1,from:'Your office',
  title:'The first move of the next government',
  text:'{hline} Within a week of your answer, the people around the next government have started to arrange themselves.',
  vars:function(c){return{hline:F('heir_open')?'Three candidates declared in the first four days and each of them quoted you.':(F('heir_party')?'Your chosen successor has been introduced to every ministry and half of them were already ready.':'The silence has been filled by rumours and no rumour is yours.')}},
@@ -8797,7 +8798,7 @@ ST.b({id:'a4_heir_after',cat:'politics',chainOnly:1,from:'Your office',
  opts:[{t:'Back the front runner in public',fx:{loy:+2,opp:+2,appr:+1},log:'You backed the front runner in public.'},
        {t:'Stay out and let them compete',fx:{appr:+2,opp:-1},log:'You stayed out and let them compete.'}]});
 
-ST.b({id:'a4_final_after',cat:'politics',chainOnly:1,from:'Your office',
+ST.b({id:'a4_final_after',m:'The morning papers already have your name. What you do next is the epilogue, and it is the part people check.',cat:'politics',chainOnly:1,from:'Your office',
  title:'The day after',
  text:'{eline} The morning papers have your name on the front page and the front page is not yours to write.',
  vars:function(c){return{eline:F('end_handover')?'The handover was on time and the hall was full, and the square outside was quiet.':(F('end_reform')?'The constitution changed in a week and the argument about it will last a decade.':'You stayed, and the country will not forget that you chose to.')}},
@@ -8885,6 +8886,7 @@ ST.card=function(){const it=S.scene9;const b=it&&ST.byId(it.id);if(!b)return fal
  h+='<div style="padding:6px 10px;overflow:auto;max-height:calc(100% - 118px);font-size:12px">';
  h+='<div style="padding:4px 7px;background:rgba(255,244,214,.9);border-'+(isAr()?'right':'left')+':3px solid #b8912f;border-radius:4px;font-size:11px;line-height:1.3"><b>'+U('Why now:')+'</b> '+ST.cause(b,c)+'</div>';
  h+='<p class="pt" style="font-size:12px;margin:6px 0 4px">'+text+'</p>';
+ if(b.m)h+='<p class="pt" style="font-size:12px;margin:0 0 4px"><b>What it means for you:</b> '+t(b.m)+'</p>';
  ['war','fin','for','spy','ppl'].forEach(function(k){const s=(ev&&ev.adv&&ev.adv[k])||(b.adv&&b.adv[k]);if(s)h+='<div style="font-size:11px;line-height:1.3;margin:2px 0"><b style="opacity:.7">'+ROLEN[k]+':</b> '+t(s)+'</div>'});
  h+='<div style="font-size:11px;opacity:.7;margin-top:5px">'+((window.decHold9&&decHold9())?'It waits for you. It does not expire until you read it.':('Open for '+Math.max(0,(b.lapse||14)-(S.day-(S.scene9&&S.scene9.d0||S.day)))+' more days. No answer is also an answer.'))+'</div>';
  h+='</div><div class="mfoot" style="flex-wrap:wrap;gap:6px">';
@@ -9270,7 +9272,7 @@ LB.cx=function(c){const x=ST.cx();const k=c||(function(){try{return ctx10()||{}}
 const ratio=function(x){return (Math.round(x.ra*10)/10).toFixed(1)};
 
 /* ================= the 20 events ================= */
-LB.e({id:'lb_bread',cat:'economy',w:2,cd:70,
+LB.e({id:'lb_bread',m:'Dear bread angers the poor first and the capital soon after. Subsidies cost coins now; waiting costs mood and trust.',cat:'economy',w:2,cd:70,
  when:function(x){return x.fpct<60&&x.appr<72},
  c:function(x){return 'Your food stock is at '+x.fpct+'% of its peak and mood is '+r0(x.appr)+'%.'},
  t:'Bread prices jump',x:'Bakeries in the big cities have raised the price of bread twice this month. Queues form before dawn and the mood in the poor districts is turning.',
@@ -9278,7 +9280,7 @@ LB.e({id:'lb_bread',cat:'economy',w:2,cd:70,
        {t:'Import grain',cost:{coins:.06},fx:{res:{food:+0.2},appr:+1},log:'You imported grain to calm the bakeries.'},
        {t:'Wait it out',fx:{appr:-3},log:'You left the bread price alone.'}]});
 
-LB.e({id:'lb_invest',cat:'economy',w:1.5,cd:90,
+LB.e({id:'lb_invest',m:'The money arrives at once, but a seat on your port board is a long claim on your trade. Refusing keeps control and loses the funds.',cat:'economy',w:1.5,cd:90,
  when:function(x){return x.pt&&x.days>50&&x.rel(x.pt)>35&&!fl('lb_invest')},
  c:function(x){return 'The treasury covers '+r0(x.days)+' days and relations with '+nmE(x.pt)+' stand at '+r0(x.rel(x.pt))+'.'},
  t:'{patron} wants a stake in your ports',x:'A fund from {patron} offers to buy a share of your ports. The money would come at once, but the fund wants a seat on the board.',
@@ -9286,7 +9288,7 @@ LB.e({id:'lb_invest',cat:'economy',w:1.5,cd:90,
        {t:'Offer a smaller stake',fx:{coins:+0.05,rel:{patron:+1}},log:'You sold a small stake in the ports.'},
        {t:'Decline',fx:{prestige:+1,appr:+1},log:'You kept the ports in national hands.'}]});
 
-LB.e({id:'lb_windfall',cat:'economy',w:1.5,cd:80,
+LB.e({id:'lb_windfall',m:'Extra money is spent once. A reserve cushions the next crisis, lower taxes lift mood, and a ministry you refuse will remember.',cat:'economy',w:1.5,cd:80,
  when:function(x){return x.days>110},
  c:function(x){return 'The treasury covers '+r0(x.days)+' days of spending, well above a safe cushion.'},
  t:'A surplus after a strong quarter',x:'The finance ministry reports more money than the budget needs. Every ministry already has a plan for it.',
@@ -9294,7 +9296,7 @@ LB.e({id:'lb_windfall',cat:'economy',w:1.5,cd:80,
        {t:'Fund schools and clinics',cost:{coins:.06},fx:{min:{edu:+1,hea:+1},appr:+1},log:'You spent the surplus on schools and clinics.'},
        {t:'Keep it in reserve',fx:{prestige:+1},log:'You kept the surplus in reserve.'}]});
 
-LB.e({id:'lb_taxcheat',cat:'economy',w:1.5,cd:70,
+LB.e({id:'lb_taxcheat',m:'Closing the gap raises revenue and angers big firms. Leaving it keeps the peace and the shops keep paying more than their share.',cat:'economy',w:1.5,cd:70,
  when:function(x){return x.tax>=24&&x.days<60},
  c:function(x){return 'The tax rate is '+r0(x.tax)+'% and the treasury covers only '+r0(x.days)+' days.'},
  t:'Big firms pay less than shops',x:'The revenue office finds that large companies pay a smaller share of their profit than the corner shops do.',
@@ -9302,7 +9304,7 @@ LB.e({id:'lb_taxcheat',cat:'economy',w:1.5,cd:70,
        {t:'Raise rates on everyone',fx:{taxr:+2,appr:-3},log:'You raised the tax rate on everyone.'},
        {t:'Leave it',log:'You left the tax system as it was.'}]});
 
-LB.e({id:'lb_youth',cat:'politics',w:2,cd:70,
+LB.e({id:'lb_youth',m:'Jobless graduates with a loud letter give the opposition its best argument. A real answer now is cheaper than a movement later.',cat:'politics',w:2,cd:70,
  when:function(x){return x.appr<62&&x.opp>40},
  c:function(x){return 'Mood is '+r0(x.appr)+'% and the opposition holds '+r0(x.opp)+' points.'},
  t:'Graduates write an open letter',x:'Thousands of graduates have no work. Their letter is read in every café, and the opposition has offered to carry it to parliament.',
@@ -9310,7 +9312,7 @@ LB.e({id:'lb_youth',cat:'politics',w:2,cd:70,
        {t:'Open army recruitment',cost:{coins:.03},fx:{army:+0.02,appr:+1},log:'You opened army recruitment to graduates.'},
        {t:'Dismiss the letter',fx:{appr:-3,opp:+2},log:'You dismissed the graduates\' letter.'}]});
 
-LB.e({id:'lb_arrears',cat:'military',w:2,cd:60,
+LB.e({id:'lb_arrears',m:'Soldiers who sell their boots do not fight well or stay loyal. Pay the arrears now or risk an army that stops listening.',cat:'military',w:2,cd:60,
  when:function(x){return x.loy<58},
  c:function(x){return 'Army loyalty is '+r0(x.loy)+' out of 100.'},
  t:'The barracks report unpaid allowances',x:'A colonel tells your office that his men sell their boots to feed their families. Other units are asking if the same is true for them.',
@@ -9318,7 +9320,7 @@ LB.e({id:'lb_arrears',cat:'military',w:2,cd:60,
        {t:'Promise payment next month',fx:{loy:+2},log:'You promised the army its pay next month.'},
        {t:'Ignore it',fx:{loy:-6},log:'You ignored the army\'s complaint about pay.'}]});
 
-LB.e({id:'lb_vets',cat:'military',w:1.5,cd:80,
+LB.e({id:'lb_vets',m:'A promise to the wounded is a promise to every future recruit. Break it and the army and the crowds both notice.',cat:'military',w:1.5,cd:80,
  when:function(x){return x.exh>=15||x.atWar},
  c:function(x){return (x.atWar?'Your country is at war and w':'W')+'ar exhaustion stands at '+r0(x.exh)+'.'},
  t:'Veterans march on the ministry',x:'Wounded soldiers and widows gather outside the defence ministry. They ask for pensions that were promised before the fighting began.',
@@ -9326,7 +9328,7 @@ LB.e({id:'lb_vets',cat:'military',w:1.5,cd:80,
        {t:'Offer land instead',fx:{appr:+1,loy:+1},log:'You offered the veterans land instead of pensions.'},
        {t:'Refuse',fx:{appr:-3,loy:-3},log:'You refused the veterans\' demands.'}]});
 
-LB.e({id:'lb_spyplane',cat:'military',w:2,cd:70,
+LB.e({id:'lb_spyplane',m:'Silence looks like weakness, and a shoot-down risks war. Each answer tells the rival how far it can go.',cat:'military',w:2,cd:70,
  when:function(x){return x.rv&&x.ra>0.8&&x.rel(x.rv)<35},
  c:function(x){return nmE(x.rv)+'\'s army is '+ratio(x)+' times yours and relations stand at '+r0(x.rel(x.rv))+'.'},
  t:'{rival} flies along your coast',x:'Surveillance aircraft from {rival} have followed your coastline for three days. Your air force asks for orders.',
@@ -9334,7 +9336,7 @@ LB.e({id:'lb_spyplane',cat:'military',w:2,cd:70,
        {t:'Open quiet talks',cost:{coins:.02},fx:{rel:{rival:+4}},log:'You opened quiet talks with {rival}.'},
        {t:'Raise the alert',fx:{army:+0.01,rel:{rival:-4}},log:'You raised the alert along the coast.'}]});
 
-LB.e({id:'lb_defector',cat:'military',w:1.5,cd:90,
+LB.e({id:'lb_defector',m:'The maps are valuable and the protection is a public act. Granting it angers the rival; refusing it wastes the gift.',cat:'military',w:1.5,cd:90,
  when:function(x){return x.rv&&x.ra>1.05},
  c:function(x){return nmE(x.rv)+'\'s army is '+ratio(x)+' times yours.'},
  t:'A colonel from {rival} crosses the line',x:'An officer from {rival} reached your border post at night with maps of his army\'s positions. He asks for protection.',
@@ -9342,7 +9344,7 @@ LB.e({id:'lb_defector',cat:'military',w:1.5,cd:90,
        {t:'Hand him back',fx:{rel:{rival:+3},prestige:-1},log:'You handed the officer back to {rival}.'},
        {t:'Hold him quietly',fx:{rel:{rival:-1},army:+0.005},log:'You held the officer without announcing it.'}]});
 
-LB.e({id:'lb_transit',cat:'diplomacy',w:1.5,cd:60,
+LB.e({id:'lb_transit',m:'Letting the trucks pass earns goodwill with the sender and its friends. Refusing is safe but makes you the closed door.',cat:'diplomacy',w:1.5,cd:60,
  when:function(x){return x.nb&&x.rel(x.nb)>15},
  c:function(x){return 'Relations with '+nmE(x.nb)+' stand at '+r0(x.rel(x.nb))+'.'},
  t:'{nb} asks to move supplies through your land',x:'{nb} wants to send trucks of relief goods across your territory to a third country. The route saves it two weeks.',
@@ -9350,7 +9352,7 @@ LB.e({id:'lb_transit',cat:'diplomacy',w:1.5,cd:60,
        {t:'Charge a toll',fx:{coins:+0.03,rel:{nb:+1}},log:'You allowed {nb} to cross for a toll.'},
        {t:'Refuse',fx:{rel:{nb:-3}},log:'You refused {nb} transit.'}]});
 
-LB.e({id:'lb_refugees',cat:'diplomacy',w:2,cd:80,
+LB.e({id:'lb_refugees',m:'Opening the border costs food and housing and wins standing abroad. Closing it saves money and leaves the camps as the story of your border.',cat:'diplomacy',w:2,cd:80,
  when:function(x){return x.warNear&&x.nb},
  c:function(x){return 'There is a war near your borders and mood stands at '+r0(x.appr)+'%.'},
  t:'Families flee the fighting near {nb}',x:'Families from the war zone are gathering at your border crossings. Local towns are divided on what to do.',
@@ -9358,7 +9360,7 @@ LB.e({id:'lb_refugees',cat:'diplomacy',w:2,cd:80,
        {t:'Camps near the border only',cost:{coins:.02},fx:{prestige:+1},log:'You set up camps near the border.'},
        {t:'Close the border',fx:{rel:{nb:-3},appr:+1},log:'You closed the border to refugees.'}]});
 
-LB.e({id:'lb_donor',cat:'health',w:1.5,cd:90,
+LB.e({id:'lb_donor',m:'Matching the gift builds something that lasts for decades and costs coins now. Refusing keeps the money and loses the university.',cat:'health',w:1.5,cd:90,
  when:function(x){return x.days>35&&x.appr>45},
  c:function(x){return 'The treasury covers '+r0(x.days)+' days, enough to match a gift.'},
  t:'A foundation offers to build a university',x:'A foundation will pay for a new university if the state matches its gift. The ministry says the site is ready.',
@@ -9366,7 +9368,7 @@ LB.e({id:'lb_donor',cat:'health',w:1.5,cd:90,
        {t:'Accept a smaller gift',cost:{coins:.02},fx:{prestige:+1},log:'You took a smaller gift for a college.'},
        {t:'Decline',log:'You declined the foundation\'s offer.'}]});
 
-LB.e({id:'lb_fever',cat:'health',w:1.5,cd:70,
+LB.e({id:'lb_fever',m:'Early action in the old districts is cheap and stops the spread. Late action is expensive and costs workers and trust.',cat:'health',w:1.5,cd:70,
  when:function(x){return x.appr<70&&x.day>30&&x.hea<=2},
  c:function(x){return 'The health ministry stands at level '+r0(x.hea)+' and mood is '+r0(x.appr)+'%.'},
  t:'A fever spreads in the crowded districts',x:'Clinics in the old districts are full by noon. Doctors say it will reach the rest of the city within weeks.',
@@ -9374,7 +9376,7 @@ LB.e({id:'lb_fever',cat:'health',w:1.5,cd:70,
        {t:'Quarantine the districts',fx:{min:{hea:+1},appr:-2},log:'You put the affected districts under quarantine.'},
        {t:'Wait and watch',fx:{appr:-4,pop:-0.01},log:'You waited while the fever spread.'}]});
 
-LB.e({id:'lb_inquiry',cat:'media',w:2,cd:70,
+LB.e({id:'lb_inquiry',m:'Hiding the figures makes the story bigger. An open review costs a few careers and keeps the rest of the state believable.',cat:'media',w:2,cd:70,
  when:function(x){return x.opp>50&&x.appr<62},
  c:function(x){return 'The opposition holds '+r0(x.opp)+' points and mood is '+r0(x.appr)+'%.'},
  t:'A paper prints the contract figures',x:'A newspaper prints how state contracts were awarded. It names no one, but the whole capital is asking questions.',
@@ -9382,7 +9384,7 @@ LB.e({id:'lb_inquiry',cat:'media',w:2,cd:70,
        {t:'Press the editor',fx:{appr:-3,opp:-2},log:'You pressed the editor to stop.'},
        {t:'Say nothing',fx:{opp:+2},log:'You said nothing about the contract story.'}]});
 
-LB.e({id:'lb_broadcast',cat:'media',w:1.5,cd:80,
+LB.e({id:'lb_broadcast',m:'A mocking programme in your language wins hearts slowly. Answer with facts, jam it, or let it run, and expect each to cost something.',cat:'media',w:1.5,cd:80,
  when:function(x){return x.rv&&x.rel(x.rv)<28},
  c:function(x){return 'Relations with '+nmE(x.rv)+' stand at '+r0(x.rel(x.rv))+'.'},
  t:'{rival} starts a programme about you',x:'State television in {rival} has begun a daily programme in your language that mocks your government. Ratings are high.',
@@ -9390,7 +9392,7 @@ LB.e({id:'lb_broadcast',cat:'media',w:1.5,cd:80,
        {t:'Answer with your own programme',cost:{coins:.02},fx:{prestige:+1},log:'You answered with your own programme.'},
        {t:'Ignore it',fx:{appr:-1},log:'You ignored the {rival} programme.'}]});
 
-LB.e({id:'lb_quake',cat:'disaster',w:1,cd:100,
+LB.e({id:'lb_quake',m:'Rescuers and supplies sent now buy gratitude that outlasts the headlines. Sending nothing is free and is remembered.',cat:'disaster',w:1,cd:100,
  when:function(x){return x.nb&&x.days>30},
  c:function(x){return 'The treasury covers '+r0(x.days)+' days and relations with '+nmE(x.nb)+' stand at '+r0(x.rel(x.nb))+'.'},
  t:'An earthquake strikes {nb}',x:'A quake hit {nb} overnight. Whole streets are down, and its government has asked the world for rescuers and supplies.',
@@ -9398,7 +9400,7 @@ LB.e({id:'lb_quake',cat:'disaster',w:1,cd:100,
        {t:'Send rescuers only',cost:{coins:.01},fx:{rel:{nb:+3}},log:'You sent rescuers to {nb}.'},
        {t:'Stay out of it',fx:{prestige:-1},log:'You stayed out of the {nb} disaster.'}]});
 
-LB.e({id:'lb_mine',cat:'disaster',w:2,cd:60,
+LB.e({id:'lb_mine',m:'Extra shifts caused the collapse, and cutting them lowers output. Keeping them risks the next shaft and the families at the gate.',cat:'disaster',w:2,cd:60,
  when:function(x){return !!x.rs},
  c:function(x){return 'Your '+resE(x.rs)+' stock is at '+x.rpct(x.rs)+'% of its peak, so sites are running extra shifts.'},
  t:'A collapse at an overworked site',x:'A shaft caved in at a site working extra shifts to keep {res} flowing. Rescuers are digging and families wait at the gate.',
@@ -9406,7 +9408,7 @@ LB.e({id:'lb_mine',cat:'disaster',w:2,cd:60,
        {t:'Pay compensation',cost:{coins:.02},fx:{appr:+1},log:'You paid compensation to the families.'},
        {t:'Deny blame',fx:{appr:-3,prestige:-1},log:'You denied blame for the collapse.'}]});
 
-LB.e({id:'lb_fair',cat:'diplomacy',w:1.5,cd:90,
+LB.e({id:'lb_fair',m:'Opening a fair is a public show of friendship, and your rivals watch who stands where. Declining keeps your hands free and the host cold.',cat:'diplomacy',w:1.5,cd:90,
  when:function(x){return x.pt&&x.rel(x.pt)>45},
  c:function(x){return 'Relations with '+nmE(x.pt)+' stand at '+r0(x.rel(x.pt))+'.'},
  t:'{patron} invites you to its trade fair',x:'{patron} asks you to open its national trade fair. Cameras will be there, and so will your rivals\' envoys.',
@@ -9414,7 +9416,7 @@ LB.e({id:'lb_fair',cat:'diplomacy',w:1.5,cd:90,
        {t:'Send a deputy',fx:{prestige:+1},log:'You sent a deputy to the {patron} trade fair.'},
        {t:'Decline politely',fx:{rel:{patron:-1}},log:'You declined the {patron} trade fair.'}]});
 
-LB.e({id:'lb_rally',cat:'politics',w:2,cd:60,
+LB.e({id:'lb_rally',m:'A permitted march is a loud day; a banned one is a longer problem. How you answer decides if it ends in speeches or in the streets.',cat:'politics',w:2,cd:60,
  when:function(x){return x.opp>55},
  c:function(x){return 'The opposition holds '+r0(x.opp)+' points.'},
  t:'The opposition asks to march',x:'The opposition has asked for permission to march on the main square on Friday. Both sides say they want it peaceful.',
@@ -9422,7 +9424,7 @@ LB.e({id:'lb_rally',cat:'politics',w:2,cd:60,
        {t:'Ban it',fx:{appr:-3,opp:-2},log:'You banned the opposition march.'},
        {t:'Meet the organisers',cost:{coins:.01},fx:{prestige:+1,opp:-2},log:'You met the march organisers.'}]});
 
-LB.e({id:'lb_power',cat:'energy',w:1.5,cd:70,
+LB.e({id:'lb_power',m:'Sold power brings coins and a grateful neighbour. Spare power kept is your own reserve for the next blackout, and you cannot have both.',cat:'energy',w:1.5,cd:70,
  when:function(x){return x.nb&&x.pw>0},
  c:function(x){return 'You generate '+r0(x.pw)+' more power than you use.'},
  t:'{nb} asks to buy your spare power',x:'{nb} faces shortages and asks to buy power from your grid through the border lines.',
@@ -9459,7 +9461,7 @@ LB.defs.forEach(function(d){const a=ADV[d.id];if(!a)return;d.adv=a.en});
 const EN_WHY='<b>Why now:</b> ';
 LB.reg=function(){let EV=null;try{EV=EVENTS}catch(e){}if(!EV)return;
  LB.defs.forEach(function(d){for(let i=0;i<EV.length;i++)if(EV[i].id===d.id)return;
-  EV.push({id:d.id,cat:d.cat,lib:1,title:d.t,text:d.x,when:{custom:function(c){try{return !!d.when(LB.cx(c))}catch(e){return false}}},
+  EV.push({id:d.id,cat:d.cat,lib:1,title:d.t,text:d.x,mean:d.m||'',when:{custom:function(c){try{return !!d.when(LB.cx(c))}catch(e){return false}}},
    weight:(d.w||1)*3,cooldown:d.cd||60,adv:d.adv||{},opts:d.opts.map(function(o){const q={t:o.t,log:o.log};if(o.cost)q.cost=o.cost;if(o.fx)q.fx=o.fx;return q})})})};
 LB.arInstall=function(){};
 LB.reg();LB.arInstall();
