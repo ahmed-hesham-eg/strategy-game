@@ -170,3 +170,6 @@ Foreign country sheet: panel ~60% wide; banner flags overhang both ends (rotated
 
 ## #53 M9a4 bake the map filter
 (released as #51 in the shipped order) The live #m9f SVG filter re-rasterized on every pan/zoom frame. Now the filter output is baked into the map images once (base map and each relief tile as it appears); fresh tiles stay filtered until baked. Same look, smooth pan/zoom. A/B: p50 67ms live filter vs 50ms baked.
+
+## #54 M9 sweep item 7: dialogs at MA3 proportions (pixel-level pass vs ref21 at 1280x576)
+All dialogs now size to min(62vw, 830px) (full width under 700px). Banner title is fluid Georgia (clamp 13-26px), banner height fluid (28-48px). Close button is the MA3 dark teal round button, half outside the panel corner (dialog overflow is visible now). Country sheet tiles: fluid art (aspect 2.05), fluid serif captions (11-18px), fluid stats line (11-20px), banner flags scale with viewport (38-90px, hang over the banner ends). Measured at 1280x576 vs ref21: panel 794px vs ref ~810; banner 718x47 vs ref ~775x47; title 25.6px vs ref ~27; tiles 185x90 vs ref ~170x82 (same 2.05 ratio); captions 17.9px vs ref ~20; close 44px dark teal half-outside like ref.

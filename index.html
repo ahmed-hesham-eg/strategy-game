@@ -597,6 +597,8 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -6260,7 +6262,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261202222626';
+window.BUILD50='20261202223756';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -11140,17 +11142,18 @@ var st=document.createElement('style');st.id='m9sweepcss';st.textContent='html b
    serif title, panel about 60% wide, bigger tile art, serif captions, big red X on ended-treaty tiles */
 (function(){try{
 var st=document.createElement('style');st.id='m9sheet16';st.textContent=[
-'html body .dlg.sheet{width:min(560px,calc(100% - 16px))!important}',
+'html body .dlg.sheet{width:min(62vw,830px)!important}@media (max-width:700px){html body .dlg.sheet{width:calc(100% - 14px)!important}}',
 'html body .dlg.sheet>.bn{flex:0 0 calc(100% - 68px)!important}',
-'html body .dlg .bn{height:34px;min-height:34px;margin:14px 34px 2px;width:auto!important}',
-'html body .dlg .bn>span:not(.m3fl){font:700 16px Georgia,serif;letter-spacing:.3px;padding:0 34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-'html body .dlg .bn .m3fl{top:-12px!important;width:42px!important;height:31px!important;filter:drop-shadow(0 2px 3px #000a);line-height:0}',
+'html body .dlg .bn{height:clamp(28px,3.7vw,48px);min-height:0;margin:14px clamp(10px,1.6vw,20px) 2px;width:auto!important}',
+'html body .dlg .bn>span:not(.m3fl){font:700 clamp(13px,2vw,26px) Georgia,serif;letter-spacing:.3px;padding:0 34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+'html body .dlg .bn .m3fl{top:-2px!important;width:clamp(38px,7vw,90px)!important;height:auto!important;aspect-ratio:1.35;filter:drop-shadow(0 2px 3px #000a);line-height:0}',
 'html body .dlg .bn .m3fl.m3l{left:-10px!important;transform:rotate(-9deg)}',
 'html body .dlg .bn .m3fl.m3r{right:38px!important;transform:rotate(9deg)}',
-'html body .dlg.sheet .agrid .th{height:64px!important}',
-'html body .dlg.sheet .agrid .cap{font:600 12px Georgia,serif}',
-'html body .dlg.sheet .sbody .row{font:600 13px Georgia,serif}',
-'@media (max-width:600px){html body .dlg.sheet .bn{padding:0 30px!important}html body .dlg .bn>span:not(.m3fl){font-size:12px;padding:0 30px;white-space:normal;line-height:1.1}html body .dlg .bn .m3fl{width:32px!important;height:24px!important;top:-9px!important}html body .dlg.sheet .stats{gap:8px!important}}',
+'html body .dlg.sheet .agrid .th{height:auto!important;aspect-ratio:2.05!important}',
+'html body .dlg.sheet .agrid .cap{font:600 clamp(11px,1.4vw,18px) Georgia,serif}',
+'html body .dlg.sheet .sbody .row{font:600 clamp(12px,1.5vw,19px) Georgia,serif;height:auto;min-height:clamp(26px,3.4vw,44px)}',
+'@media (max-width:600px){html body .dlg.sheet .bn{padding:0 30px!important}html body .dlg .bn>span:not(.m3fl){padding:0 26px;white-space:normal;line-height:1.1}html body .dlg.sheet .stats{gap:8px!important}}',
+'html body .dlg .stats{font-size:clamp(11px,1.55vw,20px)!important;height:auto;min-height:clamp(20px,2.6vw,34px)}',
 'html body .dlg.sheet .acard.dead .th:after{content:""!important;position:absolute!important;inset:0!important;top:0!important;right:0!important;bottom:0!important;left:0!important;width:auto!important;height:auto!important;border-radius:0!important;background:linear-gradient(45deg,#0000 44%,#7a0f0f 44.5% 55.5%,#0000 56%),linear-gradient(-45deg,#0000 44%,#7a0f0f 44.5% 55.5%,#0000 56%),linear-gradient(45deg,#0000 46%,#d22626 46.5% 53.5%,#0000 54%),linear-gradient(-45deg,#0000 46%,#d22626 46.5% 53.5%,#0000 54%)!important;box-shadow:none!important;opacity:.95!important;font-size:0!important}'
 ].join('');document.head.appendChild(st);
 var _oc34=window.openCountry34;
@@ -11196,6 +11199,22 @@ var old=document.getElementById('m9acss');
 if(old)old.textContent=old.textContent.replace('#world>image,#rtiles{filter:url(#m9f)}','');
 setInterval(sweep,400);setTimeout(sweep,300);
 })();
+</script>
+
+
+
+
+<script>
+/* M9 sweep item 7: dialogs about 60% of screen width, big serif titles, round dark close half outside the panel (like MA3 refs) */
+(function(){try{
+var st=document.createElement('style');st.id='m9dlg7';st.textContent=[
+'html body .dlg{width:min(62vw,830px)!important}',
+'@media (max-width:700px){html body .dlg{width:calc(100% - 14px)!important}}',
+'html body .dlg{overflow:visible!important}',
+'html body .dlg.sheet>.xb{position:absolute!important;top:calc(0px - clamp(8px,1.3vw,17px))!important;right:calc(0px - clamp(8px,1.3vw,17px))!important;margin:0!important}',
+'html body .dlg .xb{width:clamp(30px,3.4vw,44px)!important;height:clamp(30px,3.4vw,44px)!important;top:calc(0px - clamp(8px,1.3vw,17px))!important;right:calc(0px - clamp(8px,1.3vw,17px))!important;background:radial-gradient(circle at 35% 30%,#4a9b88,#1e5442 72%)!important;border:2px solid #0f3a2c!important;box-shadow:0 2px 5px #000a!important;z-index:30}'
+].join('');document.head.appendChild(st);
+}catch(e){console.log('m9dlg7',e)}})();
 </script>
 
 
