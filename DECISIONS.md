@@ -32,3 +32,9 @@ Item 4 (diplomatic inbox) is the largest player-feel item. Slice 1, shipped with
 
 ## #16 — letter card compaction over sticky buttons (2026-12-02)
 Verifier: Accept/Counter/Decline sat at the pane's bottom edge at 844x390. Chose genuine compaction (leader face 34→26, 11px buttons, tighter lines, margin-bottom 8px) over a sticky reply row — the sticky row overlayed thread text in an earlier attempt. Proven by DOM rects (buttons 227–271, pane bottom 299) and screenshot.
+
+## #17 — trade deliveries get a short inbox letter (2026-12-02)
+Playtester S24: a food contract delivered with only a toast. Decision: every contract delivery also writes a short economy letter (resource, quantity, supplier) so the record survives the toast's 4 seconds.
+
+## #18 — oath/decision copy says the decHold9 truth on both surfaces (2026-12-02)
+Letter and chapter screen contradicted each other ("does not expire" vs "Open for 12 days"). Both now say the same rule: unread = waits forever; once read = lapse days, silence is an answer. Chapter screen computes the true remaining days.

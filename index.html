@@ -1063,7 +1063,7 @@ function finish(it){
   else if(it.t==='train'){S.units[it.id]+=it.qty;S.bq['u'+it.id]=(S.bq['u'+it.id]||0)-it.qty;if(it.id==='tank')S.trained.tank+=it.qty;toast(it.qty+' '+UBYID[it.id].n+' ready')}
   else if(it.t==='act'){const a=ACTS.find(x=>x.k===it.k),c=CD[it.iso];if(a.flag)fl(it.iso)[a.flag]=!it.off;
     if(a.eff)a.eff(c);if(a.k==='troops'){}toast(a.n+' done: '+c.name)}
-  else if(it.t==='trade'){S.res[it.res]+=it.qty;toast(fc(it.qty)+' '+RNAME[it.res]+' arrived')}
+  else if(it.t==='trade'){S.res[it.res]+=it.qty;toast(fc(it.qty)+' '+RNAME[it.res]+' arrived');try{inbox10({cat:'economy',iso:(it.iso&&CD[it.iso])?it.iso:undefined,title:'Delivery arrived: '+RNAME[it.res],from:'Trade ministry',body:'<p class="pt" style="font-size:12px">'+fc(it.qty)+' '+RNAME[it.res]+' arrived'+(it.iso&&CD[it.iso]?' from '+CD[it.iso].name:'')+' under your trade contract.</p>'})}catch(e){}}
   else if(it.t==='attack'){resolveAttack(it)}
   else if(it.t==='nuke'){S.nukes++;toast('A warhead is ready')}
   else if(it.t==='quest'){const q=S.qs[it.id];if(q)q.ready=true}
@@ -1437,7 +1437,7 @@ function renderBranch(){const t=RTREE[RB];
 function nodeClick(r,c){const nm=RTREE[RB].rows[r][c],lv=nlv(RB,r,c);if(nlocked(RB,r,c)){toast('Research the previous card in the row first');return}
   const cs=rcost(RB,r,c),gm=Math.max(1,Math.ceil(cs*.5));const bonus=Math.round(rbonus(RB)*100);
   const h='<div class="bn"><span>'+nm+'</span></div><div class="mbody"><div class="mic">'+ic(nodeIcon(RB,nm),56)+'</div><div class="pt">Tier '+ROM[c]+'. Level '+lv+'/5.<br>Each level adds 1% to the '+RTREE[RB].n+' branch bonus ('+RTREE[RB].eff+'). Branch bonus now: +'+bonus+'%.<br>'+(S.rcur?'<span class="red">The lab is busy with another card.</span>':'')+'</div></div>'
-   +(lv>=5?'<div class="mfoot grn">Fully researched</div>':'<div class="mfoot"><div class="btn gold two" onclick="doRes('+r+','+c+',1)">Instantly<span class="sub">'+PST(15)+gm+' prestige</span></div><div class="btn green two" onclick="doRes('+r+','+c+',0)">Research<span class="sub">'+ic('clock',14)+cs+' d.</span></div></div>');
+   +(lv>=5?'<div class="mfoot grn">Fully researched</div>':'<div class="mfoot"><div class="btn gold two" onclick="doRes('+r+','+c+',1,\''+RB+'\')">Instantly<span class="sub">'+PST(15)+gm+' prestige</span></div><div class="btn green two" onclick="doRes('+r+','+c+',0,\''+RB+'\')">Research<span class="sub">'+ic('clock',14)+cs+' d.</span></div></div>');
   fmodal(mdl(h,'min(420px,calc(100% - 16px))'))}
 
 /* ================= MODAL KIT ================= */
@@ -2213,8 +2213,8 @@ mega:'<path d="M4 12h6l10-6v20l-10-6H4z" fill="#f2b230" stroke="#7a5410" stroke-
 document.head.appendChild(st)})();
 /* toast: wait for the last one, stay longer, never stack */
 (function(){const nb=document.createElement('div');nb.id='newsbar';nb.innerHTML='<span></span>';const bot=document.getElementById('bot');bot.parentNode.insertBefore(nb,bot);
- const st=document.createElement('style');st.textContent='#newsbar{flex:none;height:24px;display:flex;align-items:flex-start;padding-top:3px!important;box-sizing:border-box;justify-content:center;background:#1b1620;border-top:1px solid #c9a24a;z-index:95;position:relative;padding:0 10px}#newsbar span{color:#f1dc8c;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;opacity:.0;transition:opacity .4s}#newsbar span.on{opacity:1}#toast{display:none!important}#app.fullmode #newsbar,#app.picking #newsbar{display:none!important}';document.head.appendChild(st)})();
-toast=function(t){const e=document.querySelector('#newsbar span');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),4200)};
+ const st=document.createElement('style');st.textContent='#newsbar{flex:none;height:24px;display:flex;align-items:flex-start;padding-top:3px!important;box-sizing:border-box;justify-content:center;background:#1b1620;border-top:1px solid #c9a24a;z-index:95;position:relative;padding:0 10px}#newsbar span{color:#f1dc8c;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;opacity:.0;transition:opacity .4s}#newsbar span.on{opacity:1}#toast{display:none!important}#app.fullmode #toast{display:block!important;position:fixed;left:50%;top:44px;transform:translateX(-50%);z-index:120}#app.fullmode #newsbar,#app.picking #newsbar{display:none!important}';document.head.appendChild(st)})();
+toast=function(t){const e=document.querySelector('#newsbar span');if(e){e.textContent=t;e.classList.add('on')}const t2=document.getElementById('toast');if(t2){t2.textContent=t;t2.classList.add('on')}clearTimeout(toastT);toastT=setTimeout(()=>{if(e)e.classList.remove('on');if(t2)t2.classList.remove('on')},4200)};
 /* popup limiter: none in the first 20 days, then at most one per 6 days */
 (function(){const p0=popup;popup=function(t,b,btn){const d=S.day||0;if(d<20||(S._lastPop!=null&&d-S._lastPop<6)){note(t+'.');return}if(IMP.test(t)&&!evOpen())S._lastPop=d;p0(t,b,btn)}})();
 /* day-1 hints */
@@ -4255,7 +4255,7 @@ tickDay=function(){const r=_td.apply(this,arguments);
     if(!ids.length)return r;
     const iso=ids[H('p26'+S.day)%ids.length],L=leader(iso),m=mood(iso),adj26=((window.ADJ22||{})[MY]||[]).includes(iso),fk26=(S.fl&&S.fl[iso])||{},known26=adj26||Object.keys(fk26).some(k=>fk26[k])||(S._wd&&S._wd[iso]!==undefined),hostile=m.r<35&&known26;
     inbox10({cat:'diplomacy',title:hostile?'Challenge from '+CD[iso].name:'Message from '+CD[iso].name,from:L.title+' '+L.name,
-      body:'<p class="pt" style="font-size:12px">'+(hostile?L.p.ch:(m.r<35?'We have not dealt with you before. Let us see what kind of partner you will be.':L.p.fr))+'</p><p class="pt" style="font-size:12px">Attitude: <b>'+m.t+'</b>. Open their country to answer.</p>'});
+      body:'<p class="pt" style="font-size:12px">'+(hostile?L.p.ch:(!known26||m.r<35?'We have not dealt with you before. Let us see what kind of partner you will be.':L.p.fr))+'</p><p class="pt" style="font-size:12px">Attitude: <b>'+m.t+'</b>. Open their country to answer.</p>'});
     S.l26log=(S.l26log||0)+1;
   }catch(e){console.log('l26',e)}
   return r};
@@ -4919,11 +4919,11 @@ window.open2=open2;window.rcards22=rcards;
 function contracts(){let n=0;for(const k in S.fl)if(S.fl[k]&&S.fl[k].research&&!S.cap[k])n++;return n}
 function cut(){return Math.min(.4,.08*contracts())}
 const _td=tickDay;tickDay=function(){_td.apply(this,arguments);try{if(S.rcur2){S.rcur2.left--;if(S.rcur2.left<=0){const r=S.rcur2;S.rs[r.b][r.r][r.c]++;S.rdone++;toast(RTREE[r.b].rows[r.r][r.c]+' level '+S.rs[r.b][r.r][r.c]);S.rcur2=null}}}catch(e){}};
-doRes=function(r,c,inst){const b=RB,cs=rcost(b,r,c),gm=Math.max(1,Math.ceil(cs*.5));
- if(nlv(b,r,c)>=5){return}
+doRes=function(r,c,inst,br){const b=br||RB,cs=rcost(b,r,c),gm=Math.max(1,Math.ceil(cs*.5));
+ if(nlv(b,r,c)>=5){toast('Already fully researched');return}
  if(!inst&&S.rcur&&(!open2()||S.rcur2)){toast(open2()?'Both labs are busy':'The lab is busy');return}
  if(inst){if(S.gems<gm){toast('Not enough prestige: Instantly needs '+gm+', you have '+Math.floor(S.gems));return}S.gems-=gm;S.rs[b][r][c]++;S.rdone++;toast('Researched '+RTREE[b].rows[r][c])}
- else{const dur=Math.max(1,Math.round(cs*(1-cut())));const o={b,r,c,left:dur,total:dur};if(!S.rcur)S.rcur=o;else S.rcur2=o;void 0}
+ else{const dur=Math.max(1,Math.round(cs*(1-cut())));const o={b,r,c,left:dur,total:dur};if(!S.rcur)S.rcur=o;else S.rcur2=o;toast('Research started: '+RTREE[b].rows[r][c]+' ('+dur+' days)')}
  closeModal();updHUD();renderBranch()};
 function busyAt(b,r,c){return[S.rcur,S.rcur2].some(x=>x&&x.b===b&&x.r===r&&x.c===c)}
 nodeClick=function(r,c){const b=RB,t=RTREE[b],nm=t.rows[r][c],lv=nlv(b,r,c),e=eff22(b,r,c);
@@ -4933,7 +4933,7 @@ nodeClick=function(r,c){const b=RB,t=RTREE[b],nm=t.rows[r][c],lv=nlv(b,r,c),e=ef
  const nx=[];if(c<4)nx.push(t.rows[r][c+1]);if(c>=1&&r<NR-1)nx.push(t.rows[r+1][c+1]||'');const nxt=nx.filter(Boolean).join(', ')||'nothing, last tier';
  const busy=S.rcur&&(!open2()||S.rcur2);
  const h='<div class="bn"><span>'+nm+'</span></div><div class="mbody"><div class="mic">'+ic(nodeIcon(b,nm),56)+'</div><div class="pt"><b>Tier '+ROM[c]+'. Level '+lv+'/5.</b><br><b>Effect:</b> '+e.txt+'. Now: +'+e.pct*lv+'%.<br><b>Needs:</b> '+pr+'.<br><b>Opens:</b> '+nxt+'.<br><b>Time:</b> '+dur+' days'+(cut()?' ('+Math.round(cut()*100)+'% shorter from '+contracts()+' research contracts)':'. Research contracts with other countries make it shorter')+'.<br>'+(busy?'<span class="red">Labs are busy.</span>':'')+'</div></div>'
-  +(lv>=5?'<div class="mfoot grn">Fully researched</div>':'<div class="mfoot"><div class="btn gold two" onclick="doRes('+r+','+c+',1)">Instantly<span class="sub">'+PST(15)+gm+' prestige</span></div><div class="btn green two" onclick="doRes('+r+','+c+',0)">Research<span class="sub">'+ic('clock',14)+dur+' d.</span></div></div>');
+  +(lv>=5?'<div class="mfoot grn">Fully researched</div>':'<div class="mfoot"><div class="btn gold two" onclick="doRes('+r+','+c+',1,\''+b+'\')">Instantly<span class="sub">'+PST(15)+gm+' prestige</span></div><div class="btn green two" onclick="doRes('+r+','+c+',0,\''+b+'\')">Research<span class="sub">'+ic('clock',14)+dur+' d.</span></div></div>');
  fmodal(mdl(h,'min(460px,calc(100% - 16px))'))};
 function lines(){const g=document.querySelector('.ngrid');if(!g)return;let sv=g.querySelector('svg.pl22');if(sv)sv.remove();const gr=g.getBoundingClientRect(),w=g.scrollWidth,h=g.scrollHeight;let d='';
  const P=(r,c)=>{const e=g.querySelector('[data-n="'+r+'-'+c+'"]');if(!e)return null;const q=e.getBoundingClientRect();return{l:q.left-gr.left+g.scrollLeft,r:q.right-gr.left+g.scrollLeft,y:q.top-gr.top+g.scrollTop+q.height/2}};
@@ -5330,7 +5330,7 @@ function daysTxt42(d){return d>=360?(Math.round(d/36.5)/10)+' years':d>=60?Math.
  return _d.apply(this,arguments)}})();
 (function(){const _n=nodeClick;nodeClick=function(r,c){_n.apply(this,arguments);try{const b=RB,nm=RTREE[b].rows[r][c];if(nlocked(b,r,c)||nlv(b,r,c)>=5)return;const d=dur42(b,r,c),R=rate42(),cs=cost42(b,r,c),real=R.r>0?Math.ceil(d/R.r):0;
  const pt=document.querySelector('.mbody .pt');if(!pt)return;let h=pt.innerHTML;h=h.replace(/<b>Time:<\/b>[\s\S]*?(<br>|$)/,'<b>Time:</b> '+(real?daysTxt42(real)+(daysTxt42(real)!==real+' days'?' ('+real+' days)':'')+' per level at your current speed':'needs a Research Lab')+'.<br><b>Cost:</b> '+fmt(cs)+' coins.<br><b>Speed:</b> '+(R.r?'x'+(Math.round(R.r*100)/100)+' (labs x'+R.lab.toFixed(2)+', scientists x'+R.sci.toFixed(1)+', power x'+R.pw+', funding x'+R.fund.toFixed(1)+')':'0, build a lab')+'.<br>');pt.innerHTML=h;
- document.querySelectorAll('.mfoot .btn.green .sub').forEach(e=>{e.innerHTML=ic('clock',14)+(real?daysTxt42(real):'no lab')});try{if(S.rcur&&(!open2()||S.rcur2)){const g=document.querySelector('.mfoot .btn.green');if(g){g.style.opacity='.45';g.style.filter='grayscale(1)';g.style.pointerEvents='none';g.setAttribute('aria-disabled','true')}}}catch(e){}}catch(e){console.log('d42',e)}}})();
+ document.querySelectorAll('.mfoot .btn.green .sub').forEach(e=>{e.innerHTML=ic('clock',14)+(real?daysTxt42(real):'no lab')});try{if(S.rcur&&(!open2()||S.rcur2)){const g=document.querySelector('.mfoot .btn.green');if(g){g.style.opacity='.45';g.style.filter='grayscale(1)';g.setAttribute('aria-disabled','true')}}}catch(e){}}catch(e){console.log('d42',e)}}})();
 (function(){const _t=tickDay;tickDay=function(){const a=S.rcur,b=S.rcur2;S.rcur=null;S.rcur2=null;let e;try{_t.apply(this,arguments)}catch(x){e=x}
  if(S.over||!MY){S.rcur=S.rcur||a;S.rcur2=S.rcur2||b;if(e)throw e;return}
  S.rcur=a;S.rcur2=b;try{const R=rate42().r;if(a){a.left-=R;if(a.left<=0){a.left=0;finishRes()}}
@@ -6221,7 +6221,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261202084525';
+window.BUILD50='20261202085340';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -8204,7 +8204,7 @@ function show(b){const q=Q();const cx=ST.cx();
  try{ST.res(b,tk)}catch(e){}
  S.scene9={id:b.id,tk:tk,d0:S.day};q.pending=b.id;P3.st().story=q;
  try{inbox10({cat:b.cat||'politics',title:tok10(b.title,tk),from:b.from||'Your office',story:b.id,
-   body:'<p class="pt" style="font-size:12px">Why now: '+tok10('{cause}',tk)+'</p><p class="pt" style="font-size:12px;opacity:.85">This decision waits for you. It does not expire.</p><div class="btn gold" style="margin-top:6px" onclick="openScene9()">Open the chapter</div>'});
+   body:'<p class="pt" style="font-size:12px">Why now: '+tok10('{cause}',tk)+'</p><p class="pt" style="font-size:12px;opacity:.85">It waits for you until you read it. After that, you have '+(b.lapse||14)+' days; silence is an answer.</p><div class="btn gold" style="margin-top:6px" onclick="openScene9()">Open the chapter</div>'});
   try{ST.mailStamp&&ST.mailStamp(b,tk)}catch(e){console.log('mail stamp',e)}
   wnews(tickLine(b,tk))}catch(e){console.log('story show',e)}}
 
@@ -8220,7 +8220,7 @@ ST.card=function(){const it=S.scene9;const b=it&&ST.byId(it.id);if(!b)return fal
  h+='<div style="padding:4px 7px;background:rgba(255,244,214,.9);border-left:3px solid #b8912f;border-radius:4px;font-size:11px;line-height:1.3"><b>'+'Why now'+':</b> '+t('{cause}')+'</div>';
  h+='<p class="pt" style="font-size:12px;margin:6px 0 4px">'+T(b.text)+'</p>';
  (function(){const AORD=({economy:['fin','ppl','war'],military:['war','for','fin'],politics:['ppl','for','fin'],energy:['fin','ppl','war'],disaster:['ppl','fin','war'],health:['ppl','fin','war'],diplomacy:['for','fin','war'],media:['ppl','spy','for'],crisis:['for','war','fin']})[b.cat]||['war','fin','for'];let shown=0;AORD.concat(['war','fin','for','spy','ppl']).forEach(function(k){if(shown>=3)return;if(b.adv&&b.adv[k]){h+='<div style="font-size:11px;line-height:1.3;margin:2px 0"><b style="opacity:.7">'+({fin:'Treasurer',war:'General',for:'Foreign adviser',spy:'Spymaster',ppl:'Voice of the people'}[k])+':</b> '+(AR&&rs.adv&&rs.adv[k]?rs.adv[k]:t(b.adv[k]))+'</div>';shown++}})})();
- h+='<div style="font-size:11px;opacity:.7;margin-top:5px">'+('Open for '+(b.lapse||14)+' days. No answer is also an answer.')+'</div>';
+ h+='<div style="font-size:11px;opacity:.7;margin-top:5px">'+((window.decHold9&&decHold9())?'It waits for you. It does not expire until you read it.':('Open for '+Math.max(0,(b.lapse||14)-(S.day-(S.scene9&&S.scene9.d0||S.day)))+' more days. No answer is also an answer.'))+'</div>';
  h+='</div><div class="mfoot" style="flex-wrap:wrap;gap:6px">';
  (b.opts||[]).forEach(function(o,i){h+='<div class="btn '+(i?'green':'gold')+'" style="flex:1 1 180px;min-width:140px;flex-direction:column;line-height:1.2;padding:3px 8px;height:auto" onclick="pick9('+i+')"><b style="font-size:12px">'+((AR&&rs.opts&&rs.opts[i]&&rs.opts[i][0])?rs.opts[i][0]:t(o.t))+'</b><span style="font-size:11px;font-weight:700;background:rgba(255,248,224,.95);border-radius:6px;padding:1px 6px;margin-top:2px;text-shadow:none">'+pv10(o,tk)+'</span></div>'});
  h+='</div>';
@@ -8875,7 +8875,7 @@ ST.card=function(){const it=S.scene9;const b=it&&ST.byId(it.id);if(!b)return fal
  h+='<div style="padding:4px 7px;background:rgba(255,244,214,.9);border-'+(isAr()?'right':'left')+':3px solid #b8912f;border-radius:4px;font-size:11px;line-height:1.3"><b>'+U('Why now:')+'</b> '+ST.cause(b,c)+'</div>';
  h+='<p class="pt" style="font-size:12px;margin:6px 0 4px">'+text+'</p>';
  ['war','fin','for','spy','ppl'].forEach(function(k){const s=(ev&&ev.adv&&ev.adv[k])||(b.adv&&b.adv[k]);if(s)h+='<div style="font-size:11px;line-height:1.3;margin:2px 0"><b style="opacity:.7">'+ROLEN[k]+':</b> '+t(s)+'</div>'});
- h+='<div style="font-size:11px;opacity:.7;margin-top:5px">'+('Open for '+(b.lapse||14)+' days. No answer is also an answer.')+'</div>';
+ h+='<div style="font-size:11px;opacity:.7;margin-top:5px">'+((window.decHold9&&decHold9())?'It waits for you. It does not expire until you read it.':('Open for '+Math.max(0,(b.lapse||14)-(S.day-(S.scene9&&S.scene9.d0||S.day)))+' more days. No answer is also an answer.'))+'</div>';
  h+='</div><div class="mfoot" style="flex-wrap:wrap;gap:6px">';
  ((ev&&ev.opts)||b.opts||[]).forEach(function(o,i){h+='<div class="btn '+(i?'green':'gold')+'" style="flex:1 1 180px;min-width:140px;flex-direction:column;line-height:1.2;padding:3px 8px;height:auto" onclick="pick9('+i+')"><b style="font-size:12px">'+t(o.t)+'</b><span style="font-size:11px;font-weight:700;background:rgba(255,248,224,.95);border-radius:6px;padding:1px 6px;margin-top:2px;text-shadow:none">'+pv10(o,tk)+'</span></div>'});
  h+='</div>';
@@ -8937,7 +8937,7 @@ ST.mailSync=function(){(S.inbox10||[]).forEach(function(m){if(!m.story||!m.sc)re
  m.title=tok10((ev&&ev.title)||b.title,tk);
  m.from=m.sfrom;
  const lap=b.lapse||14;
- m.body='<p class="pt" style="font-size:12px">'+'Why now: '+m.sc.en+'</p><p class="pt" style="font-size:12px;opacity:.85">'+'This decision waits for you. It does not expire.'+'</p>'+(S.scene9&&S.scene9.id===b.id?'<div class="btn gold" style="margin-top:6px" onclick="openScene9()">'+'Open the chapter'+'</div>':'')})};
+ m.body='<p class="pt" style="font-size:12px">'+'Why now: '+m.sc.en+'</p><p class="pt" style="font-size:12px;opacity:.85">'+'It waits for you until you read it. After that, you have '+lap+' days; silence is an answer.'+'</p>'+(S.scene9&&S.scene9.id===b.id?'<div class="btn gold" style="margin-top:6px" onclick="openScene9()">'+'Open the chapter'+'</div>':'')})};
 /* is the inbox on screen? the list buttons, or the Inbox title in either language */
 ST.mailShown=function(){const ds=document.querySelectorAll('.dlg');const d=ds[ds.length-1];if(!d)return false;
  if(d.querySelector('[onclick*="mailPick11"],[onclick*="mailOpen10"]'))return true;
