@@ -587,6 +587,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -6250,7 +6251,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261202204631';
+window.BUILD50='20261202212426';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -11057,6 +11058,35 @@ document.head.appendChild(st);
 })();
 </script>
 
+
+
+<script>
+/* M9-HUD: top, left and bottom bars restyled to the MA3 layout. Same buttons and actions. */
+(function(){
+var st=document.createElement('style');st.id='m9hudcss';
+st.textContent=[
+'html body #top{background:linear-gradient(rgba(10,14,24,.78),rgba(10,14,24,.35) 70%,rgba(10,14,24,0))!important;border:0!important;box-shadow:none!important;height:44px}',
+'html body #top .cnt{color:#fff;font-weight:700;text-shadow:0 1px 2px #000,0 0 3px #000;background:none!important;border:0!important}',
+'html body #top .sep{display:none!important}',
+'html body #stat{display:none!important}',
+'html body #bot{position:absolute!important;left:0;right:0;bottom:0;height:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;z-index:6;pointer-events:none;display:block!important}',
+'html body #bot>*{pointer-events:auto}',
+'html body #bl{position:absolute!important;left:6px;bottom:6px;display:grid!important;grid-template-columns:repeat(3,42px);grid-auto-rows:42px;gap:5px!important}',
+'html body #bot #bl .qb:not(.q1):not(.q2):not(.q3){display:flex!important;width:42px!important;height:42px!important;min-width:0!important;max-width:44px!important;margin:0!important}',
+'html body #nav .rb22[onclick="openTreasury()"],html body #nav .rb22[onclick="openArmy()"]{display:none!important}',
+'html body #bot #nav{position:absolute!important;left:50%!important;transform:translateX(-50%)!important;bottom:4px!important;order:0!important;width:auto!important;gap:4px!important;background:none!important}',
+'html body #br{position:absolute!important;right:6px;bottom:6px;display:flex!important;flex-wrap:wrap;justify-content:flex-end;width:150px;gap:4px!important}',
+'html body #br #date{order:-1;width:100%;text-align:right;color:#fff;font-weight:700;font-size:12px;text-shadow:0 1px 2px #000,0 0 3px #000;margin:0 0 -1px}',
+'html body #br #pfchip{display:none!important}',
+'html body #br .qb{width:44px!important;height:40px!important}',
+'html body #newsbar{bottom:56px!important;left:156px!important;right:160px!important;width:auto!important}',
+'@media (max-height:400px){html body #bot #bl{grid-template-columns:repeat(3,40px);grid-auto-rows:40px;gap:3px!important}html body #bot #bl .qb:not(.q1):not(.q2):not(.q3){width:40px!important;height:40px!important}html body #newsbar{bottom:52px!important}}',
+'@media (max-width:420px){html body #bl{grid-template-columns:repeat(3,40px);grid-auto-rows:40px;gap:3px!important}html body #bot #bl .qb:not(.q1):not(.q2):not(.q3){width:40px!important;height:40px!important}html body #bot #nav{bottom:84px!important;left:6px!important;transform:none!important}html body #newsbar{bottom:166px!important;left:6px!important;right:6px!important}html body #br{width:136px}html body #br .qb{width:40px!important;height:36px!important}}'
+].join('');
+document.head.appendChild(st);
+setTimeout(function(){try{window.dispatchEvent(new Event('resize'))}catch(e){}},300);
+})();
+</script>
 
 
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/strings_en.js"></script><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
