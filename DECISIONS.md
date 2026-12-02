@@ -95,3 +95,11 @@ Food trouble is now relative: stock under 25% of its peak (absolute floor 3000).
 
 ## #33 Gold stays our premium currency (parent decision, 2026-12-02 15:48)
 Gold remains the premium currency for now. The MA3 parity spec may revisit it. No code change.
+
+## #34 M1 HUD collapse (MA3 parity spec, approved by Ahmed 15:52 via parent)
+- Map controls now 14: mail; gift, newspaper; menu, research; 6 hubs (Leader, Treasury, Govt, Build, Army, World, exactly as MA3 refs show); play, pause, fast-forward.
+- Readouts (not controls, kept as in MA3): top-bar stats, flag, 4 left stat chips. Avatar no longer opens Menu (duplicate); it is a portrait only until M7.
+- Moved off the map: trade arrows (already in Menu "Trade / Market"), rocket, state/gov/treasury duplicates, advisors (Menu), relations/war/trade-route/deposits/explain toggles (Menu > Map layers).
+- Hidden by CSS, not deleted, so existing probes and logic keep working.
+- Hub set kept as the six MA3 hubs shown in refs 20-25; the spec's text list (Gov/Diplomacy/Military/Build/Research/State) maps onto them: Leader=State affairs, World=Diplomacy, Army=Military. Research stays beside Menu.
+- Tutorial ring for the research step now points at the research button.
