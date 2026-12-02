@@ -6232,7 +6232,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261202140000';
+window.BUILD50='20261202141000';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -10580,6 +10580,18 @@ function floor22(){if(!MY||S.over||!S.day||S.day<40)return;const F=S.fl22||(S.fl
   title='Pressure: creditors want payment';body='<p class="pt" style="font-size:12px"><b>What happened:</b> you paid '+fmt(c)+' coins ('+u+'% of the treasury). <b>Cause:</b> foreign banks called in part of old loans because the treasury looked full. <b>What you can do:</b> keep income higher than spending so the next call is smaller.</p>'}
  inbox10({cat:'politics',title:title,from:'Cabinet',body:body});try{toast(title)}catch(e){}}
 window.floor22=floor22;window.floorState22=function(){return S.fl22}})();
+/* item 6b slice B: leader soul. Each leader remembers your last 5 answers to their letters. New letters quote one, and a leader you helped listens more (counter chance +4 points per net favour, max +-12). */
+(function(){const MEM=()=>S.mem22||(S.mem22={});
+const _r=window.ltReply22;window.ltReply22=function(act){const A=lt22(),p=A.pend,pt=p&&{iso:p.iso,type:p.type,d:S.day};const r=_r.apply(this,arguments);
+ try{if(pt&&lt22().pend!==p){const L=MEM()[pt.iso]||(MEM()[pt.iso]=[]);L.push({d:pt.d,type:pt.type,act:act});while(L.length>5)L.shift()}}catch(e){}return r};
+const _s=ltSend22;ltSend22=function(iso,type,d){const n0=(S.inbox10||[]).length;const r=_s.apply(this,arguments);
+ try{const L=MEM()[iso]||[];const m=(S.inbox10||[])[0];if(L.length&&m&&m.iso===iso&&m.ltype===type&&!m.mem22){const x=L[L.length-1],nm=CD[iso].name;
+  const what={offer:'trade offer',request:'request for a loan',proposal:'pact proposal',warning:'warning',ultimatum:'ultimatum'}[x.type]||'letter';
+  const how=x.act===1?(x.type==='ultimatum'?'paid':'accepted'):x.act===2?'tried to negotiate':(x.type==='ultimatum'?'refused':'declined');
+  const feel=x.act===1?'We have not forgotten it.':x.act===2?'We noted that you came to talk.':'We have not forgotten it either.';
+  m.mem22=1;m.body+='<p class="pt" style="font-size:11px;opacity:.9"><b>Memory:</b> On day '+x.d+' you '+how+' our '+what+'. '+feel+'</p>'}}catch(e){}return r};
+const _p=ltPacc22;ltPacc22=function(iso){let v=_p.apply(this,arguments);try{const L=MEM()[iso]||[];let net=0;L.forEach(x=>{net+=x.act===1?1:x.act===2?0:-1});v+=Math.max(-.12,Math.min(.12,net*.04))}catch(e){}return Math.max(.1,Math.min(.95,v))};
+window.mem22=function(iso){return MEM()[iso]||[]}})();
 /* slice 4: the round close button's icon was 5px wider than the button and widened the dialog scroll area */
 (function(){const st=document.createElement('style');st.id='xb22';st.textContent='.xb{overflow:hidden}';document.head.appendChild(st)})();
 

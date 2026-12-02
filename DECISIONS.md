@@ -83,3 +83,6 @@ Toast rule (batch 15): reason toasts (blocked click, cooldown, not enough, locke
 
 ## 29. Slice A built (challenge floor)
 S.fl22 tracks calm days. Calm means no pending letter, mood 45 or more, coins above 0. After 60 calm days, and 45 days after the last one, a pressure event fires in rotation: rival buildup (army +8% scaled, relations -3), shortage (6% of peak stock), creditors call (2% of the treasury, max 5%). Scale = 1 + day/700, capped 2.5. Each mail states what happened, the cause, and what you can do. Probe: tests/floor_probe.py.
+
+## 30. Slice B built (leader soul)
+S.mem22[iso] keeps the last 5 answers (accepted, negotiated, declined) to a leader letters. New letters from that leader end with a Memory line naming the day and what you did. Trust shifts the counter chance by 4 points per net favour (max +-12). Probe: tests/mem_probe.py.
