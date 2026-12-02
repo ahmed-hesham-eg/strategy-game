@@ -155,3 +155,6 @@ Top bar: solid brown bar replaced by a see-through dark fade, chips in white bol
 
 ## #48 M9-HUD fixes after the verifier
 The map ticker moved to the top under the top bar (one line, clipped) so it never covers the centre strip or the 3x2 grid. The centre strip moved up on narrow screens. The old left-pill figures (Power, Workers, Approval, Army power) are tappable chips at the top of the Government hub, the Army hub and the own Country panel and open the same explain popups. explain_gate now clicks these visible chips. The alert chip moves below the Next banner on narrow screens. Buttons keep the tan 3D look: the refs show tan/orange square buttons, not dark frameless ones. The centre strip (Leader, Govt, Build, World) stays: the menu has no Build or World entry and moving them would risk reachability.
+
+## #49 M9-HUD3
+Own-country panel chips fixed (they were not shown because of a wrong global check); entry points: tap the flag at the top right, or openCountry34(). Bottom-left grid and the centre strip are now dark translucent icon-only buttons (no gold frame, no labels; titles stay as tooltips). The centre strip stays for reachability (Leader, Govt, Build, World have no entry in the menu). 360x640 top bar: values 12px, arrows and small deltas hidden so five chips fit. Government dialog is limited to the screen height and scrolls inside.

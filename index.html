@@ -589,6 +589,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -6252,7 +6253,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261202214105';
+window.BUILD50='20261202215943';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -11095,7 +11096,7 @@ setTimeout(function(){try{window.dispatchEvent(new Event('resize'))}catch(e){}},
 (function(){
 var NM=['Power','Workers','Approval','Army power'];
 function chips(){try{var d=document.querySelector('.dlg.mdl, .dlg');if(!d||d.querySelector('.m9chips'))return;var bn=d.querySelector('.bn');if(!bn)return;
- var t=(bn.textContent||'');var ok=/Government|^\s*Army/.test(t)||(window.CD&&window.MY&&t.indexOf(CD[MY].name)>=0&&!/Government/.test(t));if(!ok)return;
+ var t=(bn.textContent||'');var ok=/Government|^\s*Army/.test(t)||(typeof CD!=='undefined'&&typeof MY!=='undefined'&&t.trim()===CD[MY].name);if(!ok)return;
  var P=document.querySelectorAll('#stat .sc');if(P.length<4)return;var h='<div class="m9chips">';
  for(var i=0;i<4;i++){h+='<div class="m9c" data-i="'+i+'"><span>'+NM[i]+'</span><b>'+P[i].textContent.replace(/[^0-9a-zA-Z.%\/ ]/g,'').trim()+'</b></div>'}
  h+='</div>';bn.insertAdjacentHTML('afterend',h);
@@ -11105,6 +11106,19 @@ var st=document.createElement('style');st.id='m9chipcss';
 st.textContent='.m9chips{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px 8px 2px}.m9c{background:linear-gradient(#f6ecd2,#ead9ad);border:1px solid #cdb67f;border-radius:6px;text-align:center;color:#2b2418;padding:2px 2px 3px;cursor:pointer;min-height:40px}.m9c span{display:block;font-size:10px;opacity:.8}.m9c b{display:block;font-size:13px}';
 document.head.appendChild(st);
 })();
+</script>
+
+<script>
+(function(){var st=document.createElement('style');st.id='m9hud3css';
+st.textContent=[
+'html body #bot #bl .qb:not(.q1):not(.q2):not(.q3){background:rgba(14,20,32,.62)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:10px!important;box-shadow:none!important}',
+'html body #bot #bl .qb svg{width:27px!important;height:27px!important;filter:drop-shadow(0 1px 1px #000a)}',
+'html body #bot #nav .rb22{background:rgba(14,20,32,.62)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:10px!important;box-shadow:none!important;width:40px!important;height:40px!important}',
+'html body #bot #nav .rb22::after,html body #bot #nav .rb22::before{display:none!important}',
+'html body #bot #nav .rb22 svg{width:26px!important;height:26px!important}',
+'html body .govdlg{max-height:calc(100vh - 66px)!important}',
+'@media (max-width:420px){html body #top .cnt{font-size:12px!important;gap:1px!important;padding:0 1px!important;margin:0!important}html body #topin{gap:0!important;padding:0!important;justify-content:space-evenly;transform:translateX(-8px)}html body #top .br64{display:none!important}html body #top .cnt svg:has(+img.a9){display:none!important}html body #top .cnt small,html body #top .cnt .chg{display:none!important}html body #top .cnt svg,html body #top .cnt img.a9{width:13px!important;height:13px!important}html body #bot #nav{bottom:96px!important}}'
+].join('');document.head.appendChild(st)})();
 </script>
 
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/strings_en.js"></script><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
