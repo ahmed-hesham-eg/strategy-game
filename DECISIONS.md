@@ -78,3 +78,5 @@ Toast queue: a new toast waits until the shown one has had 1.6s, max 3 waiting, 
 Slice A, challenge floor: a pressure score (rivals' army vs yours, shortages, debt, unrest). When it stays under a floor for 60 days, one scaled event fires: a rival buildup, a shortage shock or a debt call, each with its cause on the card. Pressure scales with day and your size. A cap of one floor event per 45 days keeps it fair. Every number shows its cause.
 Slice B, leader soul: each rival leader keeps a memory list (last 5 choices of yours: paid, refused, embargoed, helped). Letters quote one memory ("You refused our loan in March"), and the leader's trust changes the counter-offer chance (ltPacc22). Unseen letters never lapse.
 Slice C: gates and a 5-line Arabic checklist for Ahmed's point 6.
+
+Toast rule (batch 15): reason toasts (blocked click, cooldown, not enough, locked, needs) and any toast raised inside a click show at once and clear the queue; only info toasts queue.
