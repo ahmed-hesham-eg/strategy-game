@@ -6232,7 +6232,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261202105500';
+window.BUILD50='20261202110000';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -10444,14 +10444,16 @@ window.LV22={
  proposal:{hawk:'A pact between strong neighbours keeps the peace worth keeping.',trader:'Let us sign, and keep the routes open and calm.',prince:'A treaty with us is an honour few are offered.',scholar:'We propose a pact. Calm borders, clear minds.',fox:'Let us sign something. Paper costs little and tells much.'},
  ultimatum:{hawk:'You have tested us long enough. Pay, or answer for it.',trader:'We prefer money to funerals. Pay what is asked.',prince:'Our patience is exhausted. Honour demands satisfaction.',scholar:'We say this without pleasure: meet our demand, or face the consequences.',fox:'This is the last friendly letter you will receive from us.'},
  thankyou:{hawk:'You stood by us. Strong friends are rare.',trader:'A pleasure doing business with you.',prince:'Your generosity will be spoken of at our court.',scholar:'Your help arrived exactly when it was needed. Thank you.',fox:'We will remember this. Count on it.'},
- complaint:{hawk:'You struck at us and thought we would not notice. We noticed.',trader:'Your actions closed doors our merchants used. This is bad business.',prince:'You have insulted us. The court speaks of nothing else.',scholar:'Your recent action toward us was noted, and regretted.',fox:'We keep a ledger too. Your last move is in it.'}};
+ complaint:{hawk:'You struck at us and thought we would not notice. We noticed.',trader:'Your actions closed doors our merchants used. This is bad business.',prince:'You have insulted us. The court speaks of nothing else.',scholar:'Your recent action toward us was noted, and regretted.',fox:'We keep a ledger too. Your last move is in it.'},
+ warning:{hawk:'This is a warning, not a request. Change course or we will.',trader:'Our patience for these losses is short. Please correct this.',prince:'Your conduct is noted at our court. Do not make us say it twice.',scholar:'We write this carefully: if this continues, we will have to act.',fox:'Consider this a friendly warning. The next letter will not be.'},
+ news:{hawk:'Word from our side: the balance in the region is moving.',trader:'The markets will react to this. We thought you should know first.',prince:'We send word of events you will hear about at court soon.',scholar:'We pass on what we have verified, so you can plan with facts.',fox:'You did not hear this from us. It will matter.'}};
 function lt22(){return S.lt22||(S.lt22={pend:null,cd:{},q:[],last:-99,tf:0,ultOk:{},cmpl:{}})}
 function ltVoice22(iso,type){const L=LEAD26.leader(iso);return (LV22[type]||{})[L.p.k]||''}
 function ltPacc22(iso){const L=LEAD26.leader(iso);const base={hawk:.35,fox:.5,trader:.65,prince:.45,scholar:.6}[L.p.k]||.5;const r=S.rel[iso]!==undefined?S.rel[iso]:50;return Math.max(.15,Math.min(.9,base+(r-50)/200))}
 function ltSend22(iso,type,d){
  const L=LEAD26.leader(iso),nm=CD[iso].name,voice=ltVoice22(iso,type),A=lt22();
- const choice=type==='offer'||type==='request'||type==='proposal'||type==='ultimatum';
- const titles={offer:'A trade offer from '+nm,request:nm+' asks for a loan',proposal:nm+' proposes a pact',ultimatum:'Ultimatum from '+nm,thankyou:nm+' thanks you',complaint:'A complaint from '+nm};
+ const choice=type==='offer'||type==='request'||type==='proposal'||type==='ultimatum'||type==='warning';
+ const titles={offer:'A trade offer from '+nm,request:nm+' asks for a loan',proposal:nm+' proposes a pact',ultimatum:'Ultimatum from '+nm,thankyou:nm+' thanks you',complaint:'A complaint from '+nm,warning:'A warning from '+nm,news:'News from '+nm};
  inbox10({cat:'diplomacy',tab:'dip',iso:iso,ltype:type,title:titles[type]||('Letter from '+nm),from:L.title+' '+L.name,
   body:'<p class="pt" style="font-size:12px"><i>"'+voice+'"</i></p>'+(d&&d.line?'<p class="pt" style="font-size:12px">'+d.line+'</p>':'')});
  if(choice){A.pend={iso:iso,type:type,d0:S.day,lapse:type==='ultimatum'?20:25,seen:null,data:d||{}};A.last=S.day}
@@ -10465,10 +10467,11 @@ function ltCard22(k){
  if(p.type==='offer'){want='A standing trade deal at a friendly price';acc='A trade route opens (200 days), relations +6';dec='Relations -2';counter='Ask for better terms (they accept in about '+PACC+'% of cases)'}
  else if(p.type==='request'){want='A loan of '+amt+' coins';acc='Relations +6, and they remember it';dec='Relations -4';counter='Send half ('+fmt((p.data.amount||0)/2)+'): always accepted, relations +3'}
  else if(p.type==='proposal'){want='A non-aggression pact for 200 days';acc='The pact is signed, relations +3';dec='Relations -2';counter='Ask for a research pact instead (they accept in about '+PACC+'% of cases)'}
+ else if(p.type==='warning'){want='You to stop: '+(p.data.cause||'your recent actions');acc='You promise to ease off: relations +3, the warning is withdrawn';dec='Relations -3, and the next letter is an ultimatum';counter='Explain your side (they accept in about '+PACC+'% of cases)'}
  else{want='Payment of '+amt+' coins within the deadline';acc='Relations +15, the crisis ends';dec='Relations -12, and the pressure continues';counter='Negotiate a smaller sum (they accept in about '+PACC+'% of cases)'}
  let h='<div style="background:rgba(255,244,214,.95);border:1.5px solid #b8912f;border-radius:8px;padding:4px 7px;margin:0 0 6px">';
  h+='<div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px"><div style="font-size:12px;font-weight:700">'+(p.type==='ultimatum'?'Ultimatum: '+nm:nm+' - '+p.type)+'</div><div style="font-size:10px;font-weight:700;color:#a81818;flex:none">Answer by '+by+'</div></div>';
- h+='<div style="font-size:11px;margin-top:1px;line-height:1.3"><b>'+(p.type==='offer'?'They offer:':'They want:')+'</b> '+want+'. <b>'+(p.type==='ultimatum'?'If you pay:':'If you accept:')+'</b> '+acc+'; <b>'+(p.type==='ultimatum'?'If you refuse:':'If you decline:')+'</b> '+dec+'; silence costs relations -'+(p.type==='request'?4:p.type==='ultimatum'?5:2)+'.</div>';
+ h+='<div style="font-size:11px;margin-top:1px;line-height:1.3"><b>'+(p.type==='offer'?'They offer:':'They want:')+'</b> '+want+'. <b>'+(p.type==='ultimatum'?'If you pay:':'If you accept:')+'</b> '+acc+'; <b>'+(p.type==='ultimatum'?'If you refuse:':'If you decline:')+'</b> '+dec+'; silence costs relations -'+(p.type==='request'?4:p.type==='ultimatum'?5:p.type==='warning'?3:2)+'.</div>';
  h+='<div style="display:flex;gap:6px;margin-top:3px;margin-bottom:2px"><div class="btn green" style="flex:1;font-size:11px;padding-top:4px;padding-bottom:4px" onclick="ltReply22(1)">'+(p.type==='ultimatum'?'Pay':'Accept')+'</div><div class="btn gold" style="flex:1;font-size:11px;padding-top:4px;padding-bottom:4px" title="Likely reaction: '+(PACC>=50?'accepts':'resists')+'" onclick="ltReply22(2)">Counter ~'+PACC+'%</div><div class="btn red" style="flex:1;font-size:11px;padding-top:4px;padding-bottom:4px" onclick="ltReply22(0)">'+(p.type==='ultimatum'?'Refuse':'Decline')+'</div></div></div>';
  return h}
 const _rc22=window.reqCard22;window.reqCard22=function(k){return (ltCard22(k)||'')+(_rc22?_rc22(k):'')};
@@ -10480,6 +10483,7 @@ window.ltReply22=function(act){
   if(p.type==='offer'){W().r.push({a:MY,b:iso,kind:'trade',since:S.day,until:S.day+200,why:'You accepted their offer.'});why('You accepted the trade offer from '+nm);relEv22(iso,6);out='You signed the trade deal with '+nm+'.'}
   else if(p.type==='request'){if(S.coins<(p.data.amount||0)){toast('Not enough coins');return}S.coins-=(p.data.amount||0);why('You sent the loan '+nm+' asked for');relEv22(iso,6);out='You sent '+fmt(p.data.amount)+' coins to '+nm+'.'}
   else if(p.type==='proposal'){if(typeof sign44==='function')sign44(MY,iso,'pact',200,'They proposed it.');why('You signed the pact '+nm+' proposed');relEv22(iso,3);out='You signed the pact with '+nm+'.'}
+  else if(p.type==='warning'){why('You reassured '+nm+' after its warning');relEv22(iso,3);out='You reassured '+nm+'. The warning is withdrawn.'}
   else{if(S.coins<(p.data.amount||0)){toast('Not enough coins');return}S.coins-=(p.data.amount||0);why('You paid what '+nm+' demanded');relEv22(iso,15);out='You paid '+fmt(p.data.amount)+' coins to '+nm+'. The crisis is over.'}
   A.q.push({d:S.day+2,iso:iso,type:'thankyou',line:nm+' received your answer.'});
  }else if(act===2){
@@ -10488,6 +10492,7 @@ window.ltReply22=function(act){
   else if(Math.random()<pacc){
    if(p.type==='offer'){W().r.push({a:MY,b:iso,kind:'trade',since:S.day,until:S.day+200,why:'You negotiated better terms.'});why('You negotiated better terms with '+nm);relEv22(iso,4);out=nm+' accepted your terms. The route opens.'}
    else if(p.type==='proposal'){if(typeof sign44==='function')sign44(MY,iso,'research',240,'You countered their offer.');why('You turned the pact into a research contract with '+nm);relEv22(iso,4);out=nm+' agreed to a research contract instead.'}
+   else if(p.type==='warning'){why('You explained your side to '+nm);relEv22(iso,2);out=nm+' accepted your explanation. The warning is withdrawn.'}
    else{const half=Math.round((p.data.amount||0)/2);if(S.coins<half){toast('Not enough coins');return}S.coins-=half;why('You negotiated the demand from '+nm+' down');relEv22(iso,10);out=nm+' accepted the smaller sum. The crisis is over.'}
    A.q.push({d:S.day+2,iso:iso,type:'thankyou',line:nm+' accepted your counter.'});
   }else{why(nm+' rejected your counter');relEv22(iso,-3);out=nm+' rejected the counter. Relations -3.'}
@@ -10495,6 +10500,7 @@ window.ltReply22=function(act){
   if(p.type==='offer'){why('You declined the trade offer from '+nm);relEv22(iso,-2);out='You declined the offer from '+nm+'.'}
   else if(p.type==='request'){why('You declined the loan to '+nm);relEv22(iso,-4);out='You declined the request from '+nm+'.'}
   else if(p.type==='proposal'){why('You declined the pact with '+nm);relEv22(iso,-2);out='You declined the proposal from '+nm+'.'}
+  else if(p.type==='warning'){why('You dismissed the warning from '+nm);relEv22(iso,-3);A.ultOk[iso]=1;out='You dismissed the warning from '+nm+'. Expect an ultimatum if this continues.'}
   else{why('You refused the ultimatum from '+nm);relEv22(iso,-12);out='You refused the ultimatum from '+nm+'. The pressure continues.'}
  }
  A.pend=null;window._relWhy='';
@@ -10506,13 +10512,17 @@ window.ltReply22=function(act){
  for(let i=A.q.length-1;i>=0;i--){if(S.day>=A.q[i].d){const q=A.q[i];A.q.splice(i,1);if(!S.cap[q.iso])ltSend22(q.iso,'thankyou',{line:q.line})}}
  /* complaint: a sharp relation drop caused by the player gets a voiced letter */
  for(const iso in (S.rl22||{})){const a=S.rl22[iso];const last=a[a.length-1];if(!last)continue;if(last.v<=-6&&(A.cmpl[iso]||-99)+60<S.day&&S.day-last.d<2){A.cmpl[iso]=S.day;if(!S.cap[iso])ltSend22(iso,'complaint',{line:'Relations '+Math.round(last.v)+': '+last.src+'.'})}}
+ /* warning: a drop in a cool relationship caused by the player, one step before an ultimatum */
+ for(const iso in (S.rl22||{})){const a=S.rl22[iso];const last=a[a.length-1];if(!last||A.pend||S.cap[iso])continue;if(last.v<=-4&&(S.rel[iso]||50)<40&&S.day-last.d<2&&A.cmpl[iso]!==S.day&&(A.cd[iso+':warning']||-99)+90<S.day&&S.day>40){ltSend22(iso,'warning',{cause:last.src,line:'Relations '+Math.round(last.v)+': '+last.src+'. This is the step before an ultimatum.'});break}}
+ /* news: a friendly third country reports a new war or alliance, at most once in 15 days */
+ if(S.day>30&&S.day%5===0&&S.day-(A.newsLast||-99)>=15){const ev=(W().r||[]).find(x=>(x.kind==='war'||x.kind==='alliance')&&x.a!==MY&&x.b!==MY&&x.since>=S.day-15&&CD[x.a]&&CD[x.b]);if(ev){const cs=Object.keys(CD).filter(i=>i!==MY&&i!==ev.a&&i!==ev.b&&!S.cap[i]&&(S.rel[i]||40)>=50&&(A.cd[i+':news']||-99)+45<S.day).sort();const src=cs[hash('nw'+S.day)%Math.max(1,cs.length)];if(src){A.newsLast=S.day;ltSend22(src,'news',{line:CD[ev.a].name+(ev.kind==='war'?' and '+CD[ev.b].name+' are at war. ':' and '+CD[ev.b].name+' signed an alliance. ')+'Cause: '+((ev.why||'').toString().slice(0,80).replace(/[.]+$/,'')||'rising tension between them')+'. No reply is needed. It may change your options with both.'})}}}
  /* ultimatum triggers: a repeated crisis with the same country, or an AI buildup left standing */
  if(S.t27&&S.t27fail>A.tf){A.tf=S.t27fail;if(S.t27.iso)A.ultOk[S.t27.iso]=1}
  if(S.t27&&S.t27.st===1&&S.t27.d0===S.day&&A.ultOk[S.t27.iso]&&!A.pend&&(S.rel[S.t27.iso]||50)<35){const iso=S.t27.iso;delete A.ultOk[iso];ltSend22(iso,'ultimatum',{amount:Math.round(UNIT()*1.5),line:'Their patience with you is over. This is the last demand before worse.'})}
  try{if(window.A44){const u=(A44().ult||[]).find(x=>x.b===MY&&S.day-x.d0>=10&&!x.lt22);if(u&&!A.pend&&!S.cap[u.a]){u.lt22=1;ltSend22(u.a,'ultimatum',{amount:Math.round(UNIT()*1.5),line:'Their army stands near your border. Pay, or they will take what they want.'})}}}catch(e){}
  /* lapse: only after the letter was seen */
  if(A.pend&&A.pend.seen&&S.day-A.pend.seen>=A.pend.lapse){const p=A.pend;A.pend=null;const nm=CD[p.iso].name;
-  const cost=p.type==='request'?4:p.type==='ultimatum'?5:2;window._relWhy='You never answered the '+p.type+' from '+nm;relEv22(iso0(p),-cost);window._relWhy='';
+  const cost=p.type==='request'?4:p.type==='ultimatum'?5:p.type==='warning'?3:2;if(p.type==='warning')A.ultOk[p.iso]=1;window._relWhy='You never answered the '+p.type+' from '+nm;relEv22(iso0(p),-cost);window._relWhy='';
   inbox10({cat:'diplomacy',tab:'dip',iso:p.iso,title:'No answer to '+nm,from:'Your office',body:'<p class="pt" style="font-size:12px">You never answered the '+p.type+' from '+nm+'. Relations -'+cost+'.</p>'})}
  /* generation: calm cadence, one choice letter at a time, not while a decision waits */
  if(!A.pend&&S.day>40&&S.day-A.last>=10&&!(S.scene9&&S.scene9.id)&&!(window.a19&&a19().req)){
