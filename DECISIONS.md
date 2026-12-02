@@ -211,3 +211,8 @@ All dialogs now size to min(62vw, 830px) (full width under 700px). Banner title 
 ## 60. Item 12 build modal MA3 idiom (pk18 wip)
 - Build/Train modals: gold 'Rush' renamed 'Instantly' (MA3 wording, ref14), Build/Train button green->teal. Explainer for Instantly now reads the currency from the button sub (gold vs prestige) so build/train describe gold correctly.
 - Layout: kit60.css pinned .mth.bart to 104px which pushed Quantity/Production rows under the footer with inner scroll; new m9bld12/12b/12c blocks cap art height (clamp 84..150px, 44-60px under 420px height, 38px under 370px), compact qrow/mrows/crows, force the modal to full height and drop the 42px sbody bottom padding at short heights. Result: no overlap and zero inner scroll at 1280x576, 844x390, 640x360, 360x640.
+
+## 61. pk18 slice: build modal ref05 polish + military 9/10 (unreleased)
+- Build modal vs ref05: removed the l4cat dark banner strip under the title (lane-4 feature, not in MA3); art now 230x196 at 1280 (ref ~230x200); cost rows compacted to ref05 style '46.4k -3.5k [+]' (kit60 fix13 verbose 'Cost:/Balance:' rows replaced); Quantity input narrowed to 120px with Max/+10; Instantly/Build buttons bigger (17px, 10x26 padding at tall screens).
+- Item 9 (military hub, ref20): m9mil9 - panel now 880x426 at 1280 (ref ~885x425), 5 tall art cards fill it, captions clamp(13px,1.6vw,20px); 2-column wrap under 700px width.
+- Item 10 (attack setup, ref01): row art 56x32 -> 88x52 (96px column); small-height and narrow-width fallbacks; portrait (<=480px) row height 42px so 9 rows fit without inner scroll at 360x640. The declare-war casus-belli confirm stays (our rules gate; the ref01 slider screen is one tap behind it).

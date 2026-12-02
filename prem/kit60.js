@@ -177,9 +177,8 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
   costRows=function(cost){var h='';for(var r in cost){var c=cost[r],have=hv(r),short=c>have;
     var icon=ic(r==='coins'?'coin':r==='gems'?'gem':r,20);
     h+='<div class="crow"><span class="ci">'+icon+'</span><span class="cv">'
-      +'<span class="cl60'+(short?' short':'')+'">Cost: '+fmt(c)+' '+(window.RNAME&&RNAME[r]||r)+'</span>'
-      +'<span class="cb60'+(short?' short':'')+'">'+'<span class="bw60">Balance: </span><span class="hw60">Have </span>'+fmt(have)+'<span class="cn60"> '+(window.RNAME&&RNAME[r]||r)+'</span></span>'
-      +'</span></div>'}
+      +'<b>'+fmt(have)+'</b> <span class="'+(short?'red':'')+'" style="font-weight:700;color:#b01818">-'+fmt(c)+'</span>'
+      +'</span><span class="plus" onclick="openTrade(\''+r+'\')">+</span></div>'}
     return h}}catch(e){}})();
 
 /* fix13: spell out the trade unit beside the price */

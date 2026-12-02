@@ -605,6 +605,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -1448,7 +1449,7 @@ function renderSheet(){
 /* ================= ATTACK ================= */
 function renderAttack(){const c=CD[AT.iso];
   const L=['inf','apc','heli','sub','carr'],R=['can','tank','bomb','ship'];
-  const row=id=>{const u=UBYID[id];return '<div class="urow"><div class="ua">'+unitArt(u.art,56,32)+'</div><div class="un">'+u.n+':</div><input class="numin" id="an_'+id+'" type="number" min="0" max="'+S.units[id]+'" value="0" oninput="atSet(\''+id+'\',this.value,1)"><div class="upbtn" onclick="atSet(\''+id+'\','+S.units[id]+')">'+ic('up',16)+'</div><input type="range" id="as_'+id+'" min="0" max="'+S.units[id]+'" step="1" value="0" oninput="atSet(\''+id+'\',this.value)"></div>'};
+  const row=id=>{const u=UBYID[id];return '<div class="urow"><div class="ua">'+unitArt(u.art,88,52)+'</div><div class="un">'+u.n+':</div><input class="numin" id="an_'+id+'" type="number" min="0" max="'+S.units[id]+'" value="0" oninput="atSet(\''+id+'\',this.value,1)"><div class="upbtn" onclick="atSet(\''+id+'\','+S.units[id]+')">'+ic('up',16)+'</div><input type="range" id="as_'+id+'" min="0" max="'+S.units[id]+'" step="1" value="0" oninput="atSet(\''+id+'\',this.value)"></div>'};
   let h='<div class="atk"><div class="ahd"><div class="side">'+flag(MY,26,17)+'<span>United States</span></div><b class="vs">VS</b><div class="side">'+flag(AT.iso,26,17)+'<span>'+c.name+'</span></div><div class="odds"><div class="obar"><i id="atbar"></i><u></u></div><div id="atodds"></div></div></div>'
    +'<div class="ucols"><div class="ucol">'+L.map(row).join('')+'</div><div class="ucol">'+R.map(row).join('')+'</div></div>'
    +'<div class="afoot"><div class="cost">Cost: <span id="atc1"></span><span id="atc2"></span></div><div class="btn teal" onclick="openMil()">Cancel</div><div class="btn gold two" id="atgo" onclick="atGo()">Attack<span class="sub">'+ic('clock',14)+atkDays(AT.iso)+' d.</span></div></div></div>';
@@ -6268,7 +6269,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261203010110';
+window.BUILD50='20261203015838';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -7383,7 +7384,7 @@ safe(function(){
   try{
    var b=V('BYID')&&V('BYID')[V('BM').id];if(!b)return;
    var c=BMIL[b.id]?'military':(BCAT[b.cat]||'industry');
-   var m=document.querySelector('.mdl .mbody');if(!m||m.parentNode.querySelector('.l4cat'))return;
+   var m=document.querySelector('.mdl .mbody');if(true)return; /* ref05 parity: no banner strip under the title */
    var d=document.createElement('div');d.className='l4cat';
    d.style.cssText='height:84px;margin:0 8px 6px;border:2px solid #b8912f;border-radius:6px;overflow:hidden;background:#1b2630;box-shadow:inset 0 0 18px #0009';
    var im=new Image();im.alt='';im.style.cssText='width:100%;height:100%;object-fit:cover;display:block';im.onerror=function(){d.remove()};var l4b=BL4[b.id];if(l4b){im.src=au('l4/'+l4b)}else{var sp=BSPR[b.id];if(sp){d.style.background='radial-gradient(ellipse at 50% 60%,#6b5230,#2a1f12)';im.style.cssText='width:100%;height:100%;object-fit:cover;object-position:50% 62%;transform:scale(1.5);display:block';im.src=au('buildings/'+sp)}else im.src=au('l4/cat_'+c)}d.appendChild(im);
@@ -11245,7 +11246,11 @@ var st=document.createElement('style');st.id='m9bld11';st.textContent=[
 }catch(e){console.log('m9bld11',e)}})();
 (function(){try{
 var st=document.createElement('style');st.id='m9bld12';st.textContent=[
-'html body .mdl:has(#bmq) .mth,html body .mdl:has(#tuq) .mth{aspect-ratio:auto!important;height:clamp(84px,24vh,150px)!important;width:38%!important}',
+'html body .mdl:has(#bmq) .mth{aspect-ratio:auto!important;height:min(200px,34vh)!important;width:min(230px,38%)!important}',
+'html body .mdl:has(#tuq) .mth{aspect-ratio:auto!important;height:min(160px,28vh)!important;width:min(220px,38%)!important}',
+'html body .mdl:has(#bmq) .qrow .numin,html body .mdl:has(#tuq) .qrow .numin{flex:none;width:120px}',
+'@media (min-height:500px){html body .mdl:has(#bmq) .btn.two,html body .mdl:has(#tuq) .btn.two{font-size:17px;padding:10px 26px}}',
+
 'html body .mdl:has(#bmq) .mbody,html body .mdl:has(#tuq) .mbody{padding:8px 12px;align-items:center}',
 'html body .mdl:has(#bmq) .mcol,html body .mdl:has(#tuq) .mcol{flex:1;min-width:0}',
 'html body .mdl:has(#bmq) .qrow,html body .mdl:has(#tuq) .qrow{margin:2px 0!important;height:auto!important;min-height:44px;overflow:visible!important}',
@@ -11290,6 +11295,23 @@ var st=document.createElement('style');st.id='m9bld12c';st.textContent=[
 '}'
 ].join('');document.head.appendChild(st);
 }catch(e){console.log('m9bld12c',e)}})();
+(function(){try{
+var st=document.createElement('style');st.id='m9mil9';st.textContent=[
+'html body .dlg.mildlg{height:min(74vh,430px)!important;width:min(880px,calc(100% - 16px))!important}',
+'html body .dlg.mildlg .pgrid{flex:1;min-height:0;overflow-y:auto}',
+'html body .dlg.mildlg .pimg{aspect-ratio:auto;flex:1;min-height:0}',
+'html body .dlg.mildlg .pcap{font-size:clamp(13px,1.6vw,20px);min-height:clamp(30px,5.5vh,56px);padding:6px 4px}',
+'@media (max-width:700px){html body .dlg.mildlg{height:min(80vh,560px)!important}html body .dlg.mildlg .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}html body .dlg.mildlg .pimg{aspect-ratio:3/4;flex:none}}'
+].join('');document.head.appendChild(st);
+}catch(e){console.log('m9mil9',e)}})();
+(function(){try{
+var st=document.createElement('style');st.id='m9atk10';st.textContent=[
+'html body .atk .urow{grid-template-columns:96px 1fr 74px 30px}',
+'@media (max-height:400px){html body .atk .urow{grid-template-columns:64px 1fr 64px 26px}html body .atk .urow .ua svg,html body .atk .urow .ua img{height:30px;width:auto;max-width:58px}}',
+'@media (max-width:500px){html body .atk .urow{grid-template-columns:56px 1fr 60px 26px;padding:2px 4px}html body .atk .urow .ua svg,html body .atk .urow .ua img{height:30px;width:auto;max-width:52px}}',
+'@media (max-width:480px){html body .atk .urow{height:42px!important;min-height:42px!important;margin:1px 0}}'
+].join('');document.head.appendChild(st);
+}catch(e){console.log('m9atk10',e)}})();
 </script>
 
 <script>
@@ -11410,6 +11432,7 @@ var st=document.createElement('style');st.id='m9nit17d';st.textContent=[
 ].join('');document.head.appendChild(st);
 }catch(e){console.log('m9nit17d',e)}})();
 </script>
+
 
 
 
