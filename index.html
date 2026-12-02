@@ -583,6 +583,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -6246,11 +6247,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-<<<<<<< HEAD
-window.BUILD50='20261202200747';
-=======
-window.BUILD50='20261202200514';
->>>>>>> dcb7fff (M8 victory, stock list, space flow)
+window.BUILD50='20261202201156';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -10956,8 +10953,6 @@ if(!k)return;ev.stopPropagation();ev.preventDefault();explain(k)},true);
 })();
 </script>
 
-<<<<<<< HEAD
-=======
 <script>
 /* M8: victory tab, stock list, space flow (MA3 ref13, ref18) */
 (function(){
@@ -11007,7 +11002,7 @@ window.openSpace=function(k){try{var M=VIC35.mis,s=sp(),m=M.find(function(x){ret
  fmodal(mdl(h,'min(520px,calc(100% - 16px))'))}catch(e){console.log('m8sp',e)}};
 window.openRocket=function(){openSpace((VIC35.mis.find(function(m){return!sp().done[m.k]})||VIC35.mis[0]).k)};
 window.openStock=function(){try{function prod(k){var b=BLD.find(function(x){return x.out&&x.out[k]});if(!b)return true;return((S.bcnt&&S.bcnt[b.id])||0)>0}
- function row(r){var q=S.res[r[0]]||0,ok=prod(r[0]);return '<div class="sr'+(ok?'':' lo')+'">'+ic(r[0],22)+'<span>'+r[1]+'</span><b>'+fmt(Math.round(q))+'</b>'+(ok?'':'<div class="nox" onclick="closeModal();openBuild()">'+ic('factory',14)+'</div>')+'</div>'}
+ function row(r){var q=S.res[r[0]]||0,ok=prod(r[0]);return '<div class="sr'+(ok?'':' lo')+'">'+ic(r[0],22)+'<span>'+r[1]+'</span><b>'+fmt(Math.round(q))+'</b>'+(ok?'':'<div class="nox" onclick="closeModal();BC=\'m\';openBuild()">'+ic('factory',14)+'</div>')+'</div>'}
  var h='<div class="bn"><span>Stock</span></div><div class="stk"><div class="sh">'+ic('iron',18)+'Resources</div>'+RES.map(row).join('')+'<div class="sh">'+ic('armor',18)+'Equipment</div>'+EQP.map(row).join('')+'</div><div class="mfoot"><div class="btn green" onclick="closeModal()">Close</div></div>';
  fmodal(mdl(h,'min(420px,calc(100% - 16px))'))}catch(e){console.log('m8stk',e)}};
 /* stock list from the explain popups and the treasury */
@@ -11015,7 +11010,7 @@ var _ex=window.explain;
 document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closest&&ev.target.closest('#topin .cnt');if(!t)return;var ix=[].indexOf.call(t.parentNode.querySelectorAll('.cnt'),t);if(ix===1||ix===2){ev.stopPropagation();ev.preventDefault();openStock()}},true);
 })();
 </script>
->>>>>>> dcb7fff (M8 victory, stock list, space flow)
+
 
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/strings_en.js"></script><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
 </body></html>
