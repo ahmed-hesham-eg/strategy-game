@@ -88,10 +88,10 @@ tickDay=function(){
       var ids26=Object.keys(CD).filter(function(i){return i!==MY&&!(S.cap&&S.cap[i])&&CD[i].army}).sort(function(a,b){return CD[b].army-CD[a].army}).slice(0,12);
       if(ids26.length){
         var iso=ids26[H3('p26'+S.day)%ids26.length],L=LEAD26.leader(iso),m=LEAD26.mood(iso);
-        var fk=(S.fl&&S.fl[iso])||{},known=adj3(iso)||Object.keys(fk).some(function(k){return fk[k]})||(S._wd&&S._wd[iso]!==undefined),hostile=m.r<35&&known;
+        var fk=(S.fl&&S.fl[iso])||{},known=(typeof metMe26==='function'?metMe26(iso):(adj3(iso)||Object.keys(fk).some(function(k){return fk[k]})||(S._wd&&S._wd[iso]!==undefined))),hostile=m.r<35&&known;
         var line;
         if(hostile)line=(L.p.k!=='hawk'||adj3(iso))?L.p.ch:'Friends can change. Be careful whom you trust.';
-        else if(m.r<35)line='We have not dealt with you before. Let us see what kind of partner you will be.';
+        else if(!known||m.r<35)line='We have not dealt with you before. Let us see what kind of partner you will be.';
         else line=(L.p.k!=='hawk'||near3(iso))?L.p.fr:'We would like to keep you close. For now.';
         inbox10({cat:'diplomacy',title:hostile?'Challenge from '+CD[iso].name:'Message from '+CD[iso].name,from:L.title+' '+L.name,
           body:'<p class="pt" style="font-size:12px">'+line+'</p><p class="pt" style="font-size:12px">Attitude: <b>'+m.t+'</b>. Open their country to answer.</p>'});
