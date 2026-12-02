@@ -146,3 +146,6 @@ Gold remains the premium currency for now. The MA3 parity spec may revisit it. N
 
 ## #45 M9-art pass 1 (art parity)
 Own rendered 3D-look icons (assets/art9/*.webp) replace flat icons for the 13 resources and equipment, the 3 victory tiles (helmet, book, column with trophy) and the planets (Moon, Mars, Venus, Mercury, Jupiter). Old ic() icons stay as fallback for other names. Victory (b) 640x360 height trimmed; (c) Lv text now shows at 360x640. Playtester S27: thermal chip now shows per-plant output (matches dialog); Allies list cached per country so pick screen and welcome match; info dialog starts scrolled to top. Guide step counter (item 4) is by design the step number; Done tick shows when the step is complete, not changed.
+
+## #46 M9a2 map base look (after verifier feedback)
+Sea is now a lighter blue (#1f66ad) with a lighter coastal shallows band (blurred land mask); land saturation cut from 3.2 to 3.0 with a +10 degree hue turn toward green and a stronger contrast curve; country borders are thin light lines (white, 85%); the glow vignette is lighter; toasts sit lower (above the news bar) so they do not cover the Next banner or country labels. Colours still come from one SVG filter on the existing relief (no new tile art); forest and hill texture of MA3 is not reproduced. If the filter lags on weak phones, bake the colours into the tiles.

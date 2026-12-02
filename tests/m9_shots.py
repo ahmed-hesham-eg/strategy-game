@@ -11,6 +11,6 @@ try:
     b.ev("(()=>{const st=document.querySelector('#start');if(st){st.classList.add('gone');st.style.display='none'}P3.testGame('USA');try{P3TUT.skip()}catch(e){}closeModal();setSpeed(1);return 1})()")
     if css:b.ev("(()=>{const s=document.createElement('style');s.textContent=%r;document.head.appendChild(s)})()"%css)
     if len(sys.argv)>4:b.ev(open(sys.argv[4]).read())
-    for k,z in (('USA',2.2),('EGY',2.4),('CHN',1.2)):
+    for k,z in (('USA',.5),('GBR',.9),('EGY',.8)):
         b.ev("centerOn('%s',%s)"%(k,z));time.sleep(2.5);shot(k)
 finally:b.close()
