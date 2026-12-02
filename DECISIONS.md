@@ -203,3 +203,7 @@ All dialogs now size to min(62vw, 830px) (full width under 700px). Banner title 
 - Own panel tabs at <=700px: buttons wrap labels (height auto, 10px) - fixes blank-looking 'Culture and sports'; title font 11px at <=400px (max 2 lines).
 - Captions get a cream plate (bg #f6ecd2cc) for contrast.
 - Gold frame on first tile: not reproducing - all 8 tiles compute outline:none after the pk17c reset; likely their harness's focused tile; :focus resets already in place.
+
+## 59. S28 date/copy consistency (pk17e)
+- One date format everywhere: numeric MM-DD-YYYY (MA3 style). dd10() now returns MM-DD-YYYY, the 'Try after' inline formatter converted, and kit60's fixDates() (which rewrote numeric dates in save slots to '19 Dec 2025') disabled.
+- Country pick copy consistency: army word 'an average army' matches the Average label; 'Rich in' line cap raised 3->5 deposits so it matches the 5-item resource list (Mexico now lists concrete, gold, oil, iron, rubber).

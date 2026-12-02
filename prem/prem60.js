@@ -94,12 +94,12 @@ function lists(){if(POP)return;const a=Object.values(CD);POP=a.map(c=>c.pop);ARM
 function word(tbl,v){for(const r of tbl)if(v>=r[0])return r[1];return tbl[tbl.length-1][1]}
 function resWords(c){const R=C.res,st=(window.STOCK22||{})[c.iso]||{},dep=c.dep||[],rich=[],short=[];
   const MAP={oil:'oil',wood:'wood',iron:'iron',rare:'rare earths',uranium:'uranium',gold:'gold',rubber:'rubber',concrete:'concrete'};
-  dep.forEach(k=>{if(MAP[k]&&rich.length<3)rich.push(MAP[k])});
+  dep.forEach(k=>{if(MAP[k]&&rich.length<5)rich.push(MAP[k])});
   const oilC=st.oilC||0,oilP=st.oilP||0;
   if(!dep.includes('oil')&&oilC>=C.res.minOilMt&&oilP<oilC*R.oilShortRatio)short.push('oil');
   if(st.foodP!=null){const pc=st.foodP/Math.max(1,c.pop);if(pc<R.foodShortT)short.push('food')}
   if(st.woodP!=null){const pc=st.woodP/Math.max(1,c.pop);if(pc<R.woodShortT&&c.pop>5e6&&!dep.includes('wood'))short.push('wood')}
-  return{rich:rich.slice(0,3),short:short.slice(0,2)}}
+  return{rich:rich.slice(0,5),short:short.slice(0,2)}}
 /* fix66: the army word blends 70% absolute rank with 30% army-per-head (formula unchanged). When the blend lands in a higher tier than the absolute rank alone, the per-head component is what lifted it, so the word says the basis ("Strong for its size"). Otherwise the plain tier word. */
 const ARMW60=['Token','Weak','Average','Strong','Elite'];
 function armAbs60(n){return n>=2e6?'Elite':n>=5e5?'Strong':n>=1e5?'Average':n>=2e4?'Weak':'Token'}
@@ -120,7 +120,7 @@ window.difficulty60=function(i){const c=CD[i],p=profile(i);lists();return{d:diff
 function resLine(c){const d=(c.dep||[]).map(x=>T(RNAME[x]||(x.charAt(0).toUpperCase()+x.slice(1))));return d.length?d.slice(0,5).join(', '):T('No major deposits')}
 const _profile60=profile;profile=function(iso){const p=_profile60(iso),c=CD[iso];
   if(c&&!(typeof STORY!=='undefined'&&STORY[iso])){lists();const aw=armWord60(c);const am=/^(\w+)( for its size)?$/.exec(aw);
-    const pb=am&&{Elite:'an elite army',Strong:'a strong army',Average:'a modest army',Weak:'a small army',Token:'a token army'}[am[1]];
+    const pb=am&&{Elite:'an elite army',Strong:'a strong army',Average:'an average army',Weak:'a small army',Token:'a token army'}[am[1]];
     const ph=pb?pb+(am[2]||''):null;
     if(ph)p.text=p.text.replace(/a (?:large|small|modest) army(?: for its size)?/,ph)}
   return p};

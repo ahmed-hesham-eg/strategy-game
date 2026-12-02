@@ -603,6 +603,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -3017,7 +3018,7 @@ function openChron9(){const b=brief9(),I=ident9(),ch=(S.chron||[]).slice(0,14);l
  h+='<p class="pt" style="font-size:12px"><b>Agenda:</b> '+(S.agenda9||'Grow the economy')+'</p>';b.forEach(x=>h+='<p class="pt" style="font-size:12px;margin-bottom:4px">'+x+'</p>');
  h+='<div class="sub" style="margin-top:8px">The story so far</div>';if(!ch.length)h+='<p class="pt" style="font-size:12px">Nothing yet. Press play. The world will move around you.</p>';ch.forEach(x=>h+='<p class="pt" style="font-size:12px;margin-bottom:4px">Day '+x.d+': '+x.t+'</p>');
  h+='</div></div><div class="mfoot"><div class="btn green" onclick="closeModal()">Close</div></div>';fmodal(mdl(h,'min(560px,calc(100% - 16px))'))}
-function dd10(d){const x=new Date(Date.UTC(2025,10,24+(d||0)));const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return x.getUTCDate()+' '+M[x.getUTCMonth()]+' '+x.getUTCFullYear()}
+function dd10(d){const x=new Date(Date.UTC(2025,10,24+(d||0)));function z(n){return(n<10?'0':'')+n}return z(x.getUTCMonth()+1)+'-'+z(x.getUTCDate())+'-'+x.getUTCFullYear()}
 /* systems/events.js : data-driven event director, inbox, news feed, tooltips, change arrows. */
 /* ---- category icons (symbolic, no people) ---- */
 (function(){const D='#2a2a30',s=c=>'fill="'+c+'" stroke="'+D+'" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"',n='fill="none" stroke="'+D+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"';
@@ -6112,7 +6113,7 @@ setInterval(function(){try{if(typeof SH==='undefined'||!SH||!SH.iso||SH.iso===MY
  if(atw&&w&&!w._pc50){w._pc50=1;w.textContent='Offer peace to '+CD[SH.iso].name;w.setAttribute('onclick',"openPeace47('"+SH.iso+"')");w.style.background='linear-gradient(#2a7a3a,#175024)'}
  if(atw&&!p.parentNode.querySelector('.atw50'))p.insertAdjacentHTML('beforebegin','<div class="atw50" style="text-align:center;margin:2px 0"><span style="background:#8a0c0c;color:#fff;border-radius:10px;padding:1px 10px;font:700 11px system-ui">At war</span></div>')}catch(e){}},400);
 const _pc=peace47;peace47=function(i,k){try{if(k==='cease'){const r=war47of(i),w=w47();if(r){const strong=r.role==='att'?r.front<10:r.occ>=40;const losing=r.role==='att'?r.front<30:r.occ>=20;
- if(strong&&S.day-r.d0<20){const why=CD[i].name+' refused. They are winning and not tired of war yet. Try after '+(function(n){const d=new Date(Date.UTC(2025,10,24+n));return d.getUTCDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()]})(r.d0+20)+' or when the front moves.';try{const pp=document.querySelector('.mdl .pt');if(pp){pp.innerHTML='<b style="color:#a81818">'+why+'</b>'}}catch(e){}toast(why);return}
+ if(strong&&S.day-r.d0<20){const why=CD[i].name+' refused. They are winning and not tired of war yet. Try after '+(function(n){const d=new Date(Date.UTC(2025,10,24+n));return (function(z){return z(d.getUTCMonth()+1)+'-'+z(d.getUTCDate())+'-'+d.getUTCFullYear()})(function(n){return(n<10?'0':'')+n})})(r.d0+20)+' or when the front moves.';try{const pp=document.querySelector('.mdl .pt');if(pp){pp.innerHTML='<b style="color:#a81818">'+why+'</b>'}}catch(e){}toast(why);return}
  if(losing){const fee=Math.round(S.coins*.08);S.coins-=fee;w.rep=Math.max(0,w.rep-5);setTimeout(function(){toast('Ceasefire signed. You paid '+fmt(fee)+' coins and lost 5 reputation.')},300)}}}}catch(e){}const rr=_pc.apply(this,arguments);try{if(k==='cease'&&!war47of(i))setTimeout(function(){toast('Ceasefire signed. The war with '+CD[i].name+' is over.')},400)}catch(e){}try{setTimeout(function(){if(typeof SH!=='undefined'&&SH&&SH.iso===i&&document.querySelector('.sheet'))renderSheet()},80)}catch(e){}return rr};
 const _ra2=resolveAttack;resolveAttack=function(it){const enemyBefore=it&&CD[it.iso]?CD[it.iso].army:0;const r=_ra2.apply(this,arguments);try{if(it&&it.iso&&CD[it.iso]&&!S.pick){centerOn(it.iso,Math.max(V.k,.6));const L=(S.war&&S.war.last)||{},rw=war47of(it.iso),nm=CD[it.iso].name;const sent=Object.keys(it.u||{}).filter(function(k){return it.u[k]}).map(function(k){return fmt(it.u[k])+' '+k}).join(', ');
  let lossUnits=0,lossPower=0;UNITS.forEach(function(u){const n=(L.lost&&L.lost[u.id])||0;lossUnits+=n;lossPower+=n*u.pw});const enemyLoss=Math.max(0,enemyBefore-CD[it.iso].army);
@@ -6266,7 +6267,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261202234018';
+window.BUILD50='20261203003607';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -11360,6 +11361,7 @@ var st=document.createElement('style');st.id='m9nit17d';st.textContent=[
 ].join('');document.head.appendChild(st);
 }catch(e){console.log('m9nit17d',e)}})();
 </script>
+
 
 
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/strings_en.js"></script><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->

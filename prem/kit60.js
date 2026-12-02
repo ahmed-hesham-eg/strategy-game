@@ -223,11 +223,7 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
   var autos=[];try{autoKeysAll50().forEach(function(k){var m=metaK50(k);if(m)autos.push(m)})}catch(e){}
   var t=(man?man+' of 3 manual slots used':'No manual saves yet')+'  |  '+(autos.length?('Autosaves: '+autos.length+' (latest day '+Math.max.apply(null,autos.map(function(m){return m.day||0}))+')'):'No autosave yet');
   if(c.textContent.trim()!==t)c.textContent=t}
- function fixDates(){document.querySelectorAll('#sv50>div>div').forEach(function(e){if(e.dataset.d23)return;e.dataset.d23=1;
-  var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT,null);
-  while(w.nextNode()){var tn=w.currentNode;if(!tn.nodeValue)continue;
-   tn.nodeValue=tn.nodeValue.replace(/\b(\d{2})-(\d{2})-(\d{4})\b/g,function(_,a,b,c){var mo=+b;if(mo<1||mo>12)return _;return (+a)+' '+M[mo-1]+' '+c})}})}
+ function fixDates(){/* disabled: MA3 parity keeps one numeric MM-DD-YYYY date format everywhere */}
  function fixNegZero(){document.querySelectorAll('.dlg,#fl,#f1,.branch').forEach(function(e){var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT,null);while(w.nextNode()){var tn=w.currentNode;if(tn.nodeValue&&tn.nodeValue.indexOf('-0%')>=0)tn.nodeValue=tn.nodeValue.replace(/-0%/g,'0%')}})}
  setInterval(function(){try{fixCap();fixDates();fixNegZero();
   document.querySelectorAll('.dlg *').forEach(function(p){if(p.dataset.pad23)return;var o=getComputedStyle(p).overflowY;if(o!=='auto'&&o!=='scroll')return;if(p.scrollHeight<=p.clientHeight+4)return;p.dataset.pad23=1;p.style.paddingBottom='38px'})}catch(e){}},700);
