@@ -10334,7 +10334,7 @@ if(location.hash==='#ref4'){setTimeout(()=>{const out={err:[]};try{
  keys.forEach(k=>{
   const arr=G[k];const last=arr[0][0];
   const un=arr.filter(z=>!z[0].read).length;
-  const pend=arr.find(z=>z[0].ev&&S.scene9&&S.scene9.id===z[0].ev);
+  let pend=arr.find(z=>z[0].ev&&S.scene9&&S.scene9.id===z[0].ev);try{if(!pend&&typeof a19==='function'&&a19().req&&a19().req.iso===k)pend=1}catch(e){}
   const nm=k==='_other'?'Other letters':((window.LEAD26?LEAD26.leader(k).name:CD[k].name)+' &middot; '+CD[k].name);
   l+='<div onclick="openMail(\''+k+'\')" style="display:flex;gap:7px;align-items:center;padding:5px;border-bottom:1px solid rgba(120,90,30,.3);cursor:pointer;background:'+(k===S.mdipIso?'rgba(255,224,130,.75)':un?'rgba(255,255,255,.55)':'transparent')+'">'+senderIcon11(k==='_other'?{cat:'diplomacy'}:{iso:k,cat:'diplomacy'})+'<div style="flex:1;min-width:0"><div style="font-size:12px;line-height:1.2;font-weight:'+(un?'700':'400')+'">'+nm+'</div><div style="font-size:11px;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+last.title+'</div></div>'+(pend?'<span title="A decision waits" style="flex:none;font-size:11px;font-weight:700;color:#fff;background:#a81818;border-radius:7px;padding:0 5px">!</span>':'')+(un?'<i style="width:8px;height:8px;border-radius:50%;background:#c8102e;flex:none"></i>':'')+'</div>';
  });
