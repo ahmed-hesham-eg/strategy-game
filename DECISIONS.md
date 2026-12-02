@@ -135,3 +135,5 @@ Gold remains the premium currency for now. The MA3 parity spec may revisit it. N
 - 640px: research tree cells drop the icon and use smaller wrapped names so no mid-word breaks (verifier finding).
 
 40. M6b research visual parity (ref04/06/10/17): tall portrait hub cards with a photo-style image (assets/tech/c_*.webp, no real people), 148 distinct per-tech icons (assets/tech/t0..t147.webp), cells rebuilt as icon-left / name / clock+time / bar / n/5 / tier chip, dashed right-angle connectors, floating back arrow plus info button at the right edge. At 640px wide the tree scrolls sideways so names stay whole. Windows never pause the game: tests/nopause_gate.py opens 12 panels with the clock running (setSpeed 2) and checks the day advances and the speed stays. Result: all 12 pass. Earlier screenshots used S.speed without a timer; now they use setSpeed.
+
+41. M6c polish: hub cards photo 76% of card height, X moved off the 4th card (panel right padding), tree rows 62px so 5 rows show at 844x390, green back tab, scroll-for-more pill hidden on the tree, and a per-word fit so names never break mid-word (font shrinks per cell instead).
