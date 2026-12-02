@@ -197,3 +197,9 @@ All dialogs now size to min(62vw, 830px) (full width under 700px). Banner title 
 - Build cards 195x150 (ref 200x150).
 - Gates: explain_gate BAD [] (chips Gov/Army/country), chain9 PASS, touch_probe n=36 clean.
 - Known residuals: religion/ideology values clip ~2 chars in the 360px own panel (pane ~100px); army dlg at 1280 is 506 not ref 420 (9 units vs ref's 6); sheet 2-line captions make some tile cards ~131 tall (ref21 has 2-line captions too).
+
+## #58 post-pk17c nits (unreleased, folded into next package)
+- Army dlg pushed down (margin-top clamp) + X offset capped so the close button clears the top HUD bar at 1280.
+- Own panel tabs at <=700px: buttons wrap labels (height auto, 10px) - fixes blank-looking 'Culture and sports'; title font 11px at <=400px (max 2 lines).
+- Captions get a cream plate (bg #f6ecd2cc) for contrast.
+- Gold frame on first tile: not reproducing - all 8 tiles compute outline:none after the pk17c reset; likely their harness's focused tile; :focus resets already in place.
