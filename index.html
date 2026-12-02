@@ -591,6 +591,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -6254,7 +6255,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261202220253';
+window.BUILD50='20261202222524';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -11120,6 +11121,44 @@ st.textContent=[
 'html body .govdlg{max-height:calc(100vh - 66px)!important}',
 '@media (max-width:420px){html body #top .cnt{font-size:12px!important;gap:1px!important;padding:0 1px!important;margin:0!important}html body #topin{gap:0!important;padding:0!important;justify-content:space-evenly;transform:translateX(-8px)}html body #top .br64{display:none!important}html body #top .cnt svg:has(+img.a9){display:none!important}html body #top .cnt small,html body #top .cnt .chg{display:none!important}html body #top .cnt svg,html body #top .cnt img.a9{width:13px!important;height:13px!important}html body #bot #nav{bottom:96px!important}}'
 ].join('');document.head.appendChild(st)})();
+</script>
+
+
+<script>
+/* M9a4: bake the m9f map filter into the map images once (the live filter re-rasterized every pan/zoom frame) */
+(function(){
+var pending={};
+function src(el){return el.getAttribute('href')||el.getAttribute('xlink:href')||el.src||''}
+function bake(el){
+ try{
+  if(el.dataset.b9)return;var u=src(el);if(!u||pending[u])return;pending[u]=1;
+  var im=new Image();
+  im.onload=function(){try{
+   var w=im.naturalWidth,h=im.naturalHeight;
+   if(!w||!h){el.dataset.b9='1';return}
+   var cv=document.createElement('canvas');cv.width=w;cv.height=h;
+   var cx=cv.getContext('2d');
+   try{cx.filter='url(#m9f)'}catch(e){}
+   cx.drawImage(im,0,0);
+   cv.toBlob(function(bl){try{
+    if(!bl){el.dataset.b9='1';return}
+    var ou=URL.createObjectURL(bl);
+    var tn=el.tagName.toLowerCase();
+    if(tn==='image'){el.setAttribute('href',ou);el.removeAttribute('xlink:href')}
+    else el.src=ou;
+    el.setAttribute('class',(el.getAttribute('class')||'')+' b9');el.dataset.b9='1';
+   }catch(e){}},'image/png');
+  }catch(e){}};
+  im.onerror=function(){el.dataset.b9='1'};
+  im.src=u;
+ }catch(e){}
+}
+function sweep(){try{var L=document.querySelectorAll('#world>image:not(.b9),#rtiles image:not(.b9)');for(var i=0;i<L.length;i++)bake(L[i])}catch(e){}}
+var st=document.createElement('style');st.id='m9a4css';st.textContent='#world>image:not(.b9),#rtiles image:not(.b9){filter:url(#m9f)}';document.head.appendChild(st);
+var old=document.getElementById('m9acss');
+if(old)old.textContent=old.textContent.replace('#world>image,#rtiles{filter:url(#m9f)}','');
+setInterval(sweep,400);setTimeout(sweep,300);
+})();
 </script>
 
 

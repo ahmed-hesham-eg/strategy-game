@@ -161,3 +161,6 @@ Own-country panel chips fixed (they were not shown because of a wrong global che
 
 ## #50 M9a3 map base
 Same single SVG filter, retuned: land is tan in deserts and green where vegetated (hue turn removed, saturation 2.5, warmer curve); fine noise texture on land (fractal noise, low alpha) for a forest/relief grain; coastal shallows are brighter cyan (#5fd3f2 at 70%). No new tiles.
+
+## #51 M9a4 bake the map filter
+Pan and zoom were slow on M9a3 (the verifier measured it): the live #m9f SVG filter re-rasterized on every frame. Now the filter output is baked into the map images once (base map and each relief tile, as they appear); fresh tiles stay filtered until baked. Same look, smooth pan/zoom. A/B: p50 67ms with live filter vs 50ms baked.
