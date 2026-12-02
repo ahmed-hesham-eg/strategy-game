@@ -8,6 +8,6 @@ try:
     b.go('file:///downloads/repo/index.html',wait=6)
     b.ev("(()=>{const st=document.querySelector('#start');if(st){st.classList.add('gone');st.style.display='none'}P3.testGame('EGY');S.speed=0;try{P3TUT.skip()}catch(e){}closeModal();return 1})()")
     time.sleep(1);shot('map')
-    for n,f in [('gov','openGov()'),('res','openResearch()')]:
+    for n,f in [('army','openArmy()')]:
         b.ev("closeMain();closeModal();"+f);time.sleep(.8);shot(n)
 finally: b.close()
