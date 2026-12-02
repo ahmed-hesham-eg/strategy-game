@@ -26,3 +26,6 @@ Item 4 (diplomatic inbox) is the largest player-feel item. Slice 1, shipped with
 ## #14 - Item 3 batch 3 + card compaction (2026-12-02)
 - Item 3 batch 3: two-sentence means for the next 30 weight-2 events (80 of 241 total now).
 - Letter cards (lt22 + a19) compacted to fit 844x390 without scrolling: 11px info lines, merged accept/decline line, counter probability shown as "Counter ~NN%" on the button. Sticky-button approach tried and reverted (it overlayed the text).
+
+## #15 - Item 3 batch 4 (2026-12-02)
+- Two-sentence means for the next 30 weight-2 events (110 of 241 total). Remaining 131 (mostly weight-1) continue in later batches.
