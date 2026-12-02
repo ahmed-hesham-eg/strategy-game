@@ -29,3 +29,6 @@ Item 4 (diplomatic inbox) is the largest player-feel item. Slice 1, shipped with
 
 ## #15 - Item 3 batch 4 (2026-12-02)
 - Two-sentence means for the next 30 weight-2 events (110 of 241 total). Remaining 131 (mostly weight-1) continue in later batches.
+
+## #16 — letter card compaction over sticky buttons (2026-12-02)
+Verifier: Accept/Counter/Decline sat at the pane's bottom edge at 844x390. Chose genuine compaction (leader face 34→26, 11px buttons, tighter lines, margin-bottom 8px) over a sticky reply row — the sticky row overlayed thread text in an earlier attempt. Proven by DOM rects (buttons 227–271, pane bottom 299) and screenshot.

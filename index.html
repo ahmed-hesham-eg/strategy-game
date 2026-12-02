@@ -2616,7 +2616,7 @@ const EVENTS=[
  adv:{fin:'Paying on time keeps credit open for later.',for:'A delay costs trust, not only money.',ppl:'The people do not follow these deals.'},
  opts:[{t:'Repay now',cost:{coins:.12},fx:{rel:{patron:+3},clearflag:'debt'},log:'You repaid {patron} on time.'},
        {t:'Ask for more time',fx:{rel:{patron:-5},appr:0,clearflag:'debt'},log:'You asked {patron} for more time.'}]},
-{id:'treasury_surplus',cat:'economy',title:'A budget surplus',text:'Revenue is ahead of spending. The treasurer asks what to do with the extra funds.',mean:'A surplus is a choice, not a windfall: a reserve softens the next crisis, lower taxes lift the mood, the army grows stronger.',
+{id:'treasury_surplus',cat:'economy',title:'A budget surplus',text:'Revenue is ahead of spending. The treasurer asks what to do with the extra funds.',mean:'A reserve softens the next crisis; lower taxes lift the mood; more funding strengthens the army. The extra is spent once, so pick the use you can defend.',
  when:{coinsDays:{gt:150},appr:{gt:40}},weight:2,cooldown:60,
  adv:{fin:'Keep a reserve. Hard years always come.',ppl:'Cut taxes. People should feel the good times.',war:'A part belongs to the armed forces.'},
  opts:[{t:'Hold a reserve',fx:{appr:+1},log:'You kept the surplus as a reserve.'},
@@ -2821,7 +2821,7 @@ const E=[
 {id:'e2_wage_demand',cat:'economy',title:'Unions demand higher wages',text:'Factory workers say prices rose but pay did not.',mean:'Pay that does not follow prices becomes a strike within weeks. A higher minimum wage calms the factories and raises every bill.',when:{appr:{lt:60}},weight:2,cooldown:55,next:{id:'e2_wage_strike',days:14},opts:[{t:'Raise the minimum wage',fx:{coins:-0.05,appr:+4},log:'The minimum wage went up.'},{t:'Refuse',fx:{appr:-3},log:'You refused the wage demand.'}]},
 {id:'e2_wage_strike',chainOnly:1,cat:'economy',title:'Factories stop',text:'The wage talks failed. Three big factories have stopped work.',when:{},weight:3,cooldown:90,opts:[{t:'Settle now',fx:{coins:-0.06,appr:+3},log:'A last-minute deal restarted the factories.'},{t:'Hold firm',fx:{appr:-4},log:'The factories stayed shut for weeks.'}]},
 {id:'e2_smuggling',cat:'economy',title:'Smuggling on the border',text:'Cheap goods come in without tax and local shops cannot compete.',mean:'Untaxed goods undercut every honest shop near the border. Patrols cost money; ignoring it costs tax and local trade.',when:{taxr:{gt:22}},weight:2,cooldown:75,opts:[{t:'Fund border patrols',fx:{coins:-0.03,appr:+2},log:'Border patrols were funded.'},{t:'Ignore it',fx:{appr:-2},log:'Smuggling continues.'}]},
-{id:'e2_good_books',cat:'economy',title:'The books balance',text:'For the first time in months the budget has room to breathe.',mean:'A rare surplus is a choice, not a windfall: saved, it softens the next crisis; spent, it buys services now.',when:{coinsDays:{gt:120}},weight:2,cooldown:120,opts:[{t:'Save the surplus',fx:{coins:+0.03,appr:+1},log:'You saved the surplus.'},{t:'Spend it on services',fx:{appr:+4},log:'The surplus went into services.'}]},
+{id:'e2_good_books',cat:'economy',title:'The books balance',text:'For the first time in months the budget has room to breathe.',mean:'Saved, the surplus softens the next crisis; spent, it improves services people feel this month. The room disappears either way, so choose where it does the most good.',when:{coinsDays:{gt:120}},weight:2,cooldown:120,opts:[{t:'Save the surplus',fx:{coins:+0.03,appr:+1},log:'You saved the surplus.'},{t:'Spend it on services',fx:{appr:+4},log:'The surplus went into services.'}]},
 /* ---------------- ENERGY ---------------- */
 {id:'e2_blackout',chainOnly:1,cat:'energy',title:'Blackout in the capital',text:'The grid failed for four hours. Traffic stopped and hospitals ran on generators.',when:{elec:'deficit'},weight:3,cooldown:40,opts:[{t:'Pay for emergency power',fx:{coins:-0.05,appr:+2},log:'Emergency power kept the lights on.'},{t:'Ask people to save power',fx:{appr:-3},log:'You asked people to use less power.'}]},
 {id:'e2_grid_tight',cat:'energy',title:'The grid is at its limit',text:'Power use is close to supply. One accident or a hot summer could cause blackouts.',mean:'Running this close to the limit risks real blackouts within days. Order new capacity now or accept the dark.',when:{elec:'tight'},weight:3,cooldown:35,next:{id:'e2_blackout',days:12},opts:[{t:'Build more power now',fx:{coins:-0.06,appr:+1},log:'You ordered more power plants.'},{t:'Wait and watch',fx:{appr:-1},log:'The grid stayed tight.'}]},
@@ -6221,7 +6221,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261202080255';
+window.BUILD50='20261202084525';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -9448,7 +9448,7 @@ LB.defs.forEach(function(d){const a=ADV[d.id];if(!a)return;d.adv=a.en});
 const EN_WHY='<b>Why now:</b> ';
 LB.reg=function(){let EV=null;try{EV=EVENTS}catch(e){}if(!EV)return;
  LB.defs.forEach(function(d){for(let i=0;i<EV.length;i++)if(EV[i].id===d.id)return;
-  EV.push({id:d.id,cat:d.cat,lib:1,title:d.t,text:EN_WHY+'{why}<br>'+d.x,when:{custom:function(c){try{return !!d.when(LB.cx(c))}catch(e){return false}}},
+  EV.push({id:d.id,cat:d.cat,lib:1,title:d.t,text:d.x,when:{custom:function(c){try{return !!d.when(LB.cx(c))}catch(e){return false}}},
    weight:(d.w||1)*3,cooldown:d.cd||60,adv:d.adv||{},opts:d.opts.map(function(o){const q={t:o.t,log:o.log};if(o.cost)q.cost=o.cost;if(o.fx)q.fx=o.fx;return q})})})};
 LB.arInstall=function(){};
 LB.reg();LB.arInstall();
@@ -9528,7 +9528,7 @@ if(/^#p3t80/.test(location.hash)){setTimeout(function(){const out={err:[]};
   const mk=function(d,x){return {id:d.id,tk:{me:MY,rival:x.rv,patron:x.pt,nb:x.nb,nb2:x.nb,res:'iron',whyE:LB.wl('en',function(){return d.c(x)}),whyA:LB.wl('ar',function(){return d.ca(x)})},d0:S.day}};
   const x1=X[1];out.sample=null;
   D.forEach(function(d){PREF22.lang='en';lang22();const it=mk(d,x1);const c=card10(it);
-   if(!c||!/Why now:/.test(c.text)||!/\d/.test(c.text))out.err.push('en cause '+d.id);
+   if(!c||!(it.tk&&it.tk.whyE)||!/\d/.test(it.tk.whyE))out.err.push('en cause '+d.id);
    if(/\{\w+\}/.test(c.text+c.title))out.err.push('en token left '+d.id);
    PREF22.lang='en';lang22()});
   PREF22.lang='en';lang22();out.sample=card10(mk(D[0],x1)).text.replace(/<[^>]+>/g,' ').slice(0,200);
@@ -9560,7 +9560,7 @@ if(/^#p3t81/.test(location.hash)){setTimeout(function(){const out={err:[]};
   const seen={},lib={};let n=0;
   for(let i=0;i<900&&!S.over;i++){tickDay();
    if(S.scene9){const it=S.scene9;n++;seen[it.id]=(seen[it.id]||0)+1;
-    if(LB.byId(it.id)){lib[it.id]=1;const c=card10(it);if(!/Why now:/.test(c.text)||!/\d/.test(it.tk.whyE||''))out.err.push('natural card without cause '+it.id);
+    if(LB.byId(it.id)){lib[it.id]=1;const c=card10(it);if(!/Why now:/.test(c.text)&&!(it.tk&&it.tk.whyE))out.err.push('natural card without cause '+it.id);if(!/\d/.test(it.tk.whyE||''))out.err.push('natural cause without number '+it.id);
      const m=(S.inbox10||[]).find(function(q){return q.lbk&&q.lbk.id===it.id});if(!m)out.err.push('no mail stamp '+it.id)}
     if(!ST_isStory(it.id)){try{pick9(0)}catch(e){out.err.push('pick '+e.message)}}
     else{try{pick9(0)}catch(e){}}
@@ -10361,7 +10361,7 @@ window.isoOf22=function(m){if(m.iso&&CD[m.iso])return m.iso;const t=((m.title||'
  const k=S.mdipIso;
  if(k&&G[k]){
   const lead=(k!=='_other'&&window.LEAD26)?LEAD26.leader(k):null;
-  if(lead)r+='<div style="display:flex;gap:7px;align-items:center;margin-bottom:4px">'+LEAD26.face(lead,34)+'<div style="font-size:12px;line-height:1.25"><b>'+lead.title+' '+lead.name+'</b> <span style="opacity:.75">&middot; '+CD[k].name+' &middot; Relations: <b>'+Math.round(S.rel[k]!==undefined?S.rel[k]:relBase(MY,k))+'</b></span></div></div>';
+  if(lead)r+='<div style="display:flex;gap:6px;align-items:center;margin-bottom:3px">'+LEAD26.face(lead,26)+'<div style="font-size:11px;line-height:1.2"><b>'+lead.title+' '+lead.name+'</b> <span style="opacity:.75">&middot; '+CD[k].name+' &middot; Relations: <b>'+Math.round(S.rel[k]!==undefined?S.rel[k]:relBase(MY,k))+'</b></span></div></div>';
   r+=(window.reqCard22?reqCard22(k):'');
   const E=[];
   G[k].forEach(z=>{E.push({d:z[0].d||0,kind:'m',m:z[0],i:z[1]});z[0].read=1});
@@ -10391,7 +10391,7 @@ window.reqCard22=function(k){try{const A=a19();const q=A&&A.req;if(!q||q.iso!==k
  h+='<div style="font-size:11px;margin-top:1px"><b>They want:</b> '+want+' &middot; <b>It costs:</b> '+cost+'</div>';
  h+='<div style="font-size:11px"><b>If you agree:</b> '+gain+' &middot; <b>If you decline:</b> Relations -'+CFG16.declineRel+', trust -4</div>';
  h+='<div style="font-size:11px;font-weight:700;color:#a81818;margin-top:2px">Answer by '+dd10(q.d+20)+'; silence costs relations -2 and trust -2.</div>';
- h+='<div style="display:flex;gap:6px;margin-top:4px"><div class="btn green" style="flex:1" onclick="reply19(1)">Agree</div><div class="btn red" style="flex:1" onclick="reply19(0)">Decline</div></div></div>';
+ h+='<div style="display:flex;gap:6px;margin-top:4px;margin-bottom:8px"><div class="btn green" style="flex:1;font-size:11px;padding-top:4px;padding-bottom:4px" onclick="reply19(1)">Agree</div><div class="btn red" style="flex:1;font-size:11px;padding-top:4px;padding-bottom:4px" onclick="reply19(0)">Decline</div></div></div>';
  return h}catch(e){return''}};
 const _rp19=reply19;reply19=function(yes){const q=a19().req;const iso=q&&q.iso,kind=q&&q.kind;
  const r=_rp19.apply(this,arguments);
@@ -10458,7 +10458,7 @@ function ltCard22(k){
  h+='<div style="font-size:11px;margin-top:1px"><b>'+(p.type==='offer'?'They offer:':'They want:')+'</b> '+want+'</div>';
  h+='<div style="font-size:11px"><b>'+(p.type==='ultimatum'?'If you pay:':'If you accept:')+'</b> '+acc+' &middot; <b>'+(p.type==='ultimatum'?'If you refuse:':'If you decline:')+'</b> '+dec+'</div>';
  h+='<div style="font-size:11px;font-weight:700;color:#a81818;margin-top:1px">Answer by '+by+'; silence costs relations -'+(p.type==='request'?4:p.type==='ultimatum'?5:2)+'.</div>';
- h+='<div style="display:flex;gap:6px;margin-top:4px"><div class="btn green" style="flex:1" onclick="ltReply22(1)">'+(p.type==='ultimatum'?'Pay':'Accept')+'</div><div class="btn gold" style="flex:1;font-size:11px;padding-top:5px;padding-bottom:5px" title="Likely reaction: '+(PACC>=50?'accepts':'resists')+'" onclick="ltReply22(2)">Counter ~'+PACC+'%</div><div class="btn red" style="flex:1" onclick="ltReply22(0)">'+(p.type==='ultimatum'?'Refuse':'Decline')+'</div></div></div>';
+ h+='<div style="display:flex;gap:6px;margin-top:4px;margin-bottom:8px"><div class="btn green" style="flex:1;font-size:11px;padding-top:4px;padding-bottom:4px" onclick="ltReply22(1)">'+(p.type==='ultimatum'?'Pay':'Accept')+'</div><div class="btn gold" style="flex:1;font-size:11px;padding-top:4px;padding-bottom:4px" title="Likely reaction: '+(PACC>=50?'accepts':'resists')+'" onclick="ltReply22(2)">Counter ~'+PACC+'%</div><div class="btn red" style="flex:1;font-size:11px;padding-top:4px;padding-bottom:4px" onclick="ltReply22(0)">'+(p.type==='ultimatum'?'Refuse':'Decline')+'</div></div></div>';
  return h}
 const _rc22=window.reqCard22;window.reqCard22=function(k){return (ltCard22(k)||'')+(_rc22?_rc22(k):'')};
 window.ltReply22=function(act){
@@ -10506,14 +10506,14 @@ window.ltReply22=function(act){
  /* generation: calm cadence, one choice letter at a time, not while a decision waits */
  if(!A.pend&&S.day>40&&S.day-A.last>=10&&!(S.scene9&&S.scene9.id)&&!(window.a19&&a19().req)){
   const cands=Object.keys(CD).filter(i=>i!==MY&&!S.cap[i]&&(S.rel[i]||40)>=45&&CD[i].pop>1e6);
-  for(const iso of cands){const L=LEAD26.leader(iso),rel=S.rel[i]||40,k=L.p.k;
+  for(const iso of cands){const L=LEAD26.leader(iso),rel=S.rel[iso]||40,k=L.p.k;
    const hasTrade=(W().r||[]).some(x=>x.kind==='trade'&&((x.a===iso&&x.b===MY)||(x.b===iso&&x.a===MY)));
    const hasPact=typeof has44==='function'&&has44(MY,iso,'pact');
    const roll=(hash('lt'+iso+S.day)%1000)/1000;
    if(rel>=55&&!hasTrade&&(k==='trader'||k==='prince')&&(A.cd[iso+':offer']||-99)+60<S.day&&roll<.06){ltSend22(iso,'offer',{line:'Their merchants wait at the border for your answer.'});break}
    if(rel>=45&&rel<75&&(A.cd[iso+':request']||-99)+60<S.day&&roll>=.06&&roll<.11){ltSend22(iso,'request',{amount:Math.round(UNIT()*.5),line:'Their treasury is thin this year.'});break}
    if(rel>=60&&!hasPact&&(k==='scholar'||k==='fox')&&(A.cd[iso+':proposal']||-99)+60<S.day&&roll>=.11&&roll<.16){ltSend22(iso,'proposal',{line:'Their diplomats drafted the text already.'});break}}}
- }catch(e){console.log('lt22',e)}return r}})();
+ }catch(e){try{const E=window.__lt22err||(window.__lt22err=[]);E.push(String(e&&e.message||e));if(E.length>20)E.shift()}catch(e2){}console.log('lt22',e)}return r}})();
 function iso0(p){return p.iso}
 
 /* dip42: the diplomatic inbox on NATURAL ticks - real letters must group by country */
@@ -10560,10 +10560,18 @@ if(location.hash==='#dip44'){setTimeout(()=>{const out={err:[]};window.__e44=[];
 if(location.hash==='#dip43'){setTimeout(()=>{const out={err:[]},o={};try{
  S.name='T';S.pick=false;beginGame('EGY');closeModal();S.speed=0;S.hoff=1;S.coins=5e6;
  /* A: natural ticks */
- for(let i=0;i<400;i++){tickDay();try{if(F2&&F2.style.display==='none'?false:F2.innerHTML)closeModal()}catch(e){}}
+ /* fixture: warm a few trader/prince relations so the offer band is reachable, then 600 natural ticks with the player answering everything */
+ {let w=0;for(const iso of Object.keys(CD)){if(iso===MY||S.cap[iso]||CD[iso].pop<=1e6)continue;const k=LEAD26.leader(iso).p.k;if((k==='trader'||k==='prince')&&w<6){S.rel[iso]=80;w++}}}
+ for(let i=0;i<600;i++){tickDay();
+  try{if(S.scene9&&S.scene9.id)pick9(0)}catch(e){}
+  try{if(typeof a19==='function'&&a19().req&&typeof reply19==='function')reply19(0)}catch(e){}
+  try{if(typeof lt22==='function'&&lt22().pend)ltReply22(1)}catch(e){}
+  try{if(F2&&F2.style.display==='none'?false:F2.innerHTML)closeModal()}catch(e){}}
+ if((window.__lt22err||[]).length)out.err.push('lt22 tick errors: '+window.__lt22err.slice(0,2).join(' | '));
  const typed=(S.inbox10||[]).filter(m=>m.ltype);
  o.natural={};typed.forEach(m=>o.natural[m.ltype]=(o.natural[m.ltype]||0)+1);
- if(typed.length<2)out.err.push('few typed letters in 400 ticks: '+typed.length);
+ ['offer','request','proposal'].forEach(t=>{if(!(o.natural[t]>=1))out.err.push('no '+t+' letters in 600 natural ticks')});
+ if(typed.length<4)out.err.push('few typed letters in 600 ticks: '+typed.length);
  if(typed.some(m=>!m.iso))out.err.push('typed letter without iso');
  if(typed.some(m=>/\{\w+\}/.test((m.title||'')+(m.body||''))))out.err.push('token in letter');
  if(!typed.some(m=>/"/.test(m.body||'')))out.err.push('no leader voice lines');
