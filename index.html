@@ -609,6 +609,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -6284,7 +6285,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261203052155';
+window.BUILD50='20261203052542';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -11534,6 +11535,24 @@ var st=document.createElement('style');st.id='m9sheet17';st.textContent=[
 'html body .dlg.sheet .sub16:has(.emb33){display:none!important}'
 ].join('');document.head.appendChild(st);
 }catch(e){console.log('m9sheet17',e)}})();
+</script>
+
+<script>
+/* m9hud1: HUD sizing to ref (top figures ~26px, bl icons ~56x50, play buttons ~50x45, bigger portrait) */
+(function(){try{
+var st=document.createElement('style');st.id='m9hud1';st.textContent=[
+'html body #top{height:auto!important;min-height:44px!important;padding:4px 64px!important}',
+'html body #top .cnt{font-size:clamp(12px,2vw,26px)!important;gap:6px!important}',
+'html body #top .cnt .ic{font-size:clamp(14px,2.2vw,28px)!important}',
+'html body #top .cnt small{font-size:clamp(10px,1.1vw,14px)!important}',
+'html body #bl .qb{width:clamp(40px,4.4vw,56px)!important;height:clamp(40px,8.7vh,50px)!important}',
+'html body #bot #bl .qb:not(.q1):not(.q2):not(.q3){width:clamp(40px,4.4vw,56px)!important;height:clamp(40px,8.7vh,50px)!important;max-width:none!important}',
+'html body #bot #bl .qb svg{width:clamp(24px,2.6vw,34px)!important;height:clamp(24px,2.6vw,34px)!important}',
+'html body #br .qb{width:clamp(36px,3.9vw,50px)!important;height:clamp(32px,7.8vh,45px)!important}',
+'html body #date{font-size:clamp(11px,1.3vw,17px)!important}',
+'html body #avatarw,html body #flagbtn{width:clamp(46px,5vw,64px)!important;height:clamp(46px,5vw,64px)!important}'
+].join('');document.head.appendChild(st);
+}catch(e){console.log('m9hud1',e)}})();
 </script>
 
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/strings_en.js"></script><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->

@@ -232,3 +232,8 @@ All dialogs now size to min(62vw, 830px) (full width under 700px). Banner title 
 - The m9chips stat row is hidden inside the own-country dialog (the ow34stats row replaces it); kit60's 42px sbody phantom padding overridden; max-height raised to 100vh-14px; Close bar overlap at 640x360 fixed. Scroll 0 at 1280/844/640/360.
 - Foreign sheet (item 2): gold frame removed (thin dark border), tiles exactly 147x110 at 1280 (aspect 1.336), panel y=81 h=420 (ref ~85/420), stats enlarged to icon ~34px + ~22px figures, extra pills hidden (.sub16 with .emb33 embassy/ambassador pills). Scroll 0 at 1280/844/360.
 - Gates: explain_gate 844x390 BAD [] (same empty-violations state as released pk17d), menu22 PASS, touch_probe 36/0.
+
+## 65 - HUD sizing to ref (2026-12-03)
+- Top figures font clamp(12px,2vw,26px) (25.6px at 1280; ref ~26), icons scale with it; top bar height auto with 64px side padding for portrait/flag. Bottom-left 3x2 grid icons 56x50 at 1280 (exact ref; had to override the older #bot #bl .qb:not(.q*) 42px rule and its max-width:44px clamp, and scale the svgs to ~34px). Play/pause/ff buttons 50x45 at 1280 (exact). Portrait and flag circles 64px (ref portrait ~64). Date font up to 17px.
+- Touch-gate floor: bottom-left icons keep a 40px minimum at small heights (40x40 passed touch_probe before; 40x38 failed it).
+- Not done (reported as deviations): no VIP system exists in our game (the ref "VIP - 0" label has no counterpart), and the small dropdown arrows next to MA3 top figures are their UI idiom; our trend triangles stay.
