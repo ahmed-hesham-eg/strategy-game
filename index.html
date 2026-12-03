@@ -272,7 +272,7 @@ body{position:fixed;inset:0;width:100%;height:100%;overscroll-behavior:none;-web
 #app.picking #top,#app.picking #bot{display:none!important}
 .ntabs{display:flex;gap:3px;padding:4px 6px;background:#d8c898;overflow-x:auto}.nt{flex:1;min-width:58px;display:flex;flex-direction:column;align-items:center;font-size:11px;padding:2px 4px;border-radius:6px;cursor:pointer;color:#4a3410;border:2px solid transparent}.nt.on{background:#f4ead0;border-color:#8a6a2a}
 #mapw:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 70px 10px #0009,inset 0 0 0 2px #3a2a1040;z-index:3}
-.bn,.bn span,.panel h2,.panel h3,.sub{font-family:Georgia,"Times New Roman",serif;letter-spacing:.2px}
+.bn,.bn span,.panel h2,.panel h3,.sub{font-family:Georgia,serif;letter-spacing:.2px}
 body,.sc,#top,#date,.panel{font-variant-numeric:tabular-nums}
 /* Phase 10 design system: touch targets */
 .btn.sm,.btn.two,.acard,.pster,.upbtn{min-height:44px}
@@ -295,6 +295,7 @@ body,.sc,#top,#date,.panel{font-variant-numeric:tabular-nums}
 input{user-select:text;-webkit-user-select:text}
 .layer{display:none}.layer.full{z-index:70}#top,.sq,.gbtn,#nav,#date,#hud{}#l1{z-index:50}#l2{z-index:80}
 </style>
+
 
 
 
@@ -4565,7 +4566,21 @@ const ADV={
   fx:function(){return['Mood now: '+Math.round(S.appr)+'%','Food, power, jobs and low taxes raise it.','Hard decisions and war can lower it.','Very low mood for a long time ends in revolt.']}},
  army:{role:'Defence Minister',name:'Tarek Halvane',tip:'The size of your army. It decides wars and keeps rivals careful.',go:'openWar18()',btn:'War room',
   fx:function(){return['Army: '+fmt(Math.round(CD[MY].army||0)),'Upkeep: -'+fmt(Math.round(upkeep18()))+' coins per day','Train more in the War room. A bigger army costs more every day.']}}};
+function might31(){
+  try{
+    const P='font-family:Georgia,serif;font-size:15px;line-height:1.6';
+    const h='<div style="display:flex;align-items:stretch;height:clamp(170px,50vh,300px)">'
+     +'<div style="flex:0 0 37%;max-width:37%;overflow:hidden;background:#2c4a3c"><img src="assets/units/tank.webp" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 62%"></div>'
+     +'<div style="flex:1;min-width:0;display:flex;align-items:center;padding:14px 18px">'
+     +'<div class="m3p m3pc">Military might shows how strong your state is in military terms. The bigger your army, the higher this indicator goes. Build a bigger army to become undefeatable on the battlefield.</div>'
+     +'</div></div>'
+     +'<div class="mfoot" style="justify-content:space-between;padding:4px 14px 10px">'
+     +'<div style="cursor:pointer;'+P+';font-size:14px;padding:0 12px;align-self:center" onclick="closeModal()">Close</div>'
+     +'<div class="btn green" onclick="closeModal();openWar18()">Strengthen Troops</div></div>';
+    fmodal(mdl(h,'min(626px,calc(100% - 14px))'));const _d=document.querySelector('#f2 .dlg');if(_d)_d.classList.add('m3info');return 1}catch(e){console.log('might31',e);return 0}}
+window.might31=might31;
 function advisor31(k){
+  if(k==='army')return might31();
   const a=ADV[k];if(!a)return 0;
   try{
     const f=(window.LEAD26&&LEAD26.face)?LEAD26.face({h:hash('adv31'+k)},64):'';
@@ -4628,20 +4643,18 @@ tickDay=function(){
   return r};
 function popRules(){
   try{
-    const m=mult(),d=S.popDelta||0,F=factors();
-    let h='<div class="bn"><span>Population</span></div><div class="mpad" style="padding:6px 12px;max-height:262px;overflow:auto">'
-     +'<div style="display:flex;gap:8px"><div style="flex:1;background:rgba(255,255,255,.55);border:1px solid #b8912f;border-radius:8px;padding:4px 8px"><div style="font-size:11px">People now</div><div style="font-size:17px;font-weight:800">'+Math.round(S.pop).toLocaleString('en-US')+'</div></div>'
-     +'<div style="flex:1;background:rgba(255,255,255,.55);border:1px solid #b8912f;border-radius:8px;padding:4px 8px"><div style="font-size:11px">Change per day</div><div style="font-size:17px;font-weight:800;color:'+(d>=0?'#2e7d32':'#b3261e')+'">'+(d>=0?'+':'-')+Math.abs(Math.round(d)).toLocaleString('en-US')+'</div></div>'
-     +'<div style="flex:1;background:rgba(255,255,255,.55);border:1px solid #b8912f;border-radius:8px;padding:4px 8px"><div style="font-size:11px">Birth rate</div><div style="font-size:17px;font-weight:800">'+Math.round(m*100)+'%</div></div></div>'
-     +'<div style="font-size:12px;font-weight:700;margin:6px 0 2px">What moves the birth rate (live)</div>';
-    F.forEach(function(f){h+='<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;margin:2px 0"><span><b style="color:'+(f.good?'#2e7d32':'#b3261e')+'">'+(f.good?'&#10003;':'&#33;')+'</b> '+f.t+' <span style="opacity:.75">&middot; '+f.tip+'</span></span><b style="flex:none;color:'+(f.v>=0?'#2e7d32':'#b3261e')+'">'+(f.v>=0?'+':'')+Math.round(f.v*100)+'%</b></div>'});
-    h+='<div style="font-size:12px;font-weight:700;margin:7px 0 2px;color:#8a1a1a">How you lose (the game ends in a revolt)</div>'
-     +'<div class="pt" style="font-size:12px">1. Mood under 10% for 30 days in a row. Now: '+(S.un32||0)+' of 30 days.</div>'
-     +'<div class="pt" style="font-size:12px">2. Population falling for 90 days in a row while under half of the start ('+Math.round((S.pop0||S.pop)/2).toLocaleString('en-US')+'). Now: '+(S.dc32||0)+' of 90 days.</div>'
-     +'<div class="pt" style="font-size:12px">3. Population under a tenth of the start ('+Math.round((S.pop0||S.pop)/10).toLocaleString('en-US')+').</div>'
-     +'<div class="pt" style="font-size:12px;opacity:.8">You get warnings in the inbox before any revolt.</div></div>'
-     +'<div class="mfoot"><div class="btn gold" onclick="closeModal();openNation()">Taxes and funding</div><div class="btn gold" onclick="closeModal();openRes(0)">Food and resources</div><div class="btn green" onclick="closeModal()">Close</div></div>';
-    fmodal(mdl(h,'min(560px,calc(100% - 16px))'))}catch(e){console.log('popRules32',e)}}
+    const m=mult(),d=S.popDelta||0;
+    const pill='<div style="display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 16px 10px;padding:7px 12px;background:linear-gradient(#f8efd6,#ecdfbe);border:1px solid #c9b489;border-radius:7px">'
+     +ic('head',18)+'<b style="font-size:17px">'+Math.round(S.pop).toLocaleString('en-US')+'</b>'
+     +'<b style="font-size:13px;color:'+(d>=0?'#2e7d32':'#b3261e')+'">'+(d>=0?'+':'-')+Math.abs(Math.round(d)).toLocaleString('en-US')+'</b></div>';
+    const P='font-family:Georgia,serif;font-size:15px;line-height:1.65;margin:0 0 12px';
+    let b='<div class="mpad" style="padding:0 24px 18px;min-height:0">'
+     +'<div class="m3p">Loss: if mood stays under 10% for 30 days in a row, or the population keeps falling for 90 days while under half of its starting size, a revolt will occur and the game will end. A population under a tenth of its starting size ends the game at once.</div>'
+     +'<div class="m3p">How to increase birth rate:<br>1. Implement low taxes.<br>2. Ensure a food surplus (production must exceed consumption).<br>3. Support higher funding for these ministries: healthcare, law enforcement, and environmental safety.</div>'
+     +'<div class="m3p">Note: Annexing other territories is the fastest way to significantly increase population.</div>'
+     +'<div class="m3p" style="opacity:.8">Now: '+(S.un32||0)+' of 30 days with mood under 10%, '+(S.dc32||0)+' of 90 days of falling population.</div>'
+     +'</div>';
+    fmodal(mdl(pill+b,'min(700px,calc(100% - 14px))'));const _d=document.querySelector('#f2 .dlg');if(_d)_d.classList.add('m3info')}catch(e){console.log('popRules32',e)}}
 window.popRules=popRules;
 window.POP32={mult:mult,factors:factors};
 if(location.hash==='#pop32'){setTimeout(function(){
@@ -4649,7 +4662,7 @@ if(location.hash==='#pop32'){setTimeout(function(){
  window.addEventListener('error',function(e){out.err.push(String(e.message))});
  try{
   S.name='T';S.pick=false;beginGame('EGY');closeModal();S.hoff=1;S.coins=5e6;
-  popRules();out.screen=(document.body.innerText.indexOf('How you lose')>=0&&document.body.innerText.indexOf('People now')>=0)?1:0;out.rows=POP32.factors().length;closeModal();
+  popRules();out.screen=(document.body.innerText.indexOf('How to increase birth rate')>=0&&document.body.innerText.indexOf('Annexing other territories')>=0)?1:0;out.rows=POP32.factors().length;closeModal();
   S.taxr=8;var a=POP32.mult();S.taxr=45;var b=POP32.mult();S.taxr=20;out.taxEffect=a>b?1:0;
   var s0=S.pop;S.appr=5;for(var i=0;i<29;i++){S.appr=5;tickDay()}out.safe=S.over?0:1;out.warn=(S.inbox10||[]).some(function(m){return/furious/.test(m.title)})?1:0;
   S.appr=5;tickDay();S.appr=5;tickDay();out.loseUnrest=S.over==='revolt'?1:0;
@@ -6313,7 +6326,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261203080500';
+window.BUILD50='20261203081222';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -11699,6 +11712,15 @@ var st=document.createElement('style');st.id='m9tree5';st.textContent=[
 '@media (max-height:420px){.branch2 .bnode{min-height:62px;width:240px}.branch2 .bart22{width:38px;height:38px}.branch2 .bnm{font-size:11px}.branch2 .bcols{gap:24px}.branch2 .bcol{gap:12px}}'
 ].join('');document.head.appendChild(st)}catch(e){console.log('m9tree5',e)}})();</script>
 
+
+<style id="m3info">
+html body .dlg.m3info{width:min(626px,calc(100% - 14px))!important}
+html body .dlg.m3info .mpad{overflow:visible!important}
+html body .dlg.m3info .m3p{font-family:Georgia,serif;font-size:15px;line-height:1.65;margin:0 0 12px}
+html body .dlg.m3info .m3pc{text-align:center;font-size:15px;line-height:1.6}
+@media (max-height:440px){html body .dlg.m3info .m3p,html body .dlg.m3info .m3pc{font-size:12.5px;line-height:1.45;margin:0 0 7px}}
+@media (max-width:440px){html body .dlg.m3info .m3p,html body .dlg.m3info .m3pc{font-size:13px;line-height:1.5;margin:0 0 8px}}
+</style>
 
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/strings_en.js"></script><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
 </body></html>

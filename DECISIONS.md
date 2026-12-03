@@ -307,3 +307,10 @@ All dialogs now size to min(62vw, 830px) (full width under 700px). Banner title 
 - Land: brightness lifted back to cream (Sahara 230,213,164; ref07 land is ~232,210,157), the fine speckle texture dialled down (.95/.4 -> .42/.24) and the relief bump broadened (baseFrequency .34 + blur 1.6) with a stronger light (surfaceScale 3.4, alpha .42) so terrain reads as folds, not grain.
 - Country labels: white at full opacity, heavier dark outline (.16 of font size, .78 opacity), weight 600 - matching MA3's white outlined place names.
 - Gates: explain_gate 844x390 / 640x360 / 360x640 all BAD [].
+
+## #82 pk27 — MA3 info dialogs (military might, population rules)
+- Both dialogs now use MA3's shape: cream panel 626px wide (48.9% of 1280), no teal title bar, green round X at the top-right corner, Georgia serif body at 15px/1.65.
+- Military might (ref24): left image column 37% of the panel at clamp(170px,50vh,300px) tall, text centered in the remaining 63%, footer with a plain text Close on the left and the green Strengthen Troops button on the right, which closes and opens the war room. Tapping the army stat now opens this instead of the advisor card. Art is ours (assets/units/tank.webp), wording is ours in MA3's style, no MA3 copy.
+- Population rules (ref25): the three stat cards and the live factor list are gone; the dialog is now a rounded pill with people now + change per day, then prose in MA3's order - Loss, How to increase birth rate (1 low taxes, 2 food surplus, 3 funding for healthcare, law enforcement, environmental safety), Note on annexing. Our real loss numbers are kept inside the Loss paragraph (mood under 10% for 30 days, population falling 90 days while under half the start, population under a tenth ends at once) and one grey "Now: x of 30 / y of 90" line keeps the live counters visible.
+- Small screens: at max-height 440px the body drops to 12.5px/1.45, at max-width 440px to 13px/1.5, so the whole text fits with no inner scroll at 844x390, 640x360 and 360x640.
+- Gates: explain_gate 844x390 / 640x360 / 360x640 all BAD [], browser_gate menu22 PASS, touch_probe 37 controls, none under 44px.
