@@ -1255,7 +1255,7 @@ function buildMap(){
   const G={des:['#e2c488','#c8a062'],tem:['#9ab55e','#6f9440'],trop:['#6aa653','#3f8434'],tun:['#d9dfc8','#aab59a'],ste:['#cdbb7e','#a99a58']};
   for(const k in G)d+='<linearGradient id="g_'+k+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+G[k][0]+'"/><stop offset="1" stop-color="'+G[k][1]+'"/></linearGradient>';
   d+='<radialGradient id="sea" cx=".4" cy=".5" r=".9"><stop offset="0" stop-color="#2a76a8"/><stop offset="1" stop-color="#174a76"/></radialGradient><pattern id="wv" width="40" height="22" patternUnits="userSpaceOnUse"><path d="M0 11q10-8 20 0t20 0" fill="none" stroke="#ffffff22" stroke-width="1.5"/></pattern><pattern id="tx" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1" fill="#00000014"/><circle cx="10" cy="10" r="1.2" fill="#ffffff22"/></pattern></defs>';
-  d+='<rect x="-3000" y="-3000" width="13200" height="12000" fill="#3a6a84"/><pattern id="foldpat" width="500" height="500" patternUnits="userSpaceOnUse"><image href="assets/map/fold_tile.png" x="0" y="0" width="500" height="500" preserveAspectRatio="none"/></pattern><filter id="bl16" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="15"/></filter><filter id="bl8" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="7"/></filter><pattern id="wv2" width="46" height="26" patternUnits="userSpaceOnUse"><path d="M0 13q11-7 23 0t23 0" fill="none" stroke="#bfeaf6" stroke-opacity=".16" stroke-width="1.4"/></pattern><pattern id="foldpat2" width="500" height="500" patternUnits="userSpaceOnUse"><image href="assets/map/fold_mul.png" x="0" y="0" width="500" height="500" preserveAspectRatio="none"/></pattern><clipPath id="landclip">'+MAP.map(function(m){return '<path d="'+m.d+'"/>'}).join('')+'</clipPath>'+'<mask id="landmask" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="13200" height="12000"><rect x="-3000" y="-3000" width="13200" height="12000" fill="#000"/>'+MAP.map(function(m){return '<path d="'+m.d+'" fill="#fff"/>'}).join('')+'</mask><mask id="seamask" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="13200" height="12000"><rect x="-3000" y="-3000" width="13200" height="12000" fill="#fff"/>'+MAP.map(function(m){return '<path d="'+m.d+'" fill="#000"/>'}).join('')+'</mask><g id="world"><g mask="url(#landmask)"><image href="data:image/jpeg;base64,'+window.RELIEF+'" x="0" y="-501.94" width="7200" height="4633.37" preserveAspectRatio="none"/></g><g mask="url(#seamask)" id="sealay"><g filter="url(#bl16)" opacity=".26">'+MAP.map(function(m){return '<path d="'+m.d+'" fill="none" stroke="#7fc9da" stroke-width="36"/>'}).join('')+'</g><g filter="url(#bl8)" opacity=".34">'+MAP.map(function(m){return '<path d="'+m.d+'" fill="none" stroke="#4fb6cc" stroke-width="13"/>'}).join('')+'</g></g><g clip-path="url(#landclip)" id="landlay"><rect x="0" y="-501.94" width="7200" height="4633.37" fill="#e0c69c"/><image href="assets/map/landshade.jpg" x="0" y="-501.94" width="7200" height="4633.37" preserveAspectRatio="none" style="mix-blend-mode:multiply"/><rect x="0" y="-501.94" width="7200" height="4633.37" fill="url(#foldpat2)" style="mix-blend-mode:multiply"/><image href="assets/map/landsnow.png" x="0" y="-501.94" width="7200" height="4633.37" preserveAspectRatio="none" opacity=".92"/></g>';
+  d+='<rect x="-3000" y="-3000" width="13200" height="12000" fill="#3a6a84"/><pattern id="foldpat" width="500" height="500" patternUnits="userSpaceOnUse"><image href="assets/map/fold_tile.png" x="0" y="0" width="500" height="500" preserveAspectRatio="none"/></pattern><pattern id="foldpat2" width="500" height="500" patternUnits="userSpaceOnUse"><image href="assets/map/fold_mul.png" x="0" y="0" width="500" height="500" preserveAspectRatio="none"/></pattern><clipPath id="landclip">'+MAP.map(function(m){return '<path d="'+m.d+'"/>'}).join('')+'</clipPath>'+'<mask id="landmask" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="13200" height="12000"><rect x="-3000" y="-3000" width="13200" height="12000" fill="#000"/>'+MAP.map(function(m){return '<path d="'+m.d+'" fill="#fff"/>'}).join('')+'</mask><mask id="seamask" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="13200" height="12000"><rect x="-3000" y="-3000" width="13200" height="12000" fill="#fff"/>'+MAP.map(function(m){return '<path d="'+m.d+'" fill="#000"/>'}).join('')+'</mask><g id="world"><rect x="-3000" y="-3000" width="13200" height="12000" fill="#3a6a84"/><image href="assets/map/shelf.png" x="0" y="-501.94" width="7200" height="4633.37" preserveAspectRatio="none"/><g clip-path="url(#landclip)" id="landlay"><rect x="0" y="-501.94" width="7200" height="4633.37" fill="#e0c69c"/><image href="assets/map/landshade.jpg" x="0" y="-501.94" width="7200" height="4633.37" preserveAspectRatio="none" style="mix-blend-mode:multiply"/><rect x="0" y="-501.94" width="7200" height="4633.37" fill="url(#foldpat2)" style="mix-blend-mode:multiply"/><image href="assets/map/landsnow.png" x="0" y="-501.94" width="7200" height="4633.37" preserveAspectRatio="none" opacity=".92"/></g>';
   MAP.forEach(m=>{d+='<path class="cp" data-i="'+m.id+'" d="'+m.d+'" fill="#000" fill-opacity=".001" stroke="#ffffff" stroke-opacity=".8" stroke-width="1" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'});
   d+='</g><g id="ov"></g>';svg.innerHTML=d;
   V.k=Math.max(.22,MW/1546*.45);const [mx,my]=mproj(-42,34);V.x=MW/2-mx*V.k;V.y=MH/2-my*V.k;clampV();drawMap()}
@@ -11125,7 +11125,7 @@ var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribut
 s.innerHTML='<filter id="m9f" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix in="SourceGraphic" type="saturate" values="2.5" result="sat"/><feComponentTransfer in="sat" result="con"><feFuncR type="linear" slope="1.34" intercept=".02"/><feFuncG type="linear" slope="1.12" intercept=".0"/><feFuncB type="linear" slope="1.0" intercept="-.12"/></feComponentTransfer><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -9 0 9 0 -0.32" result="mask"/><feFlood flood-color="#245f9f" flood-opacity=".97"/><feComposite in2="mask" operator="in" result="sea"/><feColorMatrix in="mask" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1 1" result="land"/><feTurbulence type="fractalNoise" baseFrequency=".42" numOctaves="3" seed="4" result="nz"/><feColorMatrix in="nz" type="matrix" values="0 0 0 0 .06  0 0 0 0 .10  0 0 0 0 .03  .42 0 0 0 -.24" result="nz2"/><feComposite in="nz2" in2="land" operator="in" result="tex"/><feTurbulence type="fractalNoise" baseFrequency=".006 .035" numOctaves="2" seed="11" result="wv"/><feColorMatrix in="wv" type="matrix" values="0 0 0 0 .62  0 0 0 0 .82  0 0 0 0 .95  0 .5 0 0 -.16" result="wv2"/><feComposite in="wv2" in2="mask" operator="in" result="wvc"/><feGaussianBlur in="land" stdDeviation="13" result="lb"/><feFlood flood-color="#63d8e6" flood-opacity=".82"/><feComposite in2="lb" operator="in" result="sh0"/><feComposite in="sh0" in2="mask" operator="in" result="sh"/><feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="3" seed="7" result="bump0"/><feGaussianBlur in="bump0" stdDeviation="2.8" result="bump"/><feDiffuseLighting in="bump" lighting-color="#ffffff" surfaceScale="7" result="rel"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting><feComponentTransfer in="rel" result="relx"><feFuncR type="linear" slope="1.35" intercept="-.34"/><feFuncG type="linear" slope="1.35" intercept="-.34"/><feFuncB type="linear" slope="1.35" intercept="-.34"/></feComponentTransfer><feComposite in="relx" in2="land" operator="in" result="relc"/><feComponentTransfer in="relc" result="rel2"><feFuncA type="linear" slope=".5" intercept="0"/></feComponentTransfer><feMerge><feMergeNode in="con"/><feMergeNode in="tex"/><feMergeNode in="rel2"/><feMergeNode in="sea"/><feMergeNode in="wvc"/><feMergeNode in="sh"/></feMerge></filter>';
 document.body.appendChild(s);
 var st=document.createElement('style');st.id='m9acss';
-st.textContent='#world>image,#rtiles{filter:url(#m9f)}#vig22{opacity:.1}#world path.cp{stroke:rgba(255,255,255,.85)!important;stroke-width:.9px!important}html body #app #toast{margin-top:min(150px,calc(100vh - 250px))!important}';
+st.textContent='#vig22{opacity:.1}#world path.cp{stroke:rgba(255,255,255,.85)!important;stroke-width:.9px!important}html body #app #toast{margin-top:min(150px,calc(100vh - 250px))!important}';
 document.head.appendChild(st);
 })();
 </script>
@@ -11259,49 +11259,7 @@ window.openCountry34=function(){var r=_oc34.apply(this,arguments);try{var bn=doc
 
 
 <script>
-/* M9a4: bake the m9f map filter into the map images once (the live filter re-rasterized every pan/zoom frame) */
-(function(){
-var pending={};
-function src(el){return el.getAttribute('href')||el.getAttribute('xlink:href')||el.src||''}
-function bake(el){
- try{
-  if(el.dataset.b9)return;var u=src(el);if(!u||pending[u])return;pending[u]=1;
-  var im=new Image();
-  im.onload=function(){try{
-   var w=im.naturalWidth,h=im.naturalHeight;
-   if(!w||!h){el.dataset.b9='1';return}
-   var cv=document.createElement('canvas');cv.width=w;cv.height=h;
-   var cx=cv.getContext('2d');
-   try{cx.filter='url(#m9f)'}catch(e){}
-   cx.drawImage(im,0,0);
-   /* verify the filter really applied (Chrome silently drops it on some tiles); if not, keep the live CSS filter instead of baking a raw image */
-   try{
-    var sx=Math.round(w*.13),sy=Math.round(h*.37);
-    var withF=cx.getImageData(sx,sy,1,1).data;
-    var cv2=document.createElement('canvas');cv2.width=1;cv2.height=1;var cx2=cv2.getContext('2d');
-    cx2.drawImage(im,sx,sy,1,1,0,0,1,1);
-    var raw0=cx2.getImageData(0,0,1,1).data;
-    if(withF[0]===raw0[0]&&withF[1]===raw0[1]&&withF[2]===raw0[2]){el.dataset.b9f='1';delete pending[u];return}
-   }catch(e){}
-   cv.toBlob(function(bl){try{
-    if(!bl){el.dataset.b9='1';return}
-    var ou=URL.createObjectURL(bl);
-    var tn=el.tagName.toLowerCase();
-    if(tn==='image'){el.setAttribute('href',ou);el.removeAttribute('xlink:href')}
-    else el.src=ou;
-    el.setAttribute('class',(el.getAttribute('class')||'')+' b9');el.dataset.b9='1';
-   }catch(e){}},'image/png');
-  }catch(e){}};
-  im.onerror=function(){el.dataset.b9='1'};
-  im.src=u;
- }catch(e){}
-}
-function sweep(){try{var L=document.querySelectorAll('#world>image:not(.b9):not([data-b9f]),#rtiles image:not(.b9):not([data-b9f])');for(var i=0;i<L.length;i++)bake(L[i])}catch(e){}}
-var st=document.createElement('style');st.id='m9a4css';st.textContent='#world>image:not(.b9),#rtiles image:not(.b9){filter:url(#m9f)}';document.head.appendChild(st);
-var old=document.getElementById('m9acss');
-if(old)old.textContent=old.textContent.replace('#world>image,#rtiles{filter:url(#m9f)}','');
-setInterval(sweep,400);setTimeout(sweep,300);
-})();
+/* M9a4 bake disabled: map layers now carry their own shading */
 </script>
 
 
