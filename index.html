@@ -626,6 +626,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -4571,13 +4572,13 @@ const ADV={
 function might31(){
   try{
     const F='font-family:Roboto,Arial,system-ui,sans-serif;font-size:14px;line-height:1.5';
-    const h='<div style="position:relative;display:flex;align-items:center;min-height:176px;padding:18px 20px 8px 96px">'
-     +'<img src="assets/units/soldier30.webp" alt="" style="position:absolute;left:-30px;bottom:-8px;width:110px;height:150px;object-fit:contain;filter:drop-shadow(0 4px 6px #0007)">'
-     +'<div style="'+F+';text-align:center">Military might shows how strong your state is in military terms. The bigger your army, the higher this indicator goes. Build a bigger army to become undefeatable on the battlefield.</div>'
+    const h='<div class="m3head">'
+     +'<img class="m3sol" src="assets/units/soldier30.webp" alt="">'
+     +'<div style="'+F+';text-align:center;font-size:15px;line-height:1.6">Military might shows how strong your state is in military terms. The bigger your army, the higher this indicator goes. Build a bigger army to become undefeatable on the battlefield.</div>'
      +'</div>'
-     +'<div class="mfoot" style="justify-content:center;gap:18px;padding:2px 14px 14px">'
-     +'<div style="cursor:pointer;'+F+';padding:0 8px;align-self:center;text-decoration:underline" onclick="closeModal()">Close</div>'
-     +'<div class="btn teal" style="min-width:200px;height:44px;font-size:15px" onclick="closeModal();openWar18()">Strengthen Troops</div></div>';
+     +'<div class="mfoot">'
+     +'<div class="m3close" onclick="closeModal()">Close</div>'
+     +'<div class="btn teal" onclick="closeModal();openWar18()">Strengthen Troops</div></div>';
     fmodal(mdl(h,'min(540px,calc(100% - 14px))'));const _d=document.querySelector('#f2 .dlg');if(_d)_d.classList.add('m3info','m3mil');return 1}catch(e){console.log('might31',e);return 0}}
 window.might31=might31;
 function advisor31(k){
@@ -4645,18 +4646,18 @@ tickDay=function(){
 function popRules(){
   try{
     const m=mult(),d=S.popDelta||0;
-    const pill='<div style="display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 18px 12px;padding:8px 12px;background:linear-gradient(#f8efd6,#ecdfbe);border:1px solid #c9b489;border-radius:8px">'
-     +'<span style="width:32px;height:32px;border-radius:50%;background:#d9d3c4;border:1px solid #b9b1a0;display:flex;align-items:center;justify-content:center;flex:none">'+ic('head',18)+'</span>'
-     +'<b style="font:700 22px/1 Roboto,Arial,system-ui,sans-serif">'+Math.round(S.pop).toLocaleString('en-US')+'</b>'
-     +'<b style="font:700 14px/1 Roboto,Arial,system-ui,sans-serif;color:'+(d>=0?'#2e7d32':'#b3261e')+'">'+(d>=0?'+':'-')+Math.abs(Math.round(d)).toLocaleString('en-US')+'</b></div>';
+    const picon='<svg class="m3person" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10.5" r="6" fill="#2f5d55"/><path d="M4 30c1.4-8 6.4-11.5 12-11.5S26.6 22 28 30z" fill="#2f5d55"/></svg>';
+    const pill='<div class="m3pill">'+picon
+     +'<b style="font:700 24px/1 Roboto,Arial,system-ui,sans-serif">'+Math.round(S.pop).toLocaleString('en-US')+'</b>'
+     +'<b style="font:700 15px/1 Roboto,Arial,system-ui,sans-serif;color:'+(d>=0?'#2e7d32':'#b3261e')+'">'+(d>=0?'+':'-')+Math.abs(Math.round(d)).toLocaleString('en-US')+'</b></div>';
     const P='font-family:Roboto,Arial,system-ui,sans-serif;font-size:14px;line-height:1.55;margin:0 0 14px';
-    let b='<div class="mpad" style="padding:2px 22px 22px;min-height:0">'
+    let b='<div class="mpad m3pad" style="padding:2px 24px 28px;min-height:0">'
      +'<div class="m3p">Loss: if mood stays under 10% for 30 days in a row, or the population keeps falling for 90 days while under half of its starting size, a revolt will occur and the game will end. A population under a tenth of its starting size ends the game at once.</div>'
      +'<div class="m3p">How to increase birth rate:<br>1. Implement low taxes.<br>2. Ensure a food surplus (production must exceed consumption).<br>3. Support higher funding for these ministries: healthcare, law enforcement, and environmental safety.</div>'
      +'<div class="m3p">Note: Annexing other territories is the fastest way to significantly increase population.</div>'
      
      +'</div>';
-    fmodal(mdl(pill+b,'min(700px,calc(100% - 14px))'));const _d=document.querySelector('#f2 .dlg');if(_d)_d.classList.add('m3info')}catch(e){console.log('popRules32',e)}}
+    fmodal(mdl(pill+b,'min(700px,calc(100% - 14px))'));const _d=document.querySelector('#f2 .dlg');if(_d)_d.classList.add('m3info','m3pop')}catch(e){console.log('popRules32',e)}}
 window.popRules=popRules;
 window.POP32={mult:mult,factors:factors};
 if(location.hash==='#pop32'){setTimeout(function(){
@@ -6328,7 +6329,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261203084030';
+window.BUILD50='20261203092524';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -11720,14 +11721,26 @@ var st=document.createElement('style');st.id='m9tree5';st.textContent=[
 
 <style id="m3info">
 html body .dlg.m3info{width:min(626px,calc(100% - 14px))!important}
-html body .dlg.m3mil{align-self:flex-start!important;margin-top:95px!important;overflow:visible!important;width:min(540px,calc(100% - 14px))!important}
-@media (max-height:440px){html body .dlg.m3mil{margin-top:26px!important}}
+html body .dlg.m3mil{align-self:flex-start!important;margin-top:70px!important;overflow:visible!important;width:min(590px,calc(100% - 14px))!important}
+@media (max-height:440px){html body .dlg.m3mil{margin-top:26px!important;width:min(560px,calc(100% - 14px))!important}}
 html body .dlg.m3info .mpad{overflow:visible!important}
 html body .dlg.m3info .m3p{font-family:Roboto,Arial,system-ui,sans-serif;font-size:14px;line-height:1.55;margin:0 0 14px}
 html body .dlg.m3info .m3pc{text-align:center;font-family:Roboto,Arial,system-ui,sans-serif;font-size:14px;line-height:1.5}
-@media (max-height:440px){html body .dlg.m3info .m3p,html body .dlg.m3info .m3pc{font-size:12.5px;line-height:1.45;margin:0 0 7px}}
-@media (max-width:440px){html body .dlg.m3info .m3p,html body .dlg.m3info .m3pc{font-size:13px;line-height:1.5;margin:0 0 8px}}
+html body .dlg.m3mil .m3head{position:relative;display:flex;align-items:center;min-height:228px;padding:20px 26px 8px 118px}
+html body .dlg.m3mil .m3sol{position:absolute;left:-46px;bottom:-12px;width:150px;height:196px;object-fit:cover;object-position:50% 35%;-webkit-mask-image:radial-gradient(120% 96% at 52% 42%,#000 58%,rgba(0,0,0,.55) 76%,rgba(0,0,0,0) 96%);mask-image:radial-gradient(120% 96% at 52% 42%,#000 58%,rgba(0,0,0,.55) 76%,rgba(0,0,0,0) 96%);filter:drop-shadow(0 4px 10px #0006)}
+html body .dlg.m3mil .mfoot{flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:10px!important;padding:2px 18px 18px!important}
+html body .dlg.m3mil .btn.teal{background:linear-gradient(180deg,#63dccf,#259f97)!important;border:0!important;box-shadow:inset 0 1px 0 #a6ece2,0 2px 6px #0005!important;color:#06312d!important;font-family:Roboto,Arial,system-ui,sans-serif!important;font-size:15px!important;font-weight:600!important;border-radius:9px!important;height:44px!important;min-width:230px!important;line-height:44px!important;text-align:center!important;text-shadow:none!important}
+html body .dlg.m3mil .m3close{cursor:pointer;font-family:Roboto,Arial,system-ui,sans-serif!important;font-size:15px!important;font-weight:400!important;color:#3d3324!important;text-decoration:none!important;padding:2px 12px!important;text-align:center!important}
+html body .dlg.m3pop{width:min(700px,calc(100% - 14px))!important}
+html body .dlg.m3pop .m3p{font-family:Roboto,Arial,system-ui,sans-serif;font-size:15.5px;line-height:1.45;margin:0 0 8px}
+html body .dlg.m3pop .m3pad{padding:2px 24px 18px!important}
+html body .dlg.m3pop .m3p:last-child{margin-bottom:10px}
+html body .dlg.m3pop .m3pill{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 20px 8px;padding:6px 12px;background:linear-gradient(#f8efd6,#ecdfbe);border:1px solid #c9b489;border-radius:8px}
+html body .dlg.m3pop .m3person{width:26px;height:26px;flex:none;display:block}
+@media (max-height:440px){html body .dlg.m3mil .m3head{min-height:200px;padding:12px 16px 6px 96px}html body .dlg.m3mil .m3sol{width:96px;height:128px;left:-20px;bottom:-6px}html body .dlg.m3info .m3p,html body .dlg.m3info .m3pc{font-size:12.5px;line-height:1.45;margin:0 0 7px}html body .dlg.m3pop .m3p{font-size:12.5px;line-height:1.45;margin:0 0 6px}}
+@media (max-width:440px){html body .dlg.m3mil .m3head{min-height:190px;padding:12px 14px 6px 88px}html body .dlg.m3mil .m3sol{width:88px;height:118px;left:0;bottom:-4px}html body .dlg.m3info .m3p,html body .dlg.m3info .m3pc{font-size:13px;line-height:1.5;margin:0 0 8px}html body .dlg.m3pop .m3p{font-size:13px;line-height:1.5;margin:0 0 7px}}
 </style>
+
 
 
 
