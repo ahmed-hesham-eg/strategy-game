@@ -222,3 +222,7 @@ All dialogs now size to min(62vw, 830px) (full width under 700px). Banner title 
 - Research hub (ref geometry): panel 912px wide, h=480, y~46 (ref y~35, -11px off), cards 205x320 at 1280 (ref ~205x340, -20px). rimg aspect-ratio 3/4 (tall art); released .rcard{height:100%} + grid stretch which clipped card content to 236px. Scroll 0 at all 4 sizes.
 - Cascade lesson: later inline style blocks beat earlier ones at equal specificity (!important or not). Final-fit overrides must live in end-of-body blocks (m9army3, m9res1), after m9fix17c and kit60.css.
 - Phantom-scroll sources found this pass: kit60.css `.dlg .sbody{padding-bottom:42px!important}` and the ui70 pad injector; override per-dialog with padding-bottom:4px!important.
+
+## 63 - Build list + trade ref geometry (2026-12-03)
+- Build list (.dlg.bdlg.in60): at viewport >=500px height, panel height 440px and y~49 (ref y~40 h~440; 9px off). Trade (.dlg.bdlg without .in60): width 794px (ref 794, was 896); y stays 107 (ref ~115, 8px off, accepted). Scroll 0 at 1280 and 844 for both. Small heights untouched (media min-height:500px gates the build-panel change).
+- Note: margin-top on the centered .ov dialog moves it less than 1:1 (container absorbs some); measured, not computed.
