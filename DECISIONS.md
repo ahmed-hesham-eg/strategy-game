@@ -271,3 +271,6 @@ All dialogs now size to min(62vw, 830px) (full width under 700px). Banner title 
 - Attractions row no longer slides under the Close bar at 640x360: compacted rename row (22px), stat chips (13-14px, icons 13px svg), rows 18-24px, footer 29px; sbody zero inner scroll (185=185); Attractions bottom 288 clears footer top 292.
 - Stat row stays ONE line like ref03: an unlocatable flex-wrap:wrap kept wrapping the 4th chip (Friendly) at <=430px heights; fixed with inline flex-wrap:nowrap!important set by an openCountry34 wrapper (m9own36) + flex:0 1 auto chips at 10px so all four fit naturally (no clipped text: verified chip rects at 640 and 844).
 - Attractions value keeps our semantics (trophy + Level X/10) in the green pill (.ow34gold), pill compacted (11px/16px line-height).
+
+## 72. pk22d: desktop panel geometry vs refs (item 4)
+- New m9geom block (@media min-width:1100px and min-height:500px, html body .ov selectors to beat existing !important rules; must live in a <script> tag, not bare text): foreign sheet y71 h440 (ref y~75 h~440), research x259 w795 (ref x~265 w~795), army y39 (ref y~35). All via margin/height tweaks on the flex-centered .ov container. Sheet sbody zero scroll (306=306); army bottom 559 within viewport.
