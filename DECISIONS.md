@@ -391,3 +391,6 @@ pk48's global cast failed its goal: the desert got brighter and creamier, not mo
 - Prairies lift kept and raised to [1.094,1.122,1.164] so the patch lands at plains-south parity in the verifier's space (their pk48 residual gap was (14,9,9) RGB); master-space patch/plains ratio 0.94/0.94/0.92, kept a hair under to avoid a bright halo.
 - Dark-terrain protection unchanged (luma gate, shadows untouched). 8-region start-zoom luma vs pk47: EGY +4.0, BRA +4.6, ISL +7.2, USA +6.7, ZAF +7.2, NOR +7.1, GRL +7.6, CAN +7.9; saturation up 0.003-0.015.
 - Calibration note: the verifier's start view is centerOn(iso,.55); measuring that view reproduces their box numbers within ~3 RGB.
+
+## pk51 - loading state on the title screen
+Playtester: on a cold load the title did nothing for 20-30 s with no indicator. Cause: early60.css hides the legacy Start button (#start .stc) so the pk46/pk49 wait state on it is never visible, and the premium menu (#menu60) is only built by prem60.js at the very end of the body. Fix: a spinner and "Loading..." drawn by #start::before/::after (early60.css, first paint) that disappear as soon as #menu60 exists (:has). No script, no markup change.
