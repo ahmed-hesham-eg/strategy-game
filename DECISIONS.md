@@ -334,3 +334,10 @@ All dialogs now size to min(62vw, 830px) (full width under 700px). Banner title 
 - Labels: country names upper-cased, stroke opacity .78 -> .85, outline .16 -> .2 of the font size, minimum label size 9px -> 11px so names stay readable at 640 and 360. Font stays sans (system-ui) with the existing 0.3em tracking.
 - Tried and rejected: feBlend multiply for the relief. Chrome's premultiplied blend blew land to 255 in the highlights, so the lighting stays additive with a contrast transfer instead.
 - Gates: explain_gate 844x390 / 640x360 / 360x640 all BAD [], browser_gate menu22 PASS. touch_probe reports 40 controls with the close button at 30x30 on the narrow screen (that size comes from the global .xb clamp and is not from this package).
+
+## #85 pk30 — info dialog polish (sans body, own soldier cut-out, raised panel, roomier population card)
+- Body text in both dialogs is sans now (Roboto / Helvetica Neue / Arial fallback) at 14px, 1.55 line height, instead of Georgia. At max-height 440px it drops to 12.5px and at max-width 440px to 13px so it stays readable at 640x360 and 360x640.
+- Military might: the tank photo is replaced by our own soldier cut-out (assets/units/soldier30.webp, cropped from our events/troops_train art, soft oval alpha) at 110x150, absolutely positioned at the panel's left edge so it overhangs it. The panel is raised to top 95px (26px on short screens) instead of vertically centred. Footer: underlined Close text centred next to a big teal Strengthen Troops button (200px, 44px tall) that opens the war room.
+- Population: the pill now has a grey circle with the person icon and the population in 22px sans with the daily change in green beside it. Paragraph spacing widened to 14px, inner padding to 22px, and the grey "Now: x of 30 / y of 90" line is gone as asked - the live counters remain in the advisors' population entry and the inbox warnings still fire, so no rule information is lost from the game, only from this card.
+- Bottom padding raised to 22px so the last line no longer touches the card edge at 640x360.
+- Gates: explain_gate 844x390 / 640x360 / 360x640 all BAD [], browser_gate menu22 PASS.
