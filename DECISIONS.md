@@ -255,3 +255,10 @@ All dialogs now size to min(62vw, 830px) (full width under 700px). Banner title 
 - HUD: play/pause/ff fixed to real 50x45 at 1280 — kit60.css .qb{flex:1 1 0!important} was zeroing flex-basis inside #br; now #br .qb{flex:0 0 auto!important}. At 360x640: #nav strip raised to bottom:118px (was 96/98) so it clears the 3x2 bl grid (was overlapping 3 pairs); #top side padding 56px so the gold value no longer clips under the flag (topin scrollWidth==clientWidth, 15px clear of the flag).
 - Research hub: panel height auto (hugs the cards like ref04; was fixed 480px leaving ~100px empty parchment). Caption/rstrip text clamp(12px,1.4vw,16px), the duration overlay (7 d.) clamp(14px,1.7vw,19px), branch name/cost slightly larger.
 - Gates: explain_gate 844x390 BAD [], menu22 PASS, touch_probe 37/0.
+
+## 69. pk22: army card art to ref02 + map sea/relief/labels restyle (unreleased until verifier PASS)
+- Army cards (m9army3): flex-column cards, art fills card via .uart flex:1 + inner aspect-ratio 12/7; count pill centered top, unit name parchment strip inside card bottom, costs strip at foot. Measured art 155x91 @1280 (ref ~110x90), 74x43 @844, 57x33 @640, 87x113 @360; zero inner scroll at all 4 sizes. Name moved inside card to buy art height.
+- Map (m9f filter): sea flood -> #1468a0 @.92 (saturated blue), coast band blur 9 #5fd3f2 @.85 (turquoise), added feTurbulence+feDiffuseLighting relief layer (surfaceScale 1.7, azimuth 235, elevation 55, alpha slope .38, masked to land). Base sea rect + #mapw bg -> #0d4a68. Vignette opacity .2->.1.
+- labels6: caps 24/22 -> 17/15, min 11->9, letter-spacing .3, stroke .12*fs, weight 400 (small thin sans, MA3 style). Big spaced serif names (TURKEY etc) untouched.
+- bake() self-heal: verifies one filtered pixel post-draw; if Chrome silently dropped url(#m9f), marks el data-b9f and keeps live CSS filter; sweep() excludes [data-b9f].
+- Known gap: baked sea tiles render darker at map edges/corners (~half expected brightness); live-filter path is correct blue. Under investigation; not blocking since direction is right.
