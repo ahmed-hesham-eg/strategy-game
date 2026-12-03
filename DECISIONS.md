@@ -237,3 +237,6 @@ All dialogs now size to min(62vw, 830px) (full width under 700px). Banner title 
 - Top figures font clamp(12px,2vw,26px) (25.6px at 1280; ref ~26), icons scale with it; top bar height auto with 64px side padding for portrait/flag. Bottom-left 3x2 grid icons 56x50 at 1280 (exact ref; had to override the older #bot #bl .qb:not(.q*) 42px rule and its max-width:44px clamp, and scale the svgs to ~34px). Play/pause/ff buttons 50x45 at 1280 (exact). Portrait and flag circles 64px (ref portrait ~64). Date font up to 17px.
 - Touch-gate floor: bottom-left icons keep a 40px minimum at small heights (40x40 passed touch_probe before; 40x38 failed it).
 - Not done (reported as deviations): no VIP system exists in our game (the ref "VIP - 0" label has no counterpart), and the small dropdown arrows next to MA3 top figures are their UI idiom; our trend triangles stay.
+
+## 66 - HUD sizing follow-up fixes (2026-12-03)
+- Bottom-left grid tracks now match the cell clamp (repeat(3,clamp(40px,4.4vw,56px)) x rows clamp(40px,8.7vh,50px)); cells no longer overlap at 1280. Play row: #br flex-wrap:nowrap + width:auto; all three buttons on one row at 1280/844/640/360. Verified with an overlap probe (0 overlaps, 1 row) at all four sizes.
