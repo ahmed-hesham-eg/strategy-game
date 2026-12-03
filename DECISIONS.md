@@ -367,3 +367,11 @@ All dialogs now size to min(62vw, 830px) (full width under 700px). Banner title 
 - Result on the Egypt-wide crop: mean [204,185,142], std 27.2, lf 19.7, hf 47.4 vs pk34 [205,181,145]/28.0/12.1/24.9 and ref07 [215,186,143]/22.7/17.5/50.3.
 - Snow: no row cutoff (that caused a hard rectangle across Greenland), alpha follows relief brightness 25-80%, blur 2.0.
 - Perf held: pan 73ms, zoom in 177ms, zoom out 206ms at 390x844 dpr2.
+
+## pk45 - Prairies patch tone-even (bake post-pass)
+The pale block over Canada (bake x 1250-1900, y 1850-2300) is a real low-detail bright region in the source relief, not a seam. Fix: after the bake chain, run a gated tone-even pass in bake space.
+- Land mask derived from the bake itself (blue-dominant = sea), never from landmask.png (that mask is in map space and does not line up with the bake, which sits at y -501.94).
+- Region gate: a feathered box over the patch, times a paleness term (L minus a 300 px blur, so large flat patches are detected, not just local blips), times land.
+- Tone target: the surrounding ring median (150 luma) flowed through a 300 px blur of the patch-inpainted luminance; 60% of the colour is pulled toward the ring's warm tone so the area does not go grey.
+- Detail: 1.25x local high-pass inside the mask plus a 0.9-weight grain lifted from the neighbouring terrain, so the patch stops reading softer than its surroundings.
+- Sea pixels verified byte-identical; only the gated region changes.
