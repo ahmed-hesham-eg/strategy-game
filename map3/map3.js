@@ -75,7 +75,7 @@ function draw(now){
   var dt=Math.min(.1,(now-last)/1000||0);last=now;var k=V.k,still=red();
   cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
   var sl=sunLon(now);
-  var ng=cx.createLinearGradient(0,0,W,0),any=0;for(var x=0;x<=W;x+=24){var lon=(x-V.x)/k/20-180;var a=night(lon,sl)*.34;if(a>.01)any=1;ng.addColorStop(Math.min(1,x/W),'rgba(4,10,38,'+a.toFixed(3)+')')}
+  var ng=cx.createLinearGradient(0,0,W,0),any=0;for(var x=0;x<=W;x+=24){var lon=(x-V.x)/k/20-180;var a=night(lon,sl)*.1;if(a>.01)any=1;ng.addColorStop(Math.min(1,x/W),'rgba(6,16,46,'+a.toFixed(3)+')')}
   if(any){cx.fillStyle=ng;cx.fillRect(0,0,W,H)}
   if(!still&&LVL<1){var bx=((now/40)%(W+400))-200;var gr=cx.createLinearGradient(bx,0,bx+260,H);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.5,'rgba(190,225,255,.05)');gr.addColorStop(1,'rgba(255,255,255,0)');cx.fillStyle=gr;cx.fillRect(0,0,W,H)}
   if(LVL<1)drawSea(now,dt,k,still);

@@ -262,3 +262,7 @@ All dialogs now size to min(62vw, 830px) (full width under 700px). Banner title 
 - labels6: caps 24/22 -> 17/15, min 11->9, letter-spacing .3, stroke .12*fs, weight 400 (small thin sans, MA3 style). Big spaced serif names (TURKEY etc) untouched.
 - bake() self-heal: verifies one filtered pixel post-draw; if Chrome silently dropped url(#m9f), marks el data-b9f and keeps live CSS filter; sweep() excludes [data-b9f].
 - Known gap: baked sea tiles render darker at map edges/corners (~half expected brightness); live-filter path is correct blue. Under investigation; not blocking since direction is right.
+
+## 70. Map darkening root cause: day-night tint canvas, not the filter
+- The near-black sea / muddy land came from map3.js #anim3 living-map canvas: a full-map day-night gradient rgba(4,10,38, up to .34) over the SVG. It sits pointer-events:none above #map, so element probes missed it; lime-rect test proved an above-SVG painter.
+- Reduced night tint to alpha cap .10 with rgba(6,16,46): keeps a subtle dusk cycle (our living-map feature) but the map now holds MA3 brightness all day. Post-fix samples @1280: mid-pac (30,105,150) saturated blue, land (209,177,128)/(223,185,109) warm tan, coast band (149,191,224) turquoise.
