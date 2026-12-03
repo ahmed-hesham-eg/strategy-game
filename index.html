@@ -608,6 +608,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -4751,12 +4752,24 @@ function pane(k){
 window.cf34=function(k,d){ensure();S.cf34[k]=Math.max(0,Math.min(5,S.cf34[k]+d));openCountry34('cul')};
 window.renameCountry34=function(){const e=document.getElementById('cn34');if(!e)return;const v=(e.value||'').replace(/[<>&"]/g,'').trim().slice(0,24);if(v.length<2){toast('Name is too short.');return}if(!S.cname&&window.AR4tu&&v===String(AR4tu(CD[MY].name)).replace(/[<>&"]/g,'').trim())return;CD[MY].name=v;S.cname=v;toast('Your country is now called '+v);updHUD();openCountry34(S.t34||'id')};
 function openCountry34(tab){
-  try{tab=tab||'id';S.t34=tab;ensure();const me=CD[MY];
-   const chip=function(t,v){return'<div style="flex:1;min-width:0;background:rgba(255,255,255,.6);border:1px solid #b8912f;border-radius:8px;padding:2px 6px"><div style="font-size:11px;opacity:.8">'+t+'</div><div style="font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+v+'</div></div>'};
-   let h='<div class="bn"><span>'+me.name+' · '+(me.cap||'')+'</span></div><div style="padding:4px 8px 0"><div style="display:flex;gap:4px;align-items:center;margin-bottom:4px"><div style="width:34px;height:23px;flex:none">'+flag(MY,34,23)+'</div><input id="cn34" value="'+((!S.cname&&window.AR4tu)?String(AR4tu(me.name)).replace(/["<>&]/g,''):me.name)+'" maxlength="24" style="flex:1;min-width:0;font:700 13px system-ui,sans-serif;padding:3px 6px;border:1px solid #b8912f;border-radius:6px;background:#fff8e6"><div class="btn green" style="padding:0 10px;font-size:12px" onclick="renameCountry34()">Rename</div></div>'
-    +'<div style="display:flex;gap:4px">'+chip('People',fmt(Math.round(S.pop)))+chip('Army',fmt(Math.round(me.army||0)))+chip('Area',fmt(area34(MY))+' km&sup2;')+chip('Religion',me.rel)+chip('Ideology',me.ide)+chip('Capital',me.cap||'-')+'</div></div>'
-    +'<div style="display:flex;gap:6px;padding:6px 8px"><div style="flex:none;width:128px;display:flex;flex-direction:column;gap:2px">'+TABS.map(function(t){return'<div class="btn '+(t[0]===tab?'green':'teal')+'" style="font-size:12px;height:24px;line-height:22px;padding:0 6px;min-height:0" onclick="openCountry34(\''+t[0]+'\')">'+t[1]+'</div>'}).join('')+'</div>'
-    +'<div style="flex:1;min-width:0;max-height:178px;overflow:auto;background:rgba(255,255,255,.35);border-radius:8px;padding:4px 8px">'+pane(tab)+'</div></div>'
+  try{S.t34='id';ensure();const me=CD[MY];
+   const st=function(icn,v){return'<div class="ow34st">'+ic(icn,26)+'<b>'+v+'</b></div>'};
+   const rival=Object.keys(CD).filter(function(i){return i!==MY&&!S.cap[i]}).sort(function(a,b){return (CD[b].army||0)-(CD[a].army||0)})[0];
+   const pw=Math.round(armyPower()),rpw=Math.max(1,Math.round(rival?CD[rival].army:1));
+   const bf=Math.round(100*pw/(pw+rpw));
+   const cn=council(),seat=cn.perm.includes(MY)?'Permanent member':(cn.el.includes(MY)?'Elected member':'No seat');
+   const f34=relFace(Math.round(S.appr));
+   const rw=function(l,v){return'<div class="ow34row"><span>'+l+'</span><span class="ow34v">'+v+'</span></div>'};
+   let h='<div class="bn"><span>'+me.name+' · '+(me.cap||'')+'</span></div><div class="sbody ow34">'
+    +'<div style="display:flex;gap:4px;align-items:center;margin:0 2px 4px"><div style="width:30px;height:20px;flex:none">'+flag(MY,30,20)+'</div><input id="cn34" value="'+((!S.cname&&window.AR4tu)?String(AR4tu(me.name)).replace(/["<>&]/g,''):me.name)+'" maxlength="24" style="flex:1;min-width:0;font:700 13px system-ui,sans-serif;padding:3px 6px;border:1px solid #b8912f;border-radius:6px;background:#fff8e6"><div class="btn green" style="padding:0 10px;font-size:12px" onclick="renameCountry34()">Rename</div></div>'
+    +'<div class="ow34stats">'+st('gem',fmt(S.gems))+st('arm',fmt(pw))+st('head',fmt(Math.round(S.pop)))+'<div class="ow34st">'+ic(f34[0],26)+'<b>'+f34[1]+' ('+Math.round(S.appr)+')</b></div></div>'
+    +rw('Resource Deposits:',(me.dep&&me.dep.length?me.dep.map(function(r){return ic(r,18)}).join(' '):'None'))
+    +rw('UN Security Council:',ic('parl',18)+' '+seat)
+    +rw('Religion:',me.rel)
+    +rw('Ideology:',me.ide)
+    +'<div class="ow34row"><span>Balance of Forces:</span><span class="ow34v ow34bf">'+flag(MY,22,15)+'<span class="ow34bar"><i style="width:'+bf+'%"></i></span>'+(rival?flag(rival,22,15):'')+'</span></div>'
+    +rw('Attractions:','<span class="ow34gold">'+ic('trophy',14,'vertical-align:-2px')+' Level '+((S.cf34.cul||0)+(S.cf34.spo||0))+'/10</span>')
+    +'</div>'
     +'<div class="mfoot"><div class="btn green" onclick="closeModal()">Close</div></div>';
    fmodal(mdl(h,'min(640px,calc(100% - 16px))'))}catch(e){console.log('country34',e)}}
 window.openCountry34=openCountry34;
@@ -6271,7 +6284,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261203042425';
+window.BUILD50='20261203052155';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -11485,6 +11498,42 @@ var st=document.createElement('style');st.id='m9bld13';st.textContent=[
 'html body .ov .dlg.bdlg:not(.in60){width:min(794px,calc(100% - 16px))!important}'
 ].join('');document.head.appendChild(st);
 }catch(e){console.log('m9bld13',e)}})();
+</script>
+
+<script>
+/* m9own35: ref03 own-country info page styling; hide duplicate stat chips (the ow34stats row replaces them) */
+(function(){try{
+var st=document.createElement('style');st.id='m9own35';st.textContent=[
+'html body .dlg.mdl:has(input#cn34) .m9chips{display:none!important}',
+'html body .sbody.ow34{padding:6px 10px 4px!important;overflow:auto!important}',
+'html body .ow34stats{display:flex;justify-content:space-around;align-items:center;gap:6px;padding:4px 0 8px}',
+'html body .ow34st{display:flex;align-items:center;gap:6px;font-size:clamp(13px,1.6vw,19px)}',
+'html body .ow34st .ic{font-size:clamp(18px,2.2vw,26px)!important}',
+'html body .ow34row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(255,255,255,.4);border:1px solid #cdb67f;border-radius:8px;padding:7px 12px;margin:5px 0;font-size:clamp(12px,1.4vw,16px)}',
+'html body .ow34row>span:first-child{font-weight:700}',
+'html body .ow34v{display:inline-flex;align-items:center;gap:6px;font-weight:700}',
+'html body .ow34v .ic{font-size:18px!important}',
+'html body .ow34bar{display:inline-block;width:clamp(90px,18vw,230px);height:12px;border-radius:6px;background:linear-gradient(90deg,#3f9e4d,#c9d34a 55%,#c0392b);border:1px solid #6a5a2a;position:relative;overflow:hidden}',
+'html body .ow34bar i{position:absolute;left:0;top:0;bottom:0;background:#0003;border-right:2px solid #2b1b06}',
+'html body .ow34gold{background:linear-gradient(#3f8d8b,#1f5f5f);color:#ffe9a3;border:1px solid #b8912f;border-radius:8px;padding:2px 10px;font-weight:800}',
+'html body .dlg.mdl:has(input#cn34){max-height:calc(100vh - 14px)!important}',
+'@media (max-height:430px){html body .dlg.mdl:has(input#cn34) .bn{height:26px!important;min-height:0!important;font-size:14px!important}html body .sbody.ow34{padding:3px 8px 2px!important}html body .sbody.ow34 input#cn34{font-size:11px!important;padding:1px 4px!important}html body .sbody.ow34>div:first-child .btn{font-size:10px!important;padding:0 8px!important;min-height:0!important;height:20px!important}html body .ow34stats{padding:1px 0 2px!important}html body .ow34st{font-size:11px!important}html body .ow34st .ic{font-size:14px!important}html body .ow34row{font-size:11px!important;padding:2px 8px!important;margin:2px 0!important}html body .ow34bar{height:9px!important}html body .dlg.mdl:has(input#cn34) .mfoot{padding:1px!important}}'
+].join('');document.head.appendChild(st);
+}catch(e){console.log('m9own35',e)}})();
+</script>
+<script>
+/* m9sheet17: foreign sheet ref numbers (top -20px, height +27, tiles 147x110, no gold frame, larger stat figures) */
+(function(){try{
+var st=document.createElement('style');st.id='m9sheet17';st.textContent=[
+'html body .ov .dlg.sheet{border:none!important;box-shadow:0 0 0 1px #4a3410,0 10px 24px #000b!important}',
+'@media (min-height:500px){html body .ov .dlg.sheet{height:420px!important;max-height:420px!important;margin-top:calc(clamp(-24px,-1.4vw,-6px) - 20px)!important}}',
+'html body .dlg.sheet .agrid .th{aspect-ratio:1.336!important;height:auto!important}',
+'html body .dlg.sheet .stats{gap:14px!important;padding:6px 0!important}',
+'html body .dlg.sheet .stats .ic{font-size:clamp(20px,2.6vw,34px)!important}',
+'html body .dlg.sheet .stats span{font-size:clamp(14px,1.8vw,22px)!important}',
+'html body .dlg.sheet .sub16:has(.emb33){display:none!important}'
+].join('');document.head.appendChild(st);
+}catch(e){console.log('m9sheet17',e)}})();
 </script>
 
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/strings_en.js"></script><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
