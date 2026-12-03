@@ -1492,7 +1492,7 @@ function renderBranch(){const t=RTREE[RB];
   for(let c=0;c<5;c++){h+='<div class="bcol">';
     for(let r=0;r<5;r++){const lv=nlv(RB,r,c),lk=nlocked(RB,r,c),run=S.rcur&&S.rcur.b===RB&&S.rcur.r===r&&S.rcur.c===c;const nm=t.rows[r][c];const cs=rcost(RB,r,c);
       h+='<div class="bnode'+(lk?' lock':'')+(lv>=5?' max':'')+(run?' run':'')+'" onclick="nodeClick('+r+','+c+')">'
-        +'<div class="bchip">'+(lv>=5?'\u2713':(run?'\u25b6':(ROM[c]||'I')))+'</div>'
+        +'<div class="bchip t'+c+'">'+(lv>=5?'\u2713':(run?'\u25b6':(ROM[c]||'I')))+'</div>'
         +'<div class="bart22">'+ic(nodeIcon(RB,nm),32)+'</div>'
         +'<div class="bmain"><div class="bnm">'+nm+'</div><div class="brow"><span class="bcos">'+ic('clock',12)+cs+'</span><div class="bpb"><i style="width:'+(lv*20)+'%"></i></div><span class="blv">'+lv+'/5</span>'+(c===0&&!lk&&lv<5?'<span class="bnext">&raquo;</span>':'')+'</div></div>'
         +'</div>'}
@@ -5039,7 +5039,7 @@ renderBranch=function(){ens();const t=RTREE[RB];
  for(let c=0;c<5;c++){h+='<div class="bcol">';
   for(let r=0;r<NR;r++){const nm=t.rows[r][c];if(!nm)continue;const lv=nlv(RB,r,c),lk=nlocked(RB,r,c),run=busyAt(RB,r,c);const cs=Math.max(1,Math.round(rcost(RB,r,c)*(1-cut())));const rc=run?(S.rcur&&S.rcur.b===RB&&S.rcur.r===r&&S.rcur.c===c?S.rcur:S.rcur2):null;
    h+='<div class="bnode'+(lk?' lock':'')+(lv>=5?' max':'')+(run?' run':'')+'" data-n="'+r+'-'+c+'" onclick="nodeClick('+r+','+c+')">'
-    +'<div class="bchip">'+(lv>=5?'\u2713':(run?'\u25b6':ROM[c]))+'</div>'
+    +'<div class="bchip t'+c+'">'+(lv>=5?'\u2713':(run?'\u25b6':ROM[c]))+'</div>'
     +'<div class="bart22">'+ic(nodeIcon(RB,nm),32)+'</div>'
     +'<div class="bmain"><div class="bnm">'+nm+'</div><div class="brow"><span class="bcos">'+ic('clock',12)+(run?realLeft50(rc)+' d':cs)+'</span><div class="bpb"><i style="width:'+(lv*20)+'%"></i></div><span class="blv">'+lv+'/5</span>'+(c===0&&!lk&&lv<5?'<span class="bnext">&raquo;</span>':'')+'</div></div>'
     +'</div>'}
@@ -11688,22 +11688,28 @@ var st=document.createElement('style');st.id='m9tree5';st.textContent=[
 '.branch2{position:fixed;inset:0;z-index:60;background:transparent;padding:8px;display:flex;flex-direction:column;font-family:Georgia,serif;color:#3b2c12}',
 '.branch2::after{content:"";position:absolute;inset:8px;border:12px solid #17453c;pointer-events:none;z-index:8}',
 '.branch2 .bhd{display:flex;align-items:center;gap:10px;padding:6px 12px;margin:12px 12px 0;border-radius:6px 6px 0 0;background:linear-gradient(#2f6b5e,#1d4a41);color:#f7efd9;font-weight:700;font-size:15px;flex:none}',
-'.branch2 .bhd .back{order:3;margin-left:auto;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(#3f9d8b,#1d5a4c);border:2px solid #0f3a2c;color:#f7efd9;cursor:pointer;box-shadow:0 1px 2px #0006}',
+'.branch2 .bhd .back{order:3;margin-left:auto;width:46px;height:46px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(#3f9d8b,#1d5a4c);border:2px solid #0f3a2c;color:#f7efd9;cursor:pointer;box-shadow:0 1px 2px #0006}',
 '.branch2 .bhd em{margin-left:0;font-style:normal;font-size:11px;opacity:.85}',
-'.branch2 .btree{flex:1;min-height:0;overflow:auto;padding:14px 18px;margin:0 12px 12px;border-radius:0 0 6px 6px;background:radial-gradient(circle at 30% 20%,#f6ecd6,#e6d6b4 60%,#d9c49b 100%)}',
+'.branch2 .btree{flex:1;min-height:0;overflow:auto;padding:14px 18px;margin:0 12px 12px;border-radius:0 0 6px 6px;background:radial-gradient(circle at 30% 20%,rgba(246,236,214,.82),rgba(230,214,180,.82) 60%,rgba(217,196,155,.82) 100%)}',
 '.branch2 .bcols{display:flex;gap:14px;min-height:100%}',
 '.branch2 .bcol{display:flex;flex-direction:column;gap:12px;position:relative;flex:none}',
-'.branch2 .bnode{width:200px;min-height:56px;display:flex;align-items:center;gap:7px;padding:4px 7px 4px 5px;position:relative;background:linear-gradient(#fbf5e6,#eee0c2);border:2px solid #c9b184;border-radius:7px;box-shadow:0 2px 3px #0003,inset 0 0 0 1px #fff9;cursor:pointer}',
+'.branch2 .bnode{width:200px;min-height:62px;display:flex;align-items:center;gap:7px;padding:4px 7px 4px 5px;position:relative;background:linear-gradient(#fbf5e6,#eee0c2);border:2px solid #c9b184;border-radius:7px;box-shadow:0 2px 3px #0003,inset 0 0 0 1px #fff9;cursor:pointer}',
 '.branch2 .bnode:hover{filter:brightness(1.03)}',
-'.branch2 .bnode.lock{opacity:.82;filter:sepia(.28) saturate(.55) brightness(.97)}',
+'.branch2 .bnode.lock{opacity:.9;filter:sepia(.12) saturate(.85) brightness(.99)}',
 '.branch2 .bnode.run{box-shadow:0 0 0 2px #ffd465,0 2px 6px #0005}',
 '.branch2 .bnode.max{background:linear-gradient(#eaf5e2,#d6e9c8)}',
 '.branch2 .bchip{position:absolute;top:-8px;right:-8px;min-width:20px;height:20px;padding:0 3px;border-radius:4px;background:linear-gradient(#8fbf6a,#5c9440);color:#fff;font:700 11px/20px system-ui,sans-serif;text-align:center;box-shadow:0 1px 2px #0004}',
+'.branch2 .bchip.t0{background:linear-gradient(#cfc9b8,#a49c88);color:#3b3326}',
+'.branch2 .bchip.t1{background:linear-gradient(#a8d98a,#6aa84f)}',
+'.branch2 .bchip.t2{background:linear-gradient(#8fc2ea,#4a86c0)}',
+'.branch2 .bchip.t3{background:linear-gradient(#c3a6e0,#8a5fc0)}',
+'.branch2 .bchip.t4{background:linear-gradient(#f3c07a,#d9862f)}',
+
 '.branch2 .bnode.lock .bchip{background:linear-gradient(#b9a68a,#8a785e)}',
 '.branch2 .bnode.run .bchip{background:linear-gradient(#ffd465,#d9a52a);color:#4a3410}',
 '.branch2 .bart22{width:34px;height:34px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:5px;background:radial-gradient(circle at 35% 25%,#fff8e2,#e3d2a6);border:1px solid #cbb18a}',
 '.branch2 .bmain{flex:1;min-width:0}',
-'.branch2 .bnm{font-size:11px;font-weight:700;line-height:1.12;margin-bottom:3px;word-break:normal;overflow-wrap:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}',
+'.branch2 .bnm{font-family:"Roboto","Helvetica Neue",Arial,system-ui,sans-serif;font-size:11px;font-weight:700;line-height:1.12;margin-bottom:3px;word-break:normal;overflow-wrap:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}',
 '.branch2 .brow{display:flex;align-items:center;gap:6px;font-size:11px;color:#5b4a2a}',
 '.branch2 .bcos{display:flex;align-items:center;gap:2px;flex:none}',
 '.branch2 .bpb{flex:1;height:6px;border-radius:4px;background:#123f38;overflow:hidden}',
