@@ -400,3 +400,6 @@ A thin warm-brown casing on the land side of every coastline, baked into the lan
 
 ## pk54 - title spinner no longer needs :has
 Playtester still saw no loading indicator on pk52. Likely cause: pk51 hid the spinner with #start:not(:has(#menu60)), and browsers without :has support (older Android WebViews, Safari before 15.4) drop the whole rule, so no spinner at all. Now the spinner pseudo-elements use z-index:-1 inside #start's stacking context, so the opaque menu simply paints over them once built. Plain CSS, works everywhere.
+
+## pk53 - crease lines (relief crispness in the bake) + no-:has title spinner
+MA3 relief has crisp ridge and crease lines; ours was soft. Bake pass on the pk52 master: difference of Gaussians on luminance (sigma 1.5 minus sigma 5), amplified x1.4, clamped to +-26, added equally to RGB. Gated by luma w=clip((L-70)/70) so dark terrain gets nothing, and by land (sea excluded by blue dominance, so sea pixels are untouched). No colour or mean-tone change by design. Measured start-zoom land luma pk52 -> pk53: +0.7..+1.3 on all 8 regions (never darker); luma std (relief contrast) up 2.5-3.2 on all 8. Tiles 2.07 -> 2.26 MB. Also carries pk54's spinner fix (z-index:-1, no :has).
