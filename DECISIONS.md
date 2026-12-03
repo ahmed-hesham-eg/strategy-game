@@ -240,3 +240,10 @@ All dialogs now size to min(62vw, 830px) (full width under 700px). Banner title 
 
 ## 66 - HUD sizing follow-up fixes (2026-12-03)
 - Bottom-left grid tracks now match the cell clamp (repeat(3,clamp(40px,4.4vw,56px)) x rows clamp(40px,8.7vh,50px)); cells no longer overlap at 1280. Play row: #br flex-wrap:nowrap + width:auto; all three buttons on one row at 1280/844/640/360. Verified with an overlap probe (0 overlaps, 1 row) at all four sizes.
+
+## 67. pk20 — M9b/c map restyle (teal sea, warm land, small white-outlined labels)
+- Sea darker teal, not royal blue: base rect + #mapw background now #0e4350; the #m9f bake-filter sea flood uses #12555f at .88 alpha (was #1f6fb5/.86).
+- Land warmer orange-tan: feFunc slopes R 1.38/-.05, G 1.14/-.09, B 1.0/-.17 (was 1.3/-.08, 1.2/-.1, 1.15/-.16). Texture and real geography untouched — restyle only, per standing rule.
+- Ocean labels (paintMap SEA loop): Georgia italic removed; now system-ui sans, white fill, dark teal outline (rgba(12,32,44,.92)), size clamp 10-14px (was 11-18). Matches MA3 small white-outlined labels.
+- Country labels (labels6): font-family Georgia,serif/600 removed; now system-ui sans weight 500, keeping the existing white fill + dark outline. MA3 idiom: small white-outlined labels, no big serif names.
+- Verified visually at 1280x576 and 844x390; gates: explain_gate 844x390 BAD [], menu22 PASS, touch_probe 36/0.
