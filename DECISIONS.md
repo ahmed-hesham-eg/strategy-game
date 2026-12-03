@@ -266,3 +266,8 @@ All dialogs now size to min(62vw, 830px) (full width under 700px). Banner title 
 ## 70. Map darkening root cause: day-night tint canvas, not the filter
 - The near-black sea / muddy land came from map3.js #anim3 living-map canvas: a full-map day-night gradient rgba(4,10,38, up to .34) over the SVG. It sits pointer-events:none above #map, so element probes missed it; lime-rect test proved an above-SVG painter.
 - Reduced night tint to alpha cap .10 with rgba(6,16,46): keeps a subtle dusk cycle (our living-map feature) but the map now holds MA3 brightness all day. Post-fix samples @1280: mid-pac (30,105,150) saturated blue, land (209,177,128)/(223,185,109) warm tan, coast band (149,191,224) turquoise.
+
+## 71. pk22c: own panel 640x360 fit + ref03 stat row (item 3)
+- Attractions row no longer slides under the Close bar at 640x360: compacted rename row (22px), stat chips (13-14px, icons 13px svg), rows 18-24px, footer 29px; sbody zero inner scroll (185=185); Attractions bottom 288 clears footer top 292.
+- Stat row stays ONE line like ref03: an unlocatable flex-wrap:wrap kept wrapping the 4th chip (Friendly) at <=430px heights; fixed with inline flex-wrap:nowrap!important set by an openCountry34 wrapper (m9own36) + flex:0 1 auto chips at 10px so all four fit naturally (no clipped text: verified chip rects at 640 and 844).
+- Attractions value keeps our semantics (trophy + Level X/10) in the green pill (.ow34gold), pill compacted (11px/16px line-height).

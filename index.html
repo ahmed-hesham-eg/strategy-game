@@ -616,6 +616,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -6291,7 +6292,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261203063005';
+window.BUILD50='20261203063759';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -11530,6 +11531,15 @@ var st=document.createElement('style');st.id='m9bld13';st.textContent=[
 </script>
 
 <script>
+/* m9own36: own-panel stat row stays on one line at small heights (ref03 single stat row) */
+(function(){try{
+var _oc36=window.openCountry34;
+window.openCountry34=function(){var r=_oc36.apply(this,arguments);try{
+var st=document.querySelector('.ow34stats');
+if(st){st.style.setProperty('flex-wrap','nowrap','important');st.style.setProperty('gap','4px','important')}
+}catch(e){}return r};
+}catch(e){console.log('m9own36',e)}})();
+
 /* m9own35: ref03 own-country info page styling; hide duplicate stat chips (the ow34stats row replaces them) */
 (function(){try{
 var st=document.createElement('style');st.id='m9own35';st.textContent=[
@@ -11545,7 +11555,7 @@ var st=document.createElement('style');st.id='m9own35';st.textContent=[
 'html body .ow34bar i{position:absolute;left:0;top:0;bottom:0;background:#0003;border-right:2px solid #2b1b06}',
 'html body .ow34gold{background:linear-gradient(#3f8d8b,#1f5f5f);color:#ffe9a3;border:1px solid #b8912f;border-radius:8px;padding:2px 10px;font-weight:800}',
 'html body .dlg.mdl:has(input#cn34){max-height:calc(100vh - 14px)!important}',
-'@media (max-height:430px){html body .dlg.mdl:has(input#cn34) .bn{height:26px!important;min-height:0!important;font-size:14px!important}html body .sbody.ow34{padding:3px 8px 2px!important}html body .sbody.ow34 input#cn34{font-size:11px!important;padding:1px 4px!important}html body .sbody.ow34>div:first-child .btn{font-size:10px!important;padding:0 8px!important;min-height:0!important;height:20px!important}html body .ow34stats{padding:1px 0 2px!important}html body .ow34st{font-size:11px!important}html body .ow34st .ic{font-size:14px!important}html body .ow34row{font-size:11px!important;padding:2px 8px!important;margin:2px 0!important}html body .ow34bar{height:9px!important}html body .dlg.mdl:has(input#cn34) .mfoot{padding:1px!important}}'
+'@media (max-height:430px){html body .dlg.mdl:has(input#cn34) .bn{height:26px!important;min-height:0!important;font-size:14px!important}html body .sbody.ow34{padding:3px 8px 2px!important}html body .sbody.ow34 input#cn34{font-size:11px!important;padding:1px 4px!important}html body .sbody.ow34>div:first-child .btn{font-size:10px!important;padding:0 8px!important;min-height:0!important;height:20px!important}html body .ow34stats{padding:1px 0 2px!important}html body .ow34st{font-size:11px!important}html body .ow34st .ic{font-size:14px!important}html body .ow34row{font-size:11px!important;padding:2px 8px!important;margin:2px 0!important}html body .ow34bar{height:9px!important}html body .dlg.mdl:has(input#cn34) .mfoot{padding:1px!important}html body .ow34st img{width:18px!important;height:18px!important}html body .ow34stats{padding:0!important;margin:0!important}html body .sbody.ow34>div:first-child{height:22px!important;margin:0 2px 2px!important}html body .sbody.ow34>div:first-child>div:first-child{width:22px!important;height:15px!important}html body .sbody.ow34>div:first-child>div:first-child img,html body .sbody.ow34>div:first-child>div:first-child svg{width:22px!important;height:15px!important}html body .dlg.mdl:has(input#cn34) .mfoot .btn{min-height:0!important;height:26px!important;font-size:12px!important;padding:0 18px!important}html body .ow34gold{padding:0 8px!important;font-size:11px!important;line-height:16px!important}html body .ow34row img{max-height:14px!important;width:auto!important}html body .ow34bf img{width:16px!important;height:11px!important}html body .ow34stats{flex-wrap:nowrap!important}html body .ow34st{flex:0 1 auto!important;min-width:0!important;font-size:10px!important}html body .ow34st svg.ic{font-size:13px!important}html body .ow34gold svg.ic{font-size:12px!important}}'
 ].join('');document.head.appendChild(st);
 }catch(e){console.log('m9own35',e)}})();
 </script>
@@ -11586,6 +11596,7 @@ var st=document.createElement('style');st.id='m9hud1';st.textContent=[
 ].join('');document.head.appendChild(st);
 }catch(e){console.log('m9hud1',e)}})();
 </script>
+
 
 
 
