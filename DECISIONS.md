@@ -375,3 +375,10 @@ The pale block over Canada (bake x 1250-1900, y 1850-2300) is a real low-detail 
 - Tone target: the surrounding ring median (150 luma) flowed through a 300 px blur of the patch-inpainted luminance; 60% of the colour is pulled toward the ring's warm tone so the area does not go grey.
 - Detail: 1.25x local high-pass inside the mask plus a 0.9-weight grain lifted from the neighbouring terrain, so the patch stops reading softer than its surroundings.
 - Sea pixels verified byte-identical; only the gated region changes.
+
+## pk46 - relief background and p3 systems out of index.html
+The 2.8 MB index.html blocked the title screen on slow links. Two pieces moved out:
+- The base64 relief background became assets/relief_bg.jpg (referenced by CSS, precached in sw.js).
+- The inline p3 script block became prem/p3.js (loaded with a plain synchronous script tag, precached in sw.js).
+- Start gating: the Start button must not start a game before p3.js has run. The button ships in the HTML already disabled-looking (class "wait", aria-disabled="true", a #start .stgo.wait rule with reduced opacity, grayscale and pointer-events:none) so the state is visible from first paint, before any script parses. The inline script right after the p3.js tag removes the wait state; a 20 s safety timeout removes it as a fallback so a failed load can never wedge the button.
+- Result: index.html 2.83 -> 1.70 MB raw (1.25 -> 0.52 MB gzip); title art on a 3G link about 9.3 s -> 6.2 s. Offline play unchanged (both files precached).
