@@ -274,3 +274,8 @@ All dialogs now size to min(62vw, 830px) (full width under 700px). Banner title 
 
 ## 72. pk22d: desktop panel geometry vs refs (item 4)
 - New m9geom block (@media min-width:1100px and min-height:500px, html body .ov selectors to beat existing !important rules; must live in a <script> tag, not bare text): foreign sheet y71 h440 (ref y~75 h~440), research x259 w795 (ref x~265 w~795), army y39 (ref y~35). All via margin/height tweaks on the flex-centered .ov container. Sheet sbody zero scroll (306=306); army bottom 559 within viewport.
+
+## 73. pk22e: refs sweep (item 6) + badge row research entry (item 5)
+- Sweep results: research branch trees (refs 06/10/17) already match (5 tier columns, roman numerals, connector lines, parchment); action tile grids (refs 15/22) match; explain dialogs (refs 24/25) match our explain modals; attack bottom bar (ref01) previously matched; trade dialog (ref18) previously verifier-matched.
+- Badge row: our #nav row already had 6 dark raised badges mapped to existing panels; MA3's row also carries a research badge, so added flask -> openResearch() as a 7th badge (existing panel, nothing invented). bar22('r') safely returns 0 (no progress bar). Right-edge buttons: none in any ref beyond the top-right cluster we already have - no change.
+- Gaps (reported, not built): ref11 radial unit picker on MA3 army screen (we show the flat grid only); ref20 military hub (5 big cards: Attack/Espionage/Sabotage/Captured Territories/Nuclear Program - we have no espionage/sabotage/nuclear panels, inventing them is out of scope).
