@@ -284,3 +284,12 @@ All dialogs now size to min(62vw, 830px) (full width under 700px). Banner title 
 #76 (pk23) Own-country panel (.dlg.own34) at desktop (>=1100x500): clamp to ref03 geometry y~66 h380 (was h495 centered). Hid duplicate m9chips stat strip and the bottom Close button (ref03 has neither; X close remains), compacted row padding/margins; no inner scroll (309=309). Diplomacy .dlg.sheet keeps its existing 440px geometry.
 #77 (pk23) Research hub cards (ref04): bigger over-art title (rstrip 15->20px, centered at 44% height) and the progress fraction is now a cream pill (rcost) centered under the branch name, green pbar below.
 #78 (pk23) Bottom nav badges at desktop: 34px flat circles -> 46px raised rounded squares with gold border, teal gradient, inset/outset bevel shadows, icon 21->26px (ref03 raised-badge look).
+
+## #79 pk24 — open ocean tone, land relief, own-panel UN votes, army art, research rank band
+- Sea: flood #1468a0 -> #32628c, sampled ref07 open sea (50,95,132). Live med/atlantic now (53,105,145) vs ref07 (54,105,134); coast band kept.
+- Relief: surfaceScale 1.7 -> 2.6, relief alpha .38 -> .48 (stronger shading, lighter tops). Sahara sample (235,211,171).
+- Own panel: added "Number of votes in the UN" row using the existing derived figure c.votes = round(sqrt(pop/1e6)*4.8) (same value the other-country sheet already shows, line 1451). No invented number. Panel stays y66 h380, no scroll (309=309) after compacting rows 5->4px padding, 3->2px margin.
+- Army cards at short heights: the real cap was m6css (uart 50px, art 52% width) plus the art wrapper's inline 100x60. Art now 122x71 at 844 and 105x61 at 640 (was 102x59 / ~strips). Cost row overlaid on the art corner, chips strip hidden (it duplicated the HUD), dep buttons scaled to fit inside the panel.
+- m9army4 had a broken block: string concatenation mixed with array commas, so most of its rules never parsed. Rewritten as a single array join.
+- Research cards: rank title now sits in a cream band with gold hairlines, matching ref04's grammar (art with name over it -> rank band -> fraction -> green bar).
+- Badge row: 7 slots audited live, each opens an existing panel (State affairs, Treasury, Government, Build, Army, Choose a country, Research). No slot added or removed.
