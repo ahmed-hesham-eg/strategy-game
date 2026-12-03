@@ -300,3 +300,10 @@ All dialogs now size to min(62vw, 830px) (full width under 700px). Banner title 
 - Card content kept from our data: art icon, node name, clock + days (remaining days when running), progress bar, level x/5. No new numbers, no new mechanics, English only.
 - All five columns fit 1280 wide without scrolling; below that the tree scrolls horizontally, as MA3's does.
 - Verified all four branches (eco/war/dip/space) at 1280x576, 844x390, 640x360, 360x640: 37 nodes each, no console errors.
+
+## #81 pk26 — map parity pass (ocean, coast shelf, land relief, labels)
+- Ocean flood #32628c -> #2f5f8a at .96; live samples now Mediterranean (51,100,140), Atlantic (53,100,137), Red Sea (52,101,141) against ref07 open sea (49,91,131).
+- Coast shelf: bright cyan #5fd3f2/.9 replaced with pale turquoise #8ad2dc/.72, so the shallow band reads as water rather than neon.
+- Land: brightness lifted back to cream (Sahara 230,213,164; ref07 land is ~232,210,157), the fine speckle texture dialled down (.95/.4 -> .42/.24) and the relief bump broadened (baseFrequency .34 + blur 1.6) with a stronger light (surfaceScale 3.4, alpha .42) so terrain reads as folds, not grain.
+- Country labels: white at full opacity, heavier dark outline (.16 of font size, .78 opacity), weight 600 - matching MA3's white outlined place names.
+- Gates: explain_gate 844x390 / 640x360 / 360x640 all BAD [].
