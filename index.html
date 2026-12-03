@@ -606,6 +606,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -1539,7 +1540,7 @@ function renderTrade(){if(!CD[TR.iso]){TR.iso='CAN'}const c=CD[TR.iso];const pri
 function openMil(){const P=[['attack','Attack Country'],['spy','Espionage'],['sabotage','Sabotage'],['capt','Captured Territories'],['nuke','Nuclear Program']];let h='<div class="pgrid">';
   P.forEach((p,i)=>{h+='<div class="pster" onclick="milGo('+i+')"><div class="pimg">'+poster(p[0],i)+'</div><div class="pcap">'+p[1]+'</div></div>'});
   fshow('mil',dlg(h+'</div>',{cls:'mildlg',w:'min(700px,calc(100% - 16px))'}),{group:'mil',tab:0})}
-function renderArmy(){let h='<div class="bn"><span>Army</span></div><div class="sbody"><div style="padding:4px 8px;font-size:12px">Total army power: <b>'+fmt(Math.round(armyPower()))+'</b> - the same number as the map chip and your country card. Each unit card shows its power under the cost.</div><div class="ugrid">';
+function renderArmy(){let h='<div class="bn"><span>Army</span></div><div class="sbody"><div class="ugrid">';
   UNITS.forEach(u=>{h+='<div class="ucard" onclick="openTrain(\''+u.id+'\')"><div class="pcard2"><div class="tip" onclick="event.stopPropagation();infoUnit(\''+u.id+'\')">i</div><div class="bcnt">'+fc(S.units[u.id])+(S.bq['u'+u.id]?' <span class="grn">+'+fmt(S.bq['u'+u.id])+'</span>':'')+'</div><div class="uart">'+unitArt(u.art,100,60)+'</div><div class="ufoot"><span>'+ic('coin',12)+fmt(u.coin)+'</span><span style="color:#c05a1a">'+ic('arm',12)+u.pw+'</span></div></div><div class="bname">'+u.n+'</div></div>'});
   h+='</div></div><div class="dep"><span>Troop deployment point: <b>'+S.dep+'</b></span><div class="btn teal sm" onclick="chDep()">Change</div><div class="btn teal sm" onclick="openTrain(\'tank\')">'+ic('hammer',16)+'</div></div>';
   fshow('army',dlg(h,{cls:'armydlg',w:'min(660px,calc(100% - 16px))'}),{group:'mil',tab:1,re:renderArmy})}
@@ -6269,7 +6270,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261203015838';
+window.BUILD50='20261203042116';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -11312,6 +11313,17 @@ var st=document.createElement('style');st.id='m9atk10';st.textContent=[
 '@media (max-width:480px){html body .atk .urow{height:42px!important;min-height:42px!important;margin:1px 0}}'
 ].join('');document.head.appendChild(st);
 }catch(e){console.log('m9atk10',e)}})();
+(function(){try{
+var st=document.createElement('style');st.id='m9army2';st.textContent=[
+'html body .ov .dlg.armydlg{width:min(920px,calc(100% - 16px))!important;height:calc(100vh - 14px)!important;max-height:calc(100vh - 14px)!important}',
+'html body .dlg.armydlg>.bn{min-height:0!important;height:40px!important}',
+'html body .dlg.armydlg .m9chips{padding:2px 8px 0!important;min-height:0!important}',
+'html body .dlg.armydlg .m9c{min-height:36px!important}',
+'html body .dlg.armydlg .sbody>.ugrid .uart>div{max-width:clamp(90px,11vw,140px)!important}',
+'html body .dlg.armydlg .sbody{padding-bottom:4px!important}',
+'@media (max-height:400px){html body .dlg.armydlg>.bn{height:32px!important}html body .dlg.armydlg .m9c{min-height:28px!important}html body .dlg.armydlg .m9c span{font-size:9px!important}html body .dlg.armydlg .m9c b{font-size:11px!important}html body .dlg.armydlg .dep{padding:2px 6px!important;min-height:0!important}html body .dlg.armydlg .sbody>.ugrid{gap:4px!important;margin-top:2px!important}html body .dlg.armydlg .sbody>.ugrid .ucard{min-height:0!important}html body .dlg.armydlg .sbody>.ugrid .uart{height:17px}html body .dlg.armydlg .sbody>.ugrid .uart svg,html body .dlg.armydlg .sbody>.ugrid .uart img{max-height:17px}html body .dlg.armydlg .sbody>.ugrid .bname{font-size:9px!important;margin:0!important;line-height:1.05!important}html body .dlg.armydlg .sbody>.ugrid .pcard2{padding:1px!important}html body .dlg.armydlg .sbody>.ugrid .bcnt{font-size:9px!important;line-height:1.05!important}html body .dlg.armydlg .sbody>.ugrid .ufoot{font-size:9px!important;line-height:1.05!important;min-height:0!important}}'
+].join('');document.head.appendChild(st);
+}catch(e){console.log('m9army2',e)}})();
 </script>
 
 <script>
@@ -11375,7 +11387,7 @@ var st=document.createElement('style');st.id='m9num7';st.textContent=[
 var st=document.createElement('style');st.id='m9fix17c';st.textContent=[
 /* 1. Army hub: 3 big cards per row at all sizes (ref02 ~230x160 at 1280) */
 'html body .dlg.armydlg .sbody>.ugrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(8px,1.2vw,14px)!important}',
-'html body .dlg.armydlg .sbody>.ugrid .ucard{min-height:clamp(84px,8.2vw,105px)!important}',
+'html body .dlg.armydlg .sbody>.ugrid .ucard{min-height:clamp(0px,min(10.2vw,15vh),130px)!important}',
 'html body .dlg.armydlg .sbody>.ugrid .uart>div{width:100%!important;max-width:clamp(64px,9vw,115px)!important}',
 'html body .dlg.armydlg .sbody>.ugrid .pcard2{height:auto!important;margin-top:0!important;padding:4px!important}',
 'html body .dlg.armydlg .sbody>.ugrid .bcnt{font-size:clamp(12px,1.5vw,18px)!important;line-height:1.1!important}',
@@ -11436,6 +11448,33 @@ var st=document.createElement('style');st.id='m9nit17d';st.textContent=[
 
 
 
+
+<script>
+/* m9army3: army hub final fit pass (must come after m9fix17c: same-specificity overrides) */
+(function(){try{
+var st=document.createElement('style');st.id='m9army3';st.textContent=[
+'html body .dlg.armydlg .sbody>.ugrid{gap:clamp(6px,0.8vw,10px)!important}',
+'html body .dlg.armydlg .sbody>.ugrid .uart>div{max-width:clamp(90px,7.8vw,100px)!important}',
+'html body .dlg.armydlg .sbody>.ugrid .uart .a13c{height:clamp(24px,7vh,50px)!important;width:auto!important;max-width:100%!important;aspect-ratio:12/7}',
+'html body .dlg.armydlg .sbody>.ugrid .uart .a13c>svg,html body .dlg.armydlg .sbody>.ugrid .uart .a13c>img{width:100%!important;height:100%!important}',
+'@media (max-height:400px){html body .dlg.armydlg .sbody>.ugrid{gap:4px!important;margin-top:2px!important}html body .dlg.armydlg .sbody>.ugrid .pcard2{padding:1px!important}html body .dlg.armydlg .sbody>.ugrid .bcnt{font-size:9px!important;line-height:1.05!important}html body .dlg.armydlg .sbody>.ugrid .ufoot{font-size:9px!important;line-height:1.05!important;min-height:0!important}html body .dlg.armydlg .sbody>.ugrid .bname{font-size:9px!important;line-height:1.05!important;margin:0!important}html body .dlg.armydlg .sbody>.ugrid .uart{height:17px!important}html body .dlg.armydlg .sbody>.ugrid .uart svg,html body .dlg.armydlg .sbody>.ugrid .uart img{max-height:17px!important}}'
+].join('');document.head.appendChild(st);
+}catch(e){console.log('m9army3',e)}})();
+</script>
+<script>
+/* m9res1: research hub to ref geometry (panel y~35 h~480, tall cards ~205x340) */
+(function(){try{
+var st=document.createElement('style');st.id='m9res1';st.textContent=[
+'html body .ov .dlg.res{width:min(912px,calc(100% - 16px))!important;height:min(480px,calc(100vh - 14px))!important;max-height:min(480px,calc(100vh - 14px))!important}',
+'@media (min-height:500px){html body .ov .dlg.res{margin-top:-49px!important}}',
+'html body .dlg.res .rgrid{height:auto!important;align-items:start!important}',
+'html body .dlg.res .rgrid .rcard{height:auto!important}',
+'html body .dlg.res .sbody{padding-bottom:4px!important}',
+'html body .dlg.res .rgrid .rimg{aspect-ratio:3/4!important;height:auto!important;min-height:0!important}',
+'@media (max-height:400px){html body .dlg.res .rgrid .rimg{aspect-ratio:4/3!important}html body .dlg.res .rstrip{min-height:26px!important;font-size:9px!important}html body .dlg.res .rstrip b{font-size:10px!important}}'
+].join('');document.head.appendChild(st);
+}catch(e){console.log('m9res1',e)}})();
+</script>
 
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/strings_en.js"></script><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
 </body></html>
