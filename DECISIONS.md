@@ -382,3 +382,12 @@ The 2.8 MB index.html blocked the title screen on slow links. Two pieces moved o
 - The inline p3 script block became prem/p3.js (loaded with a plain synchronous script tag, precached in sw.js).
 - Start gating: the Start button must not start a game before p3.js has run. The button ships in the HTML already disabled-looking (class "wait", aria-disabled="true", a #start .stgo.wait rule with reduced opacity, grayscale and pointer-events:none) so the state is visible from first paint, before any script parses. The inline script right after the p3.js tag removes the wait state; a 20 s safety timeout removes it as a fallback so a failed load can never wedge the button.
 - Result: index.html 2.83 -> 1.70 MB raw (1.25 -> 0.52 MB gzip); title art on a 3G link about 9.3 s -> 6.2 s. Offline play unchanged (both files precached).
+
+## pk50 - warm the desert toward ref07 (pk48 rework)
+pk48's global cast failed its goal: the desert got brighter and creamier, not more orange (verifier: Sahara R-G 14.4 luma 216 vs ref07 R-G 22.3 luma ~195). pk50 keeps the luma-gated global cast (Amazon/US plains warming was the intended direction and stays) and adds a desert-only pass:
+- Region: North Africa + Arabia, bake box x3260-4800 y2454-2919 (from mproj corners lon -17..60, lat 14..35, bake_y = world_y + 502), feathered sigma 40px.
+- Mask: the sand metric (R-B>28, R 150-250, G>B) on the downsampled master, so only true sand moves - sea, Sahel green and dark mountains untouched.
+- Delta [-28,-26,-23] on the sand: raises R-G and pulls luma down against the cast's brightening. Measured on the true Egypt start view (centerOn EGY k=.55, the same view the verifier measures): Sahara (216.3,195.1,154.5) R-G 21.2 luma 196.8 (pk49: (220.3,206.1,163.7) R-G 14.3 luma 205.5; ref07 box: (222.7,200.3,159.7) R-G 22.3); Arabia (214.9,190.7,149.9) R-G 24.2 luma 193.3.
+- Prairies lift kept and raised to [1.094,1.122,1.164] so the patch lands at plains-south parity in the verifier's space (their pk48 residual gap was (14,9,9) RGB); master-space patch/plains ratio 0.94/0.94/0.92, kept a hair under to avoid a bright halo.
+- Dark-terrain protection unchanged (luma gate, shadows untouched). 8-region start-zoom luma vs pk47: EGY +4.0, BRA +4.6, ISL +7.2, USA +6.7, ZAF +7.2, NOR +7.1, GRL +7.6, CAN +7.9; saturation up 0.003-0.015.
+- Calibration note: the verifier's start view is centerOn(iso,.55); measuring that view reproduces their box numbers within ~3 RGB.
