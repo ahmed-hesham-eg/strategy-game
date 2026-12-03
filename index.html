@@ -624,6 +624,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -1492,7 +1493,7 @@ function renderBranch(){const t=RTREE[RB];
       h+='<div class="bnode'+(lk?' lock':'')+(lv>=5?' max':'')+(run?' run':'')+'" onclick="nodeClick('+r+','+c+')">'
         +'<div class="bchip">'+(lv>=5?'\u2713':(run?'\u25b6':(ROM[c]||'I')))+'</div>'
         +'<div class="bart22">'+ic(nodeIcon(RB,nm),32)+'</div>'
-        +'<div class="bmain"><div class="bnm">'+nm+'</div><div class="brow"><span class="bcos">'+ic('clock',12)+cs+'</span><div class="bpb"><i style="width:'+(lv*20)+'%"></i></div><span class="blv">'+lv+'/5</span></div></div>'
+        +'<div class="bmain"><div class="bnm">'+nm+'</div><div class="brow"><span class="bcos">'+ic('clock',12)+cs+'</span><div class="bpb"><i style="width:'+(lv*20)+'%"></i></div><span class="blv">'+lv+'/5</span>'+(c===0&&!lk&&lv<5?'<span class="bnext">&raquo;</span>':'')+'</div></div>'
         +'</div>'}
     h+='</div>'}
   h+='</div></div>';
@@ -5039,7 +5040,7 @@ renderBranch=function(){ens();const t=RTREE[RB];
    h+='<div class="bnode'+(lk?' lock':'')+(lv>=5?' max':'')+(run?' run':'')+'" data-n="'+r+'-'+c+'" onclick="nodeClick('+r+','+c+')">'
     +'<div class="bchip">'+(lv>=5?'\u2713':(run?'\u25b6':ROM[c]))+'</div>'
     +'<div class="bart22">'+ic(nodeIcon(RB,nm),32)+'</div>'
-    +'<div class="bmain"><div class="bnm">'+nm+'</div><div class="brow"><span class="bcos">'+ic('clock',12)+(run?realLeft50(rc)+' d':cs)+'</span><div class="bpb"><i style="width:'+(lv*20)+'%"></i></div><span class="blv">'+lv+'/5</span></div></div>'
+    +'<div class="bmain"><div class="bnm">'+nm+'</div><div class="brow"><span class="bcos">'+ic('clock',12)+(run?realLeft50(rc)+' d':cs)+'</span><div class="bpb"><i style="width:'+(lv*20)+'%"></i></div><span class="blv">'+lv+'/5</span>'+(c===0&&!lk&&lv<5?'<span class="bnext">&raquo;</span>':'')+'</div></div>'
     +'</div>'}
   h+='</div>'}
  h+='</div></div>';
@@ -6326,7 +6327,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261203081222';
+window.BUILD50='20261203082705';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -11683,11 +11684,12 @@ var st=document.createElement('style');st.id='m9badges';st.textContent='@media (
 
 <script>(function(){try{
 var st=document.createElement('style');st.id='m9tree5';st.textContent=[
-'.branch2{position:fixed;inset:0;z-index:60;background:radial-gradient(circle at 30% 20%,#f6ecd6,#e6d6b4 60%,#d9c49b 100%);display:flex;flex-direction:column;font-family:Georgia,serif;color:#3b2c12}',
-'.branch2 .bhd{display:flex;align-items:center;gap:10px;padding:6px 12px;background:linear-gradient(#2f6b5e,#1d4a41);color:#f7efd9;font-weight:700;font-size:15px;flex:none}',
-'.branch2 .bhd .back{width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:4px;background:#ffffff22;cursor:pointer}',
-'.branch2 .bhd em{margin-left:auto;font-style:normal;font-size:11px;opacity:.85}',
-'.branch2 .btree{flex:1;overflow:auto;padding:14px 18px}',
+'.branch2{position:fixed;inset:0;z-index:60;background:transparent;padding:8px;display:flex;flex-direction:column;font-family:Georgia,serif;color:#3b2c12}',
+'.branch2::after{content:"";position:absolute;inset:8px;border:12px solid #17453c;pointer-events:none;z-index:8}',
+'.branch2 .bhd{display:flex;align-items:center;gap:10px;padding:6px 12px;margin:12px 12px 0;border-radius:6px 6px 0 0;background:linear-gradient(#2f6b5e,#1d4a41);color:#f7efd9;font-weight:700;font-size:15px;flex:none}',
+'.branch2 .bhd .back{order:3;margin-left:auto;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(#3f9d8b,#1d5a4c);border:2px solid #0f3a2c;color:#f7efd9;cursor:pointer;box-shadow:0 1px 2px #0006}',
+'.branch2 .bhd em{margin-left:0;font-style:normal;font-size:11px;opacity:.85}',
+'.branch2 .btree{flex:1;min-height:0;overflow:auto;padding:14px 18px;margin:0 12px 12px;border-radius:0 0 6px 6px;background:radial-gradient(circle at 30% 20%,#f6ecd6,#e6d6b4 60%,#d9c49b 100%)}',
 '.branch2 .bcols{display:flex;gap:14px;min-height:100%}',
 '.branch2 .bcol{display:flex;flex-direction:column;gap:12px;position:relative;flex:none}',
 '.branch2 .bnode{width:200px;min-height:56px;display:flex;align-items:center;gap:7px;padding:4px 7px 4px 5px;position:relative;background:linear-gradient(#fbf5e6,#eee0c2);border:2px solid #c9b184;border-radius:7px;box-shadow:0 2px 3px #0003,inset 0 0 0 1px #fff9;cursor:pointer}',
@@ -11706,6 +11708,8 @@ var st=document.createElement('style');st.id='m9tree5';st.textContent=[
 '.branch2 .bpb{flex:1;height:6px;border-radius:4px;background:#123f38;overflow:hidden}',
 '.branch2 .bpb i{display:block;height:100%;background:linear-gradient(#7fd06a,#3f9a34)}',
 '.branch2 .blv{flex:none;font-weight:700}',
+'.branch2 .bnext{flex:none;min-width:14px;height:13px;padding:0 2px;border-radius:3px;background:linear-gradient(#8fbf6a,#5c9440);color:#fff;font:700 10px/13px system-ui,sans-serif;text-align:center;box-shadow:0 1px 1px #0004}',
+'.branch2 .bnode.lock .bnext{display:none}',
 '.branch2 .bcol:not(:last-child) .bnode::after{content:"";position:absolute;right:-15px;top:50%;width:14px;border-top:2px dashed #8a7346}',
 '.branch2 .bnode:not(:last-child)::before{content:"";position:absolute;left:50%;bottom:-13px;height:12px;border-left:2px dashed #8a7346}',
 '@media (max-width:520px){.branch2 .bhd em{display:none}.branch2 .bhd{font-size:13px}}',
@@ -11721,6 +11725,7 @@ html body .dlg.m3info .m3pc{text-align:center;font-size:15px;line-height:1.6}
 @media (max-height:440px){html body .dlg.m3info .m3p,html body .dlg.m3info .m3pc{font-size:12.5px;line-height:1.45;margin:0 0 7px}}
 @media (max-width:440px){html body .dlg.m3info .m3p,html body .dlg.m3info .m3pc{font-size:13px;line-height:1.5;margin:0 0 8px}}
 </style>
+
 
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/strings_en.js"></script><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
 </body></html>

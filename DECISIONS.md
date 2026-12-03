@@ -314,3 +314,15 @@ All dialogs now size to min(62vw, 830px) (full width under 700px). Banner title 
 - Population rules (ref25): the three stat cards and the live factor list are gone; the dialog is now a rounded pill with people now + change per day, then prose in MA3's order - Loss, How to increase birth rate (1 low taxes, 2 food surplus, 3 funding for healthcare, law enforcement, environmental safety), Note on annexing. Our real loss numbers are kept inside the Loss paragraph (mood under 10% for 30 days, population falling 90 days while under half the start, population under a tenth ends at once) and one grey "Now: x of 30 / y of 90" line keeps the live counters visible.
 - Small screens: at max-height 440px the body drops to 12.5px/1.45, at max-width 440px to 13px/1.5, so the whole text fits with no inner scroll at 844x390, 640x360 and 360x640.
 - Gates: explain_gate 844x390 / 640x360 / 360x640 all BAD [], browser_gate menu22 PASS, touch_probe 37 controls, none under 44px.
+
+## #83 pk28 — research tree polish (card scale, muted locks, teal frame, right-edge back)
+- Cards 232x74 -> 200x56 at 1280 (ref06 card is ~183x63), so six rows fit on screen instead of four; column gap 18->14, row gap 16->12.
+- Icons 46px -> 34px. Names 11px, clamped to two lines, so "Rare Earth Metal Factory" wraps like ref instead of being squashed.
+- Locked cards: grey silhouette filter replaced by sepia(.28) saturate(.55) brightness(.97), so locked art keeps its colour and reads as muted rather than dead.
+- First-column (tier I) cards that are unlocked and not maxed get a small green ">>" pill at the end of the progress row, like ref06; hidden on locked cards.
+- Connectors shortened to the new gaps and darkened to #8a7346 so the dashed lines read clearly.
+- Tree frame: .branch2 is transparent with 8px padding, a 12px dark teal border drawn by a ::after overlay, and the parchment lives on the header + scroll area inside it, so the map shows through at the outer edge instead of a full-screen parchment. The tree scroll area needed min-height:0 - without it the flex child grew past the frame and cards drew over the map below it.
+- Back control moved from the top-left to the right edge of the header as a teal round button (order:3, margin-left:auto); the branch-bonus text no longer pushes it away.
+- Small screens: cards 50px, icons 30px, names 10.5px under max-height 420px.
+- Tier layout untouched: five columns, tiers I-V, same mechanics and numbers.
+- Gates: explain_gate 844x390 / 640x360 / 360x640 all BAD [], browser_gate menu22 PASS, touch_probe 37 controls none under 44px.
