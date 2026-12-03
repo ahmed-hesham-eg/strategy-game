@@ -20,7 +20,7 @@ function setup(){
     var gr=g.createRadialGradient(x,y,2,x,y,r);gr.addColorStop(0,'rgba(255,255,255,.85)');gr.addColorStop(1,'rgba(255,255,255,0)');
     g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
   cloudSpr=c;
-  for(var j=0;j<16;j++)clouds.push({x:rnd(0,7200),y:rnd(200,3300),s:rnd(.8,2.2),v:rnd(.6,1.6),a:rnd(.14,.3)});
+  /* clouds removed: the reference map has no cloud layer; these read as pale smudges in open sea */
   resize();return true}
 function resize(){
   var w=document.getElementById('mapw');if(!w||!cv)return;

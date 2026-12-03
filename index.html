@@ -640,6 +640,16 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
+
+
+
+
+
+
+
+
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -1255,13 +1265,13 @@ function buildMap(){
   const G={des:['#e2c488','#c8a062'],tem:['#9ab55e','#6f9440'],trop:['#6aa653','#3f8434'],tun:['#d9dfc8','#aab59a'],ste:['#cdbb7e','#a99a58']};
   for(const k in G)d+='<linearGradient id="g_'+k+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+G[k][0]+'"/><stop offset="1" stop-color="'+G[k][1]+'"/></linearGradient>';
   d+='<radialGradient id="sea" cx=".4" cy=".5" r=".9"><stop offset="0" stop-color="#2a76a8"/><stop offset="1" stop-color="#174a76"/></radialGradient><pattern id="wv" width="40" height="22" patternUnits="userSpaceOnUse"><path d="M0 11q10-8 20 0t20 0" fill="none" stroke="#ffffff22" stroke-width="1.5"/></pattern><pattern id="tx" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1" fill="#00000014"/><circle cx="10" cy="10" r="1.2" fill="#ffffff22"/></pattern></defs>';
-  d+='<rect x="-3000" y="-3000" width="13200" height="12000" fill="#0d4a68"/><pattern id="foldpat" width="500" height="500" patternUnits="userSpaceOnUse"><image href="assets/map/fold_tile.png" x="0" y="0" width="500" height="500" preserveAspectRatio="none"/></pattern><clipPath id="landclip">'+MAP.map(function(m){return '<path d="'+m.d+'"/>'}).join('')+'</clipPath><g id="world"><image href="data:image/jpeg;base64,'+window.RELIEF+'" x="0" y="-501.94" width="7200" height="4633.37" preserveAspectRatio="none"/><g clip-path="url(#landclip)"><rect x="0" y="-501.94" width="7200" height="4633.37" fill="url(#foldpat)"/></g>';
-  MAP.forEach(m=>{d+='<path class="cp" data-i="'+m.id+'" d="'+m.d+'" fill="#000" fill-opacity=".001" stroke="#ffffff" stroke-opacity=".8" stroke-width="1" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'});
+  d+='<rect x="-3000" y="-3000" width="13200" height="12000" fill="#3a6a84"/><clipPath id="landclip">'+MAP.map(function(m){return '<path d="'+m.d+'"/>'}).join('')+'</clipPath>'+'<g id="world" style="will-change:transform"><rect x="-3000" y="-3000" width="13200" height="12000" fill="#3a6a84"/><g id="shelf">'+MAP.map(function(m){return '<path d="'+m.d+'" fill="none" stroke="#a9d2e2" stroke-opacity=".30" stroke-width="7" stroke-linejoin="round"/>'}).join('')+'</g><g clip-path="url(#landclip)" id="landlay"><image id="landlo" href="assets/map/landbake.jpg" x="0" y="-501.94" width="7200" height="4633.37" preserveAspectRatio="none"/><g id="landhi" style="display:none"></g></g>'+'<g clip-path="url(#landclip)" id="coastedge">'+MAP.map(function(m){return '<path d="'+m.d+'" fill="none" stroke="#4a3719" stroke-opacity=".30" stroke-width="1.1" stroke-linejoin="round"/>'}).join('')+'</g>';
+  MAP.forEach(m=>{d+='<path class="cp" data-i="'+m.id+'" d="'+m.d+'" fill="#000" fill-opacity=".001" stroke="#ffffff" stroke-opacity="1" stroke-width="1.35" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'});
   d+='</g><g id="ov"></g>';svg.innerHTML=d;
   V.k=Math.max(.22,MW/1546*.45);const [mx,my]=mproj(-42,34);V.x=MW/2-mx*V.k;V.y=MH/2-my*V.k;clampV();drawMap()}
 function clampV(){const w=7200*V.k;V.x=Math.min(100,Math.max(MW-w-100,V.x));const top=mproj(0,83)[1]*V.k;V.y=Math.min(-top+60,Math.max(MH-mproj(0,-58)[1]*V.k-4,V.y))}
 let drawQ=0;function drawMap(){if(drawQ)return;drawQ=requestAnimationFrame(()=>{drawQ=0;paintMap()})}
-function paintMap(){
+function paintMap(){if(window.__lk!==undefined&&window.__lk!==V.k){clearTimeout(window.__rt);window.__rt=setTimeout(function(){var im=document.querySelector('#landlay image');if(im){im.style.opacity='0.999';requestAnimationFrame(function(){im.style.opacity=''})}},150)}window.__lk=V.k;try{var _hi=document.getElementById('landhi'),_lo=document.getElementById('landlo');if(_hi&&_lo){var _w=V.k>=0.9;if(_w&&!_hi.childNodes.length){for(var _j=0;_j<4;_j++)for(var _i=0;_i<4;_i++){var _t=document.createElementNS('http://www.w3.org/2000/svg','image');var _yb=[0,1158,2316,3475,4633],_xb=[0,1800,3600,5400,7200];_t.setAttribute('href','assets/map/lt_'+_i+'_'+_j+'.jpg');_t.setAttribute('x',_xb[_i]);_t.setAttribute('y',(-501.94+_yb[_j]).toFixed(2));_t.setAttribute('width',_xb[_i+1]-_xb[_i]);_t.setAttribute('height',_yb[_j+1]-_yb[_j]);_t.setAttribute('preserveAspectRatio','none');_hi.appendChild(_t)}}if(_w!==(_hi.style.display!=='none')){_hi.style.display=_w?'':'none';_lo.style.display=_w?'none':''}}}catch(e){}
   const k=V.k;$('#world').setAttribute('transform','translate('+V.x+' '+V.y+') scale('+k+')');
   let o='';
   // own / captured outlines
@@ -1326,14 +1336,7 @@ function doTrade(inst){const p=trPrice(),dd=trDays(),gm=Math.max(2,Math.round(p/
   S.q.push({t:'trade',res:TR.res,qty:TR.q,left:dd,iso:TR.iso});toast('Contract signed: delivery in '+dd+' days');closeModal();updHUD();refreshOpen()}
 /* ================= INFO MODAL ================= */
 function popRules(){infoModal('Population','<p class="pt">If the population declines by more than ten times, the game ends with a revolt.</p><p class="pt">To increase the birth rate: keep taxes low, keep a food surplus, and raise funding for healthcare, law enforcement and environmental safety.</p><p class="pt">Annexing territory is the fastest way to grow your population.</p><p class="pt">Now: '+fc(S.pop)+' people, '+(S.popDelta>=0?'+':'')+fc(S.popDelta)+' a day. '+(foodSurplus()>=0?'Food surplus: ':'Food deficit: ')+fc(Math.abs(foodSurplus()))+' a day.</p>','man',['Resources','openRes(0)'])}
-/* relief detail tiles: finer terrain loads as you zoom in */
-(function(){const T={2:{c:4,r:3,w:1800,h:1545,u:1},3:{c:6,r:4,w:1200,h:1158.667,u:1.5},4:{c:8,r:6,w:900,h:900,u:2.5}},Y0=-501.94,H=4633.37;
- function lvl(){const e=V.k*(window.devicePixelRatio||1);return e>1.7?4:e>.9?3:e>.42?2:1}
- window.reliefTiles=function(){try{const L=lvl(),w=document.getElementById('world');if(!w)return;let g=document.getElementById('rtiles');if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id='rtiles';const im=w.querySelector('image');im.after(g)}
-  ['2','3','4'].forEach(n=>{let q=document.getElementById('rt'+n);if(!q){q=document.createElementNS('http://www.w3.org/2000/svg','g');q.id='rt'+n;g.appendChild(q)}q.style.display=(+n<=L&&L>1)?'':'none'});
-  if(L<2)return;const x0=-V.x/V.k-20,x1=(MW-V.x)/V.k+20,y0=-V.y/V.k-20,y1=(MH-V.y)/V.k+20;
-  for(let n=Math.max(2,L-1);n<=L;n++){const t=T[n],q=document.getElementById('rt'+n);for(let r=0;r<t.r;r++)for(let c=0;c<t.c;c++){const X=c*t.w,Y=Y0+r*t.h,Wd=t.w,Ht=(r===t.r-1)?(Y0+H-Y):t.h;if(X>x1||X+Wd<x0||Y>y1||Y+Ht<y0)continue;const id='rt_'+n+'_'+c+'_'+r;if(document.getElementById(id))continue;const im=document.createElementNS('http://www.w3.org/2000/svg','image');im.id=id;im.setAttribute('x',X);im.setAttribute('y',Y);im.setAttribute('width',Wd+.6);im.setAttribute('height',Ht+.6);im.setAttribute('preserveAspectRatio','none');im.style.opacity=0;im.style.transition='opacity .3s';im.addEventListener('load',()=>{im.style.opacity=1});im.setAttribute('href','relief/L'+n+'_'+c+'_'+r+'.jpg');q.appendChild(im)}}}catch(e){window.RTERR=''+e}};
- let lk='';setInterval(()=>{try{if(typeof V==='undefined'||!document.getElementById('world'))return;const k=[V.k,V.x|0,V.y|0].join();if(k===lk)return;lk=k;reliefTiles()}catch(e){}},250)})();
+window.reliefTiles=function(){};
 if(location.hash==='#tiles22')setTimeout(()=>{try{S.name='T';S.pick=false;beginGame('EGY');closeModal();centerOn('EGY',2.4);setTimeout(()=>{const a=[...document.querySelectorAll('#rtiles image')];const pre=document.createElement('pre');pre.textContent='TILES22 '+JSON.stringify({dpr:window.devicePixelRatio,n:a.length,ok:a.filter(i=>i.style.opacity==='1').length,ids:a.map(i=>i.id),err:window.RTERR,t0:window.RT0,g:!!document.getElementById('rtiles'),w:!!document.getElementById('world'),k:V.k,x:V.x,y:V.y,mw:MW});document.body.appendChild(pre)},3000)}catch(e){document.body.innerHTML='<pre>TILES22ERR '+e+'</pre>'}},1500);
 if(location.hash==='#start22')setTimeout(()=>{try{const o={};['USA','EGY','KEN','CHN'].forEach(k=>{S.name='T';S.pick=false;beginGame(k);closeModal();o[k]=Object.assign({},S.res)});const pre=document.createElement('pre');pre.textContent='START22 '+JSON.stringify(o);document.body.appendChild(pre)}catch(e){document.body.innerHTML='<pre>START22ERR '+e+'</pre>'}},1500);
 /* ================= RESEARCH ================= */
@@ -6359,7 +6362,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261203111330';
+window.BUILD50='20261203144404';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -11132,7 +11135,7 @@ var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribut
 s.innerHTML='<filter id="m9f" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix in="SourceGraphic" type="saturate" values="2.5" result="sat"/><feComponentTransfer in="sat" result="con"><feFuncR type="linear" slope="1.34" intercept=".02"/><feFuncG type="linear" slope="1.12" intercept=".0"/><feFuncB type="linear" slope="1.0" intercept="-.12"/></feComponentTransfer><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -9 0 9 0 -0.32" result="mask"/><feFlood flood-color="#245f9f" flood-opacity=".97"/><feComposite in2="mask" operator="in" result="sea"/><feColorMatrix in="mask" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1 1" result="land"/><feTurbulence type="fractalNoise" baseFrequency=".42" numOctaves="3" seed="4" result="nz"/><feColorMatrix in="nz" type="matrix" values="0 0 0 0 .06  0 0 0 0 .10  0 0 0 0 .03  .42 0 0 0 -.24" result="nz2"/><feComposite in="nz2" in2="land" operator="in" result="tex"/><feTurbulence type="fractalNoise" baseFrequency=".006 .035" numOctaves="2" seed="11" result="wv"/><feColorMatrix in="wv" type="matrix" values="0 0 0 0 .62  0 0 0 0 .82  0 0 0 0 .95  0 .5 0 0 -.16" result="wv2"/><feComposite in="wv2" in2="mask" operator="in" result="wvc"/><feGaussianBlur in="land" stdDeviation="13" result="lb"/><feFlood flood-color="#63d8e6" flood-opacity=".82"/><feComposite in2="lb" operator="in" result="sh0"/><feComposite in="sh0" in2="mask" operator="in" result="sh"/><feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="3" seed="7" result="bump0"/><feGaussianBlur in="bump0" stdDeviation="2.8" result="bump"/><feDiffuseLighting in="bump" lighting-color="#ffffff" surfaceScale="7" result="rel"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting><feComponentTransfer in="rel" result="relx"><feFuncR type="linear" slope="1.35" intercept="-.34"/><feFuncG type="linear" slope="1.35" intercept="-.34"/><feFuncB type="linear" slope="1.35" intercept="-.34"/></feComponentTransfer><feComposite in="relx" in2="land" operator="in" result="relc"/><feComponentTransfer in="relc" result="rel2"><feFuncA type="linear" slope=".5" intercept="0"/></feComponentTransfer><feMerge><feMergeNode in="con"/><feMergeNode in="tex"/><feMergeNode in="rel2"/><feMergeNode in="sea"/><feMergeNode in="wvc"/><feMergeNode in="sh"/></feMerge></filter>';
 document.body.appendChild(s);
 var st=document.createElement('style');st.id='m9acss';
-st.textContent='#world>image,#rtiles{filter:url(#m9f)}#vig22{opacity:.1}#world path.cp{stroke:rgba(255,255,255,.85)!important;stroke-width:.9px!important}html body #app #toast{margin-top:min(150px,calc(100vh - 250px))!important}';
+st.textContent='#vig22{opacity:.1}#world path.cp{stroke:rgba(255,255,255,.85)!important;stroke-width:.9px!important}html body #app #toast{margin-top:min(150px,calc(100vh - 250px))!important}';
 document.head.appendChild(st);
 })();
 </script>
@@ -11266,49 +11269,7 @@ window.openCountry34=function(){var r=_oc34.apply(this,arguments);try{var bn=doc
 
 
 <script>
-/* M9a4: bake the m9f map filter into the map images once (the live filter re-rasterized every pan/zoom frame) */
-(function(){
-var pending={};
-function src(el){return el.getAttribute('href')||el.getAttribute('xlink:href')||el.src||''}
-function bake(el){
- try{
-  if(el.dataset.b9)return;var u=src(el);if(!u||pending[u])return;pending[u]=1;
-  var im=new Image();
-  im.onload=function(){try{
-   var w=im.naturalWidth,h=im.naturalHeight;
-   if(!w||!h){el.dataset.b9='1';return}
-   var cv=document.createElement('canvas');cv.width=w;cv.height=h;
-   var cx=cv.getContext('2d');
-   try{cx.filter='url(#m9f)'}catch(e){}
-   cx.drawImage(im,0,0);
-   /* verify the filter really applied (Chrome silently drops it on some tiles); if not, keep the live CSS filter instead of baking a raw image */
-   try{
-    var sx=Math.round(w*.13),sy=Math.round(h*.37);
-    var withF=cx.getImageData(sx,sy,1,1).data;
-    var cv2=document.createElement('canvas');cv2.width=1;cv2.height=1;var cx2=cv2.getContext('2d');
-    cx2.drawImage(im,sx,sy,1,1,0,0,1,1);
-    var raw0=cx2.getImageData(0,0,1,1).data;
-    if(withF[0]===raw0[0]&&withF[1]===raw0[1]&&withF[2]===raw0[2]){el.dataset.b9f='1';delete pending[u];return}
-   }catch(e){}
-   cv.toBlob(function(bl){try{
-    if(!bl){el.dataset.b9='1';return}
-    var ou=URL.createObjectURL(bl);
-    var tn=el.tagName.toLowerCase();
-    if(tn==='image'){el.setAttribute('href',ou);el.removeAttribute('xlink:href')}
-    else el.src=ou;
-    el.setAttribute('class',(el.getAttribute('class')||'')+' b9');el.dataset.b9='1';
-   }catch(e){}},'image/png');
-  }catch(e){}};
-  im.onerror=function(){el.dataset.b9='1'};
-  im.src=u;
- }catch(e){}
-}
-function sweep(){try{var L=document.querySelectorAll('#world>image:not(.b9):not([data-b9f]),#rtiles image:not(.b9):not([data-b9f])');for(var i=0;i<L.length;i++)bake(L[i])}catch(e){}}
-var st=document.createElement('style');st.id='m9a4css';st.textContent='#world>image:not(.b9),#rtiles image:not(.b9){filter:url(#m9f)}';document.head.appendChild(st);
-var old=document.getElementById('m9acss');
-if(old)old.textContent=old.textContent.replace('#world>image,#rtiles{filter:url(#m9f)}','');
-setInterval(sweep,400);setTimeout(sweep,300);
-})();
+/* M9a4 bake disabled: map layers now carry their own shading */
 </script>
 
 
@@ -11798,6 +11759,16 @@ html body .branch2 .bcos{position:absolute!important;left:7px!important;bottom:4
 html body .branch2 .b31back{width:34px!important;height:34px!important}
 html body .branch2 .b31info{width:22px!important;height:22px!important;font-size:12px!important}}
 </style>
+
+
+
+
+
+
+
+
+
+
 
 
 
