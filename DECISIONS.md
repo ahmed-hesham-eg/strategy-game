@@ -346,3 +346,11 @@ All dialogs now size to min(62vw, 830px) (full width under 700px). Banner title 
 - The first pk30 build set font-family with double quotes inside a double-quoted style attribute, which broke the attribute and left both cards on Georgia 11-15px. Fixed by dropping the quoted family names (Roboto,Arial,system-ui,sans-serif) and by moving the population paragraphs' font into the .m3p/.m3pc rules. Verified by computed style: both cards now report Roboto 14px at 1280.
 - Military card narrowed from 626px to 540px so the short paragraph does not leave a wide empty band on the right; inner padding 96/20.
 - explain_gate 844x390 BAD [] after the change.
+
+## pk36 - land/sea rebuild after verifier FAIL on pk35 (2026-12-03)
+- Map mask source: land for shading, snow and sea shelf now comes from the vector country paths (MAP), rasterised to /downloads/landmask.png at 1800x1158 with viewBox "0 -501.94 7200 4633.37". Deriving land from relief colours was wrong: bright sea ice read as land, which is what put snow haze and shelf halos in open ocean.
+- Snow: inland-eroded mask AND bright neutral relief pixels AND polar rows only. Ice caps and peaks only; never flat desert.
+- Shelf: 4-5px band from the mask (opening 3px first so tiny islets get no halo), alpha x0.72, colour (150,205,220).
+- Landshade: percentile-normalised luminance ramp (1st/99th over land) instead of a clipped med/hi ramp, gain 0.48, brightness 1.06, tint 1.00/1.05/1.16, grain 2.0. Clipping was what flattened bright sand.
+- Land base tan #fbe8bc. Targets: mean near ref07 [212,186,143], local detail (lf) above pk34, std not below pk34.
+- Never quantise the shelf PNG: 64-colour quantisation produced blotchy offshore haze.
