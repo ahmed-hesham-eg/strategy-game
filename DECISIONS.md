@@ -394,3 +394,6 @@ pk48's global cast failed its goal: the desert got brighter and creamier, not mo
 
 ## pk51 - loading state on the title screen
 Playtester: on a cold load the title did nothing for 20-30 s with no indicator. Cause: early60.css hides the legacy Start button (#start .stc) so the pk46/pk49 wait state on it is never visible, and the premium menu (#menu60) is only built by prem60.js at the very end of the body. Fix: a spinner and "Loading..." drawn by #start::before/::after (early60.css, first paint) that disappear as soon as #menu60 exists (:has). No script, no markup change.
+
+## pk52 - coast casing in the land bake (+ pk51 spinner merged)
+A thin warm-brown casing on the land side of every coastline, baked into the land image so it costs nothing at runtime. Land mask from the bake itself (blue-dominant = sea). Distance from coast computed at half resolution; band 6 px (7200 space), falloff power 1.5, strength 0.55 toward a dark warm tint (0.62,0.55,0.46 multiplier). Applied to land pixels only; sea pixels re-injected from the source, so sea stays unchanged. Subtle by design: it sharpens the coast edge without darkening inland terrain. Source master = pk50 bake (lbE).
