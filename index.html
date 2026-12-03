@@ -5015,6 +5015,23 @@ function syncDone(){if(S&&typeof S.rdone==='number')S.rdone=rcards();return rcar
 window.rcards22=rcards;
 function open2(){syncDone();return rcards()>=8}
 window.open2=open2;window.rcards22=rcards;
+function branchInfo31(){
+  try{
+    const F='font-family:Roboto,Arial,system-ui,sans-serif;font-size:14px;line-height:1.55';
+    const t=RTREE[RB]||{n:'Branch',eff:''};
+    const labs=(S.rcur?1:0)+(S.rcur2?1:0), openLabs=open2()?2:1, ct=contracts(), cutp=Math.round(cut()*100);
+    const row=function(a,b){return '<div style="display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid #c9b48955"><span>'+a+'</span><b>'+b+'</b></div>'};
+    const h='<div style="padding:14px 18px 8px;'+F+'">'
+      +'<div style="font-weight:700;font-size:15px;margin-bottom:6px">'+t.n+' branch</div>'
+      +row('Branch bonus','+'+Math.round(rbonus(RB)*100)+'%'+(t.eff?' ('+t.eff+')':''))
+      +row('Labs open',labs+' of '+openLabs)
+      +row('Contracts',ct?ct+' active, -'+cutp+'% time':'none')
+      +row('Tiers done',(function(){let d=0,n=0;for(let r=0;r<NR;r++)for(let c=0;c<5;c++){n++;if(nlv(RB,r,c)>=5)d++}return d+' of '+n})())
+      +'</div>'
+      +'<div class="mfoot" style="justify-content:center;padding:4px 14px 12px"><div class="btn green" onclick="closeModal()">Close</div></div>';
+    fmodal(mdl(h,'min(420px,calc(100% - 14px))'));const _b=document.querySelector('#f2 .dlg');if(_b)_b.classList.add('m3bi');return 1}catch(e){console.log('branchInfo31',e);return 0}}
+window.branchInfo31=branchInfo31;
+
 function contracts(){let n=0;for(const k in S.fl)if(S.fl[k]&&S.fl[k].research&&!S.cap[k])n++;return n}
 function cut(){return Math.min(.4,.08*contracts())}
 const _td=tickDay;tickDay=function(){_td.apply(this,arguments);try{if(S.rcur2){S.rcur2.left--;if(S.rcur2.left<=0){const r=S.rcur2;S.rs[r.b][r.r][r.c]++;S.rdone++;toast(RTREE[r.b].rows[r.r][r.c]+' level '+S.rs[r.b][r.r][r.c]);S.rcur2=null}}}catch(e){}};
@@ -5049,7 +5066,7 @@ renderBranch=function(){ens();const t=RTREE[RB];
     +'</div>'}
   h+='</div>'}
  h+='</div></div>';
- fshow('branch','<div class="branch2">'+h+'</div>',{full:1,re:renderBranch});setNav(null)};
+ h+='<div class="b31side"><div class="b31back" onclick="openResearch()">'+ic('back',22)+'</div><div class="b31info" onclick="branchInfo31()">i</div></div>';fshow('branch','<div class="branch2">'+h+'</div>',{full:1,re:renderBranch});setNav(null)};
 openResearch=function(){ens();let h='<div class="bn"><span>Research</span></div><div class="sbody">@@ST@@<div class="rgrid">';
  Object.keys(RTREE).forEach(k=>{const t=RTREE[k];let done=0,nxt='',cost='';for(let r=0;r<NR;r++)for(let c=0;c<5;c++){if(nlv(k,r,c)>=1)done++;if(!nxt&&nlv(k,r,c)<5&&!nlocked(k,r,c)){nxt=t.rows[r][c];cost=realDays50(k,r,c)}}
   h+='<div class="rcard'+(k==='space'&&branchLv(k)===0?' gray':'')+'" onclick="openBranch(\''+k+'\')"><div class="rimg">'+researchPhoto(t.art,k)+'</div><div class="rstrip">'+nxt+'<b>'+(cost>=120?daysTxt42(cost).replace(' years','y').replace(' months',' mo').replace(' weeks',' wk'):cost+' d.')+'</b></div><div class="rname">'+t.n+'</div><div class="rcost">'+done+'/'+NR*5+'</div><div class="pbar"><i style="width:'+Math.round(done/(NR*5)*100)+'%"></i></div></div>'});
@@ -11692,7 +11709,11 @@ var st=document.createElement('style');st.id='m9tree5';st.textContent=[
 '.branch2{position:fixed;inset:0;z-index:60;background:transparent;padding:8px;display:flex;flex-direction:column;font-family:Georgia,serif;color:#3b2c12}',
 '.branch2::after{content:"";position:absolute;inset:8px;border:12px solid #17453c;pointer-events:none;z-index:8}',
 '.branch2 .bhd{display:flex;align-items:center;gap:10px;padding:6px 12px;margin:12px 12px 0;border-radius:6px 6px 0 0;background:linear-gradient(#2f6b5e,#1d4a41);color:#f7efd9;font-weight:700;font-size:15px;flex:none}',
-'.branch2 .bhd .back{order:3;margin-left:auto;width:46px;height:46px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(#3f9d8b,#1d5a4c);border:2px solid #0f3a2c;color:#f7efd9;cursor:pointer;box-shadow:0 1px 2px #0006}',
+'.branch2 .bhd .back{display:none}',
+'.branch2 .b31side{position:absolute;right:10px;top:50%;transform:translateY(-50%);z-index:14;display:flex;flex-direction:column;gap:10px;align-items:center}',
+'.branch2 .b31back{width:46px;height:46px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(#3f9d8b,#1d5a4c);border:2px solid #0f3a2c;color:#f7efd9;cursor:pointer;box-shadow:0 2px 5px #0007}',
+'.branch2 .b31info{width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(#f2d07a,#c9992c);border:2px solid #7a5a12;color:#3b2c12;font:700 14px/1 Roboto,Arial,sans-serif;cursor:pointer;box-shadow:0 1px 3px #0006}',
+
 '.branch2 .bhd em{margin-left:0;font-style:normal;font-size:11px;opacity:.85}',
 '.branch2 .btree{flex:1;min-height:0;overflow:auto;padding:14px 18px;margin:0 12px 12px;border-radius:0 0 6px 6px;background:radial-gradient(circle at 30% 20%,rgba(246,236,214,.82),rgba(230,214,180,.82) 60%,rgba(217,196,155,.82) 100%)}',
 '.branch2 .bcols{display:flex;gap:14px;min-height:100%}',
@@ -11741,6 +11762,7 @@ html body .dlg.m3mil .mfoot{flex-direction:column!important;align-items:center!i
 html body .dlg.m3mil .btn.teal{background:linear-gradient(180deg,#63dccf,#259f97)!important;border:0!important;box-shadow:inset 0 1px 0 #a6ece2,0 2px 6px #0005!important;color:#06312d!important;font-family:Roboto,Arial,system-ui,sans-serif!important;font-size:15px!important;font-weight:600!important;border-radius:9px!important;height:44px!important;min-width:230px!important;line-height:44px!important;text-align:center!important;text-shadow:none!important}
 html body .dlg.m3mil .m3close{cursor:pointer;font-family:Roboto,Arial,system-ui,sans-serif!important;font-size:15px!important;font-weight:400!important;color:#3d3324!important;text-decoration:none!important;padding:2px 12px!important;text-align:center!important}
 html body .dlg.m3pop{width:min(700px,calc(100% - 14px))!important}
+html body .dlg.m3bi{width:min(420px,calc(100% - 14px))!important}
 html body .dlg.m3pop .m3p{font-family:Roboto,Arial,system-ui,sans-serif;font-size:15.5px;line-height:1.45;margin:0 0 8px}
 html body .dlg.m3pop .m3pad{padding:2px 24px 18px!important}
 html body .dlg.m3pop .m3p:last-child{margin-bottom:10px}
