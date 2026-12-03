@@ -397,3 +397,6 @@ Playtester: on a cold load the title did nothing for 20-30 s with no indicator. 
 
 ## pk52 - coast casing in the land bake (+ pk51 spinner merged)
 A thin warm-brown casing on the land side of every coastline, baked into the land image so it costs nothing at runtime. Land mask from the bake itself (blue-dominant = sea). Distance from coast computed at half resolution; band 6 px (7200 space), falloff power 1.5, strength 0.55 toward a dark warm tint (0.62,0.55,0.46 multiplier). Applied to land pixels only; sea pixels re-injected from the source, so sea stays unchanged. Subtle by design: it sharpens the coast edge without darkening inland terrain. Source master = pk50 bake (lbE).
+
+## pk54 - title spinner no longer needs :has
+Playtester still saw no loading indicator on pk52. Likely cause: pk51 hid the spinner with #start:not(:has(#menu60)), and browsers without :has support (older Android WebViews, Safari before 15.4) drop the whole rule, so no spinner at all. Now the spinner pseudo-elements use z-index:-1 inside #start's stacking context, so the opaque menu simply paints over them once built. Plain CSS, works everywhere.

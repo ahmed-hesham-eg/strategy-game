@@ -2,7 +2,7 @@
 html,body{background:radial-gradient(ellipse at 68% 55%,#4a2c17 0%,#241609 48%,#0c0704 100%)}
 #start{background:radial-gradient(ellipse at 68% 55%,#4a2c17 0%,#241609 48%,#0c0704 100%)!important}
 #start .stc{display:none!important}
-/* pk51: visible loading state on the title until the premium menu (#menu60) exists */
-#start:not(:has(#menu60))::before{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-30px 0 0 -17px;border:3px solid #f1dc8c55;border-top-color:#f1dc8c;border-radius:50%;animation:ld51 .9s linear infinite}
-#start:not(:has(#menu60))::after{content:"Loading\2026";position:absolute;left:0;right:0;top:50%;margin-top:18px;text-align:center;color:#f1dc8c;font:15px Georgia,serif;letter-spacing:2px;text-shadow:0 1px 3px #000}
+/* pk51: visible loading state on the title until the premium menu (#menu60) covers it (z-index:-1 puts it under the menu; no :has, so old WebViews work too) */
+#start::before{content:"";z-index:-1;position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-30px 0 0 -17px;border:3px solid #f1dc8c55;border-top-color:#f1dc8c;border-radius:50%;animation:ld51 .9s linear infinite}
+#start::after{content:"Loading\2026";z-index:-1;position:absolute;left:0;right:0;top:50%;margin-top:18px;text-align:center;color:#f1dc8c;font:15px Georgia,serif;letter-spacing:2px;text-shadow:0 1px 3px #000}
 @keyframes ld51{to{transform:rotate(360deg)}}
