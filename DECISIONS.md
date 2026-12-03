@@ -293,3 +293,10 @@ All dialogs now size to min(62vw, 830px) (full width under 700px). Banner title 
 - m9army4 had a broken block: string concatenation mixed with array commas, so most of its rules never parsed. Rewritten as a single array join.
 - Research cards: rank title now sits in a cream band with gold hairlines, matching ref04's grammar (art with name over it -> rank band -> fraction -> green bar).
 - Badge row: 7 slots audited live, each opens an existing panel (State affairs, Treasury, Government, Build, Army, Choose a country, Research). No slot added or removed.
+
+## #80 pk25 — research branch tree laid out like ref06/10/17
+- The live branch screen was a later override (dual labs, contracts, SVG connector lines), not the early renderBranch(); the rewrite targets that override so the logic stays (labs, contracts, costs, realLeft50).
+- Layout: five wide columns of node cards (232x74 at desktop, 240x62 at short heights) on parchment, no panel chrome, dashed connectors drawn in CSS between neighbours. Level chip in the corner shows the tier roman numeral, a tick when maxed, a play mark while running.
+- Card content kept from our data: art icon, node name, clock + days (remaining days when running), progress bar, level x/5. No new numbers, no new mechanics, English only.
+- All five columns fit 1280 wide without scrolling; below that the tree scrolls horizontally, as MA3's does.
+- Verified all four branches (eco/war/dip/space) at 1280x576, 844x390, 640x360, 360x640: 37 nodes each, no console errors.

@@ -621,6 +621,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -1483,11 +1484,17 @@ function openResearch(){
   h+='</div><div class="rstat">'+(S.rcur?'Researching: '+RTREE[S.rcur.b].rows[S.rcur.r][S.rcur.c]+' ('+S.rcur.left+' d. left)':'Lab is idle. Pick a branch.')+'</div></div>';
   fshow('research',dlg(h,{cls:'res',w:'min(640px,calc(100% - 16px))'}),{re:openResearch});setNavMain(4)}
 function renderBranch(){const t=RTREE[RB];
-  let h='<div class="bhd"><div class="back" onclick="openResearch()">'+ic('back',18)+'</div><span>'+t.n+'</span><em>Branch bonus +'+Math.round(rbonus(RB)*100)+'% ('+t.eff+')</em></div><div class="ngrid">';
-  for(let r=0;r<5;r++)for(let c=0;c<5;c++){const lv=nlv(RB,r,c),lk=nlocked(RB,r,c),run=S.rcur&&S.rcur.b===RB&&S.rcur.r===r&&S.rcur.c===c;const nm=t.rows[r][c];const cs=rcost(RB,r,c);
-    h+='<div class="ncell'+(c<4?' hl':'')+(r<4?' vl':'')+'"><div class="node2'+(lk?' lock':'')+(lv>=5?' max':'')+(run?' run':'')+'" onclick="nodeClick('+r+','+c+')"><div class="ni2">'+ic(nodeIcon(RB,nm),22)+'</div><div class="nm2">'+nm+'</div><div class="tr2" style="background:'+TCOL[c]+'">'+ROM[c]+'</div><div class="nb">'+ic('clock',12)+cs+'<div class="pb2"><i style="width:'+(lv*20)+'%"></i></div>'+lv+'/5</div></div></div>'}
-  h+='</div>';
-  fshow('branch','<div class="branch">'+h+'</div>',{full:1,re:renderBranch});setNav(null)}
+  let h='<div class="bhd"><div class="back" onclick="openResearch()">'+ic('back',18)+'</div><span>'+t.n+'</span><em>Branch bonus +'+Math.round(rbonus(RB)*100)+'% ('+t.eff+')</em></div><div class="btree"><div class="bcols">';
+  for(let c=0;c<5;c++){h+='<div class="bcol">';
+    for(let r=0;r<5;r++){const lv=nlv(RB,r,c),lk=nlocked(RB,r,c),run=S.rcur&&S.rcur.b===RB&&S.rcur.r===r&&S.rcur.c===c;const nm=t.rows[r][c];const cs=rcost(RB,r,c);
+      h+='<div class="bnode'+(lk?' lock':'')+(lv>=5?' max':'')+(run?' run':'')+'" onclick="nodeClick('+r+','+c+')">'
+        +'<div class="bchip">'+(lv>=5?'\u2713':(run?'\u25b6':(ROM[c]||'I')))+'</div>'
+        +'<div class="bart22">'+ic(nodeIcon(RB,nm),32)+'</div>'
+        +'<div class="bmain"><div class="bnm">'+nm+'</div><div class="brow"><span class="bcos">'+ic('clock',12)+cs+'</span><div class="bpb"><i style="width:'+(lv*20)+'%"></i></div><span class="blv">'+lv+'/5</span></div></div>'
+        +'</div>'}
+    h+='</div>'}
+  h+='</div></div>';
+  fshow('branch','<div class="branch2">'+h+'</div>',{full:1,re:renderBranch});setNav(null)}
 function nodeClick(r,c){const nm=RTREE[RB].rows[r][c],lv=nlv(RB,r,c);if(nlocked(RB,r,c)){toast('Research the previous card in the row first');return}
   const cs=rcost(RB,r,c),gm=Math.max(1,Math.ceil(cs*.5));const bonus=Math.round(rbonus(RB)*100);
   const h='<div class="bn"><span>'+nm+'</span></div><div class="mbody"><div class="mic">'+ic(nodeIcon(RB,nm),56)+'</div><div class="pt">Tier '+ROM[c]+'. Level '+lv+'/5.<br>Each level adds 1% to the '+RTREE[RB].n+' branch bonus ('+RTREE[RB].eff+'). Branch bonus now: +'+bonus+'%.<br>'+(S.rcur?'<span class="red">The lab is busy with another card.</span>':'')+'</div></div>'
@@ -5012,10 +5019,17 @@ function lines(){const g=document.querySelector('.ngrid');if(!g)return;let sv=g.
  for(let r=0;r<NR;r++)for(let c=1;c<5;c++){const to=P(r,c);if(!to)continue;pre(RB,r,c).forEach(p=>{const fr=P(p[0],p[1]);if(!fr)return;const ok=nlv(RB,p[0],p[1])>=1;const mx=(fr.r+to.l)/2;d+='<path d="M'+fr.r+' '+fr.y+'C'+mx+' '+fr.y+' '+mx+' '+to.y+' '+to.l+' '+to.y+'" fill="none" stroke="'+(ok?'#3f9a3a':'#8a7a5a')+'" stroke-width="'+(ok?2.5:2)+'" '+(ok?'':'stroke-dasharray="4 3" ')+'stroke-linecap="round"/>'})}
  g.insertAdjacentHTML('afterbegin','<svg class="pl22" width="'+w+'" height="'+h+'" style="position:absolute;left:0;top:0;pointer-events:none;z-index:0">'+d+'</svg>')}
 renderBranch=function(){ens();const t=RTREE[RB];
- let h='<div class="bhd"><div class="back" onclick="openResearch()">'+ic('back',18)+'</div><span>'+t.n+'</span><em>Branch bonus +'+Math.round(rbonus(RB)*100)+'% &middot; Labs busy: '+((S.rcur?1:0)+(S.rcur2?1:0))+' of '+(open2()?2:1)+(open2()?'':' &middot; Lab 2 opens after 8 different cards ('+Math.min(8,rcards())+'/8)')+(contracts()?' &middot; Contracts '+contracts()+' (-'+Math.round(cut()*100)+'% time)':'')+'</em></div><div class="ngrid n22">';
- for(let r=0;r<NR;r++)for(let c=0;c<5;c++){const lv=nlv(RB,r,c),lk=nlocked(RB,r,c),run=busyAt(RB,r,c);const nm=t.rows[r][c];if(!nm)continue;const cs=Math.max(1,Math.round(rcost(RB,r,c)*(1-cut())));const rc=run?(S.rcur&&S.rcur.b===RB&&S.rcur.r===r&&S.rcur.c===c?S.rcur:S.rcur2):null;
-  h+='<div class="ncell" data-n="'+r+'-'+c+'"><div class="node2'+(lk?' lock':'')+(lv>=5?' max':'')+(run?' run':'')+'" onclick="nodeClick('+r+','+c+')"><div class="ni2">'+ic(nodeIcon(RB,nm),22)+'</div><div class="nm2">'+nm+'</div><div class="tr2" style="background:'+TCOL[c]+'">'+ROM[c]+'</div><div class="nb">'+ic('clock',12)+(run?'<b style="color:#17701f">'+realLeft50(rc)+' d left</b>':cs)+'<div class="pb2"><i style="width:'+(run?Math.max(10,Math.round((lv+(1-rc.left/rc.total))*20)):lv*20)+'%"'+(run?' title="Researching now"':'')+'></i></div>'+lv+'/5</div></div></div>'}
- h+='</div>';fshow('branch','<div class="branch">'+h+'</div>',{full:1,re:renderBranch});setNav(null);setTimeout(lines,30)};
+ let h='<div class="bhd"><div class="back" onclick="openResearch()">'+ic('back',18)+'</div><span>'+t.n+'</span><em>Branch bonus +'+Math.round(rbonus(RB)*100)+'% &middot; Labs '+((S.rcur?1:0)+(S.rcur2?1:0))+' of '+(open2()?2:1)+(contracts()?' &middot; Contracts '+contracts()+' (-'+Math.round(cut()*100)+'% time)':'')+'</em></div><div class="btree"><div class="bcols">';
+ for(let c=0;c<5;c++){h+='<div class="bcol">';
+  for(let r=0;r<NR;r++){const nm=t.rows[r][c];if(!nm)continue;const lv=nlv(RB,r,c),lk=nlocked(RB,r,c),run=busyAt(RB,r,c);const cs=Math.max(1,Math.round(rcost(RB,r,c)*(1-cut())));const rc=run?(S.rcur&&S.rcur.b===RB&&S.rcur.r===r&&S.rcur.c===c?S.rcur:S.rcur2):null;
+   h+='<div class="bnode'+(lk?' lock':'')+(lv>=5?' max':'')+(run?' run':'')+'" data-n="'+r+'-'+c+'" onclick="nodeClick('+r+','+c+')">'
+    +'<div class="bchip">'+(lv>=5?'\u2713':(run?'\u25b6':ROM[c]))+'</div>'
+    +'<div class="bart22">'+ic(nodeIcon(RB,nm),32)+'</div>'
+    +'<div class="bmain"><div class="bnm">'+nm+'</div><div class="brow"><span class="bcos">'+ic('clock',12)+(run?realLeft50(rc)+' d':cs)+'</span><div class="bpb"><i style="width:'+(lv*20)+'%"></i></div><span class="blv">'+lv+'/5</span></div></div>'
+    +'</div>'}
+  h+='</div>'}
+ h+='</div></div>';
+ fshow('branch','<div class="branch2">'+h+'</div>',{full:1,re:renderBranch});setNav(null)};
 openResearch=function(){ens();let h='<div class="bn"><span>Research</span></div><div class="sbody">@@ST@@<div class="rgrid">';
  Object.keys(RTREE).forEach(k=>{const t=RTREE[k];let done=0,nxt='',cost='';for(let r=0;r<NR;r++)for(let c=0;c<5;c++){if(nlv(k,r,c)>=1)done++;if(!nxt&&nlv(k,r,c)<5&&!nlocked(k,r,c)){nxt=t.rows[r][c];cost=realDays50(k,r,c)}}
   h+='<div class="rcard'+(k==='space'&&branchLv(k)===0?' gray':'')+'" onclick="openBranch(\''+k+'\')"><div class="rimg">'+researchPhoto(t.art,k)+'</div><div class="rstrip">'+nxt+'<b>'+(cost>=120?daysTxt42(cost).replace(' years','y').replace(' months',' mo').replace(' weeks',' wk'):cost+' d.')+'</b></div><div class="rname">'+t.n+'</div><div class="rcost">'+done+'/'+NR*5+'</div><div class="pbar"><i style="width:'+Math.round(done/(NR*5)*100)+'%"></i></div></div>'});
@@ -6298,7 +6312,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261203074339';
+window.BUILD50='20261203080013';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -11652,6 +11666,37 @@ var st=document.createElement('style');st.id='m9badges';st.textContent='@media (
 +'html body #bot #nav .rb22 .rpb22{left:7px;right:7px}'
 +'}';document.head.appendChild(st)}catch(e){console.log('m9badges',e)}})();</script>
 
+
+<script>(function(){try{
+var st=document.createElement('style');st.id='m9tree5';st.textContent=[
+'.branch2{position:fixed;inset:0;z-index:60;background:radial-gradient(circle at 30% 20%,#f6ecd6,#e6d6b4 60%,#d9c49b 100%);display:flex;flex-direction:column;font-family:Georgia,serif;color:#3b2c12}',
+'.branch2 .bhd{display:flex;align-items:center;gap:10px;padding:6px 12px;background:linear-gradient(#2f6b5e,#1d4a41);color:#f7efd9;font-weight:700;font-size:15px;flex:none}',
+'.branch2 .bhd .back{width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:4px;background:#ffffff22;cursor:pointer}',
+'.branch2 .bhd em{margin-left:auto;font-style:normal;font-size:11px;opacity:.85}',
+'.branch2 .btree{flex:1;overflow:auto;padding:14px 18px}',
+'.branch2 .bcols{display:flex;gap:18px;min-height:100%}',
+'.branch2 .bcol{display:flex;flex-direction:column;gap:16px;position:relative;flex:none}',
+'.branch2 .bnode{width:232px;min-height:74px;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 6px;position:relative;background:linear-gradient(#fbf5e6,#eee0c2);border:2px solid #c9b184;border-radius:7px;box-shadow:0 2px 3px #0003,inset 0 0 0 1px #fff9;cursor:pointer}',
+'.branch2 .bnode:hover{filter:brightness(1.03)}',
+'.branch2 .bnode.lock{opacity:.55;filter:grayscale(.5)}',
+'.branch2 .bnode.run{box-shadow:0 0 0 2px #ffd465,0 2px 6px #0005}',
+'.branch2 .bnode.max{background:linear-gradient(#eaf5e2,#d6e9c8)}',
+'.branch2 .bchip{position:absolute;top:-8px;right:-8px;min-width:20px;height:20px;padding:0 3px;border-radius:4px;background:linear-gradient(#8fbf6a,#5c9440);color:#fff;font:700 11px/20px system-ui,sans-serif;text-align:center;box-shadow:0 1px 2px #0004}',
+'.branch2 .bnode.lock .bchip{background:linear-gradient(#b9a68a,#8a785e)}',
+'.branch2 .bnode.run .bchip{background:linear-gradient(#ffd465,#d9a52a);color:#4a3410}',
+'.branch2 .bart22{width:46px;height:46px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:5px;background:radial-gradient(circle at 35% 25%,#fff8e2,#e3d2a6);border:1px solid #cbb18a}',
+'.branch2 .bmain{flex:1;min-width:0}',
+'.branch2 .bnm{font-size:11.5px;font-weight:700;line-height:1.15;margin-bottom:5px;word-break:normal;overflow-wrap:break-word}',
+'.branch2 .brow{display:flex;align-items:center;gap:6px;font-size:11px;color:#5b4a2a}',
+'.branch2 .bcos{display:flex;align-items:center;gap:2px;flex:none}',
+'.branch2 .bpb{flex:1;height:7px;border-radius:4px;background:#123f38;overflow:hidden}',
+'.branch2 .bpb i{display:block;height:100%;background:linear-gradient(#7fd06a,#3f9a34)}',
+'.branch2 .blv{flex:none;font-weight:700}',
+'.branch2 .bcol:not(:last-child) .bnode::after{content:"";position:absolute;right:-19px;top:50%;width:18px;border-top:2px dashed #a8905f}',
+'.branch2 .bnode:not(:last-child)::before{content:"";position:absolute;left:50%;bottom:-17px;height:16px;border-left:2px dashed #a8905f}',
+'@media (max-width:520px){.branch2 .bhd em{display:none}.branch2 .bhd{font-size:13px}}',
+'@media (max-height:420px){.branch2 .bnode{min-height:62px;width:240px}.branch2 .bart22{width:38px;height:38px}.branch2 .bnm{font-size:11px}.branch2 .bcols{gap:24px}.branch2 .bcol{gap:12px}}'
+].join('');document.head.appendChild(st)}catch(e){console.log('m9tree5',e)}})();</script>
 
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/strings_en.js"></script><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
 </body></html>
