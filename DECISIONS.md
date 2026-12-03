@@ -247,3 +247,11 @@ All dialogs now size to min(62vw, 830px) (full width under 700px). Banner title 
 - Ocean labels (paintMap SEA loop): Georgia italic removed; now system-ui sans, white fill, dark teal outline (rgba(12,32,44,.92)), size clamp 10-14px (was 11-18). Matches MA3 small white-outlined labels.
 - Country labels (labels6): font-family Georgia,serif/600 removed; now system-ui sans weight 500, keeping the existing white fill + dark outline. MA3 idiom: small white-outlined labels, no big serif names.
 - Verified visually at 1280x576 and 844x390; gates: explain_gate 844x390 BAD [], menu22 PASS, touch_probe 36/0.
+
+## 68. pk21 — verifier FAIL fixes (army fit, chips, HUD 360, research hug)
+- Army hub: panel height now calc(100vh - 56px) with margin-top 4px; fits inside the viewport at all 4 sizes (bottoms 572/390/360/638) with zero inner scroll (sh==ch everywhere). Grid gap clamp max 6px, ugrid padding-bottom 0. At max-height:400px: bn 30px, deploy bar 26px. At max-height:370px (640x360): cards 50px with min-height:0 (beats the min-height clamp at line ~11407), art 14px, gap 4px. Close X moved inside the panel (top/right 4px) — no longer under the HUD top bar.
+- Deploy bar: reverted the fix50 suppression — the Change button and the hammer button (openTrain) are always visible again, per ref02 and the verifier. The depList50 capital-cycling logic stays.
+- Explain chips: removed the m9own35 display:none on the own-country panel chips — visible at all 4 sizes again. Army chips back to min-height 40px at every size.
+- HUD: play/pause/ff fixed to real 50x45 at 1280 — kit60.css .qb{flex:1 1 0!important} was zeroing flex-basis inside #br; now #br .qb{flex:0 0 auto!important}. At 360x640: #nav strip raised to bottom:118px (was 96/98) so it clears the 3x2 bl grid (was overlapping 3 pairs); #top side padding 56px so the gold value no longer clips under the flag (topin scrollWidth==clientWidth, 15px clear of the flag).
+- Research hub: panel height auto (hugs the cards like ref04; was fixed 480px leaving ~100px empty parchment). Caption/rstrip text clamp(12px,1.4vw,16px), the duration overlay (7 d.) clamp(14px,1.7vw,19px), branch name/cost slightly larger.
+- Gates: explain_gate 844x390 BAD [], menu22 PASS, touch_probe 37/0.
