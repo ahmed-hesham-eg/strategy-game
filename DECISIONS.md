@@ -341,3 +341,8 @@ All dialogs now size to min(62vw, 830px) (full width under 700px). Banner title 
 - Population: the pill now has a grey circle with the person icon and the population in 22px sans with the daily change in green beside it. Paragraph spacing widened to 14px, inner padding to 22px, and the grey "Now: x of 30 / y of 90" line is gone as asked - the live counters remain in the advisors' population entry and the inbox warnings still fire, so no rule information is lost from the game, only from this card.
 - Bottom padding raised to 22px so the last line no longer touches the card edge at 640x360.
 - Gates: explain_gate 844x390 / 640x360 / 360x640 all BAD [], browser_gate menu22 PASS.
+
+## #86 pk30 follow-up — sans actually applied, military card narrowed
+- The first pk30 build set font-family with double quotes inside a double-quoted style attribute, which broke the attribute and left both cards on Georgia 11-15px. Fixed by dropping the quoted family names (Roboto,Arial,system-ui,sans-serif) and by moving the population paragraphs' font into the .m3p/.m3pc rules. Verified by computed style: both cards now report Roboto 14px at 1280.
+- Military card narrowed from 626px to 540px so the short paragraph does not leave a wide empty band on the right; inner padding 96/20.
+- explain_gate 844x390 BAD [] after the change.

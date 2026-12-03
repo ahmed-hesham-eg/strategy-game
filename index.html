@@ -4570,15 +4570,15 @@ const ADV={
   fx:function(){return['Army: '+fmt(Math.round(CD[MY].army||0)),'Upkeep: -'+fmt(Math.round(upkeep18()))+' coins per day','Train more in the War room. A bigger army costs more every day.']}}};
 function might31(){
   try{
-    const F='font-family:"Roboto","Helvetica Neue",Arial,system-ui,sans-serif;font-size:14px;line-height:1.5';
-    const h='<div style="position:relative;display:flex;align-items:center;min-height:176px;padding:18px 22px 8px 104px">'
+    const F='font-family:Roboto,Arial,system-ui,sans-serif;font-size:14px;line-height:1.5';
+    const h='<div style="position:relative;display:flex;align-items:center;min-height:176px;padding:18px 20px 8px 96px">'
      +'<img src="assets/units/soldier30.webp" alt="" style="position:absolute;left:-30px;bottom:-8px;width:110px;height:150px;object-fit:contain;filter:drop-shadow(0 4px 6px #0007)">'
      +'<div style="'+F+';text-align:center">Military might shows how strong your state is in military terms. The bigger your army, the higher this indicator goes. Build a bigger army to become undefeatable on the battlefield.</div>'
      +'</div>'
      +'<div class="mfoot" style="justify-content:center;gap:18px;padding:2px 14px 14px">'
      +'<div style="cursor:pointer;'+F+';padding:0 8px;align-self:center;text-decoration:underline" onclick="closeModal()">Close</div>'
      +'<div class="btn teal" style="min-width:200px;height:44px;font-size:15px" onclick="closeModal();openWar18()">Strengthen Troops</div></div>';
-    fmodal(mdl(h,'min(626px,calc(100% - 14px))'));const _d=document.querySelector('#f2 .dlg');if(_d)_d.classList.add('m3info','m3mil');return 1}catch(e){console.log('might31',e);return 0}}
+    fmodal(mdl(h,'min(540px,calc(100% - 14px))'));const _d=document.querySelector('#f2 .dlg');if(_d)_d.classList.add('m3info','m3mil');return 1}catch(e){console.log('might31',e);return 0}}
 window.might31=might31;
 function advisor31(k){
   if(k==='army')return might31();
@@ -4649,7 +4649,7 @@ function popRules(){
      +'<span style="width:32px;height:32px;border-radius:50%;background:#d9d3c4;border:1px solid #b9b1a0;display:flex;align-items:center;justify-content:center;flex:none">'+ic('head',18)+'</span>'
      +'<b style="font:700 22px/1 Roboto,Arial,system-ui,sans-serif">'+Math.round(S.pop).toLocaleString('en-US')+'</b>'
      +'<b style="font:700 14px/1 Roboto,Arial,system-ui,sans-serif;color:'+(d>=0?'#2e7d32':'#b3261e')+'">'+(d>=0?'+':'-')+Math.abs(Math.round(d)).toLocaleString('en-US')+'</b></div>';
-    const P='font-family:"Roboto","Helvetica Neue",Arial,system-ui,sans-serif;font-size:14px;line-height:1.55;margin:0 0 14px';
+    const P='font-family:Roboto,Arial,system-ui,sans-serif;font-size:14px;line-height:1.55;margin:0 0 14px';
     let b='<div class="mpad" style="padding:2px 22px 22px;min-height:0">'
      +'<div class="m3p">Loss: if mood stays under 10% for 30 days in a row, or the population keeps falling for 90 days while under half of its starting size, a revolt will occur and the game will end. A population under a tenth of its starting size ends the game at once.</div>'
      +'<div class="m3p">How to increase birth rate:<br>1. Implement low taxes.<br>2. Ensure a food surplus (production must exceed consumption).<br>3. Support higher funding for these ministries: healthcare, law enforcement, and environmental safety.</div>'
@@ -11720,11 +11720,11 @@ var st=document.createElement('style');st.id='m9tree5';st.textContent=[
 
 <style id="m3info">
 html body .dlg.m3info{width:min(626px,calc(100% - 14px))!important}
-html body .dlg.m3mil{align-self:flex-start!important;margin-top:95px!important;overflow:visible!important}
+html body .dlg.m3mil{align-self:flex-start!important;margin-top:95px!important;overflow:visible!important;width:min(540px,calc(100% - 14px))!important}
 @media (max-height:440px){html body .dlg.m3mil{margin-top:26px!important}}
 html body .dlg.m3info .mpad{overflow:visible!important}
-html body .dlg.m3info .m3p{font-family:Georgia,serif;font-size:15px;line-height:1.65;margin:0 0 12px}
-html body .dlg.m3info .m3pc{text-align:center;font-size:15px;line-height:1.6}
+html body .dlg.m3info .m3p{font-family:Roboto,Arial,system-ui,sans-serif;font-size:14px;line-height:1.55;margin:0 0 14px}
+html body .dlg.m3info .m3pc{text-align:center;font-family:Roboto,Arial,system-ui,sans-serif;font-size:14px;line-height:1.5}
 @media (max-height:440px){html body .dlg.m3info .m3p,html body .dlg.m3info .m3pc{font-size:12.5px;line-height:1.45;margin:0 0 7px}}
 @media (max-width:440px){html body .dlg.m3info .m3p,html body .dlg.m3info .m3pc{font-size:13px;line-height:1.5;margin:0 0 8px}}
 </style>
