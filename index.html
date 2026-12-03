@@ -640,6 +640,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -1255,7 +1256,7 @@ function buildMap(){
   const G={des:['#e2c488','#c8a062'],tem:['#9ab55e','#6f9440'],trop:['#6aa653','#3f8434'],tun:['#d9dfc8','#aab59a'],ste:['#cdbb7e','#a99a58']};
   for(const k in G)d+='<linearGradient id="g_'+k+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+G[k][0]+'"/><stop offset="1" stop-color="'+G[k][1]+'"/></linearGradient>';
   d+='<radialGradient id="sea" cx=".4" cy=".5" r=".9"><stop offset="0" stop-color="#2a76a8"/><stop offset="1" stop-color="#174a76"/></radialGradient><pattern id="wv" width="40" height="22" patternUnits="userSpaceOnUse"><path d="M0 11q10-8 20 0t20 0" fill="none" stroke="#ffffff22" stroke-width="1.5"/></pattern><pattern id="tx" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1" fill="#00000014"/><circle cx="10" cy="10" r="1.2" fill="#ffffff22"/></pattern></defs>';
-  d+='<rect x="-3000" y="-3000" width="13200" height="12000" fill="#3a6a84"/><pattern id="foldpat" width="500" height="500" patternUnits="userSpaceOnUse"><image href="assets/map/fold_tile.png" x="0" y="0" width="500" height="500" preserveAspectRatio="none"/></pattern><pattern id="foldpat2" width="500" height="500" patternUnits="userSpaceOnUse"><image href="assets/map/fold_mul.png" x="0" y="0" width="500" height="500" preserveAspectRatio="none"/></pattern><clipPath id="landclip">'+MAP.map(function(m){return '<path d="'+m.d+'"/>'}).join('')+'</clipPath>'+'<mask id="landmask" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="13200" height="12000"><rect x="-3000" y="-3000" width="13200" height="12000" fill="#000"/>'+MAP.map(function(m){return '<path d="'+m.d+'" fill="#fff"/>'}).join('')+'</mask><mask id="seamask" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="13200" height="12000"><rect x="-3000" y="-3000" width="13200" height="12000" fill="#fff"/>'+MAP.map(function(m){return '<path d="'+m.d+'" fill="#000"/>'}).join('')+'</mask><g id="world"><rect x="-3000" y="-3000" width="13200" height="12000" fill="#3a6a84"/><image href="assets/map/shelf.png" x="0" y="-501.94" width="7200" height="4633.37" preserveAspectRatio="none"/><g clip-path="url(#landclip)" id="landlay"><rect x="0" y="-501.94" width="7200" height="4633.37" fill="#e0c69c"/><image href="assets/map/landshade.jpg" x="0" y="-501.94" width="7200" height="4633.37" preserveAspectRatio="none" style="mix-blend-mode:multiply"/><rect x="0" y="-501.94" width="7200" height="4633.37" fill="url(#foldpat2)" style="mix-blend-mode:multiply"/><image href="assets/map/landsnow.png" x="0" y="-501.94" width="7200" height="4633.37" preserveAspectRatio="none" opacity=".92"/></g>';
+  d+='<rect x="-3000" y="-3000" width="13200" height="12000" fill="#3a6a84"/><pattern id="foldpat2" width="500" height="500" patternUnits="userSpaceOnUse"><image href="assets/map/fold_mul.png" x="0" y="0" width="500" height="500" preserveAspectRatio="none"/></pattern><clipPath id="landclip">'+MAP.map(function(m){return '<path d="'+m.d+'"/>'}).join('')+'</clipPath>'+'<g id="world"><rect x="-3000" y="-3000" width="13200" height="12000" fill="#3a6a84"/><image href="assets/map/shelf.png" x="0" y="-501.94" width="7200" height="4633.37" preserveAspectRatio="none"/><g clip-path="url(#landclip)" id="landlay"><rect x="0" y="-501.94" width="7200" height="4633.37" fill="#e0c69c"/><image href="assets/map/landshade.jpg" x="0" y="-501.94" width="7200" height="4633.37" preserveAspectRatio="none" style="mix-blend-mode:multiply"/><rect x="0" y="-501.94" width="7200" height="4633.37" fill="url(#foldpat2)" style="mix-blend-mode:multiply"/><image href="assets/map/landsnow.png" x="0" y="-501.94" width="7200" height="4633.37" preserveAspectRatio="none" opacity=".92"/></g>';
   MAP.forEach(m=>{d+='<path class="cp" data-i="'+m.id+'" d="'+m.d+'" fill="#000" fill-opacity=".001" stroke="#ffffff" stroke-opacity=".8" stroke-width="1" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'});
   d+='</g><g id="ov"></g>';svg.innerHTML=d;
   V.k=Math.max(.22,MW/1546*.45);const [mx,my]=mproj(-42,34);V.x=MW/2-mx*V.k;V.y=MH/2-my*V.k;clampV();drawMap()}
@@ -6352,7 +6353,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261203111330';
+window.BUILD50='20261203124200';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -11749,6 +11750,7 @@ html body .branch2 .bcos{position:absolute!important;left:7px!important;bottom:4
 html body .branch2 .b31back{width:34px!important;height:34px!important}
 html body .branch2 .b31info{width:22px!important;height:22px!important;font-size:12px!important}}
 </style>
+
 
 
 
