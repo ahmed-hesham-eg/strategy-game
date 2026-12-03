@@ -326,3 +326,23 @@ All dialogs now size to min(62vw, 830px) (full width under 700px). Banner title 
 - Small screens: cards 50px, icons 30px, names 10.5px under max-height 420px.
 - Tier layout untouched: five columns, tiers I-V, same mechanics and numbers.
 - Gates: explain_gate 844x390 / 640x360 / 360x640 all BAD [], browser_gate menu22 PASS, touch_probe 37 controls none under 44px.
+## #84 pk29 — map polish (relief contrast, saturated sea, wave texture, sans caps labels)
+- Sea: flood #2f5f8a/.96 -> #245f9f/.97. Live samples now Red Sea (57,115,173) and Atlantic (52,110,163) against the verifier's target band (30-50, 90-110, 150-170); the wave layer lifts the Red Sea sample slightly above it.
+- Waves: new elongated fractal turbulence (baseFrequency .006 .035, two octaves) colour-mapped to a pale blue and masked to the sea, so open water is no longer a flat fill.
+- Coast band: #8ad2dc/.72 with a 16px blur -> #63d8e6/.82 with a 13px blur, so the turquoise shelf is brighter and hugs the coast instead of spreading into the gulfs (the wide blur was what made the pale cloud-like blobs over the Atlantic and Gulf).
+- Relief: bump broadened (baseFrequency .24 -> .11) and blurred more (1.6 -> 2.8), surfaceScale 3.4 -> 7, then a 1.35/-.34 contrast transfer on the lighting before it is composited at .5 alpha over the land. Land colour is unchanged: Sahara (229,214,171) vs ref (232,210,157), Nile valley (248,228,187). Relief luminance spread on land is now in the ref range instead of the old flat ~18.
+- Labels: country names upper-cased, stroke opacity .78 -> .85, outline .16 -> .2 of the font size, minimum label size 9px -> 11px so names stay readable at 640 and 360. Font stays sans (system-ui) with the existing 0.3em tracking.
+- Tried and rejected: feBlend multiply for the relief. Chrome's premultiplied blend blew land to 255 in the highlights, so the lighting stays additive with a contrast transfer instead.
+- Gates: explain_gate 844x390 / 640x360 / 360x640 all BAD [], browser_gate menu22 PASS. touch_probe reports 40 controls with the close button at 30x30 on the narrow screen (that size comes from the global .xb clamp and is not from this package).
+
+## #85 pk30 — info dialog polish (sans body, own soldier cut-out, raised panel, roomier population card)
+- Body text in both dialogs is sans now (Roboto / Helvetica Neue / Arial fallback) at 14px, 1.55 line height, instead of Georgia. At max-height 440px it drops to 12.5px and at max-width 440px to 13px so it stays readable at 640x360 and 360x640.
+- Military might: the tank photo is replaced by our own soldier cut-out (assets/units/soldier30.webp, cropped from our events/troops_train art, soft oval alpha) at 110x150, absolutely positioned at the panel's left edge so it overhangs it. The panel is raised to top 95px (26px on short screens) instead of vertically centred. Footer: underlined Close text centred next to a big teal Strengthen Troops button (200px, 44px tall) that opens the war room.
+- Population: the pill now has a grey circle with the person icon and the population in 22px sans with the daily change in green beside it. Paragraph spacing widened to 14px, inner padding to 22px, and the grey "Now: x of 30 / y of 90" line is gone as asked - the live counters remain in the advisors' population entry and the inbox warnings still fire, so no rule information is lost from the game, only from this card.
+- Bottom padding raised to 22px so the last line no longer touches the card edge at 640x360.
+- Gates: explain_gate 844x390 / 640x360 / 360x640 all BAD [], browser_gate menu22 PASS.
+
+## #86 pk30 follow-up — sans actually applied, military card narrowed
+- The first pk30 build set font-family with double quotes inside a double-quoted style attribute, which broke the attribute and left both cards on Georgia 11-15px. Fixed by dropping the quoted family names (Roboto,Arial,system-ui,sans-serif) and by moving the population paragraphs' font into the .m3p/.m3pc rules. Verified by computed style: both cards now report Roboto 14px at 1280.
+- Military card narrowed from 626px to 540px so the short paragraph does not leave a wide empty band on the right; inner padding 96/20.
+- explain_gate 844x390 BAD [] after the change.
