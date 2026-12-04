@@ -435,3 +435,6 @@ pk62b: Start button is now enabled by a script at the very end of the document (
 
 ## pk63 forests
 Baked into the land master (lbH -> lbI, /tmp/forest.py): soft-edged forest regions (Canada boreal, Alaska, US east and north-west, Europe, Scandinavia, UK, west Russia) get a mild green tint (luma kept) and sparse own-drawn conifers (dark green body, faint light edge). Gated by luma (dark terrain gets no extra darkening) and sea excluded by blue dominance; sea pixels byte-identical. Pure texture: landbake.jpg, lt_*.jpg, landlow.jpg only. No code, labels or numbers changed. No MA3 assets used.
+
+## pk64 forest polish
+Forest bake rebuilt (/tmp/forest2.py, from lbH): 16 conifer glyph variants (4 shapes x scale and tilt jitter, light left edge), broadleaf jungle canopy variants with colour jitter in Amazon, Central America, West Africa, Congo, SE Asia, Indonesia, PNG, Madagascar, plus Siberia taiga. Density noise clumps the trees; Czechia/Austria/Bavaria/Alps are thinned to 10% so relief and rivers show. Luma gate keeps dark terrain from darkening, sea byte-identical, own art only. Textures only.
