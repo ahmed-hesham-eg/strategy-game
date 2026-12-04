@@ -418,3 +418,6 @@ The verifier failed pk56 on three points; all three are fixed here without chang
 
 ## pk58 - coast shadow + vignette
 MA3 land has a soft dark shadow hugging every coastline (the land reads slightly raised) and the map edges sit in a gentle vignette. Bake pass on the pk53 master: coast shadow = darken up to 28% at the waterline, fading over ~12 full-res px (distance transform into land, blurred); vignette = up to 14% at the map corners, smoothstepped from 62% out. Both are multiplied through the luma gate w=clip((L-70)/70) so dark terrain is untouched (measured on the masters: dark land -0.05 mean luma, mid -2.0, bright -4.6, no land pixel brightened). Sea pixels are copied through unchanged before encoding. Tiles re-encoded at the same quality as pk53.
+
+## pk59 - soften crease and highlights at z4
+Playtester/verifier saw pale-yellow, crunchy highlights at z4 (hi-res tiles upscaled with sharpened creases). The half-res land bake (same pk58 art, 2x downscale, so softer) is now drawn over the tiles with opacity ramping from 0 at k=2.2 to 0.55 at k>=4. Nothing changes below k=2.2. No new assets, no tone change (same bake, same colours). One extra image layer, drawn only when zoomed past 2.2.
