@@ -441,3 +441,6 @@ Forest bake rebuilt (/tmp/forest2.py, from lbH): 16 conifer glyph variants (4 sh
 
 ## pk65 forest fix
 Thin zone narrowed to Czechia/Austria/Bavaria/Alps (was a wide box that also hit Germany and Poland). Wider pine glyphs and a denser zone over Germany, Poland, Benelux, N France and the Baltics bring mean land luma under labels back to about pk63 (Germany 140 vs 139, Poland 148 vs 150). Amazon canopy: higher floor, tighter spacing, thinned over the Andes shoulder. Textures only.
+
+## pk67 terrain-following snow (replaces the pk66 sprite idea; pk66 was never released)
+No sprites, no label thinning (land textures are pk65 + this). Snow and rock come from the existing relief: roughness of the hillshade (relief.jpg) is the height proxy; snow appears only on the roughest ground, broken by 3-scale noise, favouring lit slopes, coloured from the underlying shading so slopes still show through. On rough ground the fine shading is boosted slightly for more rock contrast. Luma-gated, sea untouched, own art only.
