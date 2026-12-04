@@ -421,3 +421,7 @@ MA3 land has a soft dark shadow hugging every coastline (the land reads slightly
 
 ## pk59 - soften crease and highlights at z4
 Playtester/verifier saw pale-yellow, crunchy highlights at z4 (hi-res tiles upscaled with sharpened creases). The half-res land bake (same pk58 art, 2x downscale, so softer) is now drawn over the tiles with opacity ramping from 0 at k=2.2 to 0.55 at k>=4. Nothing changes below k=2.2. No new assets, no tone change (same bake, same colours). One extra image layer, drawn only when zoomed past 2.2.
+
+## pk60 - z4 fade reaches full strength by k=3, sea depth + shallow band + waves
+1) The camera caps at k=3.2, so pk59's 2.2..4 ramp only reached 0.31 opacity. The soft bake layer now ramps 2.2..3.0 to the full 0.55.
+2) Sea (it is vector, not baked): the single shelf stroke is now four stacked strokes along every coastline (40/24/12/7 units at .07/.11/.16/.30 of the old shelf colour), giving a graduated lighter shallow band that fades into the darker open sea, which reads as depth. The unused wave pattern (#wv) is laid over the sea at .55 for a faint wave texture. Land is drawn on top and unchanged. No colour change to the sea base.
