@@ -428,3 +428,6 @@ First attempt (4 live stroked shelf sets plus the wave pattern) failed review: 2
 ## pk61 - sea band capped in screen px, two label flaws
 1) Sea band: the single 100-unit raster made the zoomed sea lift (about +11 luma at Japan z3 vs pk59). Added a narrow second raster (assets/map/seaov2.png, 33 units, same method) and crossfade the two by zoom: wide at k<=1, narrow at k>=3, so the band stays near 100 screen px. Open-sea alpha stays exactly 0. Japan z3 sea luma: pk59 81.0, pk60 92.5, pk61 85.2.
 2) Labels, strict pass first (pass A only; the old passes remain as fallback so no name pk53 showed is dropped): a vertical label is rejected if its box touches another country's flag (CHILE reads HILE case), and any label is rejected if it is within 6 px (12 px between neighbours) of an already placed label box (LIBYA/EGYPT spacing). If nothing fits strictly the label falls back to the pk57 rules.
+
+## pk62 cold-load order
+Playtester saw flat sea with no relief for 20-45 s on slow cold loads. Map now starts on small low-res rasters (landlow.jpg 83 KB, seaov_lo.webp 116 KB), then swaps to the full ones after load (landbake.jpg, seaov.png). seaov2.png loads only when zoom first needs it. Service worker registers 8 s after page load so its precache no longer competes with the map. Look unchanged once loaded.
