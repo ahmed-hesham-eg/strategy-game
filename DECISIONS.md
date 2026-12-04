@@ -438,3 +438,6 @@ Baked into the land master (lbH -> lbI, /tmp/forest.py): soft-edged forest regio
 
 ## pk64 forest polish
 Forest bake rebuilt (/tmp/forest2.py, from lbH): 16 conifer glyph variants (4 shapes x scale and tilt jitter, light left edge), broadleaf jungle canopy variants with colour jitter in Amazon, Central America, West Africa, Congo, SE Asia, Indonesia, PNG, Madagascar, plus Siberia taiga. Density noise clumps the trees; Czechia/Austria/Bavaria/Alps are thinned to 10% so relief and rivers show. Luma gate keeps dark terrain from darkening, sea byte-identical, own art only. Textures only.
+
+## pk65 forest fix
+Thin zone narrowed to Czechia/Austria/Bavaria/Alps (was a wide box that also hit Germany and Poland). Wider pine glyphs and a denser zone over Germany, Poland, Benelux, N France and the Baltics bring mean land luma under labels back to about pk63 (Germany 140 vs 139, Poland 148 vs 150). Amazon canopy: higher floor, tighter spacing, thinned over the Andes shoulder. Textures only.
