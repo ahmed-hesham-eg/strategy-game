@@ -662,6 +662,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -1963,22 +1964,35 @@ function labels6(k){const rects=[];const hit=r=>rects.some(q=>r[0]<q[0]+q[2]&&r[
  const inside=(m,sx,sy)=>{let P=window.P2D[m.id];if(!P)P=window.P2D[m.id]=new Path2D(m.d);return cvx.isPointInPath(P,(sx-V.x)/k,(sy-V.y)/k,'evenodd')};
  const boxIn=(m,r)=>{for(let i=0;i<=4;i++)for(let j=0;j<=2;j++)if(!inside(m,r[0]+r[2]*i/4,r[1]+r[3]*j/2))return false;return true};
  const ok=r=>!(r[0]<2||r[1]<36||r[0]+r[2]>MW-2||r[1]+r[3]>MH-2)&&!hit(r);
- const out=[];
+ const out=[];const flgs=vis.map(q=>{const fw2=q.m.id===MY?20:13,fh2=Math.round(fw2*.64);return[q.x-fw2/2-1,q.y-fh2/2-1,fw2+2,fh2+2]});
  vis.forEach(p=>{const id=p.m.id,mine=id===MY,sel=id===S.sel,m=p.m,nm=(SHORTN[id]||CD[id].name).toUpperCase();const pw=m.w*k,ph=m.h*k;
   const fw=mine?20:13,fh=Math.round(fw*.64);
   const fsT=Math.min(mine?20:18,Math.max(9,pw*.8/(nm.length*1.25)));const vert=(ph>pw*1.3&&nm.length<=9);
-  for(let fs=Math.floor(fsT);fs>=11;fs--){const sp=fs*.42,tw=nm.length*(fs*.66+sp);const r=vert?[p.x-fh-3,p.y-tw/2,fh+fs+6,tw]:[p.x-tw/2,p.y-fh-3,tw,fh+fs+6];
-   const sh=vert?{ang:0,a:0}:lshape(m);const dv=Math.min(fs*1.4,tw/2*Math.abs(Math.sin(sh.ang))+Math.abs(sh.a)*(tw/2)*(tw/2)/k);const re=dv>1?[r[0],r[1]-dv,r[2],r[3]+2*dv]:r;
-   if(ok(re)&&boxIn(m,r)){rects.push(re);out.push({id,cx:p.x,cy:p.y,fw,fh,tw,name:nm,fs,sp,mine,vert,full:1,ang:sh.ang,bend:sh.a/k});return}}
+  const tryFit=(fs,sp,tw,curved)=>{const r=vert?[p.x-fh-3,p.y-tw/2,fh+fs+6,tw]:[p.x-tw/2,p.y-fh-3,tw,fh+fs+6];
+   const sh=(vert||!curved)?{ang:0,a:0}:lshape(m);const dv=Math.min(fs*1.4,tw/2*Math.abs(Math.sin(sh.ang))+Math.abs(sh.a)*(tw/2)*(tw/2)/k);const re=dv>1?[r[0],r[1]-dv-fs*.25,r[2],r[3]+2*dv+fs*.25]:r;
+   if(curved&&!vert&&(Math.abs(sh.ang)>.02||Math.abs(sh.a/k)>1e-4)){const h2=tw/2,bd=sh.a/k,e2=Math.max(-fs*1.2,Math.min(fs*1.2,bd*h2*h2)),ux2=Math.cos(sh.ang),uy2=Math.sin(sh.ang),nx2=-uy2,ny2=ux2,bx2=p.x+sp/2,by2=p.y+fh/2+1+fs*.9;
+    const xa=bx2-ux2*h2+nx2*e2,ya=by2-uy2*h2+ny2*e2,xb=bx2+ux2*h2+nx2*e2,yb=by2+uy2*h2+ny2*e2,xc=bx2-nx2*e2,yc=by2-ny2*e2;
+    let mnx=Math.min(xa,xb),mxx=Math.max(xa,xb),mny=Math.min(ya,yb),mxy=Math.max(ya,yb);
+    for(let t=1;t<10;t++){const u=t/10,v=1-u,xx=v*v*xa+2*v*u*xc+u*u*xb,yy=v*v*ya+2*v*u*yc+u*u*yb;if(xx<mnx)mnx=xx;if(xx>mxx)mxx=xx;if(yy<mny)mny=yy;if(yy>mxy)mxy=yy}
+    const band=[mnx-2,mny-fs,mxx-mnx+4,mxy-mny+fs*1.35];
+    if(flgs.some(q=>band[0]<q[0]+q[2]&&band[0]+band[2]>q[0]&&band[1]<q[1]+q[3]&&band[1]+band[3]>q[1]))return false}
+   if(ok(re)&&boxIn(m,r)){rects.push(re);out.push({id,cx:p.x,cy:p.y,fw,fh,tw,name:nm,fs,sp,mine,vert,full:1,ang:sh.ang,bend:sh.a/k});return true}return false};
+  /* pass A: wide tracking, curved then straight; pass B: pk53 tracking and size so no name pk53 showed is ever dropped */
+  let done=false;
+  for(let fs=Math.floor(fsT);fs>=11&&!done;fs--){const sp=fs*.42,tw=nm.length*(fs*.66+sp);done=tryFit(fs,sp,tw,true)||tryFit(fs,sp,tw,false)}
+  if(done)return;
+  const fsO=Math.min(mine?17:15,Math.max(9,pw*.8/(nm.length*1.05)));
+  for(let fs=Math.floor(fsO);fs>=11&&!done;fs--){const sp=fs*.3,tw=nm.length*(fs*.7+sp);done=tryFit(fs,sp,tw,false)}
+  if(done)return;
   const fr=[p.x-fw/2-1,p.y-fh/2-1,fw+2,fh+2];
   if((mine||sel||S.pick||Math.max(pw,ph)>=7)&&ok(fr)&&(mine||sel||S.pick||boxIn(m,fr))){rects.push(fr);out.push({id,cx:p.x,cy:p.y,fw,fh,tw:0,name:nm,mine,full:0})}
  });
  let o='';out.forEach(l=>{const c=CD[l.id],cap=S.cap[l.id];const fx=l.cx-l.fw/2,fy=l.cy-l.fh/2;const vpy=l.cy+l.fh/2+3;
   o+='<g data-i="'+l.id+'" style="cursor:pointer"><svg x="'+fx.toFixed(1)+'" y="'+fy.toFixed(1)+'" width="'+l.fw+'" height="'+l.fh+'" viewBox="0 0 90 60" preserveAspectRatio="none" style="filter:drop-shadow(0 1.2px 1.6px rgba(20,12,0,.55))">'+(cap?flagInner(CD[MY].flag):flagInner(c.flag))+'</svg><rect x="'+(fx-.5).toFixed(1)+'" y="'+(fy-.5).toFixed(1)+'" width="'+(l.fw+1)+'" height="'+(l.fh+1)+'" rx="1.5" fill="none" stroke="'+(l.mine?'#d9b45a':'#ffffffcc')+'" stroke-width="'+(l.mine?1.8:1)+'"/>';
-  if(l.full&&!l.vert&&(Math.abs(l.ang)>.02||Math.abs(l.bend)>1e-4)){const bx=l.cx+l.sp/2,by=l.cy+l.fh/2+1+l.fs*.8-l.fs*.35,h=l.tw/2,ux=Math.cos(l.ang),uy=Math.sin(l.ang),nx=-uy,ny=ux,e=Math.max(-l.fs*1.2,Math.min(l.fs*1.2,l.bend*h*h));
+  if(l.full&&!l.vert&&(Math.abs(l.ang)>.02||Math.abs(l.bend)>1e-4)){const bx=l.cx+l.sp/2,by=l.cy+l.fh/2+1+l.fs*.8+l.fs*.1,h=l.tw/2,ux=Math.cos(l.ang),uy=Math.sin(l.ang),nx=-uy,ny=ux,e=Math.max(-l.fs*1.2,Math.min(l.fs*1.2,l.bend*h*h));
    const P0=[bx-ux*h+nx*e,by-uy*h+ny*e],P1=[bx+ux*h+nx*e,by+uy*h+ny*e],C=[bx-nx*e,by-ny*e],pid='lp_'+l.id;
-   o+='<path id="'+pid+'" d="M'+P0[0].toFixed(1)+' '+P0[1].toFixed(1)+'Q'+C[0].toFixed(1)+' '+C[1].toFixed(1)+' '+P1[0].toFixed(1)+' '+P1[1].toFixed(1)+'" fill="none" stroke="none"/><text font-size="'+l.fs+'" fill="'+(l.mine?'#fff0b8':'#fdf6e3')+'" fill-opacity="1" stroke="#2a1a08" stroke-opacity=".66" stroke-width="'+(l.fs*.17).toFixed(1)+'" paint-order="stroke" stroke-linejoin="round" font-family="system-ui,sans-serif" font-weight="400" letter-spacing="'+l.sp.toFixed(1)+'" pointer-events="none"><textPath href="#'+pid+'" startOffset="50%" text-anchor="middle">'+l.name.toUpperCase()+'</textPath></text>'}
-  else if(l.full)o+='<text '+(l.vert?'transform="rotate(-90 '+l.cx.toFixed(1)+' '+vpy.toFixed(1)+')" ':'')+'x="'+(l.vert?l.cx:l.cx+l.sp/2).toFixed(1)+'" y="'+(l.vert?vpy+l.fs*.35:l.cy+l.fh/2+1+l.fs*.8).toFixed(1)+'" text-anchor="'+(l.vert?'end':'middle')+'" font-size="'+l.fs+'" fill="'+(l.mine?'#fff0b8':'#fdf6e3')+'" fill-opacity="1" stroke="#2a1a08" stroke-opacity=".66" stroke-width="'+(l.fs*.17).toFixed(1)+'" paint-order="stroke" stroke-linejoin="round" font-family="system-ui,sans-serif" font-weight="400" letter-spacing="'+l.sp.toFixed(1)+'" pointer-events="none">'+l.name.toUpperCase()+'</text>';
+   o+='<path id="'+pid+'" d="M'+P0[0].toFixed(1)+' '+P0[1].toFixed(1)+'Q'+C[0].toFixed(1)+' '+C[1].toFixed(1)+' '+P1[0].toFixed(1)+' '+P1[1].toFixed(1)+'" fill="none" stroke="none"/><text font-size="'+l.fs+'" fill="'+(l.mine?'#fff2c0':'#fffaf0')+'" fill-opacity="1" stroke="#241708" stroke-opacity=".85" stroke-width="'+(l.fs*.2).toFixed(1)+'" paint-order="stroke" stroke-linejoin="round" font-family="system-ui,sans-serif" font-weight="500" letter-spacing="'+l.sp.toFixed(1)+'" pointer-events="none"><textPath href="#'+pid+'" startOffset="50%" text-anchor="middle">'+l.name.toUpperCase()+'</textPath></text>'}
+  else if(l.full)o+='<text '+(l.vert?'transform="rotate(-90 '+l.cx.toFixed(1)+' '+vpy.toFixed(1)+')" ':'')+'x="'+(l.vert?l.cx:l.cx+l.sp/2).toFixed(1)+'" y="'+(l.vert?vpy+l.fs*.35:l.cy+l.fh/2+1+l.fs*.8).toFixed(1)+'" text-anchor="'+(l.vert?'end':'middle')+'" font-size="'+l.fs+'" fill="'+(l.mine?'#fff2c0':'#fffaf0')+'" fill-opacity="1" stroke="#241708" stroke-opacity=".85" stroke-width="'+(l.fs*.2).toFixed(1)+'" paint-order="stroke" stroke-linejoin="round" font-family="system-ui,sans-serif" font-weight="500" letter-spacing="'+l.sp.toFixed(1)+'" pointer-events="none">'+l.name.toUpperCase()+'</text>';
   o+='</g>';if(S.cmode&&k>=.46&&l.full)o+=cmIcons({iso:l.id},l.cx,l.cy+l.fs+6)});
  return o}
 /* ================= EXTRAS: budget, central bank, elections, spies, refugees, UN, disasters, black market ================= */
@@ -6391,7 +6405,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261204102040';
+window.BUILD50='20261204104749';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -9356,6 +9370,7 @@ html body .branch2 .bcos{position:absolute!important;left:7px!important;bottom:4
 html body .branch2 .b31back{width:34px!important;height:34px!important}
 html body .branch2 .b31info{width:22px!important;height:22px!important;font-size:12px!important}}
 </style>
+
 
 
 
