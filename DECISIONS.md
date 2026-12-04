@@ -444,3 +444,6 @@ Thin zone narrowed to Czechia/Austria/Bavaria/Alps (was a wide box that also hit
 
 ## pk67 terrain-following snow (replaces the pk66 sprite idea; pk66 was never released)
 No sprites, no label thinning (land textures are pk65 + this). Snow and rock come from the existing relief: roughness of the hillshade (relief.jpg) is the height proxy; snow appears only on the roughest ground, broken by 3-scale noise, favouring lit slopes, coloured from the underlying shading so slopes still show through. On rough ground the fine shading is boosted slightly for more rock contrast. Luma-gated, sea untouched, own art only.
+
+## pk68 label-safe snow and thinner whiter borders
+Snow and rock are masked out inside a soft ellipse (150x58 map units, feathered) around the label spots of the countries whose label ground had brightened by more than 2.5 luma under the pk67 snow (Kyrgyzstan, Tajikistan, Bhutan, Siachen, Afghanistan, Switzerland, Italy, Liechtenstein, Slovenia, Colombia, Chile). Nothing else changes in the land bake; forest density is pk65. Borders: default stroke 1.0 -> .75 px and opacity .8 -> 1 (whiter, thinner); still drawn above the terrain. Risk was a white line vanishing on snow, so a faint grey gutter (22% darkening, 3 px wide, blurred) is baked under every border, only on bright snowy ground and never on sea.
