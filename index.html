@@ -669,6 +669,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -1290,7 +1291,7 @@ function buildMap(){
   V.k=Math.max(.22,MW/1546*.45);const [mx,my]=mproj(-42,34);V.x=MW/2-mx*V.k;V.y=MH/2-my*V.k;clampV();drawMap()}
 function clampV(){const w=7200*V.k;V.x=Math.min(100,Math.max(MW-w-100,V.x));const top=mproj(0,83)[1]*V.k;V.y=Math.min(-top+60,Math.max(MH-mproj(0,-58)[1]*V.k-4,V.y))}
 let drawQ=0;function drawMap(){if(drawQ)return;drawQ=requestAnimationFrame(()=>{drawQ=0;paintMap()})}
-function paintMap(){if(window.__lk!==undefined&&window.__lk!==V.k){clearTimeout(window.__rt);window.__rt=setTimeout(function(){var im=document.querySelector('#landlay image');if(im){im.style.opacity='0.999';requestAnimationFrame(function(){im.style.opacity=''})}},150)}window.__lk=V.k;try{var _st=document.querySelector('#start');if(window.loadLand&&(!_st||_st.classList.contains('gone')||getComputedStyle(_st).display==='none'))window.loadLand();}catch(e){}try{var _hi=document.getElementById('landhi'),_lo=document.getElementById('landlo');if(_hi&&_lo){var _w=V.k>=0.9;if(_w&&!_hi.childNodes.length){for(var _j=0;_j<4;_j++)for(var _i=0;_i<4;_i++){var _t=document.createElementNS('http://www.w3.org/2000/svg','image');var _yb=[0,1158,2316,3475,4633],_xb=[0,1800,3600,5400,7200];_t.setAttribute('href','assets/map/lt_'+_i+'_'+_j+'.jpg');_t.setAttribute('x',_xb[_i]);_t.setAttribute('y',(-501.94+_yb[_j]).toFixed(2));_t.setAttribute('width',_xb[_i+1]-_xb[_i]);_t.setAttribute('height',_yb[_j+1]-_yb[_j]);_t.setAttribute('preserveAspectRatio','none');_hi.appendChild(_t)}}if(_w!==(_hi.style.display!=='none')){_hi.style.display=_w?'':'none';_lo.style.display=_w?'none':''}}var _s1=document.getElementById('seaov'),_s2=document.getElementById('seaov2');if(_s1&&_s2){var _u=Math.max(0,Math.min(1,(V.k-1)/2));if(_u>0&&!_s2.getAttribute('href')&&!window.__s2){window.__s2=1;var _im2=new Image();_im2.onload=function(){_s2.setAttribute('href','assets/map/seaov2.png')};_im2.src='assets/map/seaov2.png'}_s1.setAttribute('opacity',(1-_u).toFixed(3));_s2.setAttribute('opacity',(_u).toFixed(3))}var _sf=document.getElementById('landsoft');if(_sf){var _o=Math.max(0,Math.min(1,(V.k-1.8)/1.2))*.75;if(_o>.01){if(_sf.style.display==='none')_sf.style.display='';_sf.setAttribute('opacity',_o.toFixed(3))}else if(_sf.style.display!=='none')_sf.style.display='none'}}catch(e){}
+function paintMap(){if(window.__lk!==undefined&&window.__lk!==V.k){clearTimeout(window.__rt);window.__rt=setTimeout(function(){var im=document.querySelector('#landlay image');if(im){im.style.opacity='0.999';requestAnimationFrame(function(){im.style.opacity=''})}},150)}window.__lk=V.k;try{var _st=document.querySelector('#start');if(window.loadLand&&(!_st||_st.classList.contains('gone')||getComputedStyle(_st).display==='none'))window.loadLand();}catch(e){}try{var _hi=document.getElementById('landhi'),_lo=document.getElementById('landlo');if(_hi&&_lo){var _w=V.k>=0.9;if(_w&&!_hi.childNodes.length){for(var _j=0;_j<4;_j++)for(var _i=0;_i<4;_i++){var _t=document.createElementNS('http://www.w3.org/2000/svg','image');var _yb=[0,1158,2316,3475,4633],_xb=[0,1800,3600,5400,7200];_t.setAttribute('href','assets/map/lt_'+_i+'_'+_j+'.jpg');_t.setAttribute('x',_xb[_i]);_t.setAttribute('y',(-501.94+_yb[_j]).toFixed(2));_t.setAttribute('width',_xb[_i+1]-_xb[_i]);_t.setAttribute('height',_yb[_j+1]-_yb[_j]);_t.setAttribute('preserveAspectRatio','none');_t.addEventListener('load',function(){window.__lt=(window.__lt||0)+1;if(window.__lt>=16){try{paintMap()}catch(e){}}});_hi.appendChild(_t)}}var _all=(window.__lt||0)>=16;if(_w!==(_hi.style.display!=='none')){_hi.style.display=_w?'':'none'}var _lh=_w&&_all;if(_lh!==(_lo.style.display==='none')){_lo.style.display=_lh?'none':''}}var _s1=document.getElementById('seaov'),_s2=document.getElementById('seaov2');if(_s1&&_s2){var _u=Math.max(0,Math.min(1,(V.k-1)/2));if(_u>0&&!_s2.getAttribute('href')&&!window.__s2){window.__s2=1;var _im2=new Image();_im2.onload=function(){_s2.setAttribute('href','assets/map/seaov2.png')};_im2.src='assets/map/seaov2.png'}_s1.setAttribute('opacity',(1-_u).toFixed(3));_s2.setAttribute('opacity',(_u).toFixed(3))}var _sf=document.getElementById('landsoft');if(_sf){var _o=Math.max(0,Math.min(1,(V.k-1.8)/1.2))*.75;if(_o>.01){if(_sf.style.display==='none')_sf.style.display='';_sf.setAttribute('opacity',_o.toFixed(3))}else if(_sf.style.display!=='none')_sf.style.display='none'}}catch(e){}
   const k=V.k;$('#world').setAttribute('transform','translate('+V.x+' '+V.y+') scale('+k+')');
   let o='';
   // own / captured outlines
@@ -1693,7 +1694,7 @@ function lockLand(){try{const o=screen.orientation;if(o&&o.lock){const p=o.lock(
   try{const f=screen.lockOrientation||screen.webkitLockOrientation||screen.mozLockOrientation||screen.msLockOrientation;if(f)f.call(screen,'landscape')}catch(e){}}
 (function(){const s=$('#start');if(!s)return;if(ISTEST){s.style.display='none';return}
   s.style.backgroundImage='linear-gradient(#0d2a4acc,#0b1a2eee),url(assets/relief_bg.jpg)';
-  $('#stbtn').addEventListener('click',startGame);$('#stbtn').disabled=true;$('#stbtn').classList.add('wait');setTimeout(function(){try{$('#stbtn').disabled=false;$('#stbtn').classList.remove('wait');$('#stbtn').removeAttribute('aria-disabled')}catch(e){}},20000)})();
+  $('#stbtn').addEventListener('click',startGame);$('#stbtn').disabled=true;$('#stbtn').classList.add('wait');setTimeout(function(){try{$('#stbtn').disabled=false;$('#stbtn').classList.remove('wait');$('#stbtn').removeAttribute('aria-disabled')}catch(e){}},60000)})();
 /* ================= CORE 2: stable labels, country choice, coupled economy, missions ================= */
 const LKT=[.13,.26,.46,.8,1.4,2.4];let _LY=null;
 function labelLayout(){if(_LY)return _LY;const placed=[],labels=[],byIso={};const cs=MAP.slice().sort((p,q)=>q.a-p.a);
@@ -6413,7 +6414,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261204203055';
+window.BUILD50='20261204205523';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -7773,7 +7774,7 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END--><script src="prem/p3.js"></script><script>try{var _sb=document.getElementById("stbtn");if(_sb){_sb.disabled=false;_sb.classList.remove("wait");_sb.removeAttribute("aria-disabled")}}catch(e){}</script>
+</script><!--L4-END--><script src="prem/p3.js"></script>
 
 
 
@@ -9422,6 +9423,8 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
+
+<script>try{var _sb=document.getElementById("stbtn");if(_sb){_sb.disabled=false;_sb.classList.remove("wait");_sb.removeAttribute("aria-disabled")}}catch(e){}</script>
 
 <!--prem60--><link rel="stylesheet" href="prem/prem60.css"><link rel="stylesheet" href="prem/kit60.css"><script src="prem/strings_en.js"></script><script src="prem/prem_data.js"></script><script src="prem/prem60.js"></script><script src="prem/kit60.js"></script><script src="prem/end60.js"></script><!--/prem60-->
 </body></html>

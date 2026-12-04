@@ -431,3 +431,4 @@ First attempt (4 live stroked shelf sets plus the wave pattern) failed review: 2
 
 ## pk62 cold-load order
 Playtester saw flat sea with no relief for 20-45 s on slow cold loads. Map now starts on small low-res rasters (landlow.jpg 83 KB, seaov_lo.webp 116 KB), then swaps to the full ones after load (landbake.jpg, seaov.png). seaov2.png loads only when zoom first needs it. Service worker registers 8 s after page load so its precache no longer competes with the map. Look unchanged once loaded.
+pk62b: Start button is now enabled by a script at the very end of the document (after ui70 and prem60), not mid-document, and the 20 s fallback timer is 60 s. Before, on a slow net the button could be live while later HUD patches (date format, icons) had not run yet. At k>=0.9 landlow stays visible until all 16 hi-res tiles have loaded; tiles appear over it as they arrive.
