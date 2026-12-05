@@ -929,7 +929,9 @@ Eight tiles, four across two rows, in the order and at the prices MA 3 shows: Co
 - Add records the resolution on the panel: the card shows the category icon, "Name (expiry date)", Read More, the days left, and the FOR share as a green bar. Expiry is the chosen timeframe in months times 30 days (U3, U4).
 
 ## 64. Diplomacy and ratings (brief 9.5-9.6, U6, U7)
-- "▼ State | Diplomacy" header, then one row per state in alphabetical order: flag, name, the class word with its count, and a pin. The counts are numbers of states in each class, not points, so every row of a class carries the same number; with the relations the shipped build starts from that is neutrality (197) on nearly every row and tension (20) on Armenia. Nothing in this build moves those counts (U6).
+- "▼ State | Diplomacy" header, then one row per state in alphabetical order: flag, name, the class word with the state's own diplomacy value in brackets, and a pin.
+- **U6 withdrawn 2026-12-05.** The bracket is NOT a count of states; it is that row's own diplomacy value. Gameplay footage shows the numbers running 48, 49, 50, 49, 49, 48 down one list, and a single state's own country panel prints "neutrality (50)" for itself, which a count cannot do. Each row now prints `Math.round(S.rel[iso])`, the same number the row already carried, in the same "class (value)" shape; the pin, the lock on the first row and the row styling are untouched. Read off the screen at 390x844 and 844x477: Afghanistan neutrality (54), Albania (68), Algeria (36), Armenia tension (15), and every row's bracket equals that state's own relation value.
+- The class words and their thresholds - tension at 35 or below, neutrality above it - are ours, not seen.
 - The pin recenters the map on the state; the first row's pin is locked (drawn, disabled).
 - The ratings explainer keeps the text and the "Increase the President's Ratings" button inert (U7). It is reached from the diplomacy footer.
 ## 53. MA 3 screens, lane ma3b: where it lives and how it is built
