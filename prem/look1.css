@@ -128,3 +128,30 @@ html body .dlg:has(>.bn .m3fl)>.bn>span:not(.m3fl):not(#z){padding:0 24px!import
 @media (max-width:420px){
   html body .dlg:has(>.bn .m3fl)>.bn>span:not(.m3fl):not(#z){padding:0 22px!important;font-size:12px!important;line-height:1.1!important}
 }
+/* close button: circle on the panel's top-right corner, above the ribbon line and clear of the flag (ref21, ref12) */
+html body .dlg>.xb:not(#z){top:-18px!important;right:-26px!important}
+html body .dlg>.bkb:not(#z){right:44px!important;top:-18px!important}
+/* header flags at MA 3's proportion: 12% of the panel width, standing above and below the ribbon, tilted outward (ref21) */
+html body .dlg>.bn .m3fl:not(#z){width:30px!important;height:40px!important;top:-8px!important;transform-origin:50% 50%!important}
+html body .dlg>.bn .m3fl:not(#z)>svg.fl{width:30px!important;height:40px!important;transform:none!important}
+html body .dlg>.bn .m3fl.m3l:not(#z){left:-4px!important;right:auto!important;transform:rotate(-12deg)!important}
+html body .dlg>.bn .m3fl.m3r:not(#z){right:-4px!important;left:auto!important;transform:rotate(12deg)!important}
+/* card labels: plain serif on the parchment, no plate, centred, wrapping to two lines (ref21) */
+html body .dlg .agrid .acard .cap:not(#z){
+  background:none!important;border:0!important;box-shadow:none!important;outline:0!important;
+  color:#fbf5e6!important;font-family:Georgia,"Times New Roman",serif!important;font-weight:400!important;
+  font-size:10px!important;line-height:1.15!important;text-align:center!important;
+  padding:2px 0 0!important;margin:2px 0 0!important;min-height:0!important;height:auto!important;
+  display:block!important;width:100%!important;max-width:100%!important;
+  white-space:normal!important;overflow-wrap:break-word!important;word-break:normal!important;hyphens:none!important}
+/* the red X stays inside the card's image, corner to corner, and never crosses the gold frame (ref21) */
+html body .acard.dead>.th:after,html body .acard:has(>.cap>svg)>.th:after{inset:3px!important;border-radius:2px!important}
+/* flags keep the flag's own proportion at MA 3's size, and the title clears them (ref21) */
+html body .dlg>.bn .m3fl:not(#z){width:34px!important;height:40px!important;top:-9px!important}
+html body .dlg>.bn .m3fl:not(#z)>svg.fl{width:34px!important;height:40px!important}
+html body .dlg>.bn .m3fl.m3l:not(#z){left:-5px!important;transform:rotate(-14deg)!important}
+html body .dlg>.bn .m3fl.m3r:not(#z){right:-5px!important;transform:rotate(14deg)!important}
+html body .dlg:has(>.bn .m3fl)>.bn>span:not(.m3fl):not(#z){padding:0 30px!important}
+@media (max-width:420px){
+  html body .dlg:has(>.bn .m3fl)>.bn>span:not(.m3fl):not(#z){padding:0 26px!important}
+}
