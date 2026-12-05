@@ -457,3 +457,6 @@ Label legibility shadow (stacked faint dark strokes behind label text) was built
 
 ## pk71 light snow on Rockies, Andes and Scandinavia only
 Same terrain-derived snow rule as pk67 (relief roughness, noise-broken, shading kept), but inside three soft-edged lon/lat boxes (Rockies -126..-103 x 35..59, Andes -79..-62 x -46..-8, Scandes 4..21 x 58..71) the roughness threshold is lowered from 0.66 to 0.50-0.52. Outside the boxes the bake is pk70 pixel for pixel (Himalaya/Asia diff max 0). No new art, no sprites. The Kyrgyzstan patch and border gutter are carried over unchanged.
+
+## pk71 Kyrgyzstan patch re-centred and widened
+The earlier patches were centred on the country data point, but the label is drawn about 10 map units lower, so part of the label sat on undimmed snow. The patch is now centred on the rendered label (5095.6, 2292.2 map-master px), core = label bbox + 8 px each side at k=1 (121 x 29 units), feathered 20 units outside, snow brightening fully removed (lerp to pk65 ground) and 6 luma below pk65 at most (multiplicative, under the label only). Measured with the verifier-style recipe (p92 of box luma minus median of a 4 px ring): pk65 43.9, pk70 40.2, pk67 28.9, new 45.9 (my recipe reads about 1-3 below the verifier's). Dimming further does not raise this number, because p92 of the box follows the ground inside the box too.
