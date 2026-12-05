@@ -166,3 +166,19 @@ html body .dlg>.bn .m3fl.m3r:not(#z):before{left:0!important;right:auto!importan
 html body .dlg>.bn .m3fl:not(#z):after{content:""!important;position:absolute!important;top:9px!important;height:21px!important;width:32px!important;border-radius:1px 2px 2px 1px!important;background:linear-gradient(100deg,rgba(0,0,0,.30),rgba(0,0,0,0) 30%,rgba(255,255,255,.16) 52%,rgba(0,0,0,0) 70%,rgba(0,0,0,.26))!important;pointer-events:none!important;z-index:3!important}
 html body .dlg>.bn .m3fl.m3l:not(#z):after{left:0!important}
 html body .dlg>.bn .m3fl.m3r:not(#z):after{left:2px!important}
+/* ribbon ends, ref21 construction: band inset so the cloth can hang outside the panel edge, vertical hatch, cream strip above */
+html body .dlg>.bn:not(#z){flex:0 0 calc(100% - 28px)!important;flex-basis:calc(100% - 28px)!important;margin:6px 14px 0!important}
+html body .dlg:has(.bn .m3fl)>.bn:not(#z){background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,0) 1px 3px),linear-gradient(#5a8a88,#4f8281)!important;border-top:3px solid #f2e8d0!important;border-bottom:1px solid #3d6a6a!important;box-shadow:0 2px 3px rgba(0,0,0,.35),0 -1px 0 #b99a63!important}
+/* the flag: a big cloth hanging outward past the panel edge, on a pole planted through the band to a stake on the parchment */
+html body .dlg>.bn .m3fl:not(#z){width:40px!important;height:56px!important;top:-16px!important;overflow:visible!important;background:none!important;border:0!important;transform:none!important;padding:0!important}
+html body .dlg>.bn .m3fl:not(#z)>svg.fl{position:absolute!important;top:2px!important;width:34px!important;height:24px!important;border-radius:1px!important;box-shadow:0 2px 5px rgba(0,0,0,.45)!important}
+html body .dlg>.bn .m3fl.m3l:not(#z)>svg.fl{left:0!important;right:auto!important;transform:rotate(-13deg) skewY(-4deg)!important}
+html body .dlg>.bn .m3fl.m3r:not(#z)>svg.fl{right:0!important;left:auto!important;transform:rotate(13deg) skewY(4deg)!important}
+html body .dlg>.bn .m3fl:not(#z):before{content:""!important;position:absolute!important;top:8px!important;height:52px!important;width:4px!important;background:linear-gradient(#b39a63,#6b5733 50%,#2e2515)!important;clip-path:polygon(50% 100%,0 0,100% 0)!important;box-shadow:1px 0 2px rgba(0,0,0,.55)!important;z-index:4!important;transform-origin:bottom center!important}
+html body .dlg>.bn .m3fl.m3l:not(#z):before{right:4px!important;left:auto!important;transform:rotate(11deg)!important}
+html body .dlg>.bn .m3fl.m3r:not(#z):before{left:4px!important;right:auto!important;transform:rotate(-11deg)!important}
+html body .dlg>.bn .m3fl:not(#z):after{content:""!important;position:absolute!important;top:2px!important;width:34px!important;height:24px!important;border-radius:1px!important;background:linear-gradient(100deg,rgba(0,0,0,.26),rgba(0,0,0,0) 32%,rgba(255,255,255,.15) 54%,rgba(0,0,0,0) 72%,rgba(0,0,0,.22))!important;pointer-events:none!important;z-index:5!important}
+html body .dlg>.bn .m3fl.m3l:not(#z):after{left:0!important;transform:rotate(-13deg) skewY(-4deg)!important}
+html body .dlg>.bn .m3fl.m3r:not(#z):after{right:0!important;left:auto!important;transform:rotate(13deg) skewY(4deg)!important}
+html body .dlg:has(>.bn .m3fl)>.bn>span:not(.m3fl):not(#z){padding:0 30px!important}
+@media (max-width:420px){html body .dlg:has(>.bn .m3fl)>.bn>span:not(.m3fl):not(#z){padding:0 26px!important}}
