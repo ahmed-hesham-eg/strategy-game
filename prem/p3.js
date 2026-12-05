@@ -2513,9 +2513,24 @@ function target(k){
 
 /* ---------- one figure ---------- */
 function mkFig(k,salt){
- const L=(window.LEAD26&&LEAD26.leader)?LEAD26.leader('M'+k+(salt||'')+(MY||'')):null;
  const r=ROLE[k];
- return {k:k,n:L?L.name:'The '+r.t.toLowerCase(),g:L?L.g:'m',h:L?L.h:7,loy:58,mem:[],seen:{},cr:null,lastCr:-999,born:S.day||0};
+ const clash=function(name){
+  if(!name)return false;
+  const sur=name.split(/\s+/).pop().toLowerCase();
+  return ROLES.some(function(x){
+   if(x.k===k||!CH.fig[x.k]||!CH.fig[x.k].n)return false;
+   const o=CH.fig[x.k].n;
+   return o.toLowerCase()===name.toLowerCase()||o.split(/\s+/).pop().toLowerCase()===sur});
+ };
+ let L=null,t=0;
+ while(t<60){
+  L=(window.LEAD26&&LEAD26.leader)?LEAD26.leader('M'+k+(salt||'')+(t?'u'+t:'')+(MY||'')):null;
+  if(!clash(L?String(L.name):''))break;
+  t++;
+ }
+ const name=L?L.name:'The '+r.t.toLowerCase();
+ let hs=0;for(let i=0;i<name.length;i++)hs=(hs*31+name.charCodeAt(i))%9973;
+ return {k:k,n:name,g:L?L.g:'m',h:L?L.h:7,loy:52+(hs%13),mem:[],seen:{},cr:null,lastCr:-999,born:S.day||0};
 }
 function fig(k){if(!CH.fig[k]||!CH.fig[k].n){CH.fig[k]=mkFig(k,CH.fig[k]&&CH.fig[k].rep||0)}return CH.fig[k]}
 /* an engraved medallion in the game's own gold-and-parchment language: two initials, hatched parchment, a beaded ring */
@@ -2745,6 +2760,9 @@ if(/^#p3t96/.test(location.hash)){setTimeout(function(){const out={err:[]};
   const L=all();out.n=L.length;out.names=L.map(function(f){return f.n}).join('|');
   if(L.length!==6)out.err.push('not six figures');
   L.forEach(function(f){if(!f.n||!isFinite(f.loy))out.err.push('bad figure '+f.k)});
+  const sur=L.map(function(f){return f.n.split(/\s+/).pop().toLowerCase()});
+  if(new Set(sur).size!==L.length)out.err.push('two figures share a surname');
+  if(new Set(L.map(function(f){return Math.round(f.loy)})).size<4)out.err.push('starting loyalty looks cloned');
   /* memory: a story flag moves the right person */
   const g0=fig('gen').loy;S.fl10=S.fl10||{};S.fl10.purge_army=1;S.day=Math.max(S.day||0,2);tick();
   out.genDrop=Math.round(g0-fig('gen').loy);out.mem=fig('gen').mem.length;
