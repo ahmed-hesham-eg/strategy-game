@@ -718,7 +718,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
-<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261206250500"><script src="prem/early60.js?v=20261206250500"></script><!--/early60-->
+<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261206251500"><script src="prem/early60.js?v=20261206251500"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
@@ -4931,11 +4931,9 @@ function openCountry34(tab){
    const f34=relFace(Math.round(S.appr));
    const rw=function(l,v){return'<div class="ow34row"><span>'+l+'</span><span class="ow34v">'+v+'</span></div>'};
    let h='<div class="bn"><span>'+me.name+' · '+(me.cap||'')+'</span></div><div class="sbody ow34">'
-    +'<div style="display:flex;gap:4px;align-items:center;margin:0 2px 4px"><div style="width:30px;height:20px;flex:none">'+flag(MY,30,20)+'</div><input id="cn34" value="'+((!S.cname&&window.AR4tu)?String(AR4tu(me.name)).replace(/["<>&]/g,''):me.name)+'" maxlength="24" style="flex:1;min-width:0;font:700 13px system-ui,sans-serif;padding:3px 6px;border:1px solid #b8912f;border-radius:6px;background:#fff8e6"><div class="btn green" style="padding:0 10px;font-size:12px" onclick="renameCountry34()">Rename</div></div>'
-    +'<div class="ow34stats">'+st('gem',fmt(S.gems))+st('arm',fmt(pw))+st('head',fmt(Math.round(S.pop)))+'<div class="ow34st">'+ic(f34[0],26)+'<b>'+f34[1]+' ('+Math.round(S.appr)+')</b></div></div>'
+        +'<div class="ow34stats">'+st('gem',fmt(S.gems))+st('arm',fmt(pw))+st('head',fmt(Math.round(S.pop)))+'<div class="ow34st">'+ic(f34[0],26)+'<b>'+f34[1]+' ('+Math.round(S.appr)+')</b></div></div>'
     +rw('Resource Deposits:',(me.dep&&me.dep.length?me.dep.map(function(r){return ic(r,18)}).join(' '):'None'))+rw('Number of votes in the UN:',ic('thumb',18)+' '+(me.votes||1))
-    +rw('UN Security Council:',ic('parl',18)+' '+seat)
-    +rw('Religion:',me.rel)
+        +rw('Religion:',me.rel)
     +rw('Ideology:',me.ide)
     +'<div class="ow34row"><span>Balance of Forces:</span><span class="ow34v ow34bf">'+flag(MY,22,15)+'<span class="ow34bar"><i style="width:'+bf+'%"></i></span>'+(rival?flag(rival,22,15):'')+'</span></div>'
     +rw('Attractions:','<span class="ow34gold">'+ic('trophy',14,'vertical-align:-2px')+' Level '+((S.cf34.cul||0)+(S.cf34.spo||0))+'/10</span>')
@@ -4959,8 +4957,8 @@ if(location.hash==='#st34'){setTimeout(function(){
   S.name='T';S.pick=false;beginGame('EGY');closeModal();S.hoff=1;S.coins=5e6;
   out.areaEGY=area34('EGY');out.areaRUS=area34('RUS');out.areaVAT=area34(Object.values(CD).sort(function(a,b){return a.pop-b.pop})[0].iso);
   ['id','vic','eco','cul','env','law'].forEach(function(k){openCountry34(k);if(document.querySelectorAll('.mdl .btn').length>3&&document.body.innerText.indexOf('Culture and sports')>=0)out.tabs++});
-  document.getElementById('flagbtn').click();out.flag=document.getElementById('cn34')?1:0;
-  document.getElementById('cn34').value='Nilia';renameCountry34();out.rename=CD[MY].name==='Nilia'?1:0;closeModal();
+  document.getElementById('flagbtn').click();out.flag=document.querySelector('.ow34stats')?1:0;
+  out.rename='removed';closeModal();
   var p0=S.pop;S.env31=20;S.appr=70;var a0=S.appr;for(var i=0;i<20;i++)tickDay();out.envLow=(S.appr<a0)?1:0;out.envMultLow=POP32.mult();
   S.crm34=95;S.env31=80;S.appr=70;S.taxr=20;a0=S.appr;tickDay();out.crimeHit=S.appr<a0+0.0?1:0;
   S.cf34={cul:3,spo:2};var c0=S.coins;S.crm34=10;S.env31=90;tickDay();out.cultureCost=(c0-S.coins>0)?1:0;
@@ -6579,7 +6577,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261206250500';
+window.BUILD50='20261206251500';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6980,7 +6978,7 @@ window.addEventListener('load',function(){var t0=Date.now(),go=false;
 
 
 
-<!--map3--><script src="map3/map3.js?v=20261206250500"></script><script src="map3/dossier3.js?v=20261206250500"></script><script src="map3/fix3.js?v=20261206250500"></script><!--/map3-->
+<!--map3--><script src="map3/map3.js?v=20261206251500"></script><script src="map3/dossier3.js?v=20261206251500"></script><script src="map3/fix3.js?v=20261206251500"></script><!--/map3-->
 
 
 
@@ -7939,17 +7937,17 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END--><script src="prem/p3.js?v=20261206250500"></script>
-<script src="prem/nuc65.js?v=20261206250500"></script>
-<script src="prem/res71.js?v=20261206250500"></script>
-<script src="prem/battle73.js?v=20261206250500"></script>
-<script src="prem/setup73.js?v=20261206250500"></script>
+</script><!--L4-END--><script src="prem/p3.js?v=20261206251500"></script>
+<script src="prem/nuc65.js?v=20261206251500"></script>
+<script src="prem/res71.js?v=20261206251500"></script>
+<script src="prem/battle73.js?v=20261206251500"></script>
+<script src="prem/setup73.js?v=20261206251500"></script>
 
 
 
 
 
-<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261206250500"><script src="prem/ui70.js?v=20261206250500"></script><!--/UI70-->
+<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261206251500"><script src="prem/ui70.js?v=20261206251500"></script><!--/UI70-->
 
 
 
@@ -9235,15 +9233,15 @@ var _rs2=renderSheet;renderSheet=function(){var r=_rs2.apply(this,arguments);try
 (function(){try{
 var st=document.createElement('style');st.id='m9own34';st.textContent=[
 '@media (max-height:430px){',
-'html body .dlg.mdl:has(input#cn34) .bn{height:26px!important;min-height:0!important;font-size:15px!important;margin:8px 12px 2px!important}',
-'html body .dlg.mdl:has(input#cn34) .m3fl .m3l,html body .dlg.mdl:has(input#cn34) .m3fl .m3r{margin-top:-2px!important}',
-'html body .dlg.mdl:has(input#cn34) .m3fl svg.fl{height:30px!important;width:40px!important}',
-'html body .dlg.mdl:has(input#cn34) .m9chips{padding:2px 8px 0!important}',
-'html body .dlg.mdl:has(input#cn34) .m9c{min-height:30px!important}',
-'html body .dlg.mdl:has(input#cn34) .m9c span{font-size:9px!important}',
-'html body .dlg.mdl:has(input#cn34) .m9c b{font-size:11px!important}',
-'html body .dlg.mdl:has(input#cn34) .btn{height:20px!important;line-height:18px!important;font-size:11px!important}',
-'html body .dlg.mdl:has(input#cn34) .mfoot{padding:2px!important}',
+'html body .dlg.mdl:has(.ow34stats) .bn{height:26px!important;min-height:0!important;font-size:15px!important;margin:8px 12px 2px!important}',
+'html body .dlg.mdl:has(.ow34stats) .m3fl .m3l,html body .dlg.mdl:has(.ow34stats) .m3fl .m3r{margin-top:-2px!important}',
+'html body .dlg.mdl:has(.ow34stats) .m3fl svg.fl{height:30px!important;width:40px!important}',
+'html body .dlg.mdl:has(.ow34stats) .m9chips{padding:2px 8px 0!important}',
+'html body .dlg.mdl:has(.ow34stats) .m9c{min-height:30px!important}',
+'html body .dlg.mdl:has(.ow34stats) .m9c span{font-size:9px!important}',
+'html body .dlg.mdl:has(.ow34stats) .m9c b{font-size:11px!important}',
+'html body .dlg.mdl:has(.ow34stats) .btn{height:20px!important;line-height:18px!important;font-size:11px!important}',
+'html body .dlg.mdl:has(.ow34stats) .mfoot{padding:2px!important}',
 '}'
 ].join('');document.head.appendChild(st);
 var _oc=window.openCountry34;if(_oc){window.openCountry34=function(){var r=_oc.apply(this,arguments);var tag=function(){try{var ds=document.querySelectorAll('.dlg.mdl');var d=ds[ds.length-1];if(d&&d.querySelector('.bn'))d.classList.add('own34')}catch(e){}};tag();setTimeout(tag,300);setTimeout(tag,750);return r}}
@@ -9287,19 +9285,19 @@ var st=document.createElement('style');st.id='m9fix17c';st.textContent=[
 '@media (max-height:430px){html body .dlg .xb,html body .dlg.sheet>.xb{top:calc(0px - clamp(4px,1vw,10px))!important;right:calc(0px - clamp(4px,1vw,10px))!important}}',
 /* 2. own country panel at narrow widths: wrap title + facts 3+3, slim tabs, pane scrolls */
 '@media (max-width:700px){',
-'html body .dlg.mdl:has(input#cn34) .bn>span{font-size:12px!important;white-space:normal!important;line-height:1.15!important;padding:0 4px!important;overflow:visible!important;text-overflow:clip!important}',
-'html body .dlg.mdl:has(input#cn34) .bn{height:auto!important;min-height:30px!important;padding:4px 42px!important}',
-'html body .dlg.mdl:has(input#cn34) .bn .m3fl{width:30px!important}',
-'html body .dlg.mdl:has(input#cn34) .bn .m3fl svg.fl{width:30px!important;height:20px!important}',
-'html body .dlg.mdl:has(input#cn34) .bn .m3fl.m3l{left:2px!important}',
-'html body .dlg.mdl:has(input#cn34) .bn .m3fl.m3r{right:4px!important}',
-'html body .dlg.mdl:has(input#cn34)>div:has(input#cn34)>div:nth-child(2){flex-wrap:wrap!important}',
-'html body .dlg.mdl:has(input#cn34)>div:has(input#cn34)>div:nth-child(2)>div{flex:1 1 28%!important}',
-'html body .dlg.mdl:has(input#cn34) div[style*="128px"]{width:84px!important}',
-'html body .dlg.mdl:has(input#cn34) div[style*="128px"]+div{font-size:10px!important}',
-'html body .dlg.mdl:has(input#cn34) div[style*="128px"]+div>div{height:auto!important;min-height:0!important;padding:1px 2px!important}',
-'html body .dlg.mdl:has(input#cn34) div[style*="178px"]{max-height:clamp(70px,24vh,178px)!important;overflow:auto!important}',
-'html body .dlg.mdl:has(input#cn34) div[style*="178px"] .row{font-size:10px!important;height:auto!important;min-height:0!important;padding:1px 2px!important;gap:2px!important}',
+'html body .dlg.mdl:has(.ow34stats) .bn>span{font-size:12px!important;white-space:normal!important;line-height:1.15!important;padding:0 4px!important;overflow:visible!important;text-overflow:clip!important}',
+'html body .dlg.mdl:has(.ow34stats) .bn{height:auto!important;min-height:30px!important;padding:4px 42px!important}',
+'html body .dlg.mdl:has(.ow34stats) .bn .m3fl{width:30px!important}',
+'html body .dlg.mdl:has(.ow34stats) .bn .m3fl svg.fl{width:30px!important;height:20px!important}',
+'html body .dlg.mdl:has(.ow34stats) .bn .m3fl.m3l{left:2px!important}',
+'html body .dlg.mdl:has(.ow34stats) .bn .m3fl.m3r{right:4px!important}',
+'html body .dlg.mdl:has(.ow34stats)>div:has(.ow34stats)>div:nth-child(2){flex-wrap:wrap!important}',
+'html body .dlg.mdl:has(.ow34stats)>div:has(.ow34stats)>div:nth-child(2)>div{flex:1 1 28%!important}',
+'html body .dlg.mdl:has(.ow34stats) div[style*="128px"]{width:84px!important}',
+'html body .dlg.mdl:has(.ow34stats) div[style*="128px"]+div{font-size:10px!important}',
+'html body .dlg.mdl:has(.ow34stats) div[style*="128px"]+div>div{height:auto!important;min-height:0!important;padding:1px 2px!important}',
+'html body .dlg.mdl:has(.ow34stats) div[style*="178px"]{max-height:clamp(70px,24vh,178px)!important;overflow:auto!important}',
+'html body .dlg.mdl:has(.ow34stats) div[style*="178px"] .row{font-size:10px!important;height:auto!important;min-height:0!important;padding:1px 2px!important;gap:2px!important}',
 '}',
 /* 7. caption contrast */
 'html body .dlg.sheet .agrid .cap{color:#241c10!important;text-shadow:0 1px 0 #f8eecd,0 0 8px #f6ecd2!important}',
@@ -9323,9 +9321,9 @@ var st=document.createElement('style');st.id='m9nit17d';st.textContent=[
 'html body .dlg.armydlg{margin-top:4px!important}',
 'html body .dlg.armydlg .xb{top:calc(0px - clamp(10px,2vw,26px))!important;right:calc(0px - clamp(10px,2vw,26px))!important}',
 /* own panel tab buttons: wrap label instead of clipping (blank-looking 4th tab) */
-'@media (max-width:700px){html body .dlg.mdl:has(input#cn34) div[style*="128px"] .btn{height:auto!important;min-height:20px!important;line-height:1.1!important;font-size:10px!important;white-space:normal!important;padding:2px 4px!important}}',
+'@media (max-width:700px){html body .dlg.mdl:has(.ow34stats) div[style*="128px"] .btn{height:auto!important;min-height:20px!important;line-height:1.1!important;font-size:10px!important;white-space:normal!important;padding:2px 4px!important}}',
 /* title max 2 lines at 360 */
-'@media (max-width:400px){html body .dlg.mdl:has(input#cn34) .bn{padding:4px 36px!important}html body .dlg.mdl:has(input#cn34) .bn>span{font-size:11px!important}}',
+'@media (max-width:400px){html body .dlg.mdl:has(.ow34stats) .bn{padding:4px 36px!important}html body .dlg.mdl:has(.ow34stats) .bn>span{font-size:11px!important}}',
 /* caption contrast plate */
 'html body .dlg.sheet .agrid .cap{background:#f6ecd2cc;border-radius:4px;padding:0 4px}'
 ].join('');document.head.appendChild(st);
@@ -9410,8 +9408,8 @@ var st=document.createElement('style');st.id='m9own35';st.textContent=[
 'html body .ow34bar{display:inline-block;width:clamp(90px,18vw,230px);height:12px;border-radius:6px;background:linear-gradient(90deg,#3f9e4d,#c9d34a 55%,#c0392b);border:1px solid #6a5a2a;position:relative;overflow:hidden}',
 'html body .ow34bar i{position:absolute;left:0;top:0;bottom:0;background:#0003;border-right:2px solid #2b1b06}',
 'html body .ow34gold{background:linear-gradient(#3f8d8b,#1f5f5f);color:#ffe9a3;border:1px solid #b8912f;border-radius:8px;padding:2px 10px;font-weight:800}',
-'html body .dlg.mdl:has(input#cn34){max-height:calc(100vh - 14px)!important}',
-'@media (max-height:430px){html body .dlg.mdl:has(input#cn34) .bn{height:26px!important;min-height:0!important;font-size:14px!important}html body .sbody.ow34{padding:3px 8px 2px!important}html body .sbody.ow34 input#cn34{font-size:11px!important;padding:1px 4px!important}html body .sbody.ow34>div:first-child .btn{font-size:10px!important;padding:0 8px!important;min-height:0!important;height:20px!important}html body .ow34stats{padding:1px 0 2px!important}html body .ow34st{font-size:11px!important}html body .ow34st .ic{font-size:14px!important}html body .ow34row{font-size:11px!important;padding:2px 8px!important;margin:2px 0!important}html body .ow34bar{height:9px!important}html body .dlg.mdl:has(input#cn34) .mfoot{padding:1px!important}html body .ow34st img{width:18px!important;height:18px!important}html body .ow34stats{padding:0!important;margin:0!important}html body .sbody.ow34>div:first-child{height:22px!important;margin:0 2px 2px!important}html body .sbody.ow34>div:first-child>div:first-child{width:22px!important;height:15px!important}html body .sbody.ow34>div:first-child>div:first-child img,html body .sbody.ow34>div:first-child>div:first-child svg{width:22px!important;height:15px!important}html body .dlg.mdl:has(input#cn34) .mfoot .btn{min-height:0!important;height:26px!important;font-size:12px!important;padding:0 18px!important}html body .ow34gold{padding:0 8px!important;font-size:11px!important;line-height:16px!important}html body .ow34row img{max-height:14px!important;width:auto!important}html body .ow34bf img{width:16px!important;height:11px!important}html body .ow34stats{flex-wrap:nowrap!important}html body .ow34st{flex:0 1 auto!important;min-width:0!important;font-size:10px!important}html body .ow34st svg.ic{font-size:13px!important}html body .ow34gold svg.ic{font-size:12px!important}}'
+'html body .dlg.mdl:has(.ow34stats){max-height:calc(100vh - 14px)!important}',
+'@media (max-height:430px){html body .dlg.mdl:has(.ow34stats) .bn{height:26px!important;min-height:0!important;font-size:14px!important}html body .sbody.ow34{padding:3px 8px 2px!important}html body .sbody.ow34 .ow34stats{font-size:11px!important;padding:1px 4px!important}html body .sbody.ow34>div:first-child .btn{font-size:10px!important;padding:0 8px!important;min-height:0!important;height:20px!important}html body .ow34stats{padding:1px 0 2px!important}html body .ow34st{font-size:11px!important}html body .ow34st .ic{font-size:14px!important}html body .ow34row{font-size:11px!important;padding:2px 8px!important;margin:2px 0!important}html body .ow34bar{height:9px!important}html body .dlg.mdl:has(.ow34stats) .mfoot{padding:1px!important}html body .ow34st img{width:18px!important;height:18px!important}html body .ow34stats{padding:0!important;margin:0!important}html body .sbody.ow34>div:first-child{height:22px!important;margin:0 2px 2px!important}html body .sbody.ow34>div:first-child>div:first-child{width:22px!important;height:15px!important}html body .sbody.ow34>div:first-child>div:first-child img,html body .sbody.ow34>div:first-child>div:first-child svg{width:22px!important;height:15px!important}html body .dlg.mdl:has(.ow34stats) .mfoot .btn{min-height:0!important;height:26px!important;font-size:12px!important;padding:0 18px!important}html body .ow34gold{padding:0 8px!important;font-size:11px!important;line-height:16px!important}html body .ow34row img{max-height:14px!important;width:auto!important}html body .ow34bf img{width:16px!important;height:11px!important}html body .ow34stats{flex-wrap:nowrap!important}html body .ow34st{flex:0 1 auto!important;min-width:0!important;font-size:10px!important}html body .ow34st svg.ic{font-size:13px!important}html body .ow34gold svg.ic{font-size:12px!important}}'
 ].join('');document.head.appendChild(st);
 }catch(e){console.log('m9own35',e)}})();
 </script>
@@ -9677,7 +9675,7 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261206250500"><link rel="stylesheet" href="prem/kit60.css?v=20261206250500"><link rel="stylesheet" href="prem/look1.css?v=20261206250500"><script src="prem/strings_en.js?v=20261206250500"></script><script src="prem/prem_data.js?v=20261206250500"></script><script src="prem/prem60.js?v=20261206250500"></script><script src="prem/kit60.js?v=20261206250500"></script><script src="prem/end60.js?v=20261206250500"></script><script src="prem/sum13.js?v=20261206250500"></script><script src="prem/ma3b.js?v=20261206250500"></script><script src="prem/un80.js?v=20261206250500"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261206251500"><link rel="stylesheet" href="prem/kit60.css?v=20261206251500"><link rel="stylesheet" href="prem/look1.css?v=20261206251500"><script src="prem/strings_en.js?v=20261206251500"></script><script src="prem/prem_data.js?v=20261206251500"></script><script src="prem/prem60.js?v=20261206251500"></script><script src="prem/kit60.js?v=20261206251500"></script><script src="prem/end60.js?v=20261206251500"></script><script src="prem/sum13.js?v=20261206251500"></script><script src="prem/ma3b.js?v=20261206251500"></script><script src="prem/un80.js?v=20261206251500"></script><!--/prem60-->
 <style id="xb83">/* pk83: the X sits inside the dialog box instead of hanging off the corner, where an ancestor clipped it and the top bar took the press. Last rule in the page, so it wins over the corner offsets set earlier. */
 html body .dlg .xb,html body .dlg.sheet>.xb{top:6px!important;right:6px!important}
 @media (max-width:600px){

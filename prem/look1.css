@@ -248,3 +248,22 @@ html body .ov>.dlg.sheet>.bkb:not(#z){width:34px!important;height:34px!important
   html body .dlg.own34 .bn:not(#z){margin-top:2px!important}
   html body .dlg.own34 .mfoot:not(#z){padding:4px 10px 4px!important}
 }
+
+/* ref03: the own-country panel's plain stat row is the ref's row, so the injected boxed chips (.m9chips, the old Power/Workers/Approval/Army power pills) come out of this panel only */
+html body .dlg.mdl:has(.ow34stats) .m9chips:not(#z){display:none!important}
+/* ref03/ref12: the flags stand at the band's ends straddling the panel frame - the cloth hangs out over the frame edge and the map, the pole stands on the frame and its tip lands beside the first chip */
+html body .dlg>.bn .m3fl:not(#z){position:absolute!important}
+html body .dlg>.bn .m3fl.m3l:not(#z){left:calc(-10px - 1.8%)!important;right:auto!important}
+html body .dlg>.bn .m3fl.m3r:not(#z){right:calc(-10px - 1.8%)!important;left:auto!important}
+
+/* the band keeps its own height now that the flags are out of the flow: 30px at our widths, MA 3's 35px at its 1280x576 frame (ref12/ref21: fill rows 65-97 plus a border each side) */
+html body .dlg:has(.bn .m3fl)>.bn:not(#z){height:max(30px,2.734vw)!important;flex:0 0 auto!important;min-height:0!important}
+
+/* the cloth is a waving flag, wider than it is tall (ref12: 108x64 on a 780 panel), not a square, and it hangs from the pole's top with the pole standing on the frame */
+html body .dlg>.bn .m3fl:not(#z)>svg.fl{height:calc(var(--fw)*0.62)!important}
+html body .dlg>.bn .m3fl:not(#z){top:-14px!important}
+/* the chips row sits clear of the cloths at the band's ends (ref12: the first chip starts about 18% inside the panel) */
+html body .dlg.mdl:has(.ow34stats) .ow34stats:not(#z){padding:4px 12% 8px!important}
+
+/* the band's flags are decoration: out of the flow and out of the hit-test, so a tap anywhere on the X (which sits above the band's right end) reaches the X, not a cloth */
+html body .dlg>.bn .m3fl:not(#z){pointer-events:none!important}
