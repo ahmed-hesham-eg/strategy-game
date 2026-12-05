@@ -644,3 +644,9 @@ conditional is open, consumed so a run does not repeat one.
 - The verifier's PASS named 7c33889 (stamp 20261205084500). Released to main at the commit that carries this entry, which adds only tests/click_gate.py and this record: index.html and sw.js are byte-identical to the verified 7c33889, so the verification hash and the release hash both stand.
 - The click gate ships with the caching fix so the fix cannot regress: one press and one release must open the name step from New Game at cold load and must close a dialog from its Close button.
 - Tags: stable-pk79 on the release commit, stable-pre-pk79 on fac07c7 (the pk78 release).
+
+## #24 - The build is written inside every shipped script, so a stale edge is loud (2026-12-05, pk81)
+- The hole: the ?v= stamp makes the worker refuse an off-build URL, but a server or edge that hands back the previous build's bytes under the current stamped URL still passes every check, because the URL is right and the bytes are wrong. That is the half-deployed window right after a deploy, and it produces exactly the mixed-build symptom.
+- Fix: tests/stamp.py now writes the build string into each of the eleven shipped scripts as a marker line, window.__B gets one entry per script ('kit60.js@<stamp>'), and the gate compares every entry with BUILD50 and names the script that disagrees. A script the page loads with no entry at all also fails, by name.
+- Gate proof, three ways on tests/sw_gate.py: the real tree passes; a tree whose kit60.js carries the previous build's string fails with "kit60.js carries build 20261205084500 in its own text, not 20261205085100"; a tree whose kit60.js has no marker at all fails with "kit60.js is loaded by the page but carries no build string".
+- Passing on this tree: sw_gate, click_gate, nav78, pol410, speech77, p3t70, p3t96, p3t75, p3t76, pf12, js_check 48 blocks. Stamp 20261205085100. Not merged: the verifier goes first.

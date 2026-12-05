@@ -27,3 +27,18 @@ io.open(sw,'w',encoding='utf-8').write(w)
 print('index.html BUILD50 and sw.js VERSION set to',new)
 print('stamped script tags:',len(re.findall(r'<script src="[^"]+\?v=\d+"',s)))
 print('stamped stylesheet links:',len(re.findall(r'<link rel="stylesheet" href="[^"]+\?v=\d+"',s)))
+
+# the build also lives inside each shipped script, so a server that hands back the previous
+# build's bytes under the current stamped URL is visible to the gate instead of silent
+SCRIPTS=['prem/early60.js','map3/map3.js','map3/dossier3.js','map3/fix3.js','prem/p3.js',
+         'prem/ui70.js','prem/strings_en.js','prem/prem_data.js','prem/prem60.js','prem/kit60.js','prem/end60.js']
+for f in SCRIPTS:
+    try:
+        body=io.open(f,encoding='utf-8').read()
+    except Exception as e:
+        print('missing script',f,e); continue
+    body=re.sub(r'^/\*bld\*/.*\n','',body)
+    name=f.split('/')[-1]
+    body="/*bld*/window.__B=(window.__B||[]);window.__B.push('%s@%s');/*bld*/\n"%(name,new)+body
+    io.open(f,'w',encoding='utf-8').write(body)
+print('build string written into',len(SCRIPTS),'scripts')

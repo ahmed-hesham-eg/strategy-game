@@ -1,3 +1,4 @@
+/*bld*/window.__B=(window.__B||[]);window.__B.push('prem60.js@20261205085100');/*bld*/
 /* prem60.js: premium feel pass, lane 2 (UI). Item 1: menu, intro, country screen, loading. Loaded after the game script. */
 (function(){
 'use strict';

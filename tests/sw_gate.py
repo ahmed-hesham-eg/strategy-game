@@ -26,6 +26,7 @@ JS = r"""
       const v=u.searchParams.get('v');
       if(!v||v!==out.build)out.bad.push((t.getAttribute('src')||t.getAttribute('href')));
     });
+    out.own=(window.__B||[]).slice();
     if(out.build){
       const c=await caches.open('ws-'+out.build);
       for(const t of tags){
@@ -93,6 +94,19 @@ def main():
             print('sw_gate: FAIL the page never came under a service worker'); return 2
         if page_build != sw_build:
             errs.append('index.html BUILD50 %s does not match sw.js VERSION %s' % (page_build, sw_build))
+        own = got.get('own') or []
+        for e in own:
+            nm, _, st = str(e).partition('@')
+            if st != page_build:
+                errs.append('%s carries build %s in its own text, not %s' % (nm, st or '(none)', page_build))
+        named = set(str(e).split('@')[0] for e in own)
+        for tag in (got.get('bad') or []):
+            pass
+        import re as _re
+        for m in _re.finditer(r'src="([^"?]+)(?:\?[^"]*)?"', html):
+            f = m.group(1).split('/')[-1]
+            if f.endswith('.js') and f not in named:
+                errs.append('%s is loaded by the page but carries no build string' % f)
         for f in got.get('bad') or []:
             errs.append('%s is not requested with the current build stamp' % f)
         for f in got.get('misses') or []:
