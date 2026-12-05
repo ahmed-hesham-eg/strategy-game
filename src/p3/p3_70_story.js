@@ -113,6 +113,7 @@ function lapse(b){const q=Q();const it=S.scene9;const tk=(it&&it.tk)||{};const t
  try{chron9('You let "'+t(b.title)+'" pass.');
   const ib=(S.inbox10||[]).find(function(m){return m.story===b.id});
   if(ib){ib.read=1;ib.body='<p class="pt">No answer was given. '+t(b.lapseText||'The matter passed and the country moved on without you.')+'</p>'}}catch(e){}
+ try{if(ST.cardOn){const n=(b.lapse||14);fmodal(mdl('<div class="bn"><span>'+t(b.title)+'</span></div><div style="padding:10px 14px;font-size:13px;line-height:1.4"><p class="pt" style="font-size:13px">This decision passed unanswered after '+n+' days. Nothing you pressed was recorded as an answer.</p></div><div class="mfoot"><div class="btn gold" onclick="closeModal()">Close</div></div>','min(480px,calc(100% - 12px))'));ST.cardOn=false}}catch(e){}
  S.scene9=null;q.pending=null;q.nextDay=S.day+ST.nextGap(b);P3.st().story=q;restore()}
 
 /* ---------- record the choice, then move the clock ---------- */
