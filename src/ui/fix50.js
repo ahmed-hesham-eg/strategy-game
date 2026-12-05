@@ -16,7 +16,7 @@ function incomeTip22(){try{
   const tx=S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1),up=upkeep18(),X=ex(),ip=X.debt*.0004*(1+X.rate/10),tot=perDay().coins,oth=tot-tx+up+ip;
   const L=(n,v,h)=>'<div class="r"><span>'+n+(h?'<small>'+h+'</small>':'')+'</span><b style="color:'+(v>=0?'#2e7d32':'#b3261e')+'">'+(v>=0?'+':'-')+fmt(Math.abs(Math.round(v)))+'</b></div>';
   t=document.createElement('div');t.id='inc50';
-  t.innerHTML='<h4>Money per day</h4><div class="s">Income</div>'+L('Taxes',tx,'rate '+(S.taxr||20)+'% on your economy')+(oth>0?L('Buildings, trade, other',oth):'')+'<div class="s">Expenses</div>'+L('Army upkeep',-up,'soldiers and equipment')+L('Loan interest',-ip,'on your debt')+(oth<0?L('Buildings, trade, other',oth):'')+'<hr>'+L('Net per day',tot)+'<p>Treasury: '+fmt(S.coins)+'. Raise taxes in State affairs, or trade and build to earn more.</p>';
+  t.innerHTML='<h4>Money per day</h4><div class="s">Income</div>'+L('Taxes',tx,'rate '+(S.taxr||20)+'% on your economy')+(oth>0?L('Other items (balancing figure)',oth):'')+'<div class="s">Expenses</div>'+L('Army upkeep',-up,'soldiers and equipment')+L('Loan interest',-ip,'on your debt')+(oth<0?L('Other items (balancing figure)',oth):'')+'<hr>'+L('Net per day',tot)+'<p>Treasury: '+fmt(S.coins)+'. Raise taxes in State affairs, or trade and build to earn more.</p>';
   document.body.appendChild(t);setTimeout(()=>document.addEventListener('pointerdown',function f(e){if(!t.contains(e.target)){t.remove();document.removeEventListener('pointerdown',f)}}),50)}catch(e){}}
 (function(){const st=document.createElement('style');st.textContent='#inc50{position:fixed;top:38px;right:70px;z-index:99990;width:min(270px,92vw);max-height:80vh;overflow:auto;background:#fff8e0;color:#2a2418;border:2px solid #b8912f;border-radius:10px;padding:8px 12px;font:13px/1.35 Georgia,serif;box-shadow:0 6px 18px #000a}#inc50 h4{margin:0 0 4px;font-size:15px}#inc50 .s{font-weight:bold;color:#7a5a1a;margin-top:6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}#inc50 .r{display:flex;justify-content:space-between;gap:12px}#inc50 small{display:block;color:#6a5a40;font-size:10px}#inc50 p{margin:6px 0 0;font-size:11px;color:#5a4a30}#inc50 hr{margin:5px 0;border:0;border-top:1px solid #b8912f}';document.head.appendChild(st)})();
 /* 5. visible scroll hint on every scrolling panel + visible scrollbar */
@@ -60,6 +60,50 @@ function akeys50(iso){return ['ws_save_a_'+iso,'ws_meta_a_'+iso]}
     if(lm&&CD[lm.my]){if(!ls50('ws_save_a_'+lm.my)){ls50('ws_save_a_'+lm.my,la);ls50('ws_meta_a_'+lm.my,ls50('ws_meta')||'{}')}ls50('ws_save',null);ls50('ws_meta',null)}}
 }catch(e){}})();
 function keys50(slot){if(slot==='auto')return (typeof MY!=='undefined'&&CD[MY])?akeys50(MY):null;const n=+slot;return (n>=1&&n<=3)?mkeys50(n):null}
+/* batch1: one-way Arabic -> English save migration. prem/mig59.js (the map) loads only when a save actually contains Arabic. No lookbehind, no named groups (Safari). */
+const AR59=/[\u0600-\u06FF]/;
+let _mig59p=null;
+function ensureMig59(){if(window.MIG59)return Promise.resolve(true);if(_mig59p)return _mig59p;
+  _mig59p=new Promise(res=>{try{const sc=document.createElement('script');sc.src='prem/mig59.js?v='+(window.BUILD50||'');sc.onload=()=>res(true);sc.onerror=()=>{window.ERRMIG59='mig59 load failed';res(false)};document.head.appendChild(sc)}catch(e){res(false)}});return _mig59p}
+const MIGX59={'\u0642\u0627\u0626\u062f':'Commander','\u0627\u0644\u0642\u0627\u0626\u062f':'Commander'};
+const _migRe59=[];const _migSub59=[];
+let _cnA59=null,_cnRe59=null,_cnRe59v=null;
+function migStr59(s){
+  const M=window.MIG59;if(!M||typeof s!=='string')return s;
+  if(M.exact[s])return M.exact[s];
+  if(!AR59.test(s))return s;
+  if(!_cnRe59){const N=M.names||{};_cnA59=Object.keys(N).filter(function(k){return /^[A-Z]/.test(N[k])&&k.length>2}).sort(function(a,b){return b.length-a.length});
+    const alt=_cnA59.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('|');
+    _cnRe59=new RegExp('(^|[^\\u0600-\\u06FF])(\\u0648?)('+alt+')(?![\\u0600-\\u06FF])','g')}
+  const keep=[];
+  let t=s.replace(_cnRe59,function(m,p,w,n){keep.push(M.names[n]);return p+w+'\uE000'+(keep.length-1)+'\uE001'});
+  t=migCore59(t);
+  return keep.length?t.replace(/\uE000(\d+)\uE001/g,function(m,i){return keep[+i]||m}):t}
+function migCore59(s){
+  const M=window.MIG59;if(!M)return s;
+  if(M.exact[s])return M.exact[s];
+  s=s.replace(/[\u200E\u200F\u2066-\u2069\u202A-\u202E]/g,'').replace(/[\u0660-\u0669]/g,c=>String(c.charCodeAt(0)-1632));
+  if(AR59.test(s)&&s.indexOf(' of ')>0)s=s.replace(/([^<>]{8,}) of ([^<>]{8,})/g,function(m,h,t){return h.indexOf(t)>=0?h:m});
+  if(MIGX59[s])return MIGX59[s];
+  if(M.exact[s])return M.exact[s];
+  if(!AR59.test(s))return s;
+  if(M.sub&&AR59.test(s)){for(let i=0;i<M.sub.length&&M.sub[i].pre;i++){const e=M.sub[i];let re=_migSub59[i];if(re===undefined){try{re=new RegExp(e[0],'g')}catch(er){re=null}_migSub59[i]=re}
+    if(!re)continue;s=s.replace(re,function(){const a=arguments;let out=e[1];for(let k=0;k<e[2].length;k++){let tok=a[k+1]||'';if(AR59.test(tok))tok=(M.names&&M.names[tok])||migStr59(tok);out=out.split('{'+e[2][k]+'}').join(tok)}return out})}
+    if(!AR59.test(s))return s}
+  const T=M.tpl;
+  for(let i=0;i<T.length;i++){const e=T[i];if(e[1]==='{n} of {n}')continue;let re=_migRe59[i];if(re===undefined){try{re=new RegExp('^(?:'+e[0]+')$')}catch(er){re=null}_migRe59[i]=re}
+    if(!re)continue;const m=s.match(re);if(!m)continue;let out=e[1];const dupN=e[2].some((x,q)=>e[2].indexOf(x)!==q);for(let k=0;k<e[2].length;k++){let tok=m[k+1]||'';if(AR59.test(tok))tok=(M.names&&M.names[tok])||migStr59(tok);if(dupN)out=out.replace('{'+e[2][k]+'}',function(){return tok});else out=out.split('{'+e[2][k]+'}').join(tok)}return out}
+  if(M.sub){const N=M.names||{};for(let i=0;i<M.sub.length;i++){const e=M.sub[i];let re=_migSub59[i];if(re===undefined){try{re=new RegExp(e[0],'g')}catch(er){re=null}_migSub59[i]=re}
+    if(!re)continue;s=s.replace(re,function(){const a=arguments;let out=e[1];for(let k=0;k<e[2].length;k++){let tok=a[k+1]||'';if(AR59.test(tok))tok=N[tok]||migStr59(tok);out=out.split('{'+e[2][k]+'}').join(tok)}return out})}}
+  if(AR59.test(s)){const N2=M.names||{};s=s.replace(/[\u0600-\u06FF][\u0600-\u06FF\u064B-\u0652\u0640 ]*[\u0600-\u06FF]|[\u0600-\u06FF]/g,function(r){var t2=r.trim();return N2[r]||N2[t2]||(t2.indexOf(' ')>0?(M.exact[r]||M.exact[t2]):'')||r})}
+  return s}
+function migWalk59(o,dep){
+  if(o===null||o===undefined)return o;
+  if(typeof o==='string')return migStr59(o);
+  if(typeof o!=='object'||dep>24)return o;
+  if(Array.isArray(o)){for(let i=0;i<o.length;i++)o[i]=migWalk59(o[i],dep+1);return o}
+  for(const k in o){const v=o[k];if(typeof v==='string')o[k]=migStr59(v);else if(v&&typeof v==='object')migWalk59(v,dep+1)}
+  return o}
 svSave=async function(force,slot){slot=slot||'auto';
   if(!S||S.pick||!S.missions||!S.name)return {ok:false,err:'no game'};
   const keys=keys50(slot);if(!keys)return {ok:false,err:'bad slot'};
@@ -69,19 +113,25 @@ svSave=async function(force,slot){slot=slot||'auto';
     try{const a=S.away27||{};const n={at:Date.now(),day:S.day,coins:S.coins,pop:CD[MY].pop};S.away27={at:n.at,day:n.day,coins:n.coins,pop:n.pop,d0:a.d0!=null?a.d0:n.day,c0:a.c0!=null?a.c0:n.coins,p0:a.p0!=null?a.p0:n.pop}}catch(e){}
     const j=JSON.stringify(svSnap());if(slot==='auto'&&j===SV.last&&!force)return {ok:true,same:true};
     const e=await svEnc(j);if(e.length>SV.max){SV.err='Save too large ('+e.length+')';return {ok:false,err:SV.err}}
-    if(!ls50(keys[0],e))return {ok:false,err:SV.err};
+    if(!ls50(keys[0],e)){pruneAutos50(true);if(!ls50(keys[0],e)){SV.err='storage full';storageWarn50();return {ok:false,err:SV.err}}}
     const meta={day:S.day,my:MY,name:CD[MY].name,coins:Math.round(S.coins),at:Date.now(),date:fmtDate50(),size:e.length};
     ls50(keys[1],JSON.stringify(meta));
     const back=ls50(keys[0]);if(back!==e){SV.err='save did not stick';return {ok:false,err:SV.err}}
-    if(slot==='auto')SV.last=j;SV.saves++;SV.err='';return {ok:true,meta}}
+    if(slot==='auto'){SV.last=j;pruneAutos50()}SV.saves++;SV.err='';return {ok:true,meta}}
   catch(er){SV.err=String(er&&er.message||er);return {ok:false,err:SV.err}}finally{SV.busy=false}};
-async function loadK50(keys){if(!keys)return null;const t=ls50(keys[0]);if(!t)return null;let d=JSON.parse(await svDec(t));if(d&&d.v===1){d.S=d.S||{};d.S.free=1;d.v=2}if(!d||d.v!==SV.ver||!CD[d.my])return null;return d}
+async function loadK50(keys){if(!keys)return null;const t=ls50(keys[0]);if(!t)return null;const txt=await svDec(t);let d=JSON.parse(txt);if(d&&d.v===1){d.S=d.S||{};d.S.free=1;d.v=2}if(!d||d.v!==SV.ver||!CD[d.my])return null;if(AR59.test(txt)){await ensureMig59();if(window.MIG59)d=migWalk59(d,0)}return d}
 async function load50(slot){return loadK50(keys50(slot))}
 function autoKeysAll50(){const out=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf('ws_save_a_')===0){const iso=k.slice(10);if(CD[iso])out.push(akeys50(iso))}}}catch(e){}return out}
-svLoad=async function(){let best=null,lab='';
-  const pickK=async(keys,label)=>{try{const d=await loadK50(keys);if(d&&(!best||d.S.day>best.S.day)){best=d;lab=label}}catch(e){}};
-  for(const n of [1,2,3])await pickK(mkeys50(n),'manual slot '+n);
-  for(const keys of autoKeysAll50())await pickK(keys,'autosave');
+/* batch1 item 3: cap stored autosaves, clean up old ones, warn clearly when storage is full. Manual slots are never pruned. */
+SV.capAuto=8;
+function pruneAutos50(force){try{const all=autoKeysAll50().map(k=>({k,m:metaK50(k)})).filter(x=>x.m);all.sort((a,b)=>(a.m.at||0)-(b.m.at||0));const over=all.length-(force?SV.capAuto-1:SV.capAuto);
+  for(let i=0;i<over&&i<all.length;i++){ls50(all[i].k[0],null);ls50(all[i].k[1],null)}}catch(e){}}
+let _storWarned50=false;
+function storageWarn50(){if(_storWarned50)return;_storWarned50=true;try{infoModal('Storage is full','<p class="pt">The game could not save because this browser\'s storage is full. Old autosaves were cleaned up, but it is still full. Free some site data in your browser settings, then save again. Your current game keeps running.</p>','man')}catch(e){window.__storWarn50=1}}
+svLoad=async function(){let best=null,lab='',bestKey=-1;
+  const pickK=async(keys,label)=>{try{const d=await loadK50(keys);if(!d)return;const m=metaK50(keys);const k=m&&typeof m.at==='number'?m.at:d.S.day;if(!best||k>bestKey){best=d;lab=label;bestKey=k;best.__meta50=m}}catch(e){}};
+  for(const n of [1,2,3])await pickK(mkeys50(n),'Slot '+n);
+  for(const keys of autoKeysAll50())await pickK(keys,'Autosave');
   if(best)best.__slot50=lab;return best};
 function metaK50(keys){try{return JSON.parse(ls50(keys[1])||'null')}catch(e){return null}}
 function meta50(slot){const keys=keys50(slot);return keys?metaK50(keys):null}
@@ -101,7 +151,7 @@ function openLoad50(mode){mode=mode||'load';
   let h='<div id="sv50">';
   for(const n of [1,2,3])h+=row('Slot '+n,meta50(n),mode==='save'?n:0,'doLoad50('+n+')');
   let autos=[];for(const keys of autoKeysAll50()){const m=metaK50(keys);if(m)autos.push(m)}
-  autos.sort((a,b)=>b.day-a.day);
+  autos.sort((a,b)=>(b.at||0)-(a.at||0));
   for(const m of autos)h+=row('Autosave: '+esc50(m.name||m.my),m,0,"doLoadA50('"+m.my+"')");
   if(!autos.length)h+='<div style="font-size:12px;color:#5a4a30;margin:6px 0">No autosaves yet. The game autosaves every 15 seconds per country.</div>';
   h+='<p class="pt" style="font-size:11px">Loading replaces your current game. Save first if you want to keep it.</p></div>';
@@ -109,7 +159,9 @@ function openLoad50(mode){mode=mode||'load';
 loadNow22=function(){openLoad50('load')};
 (function(){const _om=openMenu;openMenu=function(){const r=_om.apply(this,arguments);try{let nMan=0;for(const n of [1,2,3])if(meta50(n))nMan++;const aa=meta50('auto');const g=document.querySelector('.dlg [style*="grid-template-columns"]');if(g&&!g.querySelector('.sv50cap')){const c=document.createElement('div');c.className='sv50cap';c.style.cssText='grid-column:1/-1;font-size:11px;line-height:1.2;text-align:center;color:#5a4a30;margin:-2px 0 2px';c.textContent=(nMan?nMan+' of 3 manual slots used':'No manual saves yet')+'  |  '+autoSum50();g.insertBefore(c,g.firstChild);[...g.children].forEach(b=>{if((b.getAttribute('onclick')||'')==='newGame()')b.setAttribute('onclick','confirmNew50()')})}}catch(e){}return r}})();
 window.confirmNew50=function(){infoModal('Start a new game?','<p class="pt">This ends the current game. Your saved slots stay untouched. Start a new game anyway?</p>','man',['Yes, new game','enterPick()'])};
-setInterval(()=>{try{if(ISTEST&&!/svt/.test(location.hash))return;if(!S||S.pick||!S.missions||S.over)return;svSave(false,'auto');if(S.day>0&&!document.querySelector('.dlg,.mdl')&&!(typeof F1!=='undefined'&&F1.style.display!=='none'&&F1.innerHTML)&&!(typeof FL!=='undefined'&&FL.style.display!=='none'&&FL.innerHTML))toast('Autosaved, day '+S.day)}catch(e){}},15000);
+setInterval(async()=>{try{if(ISTEST&&!/svt/.test(location.hash))return;if(!S||S.pick||!S.missions||S.over)return;const r=await svSave(false,'auto');
+  if(r&&!r.ok&&r.err&&window.__svErrShown!==r.err){window.__svErrShown=r.err;toast('Autosave failed: '+r.err)}
+  if(r&&r.ok){window.__svErrShown='';if(S.day>0&&!document.querySelector('.dlg,.mdl')&&!(typeof F1!=='undefined'&&F1.style.display!=='none'&&F1.innerHTML)&&!(typeof FL!=='undefined'&&FL.style.display!=='none'&&FL.innerHTML))toast('Autosaved, day '+S.day)}}catch(e){}},15000);
 /* save migration: fill any field that an older save lacks from a fresh state, and clean non-finite numbers */
 (function(){const _r=svRestore;svRestore=function(d){
   try{if(d&&d.S&&CD[d.my]&&!d.S.savedBy50){const keep=MY;MY=d.my;const fresh=newState();MY=keep;
@@ -118,8 +170,7 @@ setInterval(()=>{try{if(ISTEST&&!/svt/.test(location.hash))return;if(!S||S.pick|
   const r=_r.apply(this,arguments);try{S.savedBy50=2;S.rs50=0;setSpeed(0);updHUD()}catch(e){}return r}})();
 /* auto-pause while any dialog or full panel is open; resume the saved speed when all are closed */
 (function(){
-function chip(){let e=document.getElementById('pz50');if(!e){e=document.createElement('div');e.id='pz50';e.style.cssText='position:fixed;left:50%;top:44px;transform:translateX(-50%);z-index:9998;background:#10202ccc;color:#f2c14e;border:1px solid #f2c14e;border-radius:12px;padding:3px 10px;font:600 11px system-ui;pointer-events:none;display:none';document.body.appendChild(e)}
- const on=S&&S.rs50&&!titleUp();e.textContent=on?'Paused while open':'';e.style.display=on?'block':'none'}
+function chip(){try{const e=document.getElementById('pz50');if(e)e.remove()}catch(e){}}
 function titleUp(){try{const vis=e=>{if(!e)return false;const c=getComputedStyle(e),r=e.getBoundingClientRect();return c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>.05&&r.width>200&&r.height>150&&!e.classList.contains('gone')};return vis(document.getElementById('start'))||vis(document.getElementById('menu60'))||vis(document.getElementById('intro60'))}catch(e){return false}}
 function overlayOpen(){try{
   if(titleUp())return false;
@@ -127,12 +178,18 @@ function overlayOpen(){try{
   if(typeof F1!=='undefined'&&F1.style.display!=='none'&&F1.innerHTML)return true;
   if(typeof FL!=='undefined'&&FL.style.display!=='none'&&FL.innerHTML)return true;
   return false}catch(e){return false}}
-setInterval(()=>{try{
-  if(!S||S.pick||!S.missions||S.over||titleUp()){if(S&&S.rs50&&titleUp()){const s=S.rs50;S.rs50=0;resume50(s)}chip();return}
-  if(overlayOpen()){if(S.speed>0&&!window.__noap){const again=!!S.rs50;S.rs50=S.speed;setSpeed(0);if(again)toast('Time is paused while a window is open. Close it to resume.')}}
-  else if(S.rs50){window._free50=(window._free50||0)+1;if(window._free50>=2){window._free50=0;const s=S.rs50;S.rs50=0;resume50(s)}}
-  if(overlayOpen())window._free50=0;
-  chip()}catch(e){}},250);
+window.decisionOpen50=function(){try{return !!(F2&&F2.innerHTML&&/pick(9|Mail11)\(/.test(F2.innerHTML))}catch(e){return false}};
+window.STdue50=function(){try{return !!(window.P3S&&P3S.due&&P3S.due())}catch(e){return null}};
+window.evalPause50=function(){try{
+  if(!S||S.pick||!S.missions||S.over||titleUp()){if(S&&S.rs50&&titleUp()){const s=S.rs50;S.rs50=0;window.__apr50=0;resume50(s)}chip();return}
+  const pm=(window.PREF22&&PREF22.pause)||'dec';
+  const ov=(window.anyWin50?anyWin50():overlayOpen());const dec=ov&&decisionOpen50();
+  const want=ov&&!window.__noap&&(pm==='always'||(pm==='dec'&&dec));
+  if(want){if(S.speed>0){const again=!!S.rs50;S.rs50=S.speed;window.__apr50=dec?'decision':'window';setSpeed(0);if(again)toast('Time is paused while '+(dec?'a decision':'a window')+' is open. Close it to resume.')}}
+  else if(S.rs50){window._free50=(window._free50||0)+1;if(window._free50>=2){window._free50=0;const s=S.rs50;S.rs50=0;window.__apr50=0;resume50(s)}}
+  if(ov)window._free50=0;
+  chip()}catch(e){}};
+setInterval(window.evalPause50,250);
 })();
 /* keep scroll position when an open panel is re-rendered by a game tick */
 (function(){
@@ -175,9 +232,34 @@ setInterval(()=>{try{if(S&&S.speed===0&&window._tm){clearInterval(window._tm);wi
  if(h)it.insertAdjacentHTML('beforeend',h)}catch(e){}return r}})();
 /* research: the tree header refreshes the moment a research starts, and says when a power shortage slows the labs */
 (function(){const _d=doRes;doRes=function(){const r=_d.apply(this,arguments);try{if(window.NEXT23)NEXT23.paint()}catch(e){}try{if(document.querySelector('.branch')&&typeof renderBranch==='function')setTimeout(renderBranch,0)}catch(e){}return r};
- const _b=renderBranch;renderBranch=function(){const r=_b.apply(this,arguments);try{const R=rate42();const em=document.querySelector('.bhd em');if(em&&R.r>0&&R.pw<1)em.textContent+=' \u00B7 Labs at half speed: power shortage'}catch(e){}return r}})();
+ window.r43hdr=function(){try{const R=rate42(),h=document.querySelector('.bhd');if(!h)return;const em=h.querySelector('em'),LONG=' \u00B7 Labs at half speed: power shortage',slow=R.r>0&&R.pw<1;
+  if(em){let t=em.textContent.split(LONG).join('');if(slow)t+=LONG;if(em.textContent!==t)em.textContent=t}
+  let m=h.querySelector('.hsm');
+  if(!slow){if(m)m.remove();return}
+  if(!m){m=document.createElement('b');m.className='hsm';m.textContent='\u26a1 half speed';m.title='Power shortage: labs at half speed';m.style.cssText='display:inline-block;white-space:nowrap;font-size:11px;font-weight:700;color:#ffb4a4;margin-left:8px;flex:none';const sp=h.querySelector('span');if(sp&&sp.nextSibling)h.insertBefore(m,sp.nextSibling);else h.appendChild(m)}
+  m.style.display=(em&&em.getClientRects().length)?'none':'inline-block'}catch(e){}};
+window.r43live=function(force){try{const h=document.querySelector('.bhd');if(!h||typeof RB==='undefined'||!document.querySelector('.bnode[data-n]'))return;const R=rate42(),a=(S.rpar&&S.rpar[RB])||null,key=[R.r,R.pw,RB,S.day,a?a.left:'',S.bcnt.lab].join('|');if(!force&&key===window.__r43k)return;window.__r43k=key;
+  const slow=R.r>0&&R.pw<1;
+  document.querySelectorAll('.bnode[data-n]').forEach(function(el){const m=/(\d+)-(\d+)/.exec(el.getAttribute('data-n')||'');if(!m)return;const r=+m[1],c=+m[2];if(nlv(RB,r,c)>=5)return;const cos=el.querySelector('.bcos');if(!cos)return;const run=a&&a.r===r&&a.c===c;
+    const svg=cos.querySelector('svg');const txt=(run?realLeft50(a)+' d':effDays(RB,r,c))+'';
+    let t=cos.querySelector('.r43t');if(!t){t=document.createElement('span');t.className='r43t';[].slice.call(cos.childNodes).forEach(function(n){if(n!==svg)cos.removeChild(n)});cos.appendChild(t)}
+    if(t.textContent!==txt)t.textContent=txt;
+    let b=cos.querySelector('.pwm');if(slow&&!b){b=document.createElement('i');b.className='pwm';b.title='Power shortage: half speed';b.style.cssText='font-style:normal;color:#a81818;margin-left:2px';b.textContent='\u26a1';cos.appendChild(b)}else if(!slow&&b)b.remove()});
+  r43hdr()}catch(e){}};
+window.r43dlg=function(){try{const d=window.__r43d,pt=document.querySelector('.mbody .pt');if(!d||!pt||!pt.querySelector('.r43dt'))return;const R=rate42();const ra=(S.rpar&&S.rpar[d.b])||null;const run=ra&&ra.r===d.r&&ra.c===d.c?ra:null;const real=R.r>0?(run?realLeft50(run):effDays(d.b,d.r,d.c)):0;
+ if(run){const bs=[].slice.call(pt.querySelectorAll('b')).filter(function(x){return /^Researching now/.test(x.textContent)});const L=realLeft50(run),pg=run.total?Math.round((1-run.left/run.total)*100):0,rt='Researching now: '+L+' d left ('+pg+'%)';
+  if(bs.length){bs.slice(1).forEach(function(x){const p=x.previousSibling;x.remove();if(p&&p.nodeName==='BR')p.remove()});const k=bs[0];if(k.textContent!==rt)k.textContent=rt;k.style.color='#0b5a2a'}
+  else pt.insertAdjacentHTML('beforeend','<b style="color:#0b5a2a">'+rt+'</b>')}
+ const tt=real?real+' days':'needs a Research Lab';const e1=pt.querySelector('.r43dt');if(e1.textContent!==tt)e1.textContent=tt;
+ const sp=R.r?'x'+(Math.round(R.r*100)/100)+' (labs x'+R.lab.toFixed(2)+', scientists x'+R.sci.toFixed(1)+', power x'+R.pw+', funding x'+R.fund.toFixed(1)+(R.cb>0?', science focus x'+(1+R.cb).toFixed(2):'')+')':'0, build a lab';const e2=pt.querySelector('.r43ds');if(e2&&e2.textContent!==sp)e2.textContent=sp;
+ const e3=pt.querySelector('.r43dp');const w=(R.r&&R.pw<1)?'<b style="color:#a81818">Power shortage: research runs at half speed until electricity covers demand.</b><br>':'';if(e3&&(!!e3.firstChild)!==!!w)e3.innerHTML=w;
+ const x=real?real+' d.':'no lab';document.querySelectorAll('.mfoot .btn.green .sub').forEach(function(e){const l=e.lastChild;if(l&&l.nodeType===3){if(l.nodeValue!==x)l.nodeValue=x}else e.appendChild(document.createTextNode(x))})}catch(e){}};
+const _b=renderBranch;renderBranch=function(){const r=_b.apply(this,arguments);try{window.__r43k=null;r43hdr();r43live(1)}catch(e){}return r};
+try{setInterval(function(){r43live();r43dlg()},700)}catch(e){}
+const _td43=tickDay;tickDay=function(){const r=_td43.apply(this,arguments);try{r43live();r43dlg()}catch(e){}return r};
+})();
 (function(){const _t=tickDay;tickDay=function(){const d0=S.rdone;const r=_t.apply(this,arguments);try{if(S.rdone!==d0){if(document.querySelector('.branch')&&typeof renderBranch==='function')renderBranch();else if(document.querySelector('.rcard')&&typeof openResearch==='function'&&!document.querySelector('.dlg'))openResearch()}else if(document.querySelector('.rcard')&&!document.querySelector('.branch,.mdl')&&typeof openResearch==='function'){const q=document.querySelector('.rstat'),sc=q&&q.scrollTop;openResearch()}}catch(e){}return r}})();
-(function(){const _om=openMail;openMail=function(){const r=_om.apply(this,arguments);const go=function(){try{const m=(S.inbox10||[])[S.msel11];if(!m||!m.body)return;let iso=null;const t=m.title||'';for(const k in CD)if(t.indexOf(CD[k].name)>=0&&(!iso||CD[k].name.length>CD[iso].name.length))iso=k;if(!iso||iso===MY||!/Open their country/.test(m.body))return;const hit=[...document.querySelectorAll('p,div')].filter(e=>!e.children.length&&/Open their country|افتح صفحة الدولة للرد/.test(e.textContent)).pop()||[...document.querySelectorAll('p')].filter(e=>/Open their country|افتح صفحة الدولة للرد/.test(e.innerHTML)).pop();if(!hit||hit.querySelector('.oc50'))return;if(!document.querySelector('.oc50'))hit.insertAdjacentHTML('afterend','<div style="margin:10px 0 4px;display:flex"><div class="btn green oc50" style="display:flex;min-width:150px" onclick="closeModal();openSheet(\''+iso+'\',0)">Open country</div></div>')}catch(e){}};go();setTimeout(go,150);setTimeout(go,500);return r}})();
+(function(){const _om=openMail;openMail=function(){const r=_om.apply(this,arguments);const go=function(){try{const m=(S.inbox10||[])[S.msel11];if(!m||!m.body)return;let iso=null;const t=m.title||'';for(const k in CD)if(t.indexOf(CD[k].name)>=0&&(!iso||CD[k].name.length>CD[iso].name.length))iso=k;if(!iso||iso===MY||!/Open their country/.test(m.body))return;const hit=[...document.querySelectorAll('p,div')].filter(e=>!e.children.length&&/Open their country/.test(e.textContent)).pop()||[...document.querySelectorAll('p')].filter(e=>/Open their country/.test(e.innerHTML)).pop();if(!hit||hit.querySelector('.oc50'))return;if(!document.querySelector('.oc50'))hit.insertAdjacentHTML('afterend','<div style="margin:10px 0 4px;display:flex"><div class="btn green oc50" style="display:flex;min-width:150px" onclick="closeModal();openSheet(\''+iso+'\',0)">Open country</div></div>')}catch(e){}};go();setTimeout(go,150);setTimeout(go,500);return r}})();
 (function(){if(typeof mAccept!=='function')return;const _ma=mAccept;mAccept=function(id){const n0=(S.mAct||[]).length;const r=_ma.apply(this,arguments);try{const m=(S.mAct||[])[n0];if(m&&m.k==='build'&&m.base>0&&!/ more /.test(m.t))m.t=m.t.replace(/^Build (\d+) /,'Build $1 more ');if(m&&m.k==='build'&&m.base>0&&document.querySelector('.mdl,.dlg'))openQuests()}catch(e){}return r}})();
 function autoSum50(){const a=[];try{autoKeysAll50().forEach(k=>{const m=metaK50(k);if(m)a.push(m)})}catch(e){}return a.length?'Autosaves: '+a.length+' (latest day '+Math.max.apply(null,a.map(m=>m.day||0))+')':'No autosave yet'}
 setTimeout(()=>{try{svInit()}catch(e){}},900);setTimeout(()=>{try{svInit()}catch(e){}},2500);
@@ -201,10 +283,15 @@ trDays=function(){const d=dist(TR.iso)||0;return Math.max(2,Math.min(30,Math.rou
 /* fix50: unaffordable actions: grey buttons plus a red "Not enough" line that names what is missing */
 function gate50(cost,sel){try{const miss=[];for(const r in cost){const have=r==='coins'?S.coins:S.res[r]||0;if(have<cost[r])miss.push('Not enough '+(r==='coins'?'coins':(RNAME[r]||r))+' (need '+fmt(Math.ceil(cost[r]))+', have '+fmt(Math.floor(have))+')')}
  if(!miss.length)return;const bs=[...document.querySelectorAll('#f2 .btn.two,#f1 .btn.two')].filter(b=>/^(runAct|doBuild|doTrade|doTrain)\(/.test(b.getAttribute('onclick')||''));if(!bs.length||document.querySelector('.un50'))return;
- bs.forEach(b=>{b.style.filter='grayscale(1)';b.style.opacity='.55';b.style.pointerEvents='none';b.setAttribute('aria-disabled','true')});
+ bs.forEach(b=>{b.style.filter='grayscale(1)';b.style.opacity='.55';b.setAttribute('aria-disabled','true');b._miss50=miss.join('. ')});
  const p=bs[0].parentNode;p.insertAdjacentHTML('beforebegin','<div class="un50" style="color:#b01818;font-weight:700;font-size:12px;text-align:center;padding:4px 8px;background:#fbe9e7;border-radius:6px;margin:4px 8px">'+miss.join('. ')+'</div>')}catch(e){}}
+if(!window._grey50){window._grey50=1;document.addEventListener('click',function(e){try{const t=e.target&&e.target.closest?e.target.closest('.btn.two[aria-disabled="true"]'):null;if(t&&t._miss50){e.preventDefault();e.stopPropagation();toast(t._miss50)}}catch(_){}},true)}
 window.gateRun50=function(){try{if(document.querySelector('.un50'))return;const b=[...document.querySelectorAll('#f2 .btn.two,#f1 .btn.two')].map(x=>x.getAttribute('onclick')||'').find(x=>/^(runAct|doBuild|doTrade|doTrain)\(/.test(x));if(!b)return;
- if(b[2]==='B'){gate50(bmCost())}else if(/^doBuild/.test(b))gate50(bmCost());else if(/^doTrade/.test(b))gate50({coins:trPrice()});else if(/^doTrain/.test(b))gate50(tuCost());else{const m=/runAct\('([^']+)',(\d)/.exec(b);if(m){const a=ACTS.find(x=>x.k===m[1]),c=CD[SH.iso];gate50(m[2]==='1'?{}:actCost(a,c))}}}catch(e){}};setInterval(function(){gateRun50()},300);(function(){let t=0;const mo=new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){gateRun50()},30)});['f1','f2'].forEach(function(id){const el=document.getElementById(id);if(el)mo.observe(el,{childList:true,subtree:true})})})();
+ if(b[2]==='B'){gate50(bmCost())}else if(/^doBuild/.test(b))gate50(bmCost());else if(/^doTrade/.test(b))gate50({coins:trPrice()});else if(/^doTrain/.test(b))gate50(tuCost());else{const m=/runAct\('([^']+)',(\d)/.exec(b);if(m){const a=ACTS.find(x=>x.k===m[1]),c=CD[SH.iso];gate50(m[2]==='1'?{}:actCost(a,c))}}
+ try{const rb=[...document.querySelectorAll('#f2 .btn.two,#f1 .btn.two')].find(x=>/^(doBuild|doTrain)\(1\)/.test(x.getAttribute('onclick')||''));
+  if(rb&&!rb.getAttribute('aria-disabled')){const rk=/^doBuild/.test(rb.getAttribute('onclick'))?'build':'train';
+   const msg=rushBlock50()||(((S.res.gold||0)<rushCost50(rk))?'Not enough gold: need '+rushCost50(rk)+', have '+Math.floor(S.res.gold||0):null);
+   if(msg){rb.style.filter='grayscale(1)';rb.style.opacity='.55';rb.setAttribute('aria-disabled','true');rb._miss50=msg}}}catch(e){}}catch(e){}};setInterval(function(){gateRun50()},300);(function(){let t=0;const mo=new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){gateRun50()},30)});['f1','f2'].forEach(function(id){const el=document.getElementById(id);if(el)mo.observe(el,{childList:true,subtree:true})})})();
 /* fix50: build missions count every plant finished after acceptance, even if the building counter was rebased or reset */
 (function(){const _p=mprog;mprog=function(m){let v=_p.apply(this,arguments);try{if(m&&m.k==='build'&&m.got>v)v=m.got}catch(e){}return v};
  const _f=finish;finish=function(it){const r=_f.apply(this,arguments);try{if(it&&it.t==='build')(S.mAct||[]).forEach(m=>{if(m&&m.k==='build'&&m.a===it.id)m.got=(m.got||0)+(it.qty||0)})}catch(e){}return r};
@@ -225,7 +312,7 @@ setInterval(function(){try{if(typeof SH==='undefined'||!SH||!SH.iso||SH.iso===MY
 (function(){try{
 function depList50(){const l=[];try{l.push(CD[MY].cap)}catch(e){}try{Object.keys(S.cap||{}).forEach(i=>{if(S.cap[i]&&CD[i]&&CD[i].cap&&l.indexOf(CD[i].cap)<0)l.push(CD[i].cap)})}catch(e){}return l}
 chDep=function(){const o=depList50();if(o.length<2){toast('Your capital is the only gathering point. Capture a state to add more.');return}S.dep=o[(o.indexOf(S.dep)+1)%o.length];toast('Troops now gather in '+S.dep);renderArmy()};
-const _ra=renderArmy;renderArmy=function(){try{const o=depList50();if(o.length&&o.indexOf(S.dep)<0)S.dep=o[0]}catch(e){}const r=_ra.apply(this,arguments);try{const d=document.querySelector('.dep');if(d){const b=d.querySelectorAll('.btn');if(b[1])b[1].remove();if(depList50().length<2&&b[0])b[0].style.display='none'}}catch(e){}return r};
+const _ra=renderArmy;renderArmy=function(){try{const o=depList50();if(o.length&&o.indexOf(S.dep)<0)S.dep=o[0]}catch(e){}const r=_ra.apply(this,arguments);return r};
 }catch(e){window.ERRDEP50=''+e}})();
 /* fix50: war unit screen: Cancel returns to the country sheet, says nothing was declared, and clears the reputation OK flag */
 (function(){try{const _ra=renderAttack;renderAttack=function(){const r=_ra.apply(this,arguments);try{const iso=AT.iso;document.querySelectorAll('.afoot .btn').forEach(b=>{if(b.textContent.trim()==='Cancel'){b.setAttribute('onclick',"S.cbok47=0;S._atpass47=0;closeMain();openSheet('"+iso+"',0);toast('War not declared. No reputation or relations penalty applied.')")}})}catch(e){}return r}}catch(e){window.ERRATK50=''+e}})();
@@ -249,7 +336,7 @@ const _au=atUpd;atUpd=function(){_au.apply(this,arguments);try{const n=need50w()
  }catch(e){}};
 const _ra2=renderAttack;renderAttack=function(){const r=_ra2.apply(this,arguments);try{document.querySelectorAll('.upbtn').forEach(b=>{const m=/atSet\('(\w+)',/.exec(b.getAttribute('onclick')||'');if(m){const id=m[1];b.setAttribute('onclick',"atSet('"+id+"',Math.min(S.units['"+id+"'],(AT.u['"+id+"']||0)+Math.max(1,Math.ceil(S.units['"+id+"']*.1))))")}});atUpd()}catch(e){}return r};
 }catch(e){window.ERRWAR50=''+e}})();
-try{if(window.AR4&&AR4.s){AR4.s['Country under threat']='\u062f\u0648\u0644\u0629 \u062a\u062d\u062a \u0627\u0644\u062a\u0647\u062f\u064a\u062f';AR4.s['Russia masses troops on your border. Allies send aid, but your factories and power grid are under pressure.']='\u0631\u0648\u0633\u064a\u0627 \u062a\u062d\u0634\u062f \u0642\u0648\u0627\u062a\u0647\u0627 \u0639\u0644\u0649 \u062d\u062f\u0648\u062f\u0643. \u0627\u0644\u062d\u0644\u0641\u0627\u0621 \u064a\u0631\u0633\u0644\u0648\u0646 \u0627\u0644\u0645\u0633\u0627\u0639\u062f\u0627\u062a \u0644\u0643\u0646 \u0645\u0635\u0627\u0646\u0639\u0643 \u0648\u0634\u0628\u0643\u0629 \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0621 \u062a\u062d\u062a \u0627\u0644\u0636\u063a\u0637.'}}catch(e){}
+
 (function(){try{const st=document.createElement('style');st.textContent='body:has(.atk) #toast{top:8px!important;bottom:auto!important;max-width:70%!important;white-space:normal!important}';document.head.appendChild(st)}catch(e){}})();
 (function(){try{const st=document.createElement('style');st.textContent='.sbody>.ugrid{margin-top:10px}';document.head.appendChild(st)}catch(e){}})();
 /* fix50 (tester 8): at war the sheet offers peace, ceasefire has a price and can be refused, hint names real tiles, sheet pages reachable, camera stays on the target */
@@ -261,7 +348,7 @@ setInterval(function(){try{if(typeof SH==='undefined'||!SH||!SH.iso||SH.iso===MY
  if(atw&&w&&!w._pc50){w._pc50=1;w.textContent='Offer peace to '+CD[SH.iso].name;w.setAttribute('onclick',"openPeace47('"+SH.iso+"')");w.style.background='linear-gradient(#2a7a3a,#175024)'}
  if(atw&&!p.parentNode.querySelector('.atw50'))p.insertAdjacentHTML('beforebegin','<div class="atw50" style="text-align:center;margin:2px 0"><span style="background:#8a0c0c;color:#fff;border-radius:10px;padding:1px 10px;font:700 11px system-ui">At war</span></div>')}catch(e){}},400);
 const _pc=peace47;peace47=function(i,k){try{if(k==='cease'){const r=war47of(i),w=w47();if(r){const strong=r.role==='att'?r.front<10:r.occ>=40;const losing=r.role==='att'?r.front<30:r.occ>=20;
- if(strong&&S.day-r.d0<20){const why=CD[i].name+' refused. They are winning and not tired of war yet. Try after '+(function(n){const d=new Date(Date.UTC(2025,10,24+n));return d.getUTCDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()]})(r.d0+20)+' or when the front moves.';try{const pp=document.querySelector('.mdl .pt');if(pp){pp.innerHTML='<b style="color:#a81818">'+why+'</b>'}}catch(e){}toast(why);return}
+ if(strong&&S.day-r.d0<20){const why=CD[i].name+' refused. They are winning and not tired of war yet. Try after '+(function(n){const d=new Date(Date.UTC(2025,10,24+n));return (function(z){return z(d.getUTCMonth()+1)+'-'+z(d.getUTCDate())+'-'+d.getUTCFullYear()})(function(n){return(n<10?'0':'')+n})})(r.d0+20)+' or when the front moves.';try{const pp=document.querySelector('.mdl .pt');if(pp){pp.innerHTML='<b style="color:#a81818">'+why+'</b>'}}catch(e){}toast(why);return}
  if(losing){const fee=Math.round(S.coins*.08);S.coins-=fee;w.rep=Math.max(0,w.rep-5);setTimeout(function(){toast('Ceasefire signed. You paid '+fmt(fee)+' coins and lost 5 reputation.')},300)}}}}catch(e){}const rr=_pc.apply(this,arguments);try{if(k==='cease'&&!war47of(i))setTimeout(function(){toast('Ceasefire signed. The war with '+CD[i].name+' is over.')},400)}catch(e){}try{setTimeout(function(){if(typeof SH!=='undefined'&&SH&&SH.iso===i&&document.querySelector('.sheet'))renderSheet()},80)}catch(e){}return rr};
 const _ra2=resolveAttack;resolveAttack=function(it){const enemyBefore=it&&CD[it.iso]?CD[it.iso].army:0;const r=_ra2.apply(this,arguments);try{if(it&&it.iso&&CD[it.iso]&&!S.pick){centerOn(it.iso,Math.max(V.k,.6));const L=(S.war&&S.war.last)||{},rw=war47of(it.iso),nm=CD[it.iso].name;const sent=Object.keys(it.u||{}).filter(function(k){return it.u[k]}).map(function(k){return fmt(it.u[k])+' '+k}).join(', ');
  let lossUnits=0,lossPower=0;UNITS.forEach(function(u){const n=(L.lost&&L.lost[u.id])||0;lossUnits+=n;lossPower+=n*u.pw});const enemyLoss=Math.max(0,enemyBefore-CD[it.iso].army);
@@ -278,16 +365,111 @@ const _ag=atGo;atGo=function(){const iso=AT&&AT.iso;const r=_ag.apply(this,argum
  const _au2=atUpd;atUpd=function(){const r=_au2.apply(this,arguments);try{const go=$('#atgo'),sub=go&&go.querySelector('.sub');if(go&&sub&&AT&&AT.iso){const off=go.style.opacity==='0.5'||go.style.opacity==='.5';const t=go.title||'';if(off&&/^Short of/.test(t))sub.innerHTML=t.replace('Short of ','Need ');else if(off)sub.innerHTML='Pick units';else sub.innerHTML=ic('clock',14)+atkDays(AT.iso)+' d.';go.style.filter=off?'grayscale(.6)':'none'}}catch(e){}return r};
  const A=ACTS.find(a=>a.k==='aid');if(A&&!A._f50){A._f50=1;const e0=A.eff;A.eff=function(c){const b=S.coins;const r=e0.apply(this,arguments);try{const g=Math.round(S.coins-b);if(g>0)inbox10({cat:'diplomacy',title:'Aid received from '+c.name,from:'Foreign office',iso:c.iso,body:'<p class="pt" style="font-size:12px">'+c.name+' sent you '+fmt(g)+' coins. Relations with them fell a little.</p>'})}catch(x){}return r}}
 }catch(e){window.ERRAID50=''+e}})();
+/* pk82 self test: no double-tap-zoom window on the controls, and pinch-zoom left alone */
+if(location.hash==='#touch82')setTimeout(function(){const out={err:[]};try{
+ P3.testGame('EGY');try{closeModal()}catch(e){};S.hoff=1;S.speed=0;try{P3TUT.never()}catch(e){};try{closeModal()}catch(e){}
+ var st=document.getElementById('start');if(st)st.style.display='none';
+ setTimeout(function(){try{
+  var bad=[],n=0;
+  ['#nav .rb22','#bl .qb','#br .qb','.btn','input','select','[onclick]'].forEach(function(sel){
+   [].slice.call(document.querySelectorAll(sel)).slice(0,6).forEach(function(e){
+    if(!e.getClientRects().length)return;n++;
+    var cs=getComputedStyle(e);var ta=cs.touchAction||cs.webkitTouchAction||'';
+    if(ta!=='manipulation')bad.push(sel+' -> '+ta);
+   });
+  });
+  if(n<6)out.err.push('only '+n+' controls were on screen to check');
+  bad.slice(0,8).forEach(function(x){out.err.push('a control can still hold a tap for a double-tap: '+x)});
+  console.log('TOUCH82 '+JSON.stringify(out));
+ }catch(e){console.log('TOUCH82 '+JSON.stringify({err:[String(e&&e.message)]}))}},1200);
+}catch(e){console.log('TOUCH82 '+JSON.stringify({err:[String(e&&e.message)]}))}},1200);
+
+/* pk78 self test: the player's real start path, then every nav button's title must match the action it carries, each wears its own icon, and each visible one is really on screen (sampled twice, so a later repaint cannot slip past) */
+if(location.hash==='#nav78')setTimeout(function(){
+ const LBY={'openQuests()':'Leader and missions','openNation()':'Leader and politics','openGov()':'Government','openBuild()':'Construction','openArmy()':'Military','openEmbassy()':'Diplomacy','openResearch()':'Research'};
+ const errs=[];
+ function sample(tag){try{
+  const bs=[].slice.call(document.querySelectorAll('#nav .rb22'));
+  if(bs.length!==6)errs.push(tag+': the nav has '+bs.length+' buttons');
+  const seen={},icons={};
+  bs.forEach(function(b,i){const k=(b.getAttribute('onclick')||'').trim();const want=LBY[k];
+   if(!want){errs.push(tag+': button '+i+' carries an unknown action '+k);return}
+   if(b.title!==want)errs.push(tag+': button '+i+' ('+k+') is titled "'+b.title+'" not "'+want+'"');
+   if(seen[want])errs.push(tag+': two nav buttons are titled '+want);seen[want]=1;
+   const sv=b.querySelector('svg');const g=sv?sv.innerHTML.trim():'';
+   if(!g)errs.push(tag+': button '+i+' has no icon');
+   if(icons[g]!==undefined)errs.push(tag+': buttons '+i+' and '+icons[g]+' share one icon');
+   icons[g]=i;
+   try{if(typeof ICONS!=='undefined'&&ICONS.coin&&g===String(ICONS.coin).trim())errs.push(tag+': button '+i+' wears the coin icon')}catch(e){}
+   if(k==='openArmy()')return;
+   const q=b.getBoundingClientRect();
+   if(!q.width||!q.height){errs.push(tag+': button '+i+' ('+k+') is not on screen');return}
+   const hit=document.elementFromPoint(q.left+q.width/2,q.top+q.height/2);
+   if(!hit||!(hit===b||b.contains(hit)))errs.push(tag+': button '+i+' ('+k+') is covered by '+(hit?hit.tagName+'.'+(hit.className||''):'nothing'));
+  });
+  if(!seen['Research'])errs.push(tag+': no nav button is titled Research');
+  const sd=document.getElementById('start');
+  if(sd&&getComputedStyle(sd).display!=='none')errs.push(tag+': the start screen is still covering the nav');
+ }catch(e){errs.push(tag+': '+String(e&&e.message))}}
+ try{document.getElementById('stbtn').click()}catch(e){errs.push('the start button threw '+String(e&&e.message))}
+ setTimeout(function(){
+  try{const nm=document.getElementById('nm');if(nm)nm.value='Gate';
+   const ng=document.getElementById('nmgo');if(ng)ng.click();else errs.push('no Continue button in the name step');
+   P3.testGame('EGY');try{closeModal()}catch(e){};S.hoff=1;S.speed=0;if(typeof setNav==='function')setNav(null);
+   try{P3TUT.never()}catch(e){};try{closeModal()}catch(e){}
+  }catch(e){errs.push('boot: '+String(e&&e.message))}
+  setTimeout(function(){sample('right after the game starts');setTimeout(function(){sample('after 1.6s of play');console.log('NAV78 '+JSON.stringify({err:errs}))},1600)},1400);
+ },350);
+},1200);
+
+/* pk77 self test: whole speech row is the hit target, first tap on New Game lands, fullscreen asks once on the map */
+if(location.hash==='#speech77')setTimeout(function(){const out={err:[]};try{
+ const de=document.documentElement;let fsN=0;const rq0=de.requestFullscreen;de.requestFullscreen=function(){fsN++;return Promise.reject(new Error('no'))};
+ const sb=document.getElementById('stbtn');
+ if(!sb)out.err.push('no start button');
+ else{if(sb.classList.contains('wait'))out.err.push('the start button is dead at load');
+  sb.click();if(!document.getElementById('start').classList.contains('s2'))out.err.push('the first tap on the start button did not open the name step');
+  if(fsN!==0)out.err.push('the menu tap still asks for fullscreen ('+fsN+')')}
+ const pb=document.getElementById('pbNew');
+ if(pb){pb.click();if(fsN!==0)out.err.push('the prem60 New Game button still asks for fullscreen ('+fsN+')')}else out.err.push('prem60 New Game button not found');
+ const m=document.getElementById('map');
+ try{m.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,clientX:100,clientY:100,pointerId:7}))}catch(e){out.err.push('map tap threw '+e.message)}
+ if(fsN!==1)out.err.push('the first map tap asked for fullscreen '+fsN+' times');
+ try{m.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,clientX:120,clientY:120,pointerId:8}))}catch(e){}
+ if(fsN!==1)out.err.push('the map kept asking for fullscreen ('+fsN+')');
+ try{de.requestFullscreen=rq0}catch(e){}
+ P3.testGame('EGY');closeModal();S.hoff=1;S.speed=0;S.coins=Math.max(S.coins,S.mu*10);
+ openGov();
+ const rows=[].slice.call(document.querySelectorAll('.row'));
+ const r=rows.filter(function(x){return /^Give a speech/.test(x.textContent.replace(/\s+/g,' ').trim())})[0];
+ if(!r)out.err.push('no speech row in the Government panel');
+ else{const oc=r.getAttribute('onclick')||'';
+  if(oc.indexOf('giveSpeech')<0)out.err.push('the row itself is not the hit target');
+  const a0=S.appr;r.click();if(Math.round(S.appr)<=Math.round(a0))out.err.push('clicking the row did not give the speech');
+  const a1=S.appr;r.click();if(S.appr-a1>1)out.err.push('one tap on the row fired the speech twice')}
+ console.log('SPEECH77 '+JSON.stringify(out));
+}catch(e){console.log('SPEECH77 '+JSON.stringify({err:[String(e&&e.message)]}))}},1500);
+
+/* fix74: budget rows. The old residual row residual is split into buildings and the remainder, and the one-time peace payment gets its own row. */
+window.bud74=function(oth){
+ const rows=[];let B=0;try{const m=1+rbonus('eco')+.04*(S.min?S.min.eco:0),e=prodF();BLD.filter(b=>b.out&&b.out.coins).forEach(b=>{B+=(S.bcnt[b.id]||0)*b.out.coins*m*e});B=Math.round(B)}catch(x){B=0}
+ const M=oth-B;
+ const dv=n=>{const s=fmt(n),q=/^(-?[\d.]+)([kMB]?)$/.exec(s);return q?Math.round(parseFloat(q[1])*({'':1,k:1e3,M:1e6,B:1e9})[q[2]]):NaN};
+ const ok=B!==0&&dv(B)+dv(M)===dv(oth);
+ if(ok){rows.push(['Buildings and mines',B]);rows.push(['Laws, cabinet and sanctions',M])}else rows.push(['Other items (balancing figure)',oth]);
+ return rows};
+window.peacePay74=function(){try{const L=S.lastWarEnd;if(L&&L.coins>0&&S.day-L.d<=30&&CD[L.iso])return{t:'One time, not per day: peace payment from '+CD[L.iso].name+', day '+L.d,v:L.coins}}catch(x){}return null};
+window.peaceRow74=function(p,cls){const d=document.createElement('div');d.className=cls;d.dataset.b50='1';d.style.cssText='opacity:.9;border-top:1px dashed #b8912f;margin-top:4px;padding-top:4px;font-style:italic';d.innerHTML='<span style="padding-left:12px;font-size:12px">'+p.t+'</span><span class="rv" style="font-size:12px;color:#2e7d32">+'+Math.round(p.v).toLocaleString('en-US')+'</span>';return d};
 /* fix50 (tester 6 s14): Budget rows refresh on every slider change and list every cost that goes into the net */
 (function(){try{
  function bud50(){try{if(S.ntab&&S.ntab!=='bud')return;const rows=[].slice.call(document.querySelectorAll('.sbody .row'));const f=re=>rows.find(r=>r.firstChild&&re.test(r.firstChild.textContent||''));
   const rt=f(/^Tax collected per day/),rn=f(/^Net income per day/);if(!rt||!rn)return;
-  const X=ex(),net=Math.round(perDay().coins),tax=Math.round(S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1)),mc=Math.round(S.mu*Object.values(S.min).reduce((a,b)=>a+b,0)),ip=Math.round(X.debt*.0004*(1+X.rate/10)),up=Math.round(typeof upkeep18==='function'?upkeep18():0),oth=net+mc+up+ip-tax;
+  const X=ex(),net=Math.round(perDay().coins),tax=Math.round(S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1)),mc=Math.round(S.mu*Object.values(S.min).reduce((a,b)=>a+b,0)),ip=Math.round(X.debt*.0004*(1+X.rate/10)),up=Math.round(typeof upkeep18==='function'?upkeep18():0),cor=Math.round(corCoins()),oth=net+mc+up+ip-tax-cor;
   const sp=(r,t,c)=>{const v=r.querySelector('.rv');if(v){v.textContent=t;if(c)v.style.color=c}};
   sp(rt,'+'+fmt(tax));sp(rn,(net>=0?'+':'')+fmt(net),net<0?'#c0392b':'#2e7d32');
   rows.forEach(r=>{if(r.dataset.b50)r.remove()});
   const mk=(l,v)=>{const d=document.createElement('div');d.className='row';d.dataset.b50='1';d.style.opacity='.9';d.innerHTML='<span style="padding-left:12px;font-size:12px">'+l+'</span><span class="rv" style="font-size:12px;color:'+(v<0?'#a81818':'#2e7d32')+'">'+(v>0?'+':'')+fmt(v)+'</span>';return d};
-  let at=rn;[['Other income and modifiers',oth],['Ministries',-mc],['Army upkeep',-up],['Debt interest',-ip]].forEach(a=>{const d=mk(a[0],a[1]);at.after(d);at=d});
+  let at=rn;bud74(oth).concat([['Corruption ('+p410().cor+'%)',cor],['Ministries',-mc],['Army upkeep',-up],['Debt interest',-ip]]).forEach(a=>{const d=mk(a[0],a[1]);at.after(d);at=d});const pp=peacePay74();if(pp){const d=peaceRow74(pp,'row');at.after(d)}
  }catch(e){window.ERRBUD50=''+e}}
  const _on=openNation;openNation=function(){const r=_on.apply(this,arguments);bud50();return r};
  const _tp=taxPrev12;taxPrev12=function(){const r=_tp.apply(this,arguments);bud50();return r};
@@ -297,7 +479,8 @@ const _ag=atGo;atGo=function(){const iso=AT&&AT.iso;const r=_ag.apply(this,argum
  const _au3=atUpd;atUpd=function(){const r=_au3.apply(this,arguments);try{const iso=AT.iso,c=CD[iso],p=atPower();if(!p){return r}
   const m=(typeof mod18==='function')?mod18():1;let add=0;try{allies11(iso).forEach(i=>{if(i!==MY&&CD[i]&&!S.cap[i]&&(S.rel[i]||50)<75)add+=(CD[i].army||0)*CFG16.enemyAllyShare})}catch(e){}
   const att=p*(1+rbonus('war')+S.callBonus+(m-1)),def=(c.army+add)*1.25*(fl(iso).alliance?1.3:1);
-  window._atq50=att/p;window._atf50=fmt(att>=1000?att:Math.round(att));window._atd50=fmt(def>=1000?def:Math.round(def));const od=$('#atodds');if(od)od.textContent='Your attack force '+fmt(att>=1000?att:Math.round(att))+' vs defending force '+fmt(def>=1000?def:Math.round(def))+' (each swings 15% by luck)';
+  const wp=(typeof winP22==='function')?winP22(att,def):0;window._atwp50=wp;
+  window._atq50=att/p;window._atf50=fmt(att>=1000?att:Math.round(att));window._atd50=fmt(def>=1000?def:Math.round(def));const od=$('#atodds');if(od)od.textContent='Your attack force '+fmt(att>=1000?att:Math.round(att))+' vs defending force '+fmt(def>=1000?def:Math.round(def))+' (each swings 15% by luck). Win chance: '+Math.round(wp*100)+'%'+(wp>=1?', victory is certain':wp<=0?', no chance to win':'')+'.';
   /* FIX53ay: defender allies can change during the march; say what is counted and who could join (words only, win chance untouched) */
   try{let jb=document.getElementById('atjoin');const cur=[...allies11(iso)].filter(i=>i!==MY&&CD[i]&&!S.cap[i]&&(S.rel[i]||50)<75&&(CD[i].army||0)>0);const have=new Set(allies11(iso));const sh=(typeof CFG16!=='undefined'&&CFG16.enemyAllyShare)||.2;
    const cand=Object.values(CD).filter(x=>x.iso!==MY&&x.iso!==iso&&!S.cap[x.iso]&&(x.army||0)>0&&(S.rel[x.iso]||50)<75&&!have.has(x.iso)&&((relBase(iso,x.iso)>=74&&x.pop>1e6)||(allies44(iso).length<2&&relBase(iso,x.iso)>=58&&allies44(x.iso).length<5&&P44(x)>P44(c)*1.2))).sort((a,b)=>b.army-a.army);
@@ -310,14 +493,7 @@ const _ag=atGo;atGo=function(){const iso=AT&&AT.iso;const r=_ag.apply(this,argum
 /* FIX53bd: scrolling sheets (own-country sheet): the sticky Close bar stuck 36px above the sheet bottom (the sheet's own padding-bottom), floating over the content; pin it to the real bottom edge. Children-only observer plus delayed re-checks, so the sheet's own layout script is not disturbed */
 (function(){try{function fx(){document.querySelectorAll('.dlg.mdl>.mfoot').forEach(f=>{const d=f.parentNode,p=parseFloat(getComputedStyle(d).paddingBottom)||0;const v=p?('-'+p+'px'):'';if(f.style.bottom!==v)f.style.bottom=v})}
  let t=0;new MutationObserver(()=>{if(t)return;t=1;[80,500,1300].forEach(ms=>setTimeout(()=>{fx();t=0},ms))}).observe(document.body,{childList:true,subtree:true});window.addEventListener('resize',fx)}catch(e){window.ERRMF53=''+e}})();
-/* fix50 (Brazil S13, Arabic): signed numbers and percentages keep their order inside RTL text (bidi isolate); missing sea names; tax line */
-(function(){try{
- let busy=0;const RX=/([+\-\u2212]\d[\d.,]*%?|\d[\d.,]*%)/g;
- function iso(){if(busy)return;try{if(!(window.PREF22&&PREF22.lang==='ar'))return;busy=1;
-  document.querySelectorAll('.dlg,#f1,#f2,#hint50,.hint50,[id*=hint],.bcard,.cap35,[id*=next],[class*=next]').forEach(root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const L=[];while(n=w.nextNode()){let v=n.nodeValue;const em=(v||'').match(/^Electricity (deficit|surplus): (-?[\d.,]+)$/);{let q;const CT={Power:'الطاقة',Industry:'الصناعة',Chains:'السلاسل'};if(CT[(v||'').trim()]&&n.parentElement&&/cap35/.test(n.parentElement.className))n.nodeValue=v=CT[v.trim()];else if((q=/^Research: (.+)$/.exec(v||'')))n.nodeValue=v='ابحث: '+((window.AR22&&AR22.D[q[1]])||q[1]);else if(/^Cost\s*$/.test(v||''))n.nodeValue=v='التكلفة ';else if((q=/^\s*([\d.,]+[kMBT]?) each$/.exec(v||'')))n.nodeValue=v=' '+q[1]+' لكل واحد';else if((v||'').indexOf('Power is low. Build a power plant.')>=0)n.nodeValue=v=v.replace('Power is low. Build a power plant.','الطاقة منخفضة. ابنِ محطة طاقة.')}if(em)n.nodeValue=v=(em[1]==='deficit'?'عجز الكهرباء: ':'فائض الكهرباء: ')+em[2];const hm=(v||'').match(/^Next, people need food\. Build (\d+) Farms the same way\./);if(hm)n.nodeValue=v='بعد ذلك، يحتاج الناس إلى الغذاء. ابنوا '+hm[1]+' مزارع بالطريقة نفسها.'+(v.slice(hm[0].length));const pm=(v||'').match(/^Start with power\. Open Build \(factory icon, bottom bar\) and build (\d+) Thermal Power Plants\./);if(pm)n.nodeValue=v='ابدأ بالطاقة. افتح البناء (أيقونة المصنع في الشريط السفلي) وابنِ '+pm[1]+' محطات طاقة حرارية.'+(v.slice(pm[0].length));const tm=/^Tax rate (\d+)% \(tax income x([\d.]+)\)$/.exec(v||'');if(tm){n.nodeValue=v='معدل الضريبة '+tm[1]+'% (دخل الضرائب ×'+tm[2]+')'}if(v&&v.indexOf('معدل الضريبة')===0&&n.parentNode&&n.parentNode.parentNode){n.parentNode.parentNode.style.flexDirection='row-reverse'}if(v&&v.indexOf('\u2066')<0&&RX.test(v))L.push(n);RX.lastIndex=0}
-   L.forEach(n=>{const p=n.parentNode;if(p&&(/^(SCRIPT|STYLE|INPUT|TEXTAREA)$/.test(p.tagName)||(p.hasAttribute&&p.hasAttribute('data-sg'))))return;{const t=n.nodeValue,f=document.createDocumentFragment();let k=0,m;RX.lastIndex=0;while((m=RX.exec(t))){if(m.index>k)f.appendChild(document.createTextNode(t.slice(k,m.index)));const s=document.createElement('span');s.setAttribute('dir','ltr');s.setAttribute('data-sg','1');s.style.unicodeBidi='isolate';s.textContent=m[1];f.appendChild(s);k=m.index+m[0].length}RX.lastIndex=0;if(k<t.length)f.appendChild(document.createTextNode(t.slice(k)));if(k)p.replaceChild(f,n)}})})}catch(e){}busy=0}
- new MutationObserver(()=>{clearTimeout(iso.t);iso.t=setTimeout(iso,120)}).observe(document.body,{childList:true,subtree:true,characterData:true});
-}catch(e){window.ERRBIDI50=''+e}})();
+
 /* fix50 (lane 6): the Govt panel is hidden while the War room is open on top of it, and comes back when it closes */
 (function(){try{
  const un=()=>{try{if(F1._h50){F1.style.visibility='';F1._h50=0}}catch(e){}};
@@ -383,30 +559,26 @@ const _f=finish;finish=function(it){const a=it&&it.t==='act'&&!it.off&&['embassy
  if(a){const A=ACTS.find(x=>x.k===it.k);had=A&&A.flag?!!fl(it.iso)[A.flag]:0;rf=S.refus||0}
  const r=_f.apply(this,arguments);
  try{if(a&&(S.refus||0)<=rf){const A2=ACTS.find(x=>x.k===it.k);if(A2&&A2.flag&&!had&&fl(it.iso)[A2.flag]){S.log.unshift({d:S.day,t:A2.n+' done: '+CD[it.iso].name+'.'});if(S.log.length>40)S.log.pop()}}}catch(e){}
- try{if(a&&(S.refus||0)>rf){const A=ACTS.find(x=>x.k===it.k),c=CD[it.iso];const ref=true;const rc=it.cost||(window._ra51&&window._ra51.cost)||{};let rfd=0;for(const r in rc){if(r==='coins')S.coins+=rc[r];else S.res[r]+=rc[r];rfd=1}const rg=(window._ra51&&window._ra51.gm)||0;if(rg){S.gems+=rg;rfd=1}try{updHUD();toast(c.name+' refused. Coins refunded')}catch(e){}const ok=!ref&&(!A.flag||fl(it.iso)[A.flag]);
-  inbox10({cat:'diplomacy',title:ref?(c.name+' refused: '+A.n):(A.n+' done: '+c.name),from:'Foreign office',iso:it.iso,body:'<p class="pt" style="font-size:12px">'+(ref?(c.name+' refused your '+A.n+'. '+(typeof refuseWhy==='function'?refuseWhy(it.k,it.iso):'')+' Your coins were refunded.'):(A.n+' with '+c.name+' is complete.'))+'</p>'})}}catch(e){console.log('mail51',e)}
+ try{if(a&&(S.refus||0)>rf){const A=ACTS.find(x=>x.k===it.k),c=CD[it.iso];const ref=true;const rc=it.cost||(window._ra51&&window._ra51.cost)||{};let rfd=0;for(const r in rc){if(r==='coins')S.coins+=rc[r];else S.res[r]+=rc[r];rfd=1}const rg=(window._ra51&&window._ra51.gm)||0;if(rg){S.gems+=rg;rfd=1}try{updHUD()}catch(e){}
+  /* F4: when the P3 finish-wrapper is present it posts the single refusal letter (with refund line) - post here only as fallback */
+  if(!(window.P3&&P3.inbox)){try{toast(c.name+' refused. Coins refunded')}catch(e){}
+  inbox10({cat:'diplomacy',title:ref?(c.name+' refused: '+A.n):(A.n+' done: '+c.name),from:'Foreign office',iso:it.iso,body:'<p class="pt" style="font-size:12px">'+(ref?(c.name+' refused your '+A.n+'. '+(typeof refuseWhy==='function'?refuseWhy(it.k,it.iso):'')+' Your coins were refunded.'):(A.n+' with '+c.name+' is complete.'))+'</p>'})}}}catch(e){console.log('mail51',e)}
  return r}}catch(e){console.log('blk51',e)}})();
 (function(){try{
 const _ra=runAct;runAct=function(k,off,inst){const a=ACTS.find(x=>x.k===k);let cost={},gm=0;try{if(!off&&a){cost=Object.assign({},actCost(a,CD[SH.iso]));gm=inst?Math.max(1,Math.ceil(actDays(a,CD[SH.iso])*.7)):0}}catch(e){}
  window._ra51={cost:cost,gm:gm};const n=S.q.length;try{return _ra.apply(this,arguments)}finally{if(S.q.length>n)S.q[S.q.length-1].cost=cost;window._ra51=null}};
 const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arguments);try{const k=typeof a==='string'?a:(a&&a.k);if(!off&&['embassy','pact','alliance','trade','research'].includes(k)){const iso=(typeof c==='string'?c:(c&&c.iso))||SH.iso;const p=Math.round(acceptChance(k,iso)*100);const m=document.querySelector('.dlg .mpad,.mdl .mpad');if(m&&!m.querySelector('.odd51'))m.insertAdjacentHTML('beforeend','<div class="odd51" style="margin-top:4px;font-weight:700">Chance they accept: about '+p+'%. If they refuse, your coins are returned.</div>')}}catch(e){}return r};
 }catch(e){console.log('ra51',e)}})();
-/* Arabic paused pill (lane1) */
-(function(){try{const fix=()=>{const e=document.getElementById('pz33');if(e&&window.PREF22&&PREF22.lang==='ar'){const s=e.querySelector('span');if(s&&!/متوقف/.test(s.textContent)){s.innerHTML='متوقف. اضغط <b>تشغيل</b> للبدء.';e.dir='rtl'}}};new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});}catch(e){}})();
+
 /* hint banner clears the top HUD in portrait; Next chip hides while the banner shows (lane1) */
 (function(){try{const s=document.createElement('style');s.textContent='body:has(#hint.on) #next23{display:none!important}';document.head.appendChild(s)}catch(e){}})();
-window.CAP51={"Abu Dhabi": "أبوظبي", "Abuja": "أبوجا", "Accra": "أكرا", "Addis Ababa": "أديس أبابا", "Algiers": "الجزائر", "Amman": "عمّان", "Ankara": "أنقرة", "Astana": "أستانا", "Athens": "أثينا", "Baghdad": "بغداد", "Bamako": "باماكو", "Bangkok": "بانكوك", "Bangui": "بانغي", "Beijing": "بكين", "Beirut": "بيروت", "Berlin": "برلين", "Bogota": "بوغوتا", "Brasilia": "برازيليا", "Bucharest": "بوخارست", "Buenos Aires": "بوينس آيرس", "Cairo": "القاهرة", "Canberra": "كانبرا", "Caracas": "كاراكاس", "Damascus": "دمشق", "Dhaka": "دكا", "Dodoma": "دودوما", "Hanoi": "هانوي", "Havana": "هافانا", "Helsinki": "هلسنكي", "Islamabad": "إسلام آباد", "Jakarta": "جاكرتا", "Jerusalem": "القدس", "Juba": "جوبا", "Kabul": "كابول", "Khartoum": "الخرطوم", "Kinshasa": "كينشاسا", "Kuala Lumpur": "كوالالمبور", "Kyiv": "كييف", "La Paz": "لاباز", "Lima": "ليما", "London": "لندن", "Luanda": "لواندا", "Madrid": "مدريد", "Manila": "مانيلا", "Mexico City": "مكسيكو سيتي", "Minsk": "مينسك", "Mogadishu": "مقديشو", "Moscow": "موسكو", "Muscat": "مسقط", "N'Djamena": "إنجامينا", "Nairobi": "نيروبي", "Naypyidaw": "نايبيداو", "New Delhi": "نيودلهي", "Niamey": "نيامي", "Oslo": "أوسلو", "Ottawa": "أوتاوا", "Paris": "باريس", "Pretoria": "بريتوريا", "Pyongyang": "بيونغ يانغ", "Rabat": "الرباط", "Riyadh": "الرياض", "Rome": "روما", "Sanaa": "صنعاء", "Santiago": "سانتياغو", "Seoul": "سيول", "Stockholm": "ستوكهولم", "Tashkent": "طشقند", "Tehran": "طهران", "Tokyo": "طوكيو", "Tripoli": "طرابلس", "Tunis": "تونس", "Ulaanbaatar": "أولان باتور", "Warsaw": "وارسو", "Washington": "واشنطن", "Wellington": "ويلينغتون", "Yaounde": "ياوندي"};
 
-/* placeholders in Arabic (lane1) */
-setInterval(function(){try{if(!document.documentElement.classList.contains('ar')||!window.AR4tu)return;document.querySelectorAll('input[placeholder]').forEach(function(i){var p=i.getAttribute('placeholder');if(i.dataset.ph51===p)return;var q=p==='Search country'?'ابحث عن دولة':window.AR4tu(p);if(q&&q!==p){i.setAttribute('placeholder',q);i.dataset.ph51=q}})}catch(e){}},200);
-/* NX51: exact-phrase Arabic dictionary for State affairs and similar panels; # stands for each number in order (lane1) */
-(function(){try{const D={"Embassy": "السفارة", "Non-Aggression Pact": "معاهدة عدم اعتداء", "Defensive Alliance": "تحالف دفاعي", "Trade Agreement": "اتفاقية تجارية", "Research Contract": "عقد بحثي", "Send Troops": "إرسال قوات", "Call to Arms": "النفير العام", "Impose Sanctions": "فرض عقوبات", "Declare war": "إعلان الحرب", "Espionage": "التجسس", "Sabotage": "التخريب", "Nuclear War": "حرب نووية", "Stage Coup": "تدبير انقلاب", "Demand Annexation": "المطالبة بالضم", "Ask to Attack a State": "طلب مهاجمة دولة", "Insult": "إهانة", "Give Army": "منح جيش", "Send Gift": "إرسال هدية", "Improve Relations": "تحسين العلاقات", "Support Sovereignty": "دعم السيادة", "Ask for Aid": "طلب مساعدة", "Donate Territory": "التبرع بأرض", "Impose Ideology": "فرض أيديولوجيا", "Missionary Work": "العمل التبشيري", "Choose a country": "اختر دولة", "Trade partner": "شريك تجاري", "Attack which country?": "أي دولة تهاجم؟", "Sabotage which country?": "أي دولة تخرّب؟", "Spy on which country?": "أي دولة تتجسس عليها؟", "Place an agent where?": "أين تضع عميلًا؟", "Run propaganda in which country?": "في أي دولة تنشر الدعاية؟", "Sanction which country?": "أي دولة تفرض عليها عقوبات؟", "Neighbours": "الجيران", "Rivals": "الخصوم", "Allies": "الحلفاء", "Very friendly #": "ودية جدًا #", "Friendly #": "ودية #", "Neutral #": "محايدة #", "Tense #": "متوترة #", "Hostile #": "عدائية #", "Their army vs yours:": "جيشهم مقابل جيشك:", "much weaker": "أضعف بكثير", "weaker": "أضعف", "equal": "متكافئ", "stronger": "أقوى", "far stronger": "أقوى بكثير", "unknown": "غير معروف", "State affairs": "شؤون الدولة", "Budget": "الميزانية", "Election": "الانتخابات", "Spies": "الجواسيس", "Refugees": "اللاجئون", "Crises": "الأزمات", "Underworld": "العالم السفلي", "Deputy": "النائب", "Cabinet": "الحكومة", "Laws": "القوانين", "Sea": "البحر", "Aid": "المساعدات", "Book": "السجل", "Ministries": "الوزارات", "Taxes": "الضرائب", "Income tax": "ضريبة الدخل", "· brings": "· تدرّ", "/ day · mood": "/ يوم · المزاج", "Paid by workers. Raising it cuts approval the most.": "يدفعها العمال. رفعها يخفض التأييد أكثر من غيرها.", "Corporate tax": "ضريبة الشركات", "Paid by firms. Mild effect on mood.": "تدفعها الشركات. أثرها على المزاج خفيف.", "VAT": "ضريبة القيمة المضافة", "Paid on every purchase. Everyone feels it.": "تُدفع على كل عملية شراء. يشعر بها الجميع.", "Customs": "الجمارك", "Paid on imports. Small income, small effect.": "تُدفع على الواردات. دخل صغير وأثر صغير.", "All taxes:": "كل الضرائب:", "average. Net income per day": "في المتوسط. صافي الدخل اليومي", ". Mood target": ". هدف المزاج", "The first monthly report appears on day #.": "يظهر أول تقرير شهري في اليوم #.", "Ministries cost per day": "تكلفة الوزارات يوميًا", "Debt": "الدين", "Interest per day": "الفائدة يوميًا", "Borrow #k coins": "اقترض #k عملة", "Borrow": "اقتراض", "Repay #k": "سدّد #k", "Repay": "سداد", "High taxes bring money but cut approval. Debt costs interest every day and drags approval when it grows beyond # days of tax income.": "الضرائب المرتفعة تجلب المال لكنها تخفض التأييد. الدين يكلف فائدة كل يوم ويضعف التأييد إذا تجاوز # يومًا من دخل الضرائب.", "Labour and goods": "العمل والسلع", "Unemployment": "البطالة", "Consumer goods supply": "إمداد السلع الاستهلاكية", "Unemployment above #% lowers public mood. Low consumer goods supply also lowers it. Stock above the storage limit is lost.": "البطالة فوق #% تخفض المزاج العام. ونقص السلع الاستهلاكية يخفضه أيضًا. ما يزيد عن حد التخزين يضيع.", "Credit and markets": "الائتمان والأسواق", "Credit rating": "التصنيف الائتماني", "Stock index": "مؤشر الأسهم", "Global oil shock": "صدمة النفط العالمية", "None": "لا شيء", "Rating falls with debt, inflation, sanctions and unhappiness. The stock index follows the rating and public mood.": "ينخفض التصنيف مع الدين والتضخم والعقوبات والاستياء. ويتبع مؤشر الأسهم التصنيف والمزاج العام.", "Inflation": "التضخم", "Price level (trade costs)": "مستوى الأسعار (تكاليف التجارة)", "Policy interest rate": "سعر الفائدة الرسمي", "Print money (+#k coins now, the amount grows with your economy; inflation +#)": "اطبع النقود (+#k عملة الآن، والمبلغ ينمو مع اقتصادك؛ التضخم +#)", "Print": "اطبع", "A high rate cools inflation but makes debt dearer and cuts production a little. Low rates and printing push prices up. Above #% inflation people get angry.": "الفائدة المرتفعة تبرّد التضخم لكنها تغلي الدين وتقلل الإنتاج قليلًا. الفائدة المنخفضة وطباعة النقود ترفع الأسعار. فوق #% من التضخم يغضب الناس.", "Next election in": "الانتخابات القادمة بعد", "Approval now": "التأييد الآن", "Opposition": "المعارضة", "#% of seats": "#% من المقاعد", "Campaign boost (+#)": "دعم الحملة (+#)", "Run ads #k": "إطلاق إعلانات #k", "Elections won / held": "الانتخابات المربوحة / الكلية", "You win if approval plus campaign boost is at least #. Losing a vote cuts every ministry by one level and drops approval to #. Keep people fed, powered and employed.": "تفوز إذا بلغ التأييد مع دعم الحملة # على الأقل. خسارة الانتخابات تخفض كل وزارة مستوى واحدًا وتُنزل التأييد إلى #. أطعم الناس وأمّن لهم الكهرباء والعمل.", "Spy network level": "مستوى شبكة التجسس", "Counter-intelligence": "مكافحة التجسس", "Foreign sabotage chance x#": "فرصة التخريب الأجنبي ×#", "Sabotage success bonus": "مكافأة نجاح التخريب", "Upgrade network #k": "ترقية الشبكة #k", "Place an agent in a country": "ضع عميلًا في بلد", "Choose": "اختر", "Agents report army, relations and alliances. A strong network stops foreign saboteurs and helps your own.": "يُبلغ العملاء عن الجيش والعلاقات والتحالفات. الشبكة القوية توقف المخربين الأجانب وتساعد مخربيك.", "Refugees in your country": "اللاجئون في بلدك", "Wars around the world": "الحروب حول العالم", "Border policy": "سياسة الحدود", "Switch policy": "تغيير السياسة", "Close border": "أغلق الحدود", "Open border: refugees add workers and population, but cost food and upset some voters. Closed border: calmer streets, worse relations with their home countries.": "حدود مفتوحة: يضيف اللاجئون عمالًا وسكانًا لكنهم يكلفون غذاءً ويزعجون بعض الناخبين. حدود مغلقة: شوارع أهدأ وعلاقات أسوأ مع بلدانهم.", "Sanctions on you": "العقوبات عليك", "Next session in": "الجلسة القادمة بعد", "UN Security Council": "مجلس الأمن", "Propose sanctions on a rival (#k)": "اقترح عقوبات على خصم (#k)", "Propose": "اقترح", "Votes follow world opinion of you. Backing a sanction on someone costs their friendship. Fight a war carelessly and the UN may sanction you.": "التصويت يتبع رأي العالم فيك. تأييد عقوبات على أحد يكلفك صداقته. وإذا خضت حربًا باستهتار قد تعاقبك الأمم المتحدة.", "Pandemic": "الوباء", "Emergency fund relief #k": "إغاثة من صندوق الطوارئ #k", "Spend": "أنفق", "Vaccine program #k": "برنامج اللقاح #k", "Fund": "موّل", "Floods, droughts, earthquakes and outbreaks hit at random. Health ministry level and relief spending shorten them.": "الفيضانات والجفاف والزلازل والأوبئة تحدث عشوائيًا. مستوى وزارة الصحة والإنفاق على الإغاثة يقصّران مدتها.", "Black market stock deals": "صفقات السوق السوداء", "Smuggle oil out": "هرّب النفط للخارج", "Buy scarce goods": "اشترِ سلعًا نادرة", "Propaganda at home (#k)": "دعاية في الداخل (#k)", "Broadcast": "بثّ", "Propaganda abroad (#k)": "دعاية في الخارج (#k)", "Pick country": "اختر دولة", "Corruption": "الفساد", "Smuggled goods pay #% more but police may raid you (fine x#). Black market buying costs #x with no sanctions limits. Propaganda lifts approval for a while, but too much feeds corruption.": "البضائع المهربة تدفع أكثر بـ #% لكن الشرطة قد تداهمك (غرامة ×#). الشراء من السوق السوداء يكلف #× بلا حدود للعقوبات. الدعاية ترفع التأييد لفترة لكن الإفراط فيها يغذي الفساد.", "Your deputy": "نائبك", "not hired": "غير معيّن", "Weekly budget": "الميزانية الأسبوعية", "Hire (cost #k)": "عيّن (التكلفة #k)", "Hire": "عيّن", "A deputy follows your standing orders: keep power spare, keep food coming, repair damage, and keep stock of key goods. He spends only from his weekly budget, never declares war or sanctions, and you can undo his purchases within a day.": "ينفذ النائب أوامرك الدائمة: إبقاء فائض في الكهرباء، وتأمين الغذاء، وإصلاح الأضرار، والحفاظ على مخزون السلع الأساسية. ينفق من ميزانيته الأسبوعية فقط، ولا يعلن حربًا ولا عقوبات، ويمكنك التراجع عن مشترياته خلال يوم.", "Finance minister": "وزير المالية", "Hire (#k)": "عيّن (#k)", "Raises income. A bad one can steal.": "يرفع الدخل. والسيئ منهم قد يسرق.", "War minister": "وزير الحرب", "Cuts raid losses on your convoys.": "يقلل خسائر الغارات على قوافلك.", "Foreign minister": "وزير الخارجية", "Makes other countries more willing to say yes.": "يجعل الدول الأخرى أكثر استعدادًا للموافقة.", "Spy chief": "رئيس الاستخبارات", "Makes intel reports more reliable and finds corrupt ministers.": "يجعل التقارير الاستخباراتية أدق ويكشف الوزراء الفاسدين.", "Advice": "النصائح", "Finance minister:": "وزير المالية:", "Hire a finance minister for money advice.": "عيّن وزير مالية لتحصل على نصائح مالية.", "War minister:": "وزير الحرب:", "Hire a war minister for defence advice.": "عيّن وزير حرب لتحصل على نصائح دفاعية.", "Foreign minister:": "وزير الخارجية:", "Hire a foreign minister for diplomacy advice.": "عيّن وزير خارجية لتحصل على نصائح دبلوماسية.", "Spy chief:": "رئيس الاستخبارات:", "Hire a spy chief for secret reports.": "عيّن رئيس استخبارات لتحصل على تقارير سرية.", "Secret reports": "تقارير سرية", "Hire a spy chief or place agents to get reports.": "عيّن رئيس استخبارات أو ضع عملاء للحصول على تقارير.", "Sea lanes": "الممرات البحرية", "Suez Canal (Egypt)": "قناة السويس (مصر)", "Open to all ships.": "مفتوحة لجميع السفن.", "Strait of Hormuz (Iran)": "مضيق هرمز (إيران)", "Strait of Malacca (Indonesia)": "مضيق ملقا (إندونيسيا)", "Bosphorus (Turkey)": "مضيق البوسفور (تركيا)", "Strait of Gibraltar (Spain)": "مضيق جبل طارق (إسبانيا)", "Panama Canal (Panama)": "قناة بنما (بنما)", "Shipping cost for you": "تكلفة الشحن لك", "Army supply": "إمداد الجيش", "Marching armies burn fuel every day. If your oil runs out, they slow down. A base near the target shortens the march by a quarter and halves the fuel.": "الجيوش الزاحفة تحرق الوقود كل يوم. إذا نفد نفطك تبطئ. القاعدة القريبة من الهدف تقصّر المسير بالربع وتخفض الوقود للنصف.", "Armies on the march": "الجيوش الزاحفة", "Bases abroad (# of #)": "قواعد في الخارج (# من #)", "Bases need an embassy and relations of #% or more. Rivals of the host will dislike it.": "تحتاج القواعد إلى سفارة وعلاقات #% أو أكثر. وسيستاء منها خصوم الدولة المضيفة.", "Give help": "قدّم مساعدة", "Send # food (# coins)": "أرسل # غذاء (# عملة)", "Send coins (#)": "أرسل عملات (#)", "Lend # for # days at #%": "أقرض # لمدة # يوم بفائدة #%", "Friends remember help and may stand by you in UN votes. Rivals take the gift and call it interference.": "يتذكر الأصدقاء المساعدة وقد يقفون معك في تصويت الأمم المتحدة. أما الخصوم فيأخذون الهدية ويعدّونها تدخلًا.", "Who owes you goodwill": "من يدين لك بالامتنان", "Nobody yet.": "لا أحد بعد.", "Open loans": "القروض المفتوحة", "None.": "لا شيء.", "History book": "سجل التاريخ", "Deals": "الصفقات", "Other": "أخرى", "Difficulty": "الصعوبة", "Calm (now)": "هادئة (الآن)", "Chosen": "المختارة", "Few shocks, quiet neighbours, cheaper trade.": "صدمات قليلة وجيران هادئون وتجارة أرخص.", "Balanced shocks and prices.": "صدمات وأسعار متوازنة.", "Hard": "صعبة", "More raids and wars, dearer trade.": "غارات وحروب أكثر وتجارة أغلى.", "Start a new game?": "هل تبدأ لعبة جديدة؟", "This ends the current game. Your saved slots stay untouched. Start a new game anyway?": "ستنتهي اللعبة الحالية. خانات الحفظ لديك تبقى كما هي. هل تبدأ لعبة جديدة رغم ذلك؟", "Your saved game stays until the new game starts. Then it is replaced. Start over?": "تبقى لعبتك المحفوظة حتى تبدأ اللعبة الجديدة، ثم تُستبدل. هل تبدأ من جديد؟", "Yes, new game": "نعم، لعبة جديدة", "THE WORLD GAZETTE": "جريدة العالم", "Neighbours are watching the fighting closely.": "الجيران يراقبون القتال عن كثب.", "Other nations are weighing their reply.": "الدول الأخرى تدرس ردها.", "Both sides expect it to change trade.": "يتوقع الطرفان أن يغيّر ذلك التجارة.", "Day #": "اليوم #", "War desk": "قسم الحرب", "Trade desk": "قسم التجارة", "Council desk": "قسم المجلس", "Home desk": "قسم الداخل", "Public mood is # percent.": "المزاج العام # بالمئة.", "Army strength: #.": "قوة الجيش: #.", "Treasury stands at # coins.": "الخزينة تبلغ # عملة."};
-const NUM=/(?:\d+(?:[,.]\d+)*|NaN)/g;
-window.NX51=function(t){const u=t.replace(/[\u2066-\u2069]/g,'').trim();const nums=u.match(NUM)||[];const k=u.replace(NUM,'#');let v=D[k];if(v===undefined)return null;let i=0;return v.replace(/#/g,function(){const n=nums[i++];return n===undefined?'':'\u2066'+n+'\u2069'})};
-}catch(e){console.log('nx51',e)}})();
+
+
+
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50=window.BUILD50||'dev';
+window.BUILD50='20261206140000';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -429,18 +601,18 @@ trMax=function(){const half=S.coins*0.5;TR.q=Math.max(1,Math.floor(half/(trPrice
 const mark=()=>{try{document.querySelectorAll('.dlg .btn[onclick*="pref22("]').forEach(b=>{const m=/pref22\('([a-z]+)','([^']+)'\)/.exec(b.getAttribute('onclick')||'');if(!m)return;let cur=(PREF22||{})[m[1]];if((m[1]==='sfx'||m[1]==='mus')&&!cur)cur=(PREF22||{}).snd||'off';const on=String(cur)===m[2]||(cur===undefined&&m[1]==='lang'&&m[2]==='en');b.classList.toggle('sel50',!!on)});document.querySelectorAll('.dlg #setsc .btn[onclick*="pref22("]').forEach(b=>{const m=/pref22\('([a-z]+)',(?:'([^']*)'|(\d))\)/.exec(b.getAttribute('onclick')||'');if(!m)return;const P=PREF22||{};if(m[1]==='cb')b.classList.add('sel50');else if(m[1]==='size')b.classList.toggle('sel50',(P.size||'')===m[2]);else if(m[1]==='dig')b.classList.toggle('sel50',(P.dig||'en')===m[2])});document.querySelectorAll('.dlg #rf60 .btn,.dlg .l4hap .btn').forEach(b=>b.classList.toggle('sel50',b.classList.contains('green')));const vr=document.querySelector('#setsc input[type=range]');if(vr){const so=(PREF22||{}).sfx||(PREF22||{}).snd||'off',mo=(PREF22||{}).mus||(PREF22||{}).snd||'off',off=so!=='on'&&mo!=='on';vr.disabled=off;vr.style.opacity=off?'.35':'';if(vr.previousSibling)vr.previousSibling.style&&(vr.previousSibling.style.opacity=off?'.5':'')}}catch(e){}};
 new MutationObserver(()=>requestAnimationFrame(mark)).observe(document.body,{childList:true,subtree:true});})();
 /* research time: one number everywhere = base days divided by the real lab speed */
-window.realDays50=function(b,r,c){try{const R=rate42();return R.r>0?Math.max(1,Math.ceil(dur42(b,r,c)/R.r)):'-'}catch(e){return '-'}};
+window.realDays50=function(b,r,c){try{const R=rate42();const base=Math.max(1,Math.round(rcost(b,r,c)*(1-(typeof cut==='function'?cut():0))));return R.r>0?Math.max(1,Math.ceil(base/R.r-1e-9)):'-'}catch(e){return '-'}};
+window.effDays=function(b,r,c){const v=realDays50(b,r,c);return typeof v==='number'?v:Math.max(1,Math.round(rcost(b,r,c)*(1-(typeof cut==='function'?cut():0))))};
 window.realLeft50=function(x){try{const R=rate42();return R.r>0?Math.max(0,Math.ceil(x.left/R.r)):Math.ceil(x.left)}catch(e){return Math.ceil(x.left)}};
 
-/* Arabic pause pill: the Paused cue is CSS content in kit60.css (lane 2 file); override here (lane1) */
-(function(){try{const s=document.createElement('style');s.textContent='html.arfont #pz50:after{content:"متوقفة"!important}';document.head.appendChild(s)}catch(e){}})();
+
 
 /* RTL base for the deploy footer note (lane1) */
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .cost>div,html.ar #atf50{direction:rtl;unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* re-render the start-picker dossier when the language changes (lane1) */
 (function(){const w=()=>{const f=window.lang22;if(!f||f._pk53)return;const g=function(){const r=f.apply(this,arguments);try{if(S&&S.pick&&S.sel&&document.querySelector('#dos60 .pn,.pn .hd')){const t=setTimeout(()=>{try{selectStart(S.sel)}catch(e){}},30)}}catch(e){}return r};g._pk53=1;window.lang22=g;try{lang22=g}catch(e){}};w();setTimeout(w,1500);setTimeout(w,4000)})();
 /* real capitals for the generated minor states whose capital was the country name (lane1) */
-(function(){try{const X={"ZWE":["Harare","هرري"],"ZMB":["Lusaka","لوساكا"],"VUT":["Port Vila","بورت فيلا"],"URY":["Montevideo","مونتيفيديو"],"FSM":["Palikir","باليكير"],"MHL":["Majuro","ماجورو"],"MNP":["Saipan","سايبان"],"VIR":["Charlotte Amalie","شارلوت أمالي"],"GUM":["Hagatna","هاغاتنا"],"ASM":["Pago Pago","باغو باغو"],"PRI":["San Juan","سان خوان"],"SGS":["King Edward Point","كينغ إدوارد بوينت"],"IOT":["Diego Garcia","دييغو غارسيا"],"SHN":["Jamestown","جيمس تاون"],"PCN":["Adamstown","آدامستاون"],"AIA":["The Valley","ذا فالي"],"FLK":["Stanley","ستانلي"],"CYM":["George Town","جورج تاون"],"BMU":["Hamilton","هاميلتون"],"VGB":["Road Town","رود تاون"],"TCA":["Cockburn Town","كوكبيرن تاون"],"MSR":["Plymouth","بليموث"],"JEY":["Saint Helier","سانت هيلير"],"GGY":["Saint Peter Port","سانت بيتر بورت"],"IMN":["Douglas","دوغلاس"],"UGA":["Kampala","كمبالا"],"TKM":["Ashgabat","عشق آباد"],"TTO":["Port of Spain","بورت أوف سبين"],"TON":["Nukualofa","نوكوألوفا"],"TGO":["Lome","لومي"],"TLS":["Dili","ديلي"],"TJK":["Dushanbe","دوشنبه"],"TWN":["Taipei","تايبيه"],"CHE":["Bern","برن"],"SWZ":["Mbabane","مبابان"],"SUR":["Paramaribo","باراماريبو"],"LKA":["Sri Jayawardenepura Kotte","سري جاياواردنابورا كوتي"],"-99":["Hargeisa","هرجيسا"],"SLB":["Honiara","هونيارا"],"SVK":["Bratislava","براتيسلافا"],"SVN":["Ljubljana","ليوبليانا"],"SGP":["Singapore","سنغافورة"],"SLE":["Freetown","فريتاون"],"SYC":["Victoria","فيكتوريا"],"SRB":["Belgrade","بلغراد"],"SEN":["Dakar","داكار"],"STP":["Sao Tome","ساو تومي"],"SMR":["San Marino","سان مارينو"],"WSM":["Apia","أبيا"],"VCT":["Kingstown","كينغستاون"],"LCA":["Castries","كاستريس"],"KNA":["Basseterre","باستير"],"RWA":["Kigali","كيغالي"],"QAT":["Doha","الدوحة"],"PRT":["Lisbon","لشبونة"],"PRY":["Asuncion","أسونسيون"],"PNG":["Port Moresby","بورت مورسبي"],"PAN":["Panama City","مدينة بنما"],"PLW":["Ngerulmud","نجيرولمود"],"NIC":["Managua","ماناغوا"],"NIU":["Alofi","ألوفي"],"NLD":["Amsterdam","أمستردام"],"ABW":["Oranjestad","أورانجستاد"],"CUW":["Willemstad","فيلمستاد"],"NPL":["Kathmandu","كاتماندو"],"NRU":["Yaren","يارين"],"NAM":["Windhoek","ويندهوك"],"MOZ":["Maputo","مابوتو"],"ESH":["Laayoune","العيون"],"MNE":["Podgorica","بودغوريتشا"],"MDA":["Chisinau","كيشيناو"],"MCO":["Monaco","موناكو"],"MUS":["Port Louis","بورت لويس"],"MRT":["Nouakchott","نواكشوط"],"MLT":["Valletta","فاليتا"],"MDV":["Male","ماليه"],"MWI":["Lilongwe","ليلونغوي"],"MDG":["Antananarivo","أنتاناناريفو"],"MKD":["Skopje","سكوبيي"],"LUX":["Luxembourg","لوكسمبورغ"],"LTU":["Vilnius","فيلنيوس"],"LIE":["Vaduz","فادوز"],"LBR":["Monrovia","مونروفيا"],"LSO":["Maseru","ماسيرو"],"LVA":["Riga","ريغا"],"KGZ":["Bishkek","بيشكيك"],"KWT":["Kuwait City","مدينة الكويت"],"CS-KM":["Pristina","بريشتينا"],"KIR":["Tarawa","تاراوا"],"JAM":["Kingston","كينغستون"],"PSE":["Ramallah","رام الله"],"IRL":["Dublin","دبلن"],"ISL":["Reykjavik","ريكيافيك"],"HUN":["Budapest","بودابست"],"HND":["Tegucigalpa","تيغوسيغالبا"],"HTI":["Port-au-Prince","بورت أو برنس"],"GUY":["Georgetown","جورجتاون"],"GNB":["Bissau","بيساو"],"GIN":["Conakry","كوناكري"],"GTM":["Guatemala City","مدينة غواتيمالا"],"GRD":["Saint George's","سانت جورجز"],"GEO":["Tbilisi","تبليسي"],"GMB":["Banjul","بانجول"],"GAB":["Libreville","ليبرفيل"],"GUF":["Cayenne","كايين"],"SPM":["Saint-Pierre","سان بيار"],"WLF":["Mata-Utu","ماتا أوتو"],"MAF":["Marigot","ماريغو"],"BLM":["Gustavia","غوستافيا"],"PYF":["Papeete","بابيتي"],"NCL":["Noumea","نوميا"],"ATF":["Port-aux-Francais","بورت أو فرانسيه"],"ALD":["Mariehamn","ماريهامن"],"FJI":["Suva","سوفا"],"EST":["Tallinn","تالين"],"ERI":["Asmara","أسمرة"],"GNQ":["Malabo","مالابو"],"SLV":["San Salvador","سان سلفادور"],"ECU":["Quito","كيتو"],"DOM":["Santo Domingo","سانتو دومينغو"],"DMA":["Roseau","روسو"],"DJI":["Djibouti","جيبوتي"],"GRL":["Nuuk","نوك"],"FRO":["Torshavn","تورشافن"],"DNK":["Copenhagen","كوبنهاغن"],"CZE":["Prague","براغ"],"CYN":["North Nicosia","شمال نيقوسيا"],"CYP":["Nicosia","نيقوسيا"],"HRV":["Zagreb","زغرب"],"CIV":["Yamoussoukro","ياموسوكرو"],"CRI":["San Jose","سان خوسيه"],"COG":["Brazzaville","برازافيل"],"COM":["Moroni","موروني"],"MAC":["Macao","ماكاو"],"HKG":["Hong Kong","هونغ كونغ"],"CPV":["Praia","برايا"],"KHM":["Phnom Penh","بنوم بنه"],"BDI":["Gitega","غيتيغا"],"BFA":["Ouagadougou","واغادوغو"],"BGR":["Sofia","صوفيا"],"BRN":["Bandar Seri Begawan","بندر سري بيغاوان"],"BWA":["Gaborone","غابورون"],"BIH":["Sarajevo","سراييفو"],"BTN":["Thimphu","تيمفو"],"BEN":["Porto-Novo","بورتو نوفو"],"BLZ":["Belmopan","بلموبان"],"BEL":["Brussels","بروكسل"],"BRB":["Bridgetown","بريدجتاون"],"BHR":["Manama","المنامة"],"BHS":["Nassau","ناساو"],"IOA":["West Island","ويست آيلاند"],"HMD":["Heard Island","جزيرة هيرد"],"NFK":["Kingston","كينغستون"],"ATC":["Ashmore Reef","جزر أشمور"],"ARM":["Yerevan","يريفان"],"ATG":["Saint John's","سانت جونز"],"AND":["Andorra la Vella","أندورا لا فيلا"],"ALB":["Tirana","تيرانا"],"KAS":["Siachen","سياتشين"],"SXM":["Philipsburg","فيليبسبورغ"],"AUT":["Vienna","فيينا"],"COK":["Avarua","أفاروا"],"LAO":["Vientiane","فينتيان"],"AZE":["Baku","باكو"]};const A={};for(const k in X)A[X[k][0]]=X[k][1];window.CAPAR53=A;let n=0;(function fx(){try{if(typeof CD==='undefined'||!CD.USA){if(n++<40)setTimeout(fx,250);return}for(const k in X){const c=CD[k];if(c&&(c.cap===c.name||c.cap===c.n))c.cap=X[k][0]}}catch(e){}})()}catch(e){}})();
+(function(){try{const X={"ZWE":["Harare"],"ZMB":["Lusaka"],"VUT":["Port Vila"],"URY":["Montevideo"],"FSM":["Palikir"],"MHL":["Majuro"],"MNP":["Saipan"],"VIR":["Charlotte Amalie"],"GUM":["Hagatna"],"ASM":["Pago Pago"],"PRI":["San Juan"],"SGS":["King Edward Point"],"IOT":["Diego Garcia"],"SHN":["Jamestown"],"PCN":["Adamstown"],"AIA":["The Valley"],"FLK":["Stanley"],"CYM":["George Town"],"BMU":["Hamilton"],"VGB":["Road Town"],"TCA":["Cockburn Town"],"MSR":["Plymouth"],"JEY":["Saint Helier"],"GGY":["Saint Peter Port"],"IMN":["Douglas"],"UGA":["Kampala"],"TKM":["Ashgabat"],"TTO":["Port of Spain"],"TON":["Nukualofa"],"TGO":["Lome"],"TLS":["Dili"],"TJK":["Dushanbe"],"TWN":["Taipei"],"CHE":["Bern"],"SWZ":["Mbabane"],"SUR":["Paramaribo"],"LKA":["Sri Jayawardenepura Kotte"],"-99":["Hargeisa"],"SLB":["Honiara"],"SVK":["Bratislava"],"SVN":["Ljubljana"],"SGP":["Singapore"],"SLE":["Freetown"],"SYC":["Victoria"],"SRB":["Belgrade"],"SEN":["Dakar"],"STP":["Sao Tome"],"SMR":["San Marino"],"WSM":["Apia"],"VCT":["Kingstown"],"LCA":["Castries"],"KNA":["Basseterre"],"RWA":["Kigali"],"QAT":["Doha"],"PRT":["Lisbon"],"PRY":["Asuncion"],"PNG":["Port Moresby"],"PAN":["Panama City"],"PLW":["Ngerulmud"],"NIC":["Managua"],"NIU":["Alofi"],"NLD":["Amsterdam"],"ABW":["Oranjestad"],"CUW":["Willemstad"],"NPL":["Kathmandu"],"NRU":["Yaren"],"NAM":["Windhoek"],"MOZ":["Maputo"],"ESH":["Laayoune"],"MNE":["Podgorica"],"MDA":["Chisinau"],"MCO":["Monaco"],"MUS":["Port Louis"],"MRT":["Nouakchott"],"MLT":["Valletta"],"MDV":["Male"],"MWI":["Lilongwe"],"MDG":["Antananarivo"],"MKD":["Skopje"],"LUX":["Luxembourg"],"LTU":["Vilnius"],"LIE":["Vaduz"],"LBR":["Monrovia"],"LSO":["Maseru"],"LVA":["Riga"],"KGZ":["Bishkek"],"KWT":["Kuwait City"],"CS-KM":["Pristina"],"KIR":["Tarawa"],"JAM":["Kingston"],"PSE":["Ramallah"],"IRL":["Dublin"],"ISL":["Reykjavik"],"HUN":["Budapest"],"HND":["Tegucigalpa"],"HTI":["Port-au-Prince"],"GUY":["Georgetown"],"GNB":["Bissau"],"GIN":["Conakry"],"GTM":["Guatemala City"],"GRD":["Saint George's"],"GEO":["Tbilisi"],"GMB":["Banjul"],"GAB":["Libreville"],"GUF":["Cayenne"],"SPM":["Saint-Pierre"],"WLF":["Mata-Utu"],"MAF":["Marigot"],"BLM":["Gustavia"],"PYF":["Papeete"],"NCL":["Noumea"],"ATF":["Port-aux-Francais"],"ALD":["Mariehamn"],"FJI":["Suva"],"EST":["Tallinn"],"ERI":["Asmara"],"GNQ":["Malabo"],"SLV":["San Salvador"],"ECU":["Quito"],"DOM":["Santo Domingo"],"DMA":["Roseau"],"DJI":["Djibouti"],"GRL":["Nuuk"],"FRO":["Torshavn"],"DNK":["Copenhagen"],"CZE":["Prague"],"CYN":["North Nicosia"],"CYP":["Nicosia"],"HRV":["Zagreb"],"CIV":["Yamoussoukro"],"CRI":["San Jose"],"COG":["Brazzaville"],"COM":["Moroni"],"MAC":["Macao"],"HKG":["Hong Kong"],"CPV":["Praia"],"KHM":["Phnom Penh"],"BDI":["Gitega"],"BFA":["Ouagadougou"],"BGR":["Sofia"],"BRN":["Bandar Seri Begawan"],"BWA":["Gaborone"],"BIH":["Sarajevo"],"BTN":["Thimphu"],"BEN":["Porto-Novo"],"BLZ":["Belmopan"],"BEL":["Brussels"],"BRB":["Bridgetown"],"BHR":["Manama"],"BHS":["Nassau"],"IOA":["West Island"],"HMD":["Heard Island"],"NFK":["Kingston"],"ATC":["None (territory)"],"ARM":["Yerevan"],"ATG":["Saint John's"],"AND":["Andorra la Vella"],"ALB":["Tirana"],"KAS":["Siachen"],"SXM":["Philipsburg"],"AUT":["Vienna"],"COK":["Avarua"],"LAO":["Vientiane"],"AZE":["Baku"]};window.CAPAR53={};let n=0;(function fx(){try{if(typeof CD==='undefined'||!CD.USA){if(n++<40)setTimeout(fx,250);return}for(const k in X){const c=CD[k];if(c&&(c.cap===c.name||c.cap===c.n))c.cap=X[k][0]}}catch(e){}})()}catch(e){}})();
 /* fix53u: toast sizes to its text and clears when a dialog opens */
 (function(){try{const st=document.createElement('style');st.textContent='#toast{width:max-content!important;min-width:0!important}';document.head.appendChild(st);const go=()=>{const f=document.getElementById('f2');if(!f){setTimeout(go,300);return}new MutationObserver(()=>{try{if(f.firstChild&&f.style.display!=='none'){const t=document.getElementById('toast');if(t&&!t._k53)t.classList.remove('on')}}catch(e){}}).observe(f,{childList:true})};go()}catch(e){}})();
 /* fix53u: hover titles and aria labels follow the language */

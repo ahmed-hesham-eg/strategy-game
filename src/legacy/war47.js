@@ -38,8 +38,8 @@ function openPeace47(i){const r=war47of(i);if(!r){toast('No war with '+CD[i].nam
  +row('Reparations','They pay about '+fmt(Math.round((c.coins||0)*.35))+' coins and their army shrinks 20%.',r.front>=60,'peace47(\''+i+'\',\'rep\')','Needs front 60%')
  +row('Territory','Take the country. 30% of its people and its treasury join you.',r.front>=100,'peace47(\''+i+'\',\'land\')','Needs front 100%')+'</div></div><div class="mfoot"><div class="btn green" onclick="closeModal()">Close</div></div>';fmodal(mdl(h,'min(440px,calc(100% - 16px))'))}
 function peace47(i,k){const r=war47of(i),c=CD[i];if(!r)return;closeModal();if(k==='cease'){end47(i,'ceasefire');S.rel[i]=Math.min(100,(S.rel[i]||0)+8)}
- else if(k==='trib'&&r.front>=40){const t=Math.round((c.coins||0)*.25);c.coins-=t;S.coins+=t;end47(i,'they pay tribute');S.rel[i]=Math.max(0,(S.rel[i]||0)-3)}
- else if(k==='rep'&&r.front>=60){const t=Math.round((c.coins||0)*.35);c.coins-=t;S.coins+=t;c.army=Math.round(c.army*.8);end47(i,'reparations paid');S.rel[i]=Math.max(0,(S.rel[i]||0)-6)}
+ else if(k==='trib'&&r.front>=40){const t=Math.round((c.coins||0)*.25);c.coins-=t;S.coins+=t;end47(i,'they pay tribute');if(S.lastWarEnd&&S.lastWarEnd.iso===i)S.lastWarEnd.coins=t;S.rel[i]=Math.max(0,(S.rel[i]||0)-3)}
+ else if(k==='rep'&&r.front>=60){const t=Math.round((c.coins||0)*.35);c.coins-=t;S.coins+=t;c.army=Math.round(c.army*.8);end47(i,'reparations paid');if(S.lastWarEnd&&S.lastWarEnd.iso===i)S.lastWarEnd.coins=t;S.rel[i]=Math.max(0,(S.rel[i]||0)-6)}
  else if(k==='land'&&r.front>=100){end47(i,'territory taken');capture(c,true)}else{toast('Not enough progress for that deal');return}
  w47().rep=Math.min(100,w47().rep+(k==='cease'?3:0));updHUD()}
 /* ---- daily war model (called by the AI loop) ---- */

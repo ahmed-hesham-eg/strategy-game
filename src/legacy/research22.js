@@ -16,7 +16,7 @@ const UNK=[['cannon','can'],['officer','inf'],['exoskeleton','inf'],['armor','ta
 function eff22(b,r,c){const n=RTREE[b].rows[r][c].toLowerCase();
  if(b==='eco'){for(const k of RESK)if(n.includes(k[0]))return{t:'res',k:k[1],pct:5,txt:'+5% '+(RNAME[k[1]]||k[1])+' output per level'};if(/tax|value|trade|zone|port|rail/.test(n))return{t:'coin',pct:3,txt:'+3% tax income per level'};return{t:'prod',pct:1,txt:'+1% production on all buildings per level'}}
  if(b==='war'){for(const k of UNK)if(n.includes(k[0])){const u=UBYID[k[1]];return{t:'unit',k:k[1],pct:4,txt:'+4% power for '+u.n+' per level'}}return{t:'army',pct:1,txt:'+1% attack power per level'}}
- if(b==='dip')return{t:'dip',pct:2,txt:'+2% relation gains per level'};
+ if(b==='dip'){if(n==='benefits for embassy')return{t:'dip0',pct:5,txt:'Embassies cost 5% less per level (up to 25%)'};if(n==='negotiator')return{t:'dip0',pct:5,txt:'Pacts, alliances and trade deals cost 5% less per level'};return{t:'dip',pct:2,txt:'+2% relation gains per level'}}
  return{t:'space',pct:1,txt:'Moves your space program forward ('+(1)+' step per level)'}}
 window.eff22=eff22;window.nlocked=nlocked;
 function sum(f){let s=0;for(const b in RTREE)for(let r=0;r<NR;r++)for(let c=0;c<5;c++){const l=nlv(b,r,c);if(l){const e=eff22(b,r,c);s+=f(e,l,b)||0}}return s}
@@ -31,37 +31,61 @@ function syncDone(){if(S&&typeof S.rdone==='number')S.rdone=rcards();return rcar
 window.rcards22=rcards;
 function open2(){syncDone();return rcards()>=8}
 window.open2=open2;window.rcards22=rcards;
+function branchInfo31(){
+  try{
+    const F='font-family:Roboto,Arial,system-ui,sans-serif;font-size:14px;line-height:1.55';
+    const t=RTREE[RB]||{n:'Branch',eff:''};
+    const labs=(S.rcur?1:0)+(S.rcur2?1:0), openLabs=open2()?2:1, ct=contracts(), cutp=Math.round(cut()*100);
+    const row=function(a,b){return '<div style="display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid #c9b48955"><span>'+a+'</span><b>'+b+'</b></div>'};
+    const h='<div style="padding:14px 18px 8px;'+F+'">'
+      +'<div style="font-weight:700;font-size:15px;margin-bottom:6px">'+t.n+' branch</div>'
+      +row('Branch bonus','+'+Math.round(rbonus(RB)*100)+'%'+(t.eff?' ('+t.eff+')':''))
+      +row('Labs open',labs+' of '+openLabs)
+      +row('Contracts',ct?ct+' active, -'+cutp+'% time':'none')
+      +row('Tiers done',(function(){let d=0,n=0;for(let r=0;r<NR;r++)for(let c=0;c<5;c++){n++;if(nlv(RB,r,c)>=5)d++}return d+' of '+n})())
+      +'</div>'
+      +'<div class="mfoot" style="justify-content:center;padding:4px 14px 12px"><div class="btn green" onclick="closeModal()">Close</div></div>';
+    fmodal(mdl(h,'min(420px,calc(100% - 14px))'));const _b=document.querySelector('#f2 .dlg');if(_b)_b.classList.add('m3bi');return 1}catch(e){console.log('branchInfo31',e);return 0}}
+window.branchInfo31=branchInfo31;
+
 function contracts(){let n=0;for(const k in S.fl)if(S.fl[k]&&S.fl[k].research&&!S.cap[k])n++;return n}
 function cut(){return Math.min(.4,.08*contracts())}
 const _td=tickDay;tickDay=function(){_td.apply(this,arguments);try{if(S.rcur2){S.rcur2.left--;if(S.rcur2.left<=0){const r=S.rcur2;S.rs[r.b][r.r][r.c]++;S.rdone++;toast(RTREE[r.b].rows[r.r][r.c]+' level '+S.rs[r.b][r.r][r.c]);S.rcur2=null}}}catch(e){}};
-doRes=function(r,c,inst){const b=RB,cs=rcost(b,r,c),gm=Math.max(1,Math.ceil(cs*.5));
- if(nlv(b,r,c)>=5){return}
+doRes=function(r,c,inst,br){const b=br||RB,cs=rcost(b,r,c),gm=Math.max(1,Math.ceil(cs*.5));
+ if(nlv(b,r,c)>=5){toast('Already fully researched');return}
  if(!inst&&S.rcur&&(!open2()||S.rcur2)){toast(open2()?'Both labs are busy':'The lab is busy');return}
  if(inst){if(S.gems<gm){toast('Not enough prestige: Instantly needs '+gm+', you have '+Math.floor(S.gems));return}S.gems-=gm;S.rs[b][r][c]++;S.rdone++;toast('Researched '+RTREE[b].rows[r][c])}
- else{const dur=Math.max(1,Math.round(cs*(1-cut())));const o={b,r,c,left:dur,total:dur};if(!S.rcur)S.rcur=o;else S.rcur2=o;void 0}
+ else{const dur=Math.max(1,Math.round(cs*(1-cut())));const o={b,r,c,left:dur,total:dur};if(!S.rcur)S.rcur=o;else S.rcur2=o;toast('Research started: '+RTREE[b].rows[r][c]+' ('+dur+' days)')}
  closeModal();updHUD();renderBranch()};
 function busyAt(b,r,c){return[S.rcur,S.rcur2].some(x=>x&&x.b===b&&x.r===r&&x.c===c)}
 nodeClick=function(r,c){const b=RB,t=RTREE[b],nm=t.rows[r][c],lv=nlv(b,r,c),e=eff22(b,r,c);
  if(nlocked(b,r,c)){const need=pre(b,r,c).filter(p=>nlv(b,p[0],p[1])<1).map(p=>t.rows[p[0]][p[1]]);toast('First research: '+need.join(', '));return}
- const cs=rcost(b,r,c),gm=Math.max(1,Math.ceil(cs*.5)),dur=Math.max(1,Math.round(cs*(1-cut())));
+ const cs=rcost(b,r,c),gm=Math.max(1,Math.ceil(cs*.5)),dur=effDays(b,r,c);
  const pr=pre(b,r,c).map(p=>t.rows[p[0]][p[1]]+' ('+nlv(b,p[0],p[1])+'/5)').join(', ')||'nothing, a starting card';
  const nx=[];if(c<4)nx.push(t.rows[r][c+1]);if(c>=1&&r<NR-1)nx.push(t.rows[r+1][c+1]||'');const nxt=nx.filter(Boolean).join(', ')||'nothing, last tier';
  const busy=S.rcur&&(!open2()||S.rcur2);
- const h='<div class="bn"><span>'+nm+'</span></div><div class="mbody"><div class="mic">'+ic(nodeIcon(b,nm),56)+'</div><div class="pt"><b>Tier '+ROM[c]+'. Level '+lv+'/5.</b><br><b>Effect:</b> '+e.txt+'. Now: +'+e.pct*lv+'%.<br><b>Needs:</b> '+pr+'.<br><b>Opens:</b> '+nxt+'.<br><b>Time:</b> '+dur+' days'+(cut()?' ('+Math.round(cut()*100)+'% shorter from '+contracts()+' research contracts)':'. Research contracts with other countries make it shorter')+'.<br>'+(busy?'<span class="red">Labs are busy.</span>':'')+'</div></div>'
-  +(lv>=5?'<div class="mfoot grn">Fully researched</div>':'<div class="mfoot"><div class="btn gold two" onclick="doRes('+r+','+c+',1)">Instantly<span class="sub">'+PST(15)+gm+' prestige</span></div><div class="btn green two" onclick="doRes('+r+','+c+',0)">Research<span class="sub">'+ic('clock',14)+dur+' d.</span></div></div>');
+ const h='<div class="bn"><span>'+nm+'</span></div><div class="mbody"><div class="mic">'+ic(nodeIcon(b,nm),56)+'</div><div class="pt"><b>Tier '+ROM[c]+'. Level '+lv+'/5.</b><br><b>Effect:</b> '+e.txt+'. Now: +'+e.pct*lv+'%.<br><b>Needs:</b> '+pr+'.<br><b>Opens:</b> '+nxt+'.<br>'+(lv>=5?'<b>Completed.</b>':'<b>Time:</b> '+dur+' days')+(lv>=5?'':cut()?' ('+Math.round(cut()*100)+'% shorter from '+contracts()+' research contracts)':'. Research contracts with other countries make it shorter')+'.<br>'+(busy?'<span class="red">Labs are busy.</span>':'')+'</div></div>'
+  +(lv>=5?'<div class="mfoot grn">Fully researched</div>':'<div class="mfoot"><div class="btn gold two" onclick="doRes('+r+','+c+',1,\''+b+'\')">Instantly<span class="sub">'+PST(15)+gm+' prestige</span></div><div class="btn green two" onclick="doRes('+r+','+c+',0,\''+b+'\')">Research<span class="sub">'+ic('clock',14)+dur+' d.</span></div></div>');
  fmodal(mdl(h,'min(460px,calc(100% - 16px))'))};
 function lines(){const g=document.querySelector('.ngrid');if(!g)return;let sv=g.querySelector('svg.pl22');if(sv)sv.remove();const gr=g.getBoundingClientRect(),w=g.scrollWidth,h=g.scrollHeight;let d='';
  const P=(r,c)=>{const e=g.querySelector('[data-n="'+r+'-'+c+'"]');if(!e)return null;const q=e.getBoundingClientRect();return{l:q.left-gr.left+g.scrollLeft,r:q.right-gr.left+g.scrollLeft,y:q.top-gr.top+g.scrollTop+q.height/2}};
  for(let r=0;r<NR;r++)for(let c=1;c<5;c++){const to=P(r,c);if(!to)continue;pre(RB,r,c).forEach(p=>{const fr=P(p[0],p[1]);if(!fr)return;const ok=nlv(RB,p[0],p[1])>=1;const mx=(fr.r+to.l)/2;d+='<path d="M'+fr.r+' '+fr.y+'C'+mx+' '+fr.y+' '+mx+' '+to.y+' '+to.l+' '+to.y+'" fill="none" stroke="'+(ok?'#3f9a3a':'#8a7a5a')+'" stroke-width="'+(ok?2.5:2)+'" '+(ok?'':'stroke-dasharray="4 3" ')+'stroke-linecap="round"/>'})}
  g.insertAdjacentHTML('afterbegin','<svg class="pl22" width="'+w+'" height="'+h+'" style="position:absolute;left:0;top:0;pointer-events:none;z-index:0">'+d+'</svg>')}
 renderBranch=function(){ens();const t=RTREE[RB];
- let h='<div class="bhd"><div class="back" onclick="openResearch()">'+ic('back',18)+'</div><span>'+t.n+'</span><em>Branch bonus +'+Math.round(rbonus(RB)*100)+'% &middot; Labs busy: '+((S.rcur?1:0)+(S.rcur2?1:0))+' of '+(open2()?2:1)+(open2()?'':' &middot; Lab 2 opens after 8 different cards ('+Math.min(8,rcards())+'/8)')+(contracts()?' &middot; Contracts '+contracts()+' (-'+Math.round(cut()*100)+'% time)':'')+'</em></div><div class="ngrid n22">';
- for(let r=0;r<NR;r++)for(let c=0;c<5;c++){const lv=nlv(RB,r,c),lk=nlocked(RB,r,c),run=busyAt(RB,r,c);const nm=t.rows[r][c];if(!nm)continue;const cs=Math.max(1,Math.round(rcost(RB,r,c)*(1-cut())));const rc=run?(S.rcur&&S.rcur.b===RB&&S.rcur.r===r&&S.rcur.c===c?S.rcur:S.rcur2):null;
-  h+='<div class="ncell" data-n="'+r+'-'+c+'"><div class="node2'+(lk?' lock':'')+(lv>=5?' max':'')+(run?' run':'')+'" onclick="nodeClick('+r+','+c+')"><div class="ni2">'+ic(nodeIcon(RB,nm),22)+'</div><div class="nm2">'+nm+'</div><div class="tr2" style="background:'+TCOL[c]+'">'+ROM[c]+'</div><div class="nb">'+ic('clock',12)+(run?'<b style="color:#17701f">'+realLeft50(rc)+' d left</b>':cs)+'<div class="pb2"><i style="width:'+(run?Math.max(10,Math.round((lv+(1-rc.left/rc.total))*20)):lv*20)+'%"'+(run?' title="Researching now"':'')+'></i></div>'+lv+'/5</div></div></div>'}
- h+='</div>';fshow('branch','<div class="branch">'+h+'</div>',{full:1,re:renderBranch});setNav(null);setTimeout(lines,30)};
+ let h='<div class="bhd"><div class="back" onclick="openResearch()">'+ic('back',18)+'</div><span>'+t.n+'</span><em>Branch bonus +'+Math.round(rbonus(RB)*100)+'% &middot; Labs '+((S.rcur?1:0)+(S.rcur2?1:0))+' of '+(open2()?2:1)+(contracts()?' &middot; Contracts '+contracts()+' (-'+Math.round(cut()*100)+'% time)':'')+'</em></div><div class="btree"><div class="bcols">';
+ for(let c=0;c<5;c++){h+='<div class="bcol">';
+  for(let r=0;r<NR;r++){const nm=t.rows[r][c];if(!nm)continue;const lv=nlv(RB,r,c),lk=nlocked(RB,r,c),run=busyAt(RB,r,c);const cs=effDays(RB,r,c);const rc=run?(S.rcur&&S.rcur.b===RB&&S.rcur.r===r&&S.rcur.c===c?S.rcur:S.rcur2):null;
+   h+='<div class="bnode'+(lk?' lock':'')+(lv>=5?' max':'')+(run?' run':'')+'" data-n="'+r+'-'+c+'" onclick="nodeClick('+r+','+c+')">'
+    +'<div class="bchip t'+c+'">'+(lv>=5?'\u2713':(run?'\u25b6':ROM[c]))+'</div>'
+    +'<div class="bart22">'+ic(nodeIcon(RB,nm),32)+'</div>'
+    +'<div class="bmain"><div class="bnm">'+nm+'</div><div class="brow">'+(lv>=5?'':'<span class="bcos">'+ic('clock',12)+(run?realLeft50(rc)+' d':cs)+((function(){try{return rate42().pw<1&&rate42().r>0}catch(e){return false}})()?'<i class="pwm" title="Power shortage: half speed" style="font-style:normal;color:#a81818;margin-left:2px">\u26a1</i>':'')+'</span>')+'<div class="bpb"><i style="width:'+(lv*20)+'%"></i></div><span class="blv">'+lv+'/5</span>'+(c===0&&!lk&&lv<5?'<span class="bnext">&raquo;</span>':'')+'</div></div>'
+    +'</div>'}
+  h+='</div>'}
+ h+='</div></div>';
+ h+='<div class="b31side"><div class="b31back" onclick="openResearch()">'+ic('back',22)+'</div><div class="b31info" onclick="branchInfo31()">i</div></div>';fshow('branch','<div class="branch2">'+h+'</div>',{full:1,re:renderBranch});setNav(null)};
 openResearch=function(){ens();let h='<div class="bn"><span>Research</span></div><div class="sbody">@@ST@@<div class="rgrid">';
  Object.keys(RTREE).forEach(k=>{const t=RTREE[k];let done=0,nxt='',cost='';for(let r=0;r<NR;r++)for(let c=0;c<5;c++){if(nlv(k,r,c)>=1)done++;if(!nxt&&nlv(k,r,c)<5&&!nlocked(k,r,c)){nxt=t.rows[r][c];cost=realDays50(k,r,c)}}
-  h+='<div class="rcard'+(k==='space'&&branchLv(k)===0?' gray':'')+'" onclick="openBranch(\''+k+'\')"><div class="rimg">'+researchPhoto(t.art,k)+'</div><div class="rstrip">'+nxt+'<b>'+(cost>=120?daysTxt42(cost).replace(' years','y').replace(' months',' mo').replace(' weeks',' wk'):cost+' d.')+'</b></div><div class="rname">'+t.n+'</div><div class="rcost">'+done+'/'+NR*5+' cards</div><div class="pbar"><i style="width:'+Math.round(done/(NR*5)*100)+'%"></i></div></div>'});
+  h+='<div class="rcard'+(k==='space'&&branchLv(k)===0?' gray':'')+'" onclick="openBranch(\''+k+'\')"><div class="rimg">'+researchPhoto(t.art,k)+'</div><div class="rstrip">'+nxt+'<b>'+(cost>=120?daysTxt42(cost).replace(' years','y').replace(' months',' mo').replace(' weeks',' wk'):cost+' d.')+'</b></div><div class="rname">'+t.n+'</div><div class="rcost">'+done+'/'+NR*5+'</div><div class="pbar"><i style="width:'+Math.round(done/(NR*5)*100)+'%"></i></div></div>'});
  const run=x=>RTREE[x.b].rows[x.r][x.c]+' ('+realLeft50(x)+' d.)';
  const stt='<div class="rstat" style="font-size:11px;line-height:1.25;white-space:normal;padding:2px 6px 6px">'+(S.rcur?'Lab 1: '+run(S.rcur):'Lab 1 idle')+(open2()?(S.rcur2?' | Lab 2: '+run(S.rcur2):' | Lab 2 idle'):' | Lab 2 opens after 8 different cards ('+Math.min(8,rcards())+'/8)')+(contracts()?' | Contracts: '+contracts()+' (-'+Math.round(cut()*100)+'% time)':'')+'</div>';h=h.replace('@@ST@@',stt)+'</div></div>';
  fshow('research',dlg(h,{cls:'res',w:'min(640px,calc(100% - 16px))'}),{re:openResearch});setNavMain(4)};

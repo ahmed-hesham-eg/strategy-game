@@ -7,7 +7,7 @@ function openBranch(k){RB=k;renderBranch()}
 let RB='war';
 function doRes(r,c,inst){const cs=rcost(RB,r,c),gm=Math.max(1,Math.ceil(cs*.5));if(S.rcur){toast('The lab is busy');return}
   if(inst){if(S.gems<gm){toast('Not enough prestige');return}S.gems-=gm;S.rs[RB][r][c]++;S.rdone++;toast('Researched '+RTREE[RB].rows[r][c])}
-  else{const dur=Math.max(1,Math.round(cs*(1-.0*rbonus(RB))));S.rcur={b:RB,r,c,left:dur,total:dur};toast('Research started: '+dur+' days')}closeModal();updHUD();renderBranch()}
+  else{const dur=Math.max(1,Math.round(cs*(1-.0*rbonus(RB))));S.rcur={b:RB,r,c,left:dur,total:dur};void 0}closeModal();updHUD();renderBranch()}
 function openChain(){RB='eco';renderBranch()}
 /* ================= ARMY ================= */
 function openArmy(){renderArmy()}
@@ -19,8 +19,8 @@ function tuCost(){const u=UBYID[TU.id],c={coins:u.coin*TU.q};for(const e in u.eq
 function tuDays(){const u=UBYID[TU.id];return u.d+Math.floor(Math.log10(TU.q+1)*2)}
 function tuUpd(){renderTrain();const e=$('#tuq');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}}
 function tuMax(){const u=UBYID[TU.id];let n=Math.floor(S.coins/u.coin);for(const e in u.eq)n=Math.min(n,Math.floor(S.res[e]/u.eq[e]));TU.q=Math.max(1,n);renderTrain()}
-function doTrain(inst){const cost=tuCost(),dd=tuDays(),gm=Math.max(1,Math.ceil(dd*.9));if(!canPay(cost)){toast('Not enough coins or equipment');return}if(inst&&S.gems<gm){toast('Not enough prestige');return}pay(cost);const u=UBYID[TU.id];
-  if(inst){S.gems-=gm;S.units[u.id]+=TU.q;if(u.id==='tank')S.trained.tank+=TU.q;toast(TU.q+' '+u.n+' trained')}else{S.q.push({t:'train',id:u.id,qty:TU.q,left:dd});S.bq['u'+u.id]=(S.bq['u'+u.id]||0)+TU.q;toast('Training: '+dd+' days')}closeModal();updHUD();refreshOpen()}
+function doTrain(inst){const cost=tuCost(),dd=tuDays(),gm=Math.max(1,Math.ceil(dd*.9));if(!canPay(cost)){toast('Not enough coins or equipment');return}if(inst){const _rb=rushBlock50();if(_rb){toast(_rb);return}const _rg=rushCost50('train');if((S.res.gold||0)<_rg){toast('Not enough gold: need '+_rg+', have '+Math.floor(S.res.gold||0)+' (rush costs 1.2 gold per training-day, more for larger batches)');return}}pay(cost);const u=UBYID[TU.id];
+  if(inst){S.res.gold-=rushCost50('train');S.rushCd=S.day+20;S.units[u.id]+=TU.q;if(u.id==='tank')S.trained.tank+=TU.q;toast(TU.q+' '+u.n+' trained')}else{S.q.push({t:'train',id:u.id,qty:TU.q,left:dd});S.bq['u'+u.id]=(S.bq['u'+u.id]||0)+TU.q;toast('Training: '+dd+' days')}closeModal();updHUD();refreshOpen()}
 /* ================= ATTACK ================= */
 let AT={iso:'CAN',u:{}};
 function atkDays(iso){return Math.max(2,Math.min(12,Math.round(dist(iso)/110)))}
@@ -31,7 +31,7 @@ function atCost(){const p=atPower();return{coins:Math.ceil(p*.01),oil:Math.ceil(
 function atGo(){const p=atPower();if(!p){toast('Send at least one unit');return}const cs=atCost();if(!canPay({coins:cs.coins,oil:cs.oil})){toast('Not enough coins or oil for this attack');return}
   const f=fl(AT.iso);if(f.alliance||f.pact){if(!confirmBreak()){return}}
   pay({coins:cs.coins,oil:cs.oil});const u={};UNITS.forEach(x=>{u[x.id]=AT.u[x.id]||0;S.units[x.id]-=u[x.id]});const d=atkDays(AT.iso);S.q.push({t:'attack',iso:AT.iso,u,left:d,call:S.callBonus});toast('Army marching on '+CD[AT.iso].name+': arrives in '+d+' days');closeMain();updHUD()}
-function confirmBreak(){const f=fl(AT.iso);f.pact=false;f.alliance=false;S.rel[AT.iso]=Math.max(0,S.rel[AT.iso]-30);toast('You broke your treaties to attack');return true}
+function confirmBreak(){const f=fl(AT.iso);f.pact=false;f.alliance=false;window._relWhy='You broke your treaties to attack '+CD[AT.iso].name;try{rel(AT.iso,-30)}finally{window._relWhy=''}toast('You broke your treaties to attack');return true}
 function showBattle(r){const c=CD[r.iso];let rows='';UNITS.forEach(u=>{if(r.lost[u.id])rows+='<div class="row" style="height:40px;margin-bottom:5px;font-size:21px"><span>'+u.n+'</span><span class="red">-'+fc(r.lost[u.id])+'</span></div>'});
   infoModal(r.win?'Victory! '+c.name+' is yours':'Defeat at '+c.name,'<p class="pt">'+(r.win?'Your army broke their defence ('+fmt(r.att)+' against '+fmt(r.def)+'). The country joins yours: its people and treasury are now yours.':'Your army was not strong enough ('+fmt(r.att)+' against '+fmt(r.def)+'). The survivors came home.')+'</p><div class="pt">Losses</div>'+(rows||'<p class="pt">None.</p>'),r.win?'doc':'man')}
 /* ================= MILITARY ================= */
@@ -49,15 +49,16 @@ function claimQ(id){const d=qdef(id);give(d.rw);S.qs[id].done=true;toast('Reward
 function openMenu(){infoModal('Menu','<div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><div class="btn green" onclick="openQuests()">Quests</div><div class="btn green" onclick="popRules()">Population rules</div><div class="btn green" onclick="openRes(0)">Resources</div><div class="btn teal" onclick="newGame()">New Game</div></div>','man')}
 function openTreasury(){openNation('bud')}
 function exGem(){if(S.coins<1e5){toast('You need 100k coins');return}S.coins-=1e5;S.gems+=10;toast('+10 gems');updHUD();openTreasury()}
-function openChat(){infoModal('Advisors','<p class="pt"><b>Chief of Staff:</b> Our army is '+fmt(armyPower())+' strong. '+CD.EGY.name+', sits at '+Math.round(S.rel.EGY)+' relations.</p><p class="pt"><b>Treasurer:</b> Income is '+fc(perDay().coins)+' coins a day. '+(foodSurplus()>=0?'Food surplus: ':'Food deficit: ')+fc(Math.abs(foodSurplus()))+' a day.</p><p class="pt"><b>Engineer:</b> Electricity surplus is '+surplus()+'. Every new factory eats power. Keep it above zero or output halves.</p>','man')}
+/* Chief of Staff: names only a real ally or a real rival, whichever relation is strongest; names nobody when there is none. */
+function chiefLine(){try{const rv=(function(){try{return relTable(MY).rivals.map(function(x){return x.iso})}catch(e){return[]}})();const c=[];allies(MY).forEach(function(i){c.push([i,'ally'])});rv.forEach(function(i){if(allies(MY).indexOf(i)<0)c.push([i,'rival'])});let best=null;c.forEach(function(x){if(!CD[x[0]])return;const v=S.rel&&S.rel[x[0]]!=null?S.rel[x[0]]:relBase(MY,x[0]);const s=Math.abs(v-50);if(!best||s>best.s)best={i:x[0],k:x[1],v:v,s:s}});return best?' Our '+(best.k==='ally'?'closest ally':'main rival')+', '+CD[best.i].name+', sits at '+Math.round(best.v)+' relations.':''}catch(e){return''}}
+function openChat(){infoModal('Advisors','<p class="pt"><b>Chief of Staff:</b> Our army is '+fmt(armyPower())+' strong. '+chiefLine()+'</p><p class="pt"><b>Treasurer:</b> Income is '+fc(perDay().coins)+' coins a day. '+(foodSurplus()>=0?'Food surplus: ':'Food deficit: ')+fc(Math.abs(foodSurplus()))+' a day.</p><p class="pt"><b>Engineer:</b> Electricity surplus is '+surplus()+'. Every new factory eats power. Keep it above zero or output halves.</p>','man')}
 function openMail(){infoModal('Mail','<p class="pt"><b>Welcome, President.</b> Tap a country on the map to open its sheet. Build in Buildings, research in the lab, train in the Army, and send armies from the Military menu.</p><p class="pt">Play, pause and fast-forward at the bottom right move the calendar. Each day runs production, builds, research and treaties.</p>','man')}
 function openNews(){const l=S.log.slice(0,12).map(x=>'<p class="pt">Day '+x.d+': '+x.t+'</p>').join('')||'<p class="pt">No news yet. Press play.</p>';infoModal('News',l,'doc')}
 function claimGift(){if(S.gift<1){toast('The daily gift is not ready yet');return}S.gift--;S.gems+=5;toast('+5 gems from the gift');updHUD()}
 function openRocket(){infoModal('Space Program','<p class="pt">Space research level: '+branchLv('space')+' of 25. Reach Venus at level 5, Mars at 10, Mercury at 15 and Jupiter at 20. At 25 you win the space race.</p>','doc',['Open lab','openBranch(\'space\')'])}
-/* the length of one game day, in seconds. This is the source the single-file build is made from;
-   the shipped index.html carries the same constant and the same two readers. */
-var DAY_SECONDS=(typeof DAY_SECONDS==='number')?DAY_SECONDS:8;
-function dayMs(){return Math.round(DAY_SECONDS*1000)}
+/* the length of one game day, in seconds. The clock reads DAY_SECONDS and nothing else does:
+   change this one number to change the pace of the whole game. */
+var DAY_SECONDS=8;function dayMs(){return Math.round(DAY_SECONDS*1000)}
 function fastMs(){return Math.round(dayMs()/2.9)}
 function setSpeed(n){S.speed=n;clearInterval(window._tm);if(n){tickDay();window._tm=setInterval(tickDay,n===1?dayMs():fastMs())}updHUD()}
 var timer;

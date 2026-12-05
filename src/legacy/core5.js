@@ -1,6 +1,6 @@
 /* ===== CORE 5: chosen missions, real army index, economies, warmonger reaction, Security Council ===== */
 const ARMYIDX={USA:100,CHN:85,RUS:80,IND:65,KOR:50,TUR:45,PAK:40,GBR:42,FRA:43,JPN:42,UKR:38,EGY:38,ISR:37,IRN:35,BRA:32,ITA:32,DEU:30,SAU:30,IDN:28,POL:26,ESP:22,PRK:22,AUS:20,VNM:20,CAN:14,THA:14,MEX:10};
-Object.keys(ARMYIDX).forEach(k=>{if(CD[k])CD[k].army=Math.round(ARMYIDX[k]*6.5e4)});
+/* removed: CTXT now carries real army sizes (was ARMYIDX index x65k, inflated 3-13x) */
 function allies(iso){const o=[];const w=W();w.r.forEach(x=>{if(x.kind==='alliance'){if(x.a===iso)o.push(x.b);else if(x.b===iso)o.push(x.a)}});if(iso===MY)Object.keys(S.fl).forEach(i=>{if(S.fl[i].alliance&&!S.cap[i])o.push(i)});else if(S.fl[iso]&&S.fl[iso].alliance&&!S.cap[iso]&&iso!==MY)o.push(MY);return o}
 function effPower(iso){const c=CD[iso];let p=c.army;allies(iso).forEach(a=>{if(a===MY)p+=armyPower()*.15;else if(CD[a]&&!S.cap[a])p+=CD[a].army*.2*Math.min(1,relBase(iso,a)/80)});return Math.round(p)}
 /* ---------- economies ---------- */
@@ -30,7 +30,7 @@ function react(i){const w=W(),d=S.day,c=CD[i],a=agr(i);const st=S._react||(S._re
  const n=a>=70?4:2,acts=[];
  hostile.slice(0,n).forEach(x=>{w.r.push({a:x.iso,b:i,kind:'embargo',res:'oil',since:d,until:d+150,why:x.name+' boycotts '+c.name+' because it keeps fighting wars.'});acts.push(x.name)});
  if(acts.length)wnews('Boycott against '+c.name+' by '+acts.join(', ')+'. Reason: too many wars.');
- if(i===MY){hostile.slice(0,n).forEach(x=>{rel(x.iso,-6);if(fl(x.iso).trade){fl(x.iso).trade=false;note(x.name+' cancelled its trade with you.')}});ex().sanc=Math.max(ex().sanc||0,60);note('The world sees you as '+threat(i).toLowerCase()+'. Boycotts have begun.')}
+ if(i===MY){hostile.slice(0,n).forEach(x=>{window._relWhy='The world boycotts you as a threat';rel(x.iso,-6);window._relWhy='';if(fl(x.iso).trade){fl(x.iso).trade=false;note(x.name+' cancelled its trade with you.')}});ex().sanc=Math.max(ex().sanc||0,60);note('The world sees you as '+threat(i).toLowerCase()+'. Boycotts have begun.')}
  if(a>=70){const cut=w.r.filter(x=>x.kind==='trade'&&(x.a===i||x.b===i));if(cut.length){cut.forEach(x=>x.until=S.day);wnews('Resource cut-off: '+cut.length+' trade deals with '+c.name+' were stopped.')}
   const co=hostile.slice(0,3);if(co.length>=2&&!w.r.some(x=>x.kind==='alliance'&&x.coal===i)){w.r.push({a:co[0].iso,b:co[1].iso,kind:'alliance',coal:i,since:d,until:d+300,why:'A coalition against '+c.name+', which is seen as a threat to the region.'});wnews(co[0].name+' and '+co[1].name+' formed a coalition against '+c.name+'.')}}
  S.unWatch=i}
@@ -50,7 +50,7 @@ function resolveRes(){const r=S.unr;if(!r||r.done)return;const cn=council();cons
  if(r.v[MY]===null)r.v[MY]='abstain';const t=tally(r),T=CD[r.target],w=W();r.done=S.day;if(!S.unLast)S.unLast={};S.unLast[r.target]=S.day;S.unHist=(S.unHist||[]);
  let res;if(t.veto){res='Vetoed by '+CD[t.veto].name+'. '+CD[t.veto].name+' protects its partner.'}else if(t.y>=9){res='Passed ('+t.y+' yes). Sanctions on '+T.name+' for 150 days.';
   Object.keys(r.v).filter(m=>r.v[m]==='yes'&&m!==MY).forEach(m=>w.r.push({a:m,b:r.target,kind:'embargo',res:'oil',since:S.day,until:S.day+150,why:'UN Security Council sanctions after the vote of day '+S.day+'.'}));
-  if(r.target===MY){ex().sanc=Math.max(ex().sanc||0,90);note('UN sanctions on you: trade costs more for 90 days.')}else if(r.v[MY]==='yes')rel(r.target,-10);agrAdd(r.target)}
+  if(r.target===MY){ex().sanc=Math.max(ex().sanc||0,90);note('UN sanctions on you: trade costs more for 90 days.')}else if(r.v[MY]==='yes'){window._relWhy='You voted for UN sanctions on '+CD[r.target].name;rel(r.target,-10);window._relWhy=''}agrAdd(r.target)}
  else res='Failed ('+t.y+' yes, needed 9).';
  S.unHist.unshift({day:S.day,t:T.name,res});S.unHist=S.unHist.slice(0,8);wnews('UN vote on '+T.name+': '+res)}
 function agrAdd(i){addAgr(i,-10)}
@@ -103,7 +103,7 @@ function mClaim(id){const m=(S.mAct||[]).find(x=>x.id===id);if(!m||mprog(m)<m.n)
 checkMission=function(){(S.mAct||[]).forEach(m=>{if(!m.rdy&&mprog(m)>=m.n){m.rdy=1;toast('Mission complete: '+m.t+'. Open Missions to claim.')}})};
 openQuests=function(){S._qopen=1;checkMission();const act=S.mAct||[];let h='<div class="bn"><span>Missions &middot; Experience '+S.xp+'</span></div><div class="sbody">';
  const rw=o=>{let r='';for(const x in o)r+='<span class="rwi">'+(x==='xp'?'':ic(x==='coins'?'coin':x,16))+fmt(o[x])+(x==='xp'?' XP':x==='coins'?' coins':x==='gems'?' prestige':'')+'</span>';return r};
- const tg=t=>'<span style="font-size:11px;font-weight:700;color:#fff;background:'+TIERS[t-1][1]+';border-radius:5px;padding:1px 6px;margin-left:6px">'+TIERS[t-1][0]+'</span>';
+ const tg=t=>CFG_PARK.mission_extras?'':'<span style="font-size:11px;font-weight:700;color:#fff;background:'+TIERS[t-1][1]+';border-radius:5px;padding:1px 6px;margin-left:6px">'+TIERS[t-1][0]+'</span>';
  h+='<div class="sub">Your missions ('+act.length+' of 3)</div>';
  if(!act.length)h+='<p class="pt">Pick a mission below. They match how your country is doing now.</p>';
  act.forEach(m=>{const p=Math.min(mprog(m),m.n),pc=Math.min(100,Math.round(100*p/m.n)),ok=p>=m.n;h+='<div class="qcard cur"><div class="qic">'+ic(m.ic,36)+'</div><div class="qmid"><div class="qt" style="background:linear-gradient(#4a8f8d,#2f6f6f)">'+m.t+tg(m.tier)+'</div><div class="qpb"><i style="width:'+pc+'%"></i><span>'+fmt(p)+' / '+fmt(m.n)+'</span></div><div class="qrw">Reward: '+rw(m.rw)+'</div></div>'+(ok?'<div class="btn gold sm" onclick="mClaim(\''+m.id+'\')">Claim</div>':'<div class="btn sm" onclick="mDrop(\''+m.id+'\')">Drop</div>')+'</div>'});
