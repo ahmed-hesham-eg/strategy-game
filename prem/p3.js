@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('p3.js@20261205191500');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('p3.js@20261205194500');/*bld*/
 
 /* p3_10_core.js (builder 2, phase 3, ideas 21-32): shared helpers, state S.p3 and the "Grand strategy" hub (Menu > Grand strategy).
    Every phase-3 system registers a screen here with P3.reg(). All state lives in S.p3 so it is saved and loaded with the game. */
@@ -3591,7 +3591,7 @@ function openTalk(k){
  h+='<div style="font-size:11px;margin:2px 0 4px">'+(f.loy>=WITH?'With you: '+(f.k==='gen'?'+2% battle strength':f.k==='fin'?'+2% income':f.k==='party'?'+0.02 mood a day':f.k==='opp'?'opposition seats fall slowly':'a quiet ministry'):f.loy<TURN?'About to turn.':'Steady. No bonus until loyalty passes 70.')+'</div>';
  if(f.dem&&f.dem.open){h+='<div style="font-size:11px;padding:4px 6px;border:1px solid #b8912f;border-radius:5px;margin-bottom:4px"><b>'+V(k,'~His~')+' letter is open:</b> '+(DEMAND[k]?DEMAND[k].ask:'')+'.</div>';
  h+='<div style="display:flex;gap:8px;margin:2px 0 5px"><div class="btn green" style="flex:1;font-size:12px;min-height:38px;display:flex;align-items:center;justify-content:center" onclick="P3CH2.answer(\''+k+'\',1)">Grant it</div><div class="btn red" style="flex:1;font-size:12px;min-height:38px;display:flex;align-items:center;justify-content:center" onclick="P3CH2.answer(\''+k+'\',0)">Refuse</div></div>';
- h+='<div style="font-size:10.5px;opacity:.8;margin-bottom:4px">The whole letter, with what '+V(k,'~he~')+' remembers and what it costs, is in the mail: <span style="text-decoration:underline;cursor:pointer;font-weight:700" onclick="P3CH2.letter(\''+k+'\')">read it</span>.</div>';}
+ h+='<div style="font-size:10.5px;opacity:.8;margin-bottom:4px">The whole letter, with what '+V(k,'~he~')+' remembers and what it costs, is in the mail. <span style="text-decoration:underline;cursor:pointer;font-weight:700" onclick="P3CH2.letter(\''+k+'\')">Read it</span>.</div>';}
  if(f.hold&&f.hold.length)h+='<div style="font-size:11px;margin-bottom:4px"><b>Holding:</b> '+f.hold.length+' letter'+(f.hold.length>1?'s':'')+' from other capitals.</div>';
  h+='<div style="font-size:12px;font-weight:700;margin-top:4px">What '+V(k,'~he~')+' remembers</div>';
  if(!m.length)h+='<div style="font-size:11px;opacity:.8">Nothing yet. They are still deciding what kind of government this is.</div>';
