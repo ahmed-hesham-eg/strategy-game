@@ -13,7 +13,7 @@ const EM={
 };
 const NAV22=[
  ['medal','Leader and missions','openQuests()','q'],
- ['chart','Economy','openTreasury()','e'],
+ 
  ['dome','Government','openGov()','g'],
  ['crane','Construction','openBuild()','b'],
  ['shield','Military','openArmy()','m'],

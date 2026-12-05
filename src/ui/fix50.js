@@ -325,15 +325,6 @@ const _ag=atGo;atGo=function(){const iso=AT&&AT.iso;const r=_ag.apply(this,argum
  const _cm=closeModal;closeModal=function(){un();return _cm.apply(this,arguments)};
  const _fs=fshow;fshow=function(){un();return _fs.apply(this,arguments)};
 }catch(e){window.ERRWR50=''+e}})();
-/* fix50 (tester 7 Namibia): Treasury popup lists where the daily income comes from and goes to; Stars explained */
-(function(){try{
- const _ot=openTreasury;openTreasury=function(){const r=_ot.apply(this,arguments);try{
-  const rows=[].slice.call(document.querySelectorAll('.dlg .row')),ri=rows.find(x=>/^Income per day/.test(x.textContent));if(!ri)return r;
-  const X=ex(),net=Math.round(perDay().coins),tax=Math.round(S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1)),mc=Math.round(S.mu*Object.values(S.min).reduce((a,b)=>a+b,0)),ip=Math.round(X.debt*.0004*(1+X.rate/10)),up=Math.round(typeof upkeep18==='function'?upkeep18():0),oth=net+mc+up+ip-tax;
-  let at=ri;[['Taxes',tax],['Other income and modifiers',oth],['Ministries',-mc],['Army upkeep',-up],['Debt interest',-ip]].forEach(a=>{const d=document.createElement('div');d.className='row';d.style.cssText='opacity:.9;height:26px;min-height:0;margin-bottom:3px';d.innerHTML='<span style="padding-left:12px;font-size:12px">'+a[0]+'</span><span style="font-size:12px;color:'+(a[1]<0?'#a81818':'#2e7d32')+'">'+(a[1]>0?'+':'')+fmt(a[1])+'</span>';at.after(d);at=d});
-  document.querySelectorAll('.dlg p.pt').forEach(p=>{if(/^Stars grow by 3/.test(p.textContent))p.textContent='Stars are your conquest score. You start with '+49+' and gain 3 for every country you take. Countries taken so far: '+Object.keys(S.cap||{}).length+'.'});
- }catch(e){window.ERRTRE50=''+e}return r};
-}catch(e){window.ERRTRE50=''+e}})();
 /* fix50 (tester 8): ministers say what a level change costs (upkeep per day, no one-off price) */
 (function(){try{
  const _g=govSet;govSet=function(k,d){const b=S.min[k];const r=_g.apply(this,arguments);try{if(S.min[k]!==b){const m=MIN.find(x=>x[0]===k);toast(m[1]+' level '+S.min[k]+'. No one-off price; upkeep '+(d>0?'rises':'falls')+' by '+fmt(S.mu)+' coins a day (ministries now cost '+fmt(S.mu*Object.values(S.min).reduce((a,c)=>a+c,0))+' a day).')}}catch(e){}return r};
