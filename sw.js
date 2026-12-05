@@ -55,11 +55,11 @@ self.addEventListener("fetch",e=>{
   return;
  }
  const page=r.mode==="navigate"||u.pathname.endsWith("/")||u.pathname.endsWith("/index.html");
- if(page){ /* the page comes from the same versioned cache as its scripts, so HTML and scripts cannot be two different builds */
-  e.respondWith(caches.open(CACHE).then(c=>c.match("index.html",{ignoreSearch:true})).then(m=>m||fetch(r).then(res=>{
+ if(page){ /* network first, the cache is only the offline fallback: a page can never be more than one online visit stale, whatever the worker update check does. no-cache revalidates, so the HTTP cache cannot sit between us and the deploy */
+  e.respondWith(fetch(r,{cache:"no-cache"}).then(res=>{
    if(res&&res.ok){const cp=res.clone();caches.open(CACHE).then(c2=>c2.put("index.html",cp))}
    return res;
-  })).catch(()=>fetch(r)));
+  }).catch(()=>caches.open(CACHE).then(c=>c.match("index.html",{ignoreSearch:true})).then(m=>m||new Response("<h1>Offline</h1>",{status:503,headers:{"Content-Type":"text/html"}}))));
   return;
  }
  e.respondWith(caches.match(r,{ignoreSearch:false}).then(m=>m||fetch(r).then(res=>{
