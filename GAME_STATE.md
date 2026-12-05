@@ -20,3 +20,9 @@ All green on fee53f9: `tests/js_check.py` (49 blocks), `tests/sw_gate.py`, `test
 
 ## Do not quote
 The performance figures from the 2026-12-01 build (cold load 15.5s on Fast 3G, fps 58.8-59.9, heap 7.8MB) were not re-measured after that build. Re-measure before citing them.
+
+## pk94 (lane ma3-spy-nuclear, base pk93)
+- Nuclear Program is now MA 3's three cards (Nuclear Program / ICBM / Nuclear War) instead of an info modal; it opens from the military menu and reuses `S.nukes`, `buildNuke` and the existing strike action. The ICBM count is the warhead count.
+- Espionage is a dialog: objective (Troops / Factories / Resources), spy count with +10, inline Hire, cost, Instantly for gems or Hire for coins over 3 days. It replaces the old one-tap 12k reveal on every entry point.
+- Hire spies is its own dialog with a price chip, quantity and +10; spies are a real inventory the operations spend.
+- New module `prem/nuc65.js`; index.html gains one script tag. Gates #p3t65a (functions and numbers) and #p3t65b (real clicks through the military menu) pass.
