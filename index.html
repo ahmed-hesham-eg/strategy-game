@@ -1,4 +1,7 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0d2a4a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="World Strategy"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>World Strategy</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><style id="ta82">/* pk82: the browser stops waiting to see whether a tap is a double-tap, so a repaint cannot eat the click. Pinch-zoom stays: this only removes double-tap zoom. */
+html,body{touch-action:manipulation}
+button,input,select,textarea,a,.btn,.qb,.rb22,.pb60,.stgo,.acard,.row,.row.clk,.crow,.cap,[onclick]{touch-action:manipulation}
+</style><meta name="theme-color" content="#0d2a4a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="World Strategy"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>World Strategy</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;overflow:hidden;background:#0d0f14;font-family:Georgia,'Times New Roman',serif;color:#3a2c14;touch-action:none;overscroll-behavior:none}
 #root{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #app{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;background:#143e63}
@@ -714,7 +717,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
-<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261205085100"><script src="prem/early60.js?v=20261205085100"></script><!--/early60-->
+<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261205085900"><script src="prem/early60.js?v=20261205085900"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
@@ -6326,6 +6329,25 @@ const _ag=atGo;atGo=function(){const iso=AT&&AT.iso;const r=_ag.apply(this,argum
  const _au2=atUpd;atUpd=function(){const r=_au2.apply(this,arguments);try{const go=$('#atgo'),sub=go&&go.querySelector('.sub');if(go&&sub&&AT&&AT.iso){const off=go.style.opacity==='0.5'||go.style.opacity==='.5';const t=go.title||'';if(off&&/^Short of/.test(t))sub.innerHTML=t.replace('Short of ','Need ');else if(off)sub.innerHTML='Pick units';else sub.innerHTML=ic('clock',14)+atkDays(AT.iso)+' d.';go.style.filter=off?'grayscale(.6)':'none'}}catch(e){}return r};
  const A=ACTS.find(a=>a.k==='aid');if(A&&!A._f50){A._f50=1;const e0=A.eff;A.eff=function(c){const b=S.coins;const r=e0.apply(this,arguments);try{const g=Math.round(S.coins-b);if(g>0)inbox10({cat:'diplomacy',title:'Aid received from '+c.name,from:'Foreign office',iso:c.iso,body:'<p class="pt" style="font-size:12px">'+c.name+' sent you '+fmt(g)+' coins. Relations with them fell a little.</p>'})}catch(x){}return r}}
 }catch(e){window.ERRAID50=''+e}})();
+/* pk82 self test: no double-tap-zoom window on the controls, and pinch-zoom left alone */
+if(location.hash==='#touch82')setTimeout(function(){const out={err:[]};try{
+ P3.testGame('EGY');try{closeModal()}catch(e){};S.hoff=1;S.speed=0;try{P3TUT.never()}catch(e){};try{closeModal()}catch(e){}
+ var st=document.getElementById('start');if(st)st.style.display='none';
+ setTimeout(function(){try{
+  var bad=[],n=0;
+  ['#nav .rb22','#bl .qb','#br .qb','.btn','input','select','[onclick]'].forEach(function(sel){
+   [].slice.call(document.querySelectorAll(sel)).slice(0,6).forEach(function(e){
+    if(!e.getClientRects().length)return;n++;
+    var cs=getComputedStyle(e);var ta=cs.touchAction||cs.webkitTouchAction||'';
+    if(ta!=='manipulation')bad.push(sel+' -> '+ta);
+   });
+  });
+  if(n<6)out.err.push('only '+n+' controls were on screen to check');
+  bad.slice(0,8).forEach(function(x){out.err.push('a control can still hold a tap for a double-tap: '+x)});
+  console.log('TOUCH82 '+JSON.stringify(out));
+ }catch(e){console.log('TOUCH82 '+JSON.stringify({err:[String(e&&e.message)]}))}},1200);
+}catch(e){console.log('TOUCH82 '+JSON.stringify({err:[String(e&&e.message)]}))}},1200);
+
 /* pk78 self test: the player's real start path, then every nav button's title must match the action it carries, each wears its own icon, and each visible one is really on screen (sampled twice, so a later repaint cannot slip past) */
 if(location.hash==='#nav78')setTimeout(function(){
  const LBY={'openQuests()':'Leader and missions','openNation()':'Leader and politics','openGov()':'Government','openBuild()':'Construction','openArmy()':'Military','openEmbassy()':'Diplomacy','openResearch()':'Research'};
@@ -6520,7 +6542,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261205085100';
+window.BUILD50='20261205085900';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6920,7 +6942,7 @@ window.addEventListener('load',function(){var t0=Date.now(),go=false;
 
 
 
-<!--map3--><script src="map3/map3.js?v=20261205085100"></script><script src="map3/dossier3.js?v=20261205085100"></script><script src="map3/fix3.js?v=20261205085100"></script><!--/map3-->
+<!--map3--><script src="map3/map3.js?v=20261205085900"></script><script src="map3/dossier3.js?v=20261205085900"></script><script src="map3/fix3.js?v=20261205085900"></script><!--/map3-->
 
 
 
@@ -7879,13 +7901,13 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END--><script src="prem/p3.js?v=20261205085100"></script>
+</script><!--L4-END--><script src="prem/p3.js?v=20261205085900"></script>
 
 
 
 
 
-<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261205085100"><script src="prem/ui70.js?v=20261205085100"></script><!--/UI70-->
+<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261205085900"><script src="prem/ui70.js?v=20261205085900"></script><!--/UI70-->
 
 
 
@@ -9612,5 +9634,5 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261205085100"><link rel="stylesheet" href="prem/kit60.css?v=20261205085100"><script src="prem/strings_en.js?v=20261205085100"></script><script src="prem/prem_data.js?v=20261205085100"></script><script src="prem/prem60.js?v=20261205085100"></script><script src="prem/kit60.js?v=20261205085100"></script><script src="prem/end60.js?v=20261205085100"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261205085900"><link rel="stylesheet" href="prem/kit60.css?v=20261205085900"><script src="prem/strings_en.js?v=20261205085900"></script><script src="prem/prem_data.js?v=20261205085900"></script><script src="prem/prem60.js?v=20261205085900"></script><script src="prem/kit60.js?v=20261205085900"></script><script src="prem/end60.js?v=20261205085900"></script><!--/prem60-->
 </body></html>
