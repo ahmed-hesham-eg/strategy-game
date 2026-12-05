@@ -792,6 +792,20 @@ The gender defect was two handlers, not a sentence. pk75 registered its own open
 - No embassy gate was added to one-off contracts. MA 3 has one and ours does not, but adding it changes the live economy, so it is a decision for Ahmed rather than a parity fix.
 - Save gate #p3t99b: a save carrying a prepaid contract (due day from the old formula, coins already spent at signing) is written with svSave, read back with svLoad and svRestore, then ticked past its due day. It keeps its due day and quantity on load, delivers exactly once with its full quantity, is charged nothing more (the delivery tick's coin change matches a normal day's income), leaves the queue, and only contracts signed after the load use the offer's terms. Coins leave at signing and nothing is re-priced at delivery, so a due day cannot move; that is asserted, not assumed.
 - Also fixed in passing: trUpd called setSelectionRange on a number input and threw on every keystroke. The quantity field now repaints the price in place instead of rebuilding the dialog, so the price follows the quantity as it is typed and the caret stays.
-- Known cosmetic gap at 390: with the world market selected the quantity is six digits and the field is 34px wide, so it shows only the leading digits. The value and the price are right. Reported rather than papered over.
+- Fixed at 390: with the world market selected the quantity is six digits and the field was 58px wide, so it showed only the leading digits. The row now uses 34px step buttons and 6px gaps, the field is sized from the digits it has to show, the spinner space is dropped, and the field is a text field so it carries the thousand separator MA 3 shows (641,703); setQty reads the digits out of it. The whole value is in the field at both 390 and 844. A full-value line under the row remains as a fallback for a value too long for the row; it does not appear at the world market's opening quantity.
 - #trd5 asserted the button read "Sign contract"; it now asserts that the contract button exists (doTrade(0)), because the button reads "Buy" in the MA 3 shape. #trd5 produced no audit line at fee53f9 either, so it is stale, noted.
 - Not built here, its own package: the trade history screen (the 180-day table with Buy / Sell / Sell Everything, Date, Quantity, Cost, State and an in-flight row with a countdown and a progress bar). Our trade screen has no equivalent.
+
+## 46. The nine unlock gates, re-homed (pk88, verifier round 1)
+- Correction to 44: those nine card names really are gone from the tree (the live cards are a different, newer set), so their buildings and units were ungated. Each gate is now on a surviving card in the same branch, at the deepest surviving level unless a clearly named card exists shallower. Gate to card:
+  - water plant (was Desalination Plant) -> Hydroelectric Power Plant (Economy, level 5). Same water works, and it shares the card with the hydro plant; two buildings on one card is intended here.
+  - port (was Port Expansion) -> Favorable Conditions (Economy, level 5).
+  - rail hub (was Rail Network) -> Iron Mine (Economy, level 5), the steel a rail network is built from.
+  - bank (was Trade Hubs) -> Tax Tolerance (Economy, level 4). The deepest row has no money card, so the nearest surviving money card.
+  - lab (was Smart Grid) -> dropped. Every research card needs the lab, so the gate was circular.
+  - airbase (was Satellite Targeting) -> Base Activation in Neutral Zones (Warfare, level 3), the only card about basing.
+  - barracks (was Veteran Training Camps) -> Recruitment of High-Level Officers (Warfare, level 5).
+  - APC (was Armored Bridge Layers) -> Improved Logistics (Warfare, level 5).
+  - helicopter (was Drone Reconnaissance) -> Increase Lifting Weight (Warfare, level 4).
+- Checked in the built tree: with no research the APC screen reads "Needs research - This needs the Improved Logistics card in Warfare", and with that card at level 1 the train screen opens normally. The same table drives every gate.
+- The embassy gate on one-off trade contracts stays out, on the ruling that our standing buy and sell already require an embassy (visible in the trade dialog) and that MA 3 gating one-off buys has no screen behind it. Nothing changes in the live economy on an unverified claim.

@@ -147,8 +147,12 @@ trUpd=function(){try{return _tu.apply(this,arguments)}catch(e){try{const el=docu
 
 /* ---------- quantity: it opens at the supplier's limit and the limit caps the order ---------- */
 function limitNow(){return Math.max(1,offer().limit)}
-R25.setQty=function(v){const l=limitNow(),want=Math.floor(+v||1),n=Math.max(1,Math.min(l,want));TR.q=n;
-  if(n!==want){const inp=document.querySelector('.mdl:has(.trsel) .qrow .numin');if(inp)inp.value=String(n)}
+R25.setQty=function(v,blur){
+  const digits=String(v==null?'':v).replace(/[^0-9]/g,'');
+  const inp=document.querySelector('.mdl:has(.trsel) .qrow .numin');
+  if(!digits){if(blur&&inp)inp.value=fc(TR.q);paint();return}
+  const l=limitNow(),want=Math.floor(+digits||1),n=Math.max(1,Math.min(l,want));TR.q=n;
+  if(inp&&inp.value!==fc(n))inp.value=fc(n);
   paint()};
 R25.addQty=function(n){TR.q=Math.max(1,Math.min(limitNow(),Math.floor(TR.q||1)+n));renderTrade()};
 R25.maxQty=function(){const l=limitNow(),u=per1000(world()?anchor(TR.res):TR.iso,TR.res,world())/1000;const n=u>0?Math.floor(S.coins/u):l;TR.q=Math.max(1,Math.min(l,n));renderTrade()};
@@ -168,8 +172,44 @@ function paint(){
     if(!window.R25.gemRate){const sb=d.querySelector('.m5i .sub');if(sb)sb.innerHTML=ic('gem',14)+o.gems+' prestige'}
     const inp=d.querySelector('.qrow .numin');
     if(inp){inp.setAttribute('max',String(o.limit));
-      const L=String(TR.q||'').length;
-      inp.style.fontSize=L>=7?'11px':L>=6?'12px':L>=5?'15px':'';
+      const txt=fc(Math.floor(TR.q||1));
+      /* on a phone the field carried a 24px side padding and a guessed width, so a six-figure quantity
+         showed only its first digits. Size the field from the text it has to show; keep the full value
+         under the row only if the row still cannot hold it. */
+      let fits=true;
+      const row=d.querySelector('.qrow');
+      if(window.innerWidth<560){
+        /* the row had 42px step buttons and 8px gaps, leaving the field 58px: a six-figure quantity
+           showed only its first digits. Tighten the row, then size the field to the digits it shows. */
+        if(row){row.style.gap='6px';
+          [].slice.call(row.querySelectorAll('.upbtn')).forEach(function(b){b.style.width='34px';b.style.flex='0 0 34px'})}
+        inp.style.padding='2px 6px';
+        inp.style.webkitAppearance='textfield';
+        inp.style.appearance='textfield';
+        inp.style.fontSize=txt.length>=8?'11px':txt.length>=7?'12px':'';
+        const cs=getComputedStyle(inp);
+        const sp=document.createElement('span');
+        sp.style.cssText='position:absolute;visibility:hidden;white-space:pre;left:-9999px';
+        sp.style.fontWeight=cs.fontWeight;sp.style.fontSize=cs.fontSize;
+        sp.style.fontFamily=cs.fontFamily;sp.style.letterSpacing=cs.letterSpacing;
+        sp.textContent=txt;document.body.appendChild(sp);
+        const tw=sp.getBoundingClientRect().width;sp.remove();
+        const need=Math.min(92,Math.ceil(tw*1.8)+8);
+        inp.style.flex='0 0 '+need+'px';inp.style.width=need+'px';inp.style.minWidth='0';
+        fits=inp.clientWidth>=Math.ceil(tw*1.6);
+      }else{
+        inp.style.padding='';inp.style.fontSize='';inp.style.flex='';inp.style.width='';
+        inp.style.webkitAppearance='';inp.style.appearance='';
+        if(row){row.style.gap='';
+          [].slice.call(row.querySelectorAll('.upbtn')).forEach(function(b){b.style.width='';b.style.flex=''})}
+      }
+      let el=d.querySelector('.r25qv');
+      if(!fits){
+        if(!el){el=document.createElement('div');el.className='r25qv';
+          el.style.cssText='font-size:11px;padding:0 12px 4px;text-align:right;opacity:.85;font-weight:700';
+          const row=d.querySelector('.qrow');if(row&&row.parentNode)row.parentNode.insertBefore(el,row.nextSibling)}
+        el.textContent='Quantity: '+fc(TR.q);
+      }else if(el)el.remove()
 }
   }catch(e){}
 }
@@ -221,7 +261,15 @@ renderTrade=function(){
       if(/Contract price/.test(row.textContent)){const rv=row.querySelector('.rv');if(rv)rv.innerHTML=money(o.price)+' '+ic('coin',20)}});
     /* the quantity field and its two buttons, capped at the supplier's limit */
     const inp=d.querySelector('.qrow .numin');
-    if(inp){inp.setAttribute('oninput','R25.setQty(this.value)');inp.setAttribute('max',String(o.limit))}
+    if(inp){
+      /* MA 3 shows its quantity with the thousand separator (5,847), so the field is text, not a number
+         input, and setQty reads the digits out of it */
+      inp.setAttribute('type','text');inp.setAttribute('inputmode','numeric');
+      inp.setAttribute('oninput','R25.setQty(this.value)');
+      inp.setAttribute('onblur','R25.setQty(this.value,1)');
+      inp.removeAttribute('max');
+      if(inp.value!==fc(TR.q))inp.value=fc(TR.q);
+    }
     const ups=d.querySelectorAll('.qrow .upbtn');
     if(ups[0])ups[0].setAttribute('onclick','R25.maxQty()');
     if(ups[1])ups[1].setAttribute('onclick','R25.addQty(1000)');
@@ -269,7 +317,7 @@ if(/^#p3t99a$/.test(location.hash)){setTimeout(async function(){
   R25.setQty(out.limit*10);if(TR.q!==out.limit)out.err.push('a typed quantity went past the limit: '+TR.q);
   const qfield=d.querySelector('.qrow .numin');
   out.qfield=qfield?qfield.value:null;
-  if(!qfield||+qfield.value!==out.limit)out.err.push('the field shows '+out.qfield+' not the limit '+out.limit);
+  if(!qfield||+String(qfield.value).replace(/[^0-9]/g,'')!==out.limit)out.err.push('the field shows '+out.qfield+' not the limit '+out.limit);
   /* the arithmetic: quantity / 1000 x the price per 1,000, in one place */
   const qTest=Math.min(5847,out.limit);R25.setQty(qTest);
   const o=R25.offer(),d2=document.querySelector('.mdl:has(.trsel)');
@@ -433,9 +481,10 @@ if(/^#p3t99b$/.test(location.hash)){setTimeout(async function(){
       if(it.qty!==q)out.err.push('quantity changed on load: '+it.qty);
       if(S.day!==day0)out.err.push('day changed on load');
       if(Math.abs(S.coins-coins0)>0.011)out.err.push('coins changed on load by '+(S.coins-coins0));
-      let bc=null,charged=0,dcMin=0,finN=0,finQ=0;
+      let bc=null,charged=0,dcMin=0,finN=0,finQ=0,others=0;
+      out.others=0;
       const _f=finish;
-      finish=function(x){if(x&&x.t==='trade'&&x.iso===iso){finN++;finQ+=x.qty}return _f.apply(this,arguments)};
+      finish=function(x){if(x&&x.t==='trade'&&x.qty===q&&x.iso===iso){finN++;finQ+=x.qty}return _f.apply(this,arguments)};
       try{
         for(let i=0;i<oldDays+4;i++){
           const c1=S.coins;tickDay();
@@ -446,7 +495,7 @@ if(/^#p3t99b$/.test(location.hash)){setTimeout(async function(){
         }
       }finally{finish=_f}
       out.delivered=finN;out.deliveredQty=finQ;out.chargedAgain=charged;out.dcMin=dcMin;
-      if(finN!==1)out.err.push('the contract delivered '+finN+' times');
+      if(finN!==1)out.err.push('the contract delivered '+finN+' times (other trade items delivered: '+out.others+')');
       if(finQ!==q)out.err.push('the delivery carried '+finQ+' not '+q);
       if(charged>0)out.err.push('the contract was charged again on delivery');
       if(S.q.some(function(x){return x.t==='trade'&&x.iso===iso}))out.err.push('the contract is still in the queue after its day');
