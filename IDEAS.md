@@ -96,3 +96,6 @@ Twelve world cards whose cause lives outside the player's country (a fair two co
 
 ## 15. Per-province construction (parked, not in MA 3)
 Divide the player's country into provinces (k-means of the country outline, 3 to 12 cells, Voronoi borders clipped to the outline), each with its own buildings, build queue, cost and output, and a province screen opened from the map. Plan: keep S.bcnt and the S.q build items as the national totals, tag each queued item with a province id, keep per-province counts in S.prov, and reconcile every tick so the sum always equals S.bcnt (old saves migrate by splitting the national queue and counts by province weight, nothing lost or duplicated). Cost: roughly one lane of work (geometry, map layer, province sheet, build picker, migration, gates). Parked because MA 3 has no provinces and the replica comes first. No code was written.
+
+## 16. "No deposit" tag on build cards (parked behind a flag, not in MA 3)
+The red "No deposit" tag and dimmed card for buildings whose resource the country lacks. MA 3 shows no deposit, down-payment or unlock text on any build card in the 25 reference shots. The code is intact: window.FLAGS98.depositTag (index.html, set true to bring it back). Cost to restore: one flag flip. The rule itself still applies: Build refuses and the toast names the missing deposit.

@@ -778,3 +778,4 @@ The gender defect was two handlers, not a sentence. pk75 registered its own open
 - The finish-date badge is one block under the card, in the same place on every tab (it was absolutely positioned and clipped on Industry).
 - Not changed, waiting for the owner's answer: the "No deposit" tag and the Industry header (production sum). Instantly stays priced in gold (earlier decision).
 - Gate #p3t98 queues one build per tab, then fails on any overlapping row, any card without its numbers, or any tab without a date under a queued card.
+- (pk88 follow-up) The "No deposit" tag is behind window.FLAGS98.depositTag, default off, code intact; the deposit rule and its toast are unchanged. The finish-date badge now sits inside its own card face under the cost chip, wraps to two lines on narrow cards, one badge per card (all orders of that type: "+N" is the total, the date is the soonest). Gate #p3t98 checks the badge is inside its card with no overflow.
