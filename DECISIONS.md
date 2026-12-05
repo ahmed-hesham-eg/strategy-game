@@ -447,3 +447,6 @@ No sprites, no label thinning (land textures are pk65 + this). Snow and rock com
 
 ## pk68 label-safe snow and thinner whiter borders
 Snow and rock are masked out inside a soft ellipse (150x58 map units, feathered) around the label spots of the countries whose label ground had brightened by more than 2.5 luma under the pk67 snow (Kyrgyzstan, Tajikistan, Bhutan, Siachen, Afghanistan, Switzerland, Italy, Liechtenstein, Slovenia, Colombia, Chile). Nothing else changes in the land bake; forest density is pk65. Borders: default stroke 1.0 -> .75 px and opacity .8 -> 1 (whiter, thinner); still drawn above the terrain. Risk was a white line vanishing on snow, so a faint grey gutter (22% darkening, 3 px wide, blurred) is baked under every border, only on bright snowy ground and never on sea.
+
+## pk69 (replaces pk68 snow ellipses; border work from pk68 kept as is)
+The 11 big snow-deleting ellipses are gone: the snow bake is pk67 again. The only label fix is a small soft dimming patch (radii 46x9 map units, feathered, 65% pull of the snow brightening back toward the pk65 ground, never below pk65) under the Kyrgyzstan label, the one label whose contrast fell. No other label gets a mask. Borders: 0.75 px, opacity 1, 22% baked grey gutter on bright ground, as in pk68.
