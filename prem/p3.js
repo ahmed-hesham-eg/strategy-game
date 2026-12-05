@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('p3.js@20261206080000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('p3.js@20261206083000');/*bld*/
 
 /* p3_10_core.js (builder 2, phase 3, ideas 21-32): shared helpers, state S.p3 and the "Grand strategy" hub (Menu > Grand strategy).
    Every phase-3 system registers a screen here with P3.reg(). All state lives in S.p3 so it is saved and loaded with the game. */
@@ -4141,7 +4141,7 @@ tickDay=function(){
   S.rcur=null;S.rcur2=null;let res,err;
   try{res=_t.apply(this,arguments)}catch(x){err=x}
   try{
-    if(!S.over&&MY){const R=rate42().r,extra=(S.bcnt&&S.bcnt.lab)?Math.min(.3,.03*S.bcnt.lab):0,p=par();
+    if(!S.over&&MY){const R=rate42().r,extra=0,p=par();
       BR.forEach(function(b){const n=p[b];if(!n)return;
         if(R>0){n.left-=R+extra}
         if(n.left<=0){delete p[b];finish(n)}else n.left=Math.round(n.left*1000)/1000});
