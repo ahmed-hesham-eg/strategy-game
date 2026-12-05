@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('battle73.js@20261206121000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('battle73.js@20261206130000');/*bld*/
 /* MA 3 parity: the BATTLE screen, the 2.5 seconds between an army arriving and the result.
    Lane ma3-battle, base a1b59e7 (the setup package head). Decision 79 in DECISIONS.md.
 
@@ -89,12 +89,11 @@ function play(n,done){
    try{if(ov)ov.remove()}catch(e){}
    try{document.body.classList.remove('b73dim')}catch(e){}
    try{document.getElementById('f2').innerHTML=''}catch(e){}
-   try{done()}catch(e){window.__b73dbg='done threw: '+e;console.log('battle73 done',e)}
+   try{done()}catch(e){console.log('battle73 done',e)}
   }
   /* the fill animates on the transition; a frame later so the browser sees the change */
   try{requestAnimationFrame(function(){if(bar)bar.style.width=(bar.getAttribute('data-p')||'50')+'%'})}catch(e){if(bar)bar.style.width=(bar.getAttribute('data-p')||'50')+'%'}
   window.__b73end=end;
-  window.__b73dbg='card up, f2='+(!!document.getElementById('f2'));
   tm=setTimeout(end,DUR);
   if(ov)ov.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();end()},true);
   if(ov)ov.addEventListener('touchstart',function(e){e.preventDefault();e.stopPropagation();end()},{passive:false,capture:true});
@@ -119,7 +118,12 @@ function hold(show){
  var n={iso:R.iso||'',att:Math.round(R.att||0),def:Math.round(R.def||0),lost:0,win:!!R.win};
  (R.mine||[]).forEach(function(x){var u=UNITS.filter(function(q){return q.id===x.id})[0];n.lost+=(x.lost||0)*((u&&u.pw)||0)});
  n.lost=Math.round(n.lost);
- try{play(n,function(){show()})}catch(e){console.log('battle73',e);return false}
+ /* capture the result object now. show() reads the S.res71 slot, so if anything empties or replaces the slot
+    while the card is up, the slot is put back to this object before show() runs and the handover cannot be
+    stranded. A falsy capture means build() never filled it: that is an engine bug, so it fails loudly. */
+ var cap=S.res71;
+ if(!cap){window.__b73bad='hold() ran with S.res71 empty: build() did not fill it';console.log('battle73: '+window.__b73bad);return false}
+ try{play(n,function(){if(S.res71!==cap){window.__b73restored=(window.__b73restored||0)+1;S.res71=cap}show()})}catch(e){console.log('battle73',e);return false}
  return true;
 }
 window.BAT73={play:play,nums:nums,hold:hold,shouldPlay:shouldPlay,card:cardHTML,DUR:DUR,end:function(){try{if(window.__b73end)window.__b73end()}catch(e){}}};
@@ -200,10 +204,10 @@ function battle73Gate(){
        if(out.cardLost!==out.resLost)out.err.push('the battle printed '+out.cardLost+' lost and the result screen adds up to '+out.resLost);
        /* 2. an untapped run hands over inside the duration plus a margin */
        once(SEND,function(){
-        var t0=Date.now();out.autoSeen=!!document.getElementById('b73');
+        var t0=Date.now();out.autoSeen=!!document.getElementById('b73');if(window.__b73bad)out.err.push(window.__b73bad);
         (function wait(){
-         if(document.getElementById('r71')){out.autoMs=Date.now()-t0;out.autoOk=out.autoMs<=BAT73.DUR+1500;if(!out.autoOk)out.err.push('the battle screen took '+out.autoMs+'ms to hand over');return checkReduce()}
-         if(Date.now()-t0>BAT73.DUR+6000){out.autoTrace={card:!!document.getElementById('b73'),r71:!!document.getElementById('r71'),end:typeof window.__b73end,dbg:String(window.__b73dbg||''),res:S.res71?1:0};out.err.push('the battle screen never handed over (card at start: '+out.autoSeen+')');return checkReduce()}
+         if(document.getElementById('r71')){out.autoMs=Date.now()-t0;out.autoOk=out.autoMs<=BAT73.DUR+1500;if(!out.autoOk)out.err.push('the battle screen took '+out.autoMs+'ms to hand over');return chain()}
+         if(Date.now()-t0>BAT73.DUR+6000){out.autoTrace={card:!!document.getElementById('b73'),r71:!!document.getElementById('r71'),res:S.res71?1:0};out.err.push('the battle screen never handed over (card at start: '+out.autoSeen+')');return chain()}
          setTimeout(wait,100)})()
        })
       }catch(e){out.err.push('threw: '+e)}
@@ -212,6 +216,31 @@ function battle73Gate(){
    }catch(e){out.err.push('threw: '+e)}
   },300);
  });
+
+ /* 2b. the normal case: a battle starts while the previous result screen is still open, nothing resets
+    between them and nobody taps. Two in a row must both hand over. */
+ function chain(){
+  out.chain=[];var k=0;
+  function fire(){
+   try{
+    if(!document.getElementById('r71')){out.err.push('chain: no result screen open to start from');return checkReduce()}
+    S.cbok47=1;S.hoff=1;S.speed=0;S.coins=1e12;['oil','iron','food'].forEach(function(r){S.res[r]=1e12});UNITS.forEach(function(u){S.units[u.id]=u.start});AT.iso='VEN';AT.u=SEND;atGo();
+    var it=S.q.filter(function(x){return x.t==='attack'})[0];
+    if(!it){out.err.push('chain: no attack queued, dialog '+!!document.querySelector('.dlg,#l4mom')+', toast '+((document.getElementById('toast')||{}).textContent||''));return checkReduce()}
+    S.q=S.q.filter(function(x){return x!==it});it.left=0;
+    var mom=document.getElementById('l4mom');if(mom){mom.click();mom.remove()}
+    resolveAttack(it);
+    var t0=Date.now();
+    (function wait(){
+     var r=document.getElementById('r71'),c=document.getElementById('b73');
+     if(r&&!c&&Date.now()-t0>400){out.chain.push(Date.now()-t0);k++;return k<2?setTimeout(fire,300):done()}
+     if(Date.now()-t0>BAT73.DUR+6000){out.err.push('chain: battle '+(k+1)+' never handed over (card '+!!c+', result '+!!r+')');return done()}
+     setTimeout(wait,100)})()
+   }catch(e){out.err.push('chain threw: '+e);checkReduce()}
+  }
+  function done(){out.restored=window.__b73restored||0;checkReduce()}
+  fire();
+ }
 
  /* 3. reduced motion: no card at all */
  function checkReduce(){

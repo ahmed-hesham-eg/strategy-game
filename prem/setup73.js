@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('setup73.js@20261206121000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('setup73.js@20261206130000');/*bld*/
 /* MA 3 parity: the ATTACK SETUP screen, reshaped to Ahmed's own recording (catalogue
    MA3_AHMED_RECORDING_ATTACK_01, frames a_071 and a_075). Decision 78 in DECISIONS.md.
    SEEN in the footage and built to it: the two-sided header with both flags and names, a comparison bar
@@ -31,6 +31,7 @@ try{var st=document.createElement('style');st.id='s73css';st.textContent=[
  'html body .atk div.urow{height:68px!important;min-height:68px!important}',
  '@media (max-width:480px){html body .atk div.urow{padding-left:2px;padding-right:2px}html body .atk div.urow .upbtn{width:26px;min-width:26px}}',
  '@media (max-width:500px){html body .atk div.urow .upbtn{width:26px;min-width:26px}}',
+ '@media (max-height:520px){html body .atk div.urow .upbtn{min-height:0!important;height:36px!important;max-height:100%!important;align-self:center}}',
  '@media (max-height:520px){html body .atk div.urow{height:50px!important;min-height:50px!important;flex:none;grid-template-rows:1fr}html body .atk .urow input[type=range]{display:none}html body .atk .ucols{overflow-y:auto}}'
 ].join('');document.head.appendChild(st)}catch(e){}
 var RA0=window.renderAttack;
@@ -248,7 +249,7 @@ if(/^#p3t73a$/.test(location.hash)){setTimeout(function(){
   var spill=[];
   [].forEach.call(document.querySelectorAll('.atk .urow'),function(r){var rr=r.getBoundingClientRect();
    [].forEach.call(r.children,function(c){var x=c.getBoundingClientRect();
-    if(x.width&&(x.right>rr.right+1||x.bottom>rr.bottom+1||x.left<rr.left-1))spill.push((c.className||c.tagName)+':'+Math.round(x.right-rr.right)+'/'+Math.round(x.bottom-rr.bottom))})});
+    if(x.width&&(x.right>rr.right+1||x.bottom>rr.bottom+1||x.top<rr.top-1||x.left<rr.left-1))spill.push((c.className||c.tagName)+':'+Math.round(x.right-rr.right)+'/'+Math.round(x.bottom-rr.bottom)+'/top'+Math.round(rr.top-x.top))})});
   out.spill=spill.slice(0,3);if(spill.length)out.err.push('a row spills its own box: '+spill.slice(0,3).join(','));
   out.rowH=Math.round(document.querySelector('.atk .urow').getBoundingClientRect().height);
   var ob=document.querySelector('.atk .odds');
