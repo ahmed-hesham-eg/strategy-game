@@ -61,8 +61,8 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
 }catch(e){}})();
 
 /* fix6b: short labels for the ribbon buttons (shown on narrow screens by CSS, always kept as data) */
-(function(){try{var L=['Leader','Treasury','Govt','Build','Army','World'];
-  function lab(){document.querySelectorAll('#nav .rb22').forEach(function(e,i){if(L[i]&&e.dataset.l60!==(window.T60?T60(L[i]):L[i])){e.dataset.l60=window.T60?T60(L[i]):L[i];e.title=e.dataset.l60}})}
+(function(){try{var LBY={'openQuests()':'Leader and missions','openNation()':'Leader and politics','openGov()':'Government','openBuild()':'Construction','openArmy()':'Military','openEmbassy()':'Diplomacy','openResearch()':'Research'};
+  function lab(){document.querySelectorAll('#nav .rb22').forEach(function(e){var k=(e.getAttribute('onclick')||'').trim();var L=LBY[k];if(!L)return;if(e.dataset.l60!==(window.T60?T60(L):L)){e.dataset.l60=window.T60?T60(L):L;e.title=e.dataset.l60}})}
   new MutationObserver(lab).observe(document.getElementById('nav')||document.body,{childList:true,subtree:true});lab();
   /* fix51: language can change (or the flow can set it) without touching #nav, so also re-check on html/body attribute changes, clicks, and a slow timer */
   try{new MutationObserver(lab).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir','class']})}catch(e){}
@@ -253,7 +253,6 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
 /* fix28: hide the ticker while a dialog is open, and give Treasury a coin icon */
 (function(){try{
  setInterval(function(){var open=!!document.querySelector('#f2 .dlg,#fl .dlg,#f1 .dlg');document.body.classList.toggle('dlgopen28',open)},300);
- setInterval(function(){var bs=document.querySelectorAll('#nav .rb22');if(bs.length<2)return;var b=bs[1];if(b.dataset.coin28)return;b.dataset.coin28=1;var sv=b.querySelector('svg');var ico=null;try{ico=(typeof ICONS!=='undefined'&&ICONS.coin)||null}catch(e){}if(sv&&ico)sv.innerHTML=ico;b.title='Treasury';b.setAttribute('aria-label','Treasury')},500);
 }catch(e){}})();
 /* fix31: a mouse/pen drag that starts on a button still scrolls the panel (the click is dropped only if the pointer really moved) */
 (function(){try{var g=null,swallow=0;

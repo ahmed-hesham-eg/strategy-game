@@ -6326,6 +6326,44 @@ const _ag=atGo;atGo=function(){const iso=AT&&AT.iso;const r=_ag.apply(this,argum
  const _au2=atUpd;atUpd=function(){const r=_au2.apply(this,arguments);try{const go=$('#atgo'),sub=go&&go.querySelector('.sub');if(go&&sub&&AT&&AT.iso){const off=go.style.opacity==='0.5'||go.style.opacity==='.5';const t=go.title||'';if(off&&/^Short of/.test(t))sub.innerHTML=t.replace('Short of ','Need ');else if(off)sub.innerHTML='Pick units';else sub.innerHTML=ic('clock',14)+atkDays(AT.iso)+' d.';go.style.filter=off?'grayscale(.6)':'none'}}catch(e){}return r};
  const A=ACTS.find(a=>a.k==='aid');if(A&&!A._f50){A._f50=1;const e0=A.eff;A.eff=function(c){const b=S.coins;const r=e0.apply(this,arguments);try{const g=Math.round(S.coins-b);if(g>0)inbox10({cat:'diplomacy',title:'Aid received from '+c.name,from:'Foreign office',iso:c.iso,body:'<p class="pt" style="font-size:12px">'+c.name+' sent you '+fmt(g)+' coins. Relations with them fell a little.</p>'})}catch(x){}return r}}
 }catch(e){window.ERRAID50=''+e}})();
+/* pk78 self test: the player's real start path, then every nav button's title must match the action it carries, each wears its own icon, and each visible one is really on screen (sampled twice, so a later repaint cannot slip past) */
+if(location.hash==='#nav78')setTimeout(function(){
+ const LBY={'openQuests()':'Leader and missions','openNation()':'Leader and politics','openGov()':'Government','openBuild()':'Construction','openArmy()':'Military','openEmbassy()':'Diplomacy','openResearch()':'Research'};
+ const errs=[];
+ function sample(tag){try{
+  const bs=[].slice.call(document.querySelectorAll('#nav .rb22'));
+  if(bs.length!==6)errs.push(tag+': the nav has '+bs.length+' buttons');
+  const seen={},icons={};
+  bs.forEach(function(b,i){const k=(b.getAttribute('onclick')||'').trim();const want=LBY[k];
+   if(!want){errs.push(tag+': button '+i+' carries an unknown action '+k);return}
+   if(b.title!==want)errs.push(tag+': button '+i+' ('+k+') is titled "'+b.title+'" not "'+want+'"');
+   if(seen[want])errs.push(tag+': two nav buttons are titled '+want);seen[want]=1;
+   const sv=b.querySelector('svg');const g=sv?sv.innerHTML.trim():'';
+   if(!g)errs.push(tag+': button '+i+' has no icon');
+   if(icons[g]!==undefined)errs.push(tag+': buttons '+i+' and '+icons[g]+' share one icon');
+   icons[g]=i;
+   try{if(typeof ICONS!=='undefined'&&ICONS.coin&&g===String(ICONS.coin).trim())errs.push(tag+': button '+i+' wears the coin icon')}catch(e){}
+   if(k==='openArmy()')return;
+   const q=b.getBoundingClientRect();
+   if(!q.width||!q.height){errs.push(tag+': button '+i+' ('+k+') is not on screen');return}
+   const hit=document.elementFromPoint(q.left+q.width/2,q.top+q.height/2);
+   if(!hit||!(hit===b||b.contains(hit)))errs.push(tag+': button '+i+' ('+k+') is covered by '+(hit?hit.tagName+'.'+(hit.className||''):'nothing'));
+  });
+  if(!seen['Research'])errs.push(tag+': no nav button is titled Research');
+  const sd=document.getElementById('start');
+  if(sd&&getComputedStyle(sd).display!=='none')errs.push(tag+': the start screen is still covering the nav');
+ }catch(e){errs.push(tag+': '+String(e&&e.message))}}
+ try{document.getElementById('stbtn').click()}catch(e){errs.push('the start button threw '+String(e&&e.message))}
+ setTimeout(function(){
+  try{const nm=document.getElementById('nm');if(nm)nm.value='Gate';
+   const ng=document.getElementById('nmgo');if(ng)ng.click();else errs.push('no Continue button in the name step');
+   P3.testGame('EGY');try{closeModal()}catch(e){};S.hoff=1;S.speed=0;if(typeof setNav==='function')setNav(null);
+   try{P3TUT.never()}catch(e){};try{closeModal()}catch(e){}
+  }catch(e){errs.push('boot: '+String(e&&e.message))}
+  setTimeout(function(){sample('right after the game starts');setTimeout(function(){sample('after 1.6s of play');console.log('NAV78 '+JSON.stringify({err:errs}))},1600)},1400);
+ },350);
+},1200);
+
 /* pk77 self test: whole speech row is the hit target, first tap on New Game lands, fullscreen asks once on the map */
 if(location.hash==='#speech77')setTimeout(function(){const out={err:[]};try{
  const de=document.documentElement;let fsN=0;const rq0=de.requestFullscreen;de.requestFullscreen=function(){fsN++;return Promise.reject(new Error('no'))};
@@ -6482,7 +6520,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261205082317';
+window.BUILD50='20261205083400';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
