@@ -40,6 +40,17 @@ XB = r"""
 })()
 """
 
+# visible overlay layers still on the page: a scrim that outlives its dialog
+OV = r"""
+(function(){
+ function vis(e){var q=e.getBoundingClientRect();if(q.width<4||q.height<4)return false;var c=getComputedStyle(e);
+  return c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>0.02}
+ var o=[].slice.call(document.querySelectorAll('.ov')).filter(vis);
+ return o.length?o.length+' overlay layer(s) '+JSON.stringify(o.map(function(e){var q=e.getBoundingClientRect();
+  return [String(e.className),Math.round(q.left),Math.round(q.top),Math.round(q.width),Math.round(q.height)]})):'';
+})()
+"""
+
 def serve(root, port):
     class H(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a): pass
@@ -98,23 +109,31 @@ def main():
             time.sleep(0.6)
             if b.ev("!!document.querySelector('.dlg')"):
                 errs.append('one click on the newspaper Close did not close it')
+            left = b.ev(OV)
+            if left:
+                errs.append('the newspaper closed but left %s behind, a scrim outliving its dialog' % left)
         b.ev("try{closeModal()}catch(e){}")
 
-        # every panel's X: topmost at its own centre, and one press closes the panel
-        for label, opener in PANELS:
+        # every panel's X, at both viewports: topmost at its own centre, and one press closes the panel
+        for (vw, vh) in ((1280, 576), (390, 844)):
+         b.view(vw, vh); time.sleep(0.5)
+         for label, opener in PANELS:
             b.ev("try{closeModal()}catch(e){}"); time.sleep(0.35)
             b.ev("try{%s}catch(e){}" % opener); time.sleep(1.1)
             r = b.ev(XB)
             if not isinstance(r, dict) or r.get('err'):
-                errs.append('%s: %s' % (label, (r or {}).get('err', 'could not read the dialog')))
+                errs.append('%dx%d %s: %s' % (vw, vh, label, (r or {}).get('err', 'could not read the dialog')))
                 continue
             if not r.get('ok'):
-                errs.append('%s: the X at %s is under %s, so pressing it presses that instead' % (label, r['rect'], r['top']))
+                errs.append('%dx%d %s: the X at %s is under %s, so pressing it presses that instead' % (vw, vh, label, r['rect'], r['top']))
                 continue
             press(b, r['x'], r['y'])
             time.sleep(0.6)
             if b.ev("!!document.querySelector('.dlg')"):
-                errs.append('%s: one press on the X did not close the panel' % label)
+                errs.append('%dx%d %s: one press on the X did not close the panel' % (vw, vh, label))
+            left = b.ev(OV)
+            if left:
+                errs.append('%dx%d %s: the panel closed but left %s behind, a scrim outliving its dialog' % (vw, vh, label, left))
     finally:
         try: b.close()
         except Exception: pass
@@ -122,7 +141,7 @@ def main():
     if errs:
         print('click_gate: FAIL ' + json.dumps(errs))
         return 1
-    print('click_gate: PASS one press lands on New Game, on a dialog Close, and on the X of all %d panels' % len(PANELS))
+    print('click_gate: PASS one press lands on New Game, on a dialog Close, and on the X of all %d panels at 1280x576 and 390x844' % len(PANELS))
     return 0
 
 if __name__ == '__main__':
