@@ -2728,9 +2728,9 @@ function openTalk(k){
  P3.card(f.n+' - '+r.t,h);
 }
 function openPeople(){
- const list=all();
- let h='<div style="font-size:10.5px;opacity:.85;margin-bottom:4px">Six people run what you decide. Each one remembers your choices by name, and each one can stop working for you.</div>';
  const nar=(window.innerWidth||900)<520;
+ const list=all();
+ let h=nar?'':'<div style="font-size:10.5px;opacity:.85;margin-bottom:4px">Six people run what you decide. Each one remembers your choices by name, and each one can stop working for you.</div>';
  list.forEach(function(f){
   const r=ROLE[f.k],last=f.mem[0];
   const col=f.loy<TURN?'#b3261e':f.loy>=70?'#2a8a3a':'#b8912f';
@@ -2752,7 +2752,7 @@ function openPeople(){
    +'<div style="flex:none;cursor:pointer;font-size:10px;font-weight:700;color:#3a2a10;padding:3px 9px;border-radius:5px;border:1px solid #8a6b22;background:linear-gradient(#f6e4ac,#cfa74f 55%,#a5822f);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 1px rgba(0,0,0,.22);text-shadow:0 1px 0 rgba(255,255,255,.3)" onclick="closeModal();P3CH.talk(\''+f.k+'\')">Talk</div>'
    +'</div>';
  });
- h+='<div style="font-size:10px;opacity:.78;margin-top:3px'+(nar?'':';white-space:nowrap;overflow:hidden;text-overflow:ellipsis')+'">Above 70 they earn the bonus. Below 35 they turn.</div>';
+ h+='<div style="font-size:10px;line-height:12px;opacity:.78;margin-top:3px">Above 70 they earn the bonus. Below 35 they turn: a resignation, a leak, a defection, or worse if it is the general.</div>';
  P3.card('Your people',h);
 }
 window.P3CH={open:openPeople,talk:openTalk,all:all,fig:fig,resolve:resolve,fire:fire,apply:apply,tick:tick,target:target,replace:replace};
