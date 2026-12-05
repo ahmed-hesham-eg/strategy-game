@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('end60.js@20261205224500');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('end60.js@20261205231500');/*bld*/
 /* end60.js: lane 2 item 8. Victory / defeat screen with art, key-moment timeline and score. */
 (function(){
 'use strict';
