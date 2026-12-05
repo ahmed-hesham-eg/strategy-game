@@ -53,7 +53,7 @@ const _rbm13=renderBM;renderBM=function(){_rbm13();try{const m=document.querySel
  const id=BM&&BM.id;if(id&&!hasDep12(id)){const dep=RNAME[BDEP10[id]]||BDEP10[id];
   const rows=wrap.querySelectorAll('.mrows .row');if(rows[0])rows[0].remove();
   wrap.insertAdjacentHTML('afterbegin','<div class="nodep13">Cannot build: your country has no '+dep+' deposit. Buy '+dep.toLowerCase()+' from other countries instead.</div>');
-  ft.querySelectorAll('.btn').forEach(b=>{b.classList.add('dis');b.style.pointerEvents='auto';b.setAttribute('onclick',"toast('Cannot build: your country has no "+dep+" deposit')")})}
+  ft.querySelectorAll('.btn').forEach(b=>{b.classList.add('dis');b.removeAttribute('onclick')})}
  }catch(e){}};
 function shint13(){const w=document.querySelector('.bwrap');if(!w)return;const sb=w.querySelector('.sbody');if(!sb)return;let h=w.querySelector('.shint');
  if(!h){h=document.createElement('div');h.className='shint';h.innerHTML='<svg viewBox="0 0 22 14"><path d="M2 2l9 9 9-9" fill="none" stroke="#7a5a10" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';w.appendChild(h);sb.addEventListener('scroll',shint13)}

@@ -32,19 +32,20 @@ tickDay=function(){
   return r};
 function popRules(){
   try{
-    const m=mult(),d=S.popDelta||0;
-    const picon='<svg class="m3person" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10.5" r="6" fill="#2f5d55"/><path d="M4 30c1.4-8 6.4-11.5 12-11.5S26.6 22 28 30z" fill="#2f5d55"/></svg>';
-    const pill='<div class="m3pill">'+picon
-     +'<b style="font:700 24px/1 Roboto,Arial,system-ui,sans-serif">'+Math.round(S.pop).toLocaleString('en-US')+'</b>'
-     +'<b style="font:700 15px/1 Roboto,Arial,system-ui,sans-serif;color:'+(d>=0?'#2e7d32':'#b3261e')+'">'+(d>=0?'+':'-')+Math.abs(Math.round(d)).toLocaleString('en-US')+'</b></div>';
-    const P='font-family:Roboto,Arial,system-ui,sans-serif;font-size:14px;line-height:1.55;margin:0 0 14px';
-    let b='<div class="mpad m3pad" style="padding:2px 24px 28px;min-height:0">'
-     +'<div class="m3p">Loss: if mood stays under 10% for 30 days in a row, or the population keeps falling for 90 days while under half of its starting size, a revolt will occur and the game will end. A population under a tenth of its starting size ends the game at once.</div>'
-     +'<div class="m3p">How to increase birth rate:<br>1. Implement low taxes.<br>2. Ensure a food surplus (production must exceed consumption).<br>3. Support higher funding for these ministries: healthcare, law enforcement, and environmental safety.</div>'
-     +'<div class="m3p">Note: Annexing other territories is the fastest way to significantly increase population.</div>'
-     
-     +'</div>';
-    fmodal(mdl(pill+b,'min(700px,calc(100% - 14px))'));const _d=document.querySelector('#f2 .dlg');if(_d)_d.classList.add('m3info','m3pop')}catch(e){console.log('popRules32',e)}}
+    const m=mult(),d=S.popDelta||0,F=factors();
+    let h='<div class="bn"><span>Population</span></div><div class="mpad" style="padding:6px 12px;max-height:262px;overflow:auto">'
+     +'<div style="display:flex;gap:8px"><div style="flex:1;background:rgba(255,255,255,.55);border:1px solid #b8912f;border-radius:8px;padding:4px 8px"><div style="font-size:11px">People now</div><div style="font-size:17px;font-weight:800">'+Math.round(S.pop).toLocaleString('en-US')+'</div></div>'
+     +'<div style="flex:1;background:rgba(255,255,255,.55);border:1px solid #b8912f;border-radius:8px;padding:4px 8px"><div style="font-size:11px">Change per day</div><div style="font-size:17px;font-weight:800;color:'+(d>=0?'#2e7d32':'#b3261e')+'">'+(d>=0?'+':'-')+Math.abs(Math.round(d)).toLocaleString('en-US')+'</div></div>'
+     +'<div style="flex:1;background:rgba(255,255,255,.55);border:1px solid #b8912f;border-radius:8px;padding:4px 8px"><div style="font-size:11px">Birth rate</div><div style="font-size:17px;font-weight:800">'+Math.round(m*100)+'%</div></div></div>'
+     +'<div style="font-size:12px;font-weight:700;margin:6px 0 2px">What moves the birth rate (live)</div>';
+    F.forEach(function(f){h+='<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;margin:2px 0"><span><b style="color:'+(f.good?'#2e7d32':'#b3261e')+'">'+(f.good?'&#10003;':'&#33;')+'</b> '+f.t+' <span style="opacity:.75">&middot; '+f.tip+'</span></span><b style="flex:none;color:'+(f.v>=0?'#2e7d32':'#b3261e')+'">'+(f.v>=0?'+':'')+Math.round(f.v*100)+'%</b></div>'});
+    h+='<div style="font-size:12px;font-weight:700;margin:7px 0 2px;color:#8a1a1a">How you lose (the game ends in a revolt)</div>'
+     +'<div class="pt" style="font-size:12px">1. Mood under 10% for 30 days in a row. Now: '+(S.un32||0)+' of 30 days.</div>'
+     +'<div class="pt" style="font-size:12px">2. Population falling for 90 days in a row while under half of the start ('+Math.round((S.pop0||S.pop)/2).toLocaleString('en-US')+'). Now: '+(S.dc32||0)+' of 90 days.</div>'
+     +'<div class="pt" style="font-size:12px">3. Population under a tenth of the start ('+Math.round((S.pop0||S.pop)/10).toLocaleString('en-US')+').</div>'
+     +'<div class="pt" style="font-size:12px;opacity:.8">You get warnings in the inbox before any revolt.</div></div>'
+     +'<div class="mfoot"><div class="btn gold" onclick="closeModal();openNation()">Taxes and funding</div><div class="btn gold" onclick="closeModal();openRes(0)">Food and resources</div><div class="btn green" onclick="closeModal()">Close</div></div>';
+    fmodal(mdl(h,'min(560px,calc(100% - 16px))'))}catch(e){console.log('popRules32',e)}}
 window.popRules=popRules;
 window.POP32={mult:mult,factors:factors};
 if(location.hash==='#pop32'){setTimeout(function(){
@@ -52,7 +53,7 @@ if(location.hash==='#pop32'){setTimeout(function(){
  window.addEventListener('error',function(e){out.err.push(String(e.message))});
  try{
   S.name='T';S.pick=false;beginGame('EGY');closeModal();S.hoff=1;S.coins=5e6;
-  popRules();out.screen=(document.body.innerText.indexOf('How to increase birth rate')>=0&&document.body.innerText.indexOf('Annexing other territories')>=0)?1:0;out.rows=POP32.factors().length;closeModal();
+  popRules();out.screen=(document.body.innerText.indexOf('How you lose')>=0&&document.body.innerText.indexOf('People now')>=0)?1:0;out.rows=POP32.factors().length;closeModal();
   S.taxr=8;var a=POP32.mult();S.taxr=45;var b=POP32.mult();S.taxr=20;out.taxEffect=a>b?1:0;
   var s0=S.pop;S.appr=5;for(var i=0;i<29;i++){S.appr=5;tickDay()}out.safe=S.over?0:1;out.warn=(S.inbox10||[]).some(function(m){return/furious/.test(m.title)})?1:0;
   S.appr=5;tickDay();S.appr=5;tickDay();out.loseUnrest=S.over==='revolt'?1:0;

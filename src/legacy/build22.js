@@ -1,4 +1,3 @@
-Object.keys(CD).forEach(iso=>{CD[iso].dep=depCalc22(iso)});CD.EGY.dep=['concrete','gold','oil','iron','rubber'];
 /* build22.js: more buildings (Port, Bakery, Bank and others that already had art), trade needs a port or a land border */
 (function(){
  const N=[

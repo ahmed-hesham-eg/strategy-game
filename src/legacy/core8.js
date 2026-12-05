@@ -29,12 +29,10 @@ function svContinue(){const d=SV.pending;if(!d)return;
   try{svRestore(d)}catch(e){SV.err='restore: '+e.message;toast('The saved game could not be opened. Starting fresh.');return startGame()}
   const s=$('#start');s.classList.add('gone');setTimeout(()=>{s.style.display='none'},400);toast('Game loaded. Press play to continue.')}
 async function svInit(){if(ISTEST&&!/svt/.test(location.hash))return;
-  try{pruneAutos50()}catch(e){}
   const d=await svLoad();if(!d)return;SV.pending=d;const s=$('#start');if(!s)return;
   const stc=s.querySelector('.stc'),go=$('#stbtn');if(!stc||!go||$('#stcont'))return;
   const b=document.createElement('div');b.className='btn green stgo';b.id='stcont';
-  let cdt='';try{cdt=dd10(d.S.day)}catch(e){}
-  b.innerHTML='Continue<br><span style="font-size:12px;font-weight:600">'+CD[d.my].name+(cdt?', '+cdt:'')+' (day '+d.S.day+')'+(d.__slot50?' - '+d.__slot50:'')+'</span>';b.addEventListener('click',svContinue);
+  b.innerHTML='Continue<br><span style="font-size:12px;font-weight:600">'+CD[d.my].name+', day '+d.S.day+(d.__slot50?' ('+d.__slot50+')':'')+'</span>';b.addEventListener('click',svContinue);
   go.parentNode.insertBefore(b,go);go.textContent='New Game'}
 const _ng8=newGame;newGame=function(){if(S&&!S.pick&&S.missions&&S.day>0){infoModal('Start a new game?','<p class="pt">Your saved game stays until the new game starts. Then it is replaced. Start over?</p>','man',['Yes, new game','enterPick()'])}else _ng8()};
 if(!ISTEST||/svt/.test(location.hash)){setInterval(()=>{},15000);

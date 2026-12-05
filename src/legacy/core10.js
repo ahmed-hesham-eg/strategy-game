@@ -1,4 +1,4 @@
-function dd10(d){const x=new Date(Date.UTC(2025,10,24+(d||0)));function z(n){return(n<10?'0':'')+n}return z(x.getUTCMonth()+1)+'-'+z(x.getUTCDate())+'-'+x.getUTCFullYear()}
+function dd10(d){const x=new Date(Date.UTC(2025,10,24+(d||0)));const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return x.getUTCDate()+' '+M[x.getUTCMonth()]+' '+x.getUTCFullYear()}
 /* systems/events.js : data-driven event director, inbox, news feed, tooltips, change arrows. */
 /* ---- category icons (symbolic, no people) ---- */
 (function(){const D='#2a2a30',s=c=>'fill="'+c+'" stroke="'+D+'" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"',n='fill="none" stroke="'+D+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"';
@@ -9,7 +9,6 @@ function dd10(d){const x=new Date(Date.UTC(2025,10,24+(d||0)));function z(n){ret
  book:'<path d="M10 20c14-6 28-6 40 4 12-10 26-10 40-4v62c-14-6-28-6-40 4-12-10-26-10-40-4z" '+s('#f6efd8')+'/><path d="M50 24v62" '+n+'/><path d="M20 38h22M20 50h22M58 38h22M58 50h22" '+n+'/>',
  scale:'<path d="M50 12v66M22 82h56M18 30h64" '+n+'/><path d="M10 54l12-24 12 24a12 8 0 0 1-24 0zM66 54l12-24 12 24a12 8 0 0 1-24 0z" '+s('#d8b880')+'/>',
  wheat:'<path d="M50 90V30" '+n+'/><g '+s('#e8c860')+'><ellipse cx="38" cy="34" rx="7" ry="13" transform="rotate(-25 38 34)"/><ellipse cx="62" cy="34" rx="7" ry="13" transform="rotate(25 62 34)"/><ellipse cx="36" cy="54" rx="7" ry="13" transform="rotate(-25 36 54)"/><ellipse cx="64" cy="54" rx="7" ry="13" transform="rotate(25 64 54)"/><ellipse cx="50" cy="16" rx="7" ry="13"/></g>',
- flood:'<path d="M8 36q15-16 30 0t30 0t24 0M8 58q15-16 30 0t30 0t24 0M8 80q15-16 30 0t30 0t24 0" '+n+'/>',
  news:'<rect x="12" y="16" width="76" height="68" rx="4" '+s('#f6efd8')+'/><path d="M22 30h56M22 44h26M22 56h26M22 68h56M56 44h22v18H56z" '+n+'/>',
  gears:'<circle cx="50" cy="50" r="24" '+s('#9aa4ac')+'/><circle cx="50" cy="50" r="9" fill="#2a2a30"/><path d="M50 12v14M50 74v14M12 50h14M74 50h14M23 23l10 10M67 67l10 10M77 23L67 33M33 67L23 77" '+n+'/>'};
  const CATG={economy:'trade',military:'war',politics:'sov',energy:'bolt',disaster:'flame',health:'cross',diplomacy:'dip',media:'news',crisis:'attack'};
@@ -18,7 +17,6 @@ function dd10(d){const x=new Date(Date.UTC(2025,10,24+(d||0)));function z(n){ret
  Object.keys(CATBG).forEach(c=>{const k='cat_'+c;window.GLY[k]=window.GLY[CATG[c]];window.SYMBGC[k]=CATBG[c];ACT_ART[k]=g=>window.SYMBG(k,g,184,92)+'<g transform="translate(46 4) scale(.84)">'+window.GLY[k]+'</g>'});
  ['bolt','cross','flame','book','scale','wheat','news','gears'].forEach(k=>{ICONS['x_'+k]='<g transform="scale(.32)">'+X[k]+'</g>'});
  Object.keys(CATG).forEach(c=>{ICONS['c_'+c]='<g transform="scale(.32)">'+window.GLY[CATG[c]]+'</g>'});
- ['e2_flood','e2_dam_crack'].forEach(id=>{window.GLY['cat_'+id]=X.flood;window.SYMBGC['cat_'+id]=CATBG.disaster;ACT_ART['cat_'+id]=g=>window.SYMBG('cat_'+id,g,184,92)+'<g transform="translate(46 4) scale(.84)">'+window.GLY['cat_'+id]+'</g>';ICONS['c_'+id]='<g transform="scale(.32)">'+X.flood+'</g>'});
 })();
 const CATNAME10={economy:'Economy',military:'Military',politics:'Politics',energy:'Energy',disaster:'Disaster',health:'Health and education',diplomacy:'Diplomacy',media:'Media',crisis:'International crisis'};
 /* ---- world-state readings ---- */
@@ -45,12 +43,12 @@ const COND10={
  custom:(v,c)=>!!v(c)};
 function rng10(x,v){return (v.lt===undefined||x<v.lt)&&(v.gt===undefined||x>v.gt)}
 function ok10(ev,c){if(!ev.when)return true;for(const k in ev.when){const f=COND10[k];if(!f)continue;let r=false;try{r=f(ev.when[k],c)}catch(e){r=false}if(!r)return false}return true}
-function tok10(t,tk){return String(t||'').replace(/\{(\w+)\}/g,(m,k)=>{if(k==='res')return RESN9[tk.res]||tk.res||'supplies';if(k==='give')return RESN9[tk.give]||'goods';const v=tk[k];if(!v&&/^(rival|patron|nb|nb2)$/.test(k))return'a neighbour';return CD[v]?CD[v].name:(v||k)})}
+function tok10(t,tk){return String(t||'').replace(/\{(\w+)\}/g,(m,k)=>{if(k==='res')return RESN9[tk.res]||tk.res||'supplies';if(k==='give')return RESN9[tk.give]||'goods';const v=tk[k];return CD[v]?CD[v].name:(v||k)})}
 /* ---- pick one event from the real state ---- */
 function pickEvent10(){const c=ctx10();if(!c)return null;const last=S.last10||(S.last10={}),q=S.chain10||(S.chain10=[]);
  let due=q.findIndex(x=>x.due<=S.day);let ev=null,tk=null;
  if(due>=0){const x=q.splice(due,1)[0];ev=EVENTS.find(e=>e.id===x.id);tk=x.tok}
- if(!ev){const L=EVENTS.filter(e=>!e.chainOnly&&last[e.id]===undefined&&ok10(e,c));if(!L.length)return null;
+ if(!ev){const L=EVENTS.filter(e=>!e.chainOnly&&S.day-(last[e.id]===undefined?-999:last[e.id])>=(e.cooldown||CFG10.repeatGap)&&ok10(e,c));if(!L.length)return null;
   let tot=0;L.forEach(e=>tot+=e.weight||1);let r=Math.random()*tot;for(const e of L){r-=e.weight||1;if(r<=0){ev=e;break}}ev=ev||L[0];
   tk={me:MY,rival:c.tok.rival,patron:c.tok.patron,nb:c.tok.nb,nb2:c.tok.nb2,res:c.needRes,give:c.I.give}}
  if(!ev)return null;last[ev.id]=S.day;return{id:ev.id,tk,d0:S.day}}
@@ -61,7 +59,7 @@ function amt10(f){return Math.max(CFG10.minCost,Math.round(Math.abs(f)*S.coins/1
 function pv10(o,tk){const P=[],g=(t,c)=>P.push('<span style="color:'+c+';display:inline-block;unicode-bidi:isolate">'+(/^[+-][0-9]/.test(t)?'<bdi dir="ltr">'+t+'</bdi>':t)+'</span>'),G='#17701f',R='#a81818',A='#7a4e00';
  if(o.cost&&o.cost.coins)g('Cost '+fmt(amt10(o.cost.coins)),R);const f=o.fx||{};
  if(f.coins)g((f.coins>0?'+':'-')+fmt(amt10(f.coins)),f.coins>0?G:R);
- if(f.prestige)g('Prestige '+(f.prestige>0?'+':'')+f.prestige,f.prestige>0?G:R);
+ if(f.prestige)g('Prestige +'+f.prestige,G);
  if(f.appr)g('Mood '+(f.appr>0?'+':'')+f.appr,f.appr>0?G:R);
  if(f.army)g('Army '+(f.army>0?'+':'')+(Math.round(f.army*1000)/10)+'%',f.army>0?G:R);
  if(f.taxr)g('Tax rate '+(f.taxr>0?'+':'')+f.taxr,A);
@@ -92,45 +90,22 @@ function mailOpen10(i){const m=(S.inbox10||[])[i];if(!m)return;m.read=1;badge10(
  if(m.body){let h='<div class="bn"><span>'+m.title+'</span></div><div class="ibody" style="flex-direction:column;overflow:auto;max-height:calc(100% - 90px)"><div class="itext" style="max-height:none;overflow:visible">'+m.body+'</div></div><div class="mfoot"><div class="btn green" onclick="openMail()">Back</div></div>';fmodal(mdl(h,'min(560px,calc(100% - 16px))'))}else openMail()}
 /* ---- scene card ---- */
 function setNB9(){const nb=document.getElementById('newsbar');if(!nb)return;const sp=nb.querySelector('span');if(S.scene9&&sp){const c=card10(S.scene9);if(c){sp.textContent=c.title+'. Tap here or open the Inbox.';sp.classList.add('on')}}}
-function openScene9(){const it=S.scene9;if(!it){openChron9();return}const c=card10(it);if(!c){S.scene9=null;return}
- const ev=c.ev,tk=c.tk||{};
- /* fixed decision-window layout: (a) header with category icon, title, sender and date - (b) what happened - (c) why now - (d) what it means for you - (e) up to 3 adviser opinions - (f) options with costs and effects always visible - (g) why-link with the recorded cause */
- const from=ev.from||CATNAME10[c.cat]||'Your office';
- let h='<div class="bn"><span style="display:flex;align-items:center;gap:6px;min-width:0">'+ic('c_'+c.cat,22)+'<span>'+c.title+'</span></span><span style="font-size:11px;font-weight:400;opacity:.85;flex:none;margin-inline-start:auto;padding-inline-start:8px;padding-inline-end:26px;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+from+' &middot; '+dd10(it.d0)+'</span></div>';
- h+='<div class="ibody" style="flex-direction:column;gap:6px;overflow:auto;max-height:calc(100% - 90px)">';
- const _ah=(window.innerHeight||800)<420?42:78;
- h+='<div style="height:'+_ah+'px;border-radius:8px;overflow:hidden;border:2px solid #b8912f;flex:none;display:flex;justify-content:center;background:#2a3a4a;position:relative"><div style="width:'+(_ah*2)+'px;height:'+_ah+'px">'+actThumb(c.ev.art||evArt13(c.ev.id,c.cat),_ah-1).replace('slice','meet')+'</div><span style="position:absolute;left:6px;bottom:4px;font-size:11px;color:#fff;text-shadow:0 1px 2px #000">'+CATNAME10[c.cat]+'</span></div>';
- h+='<div class="itext" style="max-height:none;overflow:visible"><p class="pt" style="font-size:12px">'+c.text+'</p>';
- const why=tk.whyE||'';
- if(why)h+='<p class="pt" style="font-size:12px"><b>Why now:</b> '+why+' <span style="background:#5a3f12;color:#f6e7c6;border-radius:6px;padding:0 9px;min-height:34px;line-height:1.15;font-weight:700;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center" onclick="whyChain9()">Why is this happening? &#8250;</span></p>';
- if(ev.mean)h+='<p class="pt" style="font-size:12px"><b>What it means for you:</b> '+tok10(ev.mean,tk)+'</p>';
- const AORD=({economy:['fin','ppl','war'],military:['war','for','fin'],politics:['ppl','for','fin'],energy:['fin','ppl','war'],disaster:['ppl','fin','war'],health:['ppl','fin','war'],diplomacy:['for','fin','war'],media:['ppl','spy','for'],crisis:['for','war','fin']})[c.cat]||['war','fin','for'];
- let shown=0;const sn9={};for(const k of AORD.concat(['war','fin','for','spy','ppl'])){if(shown>=3)break;if(sn9[k])continue;sn9[k]=1;if(ev.adv&&ev.adv[k]){h+=adv9(k,tok10(ev.adv[k],tk));shown++}}
+function openScene9(){const it=S.scene9;if(!it){openChron9();return}const c=card10(it);if(!c){S.scene9=null;return}const bk='cat_'+c.cat;
+ let h='<div class="bn"><span style="display:flex;align-items:center;gap:6px">'+ic('c_'+c.cat,22)+c.title+'</span></div><div class="ibody" style="flex-direction:column;gap:6px;overflow:auto;max-height:calc(100% - 90px)"><div style="height:78px;border-radius:8px;overflow:hidden;border:2px solid #b8912f;flex:none;display:flex;justify-content:center;background:#2a3a4a;position:relative"><div style="width:156px;height:78px">'+actThumb(c.ev.art||evArt13(c.ev.id,c.cat),77).replace('slice','meet')+'</div><span style="position:absolute;left:6px;bottom:4px;font-size:11px;color:#fff;text-shadow:0 1px 2px #000">'+CATNAME10[c.cat]+'</span></div><div class="itext" style="max-height:none;overflow:visible"><p class="pt" style="font-size:12px">'+c.text+'</p>';
+ for(const k of ['war','fin','for','spy','ppl'])if(c.ev.adv&&c.ev.adv[k])h+=adv9(k,tok10(c.ev.adv[k],c.tk));
  h+='</div></div><div class="mfoot" style="flex-wrap:wrap;gap:6px">';
- ev.opts.forEach((o,i)=>{const nx=o.next?(((EVENTS.find(x=>x.id===o.next.id)||{}).title)||''):'';
-  h+='<div class="btn '+(i?'green':'gold')+'" style="flex:1;min-width:150px;flex-direction:column;line-height:1.25;padding:4px 8px;height:auto" onclick="pick9('+i+')"><b style="font-size:12px">'+tok10(o.t,tk)+'</b><span style="font-size:11px;font-weight:700;background:rgba(255,248,224,.95);border-radius:6px;padding:2px 6px;margin-top:3px;text-shadow:none">'+pv10(o,tk)+(nx?' &middot; <span style="color:#7a4e00">Later: '+tok10(nx,tk)+'</span>':'')+'</span></div>'});
+ c.ev.opts.forEach((o,i)=>h+='<div class="btn '+(i?'green':'gold')+'" style="flex:1;min-width:150px;flex-direction:column;line-height:1.25;padding:4px 8px;height:auto" onclick="pick9('+i+')"><b style="font-size:12px">'+tok10(o.t,c.tk)+'</b><span style="font-size:11px;font-weight:700;background:rgba(255,248,224,.95);border-radius:6px;padding:2px 6px;margin-top:3px;text-shadow:none">'+pv10(o,c.tk)+'</span></div>');
  h+='</div>';fmodal(mdl(h,'min(640px,calc(100% - 16px))'))}
-window.whyChain9=function(){try{const it=S.scene9;if(!it)return;const c=card10(it);if(!c)return;const tk=c.tk||{};
- let b='<p class="pt"><b>'+c.title+'</b></p>';
- b+='<p class="pt">'+(tk.whyE||'No single cause was recorded. The story director raised this matter because its conditions were met.')+'</p>';
- b+='<p class="pt">Your Chronicle keeps the story so far; the Inbox keeps every letter about it.</p>';
- infoModal('Why is this happening?',b)}catch(e){console.log('why9',e)}};
 function pick9(i){const it=S.scene9;if(!it)return;const c=card10(it);const o=c&&c.ev.opts[i];if(!o)return;
  if(o.cost&&o.cost.coins&&S.coins<amt10(o.cost.coins)){toast('Not enough money');return}
- if(o.cost&&o.cost.coins){var _oc=amt10(o.cost.coins);try{(window.__oo22=window.__oo22||[]).push({d:S.day||0,amt:Math.round(_oc),l:c.title||''})}catch(e){}S.coins-=_oc}window._relWhy='Your decision: '+c.title;try{fx10(o,it)}finally{window._relWhy=''}if(c.ev&&c.ev.next){(S.chain10||(S.chain10=[])).push({id:c.ev.next.id,due:S.day+c.ev.next.days,tok:it.tk})}if(o.log)chron9(tok10(o.log,it.tk));
+ if(o.cost&&o.cost.coins)S.coins-=amt10(o.cost.coins);fx10(o,it);if(o.log)chron9(tok10(o.log,it.tk));
  const ib=(S.inbox10||[]).find(m=>m.ev===it.id);if(ib){ib.read=1;ib.body='<p class="pt">You chose: <b>'+tok10(o.t,it.tk)+'</b>.</p><p class="pt" style="font-size:12px">'+pv10(o,it.tk)+'</p>';ib.ev=null}
  wnews(tok10(o.log||c.title,it.tk));S.scene9=null;closeModal();S.agenda9=null;agenda9();badge10();if(o.go&&S.res)setTimeout(()=>openTrade(it.tk.res||(ident9()||{}).need),60);updHUD()}
 /* ---- weekly director + treasurer report ---- */
-window.scene9Lapse22=function(){try{const it=S.scene9;if(!it)return CFG10.expireDays;const b=(window.P3S&&window.P3S.byId)?window.P3S.byId(it.id):null;if(b)return b.lapse||14;
-  try{if(it.seen&&window.P3S&&P3S.due&&P3S.due()){const q=(window.P3&&P3.st)?P3.st().story:null;const hs=(q&&q.holdSince!=null)?q.holdSince:S.day;return Math.max(1,(hs+10)-it.d0)}}catch(e){}
- }catch(e){}return CFG10.expireDays};
-window.isStory9=function(){try{const it=S.scene9;return !!(it&&window.P3S&&window.P3S.byId&&window.P3S.byId(it.id))}catch(e){return false}};
-/* F3: a hold-forever decision (unseen, or a story chapter with no due successor) never shows a countdown - the deadline UI only appears when a real expiry path is armed */
-window.decHold9=function(){try{const it=S.scene9;return !!(it&&!it.seen)}catch(e){return false}};
 const _td10=tickDay;tickDay=function(){snap10();_td10();if(S.over||!MY)return;try{
- if(S.scene9&&!isStory9()&&S.day-S.scene9.d0>=CFG10.expireDays){const c=card10(S.scene9);if(c)chron9('You let the matter of "'+c.title+'" pass.');const ib=(S.inbox10||[]).find(m=>m.ev===S.scene9.id);if(ib){ib.ev=null;ib.body='<p class="pt">No answer was given. The matter passed.</p>'}if(c)inbox10({cat:'politics',title:'Decision expired: '+c.title,from:'Your office',body:'<p class="pt" style="font-size:12px">You did not answer in time, so the matter passed. No option was applied and nothing changed.</p>'});S.scene9=null}
- if(S.day>=7&&S.day>=(S.d24next||0)&&!S.scene9){const it=pickEvent10();if(it){const c=card10(it);S.scene9=it;S.lastWk9=S.day;try{S.d24next=S.day+(11+(hash('d24'+S.day)%6))}catch(e){}inbox10({cat:c.cat,title:c.title,from:CATNAME10[c.cat],ev:it.id});wnews(c.title+'. Tap this bar or open the Inbox.')}else{try{S.d24next=S.day+5}catch(e){}}}
- if(S.day>=CFG10.reportEveryDays&&S.day%CFG10.reportEveryDays===0&&S.lastRp10!==S.day){S.lastRp10=S.day;try{updHUD()}catch(e){}const pd=perDay(),g=Math.round(elecGen()),u=Math.round(elecUse());
+ if(S.scene9&&S.day-S.scene9.d0>=CFG10.expireDays){const c=card10(S.scene9);if(c)chron9('You let the matter of "'+c.title+'" pass.');const ib=(S.inbox10||[]).find(m=>m.ev===S.scene9.id);if(ib){ib.ev=null;ib.body='<p class="pt">No answer was given. The matter passed.</p>'}if(c)inbox10({cat:'politics',title:'Decision expired: '+c.title,from:'Your office',body:'<p class="pt" style="font-size:12px">You did not answer in time, so the matter passed. No option was applied and nothing changed.</p>'});S.scene9=null}
+ if(S.day>=7&&S.day>=(S.d24next||0)&&!S.scene9){const it=pickEvent10();if(it){const c=card10(it);S.scene9=it;S.lastWk9=S.day;try{S.d24next=S.day+(23+(hash('d24'+S.day)%24))}catch(e){}inbox10({cat:c.cat,title:c.title,from:CATNAME10[c.cat],ev:it.id});wnews(c.title+'. Tap this bar or open the Inbox.')}else{try{S.d24next=S.day+5}catch(e){}}}
+ if(S.day>=CFG10.reportEveryDays&&S.day%CFG10.reportEveryDays===0&&S.lastRp10!==S.day){S.lastRp10=S.day;const pd=perDay(),g=Math.round(elecGen()),u=Math.round(elecUse());
   inbox10({cat:'economy',title:'Treasurer: monthly report',from:'Treasurer',body:'<p class="pt" style="font-size:12px">Treasury: <b>'+fmt(S.coins)+'</b>. Income per day: <b>'+fmt(Math.round(pd.coins))+'</b>.</p><p class="pt" style="font-size:12px">Power: '+g+' made, '+u+' used'+(u>g?' (<b style="color:#b02020">short</b>)':'')+'. Mood: '+Math.round(S.appr)+'%. Tax rate: '+(S.taxr||20)+'.</p>'+((ctx10()||{short:[]}).short.length?'<p class="pt" style="font-size:12px;color:#b02020">Short of: '+ctx10().short.map(r=>RESN9[r]||r).join(', ')+'.</p>':'')})}
  if(S.scene9)setNB9();badge10();arrows10()}catch(e){console.log('ev10',e)}};
 /* ---- change arrows and tooltips ---- */
@@ -138,8 +113,8 @@ function snap10(){S.snap10x={coins:S.coins,pop:S.pop,iron:S.res.iron,wood:S.res.
 function arrows10(){const a=S.snap10x;if(!a)return;S.chg10={coins:Math.sign(Math.round(S.coins-a.coins)),pop:Math.sign(Math.round(S.pop-a.pop)),iron:Math.sign(Math.round(S.res.iron-a.iron)),wood:Math.sign(Math.round(S.res.wood-a.wood)),gems:Math.sign(Math.round(S.gems-a.gems)),appr:Math.sign(Math.round(S.appr-a.appr)),pw:Math.sign(Math.round((elecGen()-elecUse())-a.pw))};decor10()}
 const TIPS10=()=>{const pd=perDay(),I=ident9()||{};return[
  ['gem','Prestige','Standing of your government. Earned by playing: missions, good choices, a calm country and power. Speeds up building and research. Cannot be bought.'],
- ['iron','Iron','Raw metal for factories and arms. Mines make +'+fmt(Math.round(pd.iron||0))+' a day from '+(S.bcnt.iron||0)+' mine'+(S.bcnt.iron===1?'':'s')+', and industry and the army use it. Stock now '+fmt(S.res.iron)+'.'],
- ['wood','Wood','Used in building. Lumber camps make +'+fmt(Math.round(pd.wood||0))+' a day from '+(S.bcnt.sawmill||0)+' camp'+(S.bcnt.sawmill===1?'':'s')+'. Stock now '+fmt(S.res.wood)+'.'],
+ ['iron','Iron','Raw metal for factories and arms. Made by mines, spent by industry and the army. Stock now '+fmt(S.res.iron)+'.'],
+ ['wood','Wood','Used in building. Made by lumber camps. Stock now '+fmt(S.res.wood)+'.'],
  ['head','Population','People of your country: '+fmt(S.pop)+' ('+fc(S.pop)+'). Grows with food, health and good mood. Supplies workers and soldiers.'],
  ['coin','Treasury','Money: '+fmt(S.coins)+' ('+fc(S.coins)+'). Income '+(pd.coins>=0?'+':'-')+fmt(Math.abs(Math.round(pd.coins)))+' per day. Taxes, trade and exports add. Buildings, army and aid spend it.']]};
 function decor10(){try{const cs=document.querySelectorAll('#topin .cnt'),T=TIPS10(),ch=S.chg10||{};const keys=['gems','iron','wood','pop','coins'];

@@ -1,15 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
 function flowTest(){const out={err:[]};window.addEventListener('error',e=>out.err.push(String(e.message)));
  try{const s=$('#start');s.style.display='flex';s.classList.remove('gone');startGame();out.step2=s.classList.contains('s2');
   $('#nm').value='Ahmed';$('#nmgo').click();out.name=S.name;out.picking=S.pick;

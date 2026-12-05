@@ -9,7 +9,6 @@ const EM={
  dome:'<path d="M16 4c-5 2-8 6-8 11h16c0-5-3-9-8-11z" fill="'+B+'" stroke="'+D+'" stroke-width="1.6"/><path d="M16 4v11" stroke="'+D+'" stroke-width="1"/><rect x="6" y="16" width="20" height="2.6" fill="'+B+'" stroke="'+D+'" stroke-width="1.2"/><path d="M8 19h2.6v7H8zM14.7 19h2.6v7h-2.6zM21.4 19h2.6v7h-2.6z" fill="'+B+'" stroke="'+D+'" stroke-width="1.2"/><rect x="6" y="26" width="20" height="2.4" fill="'+B+'" stroke="'+D+'" stroke-width="1.2"/><path d="M16 1v3" stroke="'+D+'" stroke-width="1.6"/><path d="M16 1h5l-1.4 1.6L21 4h-5z" fill="#c8281e" stroke="#7a1010" stroke-width=".8"/>',
  crane:'<path d="M7 29V8h2.6v21z" fill="'+B+'" stroke="'+D+'" stroke-width="1.4"/><path d="M7 8h18v2.4H7z" fill="'+B+'" stroke="'+D+'" stroke-width="1.4"/><path d="M22 10v6" stroke="'+D+'" stroke-width="1.2"/><path d="M22 16l2 2-2 2-2-2z" fill="'+B+'" stroke="'+D+'" stroke-width="1"/><path d="M4 29h12v2H4z" fill="'+D+'"/><path d="M13 20c0-3 6-3 6 0v3h-6z" fill="#f2a63a" stroke="#6b3a08" stroke-width="1.4"/><path d="M11 23h10v1.8H11z" fill="#e08a1a" stroke="#6b3a08" stroke-width="1.2"/>',
  shield:'<path d="M16 3l10 3.4v8c0 6.6-4.4 10.6-10 13-5.6-2.4-10-6.4-10-13v-8z" fill="'+B+'" stroke="'+D+'" stroke-width="1.8"/><path d="M8 20h15l-2 4H10z" fill="#5f6a52" stroke="#20261a" stroke-width="1.2"/><path d="M11 15h8l2 5H9z" fill="#7c8768" stroke="#20261a" stroke-width="1.2"/><path d="M19 16h6" stroke="#20261a" stroke-width="2"/>',
- flask:'<path d="M12 3h8v8l7 14a3 3 0 01-3 4H8a3 3 0 01-3-4l7-14z" fill="#dff1ff" stroke="#3a6a9a" stroke-width="2"/><path d="M8 22h16l3 4a2 2 0 01-2 3H7a2 2 0 01-2-3z" fill="#e84a3a"/>',
  globe:'<circle cx="15" cy="16" r="10" fill="#4a8fc0" stroke="'+D+'" stroke-width="1.8"/><path d="M5 16h20M15 6c-3.4 3-3.4 17 0 20M15 6c3.4 3 3.4 17 0 20" fill="none" stroke="#dff0ff" stroke-width="1.3"/><path d="M22 22c4-2 7-1 8 1-3-1-5 0-6 2" fill="none" stroke="#3f8a46" stroke-width="2" stroke-linecap="round"/><ellipse cx="24" cy="25" rx="2.4" ry="1.4" fill="#3f8a46" transform="rotate(-25 24 25)"/><ellipse cx="20.6" cy="22.6" rx="2.2" ry="1.3" fill="#2f7a38" transform="rotate(30 20.6 22.6)"/>'
 };
 const NAV22=[
@@ -18,8 +17,7 @@ const NAV22=[
  ['dome','Government','openGov()','g'],
  ['crane','Construction','openBuild()','b'],
  ['shield','Military','openArmy()','m'],
- ['globe','Diplomacy','openEmbassy()','d'],
- ['flask','Research','openResearch()','r']];
+ ['globe','Diplomacy','openEmbassy()','d']];
 const st=document.createElement('style');
 st.textContent='#nav{display:flex;align-items:center;justify-content:center;gap:5px;position:absolute;left:55%;transform:translateX(-50%);bottom:3px}'
  +'.rb22{position:relative;width:34px;height:34px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;'
@@ -59,7 +57,7 @@ setNav=function(g,tab){
 };
 /* refresh the bars as the game runs */
 const _uh=updHUD;
-updHUD=function(){const r=_uh.apply(this,arguments);try{if(!document.querySelector('#nav .rb22,#nav .hex'))setNav(null);
+updHUD=function(){const r=_uh.apply(this,arguments);try{if(!document.querySelector('#nav .rb22'))setNav(null);
   else{const w={b:bar22('b'),m:bar22('m'),e:bar22('e'),q:bar22('q')};const bs=document.querySelectorAll('#nav .rb22');
     NAV22.forEach((n,i)=>{const el=bs[i];if(!el)return;const v=w[n[3]]||0;let b=el.querySelector('.rpb22');
       if(!v){if(b)b.remove();return}

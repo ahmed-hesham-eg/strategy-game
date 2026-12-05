@@ -41,9 +41,9 @@ function profile(iso){const c=CD[iso],t=relTable(iso);let title,text;
   return{title,text,t}}
 function relNames(L){return L.map(x=>x.name).join(', ')||'none'}
 /* ---------- start flow: name, pick a country ---------- */
-function startStep2(){const s=$('#start');s.classList.add('s2');setTimeout(()=>{const i=$('#nm');if(i){try{i.placeholder='Commander'}catch(e){}i.focus()}},50)}
+function startStep2(){const s=$('#start');s.classList.add('s2');setTimeout(()=>{const i=$('#nm');if(i){try{i.placeholder=(window.PREF22&&PREF22.lang==='ar')?'قائد':'Commander'}catch(e){}i.focus()}},50)}
 function startGame(){startStep2()}
-function nameDone(){const v=($('#nm').value||'').trim().slice(0,20)||'Commander';S.name=v;try{localStorage.setItem('ws_name',v)}catch(e){}
+function nameDone(){const v=($('#nm').value||'').trim().slice(0,20)||((window.PREF22&&PREF22.lang==='ar')?'قائد':'Commander');S.name=v;try{localStorage.setItem('ws_name',v)}catch(e){}
   const s=$('#start');$('#app').classList.remove('picking');s.classList.add('gone');setTimeout(()=>{s.style.display='none'},400);enterPick()}
 function enterPick(){clearInterval(window._tm);const nm=S.name;S=newState();S.name=nm;S.pick=true;S.sel=null;MY='USA';closeMain();_LY=null;
   $('#app').classList.add('picking');const pb=$('#pickbar');pb.style.display='flex';pb.innerHTML='<div class="pkhint">Tap any country on the map to choose it. Drag to move and pinch to zoom.</div>';
@@ -52,13 +52,10 @@ function selectStart(i){const c=CD[i];if(!c)return;S.sel=i;const p=profile(i),t=
   pb.innerHTML='<div class="pkflag">'+flag(i,54,36)+'</div><div class="pkmid"><div class="pkname">'+c.name+' <span>'+p.title+'</span></div><div class="pkstat">'+ic('head',14)+fmt(c.pop)+'<span style="width:12px;display:inline-block"></span>'+ic('arm',14)+fmt(c.army)+'<span style="width:12px;display:inline-block"></span>'+ic('coin',14)+fmt(c.coins)+'</div><div class="pktxt">'+p.text+'</div><div class="pkrel"><b>Friendly states:</b> '+relNames(t.allies)+'. <b>Rivals:</b> '+relNames(t.rivals)+'. <b>Tense:</b> '+relNames(t.tense)+'</div></div><div class="btn gold pkgo" onclick="beginGame(\''+i+'\')">Play as<br>'+c.name+'</div>';
   drawMap()}
 function seedAlliances(){const c=CD[MY],L=Object.values(CD).filter(x=>x.iso!==MY).map(x=>({iso:x.iso,v:S.rel[x.iso],pop:x.pop,d:Math.hypot(x.m.cx-c.m.cx,x.m.cy-c.m.cy)}));
-  S._sd={};const sd=(i,k)=>{(S._sd[i]=S._sd[i]||{})[k]=1};
-  L.filter(x=>x.v>=78).sort((a,b)=>b.v-a.v).slice(0,4).forEach(x=>{fl(x.iso).alliance=true;fl(x.iso).embassy=true;sd(x.iso,'alliance');sd(x.iso,'embassy')});
-  L.filter(x=>x.v>=62&&x.pop>5e6).sort((a,b)=>b.v-a.v).slice(0,6).forEach(x=>{fl(x.iso).embassy=true;sd(x.iso,'embassy')});
-  L.filter(x=>x.v>=66&&x.pop>5e6).sort((a,b)=>a.d-b.d).slice(0,3).forEach(x=>{fl(x.iso).trade=true;sd(x.iso,'trade')});
+  L.filter(x=>x.v>=78).sort((a,b)=>b.v-a.v).slice(0,4).forEach(x=>{fl(x.iso).alliance=true;fl(x.iso).embassy=true});
+  L.filter(x=>x.v>=62&&x.pop>5e6).sort((a,b)=>b.v-a.v).slice(0,6).forEach(x=>{fl(x.iso).embassy=true});
+  L.filter(x=>x.v>=66&&x.pop>5e6).sort((a,b)=>a.d-b.d).slice(0,3).forEach(x=>{fl(x.iso).trade=true});
   L.filter(x=>x.v<=8&&x.pop>5e6).slice(0,2).forEach(x=>{});}
-/* real player contact: excludes start-seeded ties; adjacency, war, a tie made in play */
-function metMe26(iso){const f=(S.fl&&S.fl[iso])||{},sd=(S._sd&&S._sd[iso])||{};if(Object.keys(f).some(k=>f[k]&&k!=='spied'&&k!=='ts'&&k!=='sd'&&k!=='as'&&k[0]!=='_'&&!sd[k]))return true;const A=window.ADJ22;const adj=(Array.isArray(A)?A:((A||{})[MY]||[])).includes(iso);if(adj)return true;if(S._wd&&S._wd[iso]!==undefined)return true;if(window.war47of&&war47of(iso))return true;return false}
 function applyProfile(){const c=CD[MY];const s=Math.max(.004,Math.pow(c.pop/332.6e6,.85));S.s=s;
   S.pop=c.pop;S.pop0=c.pop;S.popDelta=Math.round(c.pop*3.9e-6);
   const dep=c.dep||[];const bo={derrick:'oil',iron:'iron',sawmill:'wood',concrete:'concrete',gold:'gold',rubber:'rubber',rare:'rare',uranium:'uranium'};
@@ -67,7 +64,7 @@ function applyProfile(){const c=CD[MY];const s=Math.max(.004,Math.pow(c.pop/332.
   Object.keys(S.res).forEach(r=>{const o=S.res[r];S.res[r]=Math.round(Math.max(fl2[r]||0,o*s))});
   S.coins=Math.round(50000+40000*Math.min(1,s*1.5));S.gems=150;S.xp=0;S.taxes=Math.round(60+330*s);S.mu=Math.max(8,Math.round(S.taxes*.05));
   const armyRel=Math.min(3,(c.army/c.pop)/(6.5/332.6));
-  UNITS.forEach(u=>{S.units[u.id]=u.id==='inf'?Math.round(c.army*.21):Math.round(u.start*(armyRel<1?Math.min(Math.pow(s,.9)*Math.pow(armyRel,.8),c.army/6.5e6):Math.pow(s,.9)*Math.pow(armyRel,.8)))});
+  UNITS.forEach(u=>{S.units[u.id]=u.id==='inf'?Math.round(c.army*.21):Math.round(u.start*Math.pow(s,.9)*Math.pow(armyRel,.8))});
   S.trained={tank:0};S.dep=c.cap;
   {const need=S.pop/1e6*100*1.04;let prod=0;BLD.filter(b=>b.out&&b.out.food).forEach(b=>prod+=S.bcnt[b.id]*b.out.food*1.04);if(prod<need)S.bcnt.farm+=Math.ceil((need-prod)/832);else{const ex=Math.floor((prod-need)/832);S.bcnt.farm=Math.max(2,S.bcnt.farm-ex)}}S.opp=Math.round(104-62*.95);
   // power and labor: calibrated so the grid has a thin margin, workers a 22% one
@@ -79,7 +76,6 @@ function applyProfile(){const c=CD[MY];const s=Math.max(.004,Math.pow(c.pop/332.
   base0.r=0;base0.i=0;Object.values(CD).forEach(x=>{if(x.iso===MY)return;if(x.rel===c.rel)base0.r++;if(x.ide===c.ide)base0.i++});S.relig=31;S.ideo=127;
   S.world=null;PARTRES&&Object.keys(PARTRES).forEach(k=>delete PARTRES[k])}
 function beginGame(iso){const nm=S.name;MY=iso;S=newState();S.name=nm;S.sel=null;S.pick=false;applyProfile();
- try{S.sn22={day:S.day||1,coins:S.coins,pop:S.pop,appr:S.appr}}catch(e){}
   const pb=$('#pickbar');pb.style.display='none';$('#app').classList.remove('picking');closeMain();_LY=null;
   $('#flagw').innerHTML=flag(MY,40,40,'width:100%;height:100%');const sv=$('#flagw svg');if(sv)sv.setAttribute('preserveAspectRatio','xMidYMid slice');
   S.missions=buildMissions();S.mi=0;startMission();S.speed=0;
@@ -252,26 +248,13 @@ function doSab(iso,k){const o=SABOPS.find(x=>x[0]===k),c=CD[iso];if(S.coins<o[3]
   if(Math.random()<sabChance(iso)){if(k==='power'){c.army=Math.round(c.army*.94);note('Blackout in '+c.name+': their army power fell 6%.')}
     else if(k==='food'){c.pop=Math.round(c.pop*.99);S.refugeesIn=(S.refugeesIn||0)+Math.round(c.pop*.0004);note('Grain fire in '+c.name+': population down 1%, refugees on the move.')}
     else{const w=W();const n0=w.r.length;w.r=w.r.filter(x=>x.kind!=='trade'||(x.a!==iso&&x.b!==iso));note('Shipping sunk: '+c.name+' lost '+(n0-w.r.length)+' trade routes.')}
-    window._relWhy='Your covert operation in '+c.name;rel(iso,-6);window._relWhy='';if(Math.random()<.2){note('Foreign press suspects you in '+c.name+'.');S.appr=Math.max(0,S.appr-1)}}
-  else{window._relWhy='Your agents were caught in '+c.name;rel(iso,-25);window._relWhy='';S.appr=Math.max(0,S.appr-2);note('Your agents were caught in '+c.name+'. Relations fell by 25.');if(Math.random()<.5&&c.army>2e5){S.retal=S.retal||[];S.retal.push({iso,day:S.day+4})}}
+    rel(iso,-6);if(Math.random()<.2){note('Foreign press suspects you in '+c.name+'.');S.appr=Math.max(0,S.appr-1)}}
+  else{rel(iso,-25);S.appr=Math.max(0,S.appr-2);note('Your agents were caught in '+c.name+'. Relations fell by 25.');if(Math.random()<.5&&c.army>2e5){S.retal=S.retal||[];S.retal.push({iso,day:S.day+4})}}
   updHUD();drawMap()}
 const _ie=innerEvents;innerEvents=function(){_ie();(S.retal||[]).filter(r=>r.day<=S.day).forEach(r=>{S.bo={left:5,loss:.1};popup('Retaliation','<p class="pt">'+CD[r.iso].name+' answered your sabotage by hitting your grid: -10% power for 5 days.</p>')});S.retal=(S.retal||[]).filter(r=>r.day>S.day)};
 
 /* ---------- labels: every country gets its flag and name, collision managed ---------- */
 const SHORTN={ARE:'UAE',ATF:'French Lands',BIH:'Bosnia',CAF:'C. African Rep.',COD:'DR Congo',COG:'Congo',DOM:'Dominican Rep.',FLK:'Falklands',GNQ:'Eq. Guinea',PNG:'Papua N. Guinea',SRB:'Serbia',TTO:'Trinidad',TZA:'Tanzania',USA:'USA',GBR:'UK',CIV:'Ivory Coast',MKD:'N. Macedonia',SAU:'Saudi Arabia',PRK:'North Korea',KOR:'South Korea',SSD:'South Sudan',ZAF:'South Africa',VCT:'St Vincent',KNA:'St Kitts',ATG:'Antigua',STP:'Sao Tome'};
-/* pk55: curved labels. Per country, once: principal axis tilt and spine bend from a grid of inside points. */
-window.LSH=window.LSH||{};
-function lshape(m){let r=window.LSH[m.id];if(r)return r;r={ang:0,a:0};window.LSH[m.id]=r;
- try{if(!window.P2D)window.P2D={};const cv=window.CVX||(window.CVX=document.createElement('canvas').getContext('2d'));let P=window.P2D[m.id];if(!P)P=window.P2D[m.id]=new Path2D(m.d);
-  const pts=[];const N=18,x0=m.cx-m.w*.75,y0=m.cy-m.h*.75;for(let i=0;i<=N;i++)for(let j=0;j<=N;j++){const x=x0+m.w*1.5*i/N,y=y0+m.h*1.5*j/N;if(cv.isPointInPath(P,x,y,'evenodd'))pts.push([x,y])}
-  if(pts.length<30)return r;let mx=0,my=0;pts.forEach(q=>{mx+=q[0];my+=q[1]});mx/=pts.length;my/=pts.length;let sxx=0,syy=0,sxy=0;pts.forEach(q=>{const dx=q[0]-mx,dy=q[1]-my;sxx+=dx*dx;syy+=dy*dy;sxy+=dx*dy});
-  const tr=sxx+syy,det=sxx*syy-sxy*sxy,ds=Math.sqrt(Math.max(0,tr*tr/4-det)),l1=tr/2+ds,l2=Math.max(1e-6,tr/2-ds);
-  if(l1/l2<1.5)return r;let th=.5*Math.atan2(2*sxy,sxx-syy);if(th>Math.PI/2)th-=Math.PI;if(th<-Math.PI/2)th+=Math.PI;
-  const lim=22*Math.PI/180;th=Math.max(-lim,Math.min(lim,th));
-  /* spine bend: mean cross-axis offset by position along the axis, least squares n = a*u^2 */
-  const ux=Math.cos(th),uy=Math.sin(th),nx=-uy,ny=ux;let su4=0,sun=0;const us=pts.map(q=>[(q[0]-mx)*ux+(q[1]-my)*uy,(q[0]-mx)*nx+(q[1]-my)*ny]);const um=Math.sqrt(l1)*1.7;
-  us.forEach(q=>{const u=q[0]/um;su4+=u*u*u*u;sun+=u*u*q[1]});const a=su4>0?sun/su4/(um*um):0;
-  r.ang=th;r.a=Math.max(-.004,Math.min(.004,a))}catch(e){}return r}
 function labels6(k){const rects=[];const hit=r=>rects.some(q=>r[0]<q[0]+q[2]&&r[0]+r[2]>q[0]&&r[1]<q[1]+q[3]&&r[1]+r[3]>q[1]);
  const vis=MAP.filter(m=>m.c&&CD[m.id]).map(m=>({m,x:V.x+m.cx*k,y:V.y+m.cy*k})).filter(p=>p.x>-30&&p.x<MW+30&&p.y>-10&&p.y<MH+10);
  vis.sort((p,q)=>(q.m.id===MY)-(p.m.id===MY)||(q.m.id===S.sel)-(p.m.id===S.sel)||q.m.a-p.m.a);
@@ -280,36 +263,17 @@ function labels6(k){const rects=[];const hit=r=>rects.some(q=>r[0]<q[0]+q[2]&&r[
  const inside=(m,sx,sy)=>{let P=window.P2D[m.id];if(!P)P=window.P2D[m.id]=new Path2D(m.d);return cvx.isPointInPath(P,(sx-V.x)/k,(sy-V.y)/k,'evenodd')};
  const boxIn=(m,r)=>{for(let i=0;i<=4;i++)for(let j=0;j<=2;j++)if(!inside(m,r[0]+r[2]*i/4,r[1]+r[3]*j/2))return false;return true};
  const ok=r=>!(r[0]<2||r[1]<36||r[0]+r[2]>MW-2||r[1]+r[3]>MH-2)&&!hit(r);
- const out=[];const flgs=vis.map(q=>{const fw2=q.m.id===MY?20:13,fh2=Math.round(fw2*.64);const r2=[q.x-fw2/2-1,q.y-fh2/2-1,fw2+2,fh2+2];r2.id=q.m.id;return r2});
+ const out=[];
  vis.forEach(p=>{const id=p.m.id,mine=id===MY,sel=id===S.sel,m=p.m,nm=(SHORTN[id]||CD[id].name).toUpperCase();const pw=m.w*k,ph=m.h*k;
   const fw=mine?20:13,fh=Math.round(fw*.64);
-  const fsT=Math.min(mine?20:18,Math.max(9,pw*.8/(nm.length*1.25)));const vert=(ph>pw*1.3&&nm.length<=9);
-  const tryFit=(fs,sp,tw,curved,strict)=>{const r=vert?[p.x-fh-3,p.y-tw/2,fh+fs+6,tw]:[p.x-tw/2,p.y-fh-3,tw,fh+fs+6];
-   const sh=(vert||!curved)?{ang:0,a:0}:lshape(m);const dv=Math.min(fs*1.4,tw/2*Math.abs(Math.sin(sh.ang))+Math.abs(sh.a)*(tw/2)*(tw/2)/k);const re=dv>1?[r[0],r[1]-dv-fs*.25,r[2],r[3]+2*dv+fs*.25]:r;
-   if(curved&&!vert&&(Math.abs(sh.ang)>.02||Math.abs(sh.a/k)>1e-4)){const h2=tw/2,bd=sh.a/k,e2=Math.max(-fs*1.2,Math.min(fs*1.2,bd*h2*h2)),ux2=Math.cos(sh.ang),uy2=Math.sin(sh.ang),nx2=-uy2,ny2=ux2,bx2=p.x+sp/2,by2=p.y+fh/2+1+fs*.9;
-    const xa=bx2-ux2*h2+nx2*e2,ya=by2-uy2*h2+ny2*e2,xb=bx2+ux2*h2+nx2*e2,yb=by2+uy2*h2+ny2*e2,xc=bx2-nx2*e2,yc=by2-ny2*e2;
-    let mnx=Math.min(xa,xb),mxx=Math.max(xa,xb),mny=Math.min(ya,yb),mxy=Math.max(ya,yb);
-    for(let t=1;t<10;t++){const u=t/10,v=1-u,xx=v*v*xa+2*v*u*xc+u*u*xb,yy=v*v*ya+2*v*u*yc+u*u*yb;if(xx<mnx)mnx=xx;if(xx>mxx)mxx=xx;if(yy<mny)mny=yy;if(yy>mxy)mxy=yy}
-    const band=[mnx-2,mny-fs,mxx-mnx+4,mxy-mny+fs*1.35];
-    if(flgs.some(q=>band[0]<q[0]+q[2]&&band[0]+band[2]>q[0]&&band[1]<q[1]+q[3]&&band[1]+band[3]>q[1]))return false}
-   if(strict){const oth=q=>q.id!==id&&re[0]<q[0]+q[2]&&re[0]+re[2]>q[0]&&re[1]<q[1]+q[3]&&re[1]+re[3]>q[1];if(vert&&flgs.some(oth))return false;const g=[re[0]-6,re[1],re[2]+12,re[3]];if(rects.some(q=>g[0]<q[0]+q[2]&&g[0]+g[2]>q[0]&&g[1]<q[1]+q[3]&&g[1]+g[3]>q[1]))return false}
-   if(ok(re)&&boxIn(m,r)){rects.push(re);out.push({id,cx:p.x,cy:p.y,fw,fh,tw,name:nm,fs,sp,mine,vert,full:1,ang:sh.ang,bend:sh.a/k});return true}return false};
-  /* pass A: wide tracking, curved then straight; pass B: pk53 tracking and size so no name pk53 showed is ever dropped */
-  let done=false;
-  for(let fs=Math.floor(fsT);fs>=11&&!done;fs--){const sp=fs*.42,tw=nm.length*(fs*.66+sp);done=tryFit(fs,sp,tw,true,true)||tryFit(fs,sp,tw,false,true)}
-  for(let fs=Math.floor(fsT);fs>=11&&!done;fs--){const sp=fs*.42,tw=nm.length*(fs*.66+sp);done=tryFit(fs,sp,tw,true)||tryFit(fs,sp,tw,false)}
-  if(done)return;
-  const fsO=Math.min(mine?17:15,Math.max(9,pw*.8/(nm.length*1.05)));
-  for(let fs=Math.floor(fsO);fs>=11&&!done;fs--){const sp=fs*.3,tw=nm.length*(fs*.7+sp);done=tryFit(fs,sp,tw,false)}
-  if(done)return;
+  const fsT=Math.min(mine?24:22,Math.max(11,pw*.8/(nm.length*1.05)));const vert=(ph>pw*1.3&&nm.length<=9);
+  for(let fs=Math.floor(fsT);fs>=11;fs--){const sp=fs*.22,tw=nm.length*(fs*.7+sp);const r=vert?[p.x-fh-3,p.y-tw/2,fh+fs+6,tw]:[p.x-tw/2,p.y-fh-3,tw,fh+fs+6];
+   if(ok(r)&&boxIn(m,r)){rects.push(r);out.push({id,cx:p.x,cy:p.y,fw,fh,tw,name:nm,fs,sp,mine,vert,full:1});return}}
   const fr=[p.x-fw/2-1,p.y-fh/2-1,fw+2,fh+2];
   if((mine||sel||S.pick||Math.max(pw,ph)>=7)&&ok(fr)&&(mine||sel||S.pick||boxIn(m,fr))){rects.push(fr);out.push({id,cx:p.x,cy:p.y,fw,fh,tw:0,name:nm,mine,full:0})}
  });
  let o='';out.forEach(l=>{const c=CD[l.id],cap=S.cap[l.id];const fx=l.cx-l.fw/2,fy=l.cy-l.fh/2;const vpy=l.cy+l.fh/2+3;
   o+='<g data-i="'+l.id+'" style="cursor:pointer"><svg x="'+fx.toFixed(1)+'" y="'+fy.toFixed(1)+'" width="'+l.fw+'" height="'+l.fh+'" viewBox="0 0 90 60" preserveAspectRatio="none" style="filter:drop-shadow(0 1.2px 1.6px rgba(20,12,0,.55))">'+(cap?flagInner(CD[MY].flag):flagInner(c.flag))+'</svg><rect x="'+(fx-.5).toFixed(1)+'" y="'+(fy-.5).toFixed(1)+'" width="'+(l.fw+1)+'" height="'+(l.fh+1)+'" rx="1.5" fill="none" stroke="'+(l.mine?'#d9b45a':'#ffffffcc')+'" stroke-width="'+(l.mine?1.8:1)+'"/>';
-  if(l.full&&!l.vert&&(Math.abs(l.ang)>.02||Math.abs(l.bend)>1e-4)){const bx=l.cx+l.sp/2,by=l.cy+l.fh/2+1+l.fs*.8+l.fs*.1,h=l.tw/2,ux=Math.cos(l.ang),uy=Math.sin(l.ang),nx=-uy,ny=ux,e=Math.max(-l.fs*1.2,Math.min(l.fs*1.2,l.bend*h*h));
-   const P0=[bx-ux*h+nx*e,by-uy*h+ny*e],P1=[bx+ux*h+nx*e,by+uy*h+ny*e],C=[bx-nx*e,by-ny*e],pid='lp_'+l.id;
-   o+='<path id="'+pid+'" d="M'+P0[0].toFixed(1)+' '+P0[1].toFixed(1)+'Q'+C[0].toFixed(1)+' '+C[1].toFixed(1)+' '+P1[0].toFixed(1)+' '+P1[1].toFixed(1)+'" fill="none" stroke="none"/><text font-size="'+l.fs+'" fill="'+(l.mine?'#fff2c0':'#fffaf0')+'" fill-opacity="1" stroke="#241708" stroke-opacity=".85" stroke-width="'+(l.fs*.2).toFixed(1)+'" paint-order="stroke" stroke-linejoin="round" font-family="system-ui,sans-serif" font-weight="500" letter-spacing="'+l.sp.toFixed(1)+'" pointer-events="none"><textPath href="#'+pid+'" startOffset="50%" text-anchor="middle">'+l.name.toUpperCase()+'</textPath></text>'}
-  else if(l.full)o+='<text '+(l.vert?'transform="rotate(-90 '+l.cx.toFixed(1)+' '+vpy.toFixed(1)+')" ':'')+'x="'+(l.vert?l.cx:l.cx+l.sp/2).toFixed(1)+'" y="'+(l.vert?vpy+l.fs*.35:l.cy+l.fh/2+1+l.fs*.8).toFixed(1)+'" text-anchor="'+(l.vert?'end':'middle')+'" font-size="'+l.fs+'" fill="'+(l.mine?'#fff2c0':'#fffaf0')+'" fill-opacity="1" stroke="#241708" stroke-opacity=".85" stroke-width="'+(l.fs*.2).toFixed(1)+'" paint-order="stroke" stroke-linejoin="round" font-family="system-ui,sans-serif" font-weight="500" letter-spacing="'+l.sp.toFixed(1)+'" pointer-events="none">'+l.name.toUpperCase()+'</text>';
+  if(l.full)o+='<text '+(l.vert?'transform="rotate(-90 '+l.cx.toFixed(1)+' '+vpy.toFixed(1)+')" ':'')+'x="'+(l.vert?l.cx:l.cx+l.sp/2).toFixed(1)+'" y="'+(l.vert?vpy+l.fs*.35:l.cy+l.fh/2+1+l.fs*.8).toFixed(1)+'" text-anchor="'+(l.vert?'end':'middle')+'" font-size="'+l.fs+'" fill="'+(l.mine?'#fff0b8':'#fff')+'" fill-opacity=".95" stroke="#2a1c0e" stroke-opacity=".55" stroke-width="'+(l.fs*.16).toFixed(1)+'" paint-order="stroke" stroke-linejoin="round" font-family="Georgia,serif" font-weight="600" letter-spacing="'+l.sp.toFixed(1)+'" pointer-events="none">'+l.name+'</text>';
   o+='</g>';if(S.cmode&&k>=.46&&l.full)o+=cmIcons({iso:l.id},l.cx,l.cy+l.fs+6)});
  return o}

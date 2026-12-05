@@ -20,7 +20,7 @@ function missionImg(t){const s=String(t||'').toLowerCase();for(const k of MK)if(
 const _oq=openQuests;
 openQuests=function(){const r=_oq.apply(this,arguments);try{
   const q=document.querySelector('.qcard.cur .qic');
-  if(!CFG_PARK.mission_extras&&q&&!q.querySelector('img')){const t=(document.querySelector('.qcard.cur .qt')||{}).textContent||'';q.innerHTML=im(missionImg(t),'46px')}
+  if(q&&!q.querySelector('img')){const t=(document.querySelector('.qcard.cur .qt')||{}).textContent||'';q.innerHTML=im(missionImg(t),'46px')}
 }catch(e){}return r};
 })();
 

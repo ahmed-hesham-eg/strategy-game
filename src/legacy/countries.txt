@@ -1,240 +1,76 @@
--99|Hargeisa|5.7|0.015
-ABW|Oranjestad|0.108|0
-AFG|Kabul|43.8|0.172|Islam|Theocracy|vKRG
-AGO|Luanda|38.8|0.107|Catholicism|Socialism|hRK+cY
-AIA|The Valley|0.015|0
-ALB|Tirana|2.3|0.0075
-ALD|Mariehamn|0.03|0
-AND|Andorra la Vella|0.08|0
-ARE|Abu Dhabi|12.1|0.063|Islam|Monarchy|hGWK+tR
-ARG|Buenos Aires|46.5|0.083|Catholicism|Democracy|hLWL+cY
-ARM|Yerevan|3.1|0.2529
-ASM|Pago Pago|0.044|0
-ATC|Ashmore and Cartier Is.|0|0
-ATF|Port-aux-Francais|0.0002|0
-ATG|Saint John's|0.11|0.0003
-AUS|Canberra|27.9|0.08|Protestantism|Democracy|fB+cW
-AUT|Vienna|9.2|0.1314
-AZE|Baku|10.3|0.3682
-BDI|Gitega (de jure)|12.3|0.0301
-BEL|Brussels|11.9|0.0294
-BEN|Cotonou (de facto)|13.6|0.0123
-BFA|Ouagadougou|24.7|0.007
-BGD|Dhaka|169.8|0.1713|Islam|Democracy|fG+cR
-BGR|Sofia|6.4|0.0399
-BHR|Manama|1.6|0.0082
-BHS|Nassau|0.4|0.0015
-BIH|Sarajevo|3.4|0.0167
-BLM|Gustavia|0.011|0
-BLR|Minsk|9.1|0.3381|Orthodoxy|Authoritarian|hRG
-BLZ|Belmopan|0.41|0.0029
-BMU|Hamilton|0.064|0
-BOL|La Paz (administrative)|11.4|0.0341|Catholicism|Socialism|hRYG
-BRA|Brasília|214.2|0.4991|Catholicism|Democracy|fG+cY
-BRB|Bridgetown|0.282|0.001
-BRN|Bandar Seri Begawan|0.46|0.0079
-BTN|Thimphu|0.791|0.076
-BWA|Gaborone|2.5|0.009
-CAF|Bangui|6.5|0.0092|Protestantism|Authoritarian|hBWGY
-CAN|Ottawa|41.8|0.0914|Protestantism|Democracy|CA
-CHE|Bern (de facto)|9.2|0.2177
-CHL|Santiago|20.2|0.0876|Catholicism|Democracy|hWR+tB
-CHN|Beijing|1404.9|2.545|Atheism|Communism|fR+cY
-CIV|Yamoussoukro|33.3|0.027
-CMR|Yaoundé|29.4|0.0254|Catholicism|Authoritarian|vGRY
-COD|Kinshasa|116.5|0.1283|Catholicism|Authoritarian|fL+cY
-COG|Brazzaville|6.1|0.01
-COK|Avarua|0.015|0
-COL|Bogotá|53.4|0.32|Catholicism|Democracy|hYBR
-COM|Moroni|0.944|0.001
-CPV|Praia|0.525|0.0012
-CRI|San José|5.2|0
-CS-KM|Pristina|1.6|0.003
-CUB|Havana|9.4|0.088|Atheism|Communism|hBWBWB+tR
-CUW|Willemstad|0.185|0
-CYM|George Town|0.069|0
-CYN|North Nicosia|0.476|0.009
-CYP|Nicosia|0.997|0.072
-CZE|Prague|10.9|0.0266
-DEU|Berlin|83.3|0.214|Protestantism|Democracy|hKRY
-DJI|Djibouti|1.1|0.0084
-DMA|Roseau|0.066|0
-DNK|Copenhagen|6|0.0573
-DOM|Santo Domingo|10.8|0.0568
-DZA|Algiers|47.4|0.289|Islam|Socialism|vGW+cR
-ECU|Quito|18.2|0.1576
-EGY|Cairo|108.6|0.9175|Islam|Socialism|hRWK+cY
-ERI|Asmara|3.7|0.3018
-ESH|Laayoune|0.6|0
-ESP|Madrid|49.9|0.136|Catholicism|Democracy|hRYR
-EST|Tallinn|1.4|0.0483
-ETH|Addis Ababa|111.7|0.503|Orthodoxy|Socialism|hGYR+cL
-FIN|Helsinki|5.7|0.2569|Protestantism|Democracy|fW+cB
-FJI|Suva|0.903|0.01
-FLK|Stanley|0.0037|0
-FRA|Paris|69.1|0.242|Catholicism|Democracy|vBWR
-FRO|Tórshavn|0.054|0
-FSM|Palikir|0.105|0
-GAB|Libreville|2.5|0.0047
-GBR|London|69.5|0.2115|Protestantism|Conservatism|GB
-GEO|Tbilisi|3.9|0.0207
-GGY|St. Peter Port|0.063|0
-GHA|Accra|34.4|0.019|Protestantism|Democracy|hRYG+cK
-GIN|Conakry|17.5|0.0097
-GMB|Banjul|2.4|0.0041
-GNB|Bissau|1.9|0.0044
-GNQ|Ciudad de la Paz|1.7|0.0018
-GRC|Athens|10.4|0.3962|Orthodoxy|Democracy|hBWBWB
-GRD|St. George's|0.112|0
-GRL|Nuuk|0.056|0
-GTM|Guatemala City|18.3|0.0819
-GUF|Cayenne|0.3|0
-GUM|Hagåtña|0.154|0
-GUY|Georgetown|0.956|0.0041
-HKG|Hong Kong|7.5|0
-HMD|Heard I. and McDonald Is.|0|0
-HND|Tegucigalpa|10.2|0.075
-HRV|Zagreb|3.9|0.0189
-HTI|Port-au-Prince|11.9|0.0007
-HUN|Budapest|9.5|0.0522
-IDN|Jakarta|290.1|0.8337|Islam|Democracy|hRW
-IMN|Douglas|0.084|0
-IND|New Delhi|1429.4|2.6557|Hinduism|Democracy|hOWG+cB
-IOA|London (administration)|0|0
-IOT|London (administration)|0.003|0
-IRL|Dublin|5.5|0.0135
-IRN|Tehran|87.1|0.96|Islam|Theocracy|hGWR
-IRQ|Baghdad|46.1|0.193|Islam|Authoritarian|hRWK+cG
-ISL|Reykjavík|0.39|0
-ISR|Jerusalem|10.3|0.6345|Judaism|Democracy|hWB+cB
-ITA|Rome|58.9|0.1749|Catholicism|Democracy|vGWR
-JAM|Kingston|2.8|0.0085
-JEY|St. Helier|0.103|0
-JOR|Amman|11.9|0.1655|Islam|Monarchy|hKWG+tR
-JPN|Tokyo|122.4|0.303|Buddhism|Democracy|fW+cR
-KAS|Siachen Glacier|0|0
-KAZ|Astana|20.6|0.039|Islam|Authoritarian|fL+cY
-KEN|Nairobi|54.2|0.0241|Protestantism|Democracy|hKRG
-KGZ|Bishkek|7.4|0.0109
-KHM|Phnom Penh|17.8|0.1243
-KIR|South Tarawa|0.13|0
-KNA|Basseterre|0.047|0.0003
-KOR|Seoul|51.1|3.55|Protestantism|Democracy|fW+cR
-KWT|Kuwait City|4.9|0.0412
-LAO|Vientiane|7.7|0.0291
-LBN|Beirut|5.9|0.06|Islam|Democracy|hRWR+cG
-LBR|Monrovia|5.2|0.002
-LBY|Tripoli|7.5|0.2|Islam|Authoritarian|hRKG+cW
-LCA|Castries|0.18|0
-LIE|Vaduz|0.04|0
-LKA|Colombo (executive, judicial)|21.8|0.266
-LSO|Maseru|2.1|0.002
-LTU|Vilnius|2.9|0.029
-LUX|Luxembourg|0.691|0.0011
-LVA|Riga|1.8|0.0226
-MAC|Macau|0.686|0
-MAF|Marigot|0.032|0
-MAR|Rabat|37.3|0.3458|Islam|Monarchy|fR+cG
-MCO|Monaco|0.039|0.0003
-MDA|Chișinău|2.4|0.0631
-MDG|Antananarivo|32.7|0.0135
-MDV|Malé|0.515|0.004
-MEX|Mexico City|131.2|0.3825|Catholicism|Democracy|hGWR+cY
-MHL|Majuro|0.042|0
-MKD|Skopje|1.8|0.0129
-MLI|Bamako|23.9|0.021|Islam|Authoritarian|vGYR
-MLT|Valletta|0.588|0.002
-MMR|Naypyidaw|51.4|0.134|Buddhism|Authoritarian|hYGR
-MNE|Podgorica|0.623|0.0057
-MNG|Ulaanbaatar|3.6|0.1467|Buddhism|Democracy|vRBR
-MNP|Saipan|0.047|0
-MOZ|Maputo|35|0.0112
-MRT|Nouakchott|4.9|0.0158
-MSR|Brades (de facto)|0.0044|0
-MUS|Port Louis|1.2|0
-MWI|Lilongwe|21.2|0.0107
-MYS|Kuala Lumpur (de jure, legislative and royal)|34.4|0.1666|Islam|Monarchy|hRWRW
-NAM|Windhoek|3|0.0116
-NCL|Nouméa|0.27|0
-NER|Niamey|27.5|0.0391|Islam|Authoritarian|hOWG+cO
-NFK|Kingston|0.0022|0
-NGA|Abuja|223.8|0.143|Islam|Democracy|vGWG
-NIC|Managua|6.9|0.012
-NIU|Alofi|0.0019|0
-NLD|Amsterdam (official)|18.2|0.04
-NOR|Oslo|5.6|0.0654|Protestantism|Democracy|fR+cB
-NPL|Kathmandu|30|0.0966
-NRU|Yaren|0.012|0
-NZL|Wellington|5.4|0.012|Protestantism|Democracy|fB+cR
-OMN|Muscat|5.5|0.0426|Islam|Monarchy|hWRG+tR
-PAK|Islamabad|241.5|1.21|Islam|Conservatism|fG+cW
-PAN|Panama City|4.1|0
-PCN|Adamstown|5e-05|0
-PER|Lima|34.2|0.269|Catholicism|Democracy|vRWR
-PHL|Manila|114.8|0.2934|Catholicism|Democracy|hBR
-PLW|Ngerulmud|0.018|0
-PNG|Port Moresby|10.2|0.004
-POL|Warsaw|37.2|0.2105|Catholicism|Democracy|hWR
-PRI|San Juan|3.2|0
-PRK|Pyongyang|25.9|1.88|Atheism|Communism|hBRWRB
-PRT|Lisbon|11.4|0.0495
-PRY|Asunción|6.1|0.1784
-PSE|Ramallah|5.6|0
-PYF|Papeete|0.28|0
-QAT|Doha|3.4|0.0165
-ROU|Bucharest|19|0.1249|Orthodoxy|Democracy|vBYR
-RUS|Moscow|146|2.764|Orthodoxy|Authoritarian|hWBR
-RWA|Kigali|14.4|0.033
-SAU|Riyadh|35.3|0.257|Islam|Monarchy|fG+cW
-SDN|Khartoum|53.3|0.1043|Islam|Authoritarian|hRWK+tG
-SEN|Dakar|19.6|0.0136
-SGP|Singapore|6.2|0.3035
-SGS|King Edward Point|0|0
-SHN|Jamestown|0.0044|0
-SLB|Honiara|0.75|0
-SLE|Freetown|9.3|0.0085
-SLV|San Salvador|6|0.0125
-SMR|San Marino|0.034|0.0004
-SOM|Mogadishu|20.3|0.025|Islam|Authoritarian|fL+cW
-SPM|St. Pierre|0.0058|0
-SRB|Belgrade|6.5|0.0783
-SSD|Juba|15.8|0.09|Protestantism|Authoritarian|hKRG+tB
-STP|Sao Tome|0.235|0
-SUR|Paramaribo|0.617|0.0018
-SVK|Bratislava|5.4|0.0158
-SVN|Ljubljana|2.1|0.0072
-SWE|Stockholm|10.6|0.0364|Protestantism|Democracy|fB+cY
-SWZ|Lobamba (royal and legislative)|1.2|0.003
-SXM|Philipsburg|0.041|0
-SYC|Victoria|0.1|0.0004
-SYR|Damascus|26.5|0.3|Islam|Authoritarian|hRWK+cG
-TCA|Cockburn Town|0.046|0
-TCD|N'Djamena|20|0.0333|Islam|Authoritarian|vBYR
-TGO|Lomé|8.1|0.0138
-THA|Bangkok|70.3|0.5608|Buddhism|Monarchy|hRWBWR
-TJK|Dushanbe|10.7|0.0288
-TKM|Ashgabat|7.1|0.0365
-TLS|Dili|1.4|0.0022
-TON|Nukuʻalofa|0.104|0.0008
-TTO|Port of Spain|1.4|0.004
-TUN|Tunis|12|0.0358|Islam|Democracy|fR+cW
-TUR|Ankara|86.1|0.7339|Islam|Conservatism|fR+cW
-TWN|Taipei|23.2|1.8276
-TZA|Dodoma|70|0.107|Protestantism|Socialism|hGBY
-UGA|Kampala|45.9|0.055
-UKR|Kyiv|32.4|0.677|Orthodoxy|Democracy|hLY
-URY|Montevideo|3.5|0.0211
-USA|Washington, D.C.|341.8|2.145|Protestantism|Conservatism|US
-UZB|Tashkent|39|0.048|Islam|Authoritarian|hLWG
-VCT|Kingstown|0.1|0
-VEN|Caracas|28.6|0.131|Catholicism|Socialism|hYBR
-VGB|Road Town|0.031|0
-VIR|Charlotte Amalie|0.087|0
-VNM|Hanoi|102.3|5.45|Buddhism|Communism|fR+cY
-VUT|Port Vila|0.33|0
-WLF|Mata Utu|0.011|0
-WSM|Apia|0.218|0
-YEM|Aden (de facto)|32.7|0.04|Islam|Authoritarian|hRWK
-ZAF|Pretoria|63.5|0.0843|Protestantism|Democracy|hRWB+tG
-ZMB|Lusaka|23|0.0201
-ZWE|Harare|16.2|0.029
+USA|Washington|332.6|6.5|Protestantism|Conservatism|US
+CAN|Ottawa|40|0.9|Protestantism|Democracy|CA
+MEX|Mexico City|130|0.6|Catholicism|Democracy|hGWR+cY
+EGY|Cairo|100.8|1.2|Islam|Socialism|hRWK+cY
+LBY|Tripoli|7|0.2|Islam|Authoritarian|hRKG+cW
+DZA|Algiers|45|0.9|Islam|Socialism|vGW+cR
+MAR|Rabat|37|0.5|Islam|Monarchy|fR+cG
+TUN|Tunis|12|0.2|Islam|Democracy|fR+cW
+SDN|Khartoum|48|0.4|Islam|Authoritarian|hRWK+tG
+TCD|N'Djamena|18|0.1|Islam|Authoritarian|vBYR
+NER|Niamey|27|0.1|Islam|Authoritarian|hOWG+cO
+MLI|Bamako|23|0.1|Islam|Authoritarian|vGYR
+NGA|Abuja|223|0.4|Islam|Democracy|vGWG
+ETH|Addis Ababa|126|0.5|Orthodoxy|Socialism|hGYR+cL
+SOM|Mogadishu|18|0.05|Islam|Authoritarian|fL+cW
+KEN|Nairobi|55|0.2|Protestantism|Democracy|hKRG
+ZAF|Pretoria|60|0.4|Protestantism|Democracy|hRWB+tG
+COD|Kinshasa|102|0.2|Catholicism|Authoritarian|fL+cY
+AGO|Luanda|36|0.2|Catholicism|Socialism|hRK+cY
+TZA|Dodoma|65|0.2|Protestantism|Socialism|hGBY
+GHA|Accra|34|0.1|Protestantism|Democracy|hRYG+cK
+CMR|Yaounde|28|0.1|Catholicism|Authoritarian|vGRY
+CAF|Bangui|5.6|0.02|Protestantism|Authoritarian|hBWGY
+SSD|Juba|11|0.1|Protestantism|Authoritarian|hKRG+tB
+GBR|London|68|1.6|Protestantism|Conservatism|GB
+FRA|Paris|65|1.8|Catholicism|Democracy|vBWR
+DEU|Berlin|84|1.5|Protestantism|Democracy|hKRY
+ESP|Madrid|48|0.9|Catholicism|Democracy|hRYR
+ITA|Rome|59|1.1|Catholicism|Democracy|vGWR
+POL|Warsaw|38|0.9|Catholicism|Democracy|hWR
+UKR|Kyiv|37|2.0|Orthodoxy|Democracy|hLY
+RUS|Moscow|144|5.0|Orthodoxy|Authoritarian|hWBR
+TUR|Ankara|85|1.9|Islam|Conservatism|fR+cW
+SAU|Riyadh|36|1.2|Islam|Monarchy|fG+cW
+IRN|Tehran|89|1.8|Islam|Theocracy|hGWR
+IRQ|Baghdad|44|0.7|Islam|Authoritarian|hRWK+cG
+ISR|Jerusalem|9.7|1.4|Judaism|Democracy|hWB+cB
+SYR|Damascus|22|0.3|Islam|Authoritarian|hRWK+cG
+JOR|Amman|11|0.3|Islam|Monarchy|hKWG+tR
+ARE|Abu Dhabi|10|0.4|Islam|Monarchy|hGWK+tR
+OMN|Muscat|4.6|0.2|Islam|Monarchy|hWRG+tR
+YEM|Sanaa|34|0.2|Islam|Authoritarian|hRWK
+LBN|Beirut|5.5|0.1|Islam|Democracy|hRWR+cG
+CHN|Beijing|1410|5.5|Atheism|Communism|fR+cY
+IND|New Delhi|1428|4.0|Hinduism|Democracy|hOWG+cB
+PAK|Islamabad|240|1.6|Islam|Conservatism|fG+cW
+AFG|Kabul|42|0.2|Islam|Theocracy|vKRG
+KAZ|Astana|20|0.3|Islam|Authoritarian|fL+cY
+JPN|Tokyo|124|1.2|Buddhism|Democracy|fW+cR
+KOR|Seoul|52|1.7|Protestantism|Democracy|fW+cR
+PRK|Pyongyang|26|1.8|Atheism|Communism|hBRWRB
+IDN|Jakarta|277|1.2|Islam|Democracy|hRW
+THA|Bangkok|72|0.6|Buddhism|Monarchy|hRWBWR
+VNM|Hanoi|99|1.1|Buddhism|Communism|fR+cY
+PHL|Manila|117|0.4|Catholicism|Democracy|hBR
+MYS|Kuala Lumpur|34|0.2|Islam|Monarchy|hRWRW
+AUS|Canberra|26|0.4|Protestantism|Democracy|fB+cW
+NZL|Wellington|5.2|0.1|Protestantism|Democracy|fB+cR
+BRA|Brasilia|216|1.1|Catholicism|Democracy|fG+cY
+ARG|Buenos Aires|46|0.4|Catholicism|Democracy|hLWL+cY
+CHL|Santiago|19.6|0.3|Catholicism|Democracy|hWR+tB
+COL|Bogota|52|0.5|Catholicism|Democracy|hYBR
+PER|Lima|34|0.3|Catholicism|Democracy|vRWR
+VEN|Caracas|28|0.4|Catholicism|Socialism|hYBR
+BOL|La Paz|12|0.1|Catholicism|Socialism|hRYG
+CUB|Havana|11|0.2|Atheism|Communism|hBWBWB+tR
+SWE|Stockholm|10|0.3|Protestantism|Democracy|fB+cY
+NOR|Oslo|5.5|0.2|Protestantism|Democracy|fR+cB
+FIN|Helsinki|5.5|0.3|Protestantism|Democracy|fW+cB
+GRC|Athens|10|0.4|Orthodoxy|Democracy|hBWBWB
+ROU|Bucharest|19|0.3|Orthodoxy|Democracy|vBYR
+BLR|Minsk|9|0.3|Orthodoxy|Authoritarian|hRG
+UZB|Tashkent|35|0.3|Islam|Authoritarian|hLWG
+MNG|Ulaanbaatar|3.4|0.05|Buddhism|Democracy|vRBR
+MMR|Naypyidaw|54|0.5|Buddhism|Authoritarian|hYGR
+BGD|Dhaka|173|0.4|Islam|Democracy|fG+cR
