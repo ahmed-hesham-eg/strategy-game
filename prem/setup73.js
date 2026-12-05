@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('setup73.js@20261206120000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('setup73.js@20261206121000');/*bld*/
 /* MA 3 parity: the ATTACK SETUP screen, reshaped to Ahmed's own recording (catalogue
    MA3_AHMED_RECORDING_ATTACK_01, frames a_071 and a_075). Decision 78 in DECISIONS.md.
    SEEN in the footage and built to it: the two-sided header with both flags and names, a comparison bar
@@ -38,12 +38,23 @@ var UP0=window.atUpd;
 var GO0=window.atGo;
 var AD0=window.atkDays;
 
-/* ---------------- the cost is one sum, two currencies ----------------
-   cost = sum over the nine types of (count x that type's price); gold = ceil(sum x 0.01), oil = ceil(sum x 0.002).
-   The price of a type is its combat value (UNITS[].pw), so the sum is exactly the power the header prints and
-   every cost already shipping is unchanged. The unit's build price (UNITS[].coin) exists and is NOT used:
-   at 40 coins for infantry the fractions would have to drop to a quarter of their size to keep attacks in
-   range, which is a rebalance wearing a formula's clothes. Both the table and this reason are in DECISIONS. */
+/* ---------------- the cost: one sum, and four charges taken off it ----------------
+   The price of a type is its combat value (UNITS[].pw), so sum = the nine counts x their prices is exactly the
+   power the header prints, and every cost already shipping is unchanged. The unit's build price
+   (UNITS[].coin) exists and is NOT used: at 40 coins for infantry the fractions would have to drop to a
+   quarter of their size to keep attacks in range, which is a rebalance wearing a formula's clothes. Both the
+   table and this reason are in DECISIONS.
+   The line prints four figures and all four are really taken, in two places:
+     atGo() -> pay():              coins = ceil(sum x 0.01), oil = ceil(sum x 0.002)
+     the war47 wrapper, index.html:5719, after the order is queued:
+                                   iron = ceil(p x 0.0005 x (1 + d/900))
+                                   food = ceil(p x 0.001  x (1 + d/900))
+                                   oil += ceil(p x 0.002  x (d/900))
+   where p is the same attack power and d is the distance. So the oil on the line is the SUM of those two oil
+   charges, not one share of the sum, which is why it reads 19,265 on a 3,082,900 sum and not 6,166. The gate
+   compares every printed figure against what the treasury actually moves by, so the line cannot drift away
+   from the charges. (An earlier version of this comment said the oil was simply ceil(sum x 0.002); the
+   verifier measured the real charges and this comment now describes them.) */
 function sumOf(){var s=0;UNITS.forEach(function(u){s+=(AT.u[u.id]||0)*(u.pw||0)});return s}
 
 /* ---------------- the deployment point ----------------
