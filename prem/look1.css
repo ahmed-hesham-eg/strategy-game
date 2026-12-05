@@ -206,3 +206,19 @@ html body .dlg>.bn .m3fl:not(#z):before{content:""!important;position:absolute!i
 html body .dlg>.bn .m3fl.m3l:not(#z):before{left:var(--fw)!important;right:auto!important;transform:rotate(9deg)!important}
 html body .dlg>.bn .m3fl.m3r:not(#z):before{right:var(--fw)!important;left:auto!important;transform:rotate(-9deg)!important}
 html body .dlg>.bn .m3fl:not(#z):after{content:""!important;position:absolute!important;top:6px!important;width:var(--fw)!important;height:var(--fw)!important;border-radius:1px!important;background:linear-gradient(100deg,rgba(0,0,0,.26),rgba(0,0,0,0) 32%,rgba(255,255,255,.15) 54%,rgba(0,0,0,0) 72%,rgba(0,0,0,.22))!important;pointer-events:none!important;z-index:5!important}
+/* cloth 11.4% of the panel (a ~35px bbox once tilted at 390), top level with the band, pole shortened on short viewports (ref21 re-measured) */
+html body .dlg>.bn .m3fl:not(#z){--fw:7.2vw;--ph:min(15.6vw,10vh);width:calc(var(--fw) + 4px)!important;height:var(--ph)!important;top:0!important;overflow:visible!important;background:none!important;border:0!important;transform:none!important;padding:0!important}
+html body .dlg>.bn .m3fl.m3l:not(#z){left:calc(8px - var(--fw))!important;right:auto!important}
+html body .dlg>.bn .m3fl.m3r:not(#z){right:calc(8px - var(--fw))!important;left:auto!important}
+html body .dlg>.bn .m3fl:not(#z)>svg.fl{position:absolute!important;top:0!important;width:var(--fw)!important;height:var(--fw)!important;border-radius:1px!important;box-shadow:0 2px 6px rgba(0,0,0,.45)!important}
+html body .dlg>.bn .m3fl.m3l:not(#z)>svg.fl{left:0!important;right:auto!important;transform:rotate(-13deg) skewY(-4deg)!important}
+html body .dlg>.bn .m3fl.m3r:not(#z)>svg.fl{right:0!important;left:auto!important;transform:rotate(13deg) skewY(4deg)!important}
+html body .dlg>.bn .m3fl:not(#z):before{content:""!important;position:absolute!important;top:0!important;height:var(--ph)!important;width:4px!important;background:linear-gradient(#b39a63,#6b5733 50%,#2e2515)!important;clip-path:polygon(50% 100%,0 0,100% 0)!important;box-shadow:1px 0 2px rgba(0,0,0,.55)!important;z-index:4!important;transform-origin:bottom center!important}
+html body .dlg>.bn .m3fl.m3l:not(#z):before{left:var(--fw)!important;right:auto!important;transform:rotate(9deg)!important}
+html body .dlg>.bn .m3fl.m3r:not(#z):before{right:var(--fw)!important;left:auto!important;transform:rotate(-9deg)!important}
+html body .dlg>.bn .m3fl:not(#z):after{content:""!important;position:absolute!important;top:0!important;width:var(--fw)!important;height:var(--fw)!important;border-radius:1px!important;background:linear-gradient(100deg,rgba(0,0,0,.26),rgba(0,0,0,0) 32%,rgba(255,255,255,.15) 54%,rgba(0,0,0,0) 72%,rgba(0,0,0,.22))!important;pointer-events:none!important;z-index:5!important}
+html body .dlg>.bn .m3fl.m3l:not(#z):after{left:0!important;transform:rotate(-13deg) skewY(-4deg)!important}
+html body .dlg>.bn .m3fl.m3r:not(#z):after{right:0!important;left:auto!important;transform:rotate(13deg) skewY(4deg)!important}
+/* close X: centre just outside the panel's right edge, above the band, clear of the cloth and of the HUD */
+html body .dlg>.xb:not(#z){top:-20px!important;right:-30px!important}
+html body .dlg>.bkb:not(#z){top:-20px!important;right:38px!important}
