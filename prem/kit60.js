@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('kit60.js@20261205155000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('kit60.js@20261205160000');/*bld*/
 /* kit60.js: lane 2 item 3. Window animations, ghost close, number tick and flash, parallax. */
 (function(){
 'use strict';

@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('p3.js@20261205155000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('p3.js@20261205160000');/*bld*/
 
 /* p3_10_core.js (builder 2, phase 3, ideas 21-32): shared helpers, state S.p3 and the "Grand strategy" hub (Menu > Grand strategy).
    Every phase-3 system registers a screen here with P3.reg(). All state lives in S.p3 so it is saved and loaded with the game. */
@@ -4004,7 +4004,7 @@ if(/^#p3t97y6$/.test(location.hash)){setTimeout(function(){
   +'html body .dlg.bdlg .bgrid{grid-auto-rows:auto;align-items:start}'
   +'.bcard .bstat{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font:600 11px/13px Georgia,serif;color:#5a4a28;margin-top:1px}'
   +'.bcard .bstat span{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}'
-  +'.bcard .pcard2 .dt38{position:static!important;display:block!important;box-sizing:border-box!important;margin:3px auto 0!important;width:100%!important;max-width:100%!important;padding:1px 2px!important;white-space:normal!important;overflow:hidden;text-align:center;font-size:10px!important;line-height:11px!important}';
+  +'.bcard .pcard2 .dt38,.bcard .pcard2 .dtph98{display:block!important;position:static!important;box-sizing:border-box!important;margin:3px auto 0!important;width:100%!important;max-width:100%!important;height:26px!important;padding:1px 2px!important;overflow:hidden;text-align:center;font-size:10px!important;line-height:11px!important}.bcard .pcard2 .dtph98{visibility:hidden}.bcard .pcard2 .dt38 span{display:block;white-space:nowrap}';
  document.head.appendChild(st);
  function f(v){v=Math.round(v*100)/100;return typeof fmt==='function'?fmt(v):String(v)}
  const _r=renderBuild;
@@ -4013,13 +4013,18 @@ if(/^#p3t97y6$/.test(location.hash)){setTimeout(function(){
   document.querySelectorAll('.bcard').forEach(function(c){
    const mm=/openBuildModal\('(\w+)'\)/.exec(c.getAttribute('onclick')||'');if(!mm)return;const b=BYID[mm[1]];if(!b)return;
    c.querySelectorAll('.bstat').forEach(function(e){e.remove()});
-   const d38=c.querySelector('.dt38'),pc=c.querySelector('.pcard2');if(d38&&pc)pc.appendChild(d38);
+   const d38=c.querySelector('.dt38'),pc=c.querySelector('.pcard2');c.querySelectorAll('.dtph98').forEach(function(e){e.remove()});
+   if(d38&&pc){const q=(S.bq&&S.bq[b.id])||0,dm=/(\d{1,2}-\d{1,2}-\d{4})/.exec(d38.textContent),dd=dm?dm[1]:d38.textContent.replace(/^\+\d+\s*/,'');
+    d38.innerHTML='<span>+'+(q>0?q:(/^\+(\d+)/.exec(d38.textContent)||[0,0])[1])+'</span><span>'+dd+'</span>';pc.appendChild(d38)}
+   else if(pc)pc.insertAdjacentHTML('beforeend','<div class="dtph98" aria-hidden="true"></div>');
    if(b.cat==='p')return;
    let h='';
    if(b.out){const k=Object.keys(b.out)[0];h+='<span title="Production per day">'+ic(k==='coins'?'coin':k,12)+'+'+f(b.out[k]*m)+'/day</span>'}
    if(b.use)h+='<span title="Electricity use">'+ic('bolt',11)+'-'+f(b.use)+'</span>';
    if(!h)return;
    const nm=c.querySelector('.bname');if(nm)nm.insertAdjacentHTML('afterend','<div class="bstat">'+h+'</div>')});
+ try{const rows={};document.querySelectorAll('.bcard').forEach(function(c){const f=c.querySelector('.pcard2');if(!f)return;f.style.minHeight='';(rows[c.offsetTop]=rows[c.offsetTop]||[]).push(f)});
+  Object.keys(rows).forEach(function(k){const fs=rows[k];const mx=Math.max.apply(null,fs.map(function(f){return f.offsetHeight}));if(mx>0)fs.forEach(function(f){f.style.minHeight=mx+'px'})})}catch(e){console.log('bld98 rows',e)}
  }catch(e){console.log('bld98',e)}return r};
  if(/^#p3t98/.test(location.hash)){setTimeout(function(){const out={err:[],tabs:{}};
   try{S.name='T';S.pick=false;beginGame('EGY');closeModal();S.speed=0;S.coins=1e8;for(const k in S.res)if(typeof S.res[k]==='number')S.res[k]=1e7;
@@ -4028,11 +4033,13 @@ if(/^#p3t97y6$/.test(location.hash)){setTimeout(function(){
     const cards=[].slice.call(document.querySelectorAll('.bcard'));const rows={};let ov=0,nostat=0,dt=0,dtbad=0;
     cards.forEach(function(c){const id=/openBuildModal\('(\w+)'\)/.exec(c.getAttribute('onclick')||'')[1],b=BYID[id],r=c.getBoundingClientRect(),nm=c.querySelector('.bname').getBoundingClientRect();
      if(b.cat!=='p'&&(b.out||b.use)&&!c.querySelector('.bstat'))nostat++;
-     const d=c.querySelector('.dt38');if(S.bq[id]>0){dt++;const fc=c.querySelector('.pcard2').getBoundingClientRect(),dr=d&&d.getBoundingClientRect();if(!d||!c.querySelector('.pcard2 .dt38')||dr.top<fc.top||dr.bottom>fc.bottom+1||dr.left<fc.left-1||dr.right>fc.right+1||d.scrollWidth>d.clientWidth+1)dtbad++}
-     const kids=[].slice.call(c.querySelectorAll('.bname,.bstat,.dt38'));kids.forEach(function(k){if(k.getBoundingClientRect().bottom>r.bottom+1)ov++});
+     const d=c.querySelector('.dt38');if(S.bq[id]>0){dt++;const fc=c.querySelector('.pcard2').getBoundingClientRect(),dr=d&&d.getBoundingClientRect();if(!d||!c.querySelector('.pcard2 .dt38')||dr.top<fc.top||dr.bottom>fc.bottom+1||dr.left<fc.left-1||dr.right>fc.right+1||d.scrollWidth>d.clientWidth+1||[].some.call(d.children,function(s){return s.scrollWidth>s.clientWidth+1})||d.children.length!==2||!c.querySelector('.bcnt .grn')||c.querySelector('.bcnt .grn').textContent.trim()!==d.children[0].textContent)dtbad++}
+     const kids=[].slice.call(c.querySelectorAll('.bname,.bstat,.dt38'));kids.forEach(function(k){if(k.getBoundingClientRect().bottom>r.bottom+1){ov++;(out.dbg=out.dbg||[]).push(ct[0]+':'+id+':'+k.className+':'+Math.round(k.getBoundingClientRect().bottom)+'>'+Math.round(r.bottom))}});
      (rows[Math.round(r.top)]=rows[Math.round(r.top)]||[]).push(r)});
     const tops=Object.keys(rows).map(Number).sort(function(a,b){return a-b});
     tops.forEach(function(t,i){if(i===0)return;const prev=rows[tops[i-1]].reduce(function(m,r){return Math.max(m,r.bottom)},0);if(prev>t+1)ov++});
+    const faces={};cards.forEach(function(c){const r=c.querySelector('.pcard2').getBoundingClientRect();(faces[Math.round(c.getBoundingClientRect().top)]=faces[Math.round(c.getBoundingClientRect().top)]||[]).push(Math.round(r.height))});
+    Object.keys(faces).forEach(function(k){const f=faces[k];if(!cards.some(function(c){return Math.round(c.getBoundingClientRect().top)==k&&c.querySelector('.dt38')}))return;if(Math.max.apply(null,f)-Math.min.apply(null,f)>1&&f.length>1){ov++;(out.dbg=out.dbg||[]).push(ct[0]+':faces:'+f.join(','))}});
     out.tabs[ct[0]]={cards:cards.length,ov:ov,nostat:nostat,dt:dt,dtbad:dtbad};
     if(ov)out.err.push('overlap in '+ct[0]);if(nostat)out.err.push('card without numbers in '+ct[0]);if(dtbad)out.err.push('finish date not inside its card in '+ct[0]);if(!dt)out.err.push('no queued card with a date in '+ct[0])})
   }catch(e){out.err.push(String(e&&e.message||e))}
