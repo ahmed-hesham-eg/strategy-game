@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('un80.js@20261206001500');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('un80.js@20261206010000');/*bld*/
 /* prem/un80.js (pk94): MA 3's United Nations cluster, the organisations grid with its admission
    dialog, and the festivals shop. Built from MA3_BUILD_BRIEFS sections 7, 8 and 9 and the decisions
    in section 6.7, 6.8 and 6.9 (all DECIDED 2026-12-05).
@@ -94,7 +94,7 @@ var CATS=[{k:'army',n:'Military Unit Training Embargo',glyph:'tank',
   {k:'tax',n:'Tax Resolution',glyph:'blast',desc:'',tgt:'state'}];
 
 function pct(v,t){v=+v||0;t=+t||1;return Math.max(0,Math.min(100,Math.floor(v/t*100)))}
-function st(){if(!S.un80)S.un80={mem:{},rev:{},res:[]};if(!S.un80.mem)S.un80.mem={};if(!S.un80.rev)S.un80.rev={};if(!S.un80.res)S.un80.res=[];return S.un80}
+function st(){if(!S.un80)S.un80={mem:{},rev:{},res:[],hist:[]};if(!S.un80.mem)S.un80.mem={};if(!S.un80.rev)S.un80.rev={};if(!S.un80.res)S.un80.res=[];if(!S.un80.hist)S.un80.hist=[];return S.un80}
 function isMember(id){var m=st().mem[id];return !!(m&&m.on)}
 function inReview(id){var r=st().rev[id];return !!(r&&S.day<r)}
 function reviewLeft(id){var r=st().rev[id];return r?Math.max(0,r-S.day):0}
@@ -164,6 +164,9 @@ function css(){if(document.getElementById('un80css'))return;
  +'.u80row .u80ten,.u80row .u80neu{white-space:nowrap}'
  +'.u80pin{position:relative}.u80lk{position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:50%;background:#4a3a1a;display:flex;align-items:center;justify-content:center;border:1px solid #2a1f08}'
  +'.u80ten{color:#c0642a;font-weight:700;font-size:11px}.u80neu{color:#8a8478;font-weight:700;font-size:11px}'
+ +'.u80fri{color:#2f6a9a;font-weight:700;font-size:11px}.u80har{color:#2f8a3f;font-weight:700;font-size:11px}'
+ +'.u80row .u80fri,.u80row .u80har{white-space:nowrap}'
+ +'.u80srt{flex:none;display:flex;align-items:center;gap:4px;background:#f4ecd8;border-radius:6px;padding:2px 6px;font:700 11px Georgia,serif;color:#1c5a4a;cursor:pointer;white-space:nowrap}'
  +'.u80pin{flex:none;width:28px;height:28px;border-radius:6px;background:linear-gradient(#2f8a74,#1c5a4a);display:flex;align-items:center;justify-content:center;cursor:pointer}'
  +'@media (max-width:520px){.u80b{grid-template-columns:repeat(4,1fr);gap:5px}.u80bn{min-height:84px;padding:6px 2px 4px}.u80bn .em{width:26px;height:26px}.u80bn .nm{font-size:8px}.u80fc .ph{height:44px}}';
   document.head.appendChild(s)}
@@ -173,7 +176,7 @@ U80.openHub=function(){css();
   /* six tiles, three across two rows. The tile art is a placeholder glyph: MA 3's six pictures are
      not in the screens we hold. PLACEHOLDER (brief 9.1 fixes the six names and their order). */
   var tiles=[['United Nations','UN80.openPanel()','un'],['International Organizations','UN80.openOrgs()','embassy'],
-             ['Relationship Level','','shake'],['Help','','info'],
+             ['Relationship Level','UN80.openDipl()','shake'],['Help','','info'],
              ['Religion','','dome'],['Ideology','','parl']];
   var h='<div class="u80g">'+tiles.map(function(t){
     return '<div class="u80t" '+(t[1]?'onclick="'+t[1]+'"':'')+'>'
@@ -248,6 +251,14 @@ function tickReview(){try{var u=st(),k;for(k in u.rev){if(S.day>=u.rev[k]){u.mem
   if(typeof wnews==='function')wnews('Admitted to the '+orgById(k).n)}}}catch(e){}}
 setInterval(tickReview,1500);
 
+/* a resolution that reaches its expiry is decided and moves to the year's history: it passes on a
+   majority of the weights, ours, because the recording shows the bar and not the rule (DECISIONS 67). */
+function tickRes(){try{var u=st();if(!u.res||!u.res.length)return;var keep=[];
+  u.res.forEach(function(r){if(S.day>=r.exp){r.out=(r.forN>r.againstN)?'passed':'rejected';r.dec=S.day;u.hist.push(r);
+    if(typeof wnews==='function')wnews('Resolution '+(r.out==='passed'?'passed':'rejected')+': '+r.cat)}else keep.push(r)});
+  u.res=keep}catch(e){}}
+setInterval(tickRes,1500);
+
 /* ---------------- festivals (row 60) ---------------- */
 U80.openFest=function(){css();if(!FEST_ON())return;
   var h='<div class="u80f">'+FEST.map(function(f){
@@ -260,23 +271,30 @@ U80.openPanel=function(){css();
   var u=st();
   var cards=u.res.map(function(r,i){
     var cat=CATS.filter(function(c){return c.k===r.cat})[0]||CATS[0];
-    var left=Math.max(0,r.exp-S.day),share=r.forN+r.againstN?Math.round(r.forN/(r.forN+r.againstN)*100):0;
+    var share=r.forN+r.againstN?Math.round(r.forN/(r.forN+r.againstN)*100):0;
     return '<div class="u80row" style="flex-direction:column;align-items:stretch;gap:6px">'
       +'<div style="display:flex;align-items:center;gap:8px"><span>'+glyph(cat.glyph,18)+'</span>'
       +'<span style="flex:1;font-weight:700">'+cat.n+' ('+dstr80(r.exp)+')</span></div>'
       +'<div style="display:flex;align-items:center;gap:8px"><div class="btn" style="flex:none" onclick="UN80.readMore('+i+')">Read More</div>'
-      +'<span style="display:flex;align-items:center;gap:4px">'+ic('clock',14)+left+'</span>'
+      +'<span style="display:flex;align-items:center;gap:4px" title="states voting">'+ic('clock',14)+(r.states||0)+'</span>'
       +'<div class="u80p"><i style="width:'+share+'%"></i></div></div></div>'}).join('');
+  var hist=(u.hist||[]).slice().reverse().map(function(r){
+    var cat=CATS.filter(function(c){return c.k===r.cat})[0]||CATS[0],ok=r.out==='passed';
+    return '<div class="u80row">'+glyph(cat.glyph,16)+'<div style="flex:1;min-width:0">'
+      +'<div class="nm">'+cat.n+'</div><div style="font-size:10px;color:#6a5f4a">'+dstr80(r.exp)+'</div></div>'
+      +'<span class="'+(ok?'u80har':'u80ten')+'">'+(ok?'Passed':'Rejected')+'</span></div>'}).join('');
   var h='<div style="font:700 12px Georgia,serif;color:#1c5a4a;background:#d8e8e0;border-radius:6px;padding:5px 8px;margin-bottom:6px">Voting is in progress</div>'
     +'<div style="background:#f4ecd8;border-radius:6px;padding:8px;margin-bottom:10px">'
     +'<div class="btn teal" style="width:100%;text-align:center;background:linear-gradient(#2f8a74,#1c5a4a);color:#fff" onclick="UN80.openResDialog()">Introduce Draft Resolution</div></div>'
-    +'<div style="font:700 12px Georgia,serif;color:#1c5a4a;background:#d8e8e0;border-radius:6px;padding:5px 8px;margin-bottom:6px">Current resolutions</div>'
-    +(cards||'<div class="u80row" style="opacity:.75">No resolutions yet.</div>');
+    +(cards?'<div style="font:700 12px Georgia,serif;color:#1c5a4a;background:#d8e8e0;border-radius:6px;padding:5px 8px;margin-bottom:6px">Current resolutions</div>'+cards:'')
+    +(cards||hist?'':'<div class="u80row" style="opacity:.75">No resolutions yet.</div>')
+    +(hist?'<div style="font:700 12px Georgia,serif;color:#1c5a4a;background:#d8e8e0;border-radius:6px;padding:5px 8px;margin:10px 0 6px">Resolution History for the year</div>'+hist:'');
   sheet('United Nations',h,'<div class="u80ft">'+backBtn('UN80.openHub()')+'<div class="btn" onclick="UN80.openDipl()">Diplomacy</div></div>')};
 
 U80.readMore=function(i){var r=st().res[i];if(!r)return;var cat=CATS.filter(function(c){return c.k===r.cat})[0]||CATS[0];
   sheet(cat.n+' ('+dstr80(r.exp)+')','<div style="font-size:12px;color:#2a1a00;line-height:1.35">'+cat.desc+'</div>'
-    +'<div class="u80v"><div class="bd">FOR: <span style="color:#2f8a3f">'+fc(r.forN)+'</span> &nbsp; AGAINST: <span style="color:#b0342a">'+fc(r.againstN)+'</span></div></div>'
+    +'<div class="u80v"><div class="bd">FOR: <span style="color:#2f8a3f">'+fc(r.forN)+'</span> ('+(r.forS||0)+' states) &nbsp; AGAINST: <span style="color:#b0342a">'+fc(r.againstN)+'</span> ('+(r.againstS||0)+' states)</div>'
+    +'<div style="font-size:11px;color:#5a5040;margin-top:4px">'+(r.states||0)+' of '+(live().length+1)+' states voting. A resolution passes on a majority of the weights (ours).</div></div>'
     +'<div style="font-size:12px;color:#3a2a10">Voting timeframe: 30 d. &nbsp; Expires '+tstr80(r.exp)+'</div>',
     '<div class="btn" onclick="UN80.openPanel()">Back</div>')};
 
@@ -303,7 +321,7 @@ U80.openResDialog=function(){css();
     +second
     +'<div class="u80bar">Voting timeframe: 30 d. '+ic('clock',14)+'</div>'
     +'<div class="u80v"><div class="hd" onclick="UN80.toggleVotes()"><span>Estimated number of votes:</span><span>'+(U80.votesOpen?'&#9650;':'&#9660;')+' <b style="opacity:.6">(i)</b></span></div>'
-    +(U80.votesOpen?'<div class="bd">FOR: <span style="color:#2f8a3f">'+fc(f.forN)+'</span><br>AGAINST: <span style="color:#b0342a">'+fc(f.againstN)+'</span></div>':'')+'</div>';
+    +(U80.votesOpen?'<div class="bd">FOR: <span style="color:#2f8a3f">'+fc(f.forS)+'</span><br>AGAINST: <span style="color:#b0342a">'+fc(f.againstS)+'</span></div>':'')+'</div>';
   sheet('Draft resolution',h,'<div class="u80ft"><div class="btn" onclick="UN80.openPanel()">Cancel</div>'
     +'<div class="btn teal" onclick="UN80.add()">Add</div></div>',true)};
 U80.pickCat=function(k){var c=CATS.filter(function(x){return x.k===k})[0];if(!c||!c.active)return; /* U1 */
@@ -318,15 +336,39 @@ U80.pickState=function(){ /* the plain alphabetical flag list, no search (row 76
   fmodal(mdl('<div class="bn"><span>Choose a state</span></div>'+h+'<div class="mfoot"><div class="btn" onclick="UN80.openResDialog()">Back</div></div>',true))};
 U80.setState=function(i){U80.dlg.tgt=i;U80.openResDialog()};
 
-/* U2: the FOR/AGAINST block is a forecast from one documented placeholder model:
-   allied states vote for, hostile states against, neutral states split by tension. */
+/* ---- UN vote weights: one per state, never one global number ----
+   The recording's votes table is seen data and is pinned exactly. Every other state derives its own
+   weight from its own population and army, so no two states share a number by default.
+   OURS: the formula is ours, not MA 3's (DECISIONS 66). */
+var WSEEN={AFG:8,ALB:4,DZA:14,AND:2,AGO:10,ARG:36,ARM:2,CHN:100,JPN:92,GBR:64,CAN:68,VAT:50};
+function wt80(iso){
+  if(WSEEN[iso]!=null)return WSEEN[iso];
+  var c=CD[iso]||{},pop=Math.max(1,+c.pop||1),ar=Math.max(0,+c.army||0);
+  if(!wt80.lo){/* only states with a population set the floor: a zero-pop entry would drag it to 1 */
+    var P=Object.keys(CD).map(function(k){return +CD[k].pop||0}).filter(function(x){return x>0});
+    var A=Object.keys(CD).map(function(k){return Math.max(0,+CD[k].army||0)});
+    wt80.lo=Math.min.apply(null,P);wt80.hi=Math.max.apply(null,P);wt80.am=Math.max.apply(null,A)||1}
+  var t=(Math.log(pop)-Math.log(wt80.lo))/(Math.log(wt80.hi)-Math.log(wt80.lo));
+  t=Math.pow(Math.max(0,Math.min(1,t||0)),0.85);
+  var a=ar>1?Math.min(1,Math.log(ar)/Math.log(wt80.am)):0;
+  /* the same 1..100 band the seen values sit on, so the largest state lands near the top of it.
+     The army only scales the population term, it is not added to it: added, a tiny territory with a
+     small garrison climbed into the teens while the seen Andorra sits at 2. */
+  return Math.max(1,Math.min(100,Math.round(1+99*t*(0.8+0.2*a))))}
+U80.wt=wt80;   /* exposed so a gate or a probe can read one state's weight */
+
+/* U2: the FOR/AGAINST block is a forecast from one documented model: a state at 65 relations or
+   better votes for, 35 or less against, and in between votes with the side its tension leans to.
+   Each state casts ONE vote carrying its own weight (wt80), so the weights decide the outcome. The
+   tally also counts the states on each side, because the panel's clock number is a count of states
+   voting, not a weight total (DECISIONS 67). */
 function forecast(d){
-  var L=live(),forN=0,againstN=0;
-  L.forEach(function(i){var r=S.rel[i]||50;
-    if(r>=65)forN+=Math.round(CD[i].army||1);
-    else if(r<=35)againstN+=Math.round(CD[i].army||1);
-    else{var t=Math.max(0,Math.min(1,(50-r)/30));forN+=Math.round((CD[i].army||1)*(1-t)/2);againstN+=Math.round((CD[i].army||1)*(t+1)/2)}});
-  return {forN:forN,againstN:againstN}}
+  var L=live(),forN=0,againstN=0,forS=0,againstS=0;
+  L.forEach(function(i){var r=S.rel[i]||50,w=wt80(i),side;
+    if(r>=65)side=1;else if(r<=35)side=0;else side=((50-r)/30)<0.5?1:0;
+    if(side){forN+=w;forS++}else{againstN+=w;againstS++}});
+  forN+=wt80(MY);forS++;   /* the player's own state votes for the draft it introduced */
+  return {forN:forN,againstN:againstN,forS:forS,againstS:againstS,states:forS+againstS}}
 
 /* U3: Add introduces the resolution; the player's own vote is implicit and counted in the forecast.
    U4: the day count on the card is days left before the resolution's own expiry, from the timeframe. */
@@ -334,19 +376,27 @@ U80.add=function(){var d=U80.dlg,cat=CATS.filter(function(c){return c.k===d.cat}
   if(cat.tgt==='state'&&!d.tgt){toast('Pick a state first');return}
   var f=forecast(d),months=TF[d.tf][1];
   st().res.push({cat:d.cat,tgt:cat.tgt==='product'?d.prod:d.tgt,months:months,day0:S.day,exp:S.day+Math.round(months*30),
-    forN:f.forN,againstN:f.againstN});
+    forN:f.forN,againstN:f.againstN,forS:f.forS,againstS:f.againstS,states:f.states});
   if(typeof wnews==='function')wnews('A draft resolution was introduced: '+cat.n);
   U80.openPanel()};
 
 /* ---------------- state diplomacy list (row 78) ---------------- */
+/* the four bands. Tension at 35 or below and neutrality above it are seen; friendship and harmony
+   are ours, the other three bands evenly spaced above the tension edge (DECISIONS 68). */
+function band80(r){return r<=35?['tension','u80ten']:r<=66?['neutrality','u80neu']:r<=79?['friendship','u80fri']:['harmony','u80har']}
+U80.dsort=U80.dsort||0;   /* 0 by name, 1 by level high first, 2 by level low first */
+U80.dsortNext=function(){U80.dsort=(U80.dsort+1)%3;U80.openDipl()};
 U80.openDipl=function(){css();
-  var L=live().sort(function(a,b){return CD[a].name<CD[b].name?-1:1});
+  var L=live(),sortWord=U80.dsort===0?'State':(U80.dsort===1?'Level (high first)':'Level (low first)');
+  L.sort(function(a,b){if(U80.dsort===0)return CD[a].name<CD[b].name?-1:1;
+    var x=Math.round(S.rel[a]||50),y=Math.round(S.rel[b]||50);
+    if(x!==y)return U80.dsort===1?y-x:x-y;return CD[a].name<CD[b].name?-1:1});
   /* the bracket carries that row's own diplomacy value, not a count of states: footage shows the
      numbers running 48, 49, 50, 49 down one list, and a single state's own panel reads
      "neutrality (50)" for itself. A count of states cannot change row to row. The class words and
      their 35/65 thresholds are ours. DECISIONS 64. */
   var body=L.map(function(i,n){
-    var r=Math.round(S.rel[i]||50),low=r<=35,cls=low?'u80ten':'u80neu',show=(low?'tension':'neutrality')+' ('+r+')';
+    var r=Math.round(S.rel[i]||50),bd=band80(r),cls=bd[1],show=bd[0]+' ('+r+')';
     return '<div class="u80row">'+flag(i)+'<span class="nm">'+CD[i].name+'</span>'
       +'<span class="'+cls+'">'+show+'</span>'
       /* the first row's pin is locked: the lock IS that row's pin, in the same 28px slot, so the row
@@ -358,8 +408,8 @@ U80.openDipl=function(){css();
       +'</div>'
       +'</div>'}).join('');
   var h='<div style="display:flex;align-items:center;gap:8px;font:700 12px Georgia,serif;color:#1c5a4a;background:#d8e8e0;border-radius:6px;padding:5px 8px;margin-bottom:6px">'
-    +'<span style="flex:1">&#9660; State</span><span>Diplomacy</span></div>'+body;
-  sheet('State diplomacy',h,'<div class="u80ft">'+backBtn('UN80.openPanel()')+'<div class="btn" onclick="UN80.openRatings()">Ratings</div></div>')};
+    +'<span class="u80srt" onclick="UN80.dsortNext()">&#9660; '+sortWord+'</span><span style="flex:1;text-align:right">Diplomacy</span></div>'+body;
+  sheet('Relationship Level',h,'<div class="u80ft">'+backBtn('UN80.openPanel()')+'<div class="btn" onclick="UN80.openRatings()">Ratings</div></div>')};
 U80.pin=function(i){try{closeModal();centerOn(i,1.6)}catch(e){} };
 
 /* ---------------- the ratings explainer (row 79) ---------------- */
