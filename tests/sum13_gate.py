@@ -23,8 +23,23 @@ for(var i=0;i<seeds.length;i++){S.taxes=seeds[i][0];S.taxr=seeds[i][1];S.appr=se
  // monthly
  var rep=[].slice.call(document.querySelectorAll('.sbody div[style*="justify-content:space-between"]')).map(function(d){return [d.children[0].textContent,sgn(d.children[1].textContent)]});
  var g=function(re){var f=rep.find(function(p){return re.test(p[0])});return f?f[1]:NaN};
- var mt=g(/taxes/),mo=g(/Other income/),mm=g(/Ministries/),mi=g(/Debt interest/),mn=g(/^Net/);
+ var mt=g(/taxes/),mo=g(/balancing figure/),mm=g(/Ministries/),mi=g(/Debt interest/),mn=g(/^Net/);
  n++;if(mt+mo+mm+mi!==mn)bad.push('seed'+i+' monthly '+mt+'+'+mo+''+mm+''+mi+'!='+mn);
+}
+{
+ // plug row: same name on both tabs, colour follows sign
+ function rgb(c){var m=/(\d+)\D+(\d+)\D+(\d+)/.exec(c);return m?[+m[1],+m[2],+m[3]]:[0,0,0]}
+ function isGreen(c){var k=rgb(c);return k[1]>k[0]+20}
+ var Bs=Object.assign({},S.bcnt);Object.keys(S.bcnt).forEach(function(k){S.bcnt[k]=0});S.fin12=[{d:30,tax:3000,oth:-2400,min:900,int:0,net:-300}];
+ openNation('bud');await sl(200);
+ var dr=[].slice.call(document.querySelectorAll('.sbody .row[data-b50]')).filter(function(r){return /balancing figure|Other/.test(r.firstChild.textContent)})[0];
+ var mr=[].slice.call(document.querySelectorAll('.sbody div[style*="justify-content:space-between"]')).filter(function(d){return /balancing figure|Other/.test(d.children[0].textContent)})[0];
+ var dn=dr&&dr.firstChild.textContent,mn2=mr&&mr.children[0].textContent;n++;if(!dn||dn!==mn2||!/balancing figure/.test(dn))bad.push('plug names daily "'+dn+'" monthly "'+mn2+'"');
+ [[dr&&dr.querySelector('.rv'),'daily'],[mr&&mr.children[1],'monthly']].forEach(function(p){if(!p[0]){bad.push('plug row missing '+p[1]);return}n++;var v=sgn(p[0].textContent);if(v<0&&isGreen(getComputedStyle(p[0]).color))bad.push('plug '+p[1]+' prints '+p[0].textContent+' in a positive colour')});
+ S.bcnt=Bs;
+ // Borrow and Repay rows hold at a huge debt
+ ex().debt=1157820000;S.coins=1e9;openNation('bud');await sl(200);
+ [].slice.call(document.querySelectorAll('.sbody .row')).filter(function(r){return /^(Borrow|Repay) /.test(r.firstChild.textContent)}).forEach(function(r){var b=r.querySelector('.btn'),rr=r.getBoundingClientRect(),br=b.getBoundingClientRect(),lr=r.firstChild.getBoundingClientRect();n++;if(br.bottom>rr.bottom+1||br.top<rr.top-1||lr.height>24)bad.push(r.firstChild.textContent+' clips: button '+Math.round(br.top)+'-'+Math.round(br.bottom)+' row '+Math.round(rr.top)+'-'+Math.round(rr.bottom)+' label h '+Math.round(lr.height))});
 }
 return JSON.stringify({n:n,bad:bad,err:window.ERRSUM13||null})})()
 """
@@ -40,12 +55,12 @@ try:
     while True:
       r=json.loads(ws.recv())
       if r.get('id')==n[0]:return r.get('result',r.get('error'))
-  cmd('Page.enable');cmd('Runtime.enable');cmd('Emulation.setDeviceMetricsOverride',width=844,height=477,deviceScaleFactor=1,mobile=False)
+  cmd('Page.enable');cmd('Runtime.enable');cmd('Emulation.setDeviceMetricsOverride',width=390,height=844,deviceScaleFactor=1,mobile=False)
   cmd('Page.navigate',url='file://%s#sc9:EGY:3:map'%F);time.sleep(7)
   r=cmd('Runtime.evaluate',expression=JS,returnByValue=True,awaitPromise=True);v=r.get('result',{}).get('value')
   if not v: print('GATE ERROR',json.dumps(r)[:600]);sys.exit(2)
   d=json.loads(v)
   print('SUM13 GATE','PASS' if not d['bad'] and not d['err'] else 'FAIL',d['n'],'rows',len(d['bad']),'failing')
-  for b in d['bad'][:8]:print('  FAIL',b)
+  for b in d['bad'][:80]:print('  FAIL',b)
   sys.exit(0 if not d['bad'] and not d['err'] else 1)
 finally: p.terminate()
