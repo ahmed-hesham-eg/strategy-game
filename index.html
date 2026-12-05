@@ -718,7 +718,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
-<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261205125500"><script src="prem/early60.js?v=20261205125500"></script><!--/early60-->
+<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261205130500"><script src="prem/early60.js?v=20261205130500"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
@@ -1187,6 +1187,8 @@ function bgems(b,q){return Math.max(1,Math.ceil(b.days*.8*Math.pow(q,.8)))}
 function rushCost50(kind){if(kind==='build'){const b=BYID[BM.id];return Math.max(2,Math.ceil(b.days*1.5*Math.pow(BM.q,.8)))}return Math.max(2,Math.ceil(tuDays()*1.2*Math.pow(TU.q,.8)))}
 function rushBlock50(){if(S.rushCd&&S.day<S.rushCd)return 'Rush crews are resting: available in '+(S.rushCd-S.day)+' days (last rush Day '+(S.rushCd-20)+', cooldown 20 days)';return null}
 function canPay(cost){for(const r in cost){if((r==='coins'?S.coins:S.res[r])<cost[r])return false}return true}
+/* pk85: a ledger of one-off payments, so the monthly letter can name what bent the month away from the daily rate */
+(function(){try{window.__oo22=window.__oo22||[];var _p=pay;pay=function(c){try{if(c&&c.coins>0)window.__oo22.push({d:S.day||0,amt:Math.round(c.coins),l:window.__ooL||''})}catch(e){}return _p.apply(this,arguments)}}catch(e){}})();
 function pay(cost){for(const r in cost){if(r==='coins')S.coins-=cost[r];else S.res[r]-=cost[r]}}
 function give(rw){for(const r in rw){if(r==='coins')S.coins+=rw[r];else if(r==='gems')S.gems+=rw[r];else if(r==='xp')S.xp+=rw[r];else S.res[r]=(S.res[r]||0)+rw[r]}}
 /* ================= TICK ================= */
@@ -3273,7 +3275,7 @@ function openScene9(){const it=S.scene9;if(!it){openChron9();return}const c=card
  h+='<div style="height:'+_ah+'px;border-radius:8px;overflow:hidden;border:2px solid #b8912f;flex:none;display:flex;justify-content:center;background:#2a3a4a;position:relative"><div style="width:'+(_ah*2)+'px;height:'+_ah+'px">'+actThumb(c.ev.art||evArt13(c.ev.id,c.cat),_ah-1).replace('slice','meet')+'</div><span style="position:absolute;left:6px;bottom:4px;font-size:11px;color:#fff;text-shadow:0 1px 2px #000">'+CATNAME10[c.cat]+'</span></div>';
  h+='<div class="itext" style="max-height:none;overflow:visible"><p class="pt" style="font-size:12px">'+c.text+'</p>';
  const why=tk.whyE||'';
- if(why)h+='<p class="pt" style="font-size:12px"><b>Why now:</b> '+why+' <span style="text-decoration:underline;cursor:pointer;color:#e6c25a;font-weight:700;white-space:nowrap" onclick="whyChain9()">Why is this happening? &#8250;</span></p>';
+ if(why)h+='<p class="pt" style="font-size:12px"><b>Why now:</b> '+why+' <span style="background:#5a3f12;color:#f6e7c6;border-radius:6px;padding:1px 7px;font-weight:700;cursor:pointer;white-space:nowrap" onclick="whyChain9()">Why is this happening? &#8250;</span></p>';
  if(ev.mean)h+='<p class="pt" style="font-size:12px"><b>What it means for you:</b> '+tok10(ev.mean,tk)+'</p>';
  const AORD=({economy:['fin','ppl','war'],military:['war','for','fin'],politics:['ppl','for','fin'],energy:['fin','ppl','war'],disaster:['ppl','fin','war'],health:['ppl','fin','war'],diplomacy:['for','fin','war'],media:['ppl','spy','for'],crisis:['for','war','fin']})[c.cat]||['war','fin','for'];
  let shown=0;const sn9={};for(const k of AORD.concat(['war','fin','for','spy','ppl'])){if(shown>=3)break;if(sn9[k])continue;sn9[k]=1;if(ev.adv&&ev.adv[k]){h+=adv9(k,tok10(ev.adv[k],tk));shown++}}
@@ -3288,7 +3290,7 @@ window.whyChain9=function(){try{const it=S.scene9;if(!it)return;const c=card10(i
  infoModal('Why is this happening?',b)}catch(e){console.log('why9',e)}};
 function pick9(i){const it=S.scene9;if(!it)return;const c=card10(it);const o=c&&c.ev.opts[i];if(!o)return;
  if(o.cost&&o.cost.coins&&S.coins<amt10(o.cost.coins)){toast('Not enough money');return}
- if(o.cost&&o.cost.coins)S.coins-=amt10(o.cost.coins);window._relWhy='Your decision: '+c.title;try{fx10(o,it)}finally{window._relWhy=''}if(c.ev&&c.ev.next){(S.chain10||(S.chain10=[])).push({id:c.ev.next.id,due:S.day+c.ev.next.days,tok:it.tk})}if(o.log)chron9(tok10(o.log,it.tk));
+ if(o.cost&&o.cost.coins){var _oc=amt10(o.cost.coins);try{(window.__oo22=window.__oo22||[]).push({d:S.day||0,amt:Math.round(_oc),l:c.title||''})}catch(e){}S.coins-=_oc}window._relWhy='Your decision: '+c.title;try{fx10(o,it)}finally{window._relWhy=''}if(c.ev&&c.ev.next){(S.chain10||(S.chain10=[])).push({id:c.ev.next.id,due:S.day+c.ev.next.days,tok:it.tk})}if(o.log)chron9(tok10(o.log,it.tk));
  const ib=(S.inbox10||[]).find(m=>m.ev===it.id);if(ib){ib.read=1;ib.body='<p class="pt">You chose: <b>'+tok10(o.t,it.tk)+'</b>.</p><p class="pt" style="font-size:12px">'+pv10(o,it.tk)+'</p>';ib.ev=null}
  wnews(tok10(o.log||c.title,it.tk));S.scene9=null;closeModal();S.agenda9=null;agenda9();badge10();if(o.go&&S.res)setTimeout(()=>openTrade(it.tk.res||(ident9()||{}).need),60);updHUD()}
 /* ---- weekly director + treasurer report ---- */
@@ -3436,7 +3438,7 @@ openMail=function(sel){const b=S.inbox10||[];const tab=S.mtab11||'all';const L=b
   if(pend){if(window.decHold9&&decHold9()){r+='<div style="font-size:11px;font-weight:700;color:#7a4e00;margin-bottom:4px">This decision waits for you. It does not expire.</div>'}else{const left=Math.max(0,scene9Lapse22()-(S.day-S.scene9.d0));r+='<div style="font-size:11px;font-weight:700;color:'+(left<=7?'#a81818':'#7a4e00')+';margin-bottom:4px">Reply by '+dd10(S.scene9.d0+scene9Lapse22()-1)+' ('+left+' days left)</div>'}}
   const _ah2=(window.innerHeight||800)<420?40:64;r+='<div style="height:'+_ah2+'px;border-radius:6px;overflow:hidden;border:1.5px solid #b8912f;display:flex;justify-content:center;background:#2a3a4a;margin-bottom:4px"><div style="width:100%;height:'+_ah2+'px">'+actThumb(evArt13(m.ev,m.cat),_ah2-12).replace('slice','meet')+'</div></div>';
   if(c){const tk3=c.tk||{};r+='<p class="pt" style="font-size:12px;margin:0 0 4px">'+c.text+'</p>';
-   if(tk3.whyE)r+='<p class="pt" style="font-size:12px;margin:0 0 4px"><b>Why now:</b> '+tk3.whyE+' <span style="text-decoration:underline;cursor:pointer;color:#e6c25a;font-weight:700;white-space:nowrap" onclick="whyChain9()">Why is this happening? &#8250;</span></p>';
+   if(tk3.whyE)r+='<p class="pt" style="font-size:12px;margin:0 0 4px"><b>Why now:</b> '+tk3.whyE+' <span style="background:#5a3f12;color:#f6e7c6;border-radius:6px;padding:1px 7px;font-weight:700;cursor:pointer;white-space:nowrap" onclick="whyChain9()">Why is this happening? &#8250;</span></p>';
    if(c.ev.mean)r+='<p class="pt" style="font-size:12px;margin:0 0 4px"><b>What it means for you:</b> '+tok10(c.ev.mean,tk3)+'</p>';
    const AO3=({economy:['fin','ppl','war'],military:['war','for','fin'],politics:['ppl','for','fin'],energy:['fin','ppl','war'],disaster:['ppl','fin','war'],health:['ppl','fin','war'],diplomacy:['for','fin','war'],media:['ppl','spy','for'],crisis:['for','war','fin']})[m.cat]||['war','fin','for'];let sh3=0;
    const sn3={};for(const k of AO3.concat(['war','fin','for','spy','ppl'])){if(sh3>=3)break;if(sn3[k])continue;sn3[k]=1;if(c.ev.adv&&c.ev.adv[k]){r+=adv9(k,tok10(c.ev.adv[k],c.tk));sh3++}}
@@ -6544,7 +6546,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261205125500';
+window.BUILD50='20261205130500';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6944,7 +6946,7 @@ window.addEventListener('load',function(){var t0=Date.now(),go=false;
 
 
 
-<!--map3--><script src="map3/map3.js?v=20261205125500"></script><script src="map3/dossier3.js?v=20261205125500"></script><script src="map3/fix3.js?v=20261205125500"></script><!--/map3-->
+<!--map3--><script src="map3/map3.js?v=20261205130500"></script><script src="map3/dossier3.js?v=20261205130500"></script><script src="map3/fix3.js?v=20261205130500"></script><!--/map3-->
 
 
 
@@ -7903,13 +7905,13 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END--><script src="prem/p3.js?v=20261205125500"></script>
+</script><!--L4-END--><script src="prem/p3.js?v=20261205130500"></script>
 
 
 
 
 
-<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261205125500"><script src="prem/ui70.js?v=20261205125500"></script><!--/UI70-->
+<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261205130500"><script src="prem/ui70.js?v=20261205130500"></script><!--/UI70-->
 
 
 
@@ -8464,7 +8466,7 @@ function iso0(p){return p.iso}
  for(const k in agg){if(!top||Math.abs(agg[k])>Math.abs(agg[top]))top=k}
  const rel=top?('the biggest move was '+CD[top.split('|')[0]].name+' '+(agg[top]>0?'+':'')+Math.round(agg[top])+', because '+top.split('|')[1]):'no big change this month';
  const row=(a,b,c)=>'<p class="pt" style="font-size:12px;margin:0 0 4px"><b>'+a+':</b> '+b+' <span style="opacity:.8">Cause: '+c+'</span></p>';
- try{updHUD()}catch(e){}const body=row('Treasury',fmt(now.coins)+(dC===null?'':' ('+(dC>=0?'+':'-')+fmt(Math.abs(dC))+' this month)'),'net income is '+(pd>=0?'+':'-')+fmt(Math.abs(pd))+' a day at a tax rate of '+(S.taxr||20)+'%.')
+ try{updHUD()}catch(e){}let one=0,best=null;try{(window.__oo22||[]).forEach(function(x){if(hadSnap&&x.d>=sn.day&&x.d<=now.day){one+=x.amt;if(!best||x.amt>best.amt)best=x}})}catch(e){}const span=Math.max(1,now.day-sn.day),expected=pd*span,gap=dC===null?0:(dC-expected);const bent=!!best&&Math.abs(gap)>Math.max(60,Math.abs(dC)*0.25);const cause='net income is '+(pd>=0?'+':'-')+fmt(Math.abs(pd))+' a day at a tax rate of '+(S.taxr||20)+'%.'+(bent?(' One-off payments of '+fmt(one)+' this month pulled it the other way'+(best.l?(' (largest: '+best.l+' on day '+best.d+')'):'')+'.'):'');const body=row('Treasury',fmt(now.coins)+(dC===null?'':' ('+(dC>=0?'+':'-')+fmt(Math.abs(dC))+' this month)'),cause)
   +row('Mood',Math.round(now.appr)+'%'+(dA===null?'':' ('+(dA>=0?'+':'')+dA.toFixed(1)+' points)'),'taxes at '+(S.taxr||20)+'% and the decisions you took.')
   +row('Population',fmt(now.pop)+(dP===null?'':' ('+(dP>=0?'+':'-')+fmt(Math.abs(dP))+')'),'food supply and the growth of the economy.')
   +row('Relations',top?'moved this month':'steady',''+rel+'.');
@@ -9636,7 +9638,7 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261205125500"><link rel="stylesheet" href="prem/kit60.css?v=20261205125500"><script src="prem/strings_en.js?v=20261205125500"></script><script src="prem/prem_data.js?v=20261205125500"></script><script src="prem/prem60.js?v=20261205125500"></script><script src="prem/kit60.js?v=20261205125500"></script><script src="prem/end60.js?v=20261205125500"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261205130500"><link rel="stylesheet" href="prem/kit60.css?v=20261205130500"><script src="prem/strings_en.js?v=20261205130500"></script><script src="prem/prem_data.js?v=20261205130500"></script><script src="prem/prem60.js?v=20261205130500"></script><script src="prem/kit60.js?v=20261205130500"></script><script src="prem/end60.js?v=20261205130500"></script><!--/prem60-->
 <style id="xb83">/* pk83: the X sits inside the dialog box instead of hanging off the corner, where an ancestor clipped it and the top bar took the press. Last rule in the page, so it wins over the corner offsets set earlier. */
 html body .dlg .xb,html body .dlg.sheet>.xb{top:6px!important;right:6px!important}
 @media (max-width:600px){
@@ -9659,5 +9661,14 @@ html body .dlg .bn>span{padding-right:44px!important}
 body.dlgopen28 #updbar{display:none!important}
 #updbar{pointer-events:none}
 #updbar button{pointer-events:auto}
+</style>
+<style id="fit85">/* pk85: at phone width the Government card grid ran three columns inside a 247px dialog and the Menu ran two, so the right column was clipped mid-word. Two columns for the cards, one for the Menu, and nothing shrunk to fit. */
+@media (max-width:600px){
+html body .dlg .govgrid22{grid-template-columns:repeat(2,1fr)!important}
+html body .dlg .gcard22{min-width:0!important}
+html body .dlg .gcard22 b,html body .dlg .gcard22 small{overflow-wrap:anywhere}
+html body .dlg div[style*="grid-template-columns"]{grid-template-columns:1fr!important}
+html body .dlg div[style*="display:grid"]{grid-template-columns:1fr!important}
+}
 </style>
 </body></html>

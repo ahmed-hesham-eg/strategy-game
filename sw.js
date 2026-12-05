@@ -1,4 +1,4 @@
-const VERSION="20261205125500";
+const VERSION="20261205130500";
 const CACHE="ws-"+VERSION;
 const V="?v="+VERSION;
 /* core files must all land in the cache or the install fails: no build may activate half-filled */

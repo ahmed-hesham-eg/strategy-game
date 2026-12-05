@@ -701,3 +701,13 @@ Gate: `tests/click_gate.py` rebuilds the bar with the game's own id and inline s
 
 Note on the trade-dispute card: "Why is this happening?" is a deliberate link, not a dangling heading. It is an underlined span with `onclick="whyChain9()"` (index.html:3275) and `whyChain9` opens `infoModal('Why is this happening?', ...)` with the cause chain (index.html:3287). Left as it is.
 Styling only, same words: the "Why is this happening?" link on a card is now gold and bold with a chevron after it instead of a plain underline in body text, so it reads as pressable at a glance rather than as a heading with nothing under it. Both places it appears (index.html:3275 and :3438) carry the same styling. No copy changed.
+
+## 33. The why-chain link is a chip, not dim gold text (pk85)
+The gold link measured 1.27:1 against parchment - fainter than the body text at 6.41:1 - so it read as a dimmed heading. It is now a small chip: dark brown ground #5a3f12 with cream text #f6e7c6, no underline, with the chevron kept. Measured contrast 7.97:1 for the text on the chip and 7.34:1 for the chip against the parchment, both above the body text. Same words, styling only, in both places it appears.
+
+## 34. No panel clips its content at 390 (pk85)
+Measured at 390x844, the Government panel overflowed its dialog by 28px and the Menu by 65px: the Government card grid ran three columns inside a 247px dialog and the Menu ran two, so the right column was cut mid-word. Fix at phone width only: two columns for the card grid, one column for any inline grid inside a modal, `min-width:0` on the cards and word wrapping inside them. No text was shrunk. Re-measured on all twelve panels the player can open (the eight, plus Menu, Treasury, Advisors, Resources): zero elements past the dialog's right edge on every one.
+
+## 35. A month bent by one big payment says so (pk85)
+A month that ends lower than the daily rate looks like the same contradiction as the +0 bug. There is now a ledger of one-off coin payments (`pay()` and the decision-card cost record `{day, amount, label}`), and when the month's change sits more than 25% (or 60 coins) away from what the daily rate would have produced, the Treasury line says so in the same sentence: "One-off payments of 2.7k this month pulled it the other way (largest: A new barracks on day 29)."
+Gate: `tests/report_gate.py` now builds exactly that month - a snapshot 30 days back, a 2,700 payment, then the day-30 tick - and fails if the letter does not name the one-off payments and the amount.

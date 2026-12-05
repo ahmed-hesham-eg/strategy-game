@@ -106,6 +106,29 @@ def main():
                     bare = delta.replace('+', '').replace('-', '').replace('0', '').replace('.', '')
                     if bare == '' and abs(L['perDay'] or 0) >= 1:
                         errs.append('%s (day %s) says the treasury moved %s this month while the same line says net income is %s a day' % (kind, L['day'], delta, round(L['perDay'], 2)))
+        # a month bent by one big payment must say so in the same sentence
+        b.go(url, 3.0)
+        for _ in range(20):
+            if b.ev("!!(navigator.serviceWorker&&navigator.serviceWorker.controller)"): break
+            time.sleep(0.3)
+        b.ev("P3.testGame('EGY');try{closeModal()}catch(e){};S.hoff=1;S.speed=0;var s=document.getElementById('start');if(s)s.style.display='none';")
+        time.sleep(0.5)
+        bent = b.ev("""(function(){
+          S.day=29;S.coins=200000;S.sn22={day:1,coins:203000,pop:S.pop,appr:S.appr};
+          window.__oo22=[];window.__ooL='A new barracks';try{pay({coins:2700})}catch(e){}window.__ooL='';
+          var n0=(S.inbox10||[]).length;try{tickDay()}catch(e){return {err:String(e.message)}}
+          var m=(S.inbox10||[]).slice(n0).filter(function(x){return /State of the nation/.test(String(x.title||''))})[0];
+          if(!m)return {err:'no letter'};
+          var d=document.createElement('div');d.innerHTML=m.body||'';
+          return {text:d.textContent.replace(/\s+/g,' ').trim().slice(0,320)}})()""")
+        if not isinstance(bent, dict) or bent.get('err'):
+            errs.append('the bent-month case could not be built: %s' % (bent or {}))
+        else:
+            t = bent['text']
+            if 'One-off payments' not in t:
+                errs.append('a month pulled away from its daily rate by one big payment does not say so: %r' % t[:200])
+            elif '2.7k' not in t:
+                errs.append('the letter mentions one-off payments but not the amount: %r' % t[:200])
         for k2, n in seen.items():
             if not n:
                 errs.append('no %s letter was written' % k2)
