@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('setup73.js@20261206110000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('setup73.js@20261206120000');/*bld*/
 /* MA 3 parity: the ATTACK SETUP screen, reshaped to Ahmed's own recording (catalogue
    MA3_AHMED_RECORDING_ATTACK_01, frames a_071 and a_075). Decision 78 in DECISIONS.md.
    SEEN in the footage and built to it: the two-sided header with both flags and names, a comparison bar
@@ -31,6 +31,7 @@ try{var st=document.createElement('style');st.id='s73css';st.textContent=[
  'html body .atk div.urow{height:68px!important;min-height:68px!important}',
  '@media (max-width:480px){html body .atk div.urow{padding-left:2px;padding-right:2px}html body .atk div.urow .upbtn{width:26px;min-width:26px}}',
  '@media (max-width:500px){html body .atk div.urow .upbtn{width:26px;min-width:26px}}',
+ '@media (max-height:520px){html body .atk div.urow .upbtn{min-height:0!important;height:36px!important;max-height:100%!important;align-self:center}}',
  '@media (max-height:520px){html body .atk div.urow{height:50px!important;min-height:50px!important;flex:none;grid-template-rows:1fr}html body .atk .urow input[type=range]{display:none}html body .atk .ucols{overflow-y:auto}}'
 ].join('');document.head.appendChild(st)}catch(e){}
 var RA0=window.renderAttack;
@@ -38,12 +39,23 @@ var UP0=window.atUpd;
 var GO0=window.atGo;
 var AD0=window.atkDays;
 
-/* ---------------- the cost is one sum, two currencies ----------------
-   cost = sum over the nine types of (count x that type's price); gold = ceil(sum x 0.01), oil = ceil(sum x 0.002).
-   The price of a type is its combat value (UNITS[].pw), so the sum is exactly the power the header prints and
-   every cost already shipping is unchanged. The unit's build price (UNITS[].coin) exists and is NOT used:
-   at 40 coins for infantry the fractions would have to drop to a quarter of their size to keep attacks in
-   range, which is a rebalance wearing a formula's clothes. Both the table and this reason are in DECISIONS. */
+/* ---------------- the cost: one sum, and four charges taken off it ----------------
+   The price of a type is its combat value (UNITS[].pw), so sum = the nine counts x their prices is exactly the
+   power the header prints, and every cost already shipping is unchanged. The unit's build price
+   (UNITS[].coin) exists and is NOT used: at 40 coins for infantry the fractions would have to drop to a
+   quarter of their size to keep attacks in range, which is a rebalance wearing a formula's clothes. Both the
+   table and this reason are in DECISIONS.
+   The line prints four figures and all four are really taken, in two places:
+     atGo() -> pay():              coins = ceil(sum x 0.01), oil = ceil(sum x 0.002)
+     the war47 wrapper, index.html:5719, after the order is queued:
+                                   iron = ceil(p x 0.0005 x (1 + d/900))
+                                   food = ceil(p x 0.001  x (1 + d/900))
+                                   oil += ceil(p x 0.002  x (d/900))
+   where p is the same attack power and d is the distance. So the oil on the line is the SUM of those two oil
+   charges, not one share of the sum, which is why it reads 19,265 on a 3,082,900 sum and not 6,166. The gate
+   compares every printed figure against what the treasury actually moves by, so the line cannot drift away
+   from the charges. (An earlier version of this comment said the oil was simply ceil(sum x 0.002); the
+   verifier measured the real charges and this comment now describes them.) */
 function sumOf(){var s=0;UNITS.forEach(function(u){s+=(AT.u[u.id]||0)*(u.pw||0)});return s}
 
 /* ---------------- the deployment point ----------------
@@ -237,7 +249,7 @@ if(/^#p3t73a$/.test(location.hash)){setTimeout(function(){
   var spill=[];
   [].forEach.call(document.querySelectorAll('.atk .urow'),function(r){var rr=r.getBoundingClientRect();
    [].forEach.call(r.children,function(c){var x=c.getBoundingClientRect();
-    if(x.width&&(x.right>rr.right+1||x.bottom>rr.bottom+1||x.left<rr.left-1))spill.push((c.className||c.tagName)+':'+Math.round(x.right-rr.right)+'/'+Math.round(x.bottom-rr.bottom))})});
+    if(x.width&&(x.right>rr.right+1||x.bottom>rr.bottom+1||x.top<rr.top-1||x.left<rr.left-1))spill.push((c.className||c.tagName)+':'+Math.round(x.right-rr.right)+'/'+Math.round(x.bottom-rr.bottom)+'/top'+Math.round(rr.top-x.top))})});
   out.spill=spill.slice(0,3);if(spill.length)out.err.push('a row spills its own box: '+spill.slice(0,3).join(','));
   out.rowH=Math.round(document.querySelector('.atk .urow').getBoundingClientRect().height);
   var ob=document.querySelector('.atk .odds');

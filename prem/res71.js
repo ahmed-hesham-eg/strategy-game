@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('res71.js@20261206110000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('res71.js@20261206120000');/*bld*/
 /* MA 3 parity: the battle RESULT screen.
    Lane ma3-spy-nuclear, base 01d68af (pk94 + the staged tap-target fix). Decisions 71-75 in DECISIONS.md.
    Shape from watched gameplay (briefs 10.5, evidence log 01, video szae-RwOaH4): VICTORY with a medal badge
@@ -247,6 +247,9 @@ function build(it,before){
     deferred, or it sits under the war-declared splash and shows through while the splash fades in. The old
     card is then never on screen: the splash plays, and this screen is the only thing that follows it. */
  try{closeModal()}catch(e){}
+ /* a lane may hold this screen for a beat before it opens: the battle screen (prem/battle73.js) plays
+    here and calls show() when it is done. It returns true only when it has taken the screen over. */
+ try{if(window.BAT73&&typeof window.BAT73.hold==='function'&&window.BAT73.hold(show))return S.res71}catch(e){console.log('res71 hold',e)}
  whenClear(show);
  return S.res71;
 }
