@@ -61,3 +61,33 @@ html body .dlg .tip{background:radial-gradient(circle at 40% 30%,#8db5af,#4f857e
 /* a sheet with a back arrow: the title stops before the buttons and ellipsises there (ref16) */
 html body .dlg:has(>.bkb)>.bn{padding-right:46px!important}
 html body .dlg:has(>.bkb)>.bn>span:not(.m3fl):not(#z){display:block!important;min-width:0!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+
+/* the panel itself never scrolls: the header stays put and the body scrolls under it (ref12, ref16) */
+html body .mdl.dlg.dlg:not(#z){overflow:visible!important}
+html body .mdl.dlg.dlg>.mrows:not(#z),html body .mdl.dlg.dlg>.mbody:not(#z),html body .mdl.dlg.dlg>.sbody:not(#z){overflow-y:auto!important;overflow-x:hidden!important;min-height:0!important;max-width:100%!important}
+/* flags sit at both ribbon ends with the same air on each side */
+html body .dlg .bn .m3fl.m3r:not(#z){right:-8px!important}
+html body .dlg>.bn>span:not(.m3fl):not(#z){padding:0 42px!important}
+@media (max-width:420px){
+ html body .dlg>.bn>span:not(.m3fl):not(#z){padding:0 30px!important}
+ /* card captions: real block text so words break at spaces, type down to fit the card (ref12) */
+html body .dlg.sheet .agrid .acard .cap,
+html body .dlg .agrid .acard .cap,
+html body .dlg.sheet .bgrid .bcard .cap,
+html body .dlg .bcard .cap{
+  display:block!important;font-size:8px!important;line-height:1.2!important;text-align:center!important;letter-spacing:0!important;
+  white-space:normal!important;overflow-wrap:break-word!important;word-break:normal!important;hyphens:none!important;
+  width:100%!important;max-width:100%!important;height:auto!important;padding:0!important;box-sizing:border-box!important}
+ html body .dlg .agrid{gap:4px!important}
+ html body .dlg .u80g{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important}
+ html body .dlg .u80t span,html body .dlg .u80t{font-size:8.5px!important;line-height:1.1!important;overflow-wrap:anywhere!important}
+}
+
+/* the organisations grid fits its panel at 390: four columns, nothing clipped */
+html body .mdl.dlg .mrows>.u80b:not(#z),html body .mdl.dlg .sbody>.u80b:not(#z){width:100%!important;max-width:100%!important;margin:0!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;box-sizing:border-box!important}
+html body .mdl.dlg .u80b>*{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+html body .mdl.dlg .u80b .u80t>div,html body .mdl.dlg .u80b .u80t>div>div{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+html body .mdl.dlg .u80b .u80t span{display:block!important;max-width:100%!important;overflow-wrap:break-word!important;word-break:normal!important;hyphens:none!important;font-size:8px!important;line-height:1.2!important}
+
+/* every panel header spans its panel, so both flags sit at the ends (ref12) */
+html body .mdl.dlg>.bn:not(#z){align-self:stretch!important;width:auto!important;max-width:100%!important;box-sizing:border-box!important}
