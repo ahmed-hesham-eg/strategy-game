@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('p3.js@20261205173500');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('p3.js@20261205180000');/*bld*/
 
 /* p3_10_core.js (builder 2, phase 3, ideas 21-32): shared helpers, state S.p3 and the "Grand strategy" hub (Menu > Grand strategy).
    Every phase-3 system registers a screen here with P3.reg(). All state lives in S.p3 so it is saved and loaded with the game. */
@@ -3651,6 +3651,15 @@ if(/^#p3t97x$/.test(location.hash)){setTimeout(function(){
   P3CH2.letter('gen');
  }catch(e){console.log('p3t97x',e)}
 },1600)}
+
+
+if(/^#p3t97y$/.test(location.hash)){setTimeout(function(){
+ try{P3.testGame('EGY');P3.st().tut={i:0,done:1};closeModal();S.hoff=1;S.speed=0;
+  S.p3.story.nextDay=99999;S.d24next=99999;S.calm50=0;S.scene9=null;
+  fig('party').loy=52;P3CH2.talk('party')}catch(e){console.log('p3t97y',e)}
+},1600)}
+
+
 
 /* ---------- 10. the gate ---------- */
 if(/^#p3t97$/.test(location.hash)){setTimeout(function(){

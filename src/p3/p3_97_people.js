@@ -680,6 +680,15 @@ if(/^#p3t97x$/.test(location.hash)){setTimeout(function(){
  }catch(e){console.log('p3t97x',e)}
 },1600)}
 
+
+if(/^#p3t97y$/.test(location.hash)){setTimeout(function(){
+ try{P3.testGame('EGY');P3.st().tut={i:0,done:1};closeModal();S.hoff=1;S.speed=0;
+  S.p3.story.nextDay=99999;S.d24next=99999;S.calm50=0;S.scene9=null;
+  fig('party').loy=52;P3CH2.talk('party')}catch(e){console.log('p3t97y',e)}
+},1600)}
+
+
+
 /* ---------- 10. the gate ---------- */
 if(/^#p3t97$/.test(location.hash)){setTimeout(function(){
  const out={err:[]};
