@@ -91,6 +91,19 @@ window.nc43=function(){return{sci:50}};window.dom43=function(){return['sci']};aw
 chk('science focus on with the screen open: card re-reads 40',[card(1,0)],['40']);
 window.nc43=function(){return{}};window.dom43=function(){return null};await sl(1200);
 chk('science focus gone: card re-reads 43',[card(1,0)],['43']);
+function dt(){var e=document.querySelector('.mbody .pt .r43dt');return e?e.textContent:null}
+function dbtn(){var e=document.querySelector('.mfoot .btn.green .sub');return e?e.textContent.replace(/[^\d]/g,''):null}
+function dpw(){return !!document.querySelector('.mbody .pt .r43dp b')}
+nodeClick(1,0);await sl(100);
+chk('dialog open: Time, button and card say 43, no power line',[dt(),dbtn(),card(1,0),dpw()],['43 days','43','43',false]);
+window.elecUse=function(){return 1e12};await sl(1200);
+chk('power drops with the dialog open: Time, button and card say 86 and the warning appears',[dt(),dbtn(),card(1,0),dpw()],['86 days','86','86',true]);
+window.elecUse=function(){return 0};await sl(1200);
+chk('power back with the dialog open: all say 43, warning gone',[dt(),dbtn(),card(1,0),dpw()],['43 days','43','43',false]);
+window.nc43=function(){return{sci:50}};window.dom43=function(){return['sci']};await sl(1200);
+chk('science focus on with the dialog open: all say 40',[dt(),dbtn(),card(1,0)],['40 days','40','40']);
+window.nc43=function(){return{}};window.dom43=function(){return null};await sl(1200);
+closeModal();
 doRes(0,0,0,'war');openBranch('war');var a0=parseInt(card(0,0));window.elecUse=function(){return 1e12};await sl(1200);var a1=parseInt(card(0,0));
 chk('running card re-reads at the new rate',[a1>a0&&a1===Math.ceil(S.rpar.war.left/rate42().r)],[true]);
 window.elecUse=_eu;window.nc43=_nc;window.dom43=_dm;
