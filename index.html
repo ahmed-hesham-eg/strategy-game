@@ -711,6 +711,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -719,7 +720,7 @@ input{user-select:text;-webkit-user-select:text}
 <div id="avatarw" onclick="openMenu()"></div><div id="flagbtn" onclick="popRules()"><div id="flagw" style="width:100%;height:100%"></div></div>
 <div id="fl" class="flr full"></div><div id="f2" class="flr"></div>
 <div id="toast"></div>
-<div id="start"><div class="stc"><div class="stban"><div class="sttl">World Strategy</div></div><div class="stsub">Trade, research, build an army and take the world.</div><div class="btn gold stgo" id="stbtn">Start Game</div><div class="sthint">Tap to go fullscreen</div><div class="stn"><div class="stsub">Your name</div><input id="nm" maxlength="20" placeholder="Commander" autocomplete="off"><div class="btn gold stgo" id="nmgo">Continue</div></div></div></div>
+<div id="start"><div class="stc"><div class="stban"><div class="sttl">World Strategy</div></div><div class="stsub">Trade, research, build an army and take the world.</div><div class="btn gold stgo" id="stbtn">Start Game</div><div class="stn"><div class="stsub">Your name</div><input id="nm" maxlength="20" placeholder="Commander" autocomplete="off"><div class="btn gold stgo" id="nmgo">Continue</div></div></div></div>
 <div id="pickbar"></div><div id="stat"></div><div id="rlegend"><i style="background:#0b6e27"></i>75+<i style="background:#3fae45"></i>60<i style="background:#d9d36a"></i>42<i style="background:#f09a3a"></i>25<i style="background:#d03626"></i>hostile</div>
 <script>/* ---------- ICONS ---------- */
 const ICONS={
@@ -1842,7 +1843,7 @@ function perDay(){const m=1+rbonus('eco')+.04*(S.min?S.min.eco:0),e=prodF(),o={c
   BLD.filter(b=>b.out).forEach(b=>{for(const r in b.out)o[r]=(o[r]||0)+S.bcnt[b.id]*b.out[r]*m*e});
   o.food=(o.food||0)-S.pop/1e6*100;if(S.min)o.coins-=S.mu*Object.values(S.min).reduce((a,x)=>a+x,0);o.cor=corCoins();o.coins+=o.cor;return o}
 function corCoins(v){try{const c=(typeof p410==='function')?(p410().cor||0):0;const x=(v===undefined||v===null)?c:+v;
-  return Math.round(S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1)*x/100*0.08)}catch(e){return 0}}
+  return -Math.round(S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1)*x/100*0.35)}catch(e){return 0}}
 function incParts(){const m=1+rbonus('eco')+.04*(S.min?S.min.eco:0),e=prodF();
   const tax=S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1);let bld=0;
   BLD.filter(b=>b.out&&b.out.coins).forEach(b=>{bld+=S.bcnt[b.id]*b.out.coins*m*e});
@@ -5870,7 +5871,7 @@ function evAct410(id){const P=p410(),e=P.ev;if(!e)return;const c=Math.max(200,Ma
  cl410();P.log.unshift({d:S.day,t:e.t,c:id});P.ev=null;toast(e.t+': handled');if(window.closeModal)closeModal()}
 function setCor410(v){p410().cor=Math.max(0,Math.min(100,Math.round(v)));if(document.getElementById('cor410'))openPol410()}
 function armyCost410(){return Math.max(300,Math.round(S.coins*.05))}
-function prev410(v){v=+v;const c=corCoins(v),m=(v*.003).toFixed(2),l=((v-30)*.004).toFixed(2);return 'At '+v+'%: +'+fmt(c)+' coins a day in the Treasury, mood -'+m+' a day, army loyalty '+(l>=0?'+':'')+l+' a day.'}
+function prev410(v){v=+v;const c=corCoins(v),m=(v*.003).toFixed(2),l=((v-30)*.004).toFixed(2);return 'At '+v+'%: costs '+fmt(Math.abs(c))+' coins a day in the Treasury, mood -'+m+' a day, army loyalty '+(l>=0?'+':'')+l+' a day.'}
 function payArmy410(){const c=armyCost410();if(S.coins<c){toast('Not enough coins: paying the army costs '+fmt(c));return}const l0=w47().loy;S.coins-=c;w47().loy=Math.min(100,w47().loy+10);toast('Army paid '+fmt(c)+' coins, loyalty +'+Math.round(w47().loy-l0));updHUD();openPol410()}
 function openPol410(){const P=p410(),w=w47(),A=A44();
  let h='<div id="cor410" style="font-size:12px"><div style="font-weight:700;display:flex;align-items:center;gap:6px">'+ic('coin',16)+'Corruption: '+P.cor+'%</div><input type="range" min="0" max="100" value="'+P.cor+'" oninput="document.getElementById(\'corp410\').textContent=prev410(this.value)" onchange="setCor410(this.value)" style="width:100%"><div id="corp410" class="pt" style="font-size:12px;color:#1d5a2a">'+prev410(P.cor)+'</div><div class="pt" style="font-size:12px;opacity:.85">More corruption gives coins and keeps the army happy, but the people get angrier and spies and the press may expose it. Less corruption does the opposite.</div>'
@@ -5898,7 +5899,7 @@ function openPol410(){const P=p410(),w=w47(),A=A44();
 }catch(e){window.E410=String(e)+(e.stack||'').slice(0,200)}return r}})();
 (function(){const _om=openMenu;openMenu=function(){_om.apply(this,arguments);try{const g=document.querySelector('.dlg [style*="grid-template-columns"]')||document.querySelector('[style*="grid-template-columns:1fr 1fr"]');if(g&&!g.querySelector('.pl410')){const b=document.createElement('div');b.className='btn gold pl410';b.textContent='Politics and order';b.setAttribute('onclick','openPol410()');g.insertBefore(b,g.children[6]||null)}}catch(e){}}})();
 if(location.hash==='#pol410')setTimeout(()=>{const out={err:[]},o={};try{S.name='T';S.pick=false;beginGame('EGY');closeModal();S.speed=0;S.hoff=1;const _i=infoModal;infoModal=function(){};
- const P=p410();S.appr=30;S.coins=100000;const c0=S.coins;const corRows={};[0,15,100].forEach(function(v){P.cor=v;const pI=incParts(),pN=Math.round(perDay().coins),pT=Math.round(pI.tax),pB=Math.round(pI.bld),pM=Math.round(pI.min),pC=Math.round(pI.cor),pO=pT+pB-pM+pC-pN;if(pT+pB-pM+pC-pO!==pN)out.err.push('cor'+v+': lines '+pT+'+'+pB+'-'+pM+'+'+pC+'-'+pO+' != '+pN);if(pC!==corCoins(v))out.err.push('cor'+v+': treasury '+pC+' vs politics '+corCoins(v));if(pC<0||pC>pT*.1)out.err.push('cor'+v+': line '+pC+' is not small next to tax '+pT);corRows[v]=pC});if(!(corRows[100]>corRows[15]&&corRows[15]>=0))out.err.push('corruption does not scale '+JSON.stringify(corRows));const _cs=S.coins;S.coins=1e9;const _big=corCoins(50);S.coins=1e5;const _small=corCoins(50);S.coins=_cs;if(_big!==_small)out.err.push('corruption scales with treasury '+_big+' '+_small);o.corRows=corRows;S.coins=c0;P.cor=15;const _im2=infoModal;infoModal=_i;try{openNation('bud');const rr=[].map.call(document.querySelectorAll('.row'),function(x){return x.textContent.replace(/\s+/g,' ').trim()});const corRow=rr.filter(function(t){return t.indexOf('Corruption (15%)')===0})[0]||'';const netRow=rr.filter(function(t){return t.indexOf('Net income')===0})[0]||'';if(!corRow)out.err.push('treasury: no corruption line');if(netRow.indexOf(fmt(Math.round(perDay().coins)))<0)out.err.push('treasury: net '+netRow+' vs HUD '+fmt(Math.round(perDay().coins)));const dv=function(t){const q=/([+-]?[\d.]+)([kMB]?)$/.exec(t.replace(/\s+/g,''));if(!q)return NaN;return Math.round(parseFloat(q[1])*({'':1,k:1e3,M:1e6,B:1e9}[q[2]]))};let sum=0;const parts=[];['Tax collected per day','Buildings and mines','Laws, cabinet and sanctions','Other income and modifiers','Corruption (15%)','Ministries','Army upkeep','Debt interest'].forEach(function(l){const row=rr.filter(function(t){return t.indexOf(l)===0})[0];if(row){const v=dv(row);sum+=v;parts.push(l+'='+v)}});const netV=dv(netRow);if(!isFinite(sum)||Math.abs(sum-netV)>Math.max(5,Math.abs(netV)*.003))out.err.push('treasury: rows sum '+sum+' vs net '+netV+' ('+parts.join(' ')+')');o.tRows=rr.slice(0,8)}catch(e){out.err.push('treasury render '+e.message)}infoModal=_im2;
+ const P=p410();S.appr=30;S.coins=100000;const c0=S.coins;const corRows={};[0,15,100].forEach(function(v){P.cor=v;const pI=incParts(),pN=Math.round(perDay().coins),pT=Math.round(pI.tax),pB=Math.round(pI.bld),pM=Math.round(pI.min),pC=Math.round(pI.cor),pO=pT+pB-pM+pC-pN;if(pT+pB-pM+pC-pO!==pN)out.err.push('cor'+v+': lines '+pT+'+'+pB+'-'+pM+'+'+pC+'-'+pO+' != '+pN);if(pC!==corCoins(v))out.err.push('cor'+v+': treasury '+pC+' vs politics '+corCoins(v));if(pC>0)out.err.push('cor'+v+': corruption pays '+pC+' instead of costing');if(Math.abs(pC)>pT*.4)out.err.push('cor'+v+': cost '+pC+' is more than 40% of the tax line '+pT);corRows[v]=pC});if(!(corRows[100]<corRows[15]&&corRows[15]<=0))out.err.push('corruption cost does not scale '+JSON.stringify(corRows));const _cs=S.coins;S.coins=1e9;const _big=corCoins(50);S.coins=1e5;const _small=corCoins(50);S.coins=_cs;if(_big!==_small)out.err.push('corruption scales with treasury '+_big+' '+_small);o.corRows=corRows;S.coins=c0;P.cor=15;const _im2=infoModal;infoModal=_i;try{openNation('bud');const rr=[].map.call(document.querySelectorAll('.row'),function(x){return x.textContent.replace(/\s+/g,' ').trim()});const corRow=rr.filter(function(t){return t.indexOf('Corruption (15%)')===0})[0]||'';const netRow=rr.filter(function(t){return t.indexOf('Net income')===0})[0]||'';if(!corRow)out.err.push('treasury: no corruption line');if(netRow.indexOf(fmt(Math.round(perDay().coins)))<0)out.err.push('treasury: net '+netRow+' vs HUD '+fmt(Math.round(perDay().coins)));const dv=function(t){const q=/([+-]?[\d.]+)([kMB]?)$/.exec(t.replace(/\s+/g,''));if(!q)return NaN;return Math.round(parseFloat(q[1])*({'':1,k:1e3,M:1e6,B:1e9}[q[2]]))};let sum=0;const parts=[];['Tax collected per day','Buildings and mines','Laws, cabinet and sanctions','Other income and modifiers','Corruption (15%)','Ministries','Army upkeep','Debt interest'].forEach(function(l){const row=rr.filter(function(t){return t.indexOf(l)===0})[0];if(row){const v=dv(row);sum+=v;parts.push(l+'='+v)}});const netV=dv(netRow);if(!isFinite(sum)||Math.abs(sum-netV)>Math.max(5,Math.abs(netV)*.003))out.err.push('treasury: rows sum '+sum+' vs net '+netV+' ('+parts.join(' ')+')');o.tRows=rr.slice(0,8)}catch(e){out.err.push('treasury render '+e.message)}infoModal=_im2;
  S.over=0;w47().loy=70;P.cor=10;P.evD=-100;S.appr=40;let got=0;for(let n=0;n<300&&!got;n++){tickDay();if(P.ev)got=1;if(S.over)break}if(!got)out.err.push('no protest event');else{const a0=S.appr;evAct410('pay');if(P.ev)out.err.push('event not resolved');o.log=P.log.length}
  S.over=0;w47().loy=70;S.appr=60;S.spyLv=2;P.spyD=-100;let sp=0;for(let n=0;n<400&&!sp&&!S.over;n++){tickDay();if(P.spyN>0)sp=1}if(!sp)out.err.push('no spy exposure');
  S.over=0;P.org.paid=0;P.orgD=-100;tickDay();if(!P.org.paid)out.err.push('no dues');
@@ -6486,7 +6487,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261205075325';
+window.BUILD50='20261205075434';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -9488,6 +9489,7 @@ html body .branch2 .bcos{position:absolute!important;left:7px!important;bottom:4
 html body .branch2 .b31back{width:34px!important;height:34px!important}
 html body .branch2 .b31info{width:22px!important;height:22px!important;font-size:12px!important}}
 </style>
+
 
 
 

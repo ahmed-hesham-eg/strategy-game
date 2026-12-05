@@ -596,3 +596,10 @@ conditional is open, consumed so a run does not repeat one.
 
 ## #16 - Newspaper front page drops the picture column (2026-12-05, pk77)
 - paperHtml() asked for six lead pictures (paper_war, paper_un, paper_deals, paper_other, paper_victory, paper_nuclear) that were never drawn; the img onerror left an empty bordered sepia box next to the headline. The picture column is removed for every kind and the headline now spans the full width, so no frame can be empty. Lead pictures for the six kinds are recorded in IDEAS.md instead of being faked.
+
+## #14b - Correction (2026-12-05, pk77, main's call): corruption costs the state money, it does not pay it
+- The sign is flipped. Corruption is now a negative line: cost = round(daily tax line x corruption% / 100 x 0.35), still computed from the tax line and never from the treasury. At 100% it takes 35% of the tax line, which on a day-40 Egypt budget turns a +60 net into a deficit; at 15% it takes about 5%.
+- Reason: as first built the state was paid for being corrupt, and the only visible costs were mood at 0.003 a point and a scandal risk that lives on another screen. Money arriving with no visible cause is exactly what Ahmed rules out.
+- The rest of the tradeoff is unchanged: corruption still buys army quiet (+0.004 loyalty a point above 30), still costs public mood (-0.003 a point a day) and still carries the scandal risk above 25%.
+- The Politics slider text and the Budget line carry the same number, now a cost: "At 15%: costs 11 coins a day in the Treasury".
+- Measured on day 40 of an Egypt run (tax line 217 a day): 0% costs 0 (net +60), 15% costs -11 (net +49), 100% costs -76 (net -16).

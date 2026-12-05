@@ -100,7 +100,7 @@ function perDay(){const m=1+rbonus('eco')+.04*(S.min?S.min.eco:0),e=prodF(),o={c
   BLD.filter(b=>b.out).forEach(b=>{for(const r in b.out)o[r]=(o[r]||0)+S.bcnt[b.id]*b.out[r]*m*e});
   o.food=(o.food||0)-S.pop/1e6*100;if(S.min)o.coins-=S.mu*Object.values(S.min).reduce((a,x)=>a+x,0);o.cor=corCoins();o.coins+=o.cor;return o}
 function corCoins(v){try{const c=(typeof p410==='function')?(p410().cor||0):0;const x=(v===undefined||v===null)?c:+v;
-  return Math.round(S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1)*x/100*0.08)}catch(e){return 0}}
+  return -Math.round(S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1)*x/100*0.35)}catch(e){return 0}}
 function incParts(){const m=1+rbonus('eco')+.04*(S.min?S.min.eco:0),e=prodF();
   const tax=S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1);let bld=0;
   BLD.filter(b=>b.out&&b.out.coins).forEach(b=>{bld+=S.bcnt[b.id]*b.out.coins*m*e});
