@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('res71.js@20261206023000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('res71.js@20261206050000');/*bld*/
 /* MA 3 parity: the battle RESULT screen.
    Lane ma3-spy-nuclear, base 01d68af (pk94 + the staged tap-target fix). Decisions 71-75 in DECISIONS.md.
    Shape from watched gameplay (briefs 10.5, evidence log 01, video szae-RwOaH4): VICTORY with a medal badge
@@ -19,13 +19,30 @@ var SB0=window.showBattle;
    The engine keeps a defender as one number, CD[iso].army (a power total). A result screen that prints a
    card per unit type needs counts, so this splits that power into types by a fixed doctrine, remembers the
    split in S.du71 so losses stick across battles, and re-scales it when the AI's army grows or shrinks. */
-var DOCTRINE={inf:.45,can:.10,apc:.12,tank:.12,heli:.08,bomb:.05,sub:.02,ship:.05,carr:.01};
+/* the shares a state's army power is spread over, before that state's own mix is applied. The mix is ours
+   and has to be: the engine keeps one power number per state, so any per-type breakdown is invented. It is
+   per state, not one table for the world, so two different states do not print identical cards. */
+var BASE={inf:.45,can:.10,apc:.12,tank:.12,heli:.08,bomb:.05,sub:.02,ship:.05,carr:.01};
+var MIX={};
+function mixFor(iso){
+ var h=2166136261,i,c;
+ for(i=0;i<iso.length;i++){h^=iso.charCodeAt(i);h=(h*16777619)>>>0}
+ var w={},s=0;
+ UNITS.forEach(function(u,k){
+  var j=(((h>>>(k*3))&7)+.5)/8;      /* 0.06 to 0.94, the same for a state every time */
+  w[u.id]=BASE[u.id]*(.5+j);         /* half to one and a half times its base share */
+  s+=w[u.id];
+ });
+ UNITS.forEach(function(u){w[u.id]=w[u.id]/s});
+ return w;
+}
+function mix(iso){return MIX[iso]||(MIX[iso]=mixFor(iso))}
 function store(){S.du71=S.du71||{};return S.du71}
 function powOf(d){var p=0;UNITS.forEach(function(u){p+=(d[u.id]||0)*u.pw});return p}
-function seed71(power){var d={};UNITS.forEach(function(u){d[u.id]=Math.max(0,Math.round(power*(DOCTRINE[u.id]||0)/u.pw))});return d}
+function seed71(power,iso){var d={},w=mix(iso);UNITS.forEach(function(u){d[u.id]=Math.max(0,Math.round(power*(w[u.id]||0)/u.pw))});return d}
 function defUnits(iso,power){
  var st=store(),d=st[iso];
- if(!d){d=st[iso]=seed71(power)}
+ if(!d){d=st[iso]=seed71(power,iso)}
  else{
   var p=powOf(d);
   if(power>0&&p>0&&Math.abs(p-power)/power>.05){var f=power/p;UNITS.forEach(function(u){d[u.id]=Math.max(0,Math.round((d[u.id]||0)*f))})}
@@ -122,12 +139,14 @@ function show(){
   +'Front '+front+'% &middot; Occupied '+occ+'% &middot; War exhaustion '+(R.exh||0)+'%</div>'
   +'<div id="r71btns" style="flex:none;display:flex;gap:6px;padding:0 9px 9px">'
   +btnHTML('retreat','Retreat',true,'Pull out. The war ends and nothing changes hands.')
-  +btnHTML('plunder','Plunder',true,'Take 15% of their treasury. The war ends.')
-  +btnHTML('annex','Annex',annexOn,'Their defence has not collapsed yet (front '+front+'% of 100%).',annexOn?'':'front '+front+'% of 100%')
+  +btnHTML('plunder','Plunder',!!R.win,R.win?'Take 15% of their treasury. The war ends.':'You lost this battle: there is nothing to carry off.',R.win?'':'after a defeat')
+  +btnHTML('annex','Annex',annexOn,annexOn?'Take the country: 30% of its people and its treasury join you.':'Their defence has not collapsed yet (front '+front+'% of 100%).',annexOn?'':'front '+front+'% of 100%')
   +'</div></div>';
  var f=document.getElementById('f2');
  if(!f)return null;
- f.innerHTML='<div class="ov dim" id="r71ov">'+h+'</div>';
+ /* data-keep: a tap on the scrim must not close this screen (fix33 in kit60 reads it); the three buttons
+    are the only exits, on touch and on desktop alike. */
+ f.innerHTML='<div class="ov dim" id="r71ov" data-keep="1">'+h+'</div>';
  f.style.display='block';
  return document.getElementById('r71');
 }
@@ -136,12 +155,17 @@ function show(){
 function finish(k){
  var R=S.res71;if(!R)return;
  var iso=R.iso,c=CD[iso];
- if(!c){closeModal();return}
+ if(!c){R.done='gone';closeModal();return}
+ if(k==='plunder'&&!R.win){
+  toast('You lost this battle. There is nothing to carry off; pull out with Retreat.');
+  return;
+ }
  if(k==='annex'){
   var live=war47of(iso),front=live?(live.front||0):0;
   if(front<100){toast('Annex needs their defence to collapse: the front is at '+front+'% of 100%.');return}
+  R.done='annex';
   if(typeof peace47==='function'){peace47(iso,'land')}
-  R.done='annex';updHUD();return;
+  updHUD();return;
  }
  if(k==='retreat'){
   if(war47of(iso)){end47(iso,'you pulled back')}
@@ -159,6 +183,21 @@ function finish(k){
 }
 
 /* ---------------- build the result from a battle ---------------- */
+/* A "War declared on X / Tap to continue" splash is created during the battle and sits at z-index 9000, so
+   it covered this screen and ate the first tap. The splash now plays first and the result follows it, so the
+   first tap a player makes on a button is a real tap on the button. */
+var pendingShow=null;
+function whenClear(fn){
+ var mom=document.getElementById('l4mom');
+ if(!mom){fn();return}
+ pendingShow=fn;
+ var done=false;
+ function go(){if(done)return;done=true;pendingShow=null;try{fn()}catch(e){console.log('res71 show',e)}}
+ var mo=null;
+ try{mo=new MutationObserver(function(){if(!document.getElementById('l4mom')){try{mo.disconnect()}catch(e){}go()}});mo.observe(document.body,{childList:true,subtree:true})}catch(e){}
+ setTimeout(function(){try{if(mo)mo.disconnect()}catch(e){}go()},9000);
+}
+function flush(){if(pendingShow){var f=pendingShow;pendingShow=null;try{f()}catch(e){console.log('res71 flush',e)}}}
 function build(it,before){
  var iso=it&&it.iso,c=iso&&CD[iso];if(!c)return null;
  var L=(S.war&&S.war.last)||{};
@@ -179,7 +218,11 @@ function build(it,before){
  var r=war47of(iso);
  S.res71={iso:iso,my:MY,win:win,xp:xp,att:Math.round(att),def:Math.round(def),mine:mine,theirs:theirs,
   front:r?(r.front||0):0,occ:r?(r.occ||0):0,exh:Math.round((w47()&&w47().exh)||0),day:S.day,done:null};
- show();
+ /* the war system's own "Battle won at X" report is in #f2 by now. Clear it before the result screen is
+    deferred, or it sits under the war-declared splash and shows through while the splash fades in. The old
+    card is then never on screen: the splash plays, and this screen is the only thing that follows it. */
+ try{closeModal()}catch(e){}
+ whenClear(show);
  return S.res71;
 }
 
@@ -194,7 +237,33 @@ resolveAttack=function(it){
  return out;
 };
 
-window.RES71={build:build,show:show,finish:finish,defUnits:defUnits,state:function(){return S.res71},demo:function(w){shot71(w?1:0)}};
+/* the three buttons are the only way out: Escape and any other close path are refused while it is open */
+(function(){
+ try{
+  window.addEventListener('keydown',function(e){
+   if(!e||e.key!=='Escape')return;
+   if(S.res71&&!S.res71.done&&document.getElementById('r71')){e.stopPropagation();e.preventDefault()}
+  },true);
+ }catch(e){}
+ try{
+  var _cm=window.closeModal;
+  window.closeModal=function(){
+   if(S.res71&&!S.res71.done&&document.getElementById('r71'))return;
+   return _cm.apply(this,arguments);
+  };
+ }catch(e){}
+ try{
+  /* closeMain is the path the scrim's own handler takes (kit60 fix33); it empties #f2 directly, so it needs
+     the same guard as closeModal or a tap on the dark edge closes the screen without going through either. */
+  var _cmn=window.closeMain;
+  window.closeMain=function(){
+   if(S.res71&&!S.res71.done&&document.getElementById('r71'))return;
+   return _cmn.apply(this,arguments);
+  };
+ }catch(e){}
+})();
+
+window.RES71={flush:flush,mix:mix,build:build,show:show,finish:finish,defUnits:defUnits,state:function(){return S.res71},demo:function(w){shot71(w?1:0)}};
 
 /* ---------------- screenshot hooks (no assertions) ---------------- */
 function shot71(win){
@@ -227,7 +296,12 @@ function fight(iso,send){
  S.q=S.q.filter(function(x){return x!==it});it.left=0;
  var home={};UNITS.forEach(function(u){home[u.id]=S.units[u.id]});
  resolveAttack(it);
- return {it:it,home:home};
+ var mom=document.getElementById('l4mom');
+ var covered=!!document.getElementById('r71');
+ var old=document.querySelector('#f2 .dlg');   /* the war system's "Battle won at X" report */
+ if(mom){try{mom.click()}catch(e){}try{mom.remove()}catch(e){}}
+ RES71.flush();
+ return {it:it,home:home,mom:!!mom,covered:covered,old:old?String(old.textContent||'').replace(/\s+/g,' ').slice(0,40):''};
 }
 if(/^#p3t71a$/.test(location.hash)){setTimeout(function(){
  var out={err:[]};
@@ -239,6 +313,10 @@ if(/^#p3t71a$/.test(location.hash)){setTimeout(function(){
   var xp0=S.xp;
   var f=fight(iso,{inf:120000,tank:9000,apc:6000,can:1200,heli:800,bomb:300});
   if(f.err){out.err.push(f.err)}
+  out.splash=f.mom;out.splashCovered=f.covered;out.oldCard=f.old;
+  if(f.old)out.err.push('the war report "'+f.old+'" was still on screen under the splash');
+  if(f.covered)out.err.push('the result screen was already open underneath the war-declared splash');
+  if(f.mom&&!document.getElementById('r71'))out.err.push('the result screen did not open after the splash was dismissed');
   var el=document.getElementById('r71'),R=S.res71||{};
   out.open=!!el;out.win=!!R.win;out.iso=R.iso;
   if(!el){out.err.push('the result screen did not open after an attack')}
@@ -370,6 +448,15 @@ if(/^#p3t71a$/.test(location.hash)){setTimeout(function(){
    if(f4.err)out.err.push('fourth battle: '+f4.err);
    var r4=war47of(iso);if(r4)r4.front=100;
    RES71.show();
+   var atb=document.querySelector('.r71btn[data-k=annex]');
+   out.annexTip=atb?(atb.getAttribute('title')||''):'';
+   if(/has not collapsed/.test(out.annexTip))out.err.push('the Annex tooltip still says the defence has not collapsed with the front at 100');
+   var mA=RES71.mix(iso),mB=RES71.mix(iso==='VEN'?'BRA':'VEN'),sameMix=true;
+   UNITS.forEach(function(u){if(Math.abs(mA[u.id]-mB[u.id])>1e-9)sameMix=false});
+   out.mixSame=sameMix;
+   if(sameMix)out.err.push('two states share one defender mix, so their cards would print the same numbers');
+   out.mixA=[Math.round(mA.inf*100),Math.round(mA.tank*100),Math.round(mA.heli*100)];
+   out.mixB=[Math.round(mB.inf*100),Math.round(mB.tank*100),Math.round(mB.heli*100)];
    var abtn=[].slice.call(document.querySelectorAll('.r71btn')).filter(function(b){return b.getAttribute('data-k')==='annex'})[0];
    var c4=Object.keys(S.cap).length,p4=S.pop,co4=S.coins;
    if(!abtn)out.err.push('no Annex button after the fourth battle');else abtn.click();
@@ -378,6 +465,40 @@ if(/^#p3t71a$/.test(location.hash)){setTimeout(function(){
    if(Object.keys(S.cap).length!==c4+1)out.err.push('Annex did not add one captured country');
    if(war47of(iso))out.err.push('Annex left the war running');
    if(!(S.pop>p4))out.err.push('Annex moved no people');
+   /* --- a defeat: only Retreat is live, and the reason is on the button --- */
+   S.units.inf=UBYID.inf.start;
+   var fd=fight(iso,{inf:400});
+   if(fd.err)out.err.push('defeat battle: '+fd.err);
+   out.defeat=!!(S.res71&&!S.res71.win);
+   if(!out.defeat)out.err.push('the small force did not lose, so the defeat case is untested');
+   var dp=[].slice.call(document.querySelectorAll('.r71btn')).filter(function(b){return b.getAttribute('data-k')==='plunder'})[0];
+   out.defeatPlunder=dp?(dp.querySelector('.sub')||{textContent:''}).textContent:'';
+   if(!dp)out.err.push('no Plunder button on a defeat');
+   else{
+    if(!dp.querySelector('.sub'))out.err.push('Plunder carries no reason after a defeat');
+    var co5=S.coins,cap5=Object.keys(S.cap).length,w5=!!war47of(iso);
+    dp.click();
+    if(S.coins!==co5)out.err.push('Plunder moved coins after a defeat');
+    if(!!war47of(iso)!==w5)out.err.push('Plunder ended the war after a defeat');
+    if(!document.getElementById('r71'))out.err.push('Plunder closed the screen after a defeat');
+   }
+   /* --- Escape, and any other close, is refused while the result is open --- */
+   var rbtn5=document.querySelector('.r71btn[data-k=retreat]');
+   if(rbtn5){
+    try{window.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}))}catch(e){}
+    out.escapeKept=!!document.getElementById('r71');
+    if(!out.escapeKept)out.err.push('Escape dismissed the result screen');
+    try{closeModal()}catch(e){}
+    out.closeKept=!!document.getElementById('r71');
+    if(!out.closeKept)out.err.push('closeModal dismissed the result screen');
+    var ov6=document.getElementById('r71ov');
+    if(ov6){try{ov6.click()}catch(e){}}
+    out.scrimKept=!!document.getElementById('r71');
+    if(!out.scrimKept)out.err.push('a tap on the scrim dismissed the result screen');
+    try{closeMain()}catch(e){}
+    out.closeMainKept=!!document.getElementById('r71');
+    if(!out.closeMainKept)out.err.push('closeMain dismissed the result screen');
+   }else out.err.push('no Retreat button on a defeat');
   }
   /* --- the three sizes the lane has to hold, measured by constraining the overlay to that exact box.
      headless Chrome will not open a window under 500 CSS px, so the size is applied to the overlay
