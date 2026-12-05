@@ -5,6 +5,7 @@ import sys,os,json,time,subprocess,websocket,urllib.request
 F=os.path.abspath(sys.argv[1]) if len(sys.argv)>1 else '/tmp/strategy-game/index.html'
 JS=r"""(function(){var out={fail:[],rows:[]};var D=[43,86,172,344,688];
 function chk(n,got,want){var ok=JSON.stringify(got)===JSON.stringify(want);out.rows.push([n,got,want,ok?1:0]);if(!ok)out.fail.push(n+' got '+JSON.stringify(got)+' want '+JSON.stringify(want))}
+var _seed=12345;Math.random=function(){_seed=(_seed*1664525+1013904223)%4294967296;return _seed/4294967296};
 beginGame('EGY');closeModal();S.bcnt.lab=Math.max(1,S.bcnt.lab||0);S.fl={};
 ['eco','war','dip','space'].forEach(function(b){
  var days=[],gems=[],per=[];
@@ -49,9 +50,6 @@ S.bcnt.lab=1;
 S.rs.eco[0][0]=5;RB='eco';openBranch('eco');nodeClick(0,0);var dt=(document.querySelector('.mdl')||{innerText:''}).innerText.replace(/\s+/g,' ');
 chk('finished card dialog says completed, no Time',[/Completed/.test(dt),/Time:/.test(dt)],[true,false]);closeModal();
 
-S.bcnt.lab=1;S.min.hea=1;S.min.eco=1;S.rs.eco=S.rs.eco.map(function(x){return x.map(function(){return 0})});S.rpar={};S.rcur=null;S.rcur2=null;S.over=null;
-doRes(0,0,0,'eco');var n0=0;for(var i=0;i<60&&S.rpar.eco;i++){S.over=null;tickDay();n0++}
-chk('card of 43 days finishes in 43 ticks at x1.00',[n0,S.rs.eco[0][0]],[43,1]);
 
 var _eu=window.elecUse;window.elecUse=function(){return 1e12};S.bcnt.lab=1;
 var rb=rate42();var spb=pair('blackout eco col I','eco',0,0,Math.ceil(43/rb.r-1e-9));chk('blackout power factor is half',[rb.pw],[0.5]);spb='0.5';
@@ -60,6 +58,22 @@ var mk=!!document.querySelector('.bnode[data-n="0-0"] .pwm');
 nodeClick(0,0);var tb=(document.querySelector('.mdl')||{innerText:''}).innerText.replace(/\s+/g,' ');closeModal();
 chk('blackout doubles days, dialog gives the reason, card carries a marker',[spb,/Power shortage/.test(tb),mk],['0.5',true,true]);
 window.elecUse=_eu;
+
+/* header marker: present and visible only in a blackout */
+window.elecUse=function(){return 1e12};S.bcnt.lab=1;RB='war';openBranch('war');var m1=document.querySelector('.bhd .hsm');var v1=!!m1&&m1.getBoundingClientRect().width>0;
+window.elecUse=_eu;openBranch('war');var m0=document.querySelector('.bhd .hsm');
+chk('header half-speed marker: on in blackout, absent otherwise',[v1,!!m0],[true,false]);
+
+/* tick count equals the card at x1.00 and with a science-focus bonus, and the Speed line names the bonus */
+function run(tag,b,r,c){S.rs[b]=S.rs[b].map(function(x){return x.map(function(){return 0})});for(var cc=0;cc<c;cc++)for(var rr=0;rr<5;rr++)S.rs[b][rr][cc]=1;S.rpar={};S.rcur=null;S.rcur2=null;S.over=null;
+ var shown=effDays(b,r,c);doRes(r,c,0,b);var n=0;for(var i=0;i<2000&&S.rpar[b];i++){S.over=null;tickDay();n++}chk(tag+' ticks equal the card',[n],[shown])}
+var _nc=window.nc43,_dm=window.dom43;window.nc43=function(){return{}};window.dom43=function(){return null};window.elecUse=function(){return 0};
+S.bcnt.lab=1;S.min.hea=1;S.min.eco=1;S.ncb43=null;
+run('x1.00 eco col I','eco',0,0);run('x1.00 war col III','war',0,2);
+window.nc43=function(){return{sci:50}};window.dom43=function(){return['sci']};run('science focus eco col I','eco',0,0);
+RB='eco';S.rs.eco=S.rs.eco.map(function(x){return x.map(function(){return 0})});openBranch('eco');nodeClick(0,0);var tf=(document.querySelector('.mdl')||{innerText:''}).innerText.replace(/\s+/g,' ');closeModal();
+chk('Speed line names the science bonus',[/Speed: x1\.1/.test(tf),/science focus x1\.10/.test(tf)],[true,true]);
+window.nc43=_nc;window.dom43=_dm;window.elecUse=_eu;S.ncb43=null;
 out.pass=out.fail.length===0;return JSON.stringify({pass:out.pass,n:out.rows.length,fail:out.fail.slice(0,12),nf:out.fail.length})})()"""
 port=9500+os.getpid()%400
 p=subprocess.Popen(['google-chrome','--headless=new','--no-sandbox','--disable-gpu','--remote-debugging-port=%d'%port,'--allow-file-access-from-files','--user-data-dir=/tmp/prof_r%d'%port,'about:blank'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
