@@ -650,3 +650,8 @@ conditional is open, consumed so a run does not repeat one.
 - Fix: tests/stamp.py now writes the build string into each of the eleven shipped scripts as a marker line, window.__B gets one entry per script ('kit60.js@<stamp>'), and the gate compares every entry with BUILD50 and names the script that disagrees. A script the page loads with no entry at all also fails, by name.
 - Gate proof, three ways on tests/sw_gate.py: the real tree passes; a tree whose kit60.js carries the previous build's string fails with "kit60.js carries build 20261205084500 in its own text, not 20261205085100"; a tree whose kit60.js has no marker at all fails with "kit60.js is loaded by the page but carries no build string".
 - Passing on this tree: sw_gate, click_gate, nav78, pol410, speech77, p3t70, p3t96, p3t75, p3t76, pf12, js_check 48 blocks. Stamp 20261205085100. Not merged: the verifier goes first.
+
+## #25 - pk81 release line (2026-12-05)
+- The verifier's PASS named 9565507 (stamp 20261205085100). Released to main at the commit that carries this entry, which differs from the verified tree only by this record: index.html, sw.js and the eleven shipped scripts are byte-identical to 9565507.
+- Tags: stable-pk81 on the release commit, stable-pre-pk81 on 262ac0b (the pk79 release).
+- Known gap carried forward, from the verifier: prem/mig59.js is pre-cached as a core file but carries no build string and is not loaded by this page, so it is the one precached file the gate never checks. It only runs for a save that contains Arabic. Next build stamps it and widens the gate from every loaded script to every precached script.
