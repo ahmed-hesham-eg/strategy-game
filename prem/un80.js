@@ -134,7 +134,7 @@ function css(){if(document.getElementById('un80css'))return;
  +'.u80row{display:flex;align-items:center;gap:6px;background:#f4ecd8;border-radius:6px;padding:6px 8px;margin-bottom:5px;font-size:12px;color:#3a2a10}'
  +'.u80row .nm{flex:1;min-width:0;font-weight:700}'
  +'.u80row .u80ten,.u80row .u80neu{white-space:nowrap}'
- +'.u80lk{background:linear-gradient(#8a8478,#5a5648)!important;opacity:.85;cursor:default}'
+ +'.u80pin{position:relative}.u80lk{position:absolute;right:-3px;bottom:-3px;width:13px;height:13px;border-radius:50%;background:#4a3a1a;display:flex;align-items:center;justify-content:center;border:1px solid #2a1f08}'
  +'.u80ten{color:#c0642a;font-weight:700;font-size:11px}.u80neu{color:#8a8478;font-weight:700;font-size:11px}'
  +'.u80pin{flex:none;width:28px;height:28px;border-radius:6px;background:linear-gradient(#2f8a74,#1c5a4a);display:flex;align-items:center;justify-content:center;cursor:pointer}'
  +'@media (max-width:520px){.u80b{grid-template-columns:repeat(4,1fr);gap:5px}.u80bn{min-height:84px;padding:6px 2px 4px}.u80bn .em{width:26px;height:26px}.u80bn .nm{font-size:8px}.u80fc .ph{height:44px}}';
@@ -314,8 +314,11 @@ U80.openDipl=function(){css();
       +'<span class="'+cls+'">'+show+'</span>'
       /* the first row's pin is locked: the lock IS that row's pin, in the same 28px slot, so the row
          keeps one button's width instead of two and nothing runs past the panel edge at 390 */
-      +(n===0?'<div class="u80pin u80lk" title="Locked"><svg width="12" height="12" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="#e8d9a8"/><path d="M8 11V8a4 4 0 018 0v3" stroke="#e8d9a8" stroke-width="2.5" fill="none"/></svg></div>'
-        :'<div class="u80pin" onclick="UN80.pin(\''+i+'\')">'+ic('pin',14)+'</div>')
+      /* the first row keeps the pin's own behaviour and carries the lock as a badge drawn inside the
+         same slot, so the row is the width it was before this fix */
+      +'<div class="u80pin" onclick="UN80.pin(\''+i+'\')">'+ic('pin',14)
+        +(n===0?'<span class="u80lk"><svg width="9" height="9" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="#e8d9a8"/><path d="M8 11V8a4 4 0 018 0v3" stroke="#e8d9a8" stroke-width="2.5" fill="none"/></svg></span>':'')
+      +'</div>'
       +'</div>'}).join('');
   var h='<div style="display:flex;align-items:center;gap:8px;font:700 12px Georgia,serif;color:#1c5a4a;background:#d8e8e0;border-radius:6px;padding:5px 8px;margin-bottom:6px">'
     +'<span style="flex:1">&#9660; State</span><span>Diplomacy</span></div>'+body;
