@@ -51,6 +51,79 @@ OV = r"""
 })()
 """
 
+
+# the visible dialog's title, so a panel switch is visible as a changed title
+TITLE = r"""
+(function(){function vis(e){var q=e.getBoundingClientRect();if(q.width<4||q.height<4)return false;var c=getComputedStyle(e);
+ return c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>0.02}
+ var d=[].slice.call(document.querySelectorAll('.dlg')).filter(vis).pop();
+ if(!d)return 'none'; var sp=d.querySelector('.bn span')||d.querySelector('.bn');
+ return String(sp?sp.textContent:'').replace(/\s+/g,' ').trim().slice(0,40)})()
+"""
+
+# a bottom nav button, and a counter on every panel opener, so a tap that switches screens is countable
+NAV = r"""
+(function(){window.__op83=0;
+ ['openQuests','openNation','openGov','openBuild','openArmy','openEmbassy','openResearch','openPaper4','openMenu','openTrade','openTreasury','openChat'].forEach(function(n){
+   var f=window[n]; if(typeof f!=='function'||f.__c83)return;
+   var w=function(){window.__op83++;return f.apply(this,arguments)}; w.__c83=1; window[n]=w; if(window.G&&G[n]===f)G[n]=w});
+ var row=document.getElementById('bl'); if(!row)return {err:'no bottom nav row'};
+ var b=[].slice.call(row.querySelectorAll('[onclick]')).filter(function(e){var q=e.getBoundingClientRect();return q.width>10&&q.height>10})[1];
+ if(!b)return {err:'no nav button'}; var q=b.getBoundingClientRect();
+ return {x:Math.round(q.left+q.width/2),y:Math.round(q.top+q.height/2),label:String(b.getAttribute('onclick')).slice(0,24)}})()
+"""
+
+
+# every bottom-nav button, so the scrim check runs on each of them
+NAVS = r"""
+(function(){var row=document.getElementById('nav')||document.getElementById('bot');
+ if(!row)return {err:'no nav row'};
+ var bs=[].slice.call(row.querySelectorAll('[onclick]')).filter(function(e){var q=e.getBoundingClientRect();return q.width>10&&q.height>10});
+ return bs.map(function(b){var q=b.getBoundingClientRect();
+  return {x:Math.round(q.left+q.width/2),y:Math.round(q.top+q.height/2),label:String(b.getAttribute('onclick')).slice(0,26)}})})()
+"""
+
+# a point inside the visible dialog, away from its buttons
+INSIDE = r"""
+(function(){function vis(e){var q=e.getBoundingClientRect();if(q.width<4||q.height<4)return false;var c=getComputedStyle(e);
+ return c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>0.02}
+ var d=[].slice.call(document.querySelectorAll('.dlg')).filter(vis).pop(); if(!d)return {err:'no visible dialog'};
+ var q=d.getBoundingClientRect(); var x=Math.round(q.left+q.width/2), y=Math.round(q.top+Math.min(60,q.height/3));
+ var t=document.elementFromPoint(x,y); if(!t)return {err:'nothing inside the dialog'};
+ return {x:x,y:y,on:!!(t===d||d.contains(t))}})()
+"""
+
+
+# the visible dialog's own X, as a press point
+XBPT = r"""
+(function(){function vis(e){var q=e.getBoundingClientRect();if(q.width<4||q.height<4)return false;var c=getComputedStyle(e);
+ return c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>0.02}
+ var d=[].slice.call(document.querySelectorAll('.dlg')).filter(vis).pop(); if(!d)return null;
+ var b=d.querySelector('.xb'); if(!b)return null; var q=b.getBoundingClientRect();
+ return {x:Math.round(q.left+q.width/2),y:Math.round(q.top+q.height/2)}})()
+"""
+
+
+# the bar buttons that sit outside the dialog, so a press on one lands on the scrim
+BAR = r"""
+(function(){var out=[];
+ ['bl','br'].forEach(function(id){var row=document.getElementById(id);if(!row)return;
+  [].slice.call(row.querySelectorAll('[onclick]')).forEach(function(b){var q=b.getBoundingClientRect();
+   if(q.width>10&&q.height>10)out.push({x:Math.round(q.left+q.width/2),y:Math.round(q.top+q.height/2),label:String(b.getAttribute('onclick')).slice(0,26),where:id})})});
+ return out})()
+"""
+
+# where a click actually landed, so a re-dispatched click is visible
+CLICKS = r"""
+(function(){return (window.__clk84||[]).join(' | ')})()
+"""
+
+
+# is a point over the scrim (the press will land on the overlay, not the dialog)?
+OVERSCRIM = """
+(function(x,y){var t=document.elementFromPoint(x,y);
+ return !!(t&&t.classList&&t.classList.contains('ov'))})"""
+
 def serve(root, port):
     class H(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a): pass
@@ -134,6 +207,63 @@ def main():
             left = b.ev(OV)
             if left:
                 errs.append('%dx%d %s: the panel closed but left %s behind, a scrim outliving its dialog' % (vw, vh, label, left))
+        # a tap while an overlay is open: one target, one outcome
+        for (vw, vh) in ((1280, 576), (390, 844)):
+            b.view(vw, vh); time.sleep(0.5)
+            bars = b.ev(BAR)
+            if not isinstance(bars, list) or not bars:
+                errs.append('%dx%d: no bar buttons found outside the dialog' % (vw, vh)); continue
+            for i, nb in enumerate(bars):
+                b.ev("try{closeModal()}catch(e){};try{closeMain()}catch(e){}"); time.sleep(0.35)
+                b.ev("try{openGov()}catch(e){}"); time.sleep(0.9)
+                if b.ev(TITLE) == 'none':
+                    errs.append('%dx%d: could not open a panel to test the scrim' % (vw, vh)); break
+                if not b.ev("(function(x,y){var t=document.elementFromPoint(x,y);return !!(t&&t.classList&&t.classList.contains('ov'))})(%d,%d)" % (nb['x'], nb['y'])):
+                    # the open dialog covers this button, so a press there is not a scrim press
+                    continue
+                b.ev("window.__clk84=[];document.addEventListener('click',function(e){window.__clk84.push((e.target.closest&&e.target.closest('#bl,#br')?'BAR':'other')+'@'+Math.round(e.clientX)+','+Math.round(e.clientY))},true);1")
+                press(b, nb['x'], nb['y'])
+                time.sleep(0.8)
+                after = b.ev(TITLE); clicks = b.ev(CLICKS)
+                if after != 'none':
+                    errs.append('%dx%d: one press on the %s button %d (%s) left %r open instead of closing the panel' % (vw, vh, nb['where'], i, nb['label'], after))
+                if 'BAR' in clicks:
+                    errs.append('%dx%d: one press on the %s button %d (%s) was delivered twice - the scrim closed the panel and the click also reached the bar' % (vw, vh, nb['where'], i, nb['label']))
+
+            # pressing inside the dialog must do nothing
+            b.ev("try{closeModal()}catch(e){};try{closeMain()}catch(e){}"); time.sleep(0.35)
+            b.ev("try{openGov()}catch(e){}"); time.sleep(0.9)
+            ins = b.ev(INSIDE)
+            if isinstance(ins, dict) and not ins.get('err'):
+                press(b, ins['x'], ins['y'])
+                time.sleep(0.7)
+                if b.ev(TITLE) == 'none':
+                    errs.append('%dx%d: a press inside the dialog closed it' % (vw, vh))
+
+            # Escape closes
+            b.ev("try{closeModal()}catch(e){};try{closeMain()}catch(e){}"); time.sleep(0.35)
+            b.ev("try{openGov()}catch(e){}"); time.sleep(0.9)
+            b.cmd('Input.dispatchKeyEvent', type='keyDown', key='Escape', code='Escape', windowsVirtualKeyCode=27)
+            b.cmd('Input.dispatchKeyEvent', type='keyUp', key='Escape', code='Escape', windowsVirtualKeyCode=27)
+            time.sleep(0.6)
+            if b.ev(TITLE) != 'none':
+                errs.append('%dx%d: Escape did not close the panel' % (vw, vh))
+
+            # the bar works with nothing open, after one close, and after two closes in a row
+            for round_ in range(3):
+                for _ in range(round_):
+                    b.ev("try{openGov()}catch(e){}"); time.sleep(0.8)
+                    xbx = b.ev(XBPT)
+                    if not xbx:
+                        errs.append('%dx%d: no X to close the panel before the bar check' % (vw, vh)); break
+                    press(b, xbx['x'], xbx['y']); time.sleep(0.6)
+                b.ev("try{closeModal()}catch(e){};try{closeMain()}catch(e){}"); time.sleep(0.3)
+                press(b, bars[0]['x'], bars[0]['y'])
+                time.sleep(0.9)
+                if b.ev(TITLE) == 'none':
+                    errs.append('%dx%d: with nothing open (after %d close(s)) the %s button did nothing' % (vw, vh, round_, bars[0]['where']))
+                b.ev("try{closeModal()}catch(e){};try{closeMain()}catch(e){}"); time.sleep(0.3)
+
     finally:
         try: b.close()
         except Exception: pass
