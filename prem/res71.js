@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('res71.js@20261206020000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('res71.js@20261206023000');/*bld*/
 /* MA 3 parity: the battle RESULT screen.
    Lane ma3-spy-nuclear, base 01d68af (pk94 + the staged tap-target fix). Decisions 71-75 in DECISIONS.md.
    Shape from watched gameplay (briefs 10.5, evidence log 01, video szae-RwOaH4): VICTORY with a medal badge
@@ -46,12 +46,32 @@ function medal(s){
 function upArrow(){return '<svg viewBox="0 0 14 14" width="10" height="10" style="flex:none"><path d="M7 1 L13 12 L1 12 Z" fill="#1a7a2a"/></svg>'}
 
 /* ---------------- the screen ---------------- */
+
+/* ---------------- one icon per unit type ----------------
+   The army screen draws each unit from its photo art, and at a card's size nine photographs of military
+   hardware read as the same tank. These are flat silhouettes instead: one shape per type, unmistakable at
+   30px, drawn here in the game's own ink colour. Nothing is a placeholder box. */
+var ICON71={
+ inf:'<circle cx="15" cy="7.5" r="3.6" fill="#3a2c12"/><path d="M11.4 12h7.2l1.6 8h-2.4l-.6 5h-2l-.6-5h-1.2l-.6 5h-2l.6-5h-2.4z" fill="#3a2c12"/><path d="M17 13.5l9-4" stroke="#6b4a1a" stroke-width="1.8" stroke-linecap="round"/>',
+ can:'<path d="M13 21L28 8" stroke="#3a2c12" stroke-width="3" stroke-linecap="round"/><path d="M24 6h7v5h-7z" fill="#3a2c12"/><path d="M8 24h14" stroke="#6b4a1a" stroke-width="2.2" stroke-linecap="round"/><circle cx="15" cy="22" r="3.4" fill="#3a2c12"/><circle cx="23" cy="22" r="3.4" fill="#3a2c12"/>',
+ apc:'<path d="M5 20l3-8h30l4 8z" fill="#3a2c12"/><path d="M18 8h9v4h-9z" fill="#6b4a1a"/><circle cx="12" cy="22" r="3.2" fill="#3a2c12"/><circle cx="20" cy="22" r="3.2" fill="#3a2c12"/><circle cx="30" cy="22" r="3.2" fill="#3a2c12"/><circle cx="38" cy="22" r="3.2" fill="#3a2c12"/>',
+ tank:'<rect x="5" y="18" width="36" height="6" rx="3" fill="#3a2c12"/><rect x="8" y="13.5" width="30" height="4.5" fill="#3a2c12"/><rect x="17" y="8.5" width="12" height="5.5" rx="1" fill="#3a2c12"/><rect x="28" y="10" width="16" height="2.6" fill="#6b4a1a"/>',
+ heli:'<ellipse cx="19" cy="16" rx="9.5" ry="5.5" fill="#3a2c12"/><rect x="27" y="14.2" width="14" height="2.6" fill="#3a2c12"/><path d="M40 10l2 6h-4z" fill="#6b4a1a"/><path d="M5 7.5h30" stroke="#3a2c12" stroke-width="2.2" stroke-linecap="round"/><path d="M19 7.5v3.5" stroke="#3a2c12" stroke-width="2"/><path d="M11 23.5h17" stroke="#6b4a1a" stroke-width="2" stroke-linecap="round"/>',
+ bomb:'<path d="M4 22l22-9 18 6-18 4z" fill="#3a2c12"/><path d="M14 15.5l10 2" stroke="#6b4a1a" stroke-width="1.6"/><circle cx="26" cy="16" r="2.2" fill="#f8efd8"/>',
+ sub:'<ellipse cx="24" cy="17" rx="17" ry="5.2" fill="#3a2c12"/><rect x="20" y="9" width="8" height="6" rx="1.4" fill="#3a2c12"/><path d="M24 9V4.5" stroke="#6b4a1a" stroke-width="2" stroke-linecap="round"/><path d="M7 17h3M38 17h3" stroke="#f8efd8" stroke-width="1.4"/>',
+ ship:'<path d="M3 17h42l-6 7H10z" fill="#3a2c12"/><rect x="17" y="9.5" width="11" height="7.5" rx="1" fill="#3a2c12"/><path d="M22.5 9.5V4.5" stroke="#6b4a1a" stroke-width="2" stroke-linecap="round"/><path d="M31 12.5h6" stroke="#6b4a1a" stroke-width="2" stroke-linecap="round"/>',
+ carr:'<path d="M2 15.5h44l-3 6H5z" fill="#3a2c12"/><rect x="31" y="8.5" width="7" height="7" fill="#3a2c12"/><path d="M8 13.5l6-2" stroke="#6b4a1a" stroke-width="1.8" stroke-linecap="round"/><path d="M18 13.5l6-2" stroke="#6b4a1a" stroke-width="1.8" stroke-linecap="round"/>'
+};
+function icon71(id){
+ var g=ICON71[id]||ICON71.inf;
+ return '<svg class="r71ic" viewBox="0 0 48 28" width="46" height="26" preserveAspectRatio="xMidYMid meet" style="display:block">'+g+'</svg>';
+}
 /* a seven-figure count has to fit a half-width card at 390, so the number steps down a point per digit */
 function fsFor(t,base){var n=String(t).length;return n>=9?base-3:(n>=8?base-2:(n>=7?base-1:base))}
 function cardHTML(side,id,n,stand,lost){
  var u=UBYID[id];if(!u)return '';
  return '<div class="r71card" data-side="'+side+'" data-u="'+id+'" style="box-sizing:border-box;width:calc(50% - 2px);border:1px solid #8a6b22;border-radius:6px;background:linear-gradient(#f8efd8,#e9d7ae);padding:3px 1px 2px;display:flex;flex-direction:column;align-items:center;min-width:0;overflow:hidden">'
-  +'<div style="height:'+(window.RES71h&&window.RES71h<600?18:22)+'px;display:flex;align-items:center;justify-content:center">'+unitArt(u.art,34,window.RES71h&&window.RES71h<600?18:22)+'</div>'
+  +'<div style="height:'+(window.RES71h&&window.RES71h<600?22:26)+'px;display:flex;align-items:center;justify-content:center">'+icon71(id)+'</div>'
   +'<div class="r71big" style="font:700 '+fsFor(fc(stand),12)+'px/1.2 system-ui,-apple-system,sans-serif;white-space:nowrap;color:#3a2c12">'+fc(stand)+'</div>'
   +'<div class="r71red" style="font:700 '+fsFor(lost>0?'-'+fc(lost):'0',11)+'px/1.2 system-ui,-apple-system,sans-serif;white-space:nowrap;color:'+(lost>0?'#c01818':'#8a7a5a')+'">'+(lost>0?'-'+fc(lost):'0')+'</div>'
   +'</div>';
@@ -67,8 +87,10 @@ function colHTML(side,name,rows){
  rows.forEach(function(x){h+=cardHTML(side,x.id,x.n,x.stand,x.lost)});
  return h+'</div></div>';
 }
-function btnHTML(k,label,on,why){
- return '<div class="btn '+(on?'green':'')+' r71btn" data-k="'+k+'" style="box-sizing:border-box;flex:1 1 0;min-width:0;height:44px;min-height:44px!important;line-height:42px;padding:0 4px;font-size:12px;text-align:center;'+(on?'':'opacity:.45;background:#8a8070;color:#2a2418;cursor:default;filter:grayscale(.6)')+'" onclick="RES71.finish(\''+k+'\')" title="'+(why||label)+'">'+label+'</div>';
+function btnHTML(k,label,on,why,sub){
+ return '<div class="btn '+(on?'green':'')+' r71btn" data-k="'+k+'" style="box-sizing:border-box;flex:1 1 0;min-width:0;height:44px;min-height:44px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;padding:0 3px;font-size:12px;text-align:center;'+(on?'':'opacity:.5;background:#8a8070;color:#2a2418;cursor:default;filter:grayscale(.6)')+'" onclick="RES71.finish(\''+k+'\')" title="'+(why||label)+'">'
+  +'<span class="lbl">'+label+'</span>'
+  +(sub?'<span class="sub" style="font:700 8.5px/1.1 system-ui,-apple-system,sans-serif;margin-top:2px;white-space:nowrap">'+sub+'</span>':'')+'</div>';
 }
 function show(){
  var R=S.res71;if(!R)return null;
@@ -101,7 +123,7 @@ function show(){
   +'<div id="r71btns" style="flex:none;display:flex;gap:6px;padding:0 9px 9px">'
   +btnHTML('retreat','Retreat',true,'Pull out. The war ends and nothing changes hands.')
   +btnHTML('plunder','Plunder',true,'Take 15% of their treasury. The war ends.')
-  +btnHTML('annex','Annex',annexOn,'Their defence has not collapsed yet (front '+front+'% of 100%).')
+  +btnHTML('annex','Annex',annexOn,'Their defence has not collapsed yet (front '+front+'% of 100%).',annexOn?'':'front '+front+'% of 100%')
   +'</div></div>';
  var f=document.getElementById('f2');
  if(!f)return null;
@@ -270,6 +292,18 @@ if(/^#p3t71a$/.test(location.hash)){setTimeout(function(){
     if(redEl.getBoundingClientRect().width>inn+.5)bad.push(id+':the loss '+redEl.textContent+' is wider than its card');
    });
    out.bad=bad;if(bad.length)out.err.push('cards disagree with the engine: '+bad.slice(0,4).join(' | '));
+   /* one distinct icon per unit type: every card carries an svg and no two types share a drawing */
+   var sigs={},noart=[];
+   cards.forEach(function(cd){var id=cd.getAttribute('data-u'),sv=cd.querySelector('svg.r71ic');
+    if(!sv){noart.push(id);return}
+    var g=sv.innerHTML.replace(/\s+/g,'');
+    if(g.length<40)noart.push(id);
+    if(!sigs[id])sigs[id]=g;else if(sigs[id]!==g)out.err.push('the same unit type draws two icons: '+id)});
+   var dupes=[],seen={};
+   Object.keys(sigs).forEach(function(id){var g=sigs[id];if(seen[g])dupes.push(seen[g]+'='+id);else seen[g]=id});
+   out.icons=Object.keys(sigs).length;out.iconDupes=dupes;out.iconMissing=noart;
+   if(noart.length)out.err.push('cards with no icon: '+noart.join(','));
+   if(dupes.length)out.err.push('two unit types share one icon: '+dupes.join(','));
    /* the defender's counts must add up to the army the engine left them */
    var dp=0;UNITS.forEach(function(u){dp+=((S.du71[iso]||{})[u.id]||0)*u.pw});
    out.defPower=Math.round(dp);out.defArmy=Math.round(CD[iso].army);
@@ -279,7 +313,7 @@ if(/^#p3t71a$/.test(location.hash)){setTimeout(function(){
    out.btnN=btns.length;
    out.btns=btns.map(function(b){var r=b.getBoundingClientRect();return b.getAttribute('data-k')+':'+Math.round(r.width)+'x'+Math.round(r.height)});
    if(btns.length!==3)out.err.push('there are '+btns.length+' buttons');
-   var labels=btns.map(function(b){return b.textContent}).join(',');
+   var labels=btns.map(function(b){var l=b.querySelector('.lbl');return l?l.textContent:b.textContent}).join(',');
    out.labels=labels;
    if(labels!=='Retreat,Plunder,Annex')out.err.push('the button labels are '+labels);
    btns.forEach(function(b){var r=b.getBoundingClientRect();if(r.height<40)out.err.push(b.getAttribute('data-k')+' is '+Math.round(r.height)+'px tall');if(r.width<40)out.err.push(b.getAttribute('data-k')+' is '+Math.round(r.width)+'px wide')});
@@ -293,6 +327,10 @@ if(/^#p3t71a$/.test(location.hash)){setTimeout(function(){
    var cap0=Object.keys(S.cap).length,coins0=S.coins,pop0=S.pop;
    var annex=btns.filter(function(b){return b.getAttribute('data-k')==='annex'})[0];
    out.front=R.front;
+   var sub=annex?annex.querySelector('.sub'):null;
+   out.annexSub=sub?sub.textContent:'';
+   if(R.front<100&&!sub)out.err.push('the Annex button carries no reason while it is off');
+   if(R.front<100&&sub&&sub.textContent.indexOf(R.front+'%')<0)out.err.push('the Annex reason does not print the front ('+out.annexSub+')');
    if(R.front<100){
     annex.click();
     out.annexOffCap=Object.keys(S.cap).length;
