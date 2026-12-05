@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('kit60.js@20261205233000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('kit60.js@20261205234500');/*bld*/
 /* kit60.js: lane 2 item 3. Window animations, ghost close, number tick and flash, parallax. */
 (function(){
 'use strict';
@@ -271,6 +271,7 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
 (function(){try{setInterval(function(){var b=document.getElementById('pbStart');if(!b||!b.getClientRects().length)return;var key=b.textContent+'|'+b.clientWidth;if(b.dataset.fit32===key)return;b.style.fontSize='';b.style.whiteSpace='nowrap';var fs=parseFloat(getComputedStyle(b).fontSize)||19;var n=0;while(b.scrollWidth>b.clientWidth+1&&fs>13&&n++<30){fs-=1;b.style.fontSize=fs+'px'}if(b.scrollWidth>b.clientWidth+1){b.style.whiteSpace='normal'}b.dataset.fit32=b.textContent+'|'+b.clientWidth},250)}catch(e){}})();
 /* fix33 (pk84): a tap on the scrim while a panel is open closes that panel and nothing else. It used to look for the bar icon under the scrim and click it 30ms later, so one finger press closed the open panel and opened another screen. The click now stops at the scrim. */
 (function(){try{document.addEventListener('click',function(ev){var t=ev.target;if(!t||!t.classList||!t.classList.contains('ov'))return;
+  if(t.getAttribute('data-keep')){ev.stopPropagation();ev.preventDefault();return}
   ev.stopPropagation();ev.preventDefault();try{closeModal()}catch(e){}try{closeMain()}catch(e){}},true)}catch(e){}})();
 /* fix33/fix57: the "Paused, press Play" cue shows whenever the game is paused (new game, or Play then Pause); wording says start before the first Play and continue after it. Dialogs hide it by CSS (dlgopen28). */
 (function(){try{var played=false;

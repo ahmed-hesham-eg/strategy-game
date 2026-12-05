@@ -523,3 +523,10 @@ body:has(#hint.on) #dep34{margin-top:14px}
 /* fix67b: keep the news ticker readable over light terrain: a translucent dark band that fades at the edges, plus a soft shadow on the text */
 #newsbar{background:linear-gradient(90deg,#14100a00,#14100ab0 14%,#14100ab0 86%,#14100a00)!important}
 #newsbar span{text-shadow:0 1px 2px #000c,0 0 5px #0009!important}
+
+/* inbox list at phone width: the title column was too narrow for icon + dot, so words broke and the dot sat on the text. Icon goes above the text, dot goes to the row corner. Two-pane geometry and copy unchanged. */
+@media (max-width:420px){
+ .mr11{position:relative!important;flex-direction:column!important;align-items:flex-start!important;gap:2px!important}
+ .mr11 .md11{position:absolute!important;top:6px;right:5px}
+ .mr11>div{width:100%;overflow-wrap:normal;word-break:normal}
+}
