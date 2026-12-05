@@ -35,6 +35,7 @@ if(/^#p3t100a$/.test(location.hash)){setTimeout(async function(){
  const tick=function(ms){return new Promise(function(r){setTimeout(r,ms||30)})};
  try{
   P3.testGame('EGY');closeModal();S.hoff=1;S.speed=0;S.coins=1e9;S.gems=100;
+  try{P3TUT&&P3TUT.never&&P3TUT.never()}catch(e){}
   /* 1. the clock reads one constant */
   out.daySeconds=window.DAY_SECONDS;
   if(typeof window.DAY_SECONDS!=='number')out.err.push('DAY_SECONDS is not a number');
@@ -56,12 +57,20 @@ if(/^#p3t100a$/.test(location.hash)){setTimeout(async function(){
   /* the same pair twice gives the same number */
   const again=daysFor(far[0]);if(again!==out.far)out.err.push('the same pair gave '+again+' then '+out.far);
   /* the dialog's Buy label and the contract both read trDays() */
-  closeModal();TR.wm=false;TR.iso=far[0];TR.res='wood';TR.q=1000;openTrade();await tick(80);
+  const farS=far.filter(function(i){TR.wm=false;TR.iso=i;TR.res='wood';TR.q=1000;return R25.offer().limit>0})[0]||far[0];
+  out.farState=farS;
+  closeModal();closeModal();TR.wm=false;TR.iso=farS;TR.res='wood';TR.q=1000;openTrade();await tick(60);
+  TR.wm=false;TR.iso=farS;TR.res='wood';TR.q=1000;renderTrade();await tick(120);
   out.trDays=trDays();out.offerDays=R25.offer().days;
   if(out.trDays!==out.offerDays)out.err.push('trDays '+out.trDays+' is not the offer days '+out.offerDays);
-  const buyBtn=document.querySelector('.mdl:has(.trsel) .btn.two[onclick^="doTrade(0)"]');
+  const buyBtn=[].slice.call(document.querySelectorAll('.btn.two')).filter(function(e){return /doTrade\(0\)/.test(e.getAttribute('onclick')||'')})[0];
   out.buy=buyBtn?buyBtn.innerText.replace(/\n/g,' '):null;
-  if(buyBtn&&!new RegExp('\\b'+out.offerDays+' d\\.').test(out.buy))out.err.push('the Buy button does not show '+out.offerDays+' d.');
+  if(!buyBtn)out.err.push('no Buy button in the trade dialog');
+  else if(!new RegExp('\\b'+out.offerDays+' d\\.').test(out.buy))out.err.push('the Buy button reads "'+out.buy+'" not '+out.offerDays+' d.');
+  /* a light and a heavy product from the same state stay inside the band, heavy at the top */
+  out.light=R25.offerDays(farS,'water',false);out.heavy=R25.offerDays(farS,'engine',false);
+  if(!(out.heavy>out.light))out.err.push('heavy goods are not slower than light ones: '+out.light+' vs '+out.heavy);
+  if(out.light<20||out.heavy>30)out.err.push('weight pushed days outside the far band: '+out.light+'/'+out.heavy);
   const n0=S.q.length;doTrade(0);
   if(S.q.length!==n0+1)out.err.push('no contract was queued');
   else{const it=S.q[S.q.length-1];out.queueLeft=it.left;
