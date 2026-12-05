@@ -146,13 +146,19 @@ ST.due=function(){const q=Q();if(!MY||!S.day||S.over)return null;
 
 /* ---------- the director: one chapter at a time, from real state ---------- */
 ST.HOLDCAP=10;
+/* the act's last chapter answered: open the next act. Never displaces an open card and never waits for one. */
+function actDone(){const q=Q();const a=ST.actOf(q.act);return !!(a&&!a.stub&&a.chapters.every(function(id){return q.done[id]}))}
+function turnAct(){const q=Q();if(!actDone())return false;if(!ST.actOf(q.act+1))return false;advance();return true}
 function restore(){const q=Q();if(!q.held)return;const h=q.held;q.held=null;P3.st().story=q;
  if(!S.scene9){S.scene9=h;try{setNB9()}catch(e){}}}
 function pre(){if(!MY||S.over||!S.day||S.pick||!CD[MY])return;ST.reg();const q=Q();
  if(S.scene9){const b=ST.byId(S.scene9.id);
   if(b){const d0=S.scene9.d0==null?S.day:S.scene9.d0;if(S.day-d0>=(b.lapse||14)-1)lapse(b);return}
-  /* a pending decision (random or library) is never displaced by a chapter. The chapter waits for the answer.
+  /* a pending decision (random or library) is never displaced by a chapter, and an unseen card never lapses.
+     It does not hold the act change: when the act's last chapter is answered the next act opens behind the card,
+     which simply stays on screen until the player answers it. Only the next chapter waits for the answer.
      Cap: after HOLDCAP game days of waiting, the decision expires through the normal expiry path (its own expiry mail), then the chapter shows. */
+  turnAct();
   const d=ST.due();
   if(d){if(q.holdSince==null)q.holdSince=S.day;
    if(S.day-q.holdSince>=ST.HOLDCAP-1&&S.scene9.seen){q.holdSince=null;S.scene9.d0=S.day-CFG10.expireDays;P3.st().story=q;q.holdLog=(q.holdLog||0)+1}}
@@ -160,7 +166,7 @@ function pre(){if(!MY||S.over||!S.day||S.pick||!CD[MY])return;ST.reg();const q=Q
   return}
  q.holdSince=null;
  const a=ST.actOf(q.act);if(!a||a.stub)return;
- if(a.chapters.every(function(id){return q.done[id]})){if(ST.actOf(q.act+1))advance();return}
+ if(turnAct())return;
  const b=ST.due();if(!b)return;
  if(S.day<q.nextDay)return;
  show(b)}

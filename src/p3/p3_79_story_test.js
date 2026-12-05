@@ -41,8 +41,11 @@ if(/^#p3t70/.test(location.hash)){setTimeout(function(){const out={err:[]};
   /* 3. run the whole story, always taking the first option */
   const seen={},acts=[];let guard=0;
   while(S.day<220&&!S.over&&guard++<400){
+   /* the gate measures the campaign, not the calm gap and not its own hygiene: the 35-day calm gap is off,
+      the wait between chapters is kept, and every random scene is answered so it cannot hold the story. */
+   S.calm50=0;const st3=S.p3.story;if(S.day>=st3.nextDay)st3.nextDay=S.day;
    tickDay();
-   if(S.scene9&&ST.byId(S.scene9.id)){const id=S.scene9.id;seen[id]=(seen[id]||0)+1;openScene9();pick9(0)}
+   if(S.scene9){const id=S.scene9.id;if(ST.byId(id)){seen[id]=(seen[id]||0)+1;openScene9();pick9(0)}else{openScene9();pick9(0)}}
    const a=S.p3.story.act;if(acts[acts.length-1]!==a)acts.push(a)}
   out.actPath=acts.join('>');out.played=Object.keys(seen).length;out.day=S.day;out.over=S.over||'';
   if(!(S.p3.story.act>=3))out.err.push('act did not advance, act '+S.p3.story.act);
@@ -51,6 +54,16 @@ if(/^#p3t70/.test(location.hash)){setTimeout(function(){const out={err:[]};
   const a2=ST.actOf(2);const done2=a2.chapters.filter(function(id){return S.p3.story.done[id]}).length;
   out.act2=done2+'/'+a2.chapters.length;if(done2!==a2.chapters.length)out.err.push('act II not finished: '+out.act2);
   if(!(S.inbox10||[]).some(function(m){return /^Act 2/.test(m.title)}))out.err.push('no act II message in the inbox');
+  /* 3b. the act turns over while a random decision card is left unanswered on screen */
+  {const q3=S.p3.story;q3.act=1;q3.done={};ST.actOf(1).chapters.forEach(function(id){q3.done[id]={day:S.day,c:0,t:'test'}});
+   q3.nextDay=0;q3.pending=null;S.calm50=0;
+   const ev=EVENTS.find(function(e){return e.id&&!ST.byId(e.id)&&!e.chainOnly});
+   S.scene9={id:ev.id,tk:{},d0:S.day,seen:0};
+   for(let i=0;i<3;i++){S.calm50=0;tickDay()}
+   out.randomHeld=!!(S.scene9&&S.scene9.id===ev.id);out.actBehindCard=q3.act;
+   if(!out.randomHeld)out.err.push('the unanswered random card was cleared by the director');
+   if(q3.act!==2)out.err.push('act did not turn over behind an unanswered random card (act '+q3.act+')');
+   S.scene9=null;q3.act=1;q3.done={}}
   /* 4. a follow-up from a chain is reachable */
   {const q4=S.p3.story;q4.act=1;q4.nextDay=99999;q4.pending=null;S.scene9=null}
   S.scene9={id:'a1_books',tk:ST.tk(ST.byId('a1_books'),ST.cx()),d0:S.day};openScene9();
