@@ -68,6 +68,7 @@ function gameEvents(){const d=S.day;if(!d||S.over)return;if(d%3===0)worldTick();
 /* ---- start screen, fullscreen ---- */
 function lockLand(){try{const o=screen.orientation;if(o&&o.lock){const p=o.lock('landscape');if(p&&p.catch)p.catch(()=>{});return}}catch(e){}
   try{const f=screen.lockOrientation||screen.webkitLockOrientation||screen.mozLockOrientation||screen.msLockOrientation;if(f)f.call(screen,'landscape')}catch(e){}}
+function fsAsk(){if(window._fsAsk)return;window._fsAsk=1;try{const de=document.documentElement;const rq=de.requestFullscreen||de.webkitRequestFullscreen||de.mozRequestFullScreen||de.msRequestFullscreen;if(rq){const p=rq.call(de,{navigationUI:'hide'});if(p&&p.then)p.then(lockLand,lockLand);else lockLand()}else lockLand()}catch(e){try{lockLand()}catch(_){}}}
 (function(){const s=$('#start');if(!s)return;if(ISTEST){s.style.display='none';return}
   s.style.backgroundImage='linear-gradient(#0d2a4acc,#0b1a2eee),url(data:image/jpeg;base64,'+window.RELIEF+')';
   $('#stbtn').addEventListener('click',startGame)})();

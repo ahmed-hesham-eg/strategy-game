@@ -581,3 +581,18 @@ conditional is open, consumed so a run does not repeat one.
    events in double figures in every run, distinct equal to total, no more than a small share of slots empty.
    If a dozen is not enough, report the number rather than widening it quietly.
 6. then the gates, crops and the zip.
+
+## #14 - Corruption pays from the tax line, not the treasury (2026-12-05, pk77)
+- Corruption income = round(daily tax line x corruption% / 100 x 0.08), where the tax line is S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1) - the same figure the budget shows as "Tax collected per day". Nothing multiplies the treasury balance: corCoins(50) returns the same number at 1e9 coins and at 1e5 coins (#pol410 asserts it).
+- It is a line in State affairs > Budget, labelled "Corruption (N%)", with its own sign and amount, and it is inside perDay().coins, so the budget rows add up to the HUD income: tax + buildings + laws/cabinet/sanctions + corruption - ministries - army upkeep - debt interest = net. #pol410 asserts the rows sum to the net and the net row equals the HUD figure at 0, 15 and 100 corruption.
+- The Politics slider text uses the same corCoins() number, so the Politics screen and the budget cannot disagree.
+- It still costs something visible: approval -0.003 x corruption% a day, army loyalty +(cor-30)x0.004 a day, and the existing scandal risk above 25% (mood -4, reputation -4).
+- Measured on day 40 of an Egypt run (tax line 217 coins a day): 0% pays 0, net +60; 15% pays +3, net +63; 100% pays +17, net +77. 8% of the tax line at the maximum is deliberately small next to the tax line.
+- The old term (round(max(3, coins*0.0001) x cor/10), about 1% of the treasury at 100%) is removed.
+
+## #15 - The New Game tap no longer asks for fullscreen (2026-12-05, pk77)
+- startGame() now only opens the name step. The fullscreen request and the landscape lock moved into fsAsk(), a one-shot called from the first pointerdown on the map. Reason: main's reading of the intermittent "first tap does nothing" from S32 to S35 - the fullscreen transition was requested on the same gesture that moved the menu to the name step, and a phone can drop that tap while headless Chrome cannot. Fullscreen is never asked for on the same tap as a menu choice.
+- The #stbtn wait class and its 60-second re-enable timer are gone, so the button is tappable from load. #stbtn itself stays: it is the live New Game button (svInit inserts Continue before it and renames it "New Game"), not dead markup.
+
+## #16 - Newspaper front page drops the picture column (2026-12-05, pk77)
+- paperHtml() asked for six lead pictures (paper_war, paper_un, paper_deals, paper_other, paper_victory, paper_nuclear) that were never drawn; the img onerror left an empty bordered sepia box next to the headline. The picture column is removed for every kind and the headline now spans the full width, so no frame can be empty. Lead pictures for the six kinds are recorded in IDEAS.md instead of being faked.

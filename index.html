@@ -718,7 +718,7 @@ input{user-select:text;-webkit-user-select:text}
 <div id="avatarw" onclick="openMenu()"></div><div id="flagbtn" onclick="popRules()"><div id="flagw" style="width:100%;height:100%"></div></div>
 <div id="fl" class="flr full"></div><div id="f2" class="flr"></div>
 <div id="toast"></div>
-<div id="start"><div class="stc"><div class="stban"><div class="sttl">World Strategy</div></div><div class="stsub">Trade, research, build an army and take the world.</div><div class="btn gold stgo wait" id="stbtn" aria-disabled="true">Start Game</div><div class="sthint">Tap to go fullscreen</div><div class="stn"><div class="stsub">Your name</div><input id="nm" maxlength="20" placeholder="Commander" autocomplete="off"><div class="btn gold stgo" id="nmgo">Continue</div></div></div></div>
+<div id="start"><div class="stc"><div class="stban"><div class="sttl">World Strategy</div></div><div class="stsub">Trade, research, build an army and take the world.</div><div class="btn gold stgo" id="stbtn">Start Game</div><div class="sthint">Tap to go fullscreen</div><div class="stn"><div class="stsub">Your name</div><input id="nm" maxlength="20" placeholder="Commander" autocomplete="off"><div class="btn gold stgo" id="nmgo">Continue</div></div></div></div>
 <div id="pickbar"></div><div id="stat"></div><div id="rlegend"><i style="background:#0b6e27"></i>75+<i style="background:#3fae45"></i>60<i style="background:#d9d36a"></i>42<i style="background:#f09a3a"></i>25<i style="background:#d03626"></i>hostile</div>
 <script>/* ---------- ICONS ---------- */
 const ICONS={
@@ -1347,7 +1347,7 @@ function paintMap(){if(window.__lk!==undefined&&window.__lk!==V.k){clearTimeout(
 }
 (function(){const m=$('#map');const P={};let drag=false,start=null,pinch=0;
   function pt(e){const r=m.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
-  m.addEventListener('pointerdown',e=>{P[e.pointerId]=pt(e);drag=false;start=pt(e);pinch=0;if(Object.keys(P).length===2){const a=Object.values(P);pinch=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}});
+  m.addEventListener('pointerdown',e=>{if(window.fsAsk)fsAsk();P[e.pointerId]=pt(e);drag=false;start=pt(e);pinch=0;if(Object.keys(P).length===2){const a=Object.values(P);pinch=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}});
   m.addEventListener('pointermove',e=>{if(!P[e.pointerId])return;const n=pt(e),o=P[e.pointerId];const ids=Object.keys(P);
     if(ids.length===2&&pinch){P[e.pointerId]=n;const a=Object.values(P);const d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);zoomAt((a[0][0]+a[1][0])/2,(a[0][1]+a[1][1])/2,d/pinch);pinch=d;drag=true;return}
     if(!drag&&Math.hypot(n[0]-start[0],n[1]-start[1])<8)return;drag=true;V.x+=n[0]-o[0];V.y+=n[1]-o[1];P[e.pointerId]=n;clampV();drawMap()});
@@ -1732,9 +1732,10 @@ function gameEvents(){const d=S.day;if(!d||S.over)return;if(d%3===0)worldTick();
 /* ---- start screen, fullscreen ---- */
 function lockLand(){try{const o=screen.orientation;if(o&&o.lock){const p=o.lock('landscape');if(p&&p.catch)p.catch(()=>{});return}}catch(e){}
   try{const f=screen.lockOrientation||screen.webkitLockOrientation||screen.mozLockOrientation||screen.msLockOrientation;if(f)f.call(screen,'landscape')}catch(e){}}
+function fsAsk(){if(window._fsAsk)return;window._fsAsk=1;try{const de=document.documentElement;const rq=de.requestFullscreen||de.webkitRequestFullscreen||de.mozRequestFullScreen||de.msRequestFullscreen;if(rq){const p=rq.call(de,{navigationUI:'hide'});if(p&&p.then)p.then(lockLand,lockLand);else lockLand()}else lockLand()}catch(e){try{lockLand()}catch(_){}}}
 (function(){const s=$('#start');if(!s)return;if(ISTEST){s.style.display='none';return}
   s.style.backgroundImage='linear-gradient(#0d2a4acc,#0b1a2eee),url(assets/relief_bg.jpg)';
-  $('#stbtn').addEventListener('click',startGame);$('#stbtn').disabled=true;$('#stbtn').classList.add('wait');setTimeout(function(){try{$('#stbtn').disabled=false;$('#stbtn').classList.remove('wait');$('#stbtn').removeAttribute('aria-disabled')}catch(e){}},60000)})();
+  $('#stbtn').addEventListener('click',startGame)})();
 /* ================= CORE 2: stable labels, country choice, coupled economy, missions ================= */
 const LKT=[.13,.26,.46,.8,1.4,2.4];let _LY=null;
 function labelLayout(){if(_LY)return _LY;const placed=[],labels=[],byIso={};const cs=MAP.slice().sort((p,q)=>q.a-p.a);
@@ -1779,10 +1780,7 @@ function profile(iso){const c=CD[iso],t=relTable(iso);let title,text;
 function relNames(L){return L.map(x=>x.name).join(', ')||'none'}
 /* ---------- start flow: name, pick a country ---------- */
 function startStep2(){const s=$('#start');s.classList.add('s2');setTimeout(()=>{const i=$('#nm');if(i){try{i.placeholder='Commander'}catch(e){}i.focus()}},50)}
-function startGame(){const de=document.documentElement;
-  try{const rq=de.requestFullscreen||de.webkitRequestFullscreen||de.mozRequestFullScreen||de.msRequestFullscreen;
-    if(rq){const p=rq.call(de,{navigationUI:'hide'});if(p&&p.then)p.then(lockLand,lockLand);else lockLand()}else lockLand()}catch(e){try{lockLand()}catch(_){}}
-  lockLand();startStep2()}
+function startGame(){startStep2()}
 function nameDone(){const v=($('#nm').value||'').trim().slice(0,20)||'Commander';S.name=v;try{localStorage.setItem('ws_name',v)}catch(e){}
   const s=$('#start');$('#app').classList.remove('picking');s.classList.add('gone');setTimeout(()=>{s.style.display='none'},400);enterPick()}
 function enterPick(){clearInterval(window._tm);const nm=S.name;S=newState();S.name=nm;S.pick=true;S.sel=null;MY='USA';closeMain();_LY=null;
@@ -1841,7 +1839,15 @@ function apprF(){const a=S.appr===undefined?60:S.appr;return a>=55?1:a>=25?.65+.
 function prodF(){return powerF()*laborF()*apprF()}
 function perDay(){const m=1+rbonus('eco')+.04*(S.min?S.min.eco:0),e=prodF(),o={coins:S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1)};
   BLD.filter(b=>b.out).forEach(b=>{for(const r in b.out)o[r]=(o[r]||0)+S.bcnt[b.id]*b.out[r]*m*e});
-  o.food=(o.food||0)-S.pop/1e6*100;if(S.min)o.coins-=S.mu*Object.values(S.min).reduce((a,x)=>a+x,0);return o}
+  o.food=(o.food||0)-S.pop/1e6*100;if(S.min)o.coins-=S.mu*Object.values(S.min).reduce((a,x)=>a+x,0);o.cor=corCoins();o.coins+=o.cor;return o}
+function corCoins(v){try{const c=(typeof p410==='function')?(p410().cor||0):0;const x=(v===undefined||v===null)?c:+v;
+  return Math.round(S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1)*x/100*0.08)}catch(e){return 0}}
+function incParts(){const m=1+rbonus('eco')+.04*(S.min?S.min.eco:0),e=prodF();
+  const tax=S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1);let bld=0;
+  BLD.filter(b=>b.out&&b.out.coins).forEach(b=>{bld+=S.bcnt[b.id]*b.out.coins*m*e});
+  const min=S.min?S.mu*Object.values(S.min).reduce((a,x)=>a+x,0):0;const cor=corCoins();
+  return {tax:tax,bld:bld,min:min,cor:cor,net:tax+bld-min+cor}}
+
 const _ap0=armyPower;armyPower=function(){return _ap0()*(1+.05*(S.min?S.min.def:0))};
 rel=function(i,d){const mul=d>0?1+rbonus('dip')+.1*(S.min?S.min.for:0):1;S.rel[i]=Math.max(0,Math.min(100,S.rel[i]+d*mul))};
 function apprTarget(){let t=58;const fs=foodSurplus();t+=fs>=0?6:-14;t-=70*(1-powerF());t-=14*(1-laborF());t-=((S.taxr||20)-20)*.8;t+=3*S.min.hea+1.5*S.min.sec+1*S.min.for;t-=S.warw;if(S.bo&&S.bo.left>0)t-=6;return Math.max(0,Math.min(100,t))}
@@ -1888,11 +1894,11 @@ const FN=['Amir','Karim','Laila','Omar','Nadia','Yusuf','John','Maria','Chen','I
 function minName(k,j){let h=0;const q=MY+k+j;for(let i=0;i<q.length;i++)h=(h*31+q.charCodeAt(i))>>>0;return FN[h%FN.length]+' '+LN[(h>>>5)%LN.length]}
 function govSet(k,d){const v=S.min[k]+d;if(v<0||v>3){toast(v<0?'Already at zero':'Maximum level');return}S.min[k]=v;updHUD();openGov()}
 function taxSet(d){S.taxr=Math.max(8,Math.min(45,S.taxr+d));updHUD();openGov()}
-function giveSpeech(){if(S.cd.speech&&S.day-S.cd.speech<10){toast('You gave a speech recently. Try again in '+(10-(S.day-S.cd.speech))+' days')}else if(S.coins<S.mu*3){toast('A speech costs '+fmt(S.mu*3)+' coins')}else{S.coins-=S.mu*3;S.cd.speech=S.day;S.appr=Math.min(100,S.appr+4);note('Your speech lifted approval by 4 points.')}updHUD();openGov()}
+function giveSpeech(){if(typeof S.cd.speech==='number'&&S.day-S.cd.speech<10){toast('You gave a speech recently. Try again in '+(10-(S.day-S.cd.speech))+' days')}else if(S.coins<S.mu*3){toast('A speech costs '+fmt(S.mu*3)+' coins')}else{S.coins-=S.mu*3;S.cd.speech=S.day;S.appr=Math.min(100,S.appr+4);note('Your speech lifted approval by 4 points.')}updHUD();openGov()}
 function openGov(){let h='<div class="bn"><span>Government of '+CD[MY].name+'</span></div><div class="sbody"><div class="row"><span>'+ic('smile',16)+' Approval '+Math.round(S.appr)+'%</span><span class="rv">Opposition '+S.opp+'% of seats</span></div>'
   +'<div class="row"><span>Tax rate '+S.taxr+'% (tax income x'+(S.taxr/20).toFixed(2)+')</span><span class="rv"><div class="btn sm green" onclick="taxSet(-2)">-</div> <div class="btn sm green" onclick="taxSet(2)">+</div></span></div>';
   MIN.forEach(m=>{const k=m[0],lv=S.min[k];h+='<div class="row govrow"><span style="display:flex;align-items:center;gap:8px">'+ic(m[2],26)+'<span><b>'+m[1]+'</b> level '+lv+'<br><small>Minister '+minName(k,0)+', deputy '+minName(k,1)+'<br>'+m[3]+' &middot; '+fmt(S.mu)+'/day per level</small></span></span><span class="rv"><div class="btn sm green" onclick="govSet(\''+k+'\',-1)">-</div> <div class="btn sm gold" onclick="govSet(\''+k+'\',1)">+</div></span></div>'});
-  h+='<div class="row"><span>Give a speech (+4 approval)</span><span class="rv"><div class="btn sm teal" onclick="giveSpeech()">'+ic('coin',14)+' '+fmt(S.mu*3)+'</div></span></div></div>';
+  h+='<div class="row" onclick="giveSpeech()" style="cursor:pointer"><span>Give a speech (+4 approval)</span><span class="rv"><div class="btn sm teal" style="pointer-events:none">'+ic('coin',14)+' '+fmt(S.mu*3)+'</div></span></div></div>';
   fshow('gov',dlg(h,{cls:'govdlg',w:'min(640px,calc(100% - 16px))'}),{group:'quest',tab:2,re:openGov})}
 /* ---------- missions (one at a time) ---------- */
 function mbase(m){if(m.k==='build')return S.bcnt[m.a];if(m.k==='power')return elecGen();if(m.k==='unit')return S.units[m.a];if(m.k==='res')return S.rdone;if(m.k==='rel')return 0;return 0}
@@ -2721,7 +2727,6 @@ function svRestore(d){if(!d||d.v!==SV.ver||!CD[d.my]||!d.S||typeof d.S.day!=='nu
   centerOn(MY,.55);updHUD();measure();drawMap();SV.last=JSON.stringify(svSnap())}
 async function svLoad(){try{const t=await WSAVE.get();if(!t)return null;const d=JSON.parse(await svDec(t));if(!d||d.v!==SV.ver||!CD[d.my])return null;return d}catch(e){SV.err='load: '+(e&&e.message||e);return null}}
 function svContinue(){const d=SV.pending;if(!d)return;
-  try{const de=document.documentElement;const rq=de.requestFullscreen||de.webkitRequestFullscreen;if(rq){const p=rq.call(de,{navigationUI:'hide'});if(p&&p.then)p.then(lockLand,lockLand);else lockLand()}else lockLand()}catch(e){try{lockLand()}catch(_){}}
   try{svRestore(d)}catch(e){SV.err='restore: '+e.message;toast('The saved game could not be opened. Starting fresh.');return startGame()}
   const s=$('#start');s.classList.add('gone');setTimeout(()=>{s.style.display='none'},400);toast('Game loaded. Press play to continue.')}
 async function svInit(){if(ISTEST&&!/svt/.test(location.hash))return;
@@ -5864,7 +5869,7 @@ function evAct410(id){const P=p410(),e=P.ev;if(!e)return;const c=Math.max(200,Ma
  cl410();P.log.unshift({d:S.day,t:e.t,c:id});P.ev=null;toast(e.t+': handled');if(window.closeModal)closeModal()}
 function setCor410(v){p410().cor=Math.max(0,Math.min(100,Math.round(v)));if(document.getElementById('cor410'))openPol410()}
 function armyCost410(){return Math.max(300,Math.round(S.coins*.05))}
-function prev410(v){v=+v;const c=Math.round(Math.max(3,S.coins*.0001)*v/10),m=(v*.003).toFixed(2),l=((v-30)*.004).toFixed(2);return 'At '+v+'%: about +'+fmt(c)+' coins a day, mood -'+m+' a day, army loyalty '+(l>=0?'+':'')+l+' a day.'}
+function prev410(v){v=+v;const c=corCoins(v),m=(v*.003).toFixed(2),l=((v-30)*.004).toFixed(2);return 'At '+v+'%: +'+fmt(c)+' coins a day in the Treasury, mood -'+m+' a day, army loyalty '+(l>=0?'+':'')+l+' a day.'}
 function payArmy410(){const c=armyCost410();if(S.coins<c){toast('Not enough coins: paying the army costs '+fmt(c));return}const l0=w47().loy;S.coins-=c;w47().loy=Math.min(100,w47().loy+10);toast('Army paid '+fmt(c)+' coins, loyalty +'+Math.round(w47().loy-l0));updHUD();openPol410()}
 function openPol410(){const P=p410(),w=w47(),A=A44();
  let h='<div id="cor410" style="font-size:12px"><div style="font-weight:700;display:flex;align-items:center;gap:6px">'+ic('coin',16)+'Corruption: '+P.cor+'%</div><input type="range" min="0" max="100" value="'+P.cor+'" oninput="document.getElementById(\'corp410\').textContent=prev410(this.value)" onchange="setCor410(this.value)" style="width:100%"><div id="corp410" class="pt" style="font-size:12px;color:#1d5a2a">'+prev410(P.cor)+'</div><div class="pt" style="font-size:12px;opacity:.85">More corruption gives coins and keeps the army happy, but the people get angrier and spies and the press may expose it. Less corruption does the opposite.</div>'
@@ -5876,7 +5881,7 @@ function openPol410(){const P=p410(),w=w47(),A=A44();
  top49().slice(0,5).forEach(x=>{const i=x[0],a=agenda410(i);h+='<div>'+CD[i].name+': '+AG410[a]+'</div>'});
  h+='</div>';infoModal('Politics and order',h,'adv')}
 (function(){const _t=tickDay;tickDay=function(){const r=_t.apply(this,arguments);try{if(!MY||S.over)return r;const P=p410(),w=w47(),d=S.day;
- if(isFinite(P.cor)){S.coins+=Math.round(Math.max(3,S.coins*.0001)*P.cor/10);S.appr-=P.cor*.003;w.loy=Math.min(100,w.loy+(P.cor-30)*.004)}
+ if(isFinite(P.cor)){S.appr-=P.cor*.003;w.loy=Math.min(100,w.loy+(P.cor-30)*.004)}
  cl410();
  if(P.ev&&d-P.evD>=10)evAct410('wait');
  if(!P.ev&&d-P.evD>=40&&(S.appr<55||P.cor>50)&&hash('ev'+d)%3===0){const e=EV410[hash('e'+d)%2];P.ev=e;P.evD=d;
@@ -5892,7 +5897,7 @@ function openPol410(){const P=p410(),w=w47(),A=A44();
 }catch(e){window.E410=String(e)+(e.stack||'').slice(0,200)}return r}})();
 (function(){const _om=openMenu;openMenu=function(){_om.apply(this,arguments);try{const g=document.querySelector('.dlg [style*="grid-template-columns"]')||document.querySelector('[style*="grid-template-columns:1fr 1fr"]');if(g&&!g.querySelector('.pl410')){const b=document.createElement('div');b.className='btn gold pl410';b.textContent='Politics and order';b.setAttribute('onclick','openPol410()');g.insertBefore(b,g.children[6]||null)}}catch(e){}}})();
 if(location.hash==='#pol410')setTimeout(()=>{const out={err:[]},o={};try{S.name='T';S.pick=false;beginGame('EGY');closeModal();S.speed=0;S.hoff=1;const _i=infoModal;infoModal=function(){};
- const P=p410();S.appr=30;S.coins=100000;const c0=S.coins;P.cor=0;tickDay();const d0=S.coins-c0;S.coins=c0;P.cor=100;tickDay();const d1=S.coins-c0;if(d1<=d0)out.err.push('corruption gives no coins '+d0+' '+d1);S.coins=c0;
+ const P=p410();S.appr=30;S.coins=100000;const c0=S.coins;const corRows={};[0,15,100].forEach(function(v){P.cor=v;const pI=incParts(),pN=Math.round(perDay().coins),pT=Math.round(pI.tax),pB=Math.round(pI.bld),pM=Math.round(pI.min),pC=Math.round(pI.cor),pO=pT+pB-pM+pC-pN;if(pT+pB-pM+pC-pO!==pN)out.err.push('cor'+v+': lines '+pT+'+'+pB+'-'+pM+'+'+pC+'-'+pO+' != '+pN);if(pC!==corCoins(v))out.err.push('cor'+v+': treasury '+pC+' vs politics '+corCoins(v));if(pC<0||pC>pT*.1)out.err.push('cor'+v+': line '+pC+' is not small next to tax '+pT);corRows[v]=pC});if(!(corRows[100]>corRows[15]&&corRows[15]>=0))out.err.push('corruption does not scale '+JSON.stringify(corRows));const _cs=S.coins;S.coins=1e9;const _big=corCoins(50);S.coins=1e5;const _small=corCoins(50);S.coins=_cs;if(_big!==_small)out.err.push('corruption scales with treasury '+_big+' '+_small);o.corRows=corRows;S.coins=c0;P.cor=15;const _im2=infoModal;infoModal=_i;try{openNation('bud');const rr=[].map.call(document.querySelectorAll('.row'),function(x){return x.textContent.replace(/\s+/g,' ').trim()});const corRow=rr.filter(function(t){return t.indexOf('Corruption (15%)')===0})[0]||'';const netRow=rr.filter(function(t){return t.indexOf('Net income')===0})[0]||'';if(!corRow)out.err.push('treasury: no corruption line');if(netRow.indexOf(fmt(Math.round(perDay().coins)))<0)out.err.push('treasury: net '+netRow+' vs HUD '+fmt(Math.round(perDay().coins)));const dv=function(t){const q=/([+-]?[\d.]+)([kMB]?)$/.exec(t.replace(/\s+/g,''));if(!q)return NaN;return Math.round(parseFloat(q[1])*({'':1,k:1e3,M:1e6,B:1e9}[q[2]]))};let sum=0;const parts=[];['Tax collected per day','Buildings and mines','Laws, cabinet and sanctions','Other income and modifiers','Corruption (15%)','Ministries','Army upkeep','Debt interest'].forEach(function(l){const row=rr.filter(function(t){return t.indexOf(l)===0})[0];if(row){const v=dv(row);sum+=v;parts.push(l+'='+v)}});const netV=dv(netRow);if(!isFinite(sum)||Math.abs(sum-netV)>Math.max(5,Math.abs(netV)*.003))out.err.push('treasury: rows sum '+sum+' vs net '+netV+' ('+parts.join(' ')+')');o.tRows=rr.slice(0,8)}catch(e){out.err.push('treasury render '+e.message)}infoModal=_im2;
  S.over=0;w47().loy=70;P.cor=10;P.evD=-100;S.appr=40;let got=0;for(let n=0;n<300&&!got;n++){tickDay();if(P.ev)got=1;if(S.over)break}if(!got)out.err.push('no protest event');else{const a0=S.appr;evAct410('pay');if(P.ev)out.err.push('event not resolved');o.log=P.log.length}
  S.over=0;w47().loy=70;S.appr=60;S.spyLv=2;P.spyD=-100;let sp=0;for(let n=0;n<400&&!sp&&!S.over;n++){tickDay();if(P.spyN>0)sp=1}if(!sp)out.err.push('no spy exposure');
  S.over=0;P.org.paid=0;P.orgD=-100;tickDay();if(!P.org.paid)out.err.push('no dues');
@@ -6317,6 +6322,32 @@ const _ag=atGo;atGo=function(){const iso=AT&&AT.iso;const r=_ag.apply(this,argum
  const _au2=atUpd;atUpd=function(){const r=_au2.apply(this,arguments);try{const go=$('#atgo'),sub=go&&go.querySelector('.sub');if(go&&sub&&AT&&AT.iso){const off=go.style.opacity==='0.5'||go.style.opacity==='.5';const t=go.title||'';if(off&&/^Short of/.test(t))sub.innerHTML=t.replace('Short of ','Need ');else if(off)sub.innerHTML='Pick units';else sub.innerHTML=ic('clock',14)+atkDays(AT.iso)+' d.';go.style.filter=off?'grayscale(.6)':'none'}}catch(e){}return r};
  const A=ACTS.find(a=>a.k==='aid');if(A&&!A._f50){A._f50=1;const e0=A.eff;A.eff=function(c){const b=S.coins;const r=e0.apply(this,arguments);try{const g=Math.round(S.coins-b);if(g>0)inbox10({cat:'diplomacy',title:'Aid received from '+c.name,from:'Foreign office',iso:c.iso,body:'<p class="pt" style="font-size:12px">'+c.name+' sent you '+fmt(g)+' coins. Relations with them fell a little.</p>'})}catch(x){}return r}}
 }catch(e){window.ERRAID50=''+e}})();
+/* pk77 self test: whole speech row is the hit target, first tap on New Game lands, fullscreen asks once on the map */
+if(location.hash==='#speech77')setTimeout(function(){const out={err:[]};try{
+ const de=document.documentElement;let fsN=0;const rq0=de.requestFullscreen;de.requestFullscreen=function(){fsN++;return Promise.reject(new Error('no'))};
+ const sb=document.getElementById('stbtn');
+ if(!sb)out.err.push('no start button');
+ else{if(sb.classList.contains('wait'))out.err.push('the start button is dead at load');
+  sb.click();if(!document.getElementById('start').classList.contains('s2'))out.err.push('the first tap on the start button did not open the name step');
+  if(fsN!==0)out.err.push('the menu tap still asks for fullscreen ('+fsN+')')}
+ const m=document.getElementById('map');
+ try{m.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,clientX:100,clientY:100,pointerId:7}))}catch(e){out.err.push('map tap threw '+e.message)}
+ if(fsN!==1)out.err.push('the first map tap asked for fullscreen '+fsN+' times');
+ try{m.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,clientX:120,clientY:120,pointerId:8}))}catch(e){}
+ if(fsN!==1)out.err.push('the map kept asking for fullscreen ('+fsN+')');
+ try{de.requestFullscreen=rq0}catch(e){}
+ P3.testGame('EGY');closeModal();S.hoff=1;S.speed=0;S.coins=Math.max(S.coins,S.mu*10);
+ openGov();
+ const rows=[].slice.call(document.querySelectorAll('.row'));
+ const r=rows.filter(function(x){return /^Give a speech/.test(x.textContent.replace(/\s+/g,' ').trim())})[0];
+ if(!r)out.err.push('no speech row in the Government panel');
+ else{const oc=r.getAttribute('onclick')||'';
+  if(oc.indexOf('giveSpeech')<0)out.err.push('the row itself is not the hit target');
+  const a0=S.appr;r.click();if(Math.round(S.appr)<=Math.round(a0))out.err.push('clicking the row did not give the speech');
+  const a1=S.appr;r.click();if(S.appr-a1>1)out.err.push('one tap on the row fired the speech twice')}
+ console.log('SPEECH77 '+JSON.stringify(out));
+}catch(e){console.log('SPEECH77 '+JSON.stringify({err:[String(e&&e.message)]}))}},1500);
+
 /* fix74: budget rows. The old "Other income and modifiers" residual is split into buildings and the remainder, and the one-time peace payment gets its own row. */
 window.bud74=function(oth){
  const rows=[];let B=0;try{const m=1+rbonus('eco')+.04*(S.min?S.min.eco:0),e=prodF();BLD.filter(b=>b.out&&b.out.coins).forEach(b=>{B+=(S.bcnt[b.id]||0)*b.out.coins*m*e});B=Math.round(B)}catch(x){B=0}
@@ -6331,12 +6362,12 @@ window.peaceRow74=function(p,cls){const d=document.createElement('div');d.classN
 (function(){try{
  function bud50(){try{if(S.ntab&&S.ntab!=='bud')return;const rows=[].slice.call(document.querySelectorAll('.sbody .row'));const f=re=>rows.find(r=>r.firstChild&&re.test(r.firstChild.textContent||''));
   const rt=f(/^Tax collected per day/),rn=f(/^Net income per day/);if(!rt||!rn)return;
-  const X=ex(),net=Math.round(perDay().coins),tax=Math.round(S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1)),mc=Math.round(S.mu*Object.values(S.min).reduce((a,b)=>a+b,0)),ip=Math.round(X.debt*.0004*(1+X.rate/10)),up=Math.round(typeof upkeep18==='function'?upkeep18():0),oth=net+mc+up+ip-tax;
+  const X=ex(),net=Math.round(perDay().coins),tax=Math.round(S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1)),mc=Math.round(S.mu*Object.values(S.min).reduce((a,b)=>a+b,0)),ip=Math.round(X.debt*.0004*(1+X.rate/10)),up=Math.round(typeof upkeep18==='function'?upkeep18():0),cor=Math.round(corCoins()),oth=net+mc+up+ip-tax-cor;
   const sp=(r,t,c)=>{const v=r.querySelector('.rv');if(v){v.textContent=t;if(c)v.style.color=c}};
   sp(rt,'+'+fmt(tax));sp(rn,(net>=0?'+':'')+fmt(net),net<0?'#c0392b':'#2e7d32');
   rows.forEach(r=>{if(r.dataset.b50)r.remove()});
   const mk=(l,v)=>{const d=document.createElement('div');d.className='row';d.dataset.b50='1';d.style.opacity='.9';d.innerHTML='<span style="padding-left:12px;font-size:12px">'+l+'</span><span class="rv" style="font-size:12px;color:'+(v<0?'#a81818':'#2e7d32')+'">'+(v>0?'+':'')+fmt(v)+'</span>';return d};
-  let at=rn;bud74(oth).concat([['Ministries',-mc],['Army upkeep',-up],['Debt interest',-ip]]).forEach(a=>{const d=mk(a[0],a[1]);at.after(d);at=d});const pp=peacePay74();if(pp){const d=peaceRow74(pp,'row');at.after(d)}
+  let at=rn;bud74(oth).concat([['Corruption ('+p410().cor+'%)',cor],['Ministries',-mc],['Army upkeep',-up],['Debt interest',-ip]]).forEach(a=>{const d=mk(a[0],a[1]);at.after(d);at=d});const pp=peacePay74();if(pp){const d=peaceRow74(pp,'row');at.after(d)}
  }catch(e){window.ERRBUD50=''+e}}
  const _on=openNation;openNation=function(){const r=_on.apply(this,arguments);bud50();return r};
  const _tp=taxPrev12;taxPrev12=function(){const r=_tp.apply(this,arguments);bud50();return r};
@@ -6371,7 +6402,7 @@ window.peaceRow74=function(p,cls){const d=document.createElement('div');d.classN
 /* fix50 (tester 7 Namibia): Treasury popup lists where the daily income comes from and goes to; Stars explained */
 (function(){try{
  const _ot=openTreasury;openTreasury=function(){const r=_ot.apply(this,arguments);try{
-  const rows=[].slice.call(document.querySelectorAll('.dlg .row')),ri=rows.find(x=>/^Income per day/.test(x.textContent));if(!ri)return r;
+  const rows=[].slice.call(document.querySelectorAll('.row')),ri=rows.find(x=>/^Income per day/.test(x.textContent));if(!ri)return r;
   const X=ex(),net=Math.round(perDay().coins),tax=Math.round(S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1)),mc=Math.round(S.mu*Object.values(S.min).reduce((a,b)=>a+b,0)),ip=Math.round(X.debt*.0004*(1+X.rate/10)),up=Math.round(typeof upkeep18==='function'?upkeep18():0),oth=net+mc+up+ip-tax;
   let at=ri;[['Taxes',tax]].concat(bud74(oth),[['Ministries',-mc],['Army upkeep',-up],['Debt interest',-ip]]).forEach(a=>{const d=document.createElement('div');d.className='row';d.style.cssText='opacity:.9;height:26px;min-height:0;margin-bottom:3px';d.innerHTML='<span style="padding-left:12px;font-size:12px">'+a[0]+'</span><span style="font-size:12px;color:'+(a[1]<0?'#a81818':'#2e7d32')+'">'+(a[1]>0?'+':'')+fmt(a[1])+'</span>';at.after(d);at=d});const pp2=peacePay74();if(pp2){const d=peaceRow74(pp2,'row');d.style.minHeight='0';at.after(d)}
   document.querySelectorAll('.dlg p.pt').forEach(p=>{if(/^Stars grow by 3/.test(p.textContent))p.textContent='Stars are your conquest score. You start with '+49+' and gain 3 for every country you take. Countries taken so far: '+Object.keys(S.cap||{}).length+'.'});
@@ -7753,10 +7784,7 @@ function paperPick(){
  return items}
 function paperHtml(){
  var S=V('S')||{},it=paperPick(),day=S.day||0,my=(V('CD')&&V('MY')&&V('CD')[V('MY')])?V('CD')[V('MY')].name:'Your country';
- var hl=it[0],kind=hl?hl.k:'Other',
-  pic={War:'paper_war',UN:'paper_un',Deals:'paper_deals',Other:'paper_other'}[kind];
- if(hl&&/won|victory/i.test(hl.t))pic='paper_victory';
- if(hl&&/nuclear|warhead/i.test(hl.t))pic='paper_nuclear';
+ var hl=it[0],kind=hl?hl.k:'Other';
  var head=hl?hl.t.split(/ Reason:/)[0].replace(/\.$/,''):'Quiet days in '+my+'. Markets wait.';
  var rest=it.slice(1,4);
  var fill=['Treasury stands at '+(G.fmt?G.fmt(Math.round(S.coins||0)):Math.round(S.coins||0))+' coins.','Public mood is '+Math.round(S.appr||0)+' percent.','Army strength: '+(V('CD')&&V('CD')[V('MY')]&&G.fmt?G.fmt(Math.round(V('CD')[V('MY')].army||0)):'n/a')+'.'];
@@ -7764,8 +7792,7 @@ function paperHtml(){
  function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
  return '<div style="background:#e9dfc4;color:#1d1a14;font-family:Georgia,\'Times New Roman\',serif;padding:10px 12px;border:2px solid #7a6a3c;background-image:radial-gradient(#0000 60%,#6b5a2d33)">'
   +'<div style="text-align:center;border-bottom:3px double #1d1a14;padding-bottom:4px"><div style="font-size:11px;letter-spacing:3px">DAY '+day+' &bull; '+esc(my).toUpperCase()+'</div><div style="font-size:30px;font-weight:900;letter-spacing:1px;font-family:Georgia,serif">THE WORLD GAZETTE</div></div>'
-  +'<div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap"><div style="flex:1 1 230px"><div style="font-size:21px;font-weight:900;line-height:1.1;text-transform:uppercase">'+esc(head)+'</div><div style="font-size:11px;margin-top:5px;font-style:italic">Day '+(hl?hl.d:day)+' &mdash; '+esc(kind==='War'?'War desk':kind==='Deals'?'Trade desk':kind==='UN'?'Council desk':'Home desk')+'</div></div>'
-  +'<div style="flex:1 1 200px;height:130px;border:2px solid #1d1a14;overflow:hidden;filter:sepia(.55) contrast(1.05)"><img alt="" src="'+au('l4/'+pic)+'" style="width:100%;height:100%;object-fit:cover" onerror="this.parentNode.style.background=\'#b9ab85\';this.remove()"></div></div>'
+  +'<div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap"><div style="flex:1 1 100%"><div style="font-size:21px;font-weight:900;line-height:1.1;text-transform:uppercase">'+esc(head)+'</div><div style="font-size:11px;margin-top:5px;font-style:italic">Day '+(hl?hl.d:day)+' &mdash; '+esc(kind==='War'?'War desk':kind==='Deals'?'Trade desk':kind==='UN'?'Council desk':'Home desk')+'</div></div>'
   +'<div style="display:flex;gap:10px;margin-top:10px;border-top:1px solid #1d1a14;padding-top:6px;flex-wrap:wrap">'+rest.map(function(x){var t=String(x.t).replace(/\.$/,''),hd=t,bd='',m;if(m=/^(.+?)\.? Reason: (.+)$/.exec(t)){hd=m[1];bd='Reason: '+m[2]}else if(m=/^(.+?) because (.+)$/.exec(t)){hd=m[1];m[2]=m[2].replace(/^of /,'');bd='Reason: '+m[2].charAt(0).toUpperCase()+m[2].slice(1)}else{bd={War:'Neighbours are watching the fighting closely.',UN:'Other nations are weighing their reply.',Deals:'Both sides expect it to change trade.'}[x.k]||''}return '<div style="flex:1 1 140px;font-size:12px;line-height:1.35"><b style="font-size:13px">'+esc(hd)+'</b><br>'+esc(bd)+'<div style="font-size:10px;opacity:.7;margin-top:2px">Day '+x.d+'</div></div>'}).join('')+'</div></div>'}
 G.openPaper4=function(){
  try{G.fmodal(G.mdl('<div class="bn"><span>Newspaper</span></div><div style="padding:8px 10px;overflow:auto;max-height:70vh">'+paperHtml()+'</div><div class="mfoot"><div class="btn green" onclick="closeModal()">Close</div></div>','min(560px,calc(100% - 16px))'));play('paper')}catch(e){console.log('paper4',e)}};
@@ -9505,7 +9532,6 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<script>try{var _sb=document.getElementById("stbtn");if(_sb){_sb.disabled=false;_sb.classList.remove("wait");_sb.removeAttribute("aria-disabled")}}catch(e){}</script>
 
 
 

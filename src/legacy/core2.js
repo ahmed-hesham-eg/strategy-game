@@ -42,10 +42,7 @@ function profile(iso){const c=CD[iso],t=relTable(iso);let title,text;
 function relNames(L){return L.map(x=>x.name).join(', ')||'none'}
 /* ---------- start flow: name, pick a country ---------- */
 function startStep2(){const s=$('#start');s.classList.add('s2');setTimeout(()=>{const i=$('#nm');if(i){try{i.placeholder=(window.PREF22&&PREF22.lang==='ar')?'قائد':'Commander'}catch(e){}i.focus()}},50)}
-function startGame(){const de=document.documentElement;
-  try{const rq=de.requestFullscreen||de.webkitRequestFullscreen||de.mozRequestFullScreen||de.msRequestFullscreen;
-    if(rq){const p=rq.call(de,{navigationUI:'hide'});if(p&&p.then)p.then(lockLand,lockLand);else lockLand()}else lockLand()}catch(e){try{lockLand()}catch(_){}}
-  lockLand();startStep2()}
+function startGame(){startStep2()}
 function nameDone(){const v=($('#nm').value||'').trim().slice(0,20)||((window.PREF22&&PREF22.lang==='ar')?'قائد':'Commander');S.name=v;try{localStorage.setItem('ws_name',v)}catch(e){}
   const s=$('#start');$('#app').classList.remove('picking');s.classList.add('gone');setTimeout(()=>{s.style.display='none'},400);enterPick()}
 function enterPick(){clearInterval(window._tm);const nm=S.name;S=newState();S.name=nm;S.pick=true;S.sel=null;MY='USA';closeMain();_LY=null;
@@ -101,7 +98,15 @@ function apprF(){const a=S.appr===undefined?60:S.appr;return a>=55?1:a>=25?.65+.
 function prodF(){return powerF()*laborF()*apprF()}
 function perDay(){const m=1+rbonus('eco')+.04*(S.min?S.min.eco:0),e=prodF(),o={coins:S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1)};
   BLD.filter(b=>b.out).forEach(b=>{for(const r in b.out)o[r]=(o[r]||0)+S.bcnt[b.id]*b.out[r]*m*e});
-  o.food=(o.food||0)-S.pop/1e6*100;if(S.min)o.coins-=S.mu*Object.values(S.min).reduce((a,x)=>a+x,0);return o}
+  o.food=(o.food||0)-S.pop/1e6*100;if(S.min)o.coins-=S.mu*Object.values(S.min).reduce((a,x)=>a+x,0);o.cor=corCoins();o.coins+=o.cor;return o}
+function corCoins(v){try{const c=(typeof p410==='function')?(p410().cor||0):0;const x=(v===undefined||v===null)?c:+v;
+  return Math.round(S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1)*x/100*0.08)}catch(e){return 0}}
+function incParts(){const m=1+rbonus('eco')+.04*(S.min?S.min.eco:0),e=prodF();
+  const tax=S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1);let bld=0;
+  BLD.filter(b=>b.out&&b.out.coins).forEach(b=>{bld+=S.bcnt[b.id]*b.out.coins*m*e});
+  const min=S.min?S.mu*Object.values(S.min).reduce((a,x)=>a+x,0):0;const cor=corCoins();
+  return {tax:tax,bld:bld,min:min,cor:cor,net:tax+bld-min+cor}}
+
 const _ap0=armyPower;armyPower=function(){return _ap0()*(1+.05*(S.min?S.min.def:0))};
 rel=function(i,d){const mul=d>0?1+rbonus('dip')+.1*(S.min?S.min.for:0):1;S.rel[i]=Math.max(0,Math.min(100,S.rel[i]+d*mul))};
 function apprTarget(){let t=58;const fs=foodSurplus();t+=fs>=0?6:-14;t-=70*(1-powerF());t-=14*(1-laborF());t-=((S.taxr||20)-20)*.8;t+=3*S.min.hea+1.5*S.min.sec+1*S.min.for;t-=S.warw;if(S.bo&&S.bo.left>0)t-=6;return Math.max(0,Math.min(100,t))}
@@ -148,11 +153,11 @@ const FN=['Amir','Karim','Laila','Omar','Nadia','Yusuf','John','Maria','Chen','I
 function minName(k,j){let h=0;const q=MY+k+j;for(let i=0;i<q.length;i++)h=(h*31+q.charCodeAt(i))>>>0;return FN[h%FN.length]+' '+LN[(h>>>5)%LN.length]}
 function govSet(k,d){const v=S.min[k]+d;if(v<0||v>3){toast(v<0?'Already at zero':'Maximum level');return}S.min[k]=v;updHUD();openGov()}
 function taxSet(d){S.taxr=Math.max(8,Math.min(45,S.taxr+d));updHUD();openGov()}
-function giveSpeech(){if(S.cd.speech&&S.day-S.cd.speech<10){toast('You gave a speech recently. Try again in '+(10-(S.day-S.cd.speech))+' days')}else if(S.coins<S.mu*3){toast('A speech costs '+fmt(S.mu*3)+' coins')}else{S.coins-=S.mu*3;S.cd.speech=S.day;S.appr=Math.min(100,S.appr+4);note('Your speech lifted approval by 4 points.')}updHUD();openGov()}
+function giveSpeech(){if(typeof S.cd.speech==='number'&&S.day-S.cd.speech<10){toast('You gave a speech recently. Try again in '+(10-(S.day-S.cd.speech))+' days')}else if(S.coins<S.mu*3){toast('A speech costs '+fmt(S.mu*3)+' coins')}else{S.coins-=S.mu*3;S.cd.speech=S.day;S.appr=Math.min(100,S.appr+4);note('Your speech lifted approval by 4 points.')}updHUD();openGov()}
 function openGov(){let h='<div class="bn"><span>Government of '+CD[MY].name+'</span></div><div class="sbody"><div class="row"><span>'+ic('smile',16)+' Approval '+Math.round(S.appr)+'%</span><span class="rv">Opposition '+S.opp+'% of seats</span></div>'
   +'<div class="row"><span>Tax rate '+S.taxr+'% (tax income x'+(S.taxr/20).toFixed(2)+')</span><span class="rv"><div class="btn sm green" onclick="taxSet(-2)">-</div> <div class="btn sm green" onclick="taxSet(2)">+</div></span></div>';
   MIN.forEach(m=>{const k=m[0],lv=S.min[k];h+='<div class="row govrow"><span style="display:flex;align-items:center;gap:8px">'+ic(m[2],26)+'<span><b>'+m[1]+'</b> level '+lv+'<br><small>Minister '+minName(k,0)+', deputy '+minName(k,1)+'<br>'+m[3]+' &middot; '+fmt(S.mu)+'/day per level</small></span></span><span class="rv"><div class="btn sm green" onclick="govSet(\''+k+'\',-1)">-</div> <div class="btn sm gold" onclick="govSet(\''+k+'\',1)">+</div></span></div>'});
-  h+='<div class="row"><span>Give a speech (+4 approval)</span><span class="rv"><div class="btn sm teal" onclick="giveSpeech()">'+ic('coin',14)+' '+fmt(S.mu*3)+'</div></span></div></div>';
+  h+='<div class="row" onclick="giveSpeech()" style="cursor:pointer"><span>Give a speech (+4 approval)</span><span class="rv"><div class="btn sm teal" style="pointer-events:none">'+ic('coin',14)+' '+fmt(S.mu*3)+'</div></span></div></div>';
   fshow('gov',dlg(h,{cls:'govdlg',w:'min(640px,calc(100% - 16px))'}),{group:'quest',tab:2,re:openGov})}
 /* ---------- missions (one at a time) ---------- */
 function mbase(m){if(m.k==='build')return S.bcnt[m.a];if(m.k==='power')return elecGen();if(m.k==='unit')return S.units[m.a];if(m.k==='res')return S.rdone;if(m.k==='rel')return 0;return 0}

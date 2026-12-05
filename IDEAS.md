@@ -81,3 +81,9 @@ When war starts, a dedicated screen: map with front arrows, casualty and cost ti
 ---
 
 **This lane's pick order for Main:** 1 (rivals), 2 (cause chain), 3 (state of nation), 7 (report card) form one coherent soul-package around the journal; 4 (signing) is the cheapest amazement; 5 (fog of intelligence) is the deepest differentiator but belongs after the intel phase. 12 is free - do it immediately.
+
+## 13. Lead pictures for the newspaper
+Six sepia illustrations, one per front-page kind (war, council, trade, home, victory, nuclear), in the style of the existing newspaper card.
+- **Unique:** a front page that actually shows the lead story is what makes the newspaper read as a newspaper rather than a text card.
+- **Serves:** the newspaper moment ("it reads like a real paper").
+- **Cost:** low-medium, six pictures. Until they exist the front page runs headline-only, which is what pk77 ships.

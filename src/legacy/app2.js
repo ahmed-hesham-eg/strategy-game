@@ -41,7 +41,7 @@ function paintMap(){
 }
 (function(){const m=$('#map');const P={};let drag=false,start=null,pinch=0;
   function pt(e){const r=m.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
-  m.addEventListener('pointerdown',e=>{P[e.pointerId]=pt(e);drag=false;start=pt(e);pinch=0;if(Object.keys(P).length===2){const a=Object.values(P);pinch=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}});
+  m.addEventListener('pointerdown',e=>{if(window.fsAsk)fsAsk();P[e.pointerId]=pt(e);drag=false;start=pt(e);pinch=0;if(Object.keys(P).length===2){const a=Object.values(P);pinch=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}});
   m.addEventListener('pointermove',e=>{if(!P[e.pointerId])return;const n=pt(e),o=P[e.pointerId];const ids=Object.keys(P);
     if(ids.length===2&&pinch){P[e.pointerId]=n;const a=Object.values(P);const d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);zoomAt((a[0][0]+a[1][0])/2,(a[0][1]+a[1][1])/2,d/pinch);pinch=d;drag=true;return}
     if(!drag&&Math.hypot(n[0]-start[0],n[1]-start[1])<8)return;drag=true;V.x+=n[0]-o[0];V.y+=n[1]-o[1];P[e.pointerId]=n;clampV();drawMap()});

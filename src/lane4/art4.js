@@ -278,10 +278,7 @@ function paperPick(){
  return items}
 function paperHtml(){
  var S=V('S')||{},it=paperPick(),day=S.day||0,my=(V('CD')&&V('MY')&&V('CD')[V('MY')])?V('CD')[V('MY')].name:'Your country';
- var hl=it[0],kind=hl?hl.k:'Other',
-  pic={War:'paper_war',UN:'paper_un',Deals:'paper_deals',Other:'paper_other'}[kind];
- if(hl&&/won|victory/i.test(hl.t))pic='paper_victory';
- if(hl&&/nuclear|warhead/i.test(hl.t))pic='paper_nuclear';
+ var hl=it[0],kind=hl?hl.k:'Other';
  var head=hl?hl.t.split(/ Reason:/)[0].replace(/\.$/,''):'Quiet days in '+my+'. Markets wait.';
  var rest=it.slice(1,4);
  var fill=['Treasury stands at '+(G.fmt?G.fmt(Math.round(S.coins||0)):Math.round(S.coins||0))+' coins.','Public mood is '+Math.round(S.appr||0)+' percent.','Army strength: '+(V('CD')&&V('CD')[V('MY')]&&G.fmt?G.fmt(Math.round(V('CD')[V('MY')].army||0)):'n/a')+'.'];
@@ -289,8 +286,7 @@ function paperHtml(){
  function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
  return '<div style="background:#e9dfc4;color:#1d1a14;font-family:Georgia,\'Times New Roman\',serif;padding:10px 12px;border:2px solid #7a6a3c;background-image:radial-gradient(#0000 60%,#6b5a2d33)">'
   +'<div style="text-align:center;border-bottom:3px double #1d1a14;padding-bottom:4px"><div style="font-size:11px;letter-spacing:3px">DAY '+day+' &bull; '+esc(my).toUpperCase()+'</div><div style="font-size:30px;font-weight:900;letter-spacing:1px;font-family:Georgia,serif">THE WORLD GAZETTE</div></div>'
-  +'<div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap"><div style="flex:1 1 230px"><div style="font-size:21px;font-weight:900;line-height:1.1;text-transform:uppercase">'+esc(head)+'</div><div style="font-size:11px;margin-top:5px;font-style:italic">Day '+(hl?hl.d:day)+' &mdash; '+esc(kind==='War'?'War desk':kind==='Deals'?'Trade desk':kind==='UN'?'Council desk':'Home desk')+'</div></div>'
-  +'<div style="flex:1 1 200px;height:130px;border:2px solid #1d1a14;overflow:hidden;filter:sepia(.55) contrast(1.05)"><img alt="" src="'+au('l4/'+pic)+'" style="width:100%;height:100%;object-fit:cover" onerror="this.parentNode.style.background=\'#b9ab85\';this.remove()"></div></div>'
+  +'<div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap"><div style="flex:1 1 100%"><div style="font-size:21px;font-weight:900;line-height:1.1;text-transform:uppercase">'+esc(head)+'</div><div style="font-size:11px;margin-top:5px;font-style:italic">Day '+(hl?hl.d:day)+' &mdash; '+esc(kind==='War'?'War desk':kind==='Deals'?'Trade desk':kind==='UN'?'Council desk':'Home desk')+'</div></div>'
   +'<div style="display:flex;gap:10px;margin-top:10px;border-top:1px solid #1d1a14;padding-top:6px;flex-wrap:wrap">'+rest.map(function(x){var t=String(x.t).replace(/\.$/,''),hd=t,bd='',m;if(m=/^(.+?)\.? Reason: (.+)$/.exec(t)){hd=m[1];bd='Reason: '+m[2]}else if(m=/^(.+?) because (.+)$/.exec(t)){hd=m[1];m[2]=m[2].replace(/^of /,'');bd='Reason: '+m[2].charAt(0).toUpperCase()+m[2].slice(1)}else{bd={War:'Neighbours are watching the fighting closely.',UN:'Other nations are weighing their reply.',Deals:'Both sides expect it to change trade.'}[x.k]||''}return '<div style="flex:1 1 140px;font-size:12px;line-height:1.35"><b style="font-size:13px">'+esc(hd)+'</b><br>'+esc(bd)+'<div style="font-size:10px;opacity:.7;margin-top:2px">Day '+x.d+'</div></div>'}).join('')+'</div></div>'}
 G.openPaper4=function(){
  try{G.fmodal(G.mdl('<div class="bn"><span>Newspaper</span></div><div style="padding:8px 10px;overflow:auto;max-height:70vh">'+paperHtml()+'</div><div class="mfoot"><div class="btn green" onclick="closeModal()">Close</div></div>','min(560px,calc(100% - 16px))'));play('paper')}catch(e){console.log('paper4',e)}};

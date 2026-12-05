@@ -26,7 +26,6 @@ function svRestore(d){if(!d||d.v!==SV.ver||!CD[d.my]||!d.S||typeof d.S.day!=='nu
   centerOn(MY,.55);updHUD();measure();drawMap();SV.last=JSON.stringify(svSnap())}
 async function svLoad(){try{const t=await WSAVE.get();if(!t)return null;const d=JSON.parse(await svDec(t));if(!d||d.v!==SV.ver||!CD[d.my])return null;return d}catch(e){SV.err='load: '+(e&&e.message||e);return null}}
 function svContinue(){const d=SV.pending;if(!d)return;
-  try{const de=document.documentElement;const rq=de.requestFullscreen||de.webkitRequestFullscreen;if(rq){const p=rq.call(de,{navigationUI:'hide'});if(p&&p.then)p.then(lockLand,lockLand);else lockLand()}else lockLand()}catch(e){try{lockLand()}catch(_){}}
   try{svRestore(d)}catch(e){SV.err='restore: '+e.message;toast('The saved game could not be opened. Starting fresh.');return startGame()}
   const s=$('#start');s.classList.add('gone');setTimeout(()=>{s.style.display='none'},400);toast('Game loaded. Press play to continue.')}
 async function svInit(){if(ISTEST&&!/svt/.test(location.hash))return;
