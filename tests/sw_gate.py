@@ -10,7 +10,15 @@ until the worker controls it, then asserts:
   4. every script the worker pre-caches carries the build string in its own text, checked in its
      cached copy, so a script that never runs for this save is still covered;
   5. every script the page actually loaded reported the same build through window.__B;
-  6. a URL from any other build is refused (504) instead of being answered with a stale file.
+  6. a URL from any other build falls back to the network and comes back as real bytes of the
+     current tree, never as the old 504 stub (a mixed-baked client must heal, not die).
+
+Static checks first (no browser):
+  a. index.html tags no script or stylesheet URL twice;
+  b. every tagged local URL is in the worker's CORE list, and every CORE script/style that the
+     page is expected to load is tagged (the dynamic-load exceptions are named in DYNAMIC);
+  c. no file the build ships carries a stamp other than the current one: every ?v=, BUILD50,
+     sw.js VERSION and /*bld*/ marker is the same build.
 
 Usage: python3 tests/sw_gate.py [--root DIR] [--port N] [--wait SECS]
 Exit 0 = PASS, 1 = FAIL (each failure names the file), 2 = the page never came under control.
@@ -53,6 +61,7 @@ async function gate(PRE){
     try{
       const r=await fetch('prem/p3.js?v=19990101000000',{cache:'no-store'});
       out.stale=r.status;
+      out.staleReal=r.ok&&((await r.text()).indexOf('/*bld*/')>=0);
     }catch(e){out.stale='threw'}
   }catch(e){out.err=String(e&&e.message)}
   return out;
@@ -98,10 +107,38 @@ def main():
     if pre is None:
         print('sw_gate: FAIL could not read the worker file list from sw.js'); return 1
 
+    errs = []
+    # static: no URL tagged twice
+    refs = re.findall(r'<script src="([^"?]+\.js)(?:\?v=\d+)?">', html) + \
+           re.findall(r'<link rel="stylesheet" href="([^"?]+\.css)(?:\?v=\d+)?">', html)
+    refs = [u for u in refs if not u.startswith(('http', '//'))]
+    for u in sorted(set(x for x in refs if refs.count(x) > 1)):
+        errs.append('index.html tags %s twice' % u)
+    # static: page refs vs CORE
+    dynamic = {'prem/mig59.js'}
+    non_assets = [u for u in pre if u.endswith(('.js', '.css'))]
+    for u in refs:
+        if u not in pre:
+            errs.append('the page tags %s but the worker does not precache it' % u)
+    for u in non_assets:
+        if u not in refs and u not in dynamic:
+            errs.append('the worker precaches %s but the page never tags it' % u)
+    # static: one stamp everywhere
+    bad_stamp = []
+    for f in ['index.html', 'sw.js'] + [u for u in non_assets if u.endswith('.js')]:
+        try:
+            body = open(os.path.join(root, f), encoding='utf-8').read()
+        except OSError:
+            errs.append('%s is missing from the tree' % f); continue
+        for st in re.findall(r'\?v=(\d+)|@(\d{14})|BUILD50=\'(\d+)\'|VERSION="(\d+)"', body):
+            val = next(x for x in st if x)
+            if page_build and val != page_build:
+                bad_stamp.append('%s carries stamp %s' % (f, val)); break
+    errs.extend(sorted(set(bad_stamp)))
+
     httpd = serve(root, a.port)
     os.environ['PORT'] = str(a.port + 1000)
     b = B(1280, 576, 1)
-    errs = []
     try:
         b.go('http://127.0.0.1:%d/index.html' % a.port, 3.0)
         script = build_js(pre)
@@ -128,8 +165,9 @@ def main():
             nm, _, st = str(e).partition('@')
             if st != page_build:
                 errs.append('%s carries build %s in its own text, not %s' % (nm, st or '(none)', page_build))
-        if got.get('stale') != 504:
-            errs.append('a URL from another build was not refused (worker answered %s)' % got.get('stale'))
+        if got.get('stale') != 200 or not got.get('staleReal'):
+            errs.append('a URL from another build did not fall back to the network (status %s, real bytes %s)'
+                        % (got.get('stale'), got.get('staleReal')))
         if got.get('err'):
             errs.append('page error: ' + got['err'])
     finally:
