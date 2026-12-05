@@ -60,9 +60,9 @@ chk('blackout doubles days, dialog gives the reason, card carries a marker',[spb
 window.elecUse=_eu;
 
 /* header marker: present and visible only in a blackout */
-window.elecUse=function(){return 1e12};S.bcnt.lab=1;RB='war';openBranch('war');var m1=document.querySelector('.bhd .hsm');var v1=!!m1&&m1.getBoundingClientRect().width>0;
+window.elecUse=function(){return 1e12};S.bcnt.lab=1;RB='war';openBranch('war');var m1=document.querySelector('.bhd .hsm');var emv=!!(document.querySelector('.bhd em')&&document.querySelector('.bhd em').getClientRects().length);var v1=!!m1&&(m1.getBoundingClientRect().width>0)!==emv;
 window.elecUse=_eu;openBranch('war');var m0=document.querySelector('.bhd .hsm');
-chk('header half-speed marker: on in blackout, absent otherwise',[v1,!!m0],[true,false]);
+chk('header states half speed once (long line or marker, never both), nothing when powered',[v1,!!m0],[true,false]);
 
 /* tick count equals the card at x1.00 and with a science-focus bonus, and the Speed line names the bonus */
 function run(tag,b,r,c){S.rs[b]=S.rs[b].map(function(x){return x.map(function(){return 0})});for(var cc=0;cc<c;cc++)for(var rr=0;rr<5;rr++)S.rs[b][rr][cc]=1;S.rpar={};S.rcur=null;S.rcur2=null;S.over=null;
