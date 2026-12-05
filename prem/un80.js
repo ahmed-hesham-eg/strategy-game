@@ -131,9 +131,11 @@ function css(){if(document.getElementById('un80css'))return;
  +'.u80v .bd{padding-top:6px;font-size:12px;font-weight:700}'
  +'.u80p{height:9px;border-radius:5px;background:#cfc3a4;overflow:hidden;flex:1;margin:0 6px}'
  +'.u80p i{display:block;height:100%;background:linear-gradient(#5fbf6a,#2f8a3f)}'
- +'.u80row{display:flex;align-items:center;gap:8px;background:#f4ecd8;border-radius:6px;padding:6px 8px;margin-bottom:5px;font-size:12px;color:#3a2a10}'
- +'.u80row .nm{flex:1;font-weight:700}'
- +'.u80ten{color:#c0642a;font-weight:700}.u80neu{color:#8a8478;font-weight:700}'
+ +'.u80row{display:flex;align-items:center;gap:6px;background:#f4ecd8;border-radius:6px;padding:6px 8px;margin-bottom:5px;font-size:12px;color:#3a2a10}'
+ +'.u80row .nm{flex:1;min-width:0;font-weight:700}'
+ +'.u80row .u80ten,.u80row .u80neu{white-space:nowrap}'
+ +'.u80lk{background:linear-gradient(#8a8478,#5a5648)!important;opacity:.85;cursor:default}'
+ +'.u80ten{color:#c0642a;font-weight:700;font-size:11px}.u80neu{color:#8a8478;font-weight:700;font-size:11px}'
  +'.u80pin{flex:none;width:28px;height:28px;border-radius:6px;background:linear-gradient(#2f8a74,#1c5a4a);display:flex;align-items:center;justify-content:center;cursor:pointer}'
  +'@media (max-width:520px){.u80b{grid-template-columns:repeat(4,1fr);gap:5px}.u80bn{min-height:84px;padding:6px 2px 4px}.u80bn .em{width:26px;height:26px}.u80bn .nm{font-size:8px}.u80fc .ph{height:44px}}';
   document.head.appendChild(s)}
@@ -310,8 +312,10 @@ U80.openDipl=function(){css();
     var r=Math.round(S.rel[i]||50),low=r<=35,cls=low?'u80ten':'u80neu',show=(low?'tension':'neutrality')+' ('+r+')';
     return '<div class="u80row">'+flag(i)+'<span class="nm">'+CD[i].name+'</span>'
       +'<span class="'+cls+'">'+show+'</span>'
-      +'<div class="u80pin" onclick="UN80.pin(\''+i+'\')">'+ic('pin',14)+'</div>'
-      +(n===0?'<div class="u80pin" style="background:linear-gradient(#8a8478,#5a5648);opacity:.8"><svg width="12" height="12" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="#e8d9a8"/><path d="M8 11V8a4 4 0 018 0v3" stroke="#e8d9a8" stroke-width="2.5" fill="none"/></svg></div>':'')
+      /* the first row's pin is locked: the lock IS that row's pin, in the same 28px slot, so the row
+         keeps one button's width instead of two and nothing runs past the panel edge at 390 */
+      +(n===0?'<div class="u80pin u80lk" title="Locked"><svg width="12" height="12" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="#e8d9a8"/><path d="M8 11V8a4 4 0 018 0v3" stroke="#e8d9a8" stroke-width="2.5" fill="none"/></svg></div>'
+        :'<div class="u80pin" onclick="UN80.pin(\''+i+'\')">'+ic('pin',14)+'</div>')
       +'</div>'}).join('');
   var h='<div style="display:flex;align-items:center;gap:8px;font:700 12px Georgia,serif;color:#1c5a4a;background:#d8e8e0;border-radius:6px;padding:5px 8px;margin-bottom:6px">'
     +'<span style="flex:1">&#9660; State</span><span>Diplomacy</span></div>'+body;
