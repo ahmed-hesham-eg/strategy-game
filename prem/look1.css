@@ -51,9 +51,13 @@ html body .dlg>.bn>span:not(.m3fl):not(#z){white-space:nowrap!important;min-widt
 }
 @media (max-width:420px){
  html body .dlg>.bn .m3fl,html body .dlg>.bn .m3fl svg{width:20px!important;height:14px!important}
- html body .dlg:has(.bn .m3fl)>.bn>span:not(.m3fl):not(#z){font-size:9px!important;padding:0 6px!important}
+ html body .dlg:has(.bn .m3fl)>.bn>span:not(.m3fl):not(#z){font-size:9px!important;padding:0 10px!important}
 }
 /* back arrow (ref16): round teal, white left arrow, beside the close button on screens with depth */
 html body .dlg>.bkb:not(#z),html body .bkb{position:absolute!important;top:-14px!important;right:50px!important;width:34px!important;height:34px!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;background:radial-gradient(circle at 40% 30%,#8db5af,#4f857e 70%)!important;border:2px solid #2f5c57!important;box-shadow:0 2px 4px rgba(0,0,0,.55),inset 0 0 0 1px #a7c9c3!important;cursor:pointer!important;z-index:40!important}
 /* info button (ref16): round teal with a light i */
 html body .dlg .tip{background:radial-gradient(circle at 40% 30%,#8db5af,#4f857e 70%)!important;border:1px solid #2f5c57!important;border-radius:50%!important;color:#f6ead0!important;font-weight:700!important;width:18px!important;height:18px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;box-shadow:0 1px 2px rgba(0,0,0,.5)!important;text-shadow:none!important}
+
+/* a sheet with a back arrow: the title stops before the buttons and ellipsises there (ref16) */
+html body .dlg:has(>.bkb)>.bn{padding-right:46px!important}
+html body .dlg:has(>.bkb)>.bn>span:not(.m3fl):not(#z){display:block!important;min-width:0!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
