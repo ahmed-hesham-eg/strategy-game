@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('nuc65.js@20261206090000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('nuc65.js@20261206100000');/*bld*/
 /* MA 3 parity: Nuclear Program (three cards), the Espionage dialog and the Hire spies dialog.
    Lane ma3-spy-nuclear, base aefe354 (pk93). Decisions 65-70 in DECISIONS.md.
    Shape comes from catalogue rows 13, 15, 16, 17. Numbers that the shots do not show are ours and
@@ -92,11 +92,11 @@ function esp(iso){
   +OBJ.map(function(o){return '<option value="'+o[0]+'"'+(EQ.obj===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select>'
   +'<div style="font-size:11px;font-weight:700;opacity:.8;margin:8px 0 3px">Number of spies</div>'
   +'<div style="display:flex;align-items:center;gap:6px">'
-  +'<div style="flex:1;border:1px solid #8a6b22;border-radius:6px;background:#fdf6e4;display:flex;align-items:center;min-height:38px"><input id="n65q" type="number" min="1" max="99" value="'+q+'" oninput="NUC65.setQ(this.value)" style="flex:1;min-width:0;border:0;background:transparent;font-size:15px;font-weight:700;text-align:center;color:#3a2a10;outline:none">'
-  +'<div onclick="NUC65.bump(1)" style="flex:none;padding:0 9px;border-left:1px solid #8a6b22;cursor:pointer;font-size:13px">&#9650;</div></div>'
-  +'<div class="btn teal" style="flex:none;min-height:38px;display:flex;align-items:center;padding:0 10px" onclick="NUC65.bump(10)">+10</div></div>'
+  +'<div style="flex:1;border:1px solid #8a6b22;border-radius:6px;background:#fdf6e4;display:flex;align-items:center;min-height:44px"><input id="n65q" type="number" min="1" max="99" value="'+q+'" oninput="NUC65.setQ(this.value)" style="flex:1;min-width:0;border:0;background:transparent;font-size:15px;font-weight:700;text-align:center;color:#3a2a10;outline:none">'
+  +'<div onclick="NUC65.bump(1)" style="flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-left:1px solid #8a6b22;cursor:pointer;font-size:13px">&#9650;</div></div>'
+  +'<div class="btn teal" style="flex:none;height:44px;min-height:44px!important;min-width:56px;display:flex;align-items:center;justify-content:center;padding:0 10px" onclick="NUC65.bump(10)">+10</div></div>'
   +'<div style="display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px"><span>Spies: <b>'+s.n+'</b> '+IC('user',15)+'</span>'
-  +'<div class="btn teal" style="min-height:40px;min-width:56px;display:flex;align-items:center;justify-content:center;padding:0 12px" onclick="NUC65.hire(\''+iso+'\')">Hire</div></div>'
+  +'<div class="btn teal" style="height:44px;min-height:44px!important;min-width:56px;display:flex;align-items:center;justify-content:center;padding:0 12px" onclick="NUC65.hire(\''+iso+'\')">Hire</div></div>'
   +'<div style="font-size:12px;margin-top:8px">Cost: <b>'+(cost===0?'Free, satellites':coin(cost))+'</b></div>'
   +'<div style="display:flex;gap:7px;margin-top:'+(shrt?'6':'9')+'px">'
   +'<div class="btn gold" style="flex:1;min-height:40px;display:flex;align-items:center;justify-content:center;'+(short||noGem?'opacity:.5':'')+'" onclick="NUC65.run(1)">Instantly'+(gm?(' '+IC('gem',13)+gm):'')+'</div>'
@@ -130,12 +130,12 @@ function hire(iso){
  let h='<div class="bn"><span>'+IC('user',15)+' Spies</span></div><div class="sbody" style="padding:10px">'
   +'<div style="display:flex;align-items:center;gap:8px;border:1px solid #8a6b22;border-radius:8px;padding:7px 9px;background:#fdf6e4">'
   +'<div style="flex:1;font-size:15px;font-weight:700">'+coin(tot)+(d>0?'<span style="color:#a81818;font-size:12px;font-weight:700;margin-left:6px">-'+fmt(d)+'</span>':'')+'</div>'
-  +'<div class="btn teal" style="flex:none;min-height:40px;min-width:44px;display:flex;align-items:center;justify-content:center;padding:0 10px" onclick="NUC65.hbump(1)">+</div></div>'
+  +'<div class="btn teal" style="flex:none;width:44px;height:44px;min-width:44px!important;min-height:44px!important;display:flex;align-items:center;justify-content:center;padding:0" onclick="NUC65.hbump(1)">+</div></div>'
   +'<div style="font-size:11px;font-weight:700;opacity:.8;margin:9px 0 3px">Quantity</div>'
   +'<div style="display:flex;align-items:center;gap:6px">'
-  +'<div style="flex:1;border:1px solid #8a6b22;border-radius:6px;background:#fdf6e4;display:flex;align-items:center;min-height:38px"><input type="number" min="1" max="99" value="'+HQ.q+'" oninput="NUC65.hset(this.value)" style="flex:1;min-width:0;border:0;background:transparent;font-size:15px;font-weight:700;text-align:center;color:#3a2a10;outline:none">'
-  +'<div onclick="NUC65.hbump(1)" style="flex:none;padding:0 9px;border-left:1px solid #8a6b22;cursor:pointer;font-size:13px">&#9650;</div></div>'
-  +'<div class="btn teal" style="flex:none;min-height:38px;display:flex;align-items:center;padding:0 10px" onclick="NUC65.hbump(10)">+10</div></div>'
+  +'<div style="flex:1;border:1px solid #8a6b22;border-radius:6px;background:#fdf6e4;display:flex;align-items:center;min-height:44px"><input type="number" min="1" max="99" value="'+HQ.q+'" oninput="NUC65.hset(this.value)" style="flex:1;min-width:0;border:0;background:transparent;font-size:15px;font-weight:700;text-align:center;color:#3a2a10;outline:none">'
+  +'<div onclick="NUC65.hbump(1)" style="flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-left:1px solid #8a6b22;cursor:pointer;font-size:13px">&#9650;</div></div>'
+  +'<div class="btn teal" style="flex:none;height:44px;min-height:44px!important;min-width:56px;display:flex;align-items:center;justify-content:center;padding:0 10px" onclick="NUC65.hbump(10)">+10</div></div>'
   +'<div style="display:flex;gap:7px;margin-top:10px">'
   +'<div class="btn" style="flex:1;min-height:40px;display:flex;align-items:center;justify-content:center" onclick="NUC65.hclose()">Cancel</div>'
   +'<div class="btn green" style="flex:1;min-height:40px;display:flex;align-items:center;justify-content:center" onclick="NUC65.hireDo()">Hire</div></div>'
@@ -266,10 +266,15 @@ if(/^#p3t65c$/.test(location.hash)){setTimeout(function(){
   const hs=[].slice.call(document.querySelectorAll('div')).filter(function(e){return e.textContent==='Hire'&&/NUC65.hire/.test(e.getAttribute('onclick')||'')})[0];
   out.hireH=hs?Math.round(hs.getBoundingClientRect().height):0;
   if(out.hireH<40)out.err.push('the inline Hire is '+out.hireH+'px tall');
+  const box=function(el){const r=el.getBoundingClientRect();return [Math.round(r.width),Math.round(r.height)]};
+  const pick=function(txt,fn){return [].slice.call(document.querySelectorAll('div')).filter(function(e){return e.textContent===txt&&new RegExp(fn).test(e.getAttribute('onclick')||'')})[0]};
+  out.esp10=pick('+10','NUC65.bump')?box(pick('+10','NUC65.bump')):null;
+  if(!out.esp10||out.esp10[1]<40)out.err.push('the espionage +10 is '+(out.esp10?out.esp10.join('x'):'missing'));
   hire('IND');
-  const pl=[].slice.call(document.querySelectorAll('div')).filter(function(e){return e.textContent==='+'&&/hbump/.test(e.getAttribute('onclick')||'')})[0];
-  out.plusW=pl?Math.round(pl.getBoundingClientRect().width):0;out.plusH=pl?Math.round(pl.getBoundingClientRect().height):0;
-  if(out.plusH<40||out.plusW<40)out.err.push('the hire + button is '+out.plusW+'x'+out.plusH);
+  out.plus=pick('+','NUC65.hbump')?box(pick('+','NUC65.hbump')):null;
+  out.h10=pick('+10','NUC65.hbump')?box(pick('+10','NUC65.hbump')):null;
+  if(!out.plus||out.plus[0]<40||out.plus[1]<40)out.err.push('the hire + button is '+(out.plus?out.plus.join('x'):'missing'));
+  if(!out.h10||out.h10[1]<40)out.err.push('the hire +10 is '+(out.h10?out.h10.join('x'):'missing'));
  }catch(e){out.err.push(String(e&&e.message||e))}
  P3.report('P3T65C',out);
 },1800)}
