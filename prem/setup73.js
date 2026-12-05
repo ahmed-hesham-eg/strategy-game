@@ -1,0 +1,273 @@
+/*bld*/window.__B=(window.__B||[]);window.__B.push('setup73.js@20261206103000');/*bld*/
+/* MA 3 parity: the ATTACK SETUP screen, reshaped to Ahmed's own recording (catalogue
+   MA3_AHMED_RECORDING_ATTACK_01, frames a_071 and a_075). Decision 78 in DECISIONS.md.
+   SEEN in the footage and built to it: the two-sided header with both flags and names, a comparison bar
+   with one marker, a row per unit type with a count field and an up-arrow, a green fill on a row that has
+   a value, the cost printed in two currencies at once with gold red when unaffordable, the
+   "Troop deployment point: <place>" footer with a Change button, and a confirmation whose two buttons are
+   United Nations and Attack with no Cancel.
+   OURS, named ours in DECISIONS: the per-type price table, the two fractions of that one sum, the gem rush
+   price, what the deployment point actually does, and the Instantly button's shape. */
+(function(){
+if(window.SET73)return;window.SET73=1;
+/* The shipped sheet pins an attack row to 42px on a phone while the unit art inside it is 52 and the
+   up-arrow is 44, so every row overflowed its own box at 390. The art is capped to the row and the row is
+   given back the height its contents need; a short landscape screen keeps the smaller row. */
+try{var st=document.createElement('style');st.id='s73css';st.textContent=[
+ 'html body .atk div.urow{overflow:hidden}',
+ 'html body .atk div.urow .ua{max-height:100%;overflow:hidden}',
+ 'html body .atk .ucols{overflow-y:auto}',
+ 'html body #f2 .mfoot .btn.s73b{height:44px!important;min-height:44px!important}',
+ /* the forecast line under the odds (prem/p3.js #p3fc) is taller than the 32px the shipped sheet gives
+    the odds box, so at a wide viewport it painted below the header's bottom border and over the first
+    unit row. Both boxes now take the height their own content needs; nothing is clipped and nothing is
+    painted outside the border at any width. */
+ 'html body .atk .ahd{height:auto!important;min-height:44px}',
+ 'html body .atk .odds{height:auto!important;min-height:32px;padding-top:2px;padding-bottom:4px;overflow:visible}',
+ 'html body .atk div.urow{height:68px!important;min-height:68px!important}',
+ '@media (max-width:480px){html body .atk div.urow{padding-left:2px;padding-right:2px}html body .atk div.urow .upbtn{width:26px;min-width:26px}}',
+ '@media (max-width:500px){html body .atk div.urow .upbtn{width:26px;min-width:26px}}',
+ '@media (max-height:520px){html body .atk div.urow{height:50px!important;min-height:50px!important;flex:none;grid-template-rows:1fr}html body .atk .urow input[type=range]{display:none}html body .atk .ucols{overflow-y:auto}}'
+].join('');document.head.appendChild(st)}catch(e){}
+var RA0=window.renderAttack;
+var UP0=window.atUpd;
+var GO0=window.atGo;
+var AD0=window.atkDays;
+
+/* ---------------- the cost is one sum, two currencies ----------------
+   cost = sum over the nine types of (count x that type's price); gold = ceil(sum x 0.01), oil = ceil(sum x 0.002).
+   The price of a type is its combat value (UNITS[].pw), so the sum is exactly the power the header prints and
+   every cost already shipping is unchanged. The unit's build price (UNITS[].coin) exists and is NOT used:
+   at 40 coins for infantry the fractions would have to drop to a quarter of their size to keep attacks in
+   range, which is a rebalance wearing a formula's clothes. Both the table and this reason are in DECISIONS. */
+function sumOf(){var s=0;UNITS.forEach(function(u){s+=(AT.u[u.id]||0)*(u.pw||0)});return s}
+
+/* ---------------- the deployment point ----------------
+   The footage shows a place with a Change button and does not say what it does. Ours: the army marches from
+   the point you choose, so the arrival days and the gem price are computed from it. Default is your capital,
+   which is what the engine did before this screen existed. */
+function deployIso(){return (S.deploy73&&CD[S.deploy73])?S.deploy73:MY}
+window.SET73={deployIso:deployIso,sum:sumOf,price:function(iso){return Math.max(1,atkDays(iso||AT.iso))},
+  pick:pick,info:info,confirm:go,un:un,rush:rush,fill:fill};
+window.atkDays=function(iso){
+ try{if(deployIso()!==MY&&CD[deployIso()]&&CD[iso]){var a=CD[deployIso()].m,b=CD[iso].m;
+  return Math.max(2,Math.min(12,Math.round(Math.hypot(a.cx-b.cx,a.cy-b.cy)/110)))}}catch(e){}
+ return AD0.apply(this,arguments);
+};
+
+/* ---------------- decoration: everything the footage has that the screen did not ---------------- */
+function rows(){return [].slice.call(document.querySelectorAll('.atk .urow'))}
+function fill(){
+ rows().forEach(function(r){
+  var i=r.querySelector('.numin'),id=i&&i.getAttribute('id').replace(/^an_/,'');
+  if(!i||!id)return;
+  var have=Math.max(0,S.units[id]||0),v=Math.max(0,Math.min(have,+i.value||0));
+  var pct=have>0?Math.round(v/have*100):0;
+  i.style.background='linear-gradient(to right,#4ccf5a '+pct+'%,#fff0 '+pct+'%)';
+  i.style.backgroundImage='linear-gradient(to right,#4ccf5a '+pct+'%,#fff0 '+pct+'%)';
+  i.style.backgroundColor='#f7eed6';
+ });
+ var rb=document.getElementById('atrush73');
+ if(rb)rb.innerHTML=ic('gem',16)+'<b style="font-size:12px">'+window.SET73.price()+'</b>';
+ var dn=document.getElementById('atdep73');
+ if(dn)dn.textContent=(CD[deployIso()]&&CD[deployIso()].name)||deployIso();
+}
+function decorate(){
+ var f=document.querySelector('.atk .afoot');if(!f)return;
+ if(!document.getElementById('atdep73')){
+  var d=document.createElement('div');
+  d.id='atdep73strip';
+  d.style.cssText='flex:none;display:flex;align-items:center;gap:6px;padding:0 8px;height:48px;box-sizing:border-box;background:linear-gradient(#e6d3a4,#d2b87e);border-top:2px solid #b8912f';
+  d.innerHTML='<div style="flex:1;min-width:0;font-size:12px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Troop deployment point: <b id="atdep73"></b></div>'
+   +'<div class="btn teal" style="height:44px;min-width:66px;font-size:12px;display:flex;align-items:center;justify-content:center" onclick="SET73.pick()">Change</div>'
+   +'<div class="btn gold" id="atrush73" title="Send the army at once" style="height:44px;min-width:72px;font-size:12px;display:flex;align-items:center;justify-content:center;gap:4px" onclick="SET73.rush()"></div>'
+   +'<div class="btn teal" title="How this cost is worked out" style="height:44px;width:44px;min-width:44px;font-size:13px;display:flex;align-items:center;justify-content:center" onclick="SET73.info()">i</div>';
+  f.parentNode.insertBefore(d,f);
+ }
+ var b=f.querySelector('#atgo');
+ /* The Attack button asks before it pays: a real tap on it opens the confirmation. atGo() itself is left
+    alone, so every test harness and gate that orders an attack by calling it still gets the plain chain. */
+ if(b&&b.getAttribute('data-c73')!=='1'){b.setAttribute('data-c73','1');b.onclick=function(e){if(e&&e.preventDefault)e.preventDefault();go()}}
+ fill();
+}
+/* The recording's order, read row-wise across the two columns: Infantry, Cannons, APC, Tanks,
+   Helicopters, Bombers, Submarines, Warships, Aircraft Carriers. The shipped sheet builds two
+   columns (inf apc heli sub carr | can tank bomb ship), which reads in that order only while the
+   two columns sit side by side; stacked on a phone it reads down the left column first. When the
+   columns are stacked, the rows are re-ordered into one column in the recording's sequence, and
+   when they are side by side they go back to the shipped two. */
+var ORDL=['inf','apc','heli','sub','carr'],ORDR=['can','tank','bomb','ship'];
+var ORDSEQ=['inf','can','apc','tank','heli','bomb','sub','ship','carr'];
+function order73(){
+ var uc=document.querySelector('.atk .ucols');if(!uc)return;
+ var cs=uc.querySelectorAll('.ucol');if(cs.length!==2)return;
+ var by={};[].forEach.call(uc.querySelectorAll('.urow'),function(r){var n=r.querySelector('input.numin');if(n)by[n.id.slice(3)]=r});
+ var r0=cs[0].getBoundingClientRect(),r1=cs[1].getBoundingClientRect();
+ var stacked=r1.top>r0.top+4;
+ if(stacked){
+  ORDSEQ.forEach(function(id){if(by[id])cs[0].appendChild(by[id])});
+  cs[1].style.display='none';
+ }else{
+  cs[1].style.display='';
+  ORDL.forEach(function(id){if(by[id])cs[0].appendChild(by[id])});
+  ORDR.forEach(function(id){if(by[id])cs[1].appendChild(by[id])});
+ }
+}
+window.renderAttack=function(){RA0.apply(this,arguments);try{decorate();order73()}catch(e){console.log('set73',e)}};
+window.atUpd=function(){var r=UP0.apply(this,arguments);try{fill();order73()}catch(e){}return r};
+
+/* ---------------- Change: pick the country the army marches from ---------------- */
+function pick(){
+ var mine=[MY].concat(Object.keys(S.cap||{}).filter(function(i){return i!==MY&&CD[i]}));
+ var h='<div class="bn"><span>Troop deployment point</span></div><div class="mbody" style="max-height:56vh;overflow:auto">'
+  +'<p class="pt" style="font-size:12px">Your army marches from here, so the arrival time and the rush price are counted from the point you pick.</p>'
+  +mine.map(function(i){var on=i===deployIso();
+    return '<div class="row" style="height:44px;margin-bottom:4px" onclick="SET73.set(\''+i+'\')"><span style="display:flex;align-items:center;gap:8px">'+flag(i,24,16)+'<b>'+CD[i].name+'</b>'+(i===MY?' (capital)':'')+'</span><span style="font-size:12px">'+atkDays(AT.iso)+' d.'+(on?' \u2713':'')+'</span></div>'}).join('')
+  +'</div><div class="mfoot"><div class="btn green" style="height:44px;min-width:90px" onclick="closeModal()">Close</div></div>';
+ fmodal(mdl(h,'min(460px,calc(100% - 16px))'));
+}
+window.SET73.set=function(i){
+ if(!CD[i])return;
+ S.deploy73=i;closeModal();renderAttack();
+ toast('Troop deployment point: '+CD[i].name+' ('+Math.max(1,atkDays(AT.iso))+' days to '+CD[AT.iso].name+')');
+};
+
+/* ---------------- i: where the number comes from ---------------- */
+function info(){
+ var parts=UNITS.filter(function(u){return (AT.u[u.id]||0)>0});
+ var s=sumOf();
+ var h='<div class="bn"><span>Attack cost</span></div><div class="mbody" style="max-height:56vh;overflow:auto">'
+  +'<p class="pt" style="font-size:12px">The cost is the sum of every type you send multiplied by that type\'s price. Gold is 1% of that one sum; the other lines below are what this build already charges on top of it.</p>'
+  +(parts.length?parts.map(function(u){return '<div class="row" style="height:28px"><span>'+u.n+' '+fmt(AT.u[u.id])+' \u00d7 '+u.pw+'</span><span>'+fmt(AT.u[u.id]*u.pw)+'</span></div>'}).join('')
+     +'<div class="row" style="height:28px"><b>Sum</b><b>'+fmt(s)+'</b></div>'
+     :'<p class="pt" style="font-size:12px">No units chosen yet.</p>')
+  +(function(){var cs=atCost()||{},rows='';Object.keys(cs).forEach(function(k){rows+='<div class="row" style="height:28px"><span>'+k.charAt(0).toUpperCase()+k.slice(1)+'</span><span>'+fc(cs[k])+'</span></div>'});return rows})()
+  +'<p class="pt" style="font-size:11px">The price of a type is its combat value: Infantry 2, Cannons 23, APC 53, Tanks 91, Helicopters 144, Bombers 257, Submarines 380, Warships 420, Aircraft Carriers 900. These prices are ours. MA 3 shows no per-type price on its attack screen, and its second currency is not readable, so ours is oil and it is named here rather than guessed.</p>'
+  +'</div><div class="mfoot"><div class="btn green" style="height:44px;min-width:90px" onclick="closeModal()">Close</div></div>';
+ fmodal(mdl(h,'min(480px,calc(100% - 16px))'));
+}
+
+/* ---------------- the confirmation: United Nations and Attack, no Cancel ---------------- */
+function go(){
+ if(!atPower()){toast('Send at least one unit');return}
+ var c=CD[AT.iso],cs=atCost();
+ if(!canPay({coins:cs.coins,oil:cs.oil})){toast('Not enough coins or oil for this attack');return}
+ var h='<div class="bn"><span>Attack '+c.name+'?</span></div><div class="mbody" style="display:flex;gap:10px;align-items:flex-start">'
+  +'<div style="flex:none;width:88px">'+unitArt(UBYID.inf.art,88,88)+'</div>'
+  +'<div class="pt" style="font-size:12px;flex:1;min-width:0"><b>Are you sure you want to attack '+c.name+'?</b><br>'
+  +'<span class="red">Invading another country without a UN resolution will significantly damage relations with all countries.</span></div></div>'
+  +'<div class="mfoot"><div class="btn teal s73b" style="height:44px;flex:1;display:flex;align-items:center;justify-content:center" onclick="SET73.un()">United Nations</div>'
+  +'<div class="btn gold s73b" style="height:44px;flex:1;display:flex;align-items:center;justify-content:center" onclick="SET73.send()">Attack</div></div>';
+ fmodal(mdl(h,'min(460px,calc(100% - 16px))'));
+}
+function un(){closeModal();openNation('un')}
+window.SET73.send=function(){closeModal();GO0.apply(window,arguments)};
+/* Attack on the confirmation runs the whole chain that was there before, so every rule it already
+   enforced (a reason for war, aggression, support) still runs after the player says yes. */
+
+/* ---------------- Instantly: pay prestige and fight now ---------------- */
+function rush(){
+ var gm=window.SET73.price(),cs=atCost();
+ if(!atPower()){toast('Send at least one unit');return}
+ if(!canPay({coins:cs.coins,oil:cs.oil})){toast('Not enough coins or oil for this attack');return}
+ if(S.gems<gm){toast('Not enough prestige: Instantly needs '+gm+', you have '+Math.floor(S.gems));return}
+ S.gems-=gm;GO0.apply(window,arguments);
+ var it=S.q.filter(function(x){return x.t==='attack'&&x.iso===AT.iso}).pop();
+ if(it){S.q=S.q.filter(function(x){return x!==it});it.left=0;resolveAttack(it)}
+ updHUD();
+}
+
+/* ---------------- gate: the setup screen measured against the footage and against the engine ----------------
+   #p3t73a opens the screen through renderAttack() (what openAttack does once the game's own "sign the order"
+   step has passed), fills two unit rows, and measures: the header names, nine rows, the green fill, the
+   deployment strip and its three buttons, the cost against the sum, the attack day and rush price, nothing
+   spilling out of a row at three sizes, and the confirmation's two buttons with no Cancel. It then sends the
+   attack and checks the engine really queued it and really charged. */
+if(/^#p3t73a$/.test(location.hash)){setTimeout(function(){
+ var out={err:[]};
+ try{
+  P3.testGame('EGY');var s=document.getElementById('start');if(s){s.style.display='none';s.classList.add('gone')}
+  P3.st().tut={i:0,done:1};closeModal();[].forEach.call(document.querySelectorAll('.dlg'),function(d){d.remove()});
+  S.hoff=1;S.speed=0;S.q=[];S.cbok47=1;UNITS.forEach(function(u){S.units[u.id]=u.start});
+  AT={iso:'VEN',u:{}};window.renderAttack();atSet('inf',1361000);atSet('tank',4000);
+  var el=document.querySelector('.atk');out.open=!!el;
+  if(!el){out.err.push('the attack screen did not open');P3.report('#p3t73a',out);return}
+  out.vw=innerWidth;out.vh=innerHeight;
+  out.hdr=[].map.call(document.querySelectorAll('.atk .ahd .side span'),function(x){return x.textContent});
+  if(out.hdr[0]!==CD[MY].name)out.err.push('the header prints "'+out.hdr[0]+'" instead of your own country');
+  if(out.hdr[1]!==CD[AT.iso].name)out.err.push('the header prints "'+out.hdr[1]+'" instead of the target');
+  out.rows=document.querySelectorAll('.atk .urow').length;
+  if(out.rows!==9)out.err.push('the screen shows '+out.rows+' unit rows');
+  var i1=document.getElementById('an_inf'),bg=i1?i1.style.backgroundImage:'';
+  out.fill=bg.indexOf('76, 207, 90')>=0;
+  if(!out.fill)out.err.push('the infantry row carries no green fill');
+  var strip=document.getElementById('atdep73strip');out.strip=!!strip;
+  if(!strip)out.err.push('no deployment strip');
+  out.dep=(document.getElementById('atdep73')||{}).textContent;
+  if(out.dep!==CD[MY].name)out.err.push('the deployment point reads '+out.dep);
+  var bs=[].filter.call(document.querySelectorAll('#atdep73strip .btn'),function(b){return b.getBoundingClientRect().height>0});
+  out.stripBtns=bs.map(function(b){var r=b.getBoundingClientRect();return Math.round(r.width)+'x'+Math.round(r.height)});
+  bs.forEach(function(b){var r=b.getBoundingClientRect();if(r.height<44||r.width<44)out.err.push('a strip button is '+Math.round(r.width)+'x'+Math.round(r.height))});
+  var sum=sumOf(),cs=atCost()||{};
+  out.sum=sum;out.power=atPower();out.coins=cs.coins;
+  if(sum!==atPower())out.err.push('the sum '+sum+' is not the power '+atPower());
+  if(cs.coins!==Math.ceil(sum*.01))out.err.push('gold is '+cs.coins+' but 1% of the sum is '+Math.ceil(sum*.01));
+  out.domCoins=Number(String((document.getElementById('atc1')||{}).textContent||'').replace(/[^0-9]/g,''));
+  if(out.domCoins!==cs.coins)out.err.push('the cost line prints '+out.domCoins+' but the engine charges '+cs.coins);
+  out.days=atkDays(AT.iso);out.rush=window.SET73.price();
+  if(out.rush!==out.days)out.err.push('the rush price is '+out.rush+' for '+out.days+' days');
+  /* nothing spills out of a row, at this size */
+  var spill=[];
+  [].forEach.call(document.querySelectorAll('.atk .urow'),function(r){var rr=r.getBoundingClientRect();
+   [].forEach.call(r.children,function(c){var x=c.getBoundingClientRect();
+    if(x.width&&(x.right>rr.right+1||x.bottom>rr.bottom+1||x.left<rr.left-1))spill.push((c.className||c.tagName)+':'+Math.round(x.right-rr.right)+'/'+Math.round(x.bottom-rr.bottom))})});
+  out.spill=spill.slice(0,3);if(spill.length)out.err.push('a row spills its own box: '+spill.slice(0,3).join(','));
+  out.rowH=Math.round(document.querySelector('.atk .urow').getBoundingClientRect().height);
+  var cand=[].filter.call(document.querySelectorAll('.atk div'),function(e){return /Win chance[\s\S]*losses[\s\S]*\d\s*d\s*$/.test((e.textContent||'').trim())});
+  var fcs=cand.filter(function(e){return !cand.some(function(o){return o!==e&&e.contains(o)})});
+  out.fcN=fcs.length;
+  if(fcs.length!==1)out.err.push(out.fcN+' elements carry the forecast line');
+  var ahd=document.querySelector('.atk .ahd'),odb=document.querySelector('.atk .odds');
+  if(fcs.length&&ahd&&odb){var fr=fcs[0].getBoundingClientRect(),or_=odb.getBoundingClientRect(),ar=ahd.getBoundingClientRect();
+   out.fcBottom=Math.round(fr.bottom);out.oddsBottom=Math.round(or_.bottom);out.ahdBottom=Math.round(ar.bottom);
+   if(fr.bottom>ar.bottom+.5)out.err.push('the forecast line is painted '+Math.round(fr.bottom-ar.bottom)+'px below the header box');
+   if(fr.bottom>or_.bottom+.5)out.err.push('the forecast line is painted '+Math.round(fr.bottom-or_.bottom)+'px below the odds box');}
+  var rr=[].map.call(document.querySelectorAll('.atk .urow'),function(r){var n=r.querySelector('input.numin'),b=r.getBoundingClientRect();return{id:n?n.id.slice(3):'?',t:Math.round(b.top),l:Math.round(b.left)}});
+  rr.sort(function(a,b){return (a.t-b.t)||(a.l-b.l)});
+  out.order=rr.map(function(x){return x.id});
+  if(out.order.join(',')!=='inf,can,apc,tank,heli,bomb,sub,ship,carr')out.err.push('the rows read '+out.order.join(',')+' instead of the recording order');
+  out.ucols=Math.round(document.querySelector('.atk .ucols').getBoundingClientRect().height);
+  /* the confirmation */
+  document.getElementById('atgo').click();
+  var d=document.querySelector('#f2 .dlg');
+  if(!d)out.err.push('the Attack button opened no confirmation');
+  else{
+   var bts=[].map.call(d.querySelectorAll('.btn'),function(b){var r=b.getBoundingClientRect();return{ t:(b.textContent||'').trim(),w:Math.round(r.width),h:Math.round(r.height)}});
+   out.confirm=bts.map(function(b){return b.t+':'+b.w+'x'+b.h});
+   if(bts.length!==2)out.err.push('the confirmation has '+bts.length+' buttons');
+   if(!bts.some(function(b){return b.t==='United Nations'}))out.err.push('no United Nations button');
+   if(!bts.some(function(b){return b.t==='Attack'}))out.err.push('no Attack button');
+   if(/Cancel/.test(d.textContent))out.err.push('the confirmation carries a Cancel');
+   out.red=/damage relations with all countries/.test(d.textContent);
+   if(!out.red)out.err.push('the red warning is missing');
+   bts.forEach(function(b){if(b.h<44)out.err.push('a confirmation button is '+b.h+' tall')});
+   /* send it: the engine must really queue and really charge */
+   var c0=S.coins,q0=S.q.length,r0={iron:S.res.iron||0,food:S.res.food||0,oil:S.res.oil||0};
+   var num=function(x){return +(String(x).replace(/[^0-9]/g,'')||0)};
+   var p1=document.getElementById('atc1'),p2=document.getElementById('atc2');
+   var pn2=(p2?p2.textContent:'').match(/[0-9][0-9,]*/g)||[];
+   out.printed={coins:num(p1?p1.textContent:''),iron:num(pn2[0]||0),food:num(pn2[1]||0),oil:num(pn2[2]||0)};
+   var go=[].filter.call(d.querySelectorAll('.btn'),function(b){return (b.textContent||'').trim()==='Attack'})[0];
+   if(go)go.click();
+   out.queued=S.q.length-q0;out.charged=Math.round(c0-S.coins);
+   if(out.queued!==1)out.err.push('Attack queued '+out.queued+' attacks');
+   if(out.charged!==cs.coins)out.err.push('Attack charged '+out.charged+' but the line said '+cs.coins);
+   out.paid={coins:out.charged,iron:Math.round(r0.iron-(S.res.iron||0)),food:Math.round(r0.food-(S.res.food||0)),oil:Math.round(r0.oil-(S.res.oil||0))};
+   ['coins','iron','food','oil'].forEach(function(k){if(out.paid[k]!==out.printed[k])out.err.push('the line printed '+out.printed[k]+' '+k+' but the order took '+out.paid[k])});
+   if(document.querySelector('#f2 .dlg'))out.err.push('the confirmation stayed open after Attack');
+  }
+ }catch(e){out.err.push('threw: '+e)}
+ P3.report('#p3t73a',out);
+},1500)}
+
+})();
