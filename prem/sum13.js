@@ -1,0 +1,23 @@
+/*bld*/window.__B=(window.__B||[]);window.__B.push('sum13.js@20261206084500');/*bld*/
+/* sum13: any total on the State affairs Budget tab equals the sum of the numbers printed under it.
+   Tax lines: largest-remainder rounding so the four "brings N / day" lines add up to the printed "Tax collected per day".
+   Monthly report: rows are whole days x 30 and "Other income" is the balancing row, so Net = taxes + other - ministries - interest. */
+(function(){
+function taxTotal(){return Math.round(S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1))}
+window.taxLines13=function(){try{const t=sync12(),g=S.taxes*(S.appr>70?1.05:1),T=taxTotal();
+ const raw=TAXES10.map(x=>g*x.w*t[x.k]/20),sum=raw.reduce((a,b)=>a+b,0);const sc=sum>0?raw.map(v=>v*T/sum):raw.map(()=>0);
+ const fl=sc.map(Math.floor);let rem=T-fl.reduce((a,b)=>a+b,0);
+ sc.map((v,i)=>[v-Math.floor(v),i]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).forEach(p=>{if(rem>0){fl[p[1]]++;rem--}});
+ TAXES10.forEach((x,i)=>{const el=document.getElementById('tp12_'+x.k);if(!el)return;const bs=el.querySelectorAll('b');if(bs[1]&&bs[1].textContent!==fmt(fl[i]))bs[1].textContent=fmt(fl[i])});
+ return fl}catch(e){window.ERRSUM13=''+e}};
+/* the Budget tab prints exact whole numbers (6,780 not 6.8k) so printed parts add up to printed totals */
+function exact(n){const a=Math.abs(n),s=n<0?'-':'';return a>=1e3?s+Math.round(a).toLocaleString('en-US'):s+(Math.round(a*100)/100).toString()}
+function withExact(f,self,args){const f0=fmt;fmt=exact;try{return f.apply(self,args)}finally{fmt=f0}}
+if(typeof taxPrev12==='function'){const _t=taxPrev12;taxPrev12=function(){const r=withExact(_t,this,arguments);withExact(taxLines13,this,[]);return r}}
+if(typeof openNation==='function'){const _o=openNation;openNation=function(tab){const t=tab||S.ntab||'bud';if(t!=='bud')return _o.apply(this,arguments);const r=withExact(_o,this,arguments);try{withExact(taxLines13,this,[])}catch(e){}return r}}
+if(typeof report12==='function'){report12=function(){const f=S.fin12||[],l=f[f.length-1],p=f[f.length-2];if(!l)return chart12();
+ const gr=p&&p.tax+p.oth>0?((l.tax+l.oth)/(p.tax+p.oth)-1)*100:0;
+ const tx=Math.round(l.tax/30),mn=Math.round(l.min/30),it=Math.round(l.int/30),nt=Math.round(l.net/30),ot=nt+mn+it-tx;
+ const rw=(a,b,c)=>'<div style="display:flex;justify-content:space-between;font-size:12px;padding:2px 0;border-bottom:1px solid rgba(120,90,30,.25)"><span>'+a+'</span><b style="color:'+(c||'#2a2418')+'">'+b+'</b></div>';
+ return chart12()+'<div style="margin-top:6px">'+rw('Last month: taxes',fmt(tx*30),'#17701f')+rw('Other income (mines, premium goods)',fmt(ot*30),'#17701f')+rw('Ministries',fmt(-mn*30),'#a81818')+rw('Debt interest',fmt(-it*30),'#a81818')+rw('Net',(nt>=0?'+':'')+fmt(nt*30),nt>=0?'#17701f':'#a81818')+rw('Income growth, month on month',(gr>=0?'+':'')+gr.toFixed(1)+'%',gr>=0?'#17701f':'#a81818')+'</div>'}}
+})();
