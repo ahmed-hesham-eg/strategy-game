@@ -718,7 +718,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
-<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261206012000"><script src="prem/early60.js?v=20261206012000"></script><!--/early60-->
+<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261206060000"><script src="prem/early60.js?v=20261206060000"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
@@ -1121,7 +1121,7 @@ const RTREE={
  war:{n:'Warfare',art:'war',icon:'helmet',eff:'attack power',rows:[['Infantry Officer School','Exoskeleton Integration','Laser Guidance System','Use of 30-mm Cannons','National Unity'],['Use of 152-mm Cannons','Use of 122-mm Cannons','Increase Bombing Accuracy','Hypersonic Cruise Missiles','Funding Program'],['Use of 23-mm Cannons','Installation of Anti-Shock Shields','Guided Torpedo Tubes','Set of Navigation Aids','Base Activation in Neutral Zones'],['Tungsten Carbide Armor','Increase Lifting Weight','Ballistic Missiles','Interceptor Missile Installation','Center of Strategic Military Research'],['Recruitment of High-Level Officers','Counterintelligence Division','Equip Saboteurs with Advanced Technology','Sabotage Planning Center','Improved Logistics']]},
  dip:{n:'Diplomacy',art:'dip',icon:'embassy',eff:'relation gains',rows:[['Benefits for Embassy','Getting Down to Business','International Relations','Form a Majority',"Don't Fall Foul"],['Negotiator','Foreign Policy','Cultural Influence','Respected and Feared','Politically Dominant'],['Good Manners','Early Mobilization','Peacetime','Trust-Based Relations','Take the Best'],['A Warm Welcome','Free Medicine','National Academy of Sciences','Winners Write History','Rule of Law'],['Necessary Solution','Due Respect','Big Feasts','Shared Traditions','Tourist Center']]},
  space:{n:'Space Exploration',art:'space',icon:'rocket',eff:'space program',rows:[['Rocket Fuel Research','Launch Pad Upgrade','Orbital Satellites','Space Station Module','Venus Probe'],['Heat Shield Alloys','Ion Engine Design','Lunar Survey','Mars Lander','Colony Habitats'],['Mission Control Center','Deep Space Radio','Asteroid Mining Plans','Life Support Systems','Jupiter Flyby'],['Astronaut Training','Zero-Gravity Medicine','Solar Panel Arrays','Fusion Reactor Tests','Terraforming Study'],['Space Law Treaty','Weather Satellites','Spy Satellite Network','Interplanetary Transit','Planetary Defense']]}};
-const RCOST=[25,87,174,348,696],RCOST1=[25,25,44,44,44];
+const RCOST=[43,86,172,344,688],RCOST1=[43,43,43,43,43];
 function rcost(b,r,c){return c===0?RCOST1[r]:RCOST[c]}
 const ROM=['I','II','III','IV','V'],TCOL=['#bdb7a6','#5cb85c','#8d9bc8','#c15ca8','#e9902a'];
 const ACTS=[
@@ -1592,7 +1592,7 @@ function renderBranch(){const t=RTREE[RB];
       h+='<div class="bnode'+(lk?' lock':'')+(lv>=5?' max':'')+(run?' run':'')+'" onclick="nodeClick('+r+','+c+')">'
         +'<div class="bchip t'+c+'">'+(lv>=5?'\u2713':(run?'\u25b6':(ROM[c]||'I')))+'</div>'
         +'<div class="bart22">'+ic(nodeIcon(RB,nm),32)+'</div>'
-        +'<div class="bmain"><div class="bnm">'+nm+'</div><div class="brow"><span class="bcos">'+ic('clock',12)+cs+'</span><div class="bpb"><i style="width:'+(lv*20)+'%"></i></div><span class="blv">'+lv+'/5</span>'+(c===0&&!lk&&lv<5?'<span class="bnext">&raquo;</span>':'')+'</div></div>'
+        +'<div class="bmain"><div class="bnm">'+nm+'</div><div class="brow">'+(lv>=5?'':'<span class="bcos">'+ic('clock',12)+cs+'</span>')+'<div class="bpb"><i style="width:'+(lv*20)+'%"></i></div><span class="blv">'+lv+'/5</span>'+(c===0&&!lk&&lv<5?'<span class="bnext">&raquo;</span>':'')+'</div></div>'
         +'</div>'}
     h+='</div>'}
   h+='</div></div>';
@@ -5194,7 +5194,7 @@ renderBranch=function(){ens();const t=RTREE[RB];
    h+='<div class="bnode'+(lk?' lock':'')+(lv>=5?' max':'')+(run?' run':'')+'" data-n="'+r+'-'+c+'" onclick="nodeClick('+r+','+c+')">'
     +'<div class="bchip t'+c+'">'+(lv>=5?'\u2713':(run?'\u25b6':ROM[c]))+'</div>'
     +'<div class="bart22">'+ic(nodeIcon(RB,nm),32)+'</div>'
-    +'<div class="bmain"><div class="bnm">'+nm+'</div><div class="brow"><span class="bcos">'+ic('clock',12)+(run?realLeft50(rc)+' d':cs)+'</span><div class="bpb"><i style="width:'+(lv*20)+'%"></i></div><span class="blv">'+lv+'/5</span>'+(c===0&&!lk&&lv<5?'<span class="bnext">&raquo;</span>':'')+'</div></div>'
+    +'<div class="bmain"><div class="bnm">'+nm+'</div><div class="brow">'+(lv>=5?'':'<span class="bcos">'+ic('clock',12)+(run?realLeft50(rc)+' d':cs)+'</span>')+'<div class="bpb"><i style="width:'+(lv*20)+'%"></i></div><span class="blv">'+lv+'/5</span>'+(c===0&&!lk&&lv<5?'<span class="bnext">&raquo;</span>':'')+'</div></div>'
     +'</div>'}
   h+='</div>'}
  h+='</div></div>';
@@ -6557,7 +6557,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261206012000';
+window.BUILD50='20261206060000';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6957,7 +6957,7 @@ window.addEventListener('load',function(){var t0=Date.now(),go=false;
 
 
 
-<!--map3--><script src="map3/map3.js?v=20261206012000"></script><script src="map3/dossier3.js?v=20261206012000"></script><script src="map3/fix3.js?v=20261206012000"></script><!--/map3-->
+<!--map3--><script src="map3/map3.js?v=20261206060000"></script><script src="map3/dossier3.js?v=20261206060000"></script><script src="map3/fix3.js?v=20261206060000"></script><!--/map3-->
 
 
 
@@ -7916,13 +7916,13 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END--><script src="prem/p3.js?v=20261206012000"></script>
+</script><!--L4-END--><script src="prem/p3.js?v=20261206060000"></script>
 
 
 
 
 
-<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261206012000"><script src="prem/ui70.js?v=20261206012000"></script><!--/UI70-->
+<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261206060000"><script src="prem/ui70.js?v=20261206060000"></script><!--/UI70-->
 
 
 
@@ -8837,7 +8837,7 @@ renderBranch=function(){var x=_rb.apply(this,arguments);try{
   var lv=nlv(b,r,c),cs=rcost(b,r,c),nm=RTREE[b].rows[r][c];
   var run=S.rcur&&S.rcur.b===b&&S.rcur.r===r&&S.rcur.c===c;
   var tr=n2.querySelector('.tr2');var trh=tr?tr.outerHTML:'';
-  n2.innerHTML='<div class="ni2"><img alt="" src="assets/tech/t'+(off+r*5+c)+'.webp"></div><div class="nm2">'+nm+'</div>'+trh+'<div class="nb">'+ic('clock',11)+'<span>'+dtx(b,r,c,cs)+'</span><div class="pb2"><i style="width:'+(lv*20)+'%"></i></div><span>'+lv+'/5</span></div>'+(run?'':'');
+  n2.innerHTML='<div class="ni2"><img alt="" src="assets/tech/t'+(off+r*5+c)+'.webp"></div><div class="nm2">'+nm+'</div>'+trh+'<div class="nb">'+(lv>=5?'':ic('clock',11)+'<span>'+dtx(b,r,c,cs)+'</span>')+'<div class="pb2"><i style="width:'+(lv*20)+'%"></i></div><span>'+lv+'/5</span></div>'+(run?'':'');
   if(run){var nb=n2.querySelector('.nb span:last-child');}
  });
  var g=document.querySelector('.branch');if(g&&!g.querySelector('.binfo')){var i=document.createElement('div');i.className='binfo';i.textContent='i';
@@ -9650,7 +9650,7 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261206012000"><link rel="stylesheet" href="prem/kit60.css?v=20261206012000"><script src="prem/strings_en.js?v=20261206012000"></script><script src="prem/prem_data.js?v=20261206012000"></script><script src="prem/prem60.js?v=20261206012000"></script><script src="prem/kit60.js?v=20261206012000"></script><script src="prem/end60.js?v=20261206012000"></script><script src="prem/ma3b.js?v=20261206012000"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261206060000"><link rel="stylesheet" href="prem/kit60.css?v=20261206060000"><script src="prem/strings_en.js?v=20261206060000"></script><script src="prem/prem_data.js?v=20261206060000"></script><script src="prem/prem60.js?v=20261206060000"></script><script src="prem/kit60.js?v=20261206060000"></script><script src="prem/end60.js?v=20261206060000"></script><script src="prem/ma3b.js?v=20261206060000"></script><!--/prem60-->
 <style id="xb83">/* pk83: the X sits inside the dialog box instead of hanging off the corner, where an ancestor clipped it and the top bar took the press. Last rule in the page, so it wins over the corner offsets set earlier. */
 html body .dlg .xb,html body .dlg.sheet>.xb{top:6px!important;right:6px!important}
 @media (max-width:600px){

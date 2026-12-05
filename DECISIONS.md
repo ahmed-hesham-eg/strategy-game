@@ -910,3 +910,10 @@ Title wrapped mid-word and the unread dot sat on the title. At max-width 420px t
 
 ## 58. Gaps left open in this milestone
 Entry from the MA 3 hub tabs, (i) popup copy, Sell wording, Bonuses drawer, Sell Everything wording, expiry behaviour of laws. All carry PLACEHOLDER in `prem/ma3b.js`.
+
+## 59r. Research day ladder: 43 / 86 / 172 / 344 / 688 by column (lane research43)
+- Days belong to the COLUMN, not the card: every level-I card 43, II 86, III 172, IV 344, V 688, in all four branches (`RCOST=[43,86,172,344,688]`, `RCOST1` all 43). SEEN: the figure is research duration in days (Iron Mine popup "Research 43 d." with "Instantly (gem 22)", the same 43 at 2/5 and at 4/5 in another recording, 86/172/344/688 on every level II to V card on the industry, military and domestic branches in the Ahmed recording, catalogue rows 109, 112 and the 115 s frame). Replaces our old 25/87/174/348/696 with 25/25/44/44/44 in column I.
+- Not seen, so ours: one figure for all five levels of a card (INFERRED, higher cards were only seen at 0/5); the 4th branch (Space) names and days; the research-contract cut (8% per partner, cap 40%) shrinking the printed days.
+- A finished 5/5 card prints no day figure, only the bar and 5/5 (SEEN). Remaining days show only on the running item (SEEN: 42 d. against the 43 d. card).
+- Instantly price stays ceil(days/2) gems: 22 for a 43-day card (SEEN), so 43, 86, 172 and 344 gems for columns II to V. Values above 22 are not seen.
+- Old saves keep their stored left/total on running research; new starts use the new days.
