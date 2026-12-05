@@ -1413,6 +1413,11 @@ ST.card=function(){const it=S.scene9;const b=it&&ST.byId(it.id);if(!b)return fal
  h+='</div>';
  fmodal(mdl(h,'min(680px,calc(100% - 12px))'));try{const ov=F2.querySelector('.ov');if(ov){ov.setAttribute('onclick','');ov.setAttribute('data-keep','1')}}catch(e){}ST.cardOn=true;return true};/* a click outside the card never closes it: an answer needs an explicit choice or the X */
 const _cm=closeModal;closeModal=function(){const was=ST.cardOn&&S.scene9&&ST.byId(S.scene9.id)?S.scene9:null;ST.cardOn=false;const r=_cm.apply(this,arguments);try{if(was&&S.scene9===was)toast('Not answered yet. It stays open in your Inbox.')}catch(e){}return r};
+/* a decision card is bound to the decision it was drawn for: a stale card can never answer a different decision (tester bug: after the oath lapsed with its card open, a click answered the next event) */
+(function(){let shown=null;
+ const _o=openScene9;openScene9=function(){shown=S.scene9?S.scene9.id:null;return _o.apply(this,arguments)};
+ const _c=closeModal;closeModal=function(){shown=null;return _c.apply(this,arguments)};
+ const _p=pick9;pick9=function(i){if(shown&&(!S.scene9||S.scene9.id!==shown)){shown=null;try{closeModal()}catch(e){}try{toast('That decision has already passed. Nothing was chosen.')}catch(e){}return}return _p.apply(this,arguments)}})();
 const _l=window.lang22;
 window.lang22=function(){const r=_l&&_l.apply(this,arguments);try{if(ST.cardOn&&S.scene9&&ST.byId(S.scene9.id)){ST.card()}}catch(e){}return r};
 
