@@ -31,6 +31,7 @@ const ROLES=[
   wants:'to be heard, and to be able to say yes',
   bonus:'opposition seats fall slowly',miss:'The opposition organises in the street.'}];
 const ROLE={};ROLES.forEach(function(r){ROLE[r.k]=r});
+const TURN=35; /* below this they are ready to turn: resign, leak, defect or worse */
 
 /* what each one remembers, and what it costs them */
 const CARES={
@@ -46,11 +47,11 @@ function target(k){
  const w=(function(){try{return w47()}catch(e){return{loy:60,exh:0}}})();
  const I=(function(){try{return ident9()||{}}catch(e){return{}}})();
  switch(k){
-  case 'gen':return Math.max(0,Math.min(100,(w.loy==null?60:w.loy)*0.7+40-Math.min(30,(w.exh||0)*0.6)));
-  case 'fin':{let d=999;try{d=(ctx10()||{}).coinsDays||999}catch(e){}return Math.max(0,Math.min(100,30+Math.min(45,d/2)+((S.coins||0)>0?10:0)));}
+  case 'gen':return Math.max(0,Math.min(100,(w.loy==null?60:w.loy)*0.55+18-Math.min(30,(w.exh||0)*0.6)));
+  case 'fin':{let d=999;try{d=(ctx10()||{}).coinsDays||999}catch(e){}return Math.max(0,Math.min(100,22+Math.min(40,d/2.6)+((S.coins||0)>0?6:0)));}
   case 'spy':{let c=15;try{c=(p410()||{}).cor||15}catch(e){}return Math.max(0,Math.min(100,85-c*1.6));}
-  case 'party':return Math.max(0,Math.min(100,(S.appr==null?60:S.appr)*0.9+8));
-  case 'for':{let s=0,n=0;try{(I.near||[]).slice(0,5).forEach(function(x){s+=(S.rel&&S.rel[x.iso]!=null?S.rel[x.iso]:30);n++})}catch(e){}return Math.max(0,Math.min(100,n?28+s/n:55));}
+  case 'party':return Math.max(0,Math.min(100,(S.appr==null?60:S.appr)*0.8+2));
+  case 'for':{let s=0,n=0;try{(I.near||[]).slice(0,5).forEach(function(x){s+=(S.rel&&S.rel[x.iso]!=null?S.rel[x.iso]:30);n++})}catch(e){}return Math.max(0,Math.min(100,n?18+(s/n)*0.8:50));}
   case 'opp':return Math.max(0,Math.min(100,(S.appr==null?60:S.appr)*0.75+18-((S.opp||45)*0.5)));}
  return 55;
 }
@@ -62,10 +63,30 @@ function mkFig(k,salt){
  return {k:k,n:L?L.name:'The '+r.t.toLowerCase(),g:L?L.g:'m',h:L?L.h:7,loy:58,mem:[],seen:{},cr:null,lastCr:-999,born:S.day||0};
 }
 function fig(k){if(!CH.fig[k]||!CH.fig[k].n){CH.fig[k]=mkFig(k,CH.fig[k]&&CH.fig[k].rep||0)}return CH.fig[k]}
-function face(k,sz){const f=fig(k);try{return LEAD26.face({h:f.h,g:f.g},sz||34)}catch(e){return ''}}
+/* an engraved medallion in the game's own gold-and-parchment language: two initials, hatched parchment, a beaded ring */
+function crest(f,sz){
+ const s=sz||28;
+ const ini=String(f.n||'?').split(/\s+/).filter(Boolean).map(function(w){return w.charAt(0)}).slice(0,2).join('').toUpperCase()||'?';
+ const g='cg'+f.k+(f.rep||0);
+ return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 40 40" style="display:block" aria-hidden="true">'
+  +'<defs>'
+  +'<linearGradient id="'+g+'r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e6b4"/><stop offset=".5" stop-color="#c9a24a"/><stop offset="1" stop-color="#7d5f1c"/></linearGradient>'
+  +'<radialGradient id="'+g+'p" cx="36%" cy="28%" r="82%"><stop offset="0" stop-color="#f6ebcd"/><stop offset=".62" stop-color="#e3d1a3"/><stop offset="1" stop-color="#c3a86c"/></radialGradient>'
+  +'<pattern id="'+g+'h" width="2.6" height="2.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="2.6" stroke="#6b5324" stroke-width=".6" opacity=".24"/></pattern>'
+  +'</defs>'
+  +'<circle cx="20" cy="20" r="19.2" fill="url(#'+g+'r)"/>'
+  +'<circle cx="20" cy="20" r="16.8" fill="url(#'+g+'p)"/>'
+  +'<circle cx="20" cy="20" r="16.8" fill="url(#'+g+'h)"/>'
+  +'<circle cx="20" cy="20" r="14.6" fill="none" stroke="#7d5f1c" stroke-width=".7" opacity=".45"/>'
+  +'<circle cx="20" cy="20" r="17.9" fill="none" stroke="#6b5324" stroke-width=".5" opacity=".3" stroke-dasharray="1 2.4"/>'
+  +'<text x="20" y="24.9" text-anchor="middle" font-family="Georgia,serif" font-size="12.5" font-weight="700" fill="#f9eed6" opacity=".5">'+ini+'</text>'
+  +'<text x="20" y="23.9" text-anchor="middle" font-family="Georgia,serif" font-size="12.5" font-weight="700" fill="#4a3712">'+ini+'</text>'
+  +'<path d="M14.5 27.4h11" stroke="#7d5f1c" stroke-width=".7" opacity=".4"/>'
+  +'</svg>';
+}
 function all(){ROLES.forEach(function(r){fig(r.k)});return ROLES.map(function(r){return fig(r.k)})}
 function on(k){return fig(k).loy>=70}
-function low(k){return fig(k).loy<25}
+function low(k){return fig(k).loy<TURN}
 
 /* ---------- memory: a flag the story set becomes a line they keep ---------- */
 function remember(f){
@@ -180,13 +201,16 @@ function expire(f){
  try{inbox10({cat:ROLE[f.k].cat,title:'You left it unanswered: '+f.n,from:ROLE[f.k].voice,body:'<p class="pt" style="font-size:12px">You did not answer, so it was settled without you.</p>'})}catch(e){}
 }
 
+/* what their memories do to where loyalty settles */
+function memSum(f){let s=0;f.mem.forEach(function(m){s+=m.v>0?m.v:m.v*1.4});return s}
+
 /* ---------- the day ---------- */
 function tick(){
  if(!MY||S.over||!S.day)return;
  const list=all();
  list.forEach(function(f){
   remember(f);
-  const t=target(f.k);
+  const t=Math.max(0,Math.min(100,target(f.k)+memSum(f)));
   f.loy=Math.max(0,Math.min(100,f.loy+(t-f.loy)*0.03));
   if(!isFinite(f.loy))f.loy=55;
   if(f.cr){
@@ -198,7 +222,7 @@ function tick(){
    if(S.day-f.cr.day>=6)expire(f);
    return;
   }
-  if(f.loy<25&&!S.scene9&&S.day-(f.lastCr||-999)>60)fire(f);
+  if(f.loy<TURN&&!S.scene9&&S.day-(f.lastCr||-999)>60)fire(f);
  });
  /* loyalty that pays */
  if(on('opp')&&(S.opp||0)>20)S.opp=Math.max(0,(S.opp||0)-0.05);
@@ -220,11 +244,11 @@ perDay=function(){const o=_pd.apply(this,arguments);try{if(MY&&o&&on('fin')&&isF
 /* ---------- screen ---------- */
 function openTalk(k){
  const f=fig(k),r=ROLE[k];
- let h='<div style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><div style="flex:none;border:2px solid #b8912f;border-radius:8px;overflow:hidden;width:52px;height:52px">'+face(k,48)+'</div>'
+ let h='<div style="display:flex;gap:9px;align-items:center;margin-bottom:6px"><div style="flex:none">'+crest(f,50)+'</div>'
   +'<div><b style="font-size:13px">'+f.n+'</b><div style="font-size:11px;opacity:.85">'+r.t+'</div><div style="font-size:11px">Loyalty <b>'+Math.round(f.loy)+'</b>/100</div></div></div>';
  h+='<div style="font-size:11px;opacity:.85;margin-bottom:4px">Wants '+r.wants+'.</div>';
- h+=P3.bar(f.loy/100,f.loy<25?'#b3261e':f.loy>=70?'#2a8a3a':'#b8912f');
- h+='<div style="font-size:11px;margin:4px 0 2px">'+(f.loy>=70?'<b style="color:#2e6a2a">With you: '+r.bonus+'</b>':f.loy<25?'<b style="color:#a81818">About to turn. '+r.miss+'</b>':'<span style="opacity:.85">Steady. No bonus until loyalty passes 70.</span>')+'</div>';
+ h+=P3.bar(f.loy/100,f.loy<TURN?'#b3261e':f.loy>=70?'#2a8a3a':'#b8912f');
+ h+='<div style="font-size:11px;margin:4px 0 2px">'+(f.loy>=70?'<b style="color:#2e6a2a">With you: '+r.bonus+'</b>':f.loy<TURN?'<b style="color:#a81818">About to turn. '+r.miss+'</b>':'<span style="opacity:.85">Steady. No bonus until loyalty passes 70.</span>')+'</div>';
  h+='<div style="font-size:12px;margin-top:6px"><b>What they remember</b></div>';
  if(!f.mem.length)h+='<div style="font-size:11px;opacity:.8">Nothing yet. They are still deciding what kind of government this is.</div>';
  f.mem.slice(0,8).forEach(function(m){h+=P3.row('<span style="font-size:11px">Day '+m.d+': '+m.t+'</span>','<span style="font-size:11px;color:'+(m.v>0?'#2e6a2a':'#a81818')+'">'+(m.v>0?'+':'')+m.v+'</span>')});
@@ -232,25 +256,27 @@ function openTalk(k){
 }
 function openPeople(){
  const list=all();
- let h='<div style="font-size:11px;opacity:.85;margin-bottom:5px">Six people run what you decide. Each one remembers the choices by name, and each one can stop working for you.</div>';
+ let h='<div style="font-size:10.5px;opacity:.85;margin-bottom:4px">Six people run what you decide. Each one remembers your choices by name, and each one can stop working for you.</div>';
  list.forEach(function(f){
   const r=ROLE[f.k],last=f.mem[0];
-  h+='<div style="display:flex;gap:7px;align-items:center;padding:4px 0;border-bottom:1px solid rgba(120,90,30,.25)">'
-   +'<div style="flex:none;width:32px;height:32px;border:2px solid #b8912f;border-radius:6px;overflow:hidden">'+face(f.k,28)+'</div>'
+  const col=f.loy<TURN?'#b3261e':f.loy>=70?'#2a8a3a':'#b8912f';
+  h+='<div style="display:flex;gap:6px;align-items:center;padding:1px 0;border-bottom:1px solid rgba(120,90,30,.22)">'
+   +'<div style="flex:none">'+crest(f,24)+'</div>'
    +'<div style="flex:1;min-width:0">'
-   +'<div style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b>'+f.n+'</b> <span style="font-size:10px;opacity:.8">'+r.t+'</span></div>'
-   +P3.bar(f.loy/100,f.loy<25?'#b3261e':f.loy>=70?'#2a8a3a':'#b8912f',5)
-   +'<div style="font-size:10px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+(last?('Day '+last.d+': '+last.t):'No memory yet.')+'</div></div>'
-   +'<div style="flex:none;width:82px;text-align:right"><div style="font-size:12px;line-height:14px">'+Math.round(f.loy)+'</div>'
-   +'<div style="display:flex;justify-content:flex-end">'+P3.btn('Talk','closeModal();P3CH.talk(\''+f.k+'\')','gold')+'</div></div>'
+   +'<div style="font-size:11px;line-height:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b>'+f.n+'</b> <span style="font-size:9px;opacity:.72">'+r.t+'</span></div>'
+   +'<div style="display:flex;align-items:center;gap:5px;margin-top:2px"><div style="flex:0 0 66%">'+P3.bar(f.loy/100,col,4)+'</div>'
+   +'<div style="flex:none;font-size:9.5px;line-height:9px;color:'+col+'">'+Math.round(f.loy)+'</div></div></div>'
+   +'<div style="flex:none;cursor:pointer;font-size:10px;font-weight:700;color:#3a2a10;padding:3px 9px;border-radius:5px;border:1px solid #8a6b22;background:linear-gradient(#f6e4ac,#cfa74f 55%,#a5822f);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 1px rgba(0,0,0,.22);text-shadow:0 1px 0 rgba(255,255,255,.3)" onclick="closeModal();P3CH.talk(\''+f.k+'\')">Talk</div>'
    +'</div>';
  });
- h+='<div style="font-size:11px;opacity:.8;margin-top:6px">Loyalty above 70 earns the bonus in the line above each name. Below 25 they turn: a resignation, a leak, a defection, or worse if it is the general.</div>';
+ h+='<div style="font-size:10px;opacity:.75;margin-top:3px">Above 70 they earn the bonus. Below 35 they turn: a resignation, a leak, a defection, or worse if it is the general.</div>';
  P3.card('Your people',h);
 }
 window.P3CH={open:openPeople,talk:openTalk,all:all,fig:fig,resolve:resolve,fire:fire,apply:apply,tick:tick,target:target,replace:replace};
 P3.reg('people','Your people','Six named figures: the general, the finance minister, the spymaster, the party chairman, the foreign minister and the opposition leader. They remember your decisions and they can turn.',openPeople,
- function(){const l=all();const bad=l.filter(function(f){return f.loy<25}).length;const good=l.filter(function(f){return f.loy>=70}).length;return good+' with you'+(bad?', '+bad+' about to turn':'');});
+ function(){const l=all();const bad=l.filter(function(f){return f.loy<TURN}).length;
+  const min=Math.round(Math.min.apply(null,l.map(function(f){return f.loy})));
+  return bad?(bad+' of six unhappy, lowest '+min):('all six steady, lowest '+min);});
 /* keep the row high in the hub so it is seen without scrolling */
 try{const sx=P3.sys;const ix=sx.findIndex(function(s){return s.id==='people'});if(ix>1){const s=sx.splice(ix,1)[0];sx.splice(1,0,s)}}catch(e){}
 

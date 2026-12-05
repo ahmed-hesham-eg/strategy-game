@@ -496,3 +496,21 @@ rival-leader pools, so nothing new is invented for them.
 - Above 70 a figure pays a small bonus through mechanisms that already exist: battle strength, income,
   mood, opposition seats.
 - Screen: Menu > Grand strategy > Your people, listed second in the hub so it is not buried. Gate: #p3t96.
+### pk75 addendum: pace, measured
+
+Two scripted 200-day runs, answering every card (cooperative: first option, adversarial: last option):
+
+- Cooperative: 0 crisis cards. Day-200 loyalty general 73, finance 93, spymaster 61, party chairman 38,
+  foreign minister 66, opposition leader 61.
+- Adversarial: 1 crisis card, the party chairman's resignation on day 190. Day-200 loyalty 51-93.
+- No post turned twice in either run.
+
+Cause: a 200-day campaign sets about six story flags in total, so three figures saw no flag at all and only
+ride their state target. Tuning that came out of the measurement: memories now set where loyalty settles
+(negative memories weighted 1.4x), drift is 3% a day so loyalty tracks the game, the turn line is 35 rather
+than 25, and the state bases are lower (general: army loyalty x0.55 + 18, finance: 22 + treasury days/2.6 + 6,
+party: approval x0.8 + 2, foreign: 18 + relations x0.8). Before those changes both runs produced no crisis at
+all and loyalty ended flat between 48 and 100.
+
+If crises should be more present than roughly one per 200 days, the lever is the campaign's flag count, not
+the loyalty arithmetic.
