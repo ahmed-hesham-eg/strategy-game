@@ -93,3 +93,10 @@ Twelve world cards whose cause lives outside the player's country (a fair two co
 - **What we learned:** the empty slots they were meant to fill are not empty. The calm window (5 days after a chapter, 10 after an ordinary answer) makes the selector refuse on a due day, and the slot then retries until the window ends. Wiring the tier into the selector never fires; wiring it into the calm branch fires every day unless it is spaced, and it moves the ordinary clock unless it is held back.
 - **Where it belongs:** a pacing design for the next milestone - decide whether texture may open inside the calm window, how often, and whether it re-arms the clock - not a content drop squeezed into a build.
 - **Cost:** the twelve cards are written; the wiring and its pacing rule are the work.
+
+## 15. Instantly priced by the contract, not by the pair (parked)
+- **What:** our own trade Instantly price, contract price / 250, so a bigger order costs more gems. Parked behind `R25.gemRate`, default off.
+- **Why it is not shipped:** MA 3 charges the same gems at quantity 1 and at 5,847 (63 both times), so their price belongs to the offer, not to the quantity. Ours is our invention, and parity comes first.
+- **Unique:** it lets a player pay prestige to rush a large order instead of a small one, which is a different economy from MA 3's flat fee.
+- **Serves:** the Instantly decision Ahmed has to make after parity, not before it.
+- **Cost:** one flag. No code to write.

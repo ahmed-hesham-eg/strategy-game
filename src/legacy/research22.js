@@ -2,7 +2,7 @@
    two parallel labs (2nd opens after 8 researches), contracts shorten time, nodes give real bonuses. */
 (function(){
 /* the 12 extra cards per branch live in data_research.js */
-if(window.XRCARDS)for(const b in XRCARDS){const L=XRCARDS[b];for(let i=0;i<L.length;i+=5)RTREE[b].rows.push(L.slice(i,i+5))}
+/* pk88: MA 3 shape. Five chains of five cards per branch, 25 in all. The 12 extra cards in XRCARDS (data_research.js) are no longer added to the tree; levels a save earned on them are folded into the 25 by p3_98_research25.js. */
 const NR=Math.max.apply(null,Object.keys(RTREE).map(k=>RTREE[k].rows.length));
 function ens(s){s=s||S;if(!s||!s.rs)return;for(const b in RTREE){if(!s.rs[b])s.rs[b]=[];while(s.rs[b].length<NR)s.rs[b].push([0,0,0,0,0])}}
 const _ns=newState;newState=function(){const s=_ns.apply(this,arguments);ens(s);return s};
