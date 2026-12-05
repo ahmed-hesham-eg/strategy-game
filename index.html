@@ -6927,8 +6927,25 @@ function regGo(){
   reg.addEventListener('updatefound',function(){var w=reg.installing;if(!w)return;w.addEventListener('statechange',function(){
    if(w.state==='installed'&&navigator.serviceWorker.controller)ui(w)})});
  }).catch(function(){})}
+function notes(){try{
+ if(/^#/.test(location.hash))return;
+ var NB=(typeof BUILD50!=='undefined')?String(BUILD50):'20261206320000';
+ var seen=null;try{seen=localStorage.getItem('wsSeenBuild')}catch(e){}
+ if(seen===NB)return;
+ try{localStorage.setItem('wsSeenBuild',NB)}catch(e){}
+ if(!seen)return;
+ if(document.getElementById('updbar')){setTimeout(notes,6000);return}
+ var d=document.createElement('div');d.id='notesbar';d.style.cssText='position:fixed;left:50%;bottom:62px;transform:translateX(-50%);z-index:99999;background:#1f4f5c;color:#fff;border:2px solid #d8b24a;border-radius:10px;padding:8px 12px;font:13px Georgia,serif;max-width:calc(100% - 20px);box-shadow:0 4px 14px rgba(0,0,0,.5)';
+ d.innerHTML='<span style="display:block;line-height:1.35"><b>New build 20261206320000</b><br>'
+  +'Country panel rebuilt to MA 3\'s look: parchment, flag ribbon, chips, balance bar, drawn glyphs, X close. Map rebaked: one tone curve at every zoom, no flash when the detail swaps, no doubled labels. Plus two wording fixes in decision messages and a tougher save test.<br>'
+  +'Checked by: every gate passes on the merged build (look, map, wording and save tests together), and the panel and map were eyeballed side by side at phone and desktop size.<br>'
+  +'Open bugs: none known that you can hit.<br>'
+  +'Gaps (3): the icons are flat drawings, not painted art - the arm does not read as an arm and flags carry a dot where MA 3 has an eagle. The desert still reads flatter than MA 3\'s - our terrain has no directional shading yet. The map\'s Trade and War labels are guessed from news keywords, not game state, and MA 3 has no such labels - keep them?<br>'
+  +'Next: directional terrain shading.</span>';
+ var x=document.createElement('button');x.textContent='Got it';x.style.cssText='font:bold 13px Georgia,serif;padding:6px 14px;border-radius:7px;border:1px solid #6a4a10;background:#f2c24a;color:#2a1a00;min-height:32px;margin-top:6px';x.onclick=function(){d.remove()};d.appendChild(x);
+ document.body.appendChild(d)}catch(e){}}
 window.addEventListener('load',function(){var t0=Date.now(),go=false;
- (function poll(){if(go)return;if(menuUp()&&Date.now()-t0>1500||Date.now()-t0>60000){go=true;setTimeout(regGo,2500)}else setTimeout(poll,400)})()})})();
+ (function poll(){if(go)return;if(menuUp()&&Date.now()-t0>1500||Date.now()-t0>60000){go=true;setTimeout(regGo,2500)}else setTimeout(poll,400)})();setTimeout(notes,4000)})()})();
 </script>
 
 
