@@ -1,8 +1,22 @@
 # GAME STATE (update on every merge)
-origin/main: d9ce269, build 20261201120201, tag audit-baseline. Live: https://ahmed-hesham-eg.github.io/strategy-game/ (that build).
-Work in flight: batch 1 branch phase1-batch1-saves-language, build 20261201185247, commit dac6f90, independent verifier PASS (NOT pushed, NOT live). Batch 2 branch phase1-batch2-decisions-input stacked on it.
-Save format: SV.ver 2 (v1 saves get S.free=1 on load); per-country autosave keys ws_save_a_<ISO> + 3 manual slots ws_save_m1..3; gzip via CompressionStream (g1: prefix, r1: raw fallback); SV.max 3000000 chars; autosave cap 8 per pruneAutos50 (batch 1).
-Language: English only from build 20261201140059. Saves made by the Arabic build are migrated on load by prem/mig59.js (loaded on demand only when a save contains Arabic). Central English strings: prem/strings_en.js (window.EN, tEN helper); Track B re-keys its screens into it.
-Events in EVENTS: 216 (48 base + 108 e2_ + 20 lb_ + 40 story). Random pool about 169; 57 always-eligible, 104 empty-when (see AUDIT/EVENT_COUNT_TRUTH.md).
-Perf (headless, build 20261201120201): cold Fast 3G ~15.5s; unthrottled 0.53s; fps 58.8-59.9; heap 7.8MB title screen.
-Open gates: audit, war47, flow, menu22, mail59 - all PASS on the batch-1 branch build.
+
+Corrected 2026-12-05 against main **fee53f9** (pk87), build **20261205201500**. Live: https://ahmed-hesham-eg.github.io/strategy-game/ was checked cache-busted on that same stamp. Everything below was read from that tree; nothing here is carried from an older note.
+
+## Counted in the running game at fee53f9
+- **Events:** 226 in `EVENTS`, every one with a meaning line and at least two options, **66 chain-capable** (`chainOnly`). `EVENTS2` holds 108 of them separately (9 chain-only). By category: politics 38, military 34, diplomacy 26, media 22, crisis 21, health 18, energy 17, disaster 16, and the rest spread over economy, trade and the story acts.
+- **Research:** 4 branches - Economy, Warfare, Diplomacy, Space Exploration - each 8 rows x 5 columns, **160 nodes** in total. There is no Internal branch.
+- **Named characters (pk87):** six figures - general, finance, spymaster, party chairman, foreign minister, opposition leader. Each keeps a ledger of acts with day and weight, speaks in Your people and Talk, and writes answerable letters. Demands can be granted or refused with real effects; below loyalty 40 (`DOUBT=40`) a figure refuses the order and Overrule costs 10 loyalty and 1 approval. Switches `CFG_PEOPLE {demand, refuse, acts}` all default on. The menu's "Your people" entry opens the pk87 screen (`openPeople`), not pk75's `openPeople95`.
+- **Victory:** `WIN {mil:180, rel:181, ide:181}` or the Venus goal. **Defeat:** `checkEnd()` ends the game with a revolt when population falls below a tenth of the start.
+- **Story:** four acts of chapters behind the Story campaign screen; the Chronicle is the journal.
+- **Construction:** `BLD` entries carry resource costs, a `days` build time and outputs, queued with days left and rushable with gold. National: one queue, no provinces.
+
+## Standing
+- Save format: `SV.ver 2` (declared 1, set to 2 in the load path); per-country autosave keys `ws_save_a_<ISO>` plus three manual slots; gzip via CompressionStream with a raw fallback.
+- Language: English only since build 20261201140059. `prem/strings_en.js` is the central string file; `prem/mig59.js` migrates Arabic-era saves on load.
+- Shipped game code is `prem/p3.js`; `src/p3/*.js` are sources and are not in the package zips.
+
+## Gates that must pass before a merge
+All green on fee53f9: `tests/js_check.py` (49 blocks), `tests/sw_gate.py`, `tests/clip_gate.py` (36 screens at 390x844), `tests/letter_gate.py` (3 cases), `tests/click_gate.py` (both viewports; `--views 1280` or `--views 390` runs one), `tests/report_gate.py`, `tests/browser_gate.py --hashes touch82 nav78 pol410`.
+
+## Do not quote
+The performance figures from the 2026-12-01 build (cold load 15.5s on Fast 3G, fps 58.8-59.9, heap 7.8MB) were not re-measured after that build. Re-measure before citing them.
