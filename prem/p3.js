@@ -2757,6 +2757,9 @@ function mkCrisis(f,kind,day){
  return id;
 }
 function fire(f){
+ /* one open crisis per figure, and never twice inside five days, whatever path resolved the last one:
+    a minister who resigns twice reads worse than a quiet world */
+ if(f.cr)return;if(S.day-(f.lastCr||-999)<5)return;
  const kind=crisisKind(f.k),day=S.day||0,id=mkCrisis(f,kind,day);
  f.cr={id:id,kind:kind,day:day};
  S.scene9={id:id,tk:{n:f.n},d0:S.day,seen:0};
@@ -2942,6 +2945,16 @@ if(/^#p3t96/.test(location.hash)){setTimeout(function(){const out={err:[]};
   if(out.spyFired){for(let i=0;i<8;i++){S.day++;tick()}out.spyCr=!!fig('spy').cr;out.spyCard=!!S.scene9;
    if(fig('spy').cr)out.err.push('silence never settled');
    if(S.scene9)out.err.push('card still open after the deadline');}
+  /* the same figure cannot fire twice inside five days, and never two crises at once */
+  {S.scene9=null;const f2=fig('party');f2.cr=null;
+   f2.lastCr=S.day-1;fire(f2);
+   if(S.scene9)out.err.push('double-fire: a crisis fired one day after the last one');
+   S.scene9=null;f2.cr={id:'held',kind:'resign',day:S.day};fire(f2);
+   if(S.scene9)out.err.push('double-fire: a second crisis opened while one was still open');
+   f2.cr=null;f2.lastCr=S.day-30;fire(f2);
+   out.reFires=!!S.scene9;
+   if(!S.scene9)out.err.push('double-fire: a legitimate crisis was blocked by the guard');
+   S.scene9=null;f2.cr=null}
   /* the screen lists six */
   closeModal();openPeople();const t=document.body.innerText;
   out.screen=/Your people/.test(t)&&L.every(function(f){return t.indexOf(f.n)>=0});
