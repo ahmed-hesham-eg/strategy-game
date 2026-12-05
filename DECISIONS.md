@@ -877,3 +877,33 @@ Title wrapped mid-word and the unread dot sat on the title. At max-width 420px t
 - Long-haul orders tie coins up through the existing prepaid rule: `doTrade` takes the coins at signing and queues `left = trDays()`, so a 30-day order has the money out of the treasury for 30 game days. Nothing new was needed.
 - Gates: new #p3t100a covers the constant, the three bands, the same pair twice, the Buy label against the queued days, light against heavy inside the band, and the construction bands. #p3t99a's old assertion that delivery days must differ by product was replaced: days differ by product only inside the band now, and by country always. #pf12 waited 6 seconds at speed 1 expecting 1-4 days, which assumed 3 seconds a day; it now waits `dayMs()*2+200` and expects about two days.
 - Measured with real mouse taps on the HUD: play advanced 2 days in 17.0s (8.5 s/day), pause moved 0 days in 10.0s, fast advanced 3 days in 10.0s (fastMs 2759). The tutorial's first step pauses time by design, which is why a tap looks like it did nothing while the tutorial is up.
+
+## 59. United Nations hub (brief 9.1, U8)
+Six tiles, three across two rows. Only "United Nations" and "International Organizations" open anything; Relationship Level, Help, Religion and Ideology are drawn and inert (U8). The six tile pictures are not in the screens we hold, so each tile carries a placeholder glyph (`un`, `embassy`, `shake`, `info`, `dome`, `parl`) under its label. PLACEHOLDER: swap the six glyphs when MA 3's art arrives; the names, order and grid do not change.
+
+## 60. International organisations grid (brief 7.1, O5)
+Eight hanging banners in MA 3's order, four across two rows: IMF, WTO, Interpol, WHO, WIPO, IMO, IAEA, ILO. Only the IMF and the WTO open a dialog (O5); the other six banners are drawn and inert. Emblems are the three-letter code in the banner's roundel, since MA 3's emblem art is not in the screens we hold.
+
+## 61. Admission dialog (brief 7.2-7.3, O1-O3)
+X, emblem, name, the benefit line, "Admission requirements:" with three cream rows (teal arrow, live percentage in brackets), the review line, then the footer: amber `Instantly <gems>` and teal `Apply <gold>`.
+- Requirements never gate Apply (O1). The arrow opens a one-line sheet with the requirement and its progress, nothing else (O2).
+- Apply charges the printed gold and starts a 30-day review; a second Apply is refused with "The application is under review for N more days". Instantly needs a review already running ("Apply first"), charges the printed gems and skips the timer only (O3). IMF: 5,000,000 gold / 10,015 gems, tax +5%. WTO: 2,000,000 gold / 4,015 gems, selling +5% / buying -5%.
+- The review is a real timer that elapses with the game clock; on admission a newspaper line is written.
+- PLACEHOLDER: the benefit is displayed and not applied to the tax or trade formulas. Those live in other lanes and changing them was outside this package.
+
+## 62. Festivals (brief 8, F1-F5)
+Eight tiles, four across two rows, in the order and at the prices MA 3 shows: Concert 10,000; Fair 25,000; Film Festival 50,000; Carnival 80,000; Davis Cup 100,000; Rugby World 200,000; Olympic Games 500,000; FIFA World Cup 1,000,000. Each tile is a photo block, a price strip with a coin, and the name. No control of any kind (F1, F2); the back arrow and Close sit in the footer.
+- The photo block carries a placeholder trophy glyph: MA 3's eight photographs are not in the screens we hold.
+- The price strip is 9px with a 9px coin so that `1,000,000` fits a 51px tile at 390 wide. At 12px the leading digits were clipped and unreadable; seen on screen and fixed, both prices and the grid re-checked at 390x844 and 844x477.
+
+## 63. Resolutions (brief 9.2-9.4, U1-U4)
+- Five round category tiles; the first (Military Unit Training Embargo) is live and the other four are padlocked and do nothing when tapped (U1).
+- Seven timeframes: 1, 2, 6, 9 months and 1, 2, 3 years. The "Voting timeframe: 30 d." bar is a fixed line and does not follow the timeframe menu, because the brief fixes the bar and says nothing about it changing.
+- The second control switches with the category: a state picker for the army and weapon categories, a product picker for the production ban. The state picker is the plain alphabetical flag list with no search (row 76).
+- "Estimated number of votes:" collapses to the two numbers, FOR green and AGAINST red. PLACEHOLDER model (U2): a state at 65 relations or more votes for, 35 or less against, and in between splits by tension; the vote weight is the state's army. Nothing else in the build moves it.
+- Add records the resolution on the panel: the card shows the category icon, "Name (expiry date)", Read More, the days left, and the FOR share as a green bar. Expiry is the chosen timeframe in months times 30 days (U3, U4).
+
+## 64. Diplomacy and ratings (brief 9.5-9.6, U6, U7)
+- "▼ State | Diplomacy" header, then one row per state in alphabetical order: flag, name, the class word with its count, and a pin. The counts are numbers of states in each class, not points, so every row of a class carries the same number; with the relations the shipped build starts from that is neutrality (197) on nearly every row and tension (20) on Armenia. Nothing in this build moves those counts (U6).
+- The pin recenters the map on the state; the first row's pin is locked (drawn, disabled).
+- The ratings explainer keeps the text and the "Increase the President's Ratings" button inert (U7). It is reached from the diplomacy footer.

@@ -1,0 +1,344 @@
+/* prem/un80.js (pk94): MA 3's United Nations cluster, the organisations grid with its admission
+   dialog, and the festivals shop. Built from MA3_BUILD_BRIEFS sections 7, 8 and 9 and the decisions
+   in section 6.7, 6.8 and 6.9 (all DECIDED 2026-12-05).
+
+   What is SEEN is reproduced: the hub's six tiles, the eight hanging banners, the admission dialog's
+   order and its two footer buttons, the 4x2 festival grid with its eight names and prices, the
+   resolutions panel, the resolution dialog's five category tiles with four padlocked, the seven
+   timeframe options, the fixed 30 d. voting bar, the collapsible vote forecast, the diplomacy list
+   with tension and neutrality counts, and the ratings explainer.
+
+   What is NOT SEEN is inert, and every such place carries a PLACEHOLDER comment:
+   - Relationship Level, Religion, Ideology and Help open nothing (U8, section 9.1).
+   - The six organisations other than the IMF and the WTO open nothing (O5).
+   - Festival tiles carry a price and a name and no control (F1, F2).
+   - The ratings button is present and inert (U7).
+   - Four of the five resolution categories stay padlocked (U1).
+   The membership benefits are displayed but not applied to the economy here: the tax and trade
+   formulas live in other lanes and changing them was not part of this package. PLACEHOLDER. */
+(function(){
+if(typeof S==='undefined'||typeof fmodal!=='function')return;
+if(window.UN80&&window.UN80.ready)return;
+var U80=window.UN80={ready:1,version:'pk94'};
+
+/* ---------------- data ---------------- */
+/* eight banners, four across two rows, in the order the grid shows them (brief 7.1) */
+var ORGS=[
+ {id:'IMF',n:'International Monetary Fund',ben:'Tax revenue: <b>+5%</b>',gold:5000000,gems:10015,
+  req:[['Send aid to other nations more than 100 times',function(){return pct((S.un80aid||0),100)}],
+       ['Grant loans worth 10,000,000 gold',function(){return pct((S.un80loans||0),1e7)}],
+       ['Build 10 higher educational institutions',function(){return pct((S.bcnt&&S.bcnt.edu80)||0,10)}]]},
+ {id:'WTO',n:'World Trade Organization',ben:'<b>Selling price +5%, purchase price -5%</b>',gold:2000000,gems:4015,
+  req:[['Make over 100 trade deals to buy products',function(){return pct((S.un80buys||0),100)}],
+       ['Sell total products worth 10,000,000 gold',function(){return pct((S.un80sold||0),1e7)}],
+       ['Build 20 colleges',function(){return pct((S.bcnt&&S.bcnt.col80)||0,20)}]]},
+ {id:'INTERPOL',n:'Interpol'},
+ {id:'WHO',n:'World Health Organization'},
+ {id:'WIPO',n:'World Intellectual Property Organization'},
+ {id:'IMO',n:'International Maritime Organization'},
+ {id:'IAEA',n:'International Atomic Energy Agency'},
+ {id:'ILO',n:'International Labor Organization'}];
+
+/* F5: the eight festival names live in one table so a future public build swaps eight strings here.
+   FIFA World Cup, Olympic Games and Davis Cup are marks of their owners; this build is private. */
+var FEST=[['Concert',10000,'#7a5cc0'],['Fair',25000,'#c08a3a'],['Film Festival',50000,'#3a6ec0'],
+          ['Carnival',80000,'#c04a8a'],['Davis Cup',100000,'#3aa06a'],['Rugby World',200000,'#a03a3a'],
+          ['Olympic Games',500000,'#3a8ac0'],['FIFA World Cup',1000000,'#b0902a']];
+/* the seven fixed timeframes, longest 3 years (brief 9.2, row 75) */
+var TF=[['1 month',1],['2 months',2],['6 months',6],['9 months',9],['1 year',12],['2 years',24],['3 years',36]];
+/* five round categories: the first is in use, the other four are padlocked (U1) */
+var CATS=[{k:'army',n:'Military Unit Training Embargo',glyph:'tank',
+   desc:"The selected country's army growth rate is reduced by 50% during the selected period",tgt:'state',active:1},
+  {k:'prod',n:'Prohibition on Production',glyph:'crate',
+   desc:'Production of the selected product is stopped during the selected period',tgt:'product'},
+  {k:'weapons',n:'Weapon Sales Embargo',glyph:'gun',
+   desc:'Sales of weapons to the selected country are stopped during the selected period',tgt:'state'},
+  {k:'invasion',n:'Invasion Resolution',glyph:'flag',
+   desc:'The resolution allows the state to be invaded without condemnation by other countries',tgt:'state'},
+  {k:'tax',n:'Tax Resolution',glyph:'blast',desc:'',tgt:'state'}];
+
+function pct(v,t){v=+v||0;t=+t||1;return Math.max(0,Math.min(100,Math.floor(v/t*100)))}
+function st(){if(!S.un80)S.un80={mem:{},rev:{},res:[]};if(!S.un80.mem)S.un80.mem={};if(!S.un80.rev)S.un80.rev={};if(!S.un80.res)S.un80.res=[];return S.un80}
+function isMember(id){var m=st().mem[id];return !!(m&&m.on)}
+function inReview(id){var r=st().rev[id];return !!(r&&S.day<r)}
+function reviewLeft(id){var r=st().rev[id];return r?Math.max(0,r-S.day):0}
+function orgById(id){return ORGS.filter(function(o){return o.id===id})[0]}
+function live(){return Object.keys(CD).filter(function(i){return i!==MY&&CD[i]&&CD[i].m})}
+function dstr80(day){var d=new Date(Date.UTC(2025,10,24+(day||0)));
+  var M=['01','02','03','04','05','06','07','08','09','10','11','12'];
+  return M[d.getUTCMonth()]+'-'+('0'+d.getUTCDate()).slice(-2)+'-'+d.getUTCFullYear()}
+function tstr80(day){var d=new Date(Date.UTC(2025,10,24+(day||0)));
+  var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return d.getUTCDate()+' '+M[d.getUTCMonth()]+' '+d.getUTCFullYear()}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function flag(i){try{return '<img src="'+CD[i].flag+'" style="width:20px;height:13px;object-fit:cover;border-radius:2px;flex:none" alt="">'}catch(e){return ''}}
+function glyph(k,size){size=size||22;
+  var G={tank:'<rect x="3" y="12" width="18" height="8" rx="2" fill="#3f3a2a"/><rect x="9" y="6" width="7" height="6" rx="1" fill="#3f3a2a"/><rect x="14" y="8" width="8" height="2" fill="#3f3a2a"/><circle cx="7" cy="21" r="2" fill="#3f3a2a"/><circle cx="12" cy="21" r="2" fill="#3f3a2a"/><circle cx="17" cy="21" r="2" fill="#3f3a2a"/>',
+   crate:'<rect x="4" y="10" width="16" height="12" fill="#8a6a2a"/><rect x="4" y="10" width="16" height="12" fill="none" stroke="#5a4420" stroke-width="2"/><path d="M4 16h16M12 10v12" stroke="#5a4420" stroke-width="2"/>',
+   gun:'<path d="M4 14h12l4 3v3h-4l-2-2H4z" fill="#3f3a2a"/><rect x="6" y="17" width="4" height="5" fill="#3f3a2a"/>',
+   flag:'<path d="M7 4v20" stroke="#3f3a2a" stroke-width="2"/><path d="M7 5h12l-2 4 2 4H7z" fill="#a03a3a"/>',
+   blast:'<path d="M12 3l2 6 5-3-2 6 6 1-5 4 4 5-6-1-1 6-4-5-4 4 1-6-6-1 5-4-3-5 6 1z" fill="#b0602a"/>'};
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24">'+(G[k]||'')+'</svg>'}
+
+/* ---------------- shell ---------------- */
+function sheet(title,body,foot,wide){
+  var h='<div class="bn"><span>'+title+'</span></div><div class="mrows" style="padding:8px 10px 10px">'+body+'</div>';
+  if(foot)h+='<div class="mfoot">'+foot+'</div>';
+  fmodal(mdl(h,wide?'min(560px,calc(100vw - 16px))':null))
+}
+function backBtn(fn){return '<div class="btn" style="flex:none" onclick="'+fn+'">'+ic('tri',12)+' Back</div>'}
+function css(){if(document.getElementById('un80css'))return;
+  var s=document.createElement('style');s.id='un80css';
+  s.textContent=
+  '.u80g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:2px 0 4px}'
+ +'.u80t{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}'
+ +'.u80t .fr{width:100%;aspect-ratio:1/1;border-radius:6px;border:2px solid #6a4a10;background:linear-gradient(#2f6a5c,#1c3f38);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 4px #0004;overflow:hidden}'
+ +'.u80t .lb{font:700 11px Georgia,serif;color:#3a2a10;text-align:center;line-height:1.15}'
+ +'.u80b{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}'
+ +'.u80bn{position:relative;border-radius:6px 6px 3px 3px;background:linear-gradient(#2a2f3a,#171b22);border:1px solid #0c0f14;padding:8px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;min-height:96px}'
+ +'.u80bn:before{content:"";position:absolute;left:-4px;right:-4px;top:-4px;height:6px;border-radius:3px;background:#4a3a1a}'
+ +'.u80bn .em{width:34px;height:34px;border-radius:50%;background:radial-gradient(#e8d9a8,#b89a58);border:2px solid #8a6a2a;display:flex;align-items:center;justify-content:center;font:700 11px Georgia,serif;color:#4a3a1a}'
+ +'.u80bn .nm{font:700 9px Georgia,serif;color:#e8dfc8;text-align:center;line-height:1.2}'
+ +'.u80req{display:flex;align-items:center;gap:8px;background:#f4ecd8;border-radius:6px;padding:6px 8px;margin-bottom:6px;box-shadow:inset 0 2px 4px #8a6a2a44}'
+ +'.u80req .tx{flex:1;font-size:12px;color:#3a2a10;line-height:1.25}'
+ +'.u80req .pc{font-weight:700}'
+ +'.u80ar{flex:none;width:30px;height:30px;border-radius:6px;background:linear-gradient(#2f8a74,#1c5a4a);border:1px solid #14352c;display:flex;align-items:center;justify-content:center;cursor:pointer}'
+ +'.u80rev{display:flex;align-items:center;justify-content:space-between;background:#f4ecd8;border-radius:6px;padding:6px 10px;margin:8px 0;font-size:12px;font-weight:700;color:#3a2a10}'
+ +'.u80ft{display:flex;gap:8px}.u80ft .btn{flex:1;text-align:center}'
+ +'.u80ft .amber{background:linear-gradient(#e8b64a,#c8922a);color:#3a2a00;border:1px solid #8a6a10}'
+ +'.u80ft .teal{background:linear-gradient(#2f8a74,#1c5a4a);color:#fff;border:1px solid #14352c}'
+ +'.u80f{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}'
+ +'.u80fc{border-radius:8px;overflow:hidden;background:#efe6d0;border:2px solid #6a4a10;cursor:default}'
+ +'.u80fc .ph{height:56px;background:linear-gradient(#5a7a9a,#2a3f55);display:flex;align-items:center;justify-content:center;color:#fff;font:700 10px Georgia,serif}'
+ +'.u80fc .pr{display:flex;align-items:center;justify-content:center;gap:1px;background:#efe6d0;padding:3px 0;font:700 9px Georgia,serif;color:#3a2a10;white-space:nowrap}'
+ +'.u80fc .nm{background:#e2d6bc;padding:3px 2px 5px;text-align:center;font:700 10px Georgia,serif;color:#5a5040}'
+ +'.u80cat{display:flex;justify-content:space-between;gap:6px;margin:6px 0 10px}'
+ +'.u80cat .c{width:44px;height:44px;border-radius:50%;background:linear-gradient(#e0cf9f,#cbb389);border:2px solid #8a6a2a;display:flex;align-items:center;justify-content:center;position:relative}'
+ +'.u80cat .c.on{transform:translateY(-6px);box-shadow:0 4px 8px #0004;border-color:#2f8a74}'
+ +'.u80cat .c.lk{filter:grayscale(.7) brightness(.9)}'
+ +'.u80cat .c .lk2{position:absolute;right:-2px;bottom:-2px;background:#4a3a1a;border-radius:50%;width:16px;height:16px;display:flex;align-items:center;justify-content:center}'
+ +'.u80bar{display:flex;align-items:center;justify-content:flex-end;gap:6px;background:#f4ecd8;border-radius:6px;padding:5px 8px;font-size:12px;font-weight:700;color:#3a2a10;margin:6px 0}'
+ +'.u80v{background:#f4ecd8;border-radius:6px;padding:6px 8px;margin:6px 0}'
+ +'.u80v .hd{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;color:#3a2a10;cursor:pointer}'
+ +'.u80v .bd{padding-top:6px;font-size:12px;font-weight:700}'
+ +'.u80p{height:9px;border-radius:5px;background:#cfc3a4;overflow:hidden;flex:1;margin:0 6px}'
+ +'.u80p i{display:block;height:100%;background:linear-gradient(#5fbf6a,#2f8a3f)}'
+ +'.u80row{display:flex;align-items:center;gap:8px;background:#f4ecd8;border-radius:6px;padding:6px 8px;margin-bottom:5px;font-size:12px;color:#3a2a10}'
+ +'.u80row .nm{flex:1;font-weight:700}'
+ +'.u80ten{color:#c0642a;font-weight:700}.u80neu{color:#8a8478;font-weight:700}'
+ +'.u80pin{flex:none;width:28px;height:28px;border-radius:6px;background:linear-gradient(#2f8a74,#1c5a4a);display:flex;align-items:center;justify-content:center;cursor:pointer}'
+ +'@media (max-width:520px){.u80b{grid-template-columns:repeat(4,1fr);gap:5px}.u80bn{min-height:84px;padding:6px 2px 4px}.u80bn .em{width:26px;height:26px}.u80bn .nm{font-size:8px}.u80fc .ph{height:44px}}';
+  document.head.appendChild(s)}
+
+/* ---------------- the hub (row 70) ---------------- */
+U80.openHub=function(){css();
+  /* six tiles, three across two rows. The tile art is a placeholder glyph: MA 3's six pictures are
+     not in the screens we hold. PLACEHOLDER (brief 9.1 fixes the six names and their order). */
+  var tiles=[['United Nations','UN80.openPanel()','un'],['International Organizations','UN80.openOrgs()','embassy'],
+             ['Relationship Level','','shake'],['Help','','info'],
+             ['Religion','','dome'],['Ideology','','parl']];
+  var h='<div class="u80g">'+tiles.map(function(t){
+    return '<div class="u80t" '+(t[1]?'onclick="'+t[1]+'"':'')+'>'
+      +'<div class="fr">'+ic(t[2],26)+'</div>'
+      +'<div class="lb">'+t[0]+'</div></div>'}).join('')+'</div>';
+  sheet('United Nations',h,'<div class="btn" onclick="closeModal()">Close</div>')};
+
+/* ---------------- the organisations grid (row 61) ---------------- */
+U80.openOrgs=function(){css();
+  var h='<div class="u80b">'+ORGS.map(function(o){
+    var live_=!!o.gold;
+    return '<div class="u80bn" '+(live_?'onclick="UN80.openOrg(\''+o.id+'\')"':'')+'>'
+      +'<div class="em">'+o.id.slice(0,3)+'</div><div class="nm">'+o.n+'</div></div>'}).join('')+'</div>';
+  sheet('International Organizations',h,'<div class="u80ft">'+backBtn('UN80.openHub()')+'<div class="btn" onclick="closeModal()">Close</div></div>')};
+
+/* ---------------- the admission dialog (rows 62, 63) ---------------- */
+U80.openOrg=function(id){css();
+  var o=orgById(id);if(!o||!o.gold)return;   /* O5: only the IMF and the WTO open a dialog */
+  var rows=o.req.map(function(r,i){
+    var p=r[1]();
+    return '<div class="u80req"><div class="tx">'+r[0]+' <span class="pc">('+p+'%)</span></div>'
+      +'<div class="u80ar" onclick="UN80.reqSheet(\''+id+'\','+i+')">'+ic('tri',12)+'</div></div>'}).join('');
+  var mem=isMember(id),rev=inReview(id);
+  var status=mem?'<div class="u80rev"><span>Membership active</span><span>'+ic('clock',14)+' since '+tstr80(st().mem[id].day)+'</span></div>'
+    :rev?'<div class="u80rev"><span>Application review time:</span><span>'+ic('clock',14)+' '+reviewLeft(id)+' days left</span></div>'
+    :'<div class="u80rev"><span>Application review time:</span><span>'+ic('clock',14)+' 30 days</span></div>';
+  var h='<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">'
+    +'<div class="em" style="width:44px;height:44px;border-radius:50%;background:radial-gradient(#e8d9a8,#b89a58);border:2px solid #8a6a2a;display:flex;align-items:center;justify-content:center;font:700 12px Georgia,serif;color:#4a3a1a">'+o.id.slice(0,3)+'</div>'
+    +'<div><div style="font:700 14px Georgia,serif;color:#2a1a00">'+o.n+'</div>'
+    +'<div style="font-size:12px;color:#3a2a10">'+o.ben+'</div></div></div>'
+    +'<div style="font-weight:700;font-size:12px;color:#2a1a00;margin-bottom:6px">Admission requirements:</div>'
+    +rows+status;
+  var foot='<div class="u80ft">'
+    +'<div class="btn amber" onclick="UN80.skip(\''+id+'\')">Instantly '+ic('gem',14)+fc(o.gems)+'</div>'
+    +'<div class="btn teal" onclick="UN80.apply(\''+id+'\')">Apply '+ic('coin',14)+fc(o.gold)+'</div>'
+    +'</div>';
+  sheet(o.n,h,foot,true)};
+
+/* O2: the arrow opens a one-line detail sheet with the requirement and its progress, and nothing else */
+U80.reqSheet=function(id,i){css();
+  var o=orgById(id),r=o&&o.req[i];if(!r)return;
+  var p=r[1]();
+  sheet('Admission requirement','<div style="font-size:13px;color:#2a1a00;line-height:1.35">'+r[0]+'</div>'
+    +'<div style="margin-top:8px;font-size:12px;color:#3a2a10">Progress: <b>'+p+'%</b></div>',
+    '<div class="btn" onclick="UN80.openOrg(\''+id+'\')">Back</div>')};
+
+/* O1: requirements never gate Apply; Apply charges the printed gold and starts the 30-day review.
+   O3: the review is a real timer that blocks the benefit; the gem button skips the timer only. */
+U80.apply=function(id){var o=orgById(id);if(!o||!o.gold)return;
+  if(isMember(id)){toast('Already a member');return}
+  if(inReview(id)){toast('The application is under review for '+reviewLeft(id)+' more days');return}
+  if(S.coins<o.gold){toast('Not enough coins: need '+fc(o.gold)+', have '+fc(S.coins));return}
+  S.coins-=o.gold;st().rev[id]=S.day+30;updHUD();toast('Application sent. Review time: 30 days');U80.openOrg(id)};
+U80.skip=function(id){var o=orgById(id);if(!o||!o.gold)return;
+  if(isMember(id)){toast('Already a member');return}
+  if(!inReview(id)){toast('Apply first');return}
+  if(S.gems<o.gems){toast('Not enough prestige: need '+fc(o.gems)+', have '+fc(Math.floor(S.gems)));return}
+  S.gems-=o.gems;delete st().rev[id];st().mem[id]={on:1,day:S.day};updHUD();
+  toast('Membership active');U80.openOrg(id)};
+
+/* the review elapses with the clock */
+function tickReview(){try{var u=st(),k;for(k in u.rev){if(S.day>=u.rev[k]){u.mem[k]={on:1,day:u.rev[k]};delete u.rev[k];
+  if(typeof wnews==='function')wnews('Admitted to the '+orgById(k).n)}}}catch(e){}}
+setInterval(tickReview,1500);
+
+/* ---------------- festivals (row 60) ---------------- */
+U80.openFest=function(){css();
+  var h='<div class="u80f">'+FEST.map(function(f){
+    return '<div class="u80fc"><div class="ph" style="background:linear-gradient('+f[2]+',#1c2530)">'+ic('trophy',20)+'</div>'
+      +'<div class="pr">'+fc(f[1])+ic('coin',9)+'</div><div class="nm">'+esc(f[0])+'</div></div>'}).join('')+'</div>';
+  sheet('Festivals',h,'<div class="u80ft">'+backBtn('UN80.openHub()')+'<div class="btn" onclick="closeModal()">Close</div></div>',true)};
+
+/* ---------------- the resolutions panel (row 77) ---------------- */
+U80.openPanel=function(){css();
+  var u=st();
+  var cards=u.res.map(function(r,i){
+    var cat=CATS.filter(function(c){return c.k===r.cat})[0]||CATS[0];
+    var left=Math.max(0,r.exp-S.day),share=r.forN+r.againstN?Math.round(r.forN/(r.forN+r.againstN)*100):0;
+    return '<div class="u80row" style="flex-direction:column;align-items:stretch;gap:6px">'
+      +'<div style="display:flex;align-items:center;gap:8px"><span>'+glyph(cat.glyph,18)+'</span>'
+      +'<span style="flex:1;font-weight:700">'+cat.n+' ('+dstr80(r.exp)+')</span></div>'
+      +'<div style="display:flex;align-items:center;gap:8px"><div class="btn" style="flex:none" onclick="UN80.readMore('+i+')">Read More</div>'
+      +'<span style="display:flex;align-items:center;gap:4px">'+ic('clock',14)+left+'</span>'
+      +'<div class="u80p"><i style="width:'+share+'%"></i></div></div></div>'}).join('');
+  var h='<div style="font:700 12px Georgia,serif;color:#1c5a4a;background:#d8e8e0;border-radius:6px;padding:5px 8px;margin-bottom:6px">Voting is in progress</div>'
+    +'<div style="background:#f4ecd8;border-radius:6px;padding:8px;margin-bottom:10px">'
+    +'<div class="btn teal" style="width:100%;text-align:center;background:linear-gradient(#2f8a74,#1c5a4a);color:#fff" onclick="UN80.openResDialog()">Introduce Draft Resolution</div></div>'
+    +'<div style="font:700 12px Georgia,serif;color:#1c5a4a;background:#d8e8e0;border-radius:6px;padding:5px 8px;margin-bottom:6px">Current resolutions</div>'
+    +(cards||'<div class="u80row" style="opacity:.75">No resolutions yet.</div>');
+  sheet('United Nations',h,'<div class="u80ft">'+backBtn('UN80.openHub()')+'<div class="btn" onclick="UN80.openDipl()">Diplomacy</div></div>')};
+
+U80.readMore=function(i){var r=st().res[i];if(!r)return;var cat=CATS.filter(function(c){return c.k===r.cat})[0]||CATS[0];
+  sheet(cat.n+' ('+dstr80(r.exp)+')','<div style="font-size:12px;color:#2a1a00;line-height:1.35">'+cat.desc+'</div>'
+    +'<div class="u80v"><div class="bd">FOR: <span style="color:#2f8a3f">'+fc(r.forN)+'</span> &nbsp; AGAINST: <span style="color:#b0342a">'+fc(r.againstN)+'</span></div></div>'
+    +'<div style="font-size:12px;color:#3a2a10">Voting timeframe: 30 d. &nbsp; Expires '+tstr80(r.exp)+'</div>',
+    '<div class="btn" onclick="UN80.openPanel()">Back</div>')};
+
+/* ---------------- the resolution dialog (rows 71 to 75) ---------------- */
+U80.dlg={cat:'army',tf:0,tgt:'',prod:'wood',open:1};
+U80.openResDialog=function(){css();
+  var d=U80.dlg;var cat=CATS.filter(function(c){return c.k===d.cat})[0]||CATS[0];
+  var cats=CATS.map(function(c){var on=c.k===d.cat;
+    return '<div class="c '+(on?'on':(c.active?'':'lk'))+'" '+(on?'onclick="UN80.pickCat(\''+c.k+'\')"':'')+'>'+glyph(c.glyph,24)
+      +(on?'':'<div class="lk2"><svg width="10" height="10" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="#e8d9a8"/><path d="M8 11V8a4 4 0 018 0v3" stroke="#e8d9a8" stroke-width="2.5" fill="none"/></svg></div>')+'</div>'}).join('');
+  var tfs=TF.map(function(t,i){return '<option value="'+i+'"'+(i===d.tf?' selected':'')+'>'+t[0]+'</option>'}).join('');
+  var second;
+  if(cat.tgt==='product'){second='<div style="display:flex;align-items:center;gap:6px;margin:6px 0"><span style="font-weight:700;font-size:12px;color:#2a1a00;flex:1">Choose a product:</span>'
+      +'<select onchange="UN80.pickProd(this.value)" style="max-width:150px">'+['wood','iron','oil','food','water','rubber','rare','uranium','armor','barrel','engine'].map(function(r){
+        return '<option value="'+r+'"'+(d.prod===r?' selected':'')+'>'+(RNAME[r]||r)+'</option>'}).join('')+'</select></div>'}
+  else{second='<div style="display:flex;align-items:center;gap:6px;margin:6px 0"><span style="font-weight:700;font-size:12px;color:#2a1a00;flex:1">Choose a state:</span>'
+      +'<div class="btn" style="flex:none" onclick="UN80.pickState()">'+(d.tgt?CD[d.tgt].name:'Pick a state')+'</div></div>'}
+  var f=forecast(d);
+  var h='<div style="text-align:center;font:700 14px Georgia,serif;color:#2a1a00;margin-bottom:2px">'+cat.n+'</div>'
+    +'<div style="text-align:center;font-size:12px;color:#3a2a10;line-height:1.3;margin-bottom:6px">'+cat.desc+'</div>'
+    +'<div class="u80cat">'+cats+'</div>'
+    +'<div style="display:flex;align-items:center;gap:6px;margin:6px 0"><span style="font-weight:700;font-size:12px;color:#2a1a00;flex:1">Choose a timeframe:</span>'
+    +'<span>'+ic('clock',14)+'</span><select onchange="UN80.pickTf(this.value)" style="max-width:130px">'+tfs+'</select></div>'
+    +second
+    +'<div class="u80bar">Voting timeframe: 30 d. '+ic('clock',14)+'</div>'
+    +'<div class="u80v"><div class="hd" onclick="UN80.toggleVotes()"><span>Estimated number of votes:</span><span>'+(U80.votesOpen?'&#9650;':'&#9660;')+' <b style="opacity:.6">(i)</b></span></div>'
+    +(U80.votesOpen?'<div class="bd">FOR: <span style="color:#2f8a3f">'+fc(f.forN)+'</span><br>AGAINST: <span style="color:#b0342a">'+fc(f.againstN)+'</span></div>':'')+'</div>';
+  sheet('Draft resolution',h,'<div class="u80ft"><div class="btn" onclick="UN80.openPanel()">Cancel</div>'
+    +'<div class="btn teal" onclick="UN80.add()">Add</div></div>',true)};
+U80.pickCat=function(k){var c=CATS.filter(function(x){return x.k===k})[0];if(!c||!c.active)return; /* U1 */
+  U80.dlg.cat=k;U80.openResDialog()};
+U80.pickTf=function(i){U80.dlg.tf=+i||0;U80.openResDialog()};
+U80.pickProd=function(r){U80.dlg.prod=r;U80.openResDialog()};
+U80.toggleVotes=function(){U80.votesOpen=!U80.votesOpen;U80.openResDialog()};
+U80.pickState=function(){ /* the plain alphabetical flag list, no search (row 76) */
+  var list=live().sort(function(a,b){return CD[a].name<CD[b].name?-1:1});
+  var h='<div class="mrows" style="padding:6px 8px">'+list.map(function(i){
+    return '<div class="u80row" onclick="UN80.setState(\''+i+'\')" style="cursor:pointer">'+flag(i)+'<span class="nm">'+CD[i].name+'</span></div>'}).join('')+'</div>';
+  fmodal(mdl('<div class="bn"><span>Choose a state</span></div>'+h+'<div class="mfoot"><div class="btn" onclick="UN80.openResDialog()">Back</div></div>',true))};
+U80.setState=function(i){U80.dlg.tgt=i;U80.openResDialog()};
+
+/* U2: the FOR/AGAINST block is a forecast from one documented placeholder model:
+   allied states vote for, hostile states against, neutral states split by tension. */
+function forecast(d){
+  var L=live(),forN=0,againstN=0;
+  L.forEach(function(i){var r=S.rel[i]||50;
+    if(r>=65)forN+=Math.round(CD[i].army||1);
+    else if(r<=35)againstN+=Math.round(CD[i].army||1);
+    else{var t=Math.max(0,Math.min(1,(50-r)/30));forN+=Math.round((CD[i].army||1)*(1-t)/2);againstN+=Math.round((CD[i].army||1)*(t+1)/2)}});
+  return {forN:forN,againstN:againstN}}
+
+/* U3: Add introduces the resolution; the player's own vote is implicit and counted in the forecast.
+   U4: the day count on the card is days left before the resolution's own expiry, from the timeframe. */
+U80.add=function(){var d=U80.dlg,cat=CATS.filter(function(c){return c.k===d.cat})[0];if(!cat||!cat.active)return;
+  if(cat.tgt==='state'&&!d.tgt){toast('Pick a state first');return}
+  var f=forecast(d),months=TF[d.tf][1];
+  st().res.push({cat:d.cat,tgt:cat.tgt==='product'?d.prod:d.tgt,months:months,day0:S.day,exp:S.day+Math.round(months*30),
+    forN:f.forN,againstN:f.againstN});
+  if(typeof wnews==='function')wnews('A draft resolution was introduced: '+cat.n);
+  U80.openPanel()};
+
+/* ---------------- state diplomacy list (row 78) ---------------- */
+U80.openDipl=function(){css();
+  var L=live().sort(function(a,b){return CD[a].name<CD[b].name?-1:1});
+  var ten=0,neu=0;
+  var rows=L.map(function(i){var r=S.rel[i]||50,word,cnt,cls;
+    if(r<=35){ten++;word='tension';cnt=ten;cls='u80ten'}else if(r>=65){word='neutrality';cnt=0;cls='u80neu'}
+    else{neu++;word='neutrality';cnt=neu;cls='u80neu'}
+    return {i:i,r:r,word:word,cls:cls}});
+  /* U6: the counts are numbers of states, not points, and nothing in this build moves them */
+  var body=rows.map(function(x,n){
+    var show=x.cls==='u80ten'?'tension ('+ten+')':'neutrality ('+neu+')';
+    return '<div class="u80row">'+flag(x.i)+'<span class="nm">'+CD[x.i].name+'</span>'
+      +'<span class="'+x.cls+'">'+show+'</span>'
+      +'<div class="u80pin" onclick="UN80.pin(\''+x.i+'\')">'+ic('pin',14)+'</div>'
+      +(n===0?'<div class="u80pin" style="background:linear-gradient(#8a8478,#5a5648);opacity:.8"><svg width="12" height="12" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="#e8d9a8"/><path d="M8 11V8a4 4 0 018 0v3" stroke="#e8d9a8" stroke-width="2.5" fill="none"/></svg></div>':'')
+      +'</div>'}).join('');
+  var h='<div style="display:flex;align-items:center;gap:8px;font:700 12px Georgia,serif;color:#1c5a4a;background:#d8e8e0;border-radius:6px;padding:5px 8px;margin-bottom:6px">'
+    +'<span style="flex:1">&#9660; State</span><span>Diplomacy</span></div>'+body;
+  sheet('State diplomacy',h,'<div class="u80ft">'+backBtn('UN80.openPanel()')+'<div class="btn" onclick="UN80.openRatings()">Ratings</div></div>')};
+U80.pin=function(i){try{closeModal();centerOn(i,1.6)}catch(e){} };
+
+/* ---------------- the ratings explainer (row 79) ---------------- */
+U80.openRatings=function(){css();
+  var h='<div style="font-size:12px;color:#2a1a00;line-height:1.4">'
+    +'If the president&rsquo;s ratings fall below <b>1%</b> the president is overthrown. Ratings move with taxes, '
+    +'food shortages, funding of the Ministry of Culture, disasters and battles. Cultural and sporting events raise ratings.'
+    +'</div><div style="margin-top:10px;text-align:center">'
+    +'<div class="btn teal" style="display:inline-block;padding:8px 14px;background:linear-gradient(#2f8a74,#1c5a4a);color:#fff">Increase the President&rsquo;s Ratings</div></div>';
+  sheet('Ratings',h,'<div class="btn" onclick="UN80.openDipl()">Back</div>')};
+
+/* ---------------- entries in the menu ---------------- */
+(function(){try{
+  var _m=window.openMenu;
+  window.openMenu=function(){var r=_m.apply(this,arguments);try{
+    var box=document.querySelector('.mdl .ibody')||document.querySelector('.mdl .itext');
+    if(box&&!box.querySelector('.u80menu')){
+      var d=document.createElement('div');d.className='u80menu';
+      d.style.cssText='display:flex;flex-direction:column;gap:8px;margin-top:8px';
+      d.innerHTML='<div class="btn gold" onclick="closeModal();UN80.openHub()">United Nations</div>'
+        +'<div class="btn gold" onclick="closeModal();UN80.openFest()">Festivals</div>';
+      box.appendChild(d)}}catch(e){}return r};
+}catch(e){}})();
+
+/* counters the WTO requirements read, kept honestly: a completed buy and the gold a sale brought in */
+(function(){try{
+  var _f=window.finish;window.finish=function(it){var r=_f.apply(this,arguments);
+    try{if(it&&it.t==='trade'){S.un80buys=(S.un80buys||0)+(it.qty?1:1)}}catch(e){}return r};
+  var _s=window.sell4||window.doSell;if(typeof _s==='function'){window.doSell=function(){var r=_s.apply(this,arguments);
+    try{S.un80sold=(S.un80sold||0)+Math.max(0,Math.round((S.lastSale80||0)))}catch(e){}return r}}
+}catch(e){}})();
+})();
