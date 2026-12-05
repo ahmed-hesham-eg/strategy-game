@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('p3.js@20261205152500');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('p3.js@20261205155500');/*bld*/
 
 /* p3_10_core.js (builder 2, phase 3, ideas 21-32): shared helpers, state S.p3 and the "Grand strategy" hub (Menu > Grand strategy).
    Every phase-3 system registers a screen here with P3.reg(). All state lives in S.p3 so it is saved and loaded with the game. */
@@ -3120,9 +3120,10 @@ const ACTS={
   party:[-7,function(c){return 'You cleared out a minister on day '+c.d+' and called it reform. The party found out from the news.'}],
   opp:[2,function(c){return 'A minister fell on day '+c.d+'. I will ask who replaces him before I say anything kind.'}]}}};
 
+function lead(t){return String(t||'').replace(/^Day\s+\d+:\s*/i,'').replace(/^Day\s+\d+,\s*/i,'')}
 function memAdd(f,n,c){
  const A=ACTS[n]&&ACTS[n].who[f.k];if(!A)return null;
- const t=A[1](c||{});const v=A[0];
+ const t=lead(A[1](c||{}));const v=A[0];
  f.acts=f.acts||[];
  f.acts.unshift({d:(c&&c.d)||S.day||0,n:n,t:t,v:v});
  if(f.acts.length>14)f.acts.pop();
@@ -3130,8 +3131,8 @@ function memAdd(f,n,c){
  return {t:t,v:v};
 }
 function memAll(f){
- const a=(f.mem||[]).map(function(x){return {d:x.d,t:x.t,v:x.v,src:'d'}})
-  .concat((f.acts||[]).map(function(x){return {d:x.d,t:x.t,v:x.v,src:'a'}}));
+ const a=(f.mem||[]).map(function(x){return {d:x.d,t:lead(x.t),v:x.v,src:'d'}})
+  .concat((f.acts||[]).map(function(x){return {d:x.d,t:lead(x.t),v:x.v,src:'a'}}));
  a.sort(function(x,y){return y.d-x.d});
  return a;
 }
@@ -3284,7 +3285,7 @@ function fireDemand(f){
   +'<div style="min-width:0"><div style="font-size:13px;font-weight:700">'+f.n+'</div>'
   +'<div style="font-size:11px;opacity:.85">'+ROLES[f.k]+' &middot; <b style="color:'+STANCE_COL[stance(f.k)]+'">'+before+'</b></div></div></div>'
   +'<p class="pt" style="font-size:12px;margin-top:6px"><i>'+D.voice()+'</i></p>'
-  +'<p class="pt" style="font-size:12px"><b>What he remembers:</b> day '+g.d+', '+g.t+'</p>'
+  +'<p class="pt" style="font-size:12px"><b>What he remembers:</b> day '+g.d+', '+lead(g.t)+'</p>'
   +'<p class="pt" style="font-size:12px"><b>What it costs you:</b> '+costTxt+'. <b>What it changes:</b> '+D.eff()+'</p>'
   +'<p class="pt" style="font-size:11px;opacity:.85">Grant it and he stays at your side. Refuse and '+D.loseWhat+'.</p>'
   +'<div style="display:flex;gap:6px;margin-top:6px"><div class="btn green" style="flex:1;font-size:12px" onclick="P3CH2.answer(\''+f.k+'\',1)">Grant it</div>'
@@ -3335,7 +3336,7 @@ function showRefuse(f,what,next){
   +'<div style="font-size:11px;opacity:.85">'+ROLES[f.k]+' &middot; <b style="color:'+STANCE_COL[st]+'">'+STANCE[st]+'</b> &middot; loyalty '+Math.round(f.loy)+'</div>'
   +'<div style="font-size:12px;margin-top:3px"><i>'+stanceLine(f.k)+'</i></div></div></div>';
  h+='<p class="pt" style="font-size:12px;margin-top:6px"><b>What you asked:</b> '+what+'. <b>What he says:</b> not while things stand as they do.</p>';
- if(g)h+='<p class="pt" style="font-size:12px"><b>What he remembers:</b> day '+g.d+', '+g.t+'</p>';
+ if(g)h+='<p class="pt" style="font-size:12px"><b>What he remembers:</b> day '+g.d+', '+lead(g.t)+'</p>';
  h+='<p class="pt" style="font-size:12px"><b>Your choices:</b> overrule him and he signs, at a cost of 10 loyalty and 1 point of public mood; or leave it and nothing happens. Granting his letter, or replacing him, is the way back.</p>';
  h+='<div style="display:flex;gap:6px;margin-top:6px"><div class="btn gold" style="flex:1;font-size:12px" onclick="P3CH2.overrule(\''+f.k+'\')">Overrule him</div><div class="btn green" style="flex:1;font-size:12px" onclick="closeModal()">Leave it</div></div></div>';
  f.pendingNext=next;
