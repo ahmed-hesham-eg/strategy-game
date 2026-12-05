@@ -139,7 +139,7 @@ html body .dlg>.bn .m3fl.m3r:not(#z){right:-4px!important;left:auto!important;tr
 /* card labels: plain serif on the parchment, no plate, centred, wrapping to two lines (ref21) */
 html body .dlg .agrid .acard .cap:not(#z){
   background:none!important;border:0!important;box-shadow:none!important;outline:0!important;
-  color:#46351b!important;font-family:Georgia,"Times New Roman",serif!important;font-weight:400!important;
+  color:#46351b!important;font-family:var(--l1f)!important;font-weight:500!important;
   font-size:10px!important;line-height:1.15!important;text-align:center!important;
   padding:2px 0 0!important;margin:2px 0 0!important;min-height:0!important;height:auto!important;
   display:block!important;width:100%!important;max-width:100%!important;
