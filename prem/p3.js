@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('p3.js@20261205194500');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('p3.js@20261205201500');/*bld*/
 
 /* p3_10_core.js (builder 2, phase 3, ideas 21-32): shared helpers, state S.p3 and the "Grand strategy" hub (Menu > Grand strategy).
    Every phase-3 system registers a screen here with P3.reg(). All state lives in S.p3 so it is saved and loaded with the game. */
@@ -3058,14 +3058,18 @@ function stanceLine(k){return (STANCE_LINE[k]||{})[stance(k)]||''}
    numbers the sentence needs: from, to, d (day), amt, name, iso, diff. */
 const ACTS={
  tax_up:{who:{
-  fin:[7,function(c){return 'Day '+c.d+': you moved the tax rate to '+c.to+'%. The money is welcome. The way you did it tells every merchant what this government is willing to do.'}],
-  opp:[-9,function(c){return 'Day '+c.d+': you put another '+c.diff+' points on the tax rate. The people who pay it are not the people who advised you to.'}],
-  party:[-5,function(c){return 'You raised the tax on day '+c.d+' and left the districts to explain it door to door.'}],
-  for:[-3,function(c){return 'Day '+c.d+': the tax rate went to '+c.to+'%. Foreign desks read the same newspapers we do.'}]}},
+  fin:[7,function(c){return 'Day '+c.d+': you moved the tax rate to '+c.to+'%. The money is welcome. The way you did it tells every merchant what this government is willing to do.'},function(){return 'The money is welcome. How you took it is not.'}],
+  opp:[-9,function(c){return 'Day '+c.d+': you put another '+c.diff+' points on the tax rate. The people who pay it are not the people who advised you to.'},function(c){return 'Another '+c.diff+' points, and nobody who pays it was asked.'}],
+  party:[-5,function(c){return 'You raised the tax on day '+c.d+' and left the districts to explain it door to door.'},function(){return 'The districts got the bill. I got the phone calls.'}],
+  for:[-3,function(c){return 'Day '+c.d+': the tax rate went to '+c.to+'%. Foreign desks read the same newspapers we do.'},function(c){return 'Every desk abroad read the rate at '+c.to+'% before I could cable them.'}],
+  gen:[4,function(c){return 'Day '+c.d+': the rate went to '+c.to+'%. My officers pay it too, and by Friday they will ask me why the barracks budget did not move with it.'},function(){return 'My officers pay it too. They will ask about the barracks.'}],
+  spy:[2,function(c){return 'Day '+c.d+': the rate went to '+c.to+'%. Money that passes through a tax office is easier to follow than money that never moves, so I am not sorry.'},function(){return 'Money that moves is easier to follow. I am not sorry.'}]}},
  tax_down:{who:{
-  fin:[-8,function(c){return 'You cut the rate to '+c.to+'% on day '+c.d+'. I will have to borrow the difference, and you know how I feel about borrowing.'}],
-  opp:[6,function(c){return 'Day '+c.d+': you cut the tax to '+c.to+'%. I will say so, and I will ask what you cut to pay for it.'}],
-  party:[6,function(c){return 'The cut on day '+c.d+' bought us a good week in the districts.'}]}},
+  fin:[-8,function(c){return 'You cut the rate to '+c.to+'% on day '+c.d+'. I will have to borrow the difference, and you know how I feel about borrowing.'},function(){return 'I will have to borrow the difference, as you know.'}],
+  opp:[6,function(c){return 'Day '+c.d+': you cut the tax to '+c.to+'%. I will say so, and I will ask what you cut to pay for it.'},function(){return 'A good week for the payer. Now tell me what you cut.'}],
+  party:[6,function(c){return 'The cut on day '+c.d+' bought us a good week in the districts.'},function(){return 'A good week at the doors. It will not last.'}],
+  gen:[-4,function(c){return 'Day '+c.d+': you cut the rate to '+c.to+'%. The treasury will come to my budget for the difference, as it always does.'},function(){return 'The treasury will come to my budget for the gap.'}],
+  spy:[-3,function(c){return 'Day '+c.d+': you cut the rate to '+c.to+'%. The men who owed the most gained the most, and I have less to watch them with.'},function(){return 'The men who owed most gained most. I have less to watch with.'}]}},
  debt_up:{who:{
   fin:[-9,function(c){return 'Day '+c.d+': the debt rose by '+money(c.diff)+'. Nobody asked me to sign for it.'}],
   opp:[-5,function(c){return 'You borrowed '+money(c.diff)+' more on day '+c.d+'. Your children will be told who did that.'}],
@@ -3151,17 +3155,23 @@ const ACTS={
 function memAdd(f,n,c){
  const A=ACTS[n]&&ACTS[n].who[f.k];if(!A)return null;
  const t=tidy(A[1](c||{}));const v=A[0];
+ const sh=A[2]?String(typeof A[2]==='function'?A[2](c||{}):A[2]):'';
  f.acts=f.acts||[];
- f.acts.unshift({d:(c&&c.d)||S.day||0,n:n,t:t,v:v});
+ f.acts.unshift({d:(c&&c.d)||S.day||0,n:n,t:t,s:sh,v:v});
  if(f.acts.length>14)f.acts.pop();
  f.loy=clamp(f.loy+v,0,100);
  return {t:t,v:v};
 }
 function memAll(f){
  const a=(f.mem||[]).map(function(x){return {d:x.d,t:tidy(x.t),v:x.v,src:'d'}})
-  .concat((f.acts||[]).map(function(x){return {d:x.d,t:tidy(x.t),v:x.v,src:'a'}}));
+  .concat((f.acts||[]).map(function(x){return {d:x.d,t:tidy(x.t),s:x.s||'',v:x.v,src:'a'}}));
  a.sort(function(x,y){return y.d-x.d});
  return a;
+}
+/* the one line the list shows: the heaviest memory that figure carries, newest if two weigh the same */
+function keyMem(f){
+ const a=memAll(f);if(!a.length)return null;
+ return a.slice().sort(function(x,y){return (Math.abs(y.v)-Math.abs(x.v))||(y.d-x.d)})[0];
 }
 
 /* ---------- 4. the daily watch: what actually changed in the systems ---------- */
@@ -3564,12 +3574,12 @@ function openPeople(){
  const nar=(window.innerWidth||900)<520,short=(window.innerHeight||700)<620;
  let h=(nar||short)?'':'<div style="font-size:10.5px;opacity:.85;margin-bottom:4px">Six people run what you decide. Each one keeps a file on your choices, says what they want, and can stop working for you.</div>';
  all().forEach(function(f){
-  const last=memAll(f)[0];
+  const last=keyMem(f);
   h+='<div style="display:flex;gap:7px;align-items:center;padding:2px 0;border-bottom:1px solid rgba(120,90,30,.22)">'
    +portrait(f.k,short?22:nar?26:32)
    +'<div style="flex:1;min-width:0">'
    +'<div style="display:flex;gap:5px;align-items:center;min-width:0"><b style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+f.n+'</b>'+chip(f.k)+'</div>'
-      +((nar||short)?'':'<div style="font-size:10px;color:#5a4a28;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:12px">'+ROLES[f.k]+'</div>')+(last?'<div style="font-size:9.5px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:11px">Day '+last.d+': '+last.t+'</div>':'<div style="font-size:9.5px;opacity:.7;line-height:11px">Nothing on file yet.</div>')
+      +((nar||short)?'':'<div style="font-size:10px;color:#5a4a28;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:12px">'+ROLES[f.k]+'</div>')+(last?'<div style="font-size:9.5px;opacity:.8;line-height:11px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:normal;overflow-wrap:normal">Day '+last.d+': '+(last.s||last.t)+'</div>':'<div style="font-size:9.5px;opacity:.7;line-height:11px">Nothing on file yet.</div>')
    +'<div style="display:flex;align-items:center;gap:6px;margin-top:1px"><div style="flex:1;min-width:0">'+P3.bar(f.loy/100,f.loy<TURN?'#b3261e':f.loy>=WITH?'#2a8a3a':'#b8912f',3)+'</div><div style="flex:none;font-size:10px;font-weight:700">'+Math.round(f.loy)+'</div></div>'
    +'</div>'
    +'<div style="flex:none;cursor:pointer;font-size:10px;font-weight:700;color:#3a2a10;padding:4px 9px;min-height:34px;min-width:52px;display:inline-flex;align-items:center;justify-content:center;border-radius:5px;border:1px solid #8a6b22;background:linear-gradient(#f6e4ac,#cfa74f 55%,#a5822f)" onclick="closeModal();P3CH2.talk(\''+f.k+'\')">Talk</div>'
@@ -3577,6 +3587,8 @@ function openPeople(){
  });
  if(!short)h+='<div style="font-size:10px;line-height:12px;opacity:.78;margin-top:3px">Above 70 they earn their bonus. Below 40 the four who sign can refuse. Below 35 they turn: a resignation, a leak, a defection, or worse if it is the general.</div>';
  P3.card('Your people',h);
+ if(nar||short){try{const b=document.querySelector('#f2 .dlg div[style*="max-height:290px"]');
+  if(b)b.style.maxHeight=(nar?'calc(100vh - 200px)':'calc(100vh - 130px)')}catch(e){}}
 }
 
 function openTalk(k){
@@ -3958,5 +3970,28 @@ if(/^#p3t97w/.test(location.hash)){setTimeout(function(){
  const m=(S.inbox10||[])[0];
  if(m)mailOpen10(0);
 },1200)}
+
+if(/^#p3t97y6$/.test(location.hash)){setTimeout(function(){
+ const out={err:[]};
+ try{
+  P3.testGame('EGY');P3.st().tut={i:0,done:1};closeModal();S.hoff=1;S.speed=0;
+  S.p3.story.nextDay=99999;S.d24next=99999;S.calm50=0;S.scene9=null;
+  P3CH2.watch();
+  const t0=S.taxr||20;S.taxr=t0+6;S.day=2;P3CH2.watch();
+  out.rows={};out.days={};
+  all().forEach(function(f){const l=keyMem(f);out.rows[f.k]=l?String(l.s||l.t):'none';out.days[f.k]=l?l.d:null});
+  const t=Object.keys(out.rows).map(function(k){return out.rows[k]});
+  out.distinct=new Set(t).size;
+  if(out.distinct<6)out.err.push('only '+out.distinct+' of 6 rows say something different');
+  t.forEach(function(x){if(x==='none')out.err.push('a row has no memory to show')});
+  const ent=(P3.sys||[]).filter(function(x){return x.id==='people'})[0];if(ent)ent.fn();
+  const d=document.querySelector('#f2 .dlg'),txt=d?d.innerText:'';
+  out.dom=[].slice.call(d?d.querySelectorAll('div'):[]).map(function(e){return e.textContent})
+    .filter(function(x){return /^Day \d+: /.test(x)}).length;
+  if(out.dom!==6)out.err.push('the list renders '+out.dom+' day lines, not 6');
+  if(/Day \d+: Day \d+/.test(txt))out.err.push('the day is printed twice on a row');
+ }catch(e){out.err.push(String(e&&e.message||e))}
+ P3.report('P3T97Y6',out);
+},1700)}
 
 })();
