@@ -621,3 +621,7 @@ conditional is open, consumed so a run does not repeat one.
 - Fix: the label table is now keyed by the onclick each button carries (openQuests() Leader and missions, openNation() Leader and politics, openGov() Government, openBuild() Construction, openArmy() Military, openEmbassy() Diplomacy, openResearch() Research), and the fix28 coin paint is deleted. Nothing else about the nav changed.
 - Gate: #nav78 boots the game the way a player does (Start Game, name, Continue), then samples the nav twice, 1.6 s apart, and fails if a button's title does not match the action it carries, two buttons share a title or an icon, any visible button is not the topmost element at its own centre, or the start screen still covers the nav. Index-keyed checks were the reason this regression shipped; this one is keyed by action.
 - Negative control: run against the previous prem/kit60.js it fails with exactly the shipped symptom (Government titled Treasury, Construction titled Govt, Military titled Build, Diplomacy titled Army, Research titled World), so the gate can see the bug it is guarding.
+
+## #20 - pk78 release line (2026-12-05)
+- The verifier's PASS named a68ca0f (stamp 20261205083400). Released to main at the commit that carries this entry; index.html and sw.js are byte-identical to the verified a68ca0f, so the verification hash and the release hash both stand and both mean the same build.
+- Tags: stable-pk78 on the release commit, stable-pre-pk78 on fdddc8c (the pk77 release).
