@@ -450,3 +450,7 @@ Snow and rock are masked out inside a soft ellipse (150x58 map units, feathered)
 
 ## pk69 (replaces pk68 snow ellipses; border work from pk68 kept as is)
 The 11 big snow-deleting ellipses are gone: the snow bake is pk67 again. The only label fix is a small soft dimming patch (radii 46x9 map units, feathered, 65% pull of the snow brightening back toward the pk65 ground, never below pk65) under the Kyrgyzstan label, the one label whose contrast fell. No other label gets a mask. Borders: 0.75 px, opacity 1, 22% baked grey gutter on bright ground, as in pk68.
+
+## pk70 Kyrgyzstan patch at full power; label shadow tried and dropped
+Kyrgyzstan snow-dim patch now pulls 100% of the snow brightening back to the pk65 ground (never below pk65): core about 84x18 map units around the label (label bbox + padding at k=1), feathered out to about 210x46. Everything else as pk69.
+Label legibility shadow (stacked faint dark strokes behind label text) was built and measured: at 3 layers it added only 2-8 luma of contrast on weak labels (Turkmenistan 33->37, Pakistan 31->37, USA 35->43 by my ring metric) and already read as a brown smudge/halo on bright desert at 2x. Dropped; label code unchanged. Real contrast on bright ground needs a darker or wider halo, which would be visible.
