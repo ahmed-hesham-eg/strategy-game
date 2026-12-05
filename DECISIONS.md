@@ -639,3 +639,8 @@ conditional is open, consumed so a run does not repeat one.
 - tests/click_gate.py serves the build over http on localhost, waits for the service worker to control the page, then dispatches real press/release pairs through the browser's input pipeline - not element.click(), which fires a click with no press and release and therefore cannot show this class of bug at all. It fails if one click on New Game at cold load does not open the name step, or if one click on a dialog's Close does not close it.
 - It passes on pk79. Its control (--swallow-first, which arms a capture-phase listener that drops the session's first click) fails it with "one click on New Game did not open the name step", so the gate is not blind.
 - The swallowed click itself is still unreproduced on my side: cold load, idle, mouse and touch, 390x844 with touch emulation, 300 ms holds across a live repaint, and now a real service worker on http all land on the first click. The one environment difference left is the playtester's device.
+
+## #23 - pk79 release line (2026-12-05)
+- The verifier's PASS named 7c33889 (stamp 20261205084500). Released to main at the commit that carries this entry, which adds only tests/click_gate.py and this record: index.html and sw.js are byte-identical to the verified 7c33889, so the verification hash and the release hash both stand.
+- The click gate ships with the caching fix so the fix cannot regress: one press and one release must open the name step from New Game at cold load and must close a dialog from its Close button.
+- Tags: stable-pk79 on the release commit, stable-pre-pk79 on fac07c7 (the pk78 release).
