@@ -75,6 +75,26 @@ RB='eco';S.rs.eco=S.rs.eco.map(function(x){return x.map(function(){return 0})});
 chk('Speed line names the science bonus',[/Speed: x1\.1/.test(tf),/science focus x1\.10/.test(tf)],[true,true]);
 window.nc43=_nc;window.dom43=_dm;window.elecUse=_eu;S.ncb43=null;
 out.pass=out.fail.length===0;return JSON.stringify({pass:out.pass,n:out.rows.length,fail:out.fail.slice(0,12),nf:out.fail.length})})()"""
+JS2=r"""(async function(){var out={fail:[],rows:[]};function chk(n,g,w){var ok=JSON.stringify(g)===JSON.stringify(w);out.rows.push(n);if(!ok)out.fail.push(n+' got '+JSON.stringify(g)+' want '+JSON.stringify(w))}
+var sl=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+var _eu=window.elecUse,_nc=window.nc43,_dm=window.dom43;window.nc43=function(){return{}};window.dom43=function(){return null};window.elecUse=function(){return 0};
+beginGame('EGY');closeModal();S.over=null;S.bcnt.lab=1;S.min=S.min||{};S.min.hea=1;S.min.eco=1;S.fl={};S.rpar={};RB='war';openBranch('war');
+function card(r,c){var e=document.querySelector('.bnode[data-n="'+r+'-'+c+'"] .bcos');return e?e.textContent.replace(/\u26a1/g,'').replace(/[^\d]/g,''):null}
+function hdr(){var h=document.querySelector('.bhd'),em=h&&h.querySelector('em'),m=h&&h.querySelector('.hsm');var l=!!(em&&/half speed/.test(em.textContent)&&em.getClientRects().length),k=!!(m&&m.getClientRects().length&&getComputedStyle(m).display!=='none');return [l,k]}
+chk('open: idle card reads 43',[card(1,0)],['43']);
+window.elecUse=function(){return 1e12};await sl(1200);
+chk('power drops with the screen open: idle card re-reads 86',[card(1,0)],['86']);
+var h1=hdr();chk('power drops: header states it exactly once',[h1[0]!==h1[1]],[true]);
+window.elecUse=function(){return 0};await sl(1200);
+chk('power back: card re-reads 43 and no marker',[card(1,0),hdr()[0]||hdr()[1]],['43',false]);
+window.nc43=function(){return{sci:50}};window.dom43=function(){return['sci']};await sl(1200);
+chk('science focus on with the screen open: card re-reads 40',[card(1,0)],['40']);
+window.nc43=function(){return{}};window.dom43=function(){return null};await sl(1200);
+chk('science focus gone: card re-reads 43',[card(1,0)],['43']);
+doRes(0,0,0,'war');openBranch('war');var a0=parseInt(card(0,0));window.elecUse=function(){return 1e12};await sl(1200);var a1=parseInt(card(0,0));
+chk('running card re-reads at the new rate',[a1>a0&&a1===Math.ceil(S.rpar.war.left/rate42().r)],[true]);
+window.elecUse=_eu;window.nc43=_nc;window.dom43=_dm;
+return JSON.stringify({pass:out.fail.length===0,n:out.rows.length,fail:out.fail})})()"""
 port=9500+os.getpid()%400
 p=subprocess.Popen(['google-chrome','--headless=new','--no-sandbox','--disable-gpu','--remote-debugging-port=%d'%port,'--allow-file-access-from-files','--user-data-dir=/tmp/prof_r%d'%port,'about:blank'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 try:
@@ -92,7 +112,11 @@ try:
   r=cmd('Runtime.evaluate',expression=JS,returnByValue=True)
   v=r.get('result',{}).get('value')
   if not v: print('GATE ERROR',json.dumps(r)[:700]);sys.exit(2)
-  d=json.loads(v);print('RESEARCH43 GATE','PASS' if d['pass'] else 'FAIL',d['n'],'rows',d['nf'],'failing')
+  r2=cmd('Runtime.evaluate',expression=JS2,returnByValue=True,awaitPromise=True);v2=r2.get('result',{}).get('value')
+  if not v2: print('GATE2 ERROR',json.dumps(r2)[:600]);sys.exit(2)
+  d2=json.loads(v2)
+  d=json.loads(v);d['n']+=d2['n'];d['fail']+=d2['fail'];d['nf']+=len(d2['fail']);d['pass']=d['pass'] and d2['pass']
+  print('RESEARCH43 GATE','PASS' if d['pass'] else 'FAIL',d['n'],'rows',d['nf'],'failing')
   for f in d['fail']:print('  FAIL',f)
   sys.exit(0 if d['pass'] else 1)
 finally: p.terminate()
