@@ -2544,7 +2544,7 @@ function mClaim(id){const m=(S.mAct||[]).find(x=>x.id===id);if(!m||mprog(m)<m.n)
 checkMission=function(){(S.mAct||[]).forEach(m=>{if(!m.rdy&&mprog(m)>=m.n){m.rdy=1;toast('Mission complete: '+m.t+'. Open Missions to claim.')}})};
 openQuests=function(){S._qopen=1;checkMission();const act=S.mAct||[];let h='<div class="bn"><span>Missions &middot; Experience '+S.xp+'</span></div><div class="sbody">';
  const rw=o=>{let r='';for(const x in o)r+='<span class="rwi">'+(x==='xp'?'':ic(x==='coins'?'coin':x,16))+fmt(o[x])+(x==='xp'?' XP':x==='coins'?' coins':x==='gems'?' prestige':'')+'</span>';return r};
- const tg=t=>'<span style="font-size:11px;font-weight:700;color:#fff;background:'+TIERS[t-1][1]+';border-radius:5px;padding:1px 6px;margin-left:6px">'+TIERS[t-1][0]+'</span>';
+ const tg=t=>CFG_PARK.mission_extras?'':'<span style="font-size:11px;font-weight:700;color:#fff;background:'+TIERS[t-1][1]+';border-radius:5px;padding:1px 6px;margin-left:6px">'+TIERS[t-1][0]+'</span>';
  h+='<div class="sub">Your missions ('+act.length+' of 3)</div>';
  if(!act.length)h+='<p class="pt">Pick a mission below. They match how your country is doing now.</p>';
  act.forEach(m=>{const p=Math.min(mprog(m),m.n),pc=Math.min(100,Math.round(100*p/m.n)),ok=p>=m.n;h+='<div class="qcard cur"><div class="qic">'+ic(m.ic,36)+'</div><div class="qmid"><div class="qt" style="background:linear-gradient(#4a8f8d,#2f6f6f)">'+m.t+tg(m.tier)+'</div><div class="qpb"><i style="width:'+pc+'%"></i><span>'+fmt(p)+' / '+fmt(m.n)+'</span></div><div class="qrw">Reward: '+rw(m.rw)+'</div></div>'+(ok?'<div class="btn gold sm" onclick="mClaim(\''+m.id+'\')">Claim</div>':'<div class="btn sm" onclick="mDrop(\''+m.id+'\')">Drop</div>')+'</div>'});
@@ -4002,7 +4002,7 @@ function missionImg(t){const s=String(t||'').toLowerCase();for(const k of MK)if(
 const _oq=openQuests;
 openQuests=function(){const r=_oq.apply(this,arguments);try{
   const q=document.querySelector('.qcard.cur .qic');
-  if(q&&!q.querySelector('img')){const t=(document.querySelector('.qcard.cur .qt')||{}).textContent||'';q.innerHTML=im(missionImg(t),'46px')}
+  if(!CFG_PARK.mission_extras&&q&&!q.querySelector('img')){const t=(document.querySelector('.qcard.cur .qt')||{}).textContent||'';q.innerHTML=im(missionImg(t),'46px')}
 }catch(e){}return r};
 })();
 
