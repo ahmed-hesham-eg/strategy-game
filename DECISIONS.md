@@ -887,15 +887,17 @@ Title wrapped mid-word and the unread dot sat on the title. At max-width 420px t
 - Twelve laws from a data table (`MA3B.LAWS`), card order and wording as in row 68. Card: art, effect lines only, green or red per line, no title, cost or timer. Dialog: art, name, coin line with an inert + stepper, effect lines in maroon, Cancel, Select with clock and 365 d.
 - Select charges the cost, runs 365 days, then drops silently with a toast. Select on an unaffordable cost is refused with "Not enough coins" (PLACEHOLDER, not on a shot). One law per family replaces the old one (L3 working rule).
 - Names and costs: Full Mobilization 200,000 and Flourishing Export Trade 300,000 are SEEN. Every other name and cost is ours (PLACEHOLDER). Which card carries those two names is INFERRED (bulldozer, chest).
-- Effects wired: laws 1 and 3 change the buy price (`trPrice`) and the Sell Everything price. All other law effects are display only. GAP.
+- Effects wired (gate `tests/ma3b_gate.py`, buy it, read the number before and after): buy and sell price pair (`trPrice`, sell quote), military goods production (`perDay` armor etc), resource and food production, factory/mine/food/weapon construction time (queue items shave days), international relations per day, chance of attack, the pram law, approval and population.
+- Numbers that did not exist, re-pointed (ours): "ratings +100%" doubles the approval target, capped at 100. "Chance of attack" makes the ultimatum check see our defence 10% lower. "Birth versus death" means no positive population growth while the law is on. "Relations +0.015 a day" adds that to every state each day. Iron Order's population cut is one-time at purchase. Laws expire after 365 days.
 - The grid does not mark active laws (L6 not settled).
 
 ## 55. Government offices (brief 2, G1 G3 G5 G7)
 - Order, titles, "?" portrait, hammer on Housing and Power Industry, (i) on Housing and the service card, wide service card with "N per day" chip and 20 pips. Banners are drawn here.
 - Hire dialog: tiers IV to I, Roman badge, bonus line, cost line, one Hire button, no gem button. IV is locked, no price, "Not available in this build" (G3). Tiers I to III cost 500, 1,000 and 1,500 coins per day (SEEN for the Chief of General Staff; reused for all other offices, PLACEHOLDER, with our own lever wording).
 - Hired card (G7): portrait, name, tier and per-day cost on the banner; Dismiss is in the hire dialog. Names for Finance and General Staff come from the named characters (P3CH); the rest from a small own list. A second hire in one office replaces the first, no refund (G2). The first day is paid at hiring, then daily; no coins means the office is left with a toast.
-- Pips (G5): a pip is 1/20 of full funding at 70 per pip, tap sets funding. Shown at 10 filled and free until the player first taps a pip, so existing saves do not start paying 700 a day. Funding has no effect yet (GAP).
-- Effects wired: Chief of General Staff multiplies `armyPower`. All other tiers are display only (GAP).
+- Pips (G5): a pip is 1/20 of full funding at 70 per pip, tap sets funding. Shown at 10 filled and free until the player first taps a pip, so existing saves do not start paying 700 a day. Funding is off at 0 pips (tap the selected pip again, or Turn off); the first funding asks to confirm the per-day cost. Effect (ours): deaths on a starving day are cut by up to 50% at 20 pips. Pips are 26px at 390.
+- Effects wired, tiers I to III at 5%, 10%, 15%, gate-proven per tier: Power = electricity output, Construction = all build speed, Finance = tax income, Commerce = selling price, Central Bank = interest on loans to other states, CGS = whole-army power, Land = land units, Fleet = ships, Space = space research speed, Housing = population growth.
+- Re-pointed (ours): Housing has no construction to speed (no housing buildings), so it raises population growth. Commerce, Central Bank and Space levers renamed to what the engine has. Daily salary is charged per hired office.
 - Hammer opens the build panel (G1).
 
 ## 56. Rankings (brief 3, R1, R2)
@@ -907,4 +909,4 @@ Title wrapped mid-word and the unread dot sat on the title. At max-width 420px t
 - Buy and Sell filter, tap again to clear (T3). Play expedites for prestige at the trade dialog's own rate (T1), with a confirm. Sell Everything confirms, then sells every resource at the market price (PLACEHOLDER wording and mechanic, T2). Sell rows print red (T4 PLACEHOLDER). Rows older than 180 days are hidden, not deleted (T6).
 
 ## 58. Gaps left open in this milestone
-Entry from the MA 3 hub tabs, every law and tier effect except the buy price and army power, pip funding effect, (i) popup copy, Sell wording, Bonuses drawer, Sell Everything wording, expiry behaviour of laws. All carry PLACEHOLDER in `prem/ma3b.js`.
+Entry from the MA 3 hub tabs, (i) popup copy, Sell wording, Bonuses drawer, Sell Everything wording, expiry behaviour of laws. All carry PLACEHOLDER in `prem/ma3b.js`.
