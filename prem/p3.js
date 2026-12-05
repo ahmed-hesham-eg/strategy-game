@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('p3.js@20261206100000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('p3.js@20261206110000');/*bld*/
 
 /* p3_10_core.js (builder 2, phase 3, ideas 21-32): shared helpers, state S.p3 and the "Grand strategy" hub (Menu > Grand strategy).
    Every phase-3 system registers a screen here with P3.reg(). All state lives in S.p3 so it is saved and loaded with the game. */
@@ -4820,6 +4820,22 @@ function apply(){
 window.R25.buildDays=apply();
 window.R25.buildDaysOf=function(id){try{return BYID[id]?BYID[id].days:0}catch(e){return 0}};
 window.R25.sizeDays=sizeDays;
+
+if(/^#p3dbg/.test(location.hash)){setTimeout(function(){
+ const o={};try{
+  P3.testGame('EGY');P3.st().tut={i:0,done:1};closeModal();S.hoff=1;S.speed=0;
+  S.p3.story.nextDay=99999;S.d24next=99999;S.calm50=0;S.scene9=null;
+  o.oa=typeof window.openAttack;o.loy=Math.round(fig('gen').loy);
+  fig('gen').loy=61;fig('gen').over=-1;
+  openAttack('LBY');o.atk=!!document.querySelector('.atk');
+  closeModal();
+  fig('gen').loy=20;fig('gen').over=-1;openAttack('LBY');
+  o.blocked=!document.querySelector('.atk');o.pending=typeof fig('gen').pendingNext;
+  P3CH2.overrule('gen');o.after=!!document.querySelector('.atk');o.perr=window.__p97err||[];
+ }catch(e){o.err=String(e&&e.message||e)}
+ const p=document.createElement('pre');p.textContent='DBG '+JSON.stringify(o);document.body.appendChild(p);
+},1500)}
+
 })();
 
 /* gate: #p3t100a  the day length is one constant, delivery days follow the distance, build days follow size */

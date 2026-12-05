@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('res71.js@20261206100000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('res71.js@20261206110000');/*bld*/
 /* MA 3 parity: the battle RESULT screen.
    Lane ma3-spy-nuclear, base 01d68af (pk94 + the staged tap-target fix). Decisions 71-75 in DECISIONS.md.
    Shape from watched gameplay (briefs 10.5, evidence log 01, video szae-RwOaH4): VICTORY with a medal badge
@@ -13,6 +13,26 @@
    losses follow the army the engine actually took away - see defUnits() below). */
 (function(){
 if(window.RES71)return;window.RES71=1;
+
+/* ---------------- the splash art ----------------
+   The war splash (moment('war',...), index.html:7833) paints lane 4's own image and, when that file is
+   missing, a flat black card. Ahmed's recording shows the army on a battlefield, so the war splash takes
+   assets/war/battle_ground.webp, darkened, with the title, the line and "Tap to continue" untouched and no
+   button anywhere: it stays a splash, not a second result screen. Scoped to the art the splash itself asked
+   for (moment_war), so the victory, treaty and election splashes keep the art they ship with. */
+try{
+ var sst=document.createElement('style');sst.id='r71splash';
+ sst.textContent='#l4mom[data-mk=war]{background-color:#000!important;background-image:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.8)),url(assets/war/battle_ground.webp)!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}'
+  +'#l4mom[data-mk=war]>div:first-child>img{opacity:0!important}';
+ document.head.appendChild(sst);
+ var tagMom=function(){
+  var d=document.getElementById('l4mom');if(!d||d.getAttribute('data-mk'))return;
+  var im=d.querySelector('img'),src=im?(im.getAttribute('src')||''):'';
+  d.setAttribute('data-mk',/moment_war/.test(src)?'war':'other');
+ };
+ try{new MutationObserver(tagMom).observe(document.body,{childList:true,subtree:true})}catch(e){}
+ tagMom();
+}catch(e){console.log('r71 splash',e)}
 var SB0=window.showBattle;
 
 /* ---------------- the defender's per-unit army ----------------
@@ -110,6 +130,7 @@ function btnHTML(k,label,on,why,sub){
   +(sub?'<span class="sub" style="font:700 8.5px/1.1 system-ui,-apple-system,sans-serif;margin-top:2px;white-space:nowrap">'+sub+'</span>':'')+'</div>';
 }
 function show(){
+ try{[].forEach.call(document.querySelectorAll('#r71'),function(e){try{e.remove()}catch(x){}})}catch(e){}
  var R=S.res71;if(!R)return null;
  var c=CD[R.iso]||{name:R.iso},me=CD[R.my]||{name:R.my};
  var live=war47of(R.iso),front=live?(live.front||0):0,occ=live?(live.occ||0):0;
@@ -186,18 +207,22 @@ function finish(k){
 /* A "War declared on X / Tap to continue" splash is created during the battle and sits at z-index 9000, so
    it covered this screen and ate the first tap. The splash now plays first and the result follows it, so the
    first tap a player makes on a button is a real tap on the button. */
-var pendingShow=null;
+var pendingShow=null,pendingTimer=null;
 function whenClear(fn){
  var mom=document.getElementById('l4mom');
  if(!mom){fn();return}
- pendingShow=fn;
  var done=false;
- function go(){if(done)return;done=true;pendingShow=null;try{fn()}catch(e){console.log('res71 show',e)}}
+ function go(){
+  if(done)return;done=true;pendingShow=null;
+  if(pendingTimer){clearTimeout(pendingTimer);pendingTimer=null}
+  try{fn()}catch(e){console.log('res71 show',e)}
+ }
+ pendingShow=go;
  var mo=null;
  try{mo=new MutationObserver(function(){if(!document.getElementById('l4mom')){try{mo.disconnect()}catch(e){}go()}});mo.observe(document.body,{childList:true,subtree:true})}catch(e){}
- setTimeout(function(){try{if(mo)mo.disconnect()}catch(e){}go()},9000);
+ pendingTimer=setTimeout(function(){try{if(mo)mo.disconnect()}catch(e){}go()},9000);
 }
-function flush(){if(pendingShow){var f=pendingShow;pendingShow=null;try{f()}catch(e){console.log('res71 flush',e)}}}
+function flush(){var f=pendingShow;if(f){try{f()}catch(e){console.log('res71 flush',e)}}}
 function build(it,before){
  var iso=it&&it.iso,c=iso&&CD[iso];if(!c)return null;
  var L=(S.war&&S.war.last)||{};
