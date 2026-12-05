@@ -99,3 +99,10 @@ Divide the player's country into provinces (k-means of the country outline, 3 to
 
 ## 16. "No deposit" tag on build cards (parked behind a flag, not in MA 3)
 The red "No deposit" tag and dimmed card for buildings whose resource the country lacks. MA 3 shows no deposit, down-payment or unlock text on any build card in the 25 reference shots. The code is intact: window.FLAGS98.depositTag (index.html, set true to bring it back). Cost to restore: one flag flip. The rule itself still applies: Build refuses and the toast names the missing deposit.
+
+## 17. Instantly priced by the contract, not by the pair (parked)
+- **What:** our own trade Instantly price, contract price / 250, so a bigger order costs more gems. Parked behind `R25.gemRate`, default off.
+- **Why it is not shipped:** MA 3 charges the same gems at quantity 1 and at 5,847 (63 both times), so their price belongs to the offer, not to the quantity. Ours is our invention, and parity comes first.
+- **Unique:** it lets a player pay prestige to rush a large order instead of a small one, which is a different economy from MA 3's flat fee.
+- **Serves:** the Instantly decision Ahmed has to make after parity, not before it.
+- **Cost:** one flag. No code to write.
