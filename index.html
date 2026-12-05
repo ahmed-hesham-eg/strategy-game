@@ -718,7 +718,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
-<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261205132500"><script src="prem/early60.js?v=20261205132500"></script><!--/early60-->
+<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261205134000"><script src="prem/early60.js?v=20261205134000"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
@@ -6546,7 +6546,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261205132500';
+window.BUILD50='20261205134000';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6946,7 +6946,7 @@ window.addEventListener('load',function(){var t0=Date.now(),go=false;
 
 
 
-<!--map3--><script src="map3/map3.js?v=20261205132500"></script><script src="map3/dossier3.js?v=20261205132500"></script><script src="map3/fix3.js?v=20261205132500"></script><!--/map3-->
+<!--map3--><script src="map3/map3.js?v=20261205134000"></script><script src="map3/dossier3.js?v=20261205134000"></script><script src="map3/fix3.js?v=20261205134000"></script><!--/map3-->
 
 
 
@@ -7905,13 +7905,13 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END--><script src="prem/p3.js?v=20261205132500"></script>
+</script><!--L4-END--><script src="prem/p3.js?v=20261205134000"></script>
 
 
 
 
 
-<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261205132500"><script src="prem/ui70.js?v=20261205132500"></script><!--/UI70-->
+<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261205134000"><script src="prem/ui70.js?v=20261205134000"></script><!--/UI70-->
 
 
 
@@ -8466,7 +8466,7 @@ function iso0(p){return p.iso}
  for(const k in agg){if(!top||Math.abs(agg[k])>Math.abs(agg[top]))top=k}
  const rel=top?('the biggest move was '+CD[top.split('|')[0]].name+' '+(agg[top]>0?'+':'')+Math.round(agg[top])+', because '+top.split('|')[1]):'no big change this month';
  const row=(a,b,c)=>'<p class="pt" style="font-size:12px;margin:0 0 4px"><b>'+a+':</b> '+b+' <span style="opacity:.8">Cause: '+c+'</span></p>';
- try{updHUD()}catch(e){}let one=0,best=null;try{(window.__oo22||[]).forEach(function(x){if(hadSnap&&x.d>=sn.day&&x.d<=now.day){one+=x.amt;if(!best||x.amt>best.amt)best=x}})}catch(e){}const span=Math.max(1,now.day-sn.day),expected=pd*span,gap=dC===null?0:(dC-expected);const bent=Math.abs(gap)>Math.max(60,Math.abs(dC)*0.25),unexp=Math.max(0,Math.abs(gap)-one);let extra='';if(bent){if(best&&best.l&&best.amt>=0.6*Math.abs(gap)&&unexp<=0.25*Math.abs(gap)){extra=' One-off payments of '+fmt(one)+' this month pulled it the other way, mostly '+best.l+' on day '+best.d+'.'}else if(one>0){extra=' One-off payments of '+fmt(one)+' this month pulled it the other way, and a further '+fmt(unexp)+' came from trade and other outflows this letter does not itemise.'}else if(one>0){extra=' One-off payments of '+fmt(one)+' this month pulled it the other way.'}else{extra=' Most of that came from trade and other outflows this letter does not itemise.'}}const cause='net income is '+(pd>=0?'+':'-')+fmt(Math.abs(pd))+' a day at a tax rate of '+(S.taxr||20)+'%.'+extra;const body=row('Treasury',fmt(now.coins)+(dC===null?'':' ('+(dC>=0?'+':'-')+fmt(Math.abs(dC))+' this month)'),cause)
+ try{updHUD()}catch(e){}let one=0,best=null;try{(window.__oo22||[]).forEach(function(x){if(hadSnap&&x.d>=sn.day&&x.d<=now.day){one+=x.amt;if(!best||x.amt>best.amt)best=x}})}catch(e){}const span=Math.max(1,now.day-sn.day),expected=pd*span,gap=dC===null?0:(dC-expected);const bent=Math.abs(gap)>Math.max(60,Math.abs(dC)*0.25),unexp=Math.max(0,Math.abs(gap)-one);let extra='';if(bent){if(best&&best.l&&best.amt>=0.6*Math.abs(gap)&&unexp<=0.25*Math.abs(gap)){extra=' One-off payments of '+fmt(one)+' this month pulled it the other way, mostly '+best.l+' on day '+best.d+'.'}else if(one>0&&unexp>=1){extra=' One-off payments of '+fmt(one)+' this month pulled it the other way, and a further '+fmt(unexp)+' came from trade and other outflows this letter does not itemise.'}else if(one>0){extra=' One-off payments of '+fmt(one)+' this month pulled it the other way.'}else{extra=' Most of that came from trade and other outflows this letter does not itemise.'}}const cause='net income is '+(pd>=0?'+':'-')+fmt(Math.abs(pd))+' a day at a tax rate of '+(S.taxr||20)+'%.'+extra;const body=row('Treasury',fmt(now.coins)+(dC===null?'':' ('+(dC>=0?'+':'-')+fmt(Math.abs(dC))+' this month)'),cause)
   +row('Mood',Math.round(now.appr)+'%'+(dA===null?'':' ('+(dA>=0?'+':'')+dA.toFixed(1)+' points)'),'taxes at '+(S.taxr||20)+'% and the decisions you took.')
   +row('Population',fmt(now.pop)+(dP===null?'':' ('+(dP>=0?'+':'-')+fmt(Math.abs(dP))+')'),'food supply and the growth of the economy.')
   +row('Relations',top?'moved this month':'steady',''+rel+'.');
@@ -9638,7 +9638,7 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261205132500"><link rel="stylesheet" href="prem/kit60.css?v=20261205132500"><script src="prem/strings_en.js?v=20261205132500"></script><script src="prem/prem_data.js?v=20261205132500"></script><script src="prem/prem60.js?v=20261205132500"></script><script src="prem/kit60.js?v=20261205132500"></script><script src="prem/end60.js?v=20261205132500"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261205134000"><link rel="stylesheet" href="prem/kit60.css?v=20261205134000"><script src="prem/strings_en.js?v=20261205134000"></script><script src="prem/prem_data.js?v=20261205134000"></script><script src="prem/prem60.js?v=20261205134000"></script><script src="prem/kit60.js?v=20261205134000"></script><script src="prem/end60.js?v=20261205134000"></script><!--/prem60-->
 <style id="xb83">/* pk83: the X sits inside the dialog box instead of hanging off the corner, where an ancestor clipped it and the top bar took the press. Last rule in the page, so it wins over the corner offsets set earlier. */
 html body .dlg .xb,html body .dlg.sheet>.xb{top:6px!important;right:6px!important}
 @media (max-width:600px){
@@ -9676,6 +9676,15 @@ html body .dlg div[style*="display:flex"]>*{min-width:0!important}
 html body .dlg .row{flex-wrap:wrap!important}
 html body .dlg .row>span{min-width:0!important}
 html body .dlg .mfoot>*{flex:0 1 auto!important;min-width:0!important;max-width:100%!important}
+}
+</style>
+<style id="fit86">/* pk86: at phone width two boxes clipped their own content past the right edge. The own-country stat row is four chips in a flex row inside a 239px .sbody and needs 254px, and the character art left .itext 111px while the pay-the-army button is 166px. The chips go two by two and the art sits above the text so the text gets the full width. Nothing shrunk to fit, no copy changed. */
+@media (max-width:600px){
+html body .ow34stats{display:grid!important;grid-template-columns:1fr 1fr!important;justify-items:start!important;align-items:center!important;gap:2px 8px!important;padding:2px 0 6px!important}
+html body .ow34st{min-width:0!important}
+html body .dlg .ibody{flex-direction:column!important;overflow:auto!important}
+html body .dlg .ibody .char{width:34%!important;max-height:120px!important;align-self:flex-start!important}
+html body .dlg .ibody .itext{max-height:none!important;overflow:visible!important}
 }
 </style>
 </body></html>
