@@ -605,7 +605,8 @@ conditional is open, consumed so a run does not repeat one.
 - Measured on day 40 of an Egypt run (tax line 217 a day): 0% costs 0 (net +60), 15% costs -11 (net +49), 100% costs -76 (net -16).
 
 ## #17 - Decision density: the target is met, and the card mix is on the record (2026-12-05, pk77)
-- Ordinary decisions per 240-day run at the 11-16 day clock: 13, 13 and 14, all distinct (13, 13, 14 distinct ids), so the "double figures every run" target is met.
+- Decision density, counted the same way by everyone: 15 to 16 decisions the player answers per 240-day run at the 11-16 day clock - 8 world modal cards, 5 to 6 chain follow-ups queued by earlier answers, and 2 character crises.
+- The two earlier figures were two different populations, not a contradiction: the selector count (13, 13, 14) includes the chain follow-ups and excludes character crises; the verifier's modal count (10) is 8 world cards plus the 2 character crises and excludes the follow-ups. Worked example, one run: e2_arms_corruption d26, e2_nurses d38, e2_constitution d63, lb_transit d76, e2_spy_caught d87, e2_veterans d208, e2_outbreak d220, e2_fire d232, plus follow-ups a2_pressure_after d115, a2_favour_due d130, a2_draft_after d143, a3_factory_after d169, a3_border_after d181, a3_vote_after d193.
 - Chapters per run: 35. The mix is therefore about 13 ordinary cards to 35 chapters, which is what the player actually sees; the world is not the main source of decisions yet.
 - Longest stretch with no card on screen at all: 16, 13 and 14 days across the three runs. The verifier's 70, 58, 46 and 84-day stretches are therefore "no ordinary card", not "no card": the calm window plus the clock, not chapter clustering.
 - The fallback tier is not in this build. Its slots were blocked rather than empty, so forcing it in would have been a pacing change made blind. It is recorded in IDEAS.md #14 as a next-milestone design with what the two wiring attempts taught.
