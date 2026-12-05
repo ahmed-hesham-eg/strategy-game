@@ -85,7 +85,7 @@ ST.ending=function(){const d=ST.endingData();if(!d)return false;
   +stat('Mood',N(Math.round(cx.appr)+'%'))
   +stat('Opposition',N(Math.round(cx.opp)+'%'))
   +stat('Army loyalty',N(Math.round(cx.loy)))
-  +stat('Treasury',N(Math.round(cx.days))+' days')+'</div>';
+  +stat('Treasury',isFinite(cx.days)?N(Math.round(cx.days))+' days':'growing')+'</div>';
  h+='<div style="margin-top:4px"><b style="font-size:12px">'+'What the record keeps'+'</b></div>';
  if(d.rec.length)d.rec.forEach(function(r){h+='<div style="'+sm+';line-height:1.35;padding:3px 0;border-bottom:1px solid rgba(120,90,30,.25)">&bull; '+r[1]+'</div>'});
  else h+='<div style="'+sm+';opacity:.8">'+'You left few marks. The record is short.'+'</div>';
