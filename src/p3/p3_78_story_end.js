@@ -57,6 +57,7 @@ ST.ending=function(){const d=ST.endingData();if(!d)return false;
  const sm='font-size:11px';const cx=d.cx;
  const stat=function(l,v){return '<div style="flex:1 1 120px;min-width:100px;background:rgba(255,255,255,.55);border:1px solid rgba(120,90,30,.35);border-radius:6px;padding:3px 6px"><div style="'+sm+';opacity:.75">'+l+'</div><b style="font-size:13px">'+v+'</b></div>'};
  let h='<div style="background:rgba(255,244,214,.9);border:1px solid rgba(184,145,47,.8);border-radius:8px;padding:7px 9px;margin-bottom:6px"><b style="font-size:14px">'+U(d.end.t)+'</b> <span style="'+sm+';opacity:.8">&middot; '+U(d.verdict)+'</span><p class="pt" style="font-size:12px;margin:5px 0 0">'+U(d.end.x)+'</p></div>';
+ h+='<div style="margin:6px 0 3px"><b style="font-size:12px">'+'What it cost'+'</b></div>';
  h+='<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px">'
   +stat('Day',N(d.day))
   +stat('Mood',N(Math.round(cx.appr)+'%'))
@@ -67,7 +68,7 @@ ST.ending=function(){const d=ST.endingData();if(!d)return false;
  if(d.rec.length)d.rec.forEach(function(r){h+='<div style="'+sm+';line-height:1.35;padding:3px 0;border-bottom:1px solid rgba(120,90,30,.25)">&bull; '+r[1]+'</div>'});
  else h+='<div style="'+sm+';opacity:.8">'+'You left few marks. The record is short.'+'</div>';
  h+='<div style="'+sm+';opacity:.75;margin-top:6px">'+'You answered '+d.done+' of '+d.total+' chapters.'+'</div>';
- const dlg='<div class="dlg mdl" style="width:min(600px,calc(100% - 12px));height:calc(100% - 10px)"><div class="bn"><span>'+'The ending'+'</span></div><div style="flex:1;min-height:0;overflow:auto;padding:6px 10px;font-size:12px">'+h+'</div><div class="mfoot" style="flex:none"><div class="btn green" onclick="closeModal();openChron9()">'+'Chronicle'+'</div><div class="btn green" onclick="closeModal()">'+'Close'+'</div></div><div class="xb" onclick="closeModal()">'+ic('x',16)+'</div></div>';
+ const dlg='<div class="dlg mdl" style="width:min(600px,calc(100% - 12px));height:calc(100% - 10px)"><div class="bn"><span>'+'The ending'+'</span></div><div style="flex:1;min-height:0;overflow:auto;padding:6px 10px;font-size:12px">'+h+'</div><div class="mfoot" style="flex:none;flex-wrap:wrap"><div class="btn green" onclick="closeModal();openChron9()">'+'Chronicle'+'</div><div class="btn gold" onclick="closeModal()">'+'Continue'+'</div><div class="btn green" onclick="closeModal();newGame()">'+'New game'+'</div></div><div class="xb" onclick="closeModal()">'+ic('x',16)+'</div></div>';
  fmodal(dlg);ST.endOpen=true;return true};
 const _cm=closeModal;closeModal=function(){ST.endOpen=false;return _cm.apply(this,arguments)};
 const _l=window.lang22;window.lang22=function(){const r=_l&&_l.apply(this,arguments);try{if(ST.endOpen)ST.ending()}catch(e){}return r};

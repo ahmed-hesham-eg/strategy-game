@@ -514,3 +514,20 @@ all and loyalty ended flat between 48 and 100.
 
 If crises should be more present than roughly one per 200 days, the lever is the campaign's flag count, not
 the loyalty arithmetic.
+
+## pk76: the ending lands, and the chapter gap has a floor
+
+The ending screen already existed in p3_78_story_end and already opened by itself six days after the last
+chapter; #p3t76 proves that by playing the whole campaign. What it lacked was an action: it offered Chronicle
+and Close, so a player who finished act IV had nothing to do with the ending they had just been given.
+
+- The screen now labels the numbers "What it cost" and ends with Chronicle, Continue and New game. Continue
+  closes the summary and leaves the campaign running; New game goes through the existing new-game confirmation,
+  so nothing is destroyed without a second answer.
+- The story's wait between chapters moved into one place, ST.nextGap(), with a floor of three days. Both the
+  answered and the unanswered paths call it, so the wait can only be removed by deleting the floor, not by
+  patching the constant.
+- The ui50 check now asserts the floor: ST.GAP must be at least 3, the scheduler must never return less than 3
+  even when asked for a chapter with no gap, and with ST.GAP patched to 0 in the check itself the scheduler must
+  still return at least 3. Patching the constant to 0 fails the check instead of quietly removing the wait.
+- #p3t76 additionally asserts the cost section and both buttons are on the screen, in English.

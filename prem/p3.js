@@ -655,7 +655,7 @@ function lapse(b){const q=Q();const it=S.scene9;const tk=(it&&it.tk)||{};const t
  try{chron9('You let "'+t(b.title)+'" pass.');
   const ib=(S.inbox10||[]).find(function(m){return m.story===b.id});
   if(ib){ib.read=1;ib.body='<p class="pt">No answer was given. '+t(b.lapseText||'The matter passed and the country moved on without you.')+'</p>'}}catch(e){}
- S.scene9=null;q.pending=null;q.nextDay=S.day+(ST.GAP||b.gap||3);P3.st().story=q;restore()}
+ S.scene9=null;q.pending=null;q.nextDay=S.day+ST.nextGap(b);P3.st().story=q;restore()}
 
 /* ---------- record the choice, then move the clock ---------- */
 const _pick=pick9;
@@ -663,7 +663,7 @@ pick9=function(i){const it=S.scene9;const b=it&&ST.byId(it.id);const r=_pick.app
  try{if(b&&!S.scene9){const q=Q();const o=b.opts[i];const tk=it.tk||{};const label=tok10((o&&o.t)||'?',tk);
   let raw=(o&&o.t)||'';try{const e1=EVENTS.find(function(e){return e.id===b.id});if(e1&&e1._en&&e1._en.opts[i])raw=e1._en.opts[i].t}catch(e){}
   q.done[b.id]={day:S.day,c:i,t:label,t0:raw};q.log.unshift({d:S.day,id:b.id,c:i,title:tok10(b.title,tk),title0:b.title,t:label,t0:raw});
-  if(q.pending===b.id)q.pending=null;q.nextDay=S.day+(ST.GAP||b.gap||3);P3.st().story=q;restore();
+  if(q.pending===b.id)q.pending=null;q.nextDay=S.day+ST.nextGap(b);P3.st().story=q;restore();
   try{const ib=(S.inbox10||[]).find(function(m){return m.story===b.id});if(ib){ib.read=1;ib.body='<p class="pt" style="font-size:12px">You chose: <b>'+label+'</b>.</p><p class="pt" style="font-size:12px">'+pv10(o,tk)+'</p>'}}catch(e){}
   if(b.after)try{b.after(S,tk)}catch(e){}}}catch(e){console.log('story pick',e)}
  return r};
@@ -677,6 +677,13 @@ function advance(){const q=Q();q.act=q.act+1;q.actDay=S.day;q.nextDay=S.day+3;
   if(a)wnews('Act '+q.act+': '+a.name)}catch(e){}}
 
 /* ---------- which chapter is waiting for the slot, if any ---------- */
+/* how long the story waits before the next chapter: the shared gap, the chapter's own, and a floor of 3 days
+   so the wait can never be removed without this failing */
+ST.nextGap=function(b){
+ const raw=(ST.GAP||(b&&b.gap)||3);
+ const g=Math.max(3,Math.floor(raw)||3);
+ return g;
+};
 ST.due=function(){const q=Q();if(!MY||!S.day||S.over)return null;
  const a=ST.actOf(q.act);if(!a||a.stub)return null;
  if(a.chapters.every(function(id){return q.done[id]}))return null;
@@ -1436,6 +1443,7 @@ ST.ending=function(){const d=ST.endingData();if(!d)return false;
  const sm='font-size:11px';const cx=d.cx;
  const stat=function(l,v){return '<div style="flex:1 1 120px;min-width:100px;background:rgba(255,255,255,.55);border:1px solid rgba(120,90,30,.35);border-radius:6px;padding:3px 6px"><div style="'+sm+';opacity:.75">'+l+'</div><b style="font-size:13px">'+v+'</b></div>'};
  let h='<div style="background:rgba(255,244,214,.9);border:1px solid rgba(184,145,47,.8);border-radius:8px;padding:7px 9px;margin-bottom:6px"><b style="font-size:14px">'+U(d.end.t)+'</b> <span style="'+sm+';opacity:.8">&middot; '+U(d.verdict)+'</span><p class="pt" style="font-size:12px;margin:5px 0 0">'+U(d.end.x)+'</p></div>';
+ h+='<div style="margin:6px 0 3px"><b style="font-size:12px">'+'What it cost'+'</b></div>';
  h+='<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px">'
   +stat('Day',N(d.day))
   +stat('Mood',N(Math.round(cx.appr)+'%'))
@@ -1446,7 +1454,7 @@ ST.ending=function(){const d=ST.endingData();if(!d)return false;
  if(d.rec.length)d.rec.forEach(function(r){h+='<div style="'+sm+';line-height:1.35;padding:3px 0;border-bottom:1px solid rgba(120,90,30,.25)">&bull; '+r[1]+'</div>'});
  else h+='<div style="'+sm+';opacity:.8">'+'You left few marks. The record is short.'+'</div>';
  h+='<div style="'+sm+';opacity:.75;margin-top:6px">'+'You answered '+d.done+' of '+d.total+' chapters.'+'</div>';
- const dlg='<div class="dlg mdl" style="width:min(600px,calc(100% - 12px));height:calc(100% - 10px)"><div class="bn"><span>'+'The ending'+'</span></div><div style="flex:1;min-height:0;overflow:auto;padding:6px 10px;font-size:12px">'+h+'</div><div class="mfoot" style="flex:none"><div class="btn green" onclick="closeModal();openChron9()">'+'Chronicle'+'</div><div class="btn green" onclick="closeModal()">'+'Close'+'</div></div><div class="xb" onclick="closeModal()">'+ic('x',16)+'</div></div>';
+ const dlg='<div class="dlg mdl" style="width:min(600px,calc(100% - 12px));height:calc(100% - 10px)"><div class="bn"><span>'+'The ending'+'</span></div><div style="flex:1;min-height:0;overflow:auto;padding:6px 10px;font-size:12px">'+h+'</div><div class="mfoot" style="flex:none;flex-wrap:wrap"><div class="btn green" onclick="closeModal();openChron9()">'+'Chronicle'+'</div><div class="btn gold" onclick="closeModal()">'+'Continue'+'</div><div class="btn green" onclick="closeModal();newGame()">'+'New game'+'</div></div><div class="xb" onclick="closeModal()">'+ic('x',16)+'</div></div>';
  fmodal(dlg);ST.endOpen=true;return true};
 const _cm=closeModal;closeModal=function(){ST.endOpen=false;return _cm.apply(this,arguments)};
 const _l=window.lang22;window.lang22=function(){const r=_l&&_l.apply(this,arguments);try{if(ST.endOpen)ST.ending()}catch(e){}return r};
@@ -1662,6 +1670,9 @@ if(/^#p3t76/.test(location.hash)){setTimeout(function(){const out={err:[]};
   PREF22.lang='en';lang22();ST.ending();const d=function(){return [].slice.call(document.querySelectorAll('.dlg')).pop()};
   const en=d()?d().innerText:'';out.en=en.slice(0,160);if(!/The ending/.test(en)||AR.test(en.replace(/[\u2066\u2069]/g,'')))out.err.push('english ending not english');
   if(!/What the record keeps/.test(en))out.err.push('no record section');
+  if(!/What it cost/.test(en))out.err.push('no cost section');
+  if(!/Continue/.test(en))out.err.push('no continue button');
+  if(!/New game/.test(en))out.err.push('no new-game button');
   /* 4. the story screen offers it */
   closeModal();ST.open();const sc=d()?d().innerText:'';if(!/Read the ending/.test(sc))out.err.push('no read-the-ending button');
  }catch(e){out.err.push('x '+e.message)}

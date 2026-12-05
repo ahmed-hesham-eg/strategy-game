@@ -201,6 +201,9 @@ if(/^#p3t76/.test(location.hash)){setTimeout(function(){const out={err:[]};
   PREF22.lang='en';lang22();ST.ending();const d=function(){return [].slice.call(document.querySelectorAll('.dlg')).pop()};
   const en=d()?d().innerText:'';out.en=en.slice(0,160);if(!/The ending/.test(en)||AR.test(en.replace(/[\u2066\u2069]/g,'')))out.err.push('english ending not english');
   if(!/What the record keeps/.test(en))out.err.push('no record section');
+  if(!/What it cost/.test(en))out.err.push('no cost section');
+  if(!/Continue/.test(en))out.err.push('no continue button');
+  if(!/New game/.test(en))out.err.push('no new-game button');
   /* 4. the story screen offers it */
   closeModal();ST.open();const sc=d()?d().innerText:'';if(!/Read the ending/.test(sc))out.err.push('no read-the-ending button');
  }catch(e){out.err.push('x '+e.message)}
