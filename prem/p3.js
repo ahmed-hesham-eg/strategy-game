@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('p3.js@20261205201500');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('p3.js@20261205154500');/*bld*/
 
 /* p3_10_core.js (builder 2, phase 3, ideas 21-32): shared helpers, state S.p3 and the "Grand strategy" hub (Menu > Grand strategy).
    Every phase-3 system registers a screen here with P3.reg(). All state lives in S.p3 so it is saved and loaded with the game. */
@@ -3994,4 +3994,46 @@ if(/^#p3t97y6$/.test(location.hash)){setTimeout(function(){
  P3.report('P3T97Y6',out);
 },1700)}
 
+})();
+
+/* p3_98_buildcards.js (pk88): the build panel copies MA 3. Every card carries its own production per day and electricity use,
+   rows never overlap, and the finish-date badge sits under the card on every tab. Copy is untouched; only layout and numbers. */
+(function(){
+ const st=document.createElement('style');st.id='bld98';
+ st.textContent='html body .ov .dlg.bdlg .bcard.bcard{height:auto!important}html body .ov .dlg.bdlg .bcard.bcard .bart{height:auto!important}'
+  +'html body .dlg.bdlg .bgrid{grid-auto-rows:auto;align-items:start}'
+  +'.bcard .bstat{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font:600 11px/13px Georgia,serif;color:#5a4a28;margin-top:1px}'
+  +'.bcard .bstat span{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}'
+  +'.bcard .dt38{position:static!important;display:block!important;margin:2px auto 0!important}';
+ document.head.appendChild(st);
+ function f(v){v=Math.round(v*100)/100;return typeof fmt==='function'?fmt(v):String(v)}
+ const _r=renderBuild;
+ renderBuild=function(){const r=_r.apply(this,arguments);try{
+  const m=1+(typeof rbonus==='function'?rbonus('eco'):0);
+  document.querySelectorAll('.bcard').forEach(function(c){
+   const mm=/openBuildModal\('(\w+)'\)/.exec(c.getAttribute('onclick')||'');if(!mm)return;const b=BYID[mm[1]];if(!b)return;
+   c.querySelectorAll('.bstat').forEach(function(e){e.remove()});
+   if(b.cat==='p')return;
+   let h='';
+   if(b.out){const k=Object.keys(b.out)[0];h+='<span title="Production per day">'+ic(k==='coins'?'coin':k,12)+'+'+f(b.out[k]*m)+'/day</span>'}
+   if(b.use)h+='<span title="Electricity use">'+ic('bolt',11)+'-'+f(b.use)+'</span>';
+   if(!h)return;
+   const nm=c.querySelector('.bname');if(nm)nm.insertAdjacentHTML('afterend','<div class="bstat">'+h+'</div>')});
+ }catch(e){console.log('bld98',e)}return r};
+ if(/^#p3t98/.test(location.hash)){setTimeout(function(){const out={err:[],tabs:{}};
+  try{S.name='T';S.pick=false;beginGame('EGY');closeModal();S.speed=0;S.coins=1e8;for(const k in S.res)if(typeof S.res[k]==='number')S.res[k]=1e7;
+   BM={id:'sawmill',q:2};doBuild(0);BM={id:'iron',q:3};doBuild(0);BM={id:'thermal',q:1};doBuild(0);CATS.forEach(function(ct){const b=BLD.find(function(x){return x.cat===ct[0]&&x.days});if(b&&!(S.bq[b.id]>0)){S.q.push({t:'build',id:b.id,qty:1,left:b.days});S.bq[b.id]=(S.bq[b.id]||0)+1}});tickDay();tickDay();
+   CATS.forEach(function(ct){BC=ct[0];openBuild();
+    const cards=[].slice.call(document.querySelectorAll('.bcard'));const rows={};let ov=0,nostat=0,dt=0,dtbad=0;
+    cards.forEach(function(c){const id=/openBuildModal\('(\w+)'\)/.exec(c.getAttribute('onclick')||'')[1],b=BYID[id],r=c.getBoundingClientRect(),nm=c.querySelector('.bname').getBoundingClientRect();
+     if(b.cat!=='p'&&(b.out||b.use)&&!c.querySelector('.bstat'))nostat++;
+     const d=c.querySelector('.dt38');if(S.bq[id]>0){dt++;if(!d||d.getBoundingClientRect().top<nm.bottom-1)dtbad++}
+     const kids=[].slice.call(c.querySelectorAll('.bname,.bstat,.dt38'));kids.forEach(function(k){if(k.getBoundingClientRect().bottom>r.bottom+1)ov++});
+     (rows[Math.round(r.top)]=rows[Math.round(r.top)]||[]).push(r)});
+    const tops=Object.keys(rows).map(Number).sort(function(a,b){return a-b});
+    tops.forEach(function(t,i){if(i===0)return;const prev=rows[tops[i-1]].reduce(function(m,r){return Math.max(m,r.bottom)},0);if(prev>t+1)ov++});
+    out.tabs[ct[0]]={cards:cards.length,ov:ov,nostat:nostat,dt:dt,dtbad:dtbad};
+    if(ov)out.err.push('overlap in '+ct[0]);if(nostat)out.err.push('card without numbers in '+ct[0]);if(dtbad)out.err.push('finish date not under name in '+ct[0]);if(!dt)out.err.push('no queued card with a date in '+ct[0])})
+  }catch(e){out.err.push(String(e&&e.message||e))}
+  P3.report('P3T98',out)},4000)}
 })();

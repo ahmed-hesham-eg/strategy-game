@@ -770,3 +770,11 @@ The gender defect was two handlers, not a sentence. pk75 registered its own open
 - Every figure has its own sentence about the acts the running systems record. The general and the spymaster had no line for a tax change, so their rows fell back to whatever they remembered last, which is how six rows could end up reading the same. Both now speak for a tax rise and a tax cut in their own interest: the general about the barracks budget, the spymaster about money that moves being easier to follow.
 - The list needed a shorter sentence than the letter, so the tax acts carry a short form that the row uses and the letter keeps the full one. "The money is welcome. How you took it is not." is the row; the letter still says the merchant line.
 - Rows are two lines at phone width and one at desktop, and the list card grows with the viewport in portrait and short landscape so six two-line rows fit without clipping. Gate #p3t97y6 raises the tax on day 2, opens the real People entry and fails unless six distinct day lines render, with no row empty and no doubled day.
+
+## 44. Build cards copy MA 3's numbers, and rows stop overlapping (pk88, lane/provinces)
+- Per-province construction was dropped before any code: MA 3 has one country-wide build list and one national pool. The idea is parked in IDEAS.md.
+- Cause of the overlapping rows: a later rule fixed every build card at 120px while the card needs about 160px, so names were cut by the row below at both sizes. Cards now size to their content and the grid scrolls. Alternative: shrink the art further; rejected because it would change the look he likes.
+- Every non-Power card now shows its own production per day and its own electricity use under the name (Power cards already showed output). The numbers are the same ones the Build dialog uses (base output times the economy research bonus).
+- The finish-date badge is one block under the card, in the same place on every tab (it was absolutely positioned and clipped on Industry).
+- Not changed, waiting for the owner's answer: the "No deposit" tag and the Industry header (production sum). Instantly stays priced in gold (earlier decision).
+- Gate #p3t98 queues one build per tab, then fails on any overlapping row, any card without its numbers, or any tab without a date under a queued card.
