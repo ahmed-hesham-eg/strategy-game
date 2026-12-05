@@ -3,7 +3,7 @@
 import re,sys,time
 FILES=['prem/strings_en.js','prem/prem_data.js','prem/prem60.js','prem/kit60.js','prem/end60.js','prem/sum13.js']
 EXTRA_CACHE=['prem/mig59.js']  # precached by the service worker but loaded on demand (Arabic save migration map)
-CSS=['prem/prem60.css','prem/kit60.css']
+CSS=['prem/prem60.css','prem/kit60.css','prem/look1.css']
 EARLY_CSS=['prem/early60.css']
 EARLY_JS=['prem/early60.js']
 h=open('index.html').read()

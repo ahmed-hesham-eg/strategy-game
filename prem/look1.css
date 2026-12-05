@@ -1,0 +1,42 @@
+/* look1: MA 3 shared layer (stage 1). Colours sampled from Ahmed's refs (ref04, 05, 07, 12, 14, 19). CSS only. Loads last.
+   Palette: bar #433744..#4c424c, edge #565155, parchment #d5bd91, card #e3cfab, teal #51847c, gold #deb464, frame #987d4f. */
+:root{--l1f:Roboto,"Helvetica Neue",Arial,"Segoe UI",system-ui,sans-serif}
+/* type: one sans for every UI surface (the map's own SVG labels are not listed here) */
+html body #top,html body #top *,html body #date,html body #bl *,html body #nav *,html body #hudl *,html body #hudr *,html body #stat *,html body #newsbar,html body #newsbar *,html body .dlg,html body .dlg *,html body .layer *,html body .btn,html body #toast{font-family:var(--l1f)!important;letter-spacing:0!important}
+/* top bar: flat plum-grey strip, 1px lighter lower edge, white sans numbers, down chevrons */
+html body #top#top{background:linear-gradient(#4c424c,#433744)!important;border:0!important;border-bottom:1px solid #565155!important;box-shadow:none!important;height:auto!important;min-height:clamp(28px,5.1vh,34px)!important;padding:0 64px!important}
+html body #topin#topin{height:auto!important;min-height:28px;flex-wrap:wrap!important;row-gap:1px!important;align-content:center!important}
+html body #topin#topin>.cnt{font-size:clamp(13px,3.4vh,19px)!important;font-weight:500!important;text-shadow:none!important;color:#fff!important}
+html body #topin>.cnt>svg:first-child:not(:last-child){transform:rotate(180deg)}
+html body #topin>.sep{display:block!important;width:1px!important;height:70%!important;margin:0 6px!important;background:#5f565f!important}
+/* date strip and speed buttons */
+html body #date#date,html body #br#br #date#date{background:#433744!important;color:#fff!important;font-weight:500!important;text-shadow:none!important;padding:3px 8px 3px 12px!important;border-radius:6px 0 0 6px!important;width:auto!important;margin:0 0 4px auto!important;align-self:flex-end}
+/* panel frame: parchment, bronze frame, inner line */
+html body .dlg#x,html body .dlg{background:linear-gradient(#d9c298,#d1b98c)!important;border:4px solid #987d4f!important;border-color:#b8995a #987d4f #8a6f43 #b8995a!important;border-radius:8px!important;box-shadow:0 0 0 1px #5b4526,0 6px 14px rgba(0,0,0,.5),inset 0 0 0 2px #c3a56d!important;color:#5a4f45!important}
+html body .dlg .pt,html body .dlg .mbody,html body .dlg .sbody{color:#5a4f45}
+/* title: plain dark-grey centred title on the parchment (ref05 build dialog); teal ribbon only where MA 3 shows it with flags (ref12 country panel) */
+html body .dlg>.bn{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;height:auto!important;min-height:30px;margin:6px 34px 2px!important}
+html body .dlg>.bn span{color:#5a4f45!important;font-weight:500!important;font-size:clamp(17px,4.4vh,26px)!important;text-shadow:none!important;padding:0 4px!important}
+html body .dlg:has(.bn .m3fl)>.bn{background:linear-gradient(#5a8a88,#4f8281)!important;border-top:1px solid #8fb5b0!important;border-bottom:1px solid #3d6a6a!important;box-shadow:0 2px 3px rgba(0,0,0,.35)!important;height:30px!important;margin:6px 6px 0!important}
+html body .dlg:has(.bn .m3fl)>.bn span{color:#f3ede0!important;font-weight:700!important;font-size:clamp(11px,3.2vw,15px)!important;text-shadow:0 1px 1px rgba(0,0,0,.35)!important;line-height:1.15!important}
+/* ribbon folded tails (ref07, ref12): dark teal triangles under each end */
+html body .dlg:has(.bn .m3fl)>.bn{position:relative!important;overflow:visible!important}
+html body .dlg:has(.bn .m3fl)>.bn:before,html body .dlg:has(.bn .m3fl)>.bn:after{content:"";position:absolute;bottom:-7px;width:0;height:0;border-top:7px solid #35605c;border-bottom:0}
+html body .dlg:has(.bn .m3fl)>.bn:before{left:-6px;border-right:7px solid transparent}
+html body .dlg:has(.bn .m3fl)>.bn:after{right:-6px;border-left:7px solid transparent}
+/* close: round teal, white X (ref05) */
+html body .xb{background:radial-gradient(circle at 40% 30%,#8db5af,#4f857e 70%)!important;border:2px solid #2f5c57!important;box-shadow:0 2px 4px rgba(0,0,0,.55),inset 0 0 0 1px #a7c9c3!important;top:-16px!important;right:-16px!important;z-index:40!important}
+/* small stepper buttons (Max / +10): teal like MA 3 (ref05) */
+html body .dlg .upbtn{background:linear-gradient(#5b958c,#3d756d)!important;border:1px solid #27504a!important;border-radius:4px!important;color:#f2efe2!important;text-shadow:0 1px 1px rgba(0,0,0,.4)!important;box-shadow:0 2px 2px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.3)!important;font-weight:600!important}
+/* cards and rows inside panels: cream */
+html body .dlg .row,html body .dlg .rcard{background:#e3cfab!important;border-color:#cdb68a!important}
+html body .dlg .rname,html body .dlg .rcost{background:#ead8b6!important;color:#5a4f45!important;font-weight:600!important}
+/* buttons: role colours. gold = premium, teal = confirm, cream = neutral */
+html body .btn{border:1px solid #6b5230!important;border-radius:4px!important;box-shadow:0 2px 2px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35)!important;font-weight:600!important;text-shadow:0 1px 1px rgba(0,0,0,.4)!important}
+html body .btn.gold{background:linear-gradient(#f0c46e,#d9a24c)!important;border-color:#8a6a2c!important}
+html body .btn.green,html body .btn.teal{background:linear-gradient(#5b958c,#3d756d)!important;border-color:#27504a!important}
+html body .btn.gray{background:linear-gradient(#efe0bf,#d9c59b)!important;border-color:#a78b58!important;color:#5a4f45!important;text-shadow:none!important}
+/* bottom-left menu buttons: orange-cream bevel (ref04) */
+html body #bot#bot #bl .qb,html body #bot#bot #bl .qb:not(.q1):not(.q2):not(.q3){background:linear-gradient(#f3cf92,#dca95e)!important;border:1px solid #b27c36!important;border-radius:6px!important;box-shadow:0 2px 2px rgba(0,0,0,.5),inset 0 1px 0 #fbe6bb!important}
+html body .btn.sm.gold{background:linear-gradient(#5b958c,#3d756d)!important;border-color:#27504a!important}
+html body #bot#bot #bl .qb:nth-child(n+4),html body #bot#bot #bl .qb:nth-child(n+4):not(.q1):not(.q2):not(.q3){background:linear-gradient(#4f8f87,#3a766f)!important;border:1px solid #2b5a54!important;box-shadow:0 2px 2px rgba(0,0,0,.5),inset 0 1px 0 #7fb3ac!important}
