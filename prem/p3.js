@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('p3.js@20261205155500');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('p3.js@20261205173500');/*bld*/
 
 /* p3_10_core.js (builder 2, phase 3, ideas 21-32): shared helpers, state S.p3 and the "Grand strategy" hub (Menu > Grand strategy).
    Every phase-3 system registers a screen here with P3.reg(). All state lives in S.p3 so it is saved and loaded with the game. */
@@ -2825,6 +2825,7 @@ function memSum(f){let s=0;f.mem.forEach(function(m){s+=m.v>0?m.v:m.v*1.4});retu
 function tick(){
  if(!MY||S.over||!S.day)return;
  try{lateWrap()}catch(e){}
+ try{injectCSS()}catch(e){}
  const list=all();
  list.forEach(function(f){
   remember(f);
@@ -2847,6 +2848,19 @@ function tick(){
  if(on('party'))S.appr=Math.max(0,Math.min(100,(S.appr||50)+0.02));
 }
 P3.onDay(tick);
+/* a letter you cannot answer is worse than no letter: the pane scrolls, the answer stays pinned,
+   and the shadow at the foot of the pane says there is more above the buttons */
+function injectCSS(){
+ if(document.getElementById('p97css'))return;
+ const s=document.createElement('style');s.id='p97css';
+ s.textContent='#f2 .dlg.mdl{overflow-y:auto!important;max-height:calc(100dvh - 10px)!important}'
+  +'#f2 .ibody{min-height:0!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;box-shadow:inset 0 -18px 14px -16px rgba(60,40,10,.6)}'
+  +'#f2 .mfoot{flex:none}'
+  +'.p97pin{position:sticky;bottom:0;margin-top:6px;padding:6px 0 2px;background:linear-gradient(rgba(246,231,198,0),#f6e7c6 45%)}'
+  +'#f2 .p97pin .btn{min-height:36px;display:flex;align-items:center;justify-content:center}';
+ (document.head||document.documentElement).appendChild(s);
+}
+try{injectCSS()}catch(e){}
 
 /* ---------- answer hook ---------- */
 const _p9=pick9;
@@ -2994,6 +3008,14 @@ const TURN=35,WITH=70,STEADY=55,DOUBT=40;
 const ROLES={gen:'Chief of the general staff',fin:'Finance minister',spy:'Spymaster',party:'Party chairman',for:'Foreign minister',opp:'Opposition leader'};
 const POSTS={def:'gen',fin:'fin',for:'for',int:'spy'};
 const KEYS=['gen','fin','spy','party','for','opp'];
+const SEX={party:'f',for:'f'};
+function sex(k){return SEX[k]||'m'}
+function G(k){const s=sex(k)==='f';return {he:s?'she':'he',him:s?'her':'him',his:s?'her':'his',He:s?'She':'He',His:s?'Her':'His',himself:s?'herself':'himself'}}
+function V(k,t){const g=G(k);return String(t==null?'':t).replace(/~(he|him|his|He|His|himself)~/g,function(m,x){return g[x]})}
+function cap(t){t=String(t||'');return t.charAt(0).toUpperCase()+t.slice(1)}
+function low(t){t=String(t||'');return t.charAt(0).toLowerCase()+t.slice(1)}
+function tidy(t){return cap(String(t||'').replace(/^Day\s+\d+:\s*/i,'').replace(/^On day\s+\d+,\s*/i,'').replace(/\s+on day\s+\d+/gi,''))}
+
 function fig(k){return CH.fig(k)}
 function all(){return KEYS.map(fig)}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
@@ -3005,7 +3027,7 @@ function pct(v){return Math.round(v)+'%'}
 function portrait(k,sz,ring){
  const f=fig(k);sz=sz||56;
  let svg='';
- try{svg=(window.LEAD26&&LEAD26.face)?LEAD26.face({h:hash('p97'+k+(f.n||'')),g:f.g||'m'},sz):''}catch(e){}
+ try{svg=(window.LEAD26&&LEAD26.face)?LEAD26.face({h:hash('p97'+k+(f.n||'')),g:sex(k)},sz):''}catch(e){}
  if(!svg){const ini=String(f.n||'?').split(/\s+/).map(function(w){return w.charAt(0)}).slice(0,2).join('').toUpperCase();
   svg='<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 40 40"><rect width="40" height="40" fill="#d8cbaa"/><text x="20" y="26" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#4a3712">'+ini+'</text></svg>'}
  const bd=ring?'3px':'2px';
@@ -3120,10 +3142,9 @@ const ACTS={
   party:[-7,function(c){return 'You cleared out a minister on day '+c.d+' and called it reform. The party found out from the news.'}],
   opp:[2,function(c){return 'A minister fell on day '+c.d+'. I will ask who replaces him before I say anything kind.'}]}}};
 
-function lead(t){return String(t||'').replace(/^Day\s+\d+:\s*/i,'').replace(/^Day\s+\d+,\s*/i,'')}
 function memAdd(f,n,c){
  const A=ACTS[n]&&ACTS[n].who[f.k];if(!A)return null;
- const t=lead(A[1](c||{}));const v=A[0];
+ const t=tidy(A[1](c||{}));const v=A[0];
  f.acts=f.acts||[];
  f.acts.unshift({d:(c&&c.d)||S.day||0,n:n,t:t,v:v});
  if(f.acts.length>14)f.acts.pop();
@@ -3131,8 +3152,8 @@ function memAdd(f,n,c){
  return {t:t,v:v};
 }
 function memAll(f){
- const a=(f.mem||[]).map(function(x){return {d:x.d,t:lead(x.t),v:x.v,src:'d'}})
-  .concat((f.acts||[]).map(function(x){return {d:x.d,t:lead(x.t),v:x.v,src:'a'}}));
+ const a=(f.mem||[]).map(function(x){return {d:x.d,t:tidy(x.t),v:x.v,src:'d'}})
+  .concat((f.acts||[]).map(function(x){return {d:x.d,t:tidy(x.t),v:x.v,src:'a'}}));
  a.sort(function(x,y){return y.d-x.d});
  return a;
 }
@@ -3191,6 +3212,14 @@ function answeredToday(sig){
 const PROMISE={tone_bread:{t:'work and bread',break:['subsidy_cut','tax_up'],who:['party','opp']},
  tone_law:{t:'law and unity',break:['arrests','media_restricted'],who:['opp','party']},
  tone_iron:{t:'order above everything',break:['media_freed','subsidy_restored'],who:['gen','party']}};
+const ACTWORD={subsidy_cut:'the subsidy cut',tax_up:'the tax rise',arrests:'the arrests',media_restricted:'the press order',media_freed:'the day the press order came off',subsidy_restored:'the subsidy you put back'};
+/* each of them says it differently: the party hears it at the doors, the opposition hears it as a
+   speech it can quote, the general hears it as an order he had to execute */
+const BROKEN={
+ party:function(d0,d,aw,t){return 'On day '+d0+' I asked every district to vote for '+t+'. On day '+d+' you signed '+aw+'. They will ask me about it at every door and I will not have an answer.'},
+ opp:function(d0,d,aw,t){return 'You campaigned on '+t+' on day '+d0+'. On day '+d+' you signed '+aw+'. I will not let anyone forget which of those two days came second.'},
+ gen:function(d0,d,aw,t){return 'You promised '+t+' on day '+d0+'. On day '+d+' you signed '+aw+'. My officers do not read manifestos. They read orders, and they read this one.'}
+};
 function breakPromises(){
  const st=ST(),fl=S.fl10||{};
  Object.keys(PROMISE).forEach(function(k){
@@ -3203,7 +3232,7 @@ function breakPromises(){
    st.prom[key]=S.day;
    P.who.forEach(function(wk){
     const f=fig(wk);if(!f)return;
-    const line='On day '+d0+' you promised '+P.t+'. On day '+S.day+' you did the opposite. I have kept both days in the file.';
+    const line=(BROKEN[wk]||BROKEN.opp)(d0,S.day,ACTWORD[act]||'the opposite',P.t);
     f.acts=f.acts||[];f.acts.unshift({d:S.day,n:'broken_'+k,t:line,v:-10});if(f.acts.length>14)f.acts.pop();
     f.loy=clamp(f.loy-10,0,100);
     P3.inbox('politics',f.n+': your promise',line,null,ROLES[wk]);
@@ -3223,14 +3252,14 @@ const DEMAND={
   eff:function(){return 'Defence spending rises one level; the army gains strength and the general stays.'},
   grant:function(){S.min.def=Math.min(10,((S.min.def||1)+1));try{w47().loy=Math.min(100,w47().loy+3)}catch(e){}},
   gain:16,lose:14,loseWhat:'the army loses two points of loyalty',
- refuse:function(){try{w47().loy=Math.max(0,w47().loy-2)}catch(e){}},
+ refuse:function(){try{w47().loy=Math.max(0,w47().loy-2)}catch(e){}try{p410().cor=Math.min(100,p410().cor+1)}catch(e){}},
  voice:function(m){return 'I have signed every order you gave me. Now sign one of mine: '+this.want()}},
  fin:{cat:'economy',ask:'Publish the books',
   want:function(){return 'Publish the full accounts, including the lines you have been keeping out of them.'},
   cost:function(){return {appr:-1}},
   eff:function(){return 'Corruption falls and the treasury becomes explainable; the country reads bad news in one morning.'},
   grant:function(){try{p410().cor=Math.max(0,p410().cor-3)}catch(e){}S.appr=Math.max(0,(S.appr||50)-1)},
-  gain:15,lose:12,loseWhat:'the audit stays buried and so does his signature',
+  gain:15,lose:12,loseWhat:'the audit stays buried and so does ~his~ signature',
  refuse:function(){try{p410().cor=Math.min(100,p410().cor+1)}catch(e){}},
   voice:function(m){return 'I cannot defend a budget I did not see. Publish it, or find a minister who will sign blind.'}},
  spy:{cat:'politics',ask:'Close the archive',
@@ -3238,31 +3267,31 @@ const DEMAND={
   cost:function(){return {appr:-1}},
   eff:function(){return 'The service goes quiet and the leaks stop; the press loses its best source and says so.'},
   grant:function(){(S.fl10||(S.fl10={})).archive_sealed=S.day;S.appr=Math.max(0,(S.appr||50)-1)},
-  gain:15,lose:14,loseWhat:'his officers start talking to people you cannot see',
+  gain:15,lose:14,loseWhat:'~his~ officers start talking to people you cannot see',
  refuse:function(){try{p410().cor=Math.min(100,p410().cor+2)}catch(e){}},
   voice:function(m){return 'Two of my officers were named last month. Seal the archive and I will answer your telephone again.'}},
  party:{cat:'politics',ask:'Fund the districts',
   want:function(){return 'Send the districts the money they were promised before the last vote.'},
   cost:function(){return {coins:Math.max(2000,Math.round((S.coins||0)*.03))}},
-  eff:function(){return 'The party machine works for you again; the opposition calls it buying the next election.'},
-  grant:function(){S.opp=Math.min(75,(S.opp||45)+2)},
+  eff:function(){return 'Public mood rises one point and the branches are back on the doors; the opposition gains two points and calls it buying the next election.'},
+  grant:function(){S.appr=Math.min(100,(S.appr||50)+1);S.opp=Math.min(75,(S.opp||45)+2)},
   gain:16,lose:15,loseWhat:'the branches stop answering the ministry',
- refuse:function(){},
+ refuse:function(){try{p410().cor=Math.min(100,p410().cor+1)}catch(e){}},
   voice:function(m){return 'You asked the districts for votes and they gave them. They are asking for the money now, and I am asking you.'}},
  for:{cat:'diplomacy',ask:'Restore the aid line',
   want:function(){return 'Put the aid line back and let me keep the promises I made in '+topPartners(3).map(cname).join(', ')+'.'},
   cost:function(){return {coins:Math.max(2000,Math.round((S.coins||0)*.02))}},
-  eff:function(){return 'Relations with your closest partners rise and your word holds.'},
+  eff:function(){return 'Relations with '+topPartners(3).map(cname).join(', ')+' rise five points each and your word holds.'},
   grant:function(){topPartners(3).forEach(function(iso){try{relEv22(iso,5)}catch(e){}})},
-  gain:14,lose:12,loseWhat:'two capitals stop taking his calls',
- refuse:function(){},
+  gain:14,lose:12,loseWhat:'two capitals stop taking ~his~ calls',
+ refuse:function(){try{p410().cor=Math.min(100,p410().cor+1)}catch(e){}},
   voice:function(m){return 'I have three capitals asking whether this government still keeps its word. I would like to answer them.'}},
  opp:{cat:'politics',ask:'Release the detainees',
   want:function(){return 'Release the people held without charge and let the courts do their work.'},
   cost:function(){return {appr:-1}},
   eff:function(){return 'The street calms and the opposition works with you; the party and the army both dislike it.'},
   grant:function(){S.appr=Math.min(100,(S.appr||50)+2);try{w47().loy=Math.max(0,w47().loy-2)}catch(e){};const p=fig('party');p.loy=clamp(p.loy-8,0,100)},
-  gain:18,lose:16,loseWhat:'he takes the case to the street and the seats follow',
+  gain:18,lose:16,loseWhat:'~he~ takes the case to the street and the seats follow',
  refuse:function(){S.opp=Math.min(75,(S.opp||45)+2)},
   voice:function(m){return 'There are people in your prisons who have not been charged. I am asking you, before I start naming them from a platform.'}}};
 
@@ -3273,6 +3302,62 @@ function grievance(f){
  return all_[0]||null;
 }
 function demandOpen(){return KEYS.map(fig).filter(function(f){return f.dem&&f.dem.open})[0]||null}
+/* the letter is not one form with six names on it: the general sends an order, the finance minister
+   sends a memorandum, the spymaster sends a note, the party chairman forwards a grievance, the foreign
+   minister sends a briefing and the opposition leader writes something he intends to read out loud. */
+const FRAME={
+ gen:{memLab:'The staff file says',body:function(f,D,mem,cost){
+  return '<p class="pt" style="font-size:10.5px;letter-spacing:.08em;opacity:.7">FROM THE GENERAL STAFF &middot; TO THE PRESIDENT</p>'
+   +'<p class="pt" style="font-size:12px">'+D.voice()+'</p>'
+   +'<p class="pt" style="font-size:12px"><b>Order to be signed:</b> '+D.want()+'</p>'
+   +mem
+   +'<p class="pt" style="font-size:12px"><b>The price:</b> '+cost+'. <b>What it buys:</b> '+D.eff()+'</p>'
+   +'<p class="pt" style="font-size:12px">Sign it and the line holds. Refuse and '+D.loseWhat+'.</p>'}},
+ fin:{memLab:'Against the record',body:function(f,D,mem,cost){
+  return '<p class="pt" style="font-size:10.5px;letter-spacing:.08em;opacity:.7">MEMORANDUM &middot; MINISTRY OF FINANCE</p>'
+   +'<p class="pt" style="font-size:12px"><b>Item one.</b> '+D.want()+'</p>'
+   +'<p class="pt" style="font-size:12px">'+D.voice()+'</p>'
+   +mem
+   +'<p class="pt" style="font-size:12px"><b>Cost:</b> '+cost+'. <b>Effect:</b> '+D.eff()+'</p>'
+   +'<p class="pt" style="font-size:12px">I will have it done before the week is out. If you refuse, '+D.loseWhat+', and the next memorandum will be shorter than this one.</p>'}},
+ spy:{memLab:'You will remember',body:function(f,D,mem,cost){
+  return '<p class="pt" style="font-size:12px">A note, not a letter. It will not be filed.</p>'
+   +'<p class="pt" style="font-size:12px">'+D.want()+'</p>'
+   +mem
+   +'<p class="pt" style="font-size:12px"><b>What it costs:</b> '+cost+'. <b>What it changes:</b> '+D.eff()+'</p>'
+   +'<p class="pt" style="font-size:12px">Nothing else is written down. Refuse and '+D.loseWhat+'.</p>'}},
+ party:{memLab:'The districts have not forgotten',body:function(f,D,mem,cost){
+  return '<p class="pt" style="font-size:12px">The branches have written to me twice this month. I am forwarding what they are asking for instead of answering it myself.</p>'
+   +'<p class="pt" style="font-size:12px"><b>What they are asking for:</b> '+D.want()+'</p>'
+   +mem
+   +'<p class="pt" style="font-size:12px"><b>What it takes:</b> '+cost+'. <b>What they will do for you again:</b> '+D.eff()+'</p>'
+   +'<p class="pt" style="font-size:12px">Grant it and the doors open on Monday. Refuse and '+D.loseWhat+'.</p>'}},
+ for:{memLab:'Background',body:function(f,D,mem,cost){
+  return '<p class="pt" style="font-size:10.5px;letter-spacing:.08em;opacity:.7">BRIEFING &middot; FOREIGN MINISTRY</p>'
+   +'<p class="pt" style="font-size:12px"><b>The ask:</b> '+D.want()+'</p>'
+   +mem
+   +'<p class="pt" style="font-size:12px">'+D.voice()+'</p>'
+   +'<p class="pt" style="font-size:12px"><b>Cost:</b> '+cost+'. <b>If granted:</b> '+D.eff()+'</p>'
+   +'<p class="pt" style="font-size:12px">The capitals are waiting for an answer. I would rather send them this one than a denial. Refuse and '+D.loseWhat+'.</p>'}},
+ opp:{memLab:'You will remember',body:function(f,D,mem,cost){
+  return '<p class="pt" style="font-size:12px">I am putting this in writing because I intend to say it out loud.</p>'
+   +'<p class="pt" style="font-size:12px"><b>What I am asking for:</b> '+D.want()+'</p>'
+   +mem
+   +'<p class="pt" style="font-size:12px"><b>What it would cost you:</b> '+cost+'. <b>What it would change:</b> '+D.eff()+'</p>'
+   +'<p class="pt" style="font-size:12px">Grant it and I will say in public that you listened. Refuse and '+D.loseWhat+'.</p>'}}};
+function letterBody(f,D,g){
+ const k=f.k,st=stance(k),cost=D.cost();
+ const costTxt=cost.coins?money(cost.coins)+' coins':'one point of public mood';
+ const mem=g?'<p class="pt" style="font-size:12px"><b>'+(FRAME[k]?FRAME[k].memLab:'What ~he~ remembers')+':</b> '+(g.d>0?'day '+g.d+', '+low(tidy(g.t)):'the day you took office, '+low(tidy(g.t)))+'</p>':'';
+ const head='<div style="display:flex;gap:8px;align-items:flex-start">'+portrait(k,54)
+  +'<div style="min-width:0"><div style="font-size:13px;font-weight:700">'+f.n+'</div>'
+  +'<div style="font-size:11px;opacity:.85">'+ROLES[k]+' &middot; <b style="color:'+STANCE_COL[st]+'">'+STANCE[st]+'</b></div></div></div>';
+ const body=(FRAME[k]||FRAME.opp).body(f,D,V(k,mem),costTxt);
+ const vh=window.innerHeight||700, mh=Math.round(vh*(vh<620?.36:.5));
+ const pane='<div class="p97let" style="max-height:'+mh+'px;overflow-y:auto;-webkit-overflow-scrolling:touch;box-shadow:inset 0 -16px 12px -14px rgba(60,40,10,.65);padding-right:2px">'+body+'</div>';
+ const pin='<div class="p97pin"><div class="btn gold" style="font-size:12px;min-height:38px;display:flex;align-items:center;justify-content:center" onclick="P3CH2.letter(\''+k+'\')">Answer this letter</div></div>';
+ return head+pane+pin;
+}
 function fireDemand(f){
  const D=DEMAND[f.k];if(!D)return false;
  const g=grievance(f);if(!g)return false;
@@ -3281,18 +3366,35 @@ function fireDemand(f){
  f.dem={id:id,day:S.day||0,open:1,mem:g.t};
  const before=STANCE[stance(f.k)];
  const cost=D.cost(),costTxt=cost.coins?money(cost.coins)+' coins':'one point of public mood';
- const body='<div style="display:flex;gap:8px;align-items:flex-start">'+portrait(f.k,54)
-  +'<div style="min-width:0"><div style="font-size:13px;font-weight:700">'+f.n+'</div>'
-  +'<div style="font-size:11px;opacity:.85">'+ROLES[f.k]+' &middot; <b style="color:'+STANCE_COL[stance(f.k)]+'">'+before+'</b></div></div></div>'
-  +'<p class="pt" style="font-size:12px;margin-top:6px"><i>'+D.voice()+'</i></p>'
-  +'<p class="pt" style="font-size:12px"><b>What he remembers:</b> day '+g.d+', '+lead(g.t)+'</p>'
-  +'<p class="pt" style="font-size:12px"><b>What it costs you:</b> '+costTxt+'. <b>What it changes:</b> '+D.eff()+'</p>'
-  +'<p class="pt" style="font-size:11px;opacity:.85">Grant it and he stays at your side. Refuse and '+D.loseWhat+'.</p>'
-  +'<div style="display:flex;gap:6px;margin-top:6px"><div class="btn green" style="flex:1;font-size:12px" onclick="P3CH2.answer(\''+f.k+'\',1)">Grant it</div>'
-  +'<div class="btn red" style="flex:1;font-size:12px" onclick="P3CH2.answer(\''+f.k+'\',0)">Refuse</div></div>';
+ const body=letterBody(f,D,g);
  try{inbox10({cat:D.cat,title:f.n+' asks: '+D.ask,from:ROLES[f.k],chd:id,chk:f.k,body:body})}catch(e){}
  try{wnews(f.n+' has asked the president for '+D.ask.toLowerCase()+'.')}catch(e){}
  return true;
+}
+
+/* the letter card: the mail carries the words, this carries the decision, and it is laid out by the
+   same dialog every other screen uses, so the answer is on screen at 390 and at 844 without scrolling */
+function openLetter(k){
+ const f=fig(k),D=DEMAND[k];if(!f||!D)return;
+ if(!f.dem||!f.dem.open){try{toast('That letter has been answered')}catch(e){}return}
+ const g=grievance(f),cost=D.cost();
+ const costTxt=cost.coins?money(cost.coins)+' coins':'one point of public mood';
+ const mem=g?'<p class="pt" style="font-size:12px"><b>'+(FRAME[k]?FRAME[k].memLab:'What ~he~ remembers')+':</b> '+(g.d>0?'day '+g.d+', '+low(tidy(g.t)):'the day you took office, '+low(tidy(g.t)))+'</p>':'';
+ let h='<div style="display:flex;gap:9px;align-items:flex-start">'+portrait(k,56)
+  +'<div style="min-width:0"><div style="font-size:13px;font-weight:700">'+f.n+'</div>'
+  +'<div style="font-size:11px;opacity:.85">'+ROLES[k]+' &middot; <b style="color:'+STANCE_COL[stance(k)]+'">'+STANCE[stance(k)]+'</b></div></div></div>';
+ h+='<p class="pt" style="font-size:12px;margin-top:4px"><i>'+D.voice()+'</i></p>';
+ h+='<p class="pt" style="font-size:12px"><b>What '+V(k,'~he~')+' is asking for:</b> '+D.want()+'</p>';
+ h+=V(k,mem);
+ h+='<p class="pt" style="font-size:12px"><b>What it costs you:</b> '+costTxt+'. <b>What it changes:</b> '+D.eff()+'</p>';
+ h+='<p class="pt" style="font-size:12px">Grant it and '+V(k,'~he~')+' stays at your side. Refuse and '+V(k,D.loseWhat)+', and corruption rises a point.</p>';
+ const foot='<div class="mfoot" style="flex-wrap:nowrap;gap:8px">'
+  +'<div class="btn green" style="flex:1;font-size:12px;min-height:38px;display:flex;align-items:center;justify-content:center" onclick="P3CH2.answer(\''+k+'\',1)">Grant it</div>'
+  +'<div class="btn red" style="flex:1;font-size:12px;min-height:38px;display:flex;align-items:center;justify-content:center" onclick="P3CH2.answer(\''+k+'\',0)">Refuse</div>'
+  +'<div class="btn" style="flex:0 0 auto;font-size:12px;min-height:38px;display:flex;align-items:center;justify-content:center" onclick="closeModal()">Later</div></div>';
+ const wrap='<div class="bn"><span>'+f.n+' asks: '+D.ask+'</span></div>'
+  +'<div class="ibody" style="flex-direction:column;overflow:auto;max-height:calc(100% - 96px)"><div class="itext" style="max-height:none;overflow:visible">'+h+'</div></div>'+foot;
+ try{fmodal(mdl(wrap,'min(560px,calc(100% - 16px))'))}catch(e){}
 }
 function answer(k,grant){
  const f=fig(k),D=DEMAND[k];if(!f||!D||!f.dem||!f.dem.open)return;
@@ -3304,10 +3406,10 @@ function answer(k,grant){
  else{try{D.refuse()}catch(e){}f.loy=clamp(f.loy-D.lose,0,100)}
  const after=STANCE[stance(k)];
  const out=grant
-  ?'<p class="pt" style="font-size:12px"><b>You granted it on day '+(S.day||0)+'.</b> '+D.eff()+' He is <b>'+after+'</b> now, and he knows who paid.</p><p class="pt" style="font-size:12px"><i>'+grantLine(k)+'</i></p>'
-  :'<p class="pt" style="font-size:12px"><b>You refused on day '+(S.day||0)+'.</b> '+D.loseWhat+'. He is <b>'+after+'</b> now.</p><p class="pt" style="font-size:12px"><i>'+refuseLine(k)+'</i></p>';
+  ?'<p class="pt" style="font-size:12px"><b>You granted it on day '+(S.day||0)+'.</b> '+D.eff()+' '+V(k,'~He~')+' is <b>'+after+'</b> now, and '+V(k,'~he~')+' knows who paid.</p><p class="pt" style="font-size:12px"><i>'+grantLine(k)+'</i></p>'
+  :'<p class="pt" style="font-size:12px"><b>You refused on day '+(S.day||0)+'.</b> '+V(k,D.loseWhat)+', and corruption rises a point. '+V(k,'~He~')+' is <b>'+after+'</b> now.</p><p class="pt" style="font-size:12px"><i>'+refuseLine(k)+'</i></p>';
  f.dem.open=0;f.dem.answer=grant?'granted':'refused';f.dem.ad=S.day||0;
- try{wnews(f.n+(grant?' got what he asked for.':' was refused.'))}catch(e){}
+ try{wnews(f.n+(grant?' got what '+V(k,'~he~')+' asked for.':' was refused.'))}catch(e){}
  const m=(S.inbox10||[]).find(function(x){return x.chd===f.dem.id});
  if(m){m.body='<div style="display:flex;gap:8px;align-items:flex-start">'+portrait(k,54)+'<div><div style="font-size:13px;font-weight:700">'+f.n+'</div><div style="font-size:11px;opacity:.85">'+ROLES[k]+' &middot; <b style="color:'+STANCE_COL[after]+'">'+after+'</b></div></div></div>'+out;m.read=1}
  updHUD();
@@ -3335,10 +3437,10 @@ function showRefuse(f,what,next){
   +'<div style="min-width:0"><div style="font-size:13px;font-weight:700">'+f.n+'</div>'
   +'<div style="font-size:11px;opacity:.85">'+ROLES[f.k]+' &middot; <b style="color:'+STANCE_COL[st]+'">'+STANCE[st]+'</b> &middot; loyalty '+Math.round(f.loy)+'</div>'
   +'<div style="font-size:12px;margin-top:3px"><i>'+stanceLine(f.k)+'</i></div></div></div>';
- h+='<p class="pt" style="font-size:12px;margin-top:6px"><b>What you asked:</b> '+what+'. <b>What he says:</b> not while things stand as they do.</p>';
- if(g)h+='<p class="pt" style="font-size:12px"><b>What he remembers:</b> day '+g.d+', '+lead(g.t)+'</p>';
- h+='<p class="pt" style="font-size:12px"><b>Your choices:</b> overrule him and he signs, at a cost of 10 loyalty and 1 point of public mood; or leave it and nothing happens. Granting his letter, or replacing him, is the way back.</p>';
- h+='<div style="display:flex;gap:6px;margin-top:6px"><div class="btn gold" style="flex:1;font-size:12px" onclick="P3CH2.overrule(\''+f.k+'\')">Overrule him</div><div class="btn green" style="flex:1;font-size:12px" onclick="closeModal()">Leave it</div></div></div>';
+ h+='<p class="pt" style="font-size:12px;margin-top:6px"><b>What you asked:</b> '+what+'. <b>What '+V(f.k,'~he~')+' says:</b> not while things stand as they do.</p>';
+ if(g)h+='<p class="pt" style="font-size:12px"><b>What '+V(f.k,'~he~')+' remembers:</b> day '+g.d+', '+tidy(g.t)+'</p>';
+ h+='<p class="pt" style="font-size:12px"><b>Your choices:</b> overrule '+V(f.k,'~him~')+' and '+V(f.k,'~he~')+' signs, at a cost of 10 loyalty and 1 point of public mood; or leave it and nothing happens. Granting '+V(f.k,'~his~')+' letter, or replacing '+V(f.k,'~him~')+', is the way back.</p>';
+ h+='<div style="display:flex;gap:6px;margin-top:6px"><div class="btn gold" style="flex:1;font-size:12px;min-height:36px" onclick="P3CH2.overrule(\''+f.k+'\')">Overrule '+V(f.k,'~him~')+'</div><div class="btn green" style="flex:1;font-size:12px" onclick="closeModal()">Leave it</div></div></div>';
  f.pendingNext=next;
  try{fmodal(mdl(h,'min(520px,calc(100% - 16px))'))}catch(e){}
 }
@@ -3439,7 +3541,7 @@ function peopleLine(){
  const list=all().slice().sort(function(x,y){return (y.loy||0)-(x.loy||0)});
  const worst=list[0],best=list[list.length-1],g=grievance(worst);
  let h='<p class="pt" style="font-size:12px;margin-top:6px;border-top:1px solid rgba(120,90,30,.3);padding-top:5px"><b>Your people.</b> '+worst.n+', '+ROLES[worst.k].toLowerCase()+', is at '+Math.round(worst.loy)+' ('+STANCE[stance(worst.k)].toLowerCase()+').';
- if(g)h+=' He is still carrying day '+g.d+': '+g.t;
+ if(g)h+=' '+V(worst.k,'~He~')+' is still carrying '+(g.d>0?'day '+g.d+': ':'the day you took office: ')+tidy(g.t)+'.';
  h+=' '+best.n+', '+ROLES[best.k].toLowerCase()+', is at '+Math.round(best.loy)+' and is '+STANCE[stance(best.k)].toLowerCase()+'.';
  const held=(fig('for').hold||[]).length;
  if(held)h+=' The foreign ministry is holding '+held+' letter'+(held>1?'s':'')+'.';
@@ -3463,7 +3565,7 @@ function openPeople(){
       +((nar||short)?'':'<div style="font-size:10px;color:#5a4a28;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:12px">'+ROLES[f.k]+'</div>')+(last?'<div style="font-size:9.5px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:11px">Day '+last.d+': '+last.t+'</div>':'<div style="font-size:9.5px;opacity:.7;line-height:11px">Nothing on file yet.</div>')
    +'<div style="display:flex;align-items:center;gap:6px;margin-top:1px"><div style="flex:1;min-width:0">'+P3.bar(f.loy/100,f.loy<TURN?'#b3261e':f.loy>=WITH?'#2a8a3a':'#b8912f',3)+'</div><div style="flex:none;font-size:10px;font-weight:700">'+Math.round(f.loy)+'</div></div>'
    +'</div>'
-   +'<div style="flex:none;cursor:pointer;font-size:10px;font-weight:700;color:#3a2a10;padding:4px 9px;border-radius:5px;border:1px solid #8a6b22;background:linear-gradient(#f6e4ac,#cfa74f 55%,#a5822f)" onclick="closeModal();P3CH2.talk(\''+f.k+'\')">Talk</div>'
+   +'<div style="flex:none;cursor:pointer;font-size:10px;font-weight:700;color:#3a2a10;padding:4px 9px;min-height:34px;min-width:52px;display:inline-flex;align-items:center;justify-content:center;border-radius:5px;border:1px solid #8a6b22;background:linear-gradient(#f6e4ac,#cfa74f 55%,#a5822f)" onclick="closeModal();P3CH2.talk(\''+f.k+'\')">Talk</div>'
    +'</div>';
  });
  if(!short)h+='<div style="font-size:10px;line-height:12px;opacity:.78;margin-top:3px">Above 70 they earn their bonus. Below 40 they start refusing. Below 35 they turn: a resignation, a leak, a defection, or worse if it is the general.</div>';
@@ -3479,17 +3581,17 @@ function openTalk(k){
  h+='<p class="pt" style="font-size:12px;margin:5px 0 2px"><i>'+stanceLine(k)+'</i></p>';
  h+=P3.bar(f.loy/100,f.loy<TURN?'#b3261e':f.loy>=WITH?'#2a8a3a':'#b8912f');
  h+='<div style="font-size:11px;margin:2px 0 4px">'+(f.loy>=WITH?'With you: '+(f.k==='gen'?'+2% battle strength':f.k==='fin'?'+2% income':f.k==='party'?'+0.02 mood a day':f.k==='opp'?'opposition seats fall slowly':'a quiet ministry'):f.loy<TURN?'About to turn.':'Steady. No bonus until loyalty passes 70.')+'</div>';
- if(f.dem&&f.dem.open)h+='<div style="font-size:11px;padding:4px 6px;border:1px solid #b8912f;border-radius:5px;margin-bottom:4px"><b>His letter is open:</b> '+(DEMAND[k]?DEMAND[k].ask:'')+'. Answer it in the mail.</div>';
+ if(f.dem&&f.dem.open)h+='<div style="font-size:11px;padding:4px 6px;border:1px solid #b8912f;border-radius:5px;margin-bottom:4px"><b>'+V(k,'~His~')+' letter is open:</b> '+(DEMAND[k]?DEMAND[k].ask:'')+'. <span style="text-decoration:underline;cursor:pointer;font-weight:700" onclick="P3CH2.letter(\''+k+'\')">Answer it here</span> or in the mail.</div>';
  if(f.hold&&f.hold.length)h+='<div style="font-size:11px;margin-bottom:4px"><b>Holding:</b> '+f.hold.length+' letter'+(f.hold.length>1?'s':'')+' from other capitals.</div>';
- h+='<div style="font-size:12px;font-weight:700;margin-top:4px">What they remember</div>';
+ h+='<div style="font-size:12px;font-weight:700;margin-top:4px">What '+V(k,'~he~')+' remembers</div>';
  if(!m.length)h+='<div style="font-size:11px;opacity:.8">Nothing yet. They are still deciding what kind of government this is.</div>';
  m.slice(0,8).forEach(function(x){h+=P3.row('<span style="font-size:11px">Day '+x.d+': '+x.t+'</span>','<span style="font-size:11px;color:'+(x.v>0?'#2e6a2a':'#a81818')+'">'+(x.v>0?'+':'')+x.v+'</span>')});
- h+='<div style="display:flex;gap:6px;margin-top:7px"><div class="btn gold" style="flex:1;font-size:12px" onclick="closeModal();P3CH2.ask(\''+k+'\')">Ask what he needs</div><div class="btn red" style="flex:1;font-size:12px" onclick="P3CH2.replace(\''+k+'\')">Replace him</div></div>';
+ h+='<div style="display:flex;gap:6px;margin-top:7px"><div class="btn gold" style="flex:1;font-size:12px;min-height:36px" onclick="closeModal();P3CH2.ask(\''+k+'\')">Ask what '+V(k,'~he~')+' needs</div><div class="btn red" style="flex:1;font-size:12px;min-height:36px" onclick="P3CH2.replace(\''+k+'\')">Replace '+V(k,'~him~')+'</div></div>';
  P3.card(f.n+' - '+r,h);
 }
 function ask(k){
  const f=fig(k),D=DEMAND[k];if(!D)return;
- if(f.dem&&f.dem.open){try{toast('His letter is already in your mail')}catch(e){}return}
+ if(f.dem&&f.dem.open){try{toast(V(k,'~His~')+' letter is already in your mail')}catch(e){}return}
  if(!grievance(f)){try{toast('He has nothing against you on file')}catch(e){}return}
  const st=ST();st.lastDemand=S.day||0;fireDemand(f);
  try{closeModal();openMail()}catch(e){}
@@ -3531,11 +3633,24 @@ CH.replace=function(f){
  return r;
 };
 CH.open=openPeople;CH.talk=openTalk;
-window.P3CH2={open:openPeople,talk:openTalk,answer:answer,overrule:overrule,ask:ask,replace:replace,
+window.P3CH2={open:openPeople,talk:openTalk,letter:openLetter,answer:answer,overrule:overrule,ask:ask,replace:replace,
  portrait:portrait,stance:stance,stanceLine:stanceLine,mem:memAll,acts:memAdd,watch:watch,
  fire:fireDemand,demandOpen:demandOpen,release:releaseHeld,peopleLine:peopleLine,ACTS:ACTS,DEMAND:DEMAND,
  grief:grievance,cabNames:cabNames};
 
+
+
+
+
+if(/^#p3t97x$/.test(location.hash)){setTimeout(function(){
+ try{
+  P3.testGame('EGY');P3.st().tut={i:0,done:1};closeModal();S.hoff=1;S.speed=0;
+  S.p3.story.nextDay=99999;S.d24next=99999;S.calm50=0;S.scene9=null;
+  all().forEach(function(f){f.dem=null});ST().lastDemand=-999;fig('gen').loy=44;fig('gen').over=-1;
+  P3CH2.acts(fig('gen'),'army_cut',{d:12,diff:'4000'});all().forEach(function(x){if(x.k!=='gen')x.loy=80});S.day=13;tick();
+  P3CH2.letter('gen');
+ }catch(e){console.log('p3t97x',e)}
+},1600)}
 
 /* ---------- 10. the gate ---------- */
 if(/^#p3t97$/.test(location.hash)){setTimeout(function(){
@@ -3585,8 +3700,10 @@ if(/^#p3t97b/.test(location.hash)){setTimeout(function(){
   const def0=S.min.def||1;S.day+=1;tick();
   const m=(S.inbox10||[]).find(function(x){return x.chd&&x.chk==='gen'});
   out.demand=!!m;if(!m)out.err.push('no demand letter at loyalty 44');
+  
   if(m&&String(m.body).indexOf(fig('gen').n)<0)out.err.push('the demand does not carry his name');
-  if(m&&String(m.body).indexOf('day '+(S.day-1))<0)out.err.push('the demand does not quote the memory day');
+  if(m&&String(m.body).indexOf('army lost 4000 men')<0)out.err.push('the demand does not quote what he remembers');
+  if(m&&/day 0\b/i.test(String(m.body)))out.err.push('a letter quotes day 0');
   const l0=fig('gen').loy;P3CH2.answer('gen',1);
   out.grant={def0:def0,def1:S.min.def,loy:Math.round(fig('gen').loy),open:!!(fig('gen').dem&&fig('gen').dem.open)};
   if(!(S.min.def>def0))out.err.push('granting the general did not raise defence spending');
