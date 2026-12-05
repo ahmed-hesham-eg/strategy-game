@@ -170,6 +170,7 @@ def main():
     ap.add_argument('--root', default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     ap.add_argument('--port', type=int, default=8796)
     ap.add_argument('--swallow-first', action='store_true')
+    ap.add_argument('--views', default='both', choices=['both', '1280', '390'])
     a = ap.parse_args()
     root = os.path.abspath(a.root)
     httpd = serve(root, a.port)
@@ -214,7 +215,8 @@ def main():
         b.ev("try{closeModal()}catch(e){}")
 
         # every panel's X, at both viewports: topmost at its own centre, and one press closes the panel
-        for (vw, vh) in ((1280, 576), (390, 844)):
+        VIEWS = {'both': [(1280, 576), (390, 844)], '1280': [(1280, 576)], '390': [(390, 844)]}[a.views]
+        for (vw, vh) in VIEWS:
          b.view(vw, vh); time.sleep(0.5)
          for label, opener in PANELS:
             b.ev("try{closeModal()}catch(e){}"); time.sleep(0.35)
@@ -234,7 +236,7 @@ def main():
             if left:
                 errs.append('%dx%d %s: the panel closed but left %s behind, a scrim outliving its dialog' % (vw, vh, label, left))
         # a tap while an overlay is open: one target, one outcome
-        for (vw, vh) in ((1280, 576), (390, 844)):
+        for (vw, vh) in VIEWS:
             b.view(vw, vh); time.sleep(0.5)
             bars = b.ev(BAR)
             if not isinstance(bars, list) or not bars:
@@ -316,7 +318,7 @@ def main():
     if errs:
         print('click_gate: FAIL ' + json.dumps(errs))
         return 1
-    print('click_gate: PASS one press lands on New Game, on a dialog Close, and on the X of all %d panels at 1280x576 and 390x844' % len(PANELS))
+    print('click_gate: PASS one press lands on New Game, on a dialog Close, and on the X of all %d panels (views: %s)' % (len(PANELS), a.views))
     return 0
 
 if __name__ == '__main__':
