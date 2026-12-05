@@ -34,11 +34,11 @@ var css=''
 +'.mbo .hm{position:absolute;right:calc(clamp(34px,11vw,52px) + 8px);bottom:4px;width:26px;height:26px;border-radius:4px;background:linear-gradient(#3f8a72,#245443);border:2px solid #6fb2a0;display:flex;align-items:center;justify-content:center;cursor:pointer}.mbo .hm svg{width:18px;height:18px}'
 +'.mbo .hi{position:absolute;left:4px;bottom:3px;right:calc(clamp(34px,11vw,52px) + 40px);font-size:10px;line-height:1.2;color:#fff;text-shadow:0 1px 2px #000}'
 +'.mbo.wide{grid-column:1/3}.mbo.wide .ban{height:56px}.mbo .hi{font-size:9px}.mbo .chip{display:flex;align-items:center;justify-content:center;gap:4px;margin:4px auto;width:max-content;padding:2px 10px;border-radius:10px;background:#2f7471;color:#fff;font-weight:700;font-size:12px}'
-+'.mbo .pips{max-width:340px;margin:0 auto;display:grid;grid-template-columns:repeat(20,1fr);gap:2px;padding:2px 6px 8px}.mbo .pips i{aspect-ratio:1;background:#1b4a4a;border:1px solid #0e2e2e;cursor:pointer}.mbo .pips i.f{background:#e8a92a;border-color:#8a5a0e}'
++'.mbo .pips{max-width:340px;margin:0 auto;display:grid;grid-template-columns:repeat(10,1fr);gap:4px;padding:2px 6px 8px}.mbo .pips i{aspect-ratio:1;min-height:26px;background:#1b4a4a;border:1px solid #0e2e2e;cursor:pointer}.mbo .pips.dim i.f{opacity:.45}.mbo .pipoff{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:40px;margin:0 0 8px;border-radius:7px;border:2px solid #6fb2a0;background:linear-gradient(#3f8a72,#245443);color:#fff;font-size:13px;cursor:pointer}.mbo .pips i.f{background:#e8a92a;border-color:#8a5a0e}'
 +'.mbd{position:absolute;inset:0;background:#0007;display:flex;align-items:center;justify-content:center;padding:8px;z-index:3}'
 +'.mbd .dg{position:relative;width:min(420px,100%);max-height:100%;display:flex;flex-direction:column;background:linear-gradient(180deg,#e8d7b0,#d6c096);border:3px solid #b8912f;border-radius:8px;box-shadow:0 10px 24px #000b,inset 0 0 40px #8a5a1a66;color:#4a3a1a;overflow:hidden}'
 +'.mbd .dg .bd{overflow-y:auto;padding:6px}.mbd .ft{display:flex;gap:8px;justify-content:center;padding:6px}'
-+'.mbd .b,.thb .b{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:96px;height:38px;border-radius:7px;font-size:15px;color:#fff;cursor:pointer;border:3px solid #6fb2a0;background:linear-gradient(#3f8a72,#245443);box-shadow:0 0 0 2px #1a2e26;text-shadow:0 1px 2px #0008;padding:0 12px}'
++'.mbd .b,.thb .b{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:96px;height:40px;border-radius:7px;font-size:15px;color:#fff;cursor:pointer;border:3px solid #6fb2a0;background:linear-gradient(#3f8a72,#245443);box-shadow:0 0 0 2px #1a2e26;text-shadow:0 1px 2px #0008;padding:0 12px}'
 +'.mbd .b.gold,.thb .b.gold{background:linear-gradient(#f0c050,#b8802a);border-color:#f6dc8a}.mbd .b.off{filter:grayscale(1);opacity:.55;pointer-events:none}'
 +'.mbd .cost{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0;font-size:15px;font-weight:700}.mbd .cost .pl{width:26px;height:26px;border-radius:5px;background:#2f7471;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;opacity:.6}'
 +'.tier{display:flex;gap:8px;align-items:center;padding:6px;border-bottom:2px solid #b8912f88}.tier .tp{position:relative;flex:none;width:52px;height:60px;border:2px solid #8a6a1c;border-radius:3px;overflow:hidden;background:#2a3a3a}.tier .tp svg{width:100%;height:100%;display:block}'
@@ -47,12 +47,12 @@ var css=''
 +'.mbh{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:28px;padding:3px 10px;background:linear-gradient(#4a9b98,#2f7471 55%,#1b5352);border-bottom:3px solid #164a4a;color:#fff;font-size:12px;position:sticky;top:0;z-index:2}'
 +'.mbr{display:flex;align-items:center;gap:8px;padding:5px 8px;border-bottom:1px solid #b8912f77;min-height:36px}.mbr .nm{flex:1;min-width:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mbr .nv{font-size:13px;font-weight:700;min-width:64px;text-align:right}.mbr.me{background:#f6e3a655;font-weight:800}'
 +'.mbx{flex:none;width:30px;height:30px;border-radius:4px;background:linear-gradient(#3f8a72,#245443);border:2px solid #6fb2a0;display:flex;align-items:center;justify-content:center;cursor:pointer}.mbx svg{width:18px;height:18px}.mbx.dis{opacity:.35;pointer-events:none}'
-+'.thn{text-align:center;padding:8px 10px 4px;font-size:12px}.thb{display:flex;gap:6px;padding:4px 8px 8px}.thb .b{flex:1;min-width:0;height:34px;font-size:13px;padding:0 4px}'
++'.thn{text-align:center;padding:8px 10px 4px;font-size:12px}.thb{display:flex;gap:6px;padding:4px 8px 8px}.thb .b{flex:1;min-width:0;height:40px;font-size:13px;padding:0 4px;white-space:nowrap}'
 +'.thh,.thr{display:grid;grid-template-columns:1.5fr 1fr 1fr .7fr;align-items:center;gap:4px;padding:4px 8px}.thh{background:linear-gradient(#4a9b98,#2f7471);color:#fff;font-size:12px}.thr{border-bottom:1px solid #b8912f77;min-height:40px;font-size:12px}'
 +'.thr .dc{display:flex;flex-direction:column;gap:2px}.thr .dc b{font-size:12px}.thr .pg{height:4px;background:#8a8a7a;border-radius:2px;overflow:hidden;width:100%}.thr .pg i{display:block;height:100%;background:#2fa64a}.thr .pl{width:22px;height:22px;border-radius:4px;background:linear-gradient(#3f8a72,#245443);border:2px solid #6fb2a0;color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}'
 +'.thf{text-align:center;padding:4px;background:linear-gradient(#4a9b98,#2f7471);color:#fff;font-size:12px;margin-top:6px;cursor:default}'
 +'.ctr{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}'
-+'.mbq{display:flex;gap:6px;padding:6px 8px;flex-wrap:wrap}.mbq .b{flex:1;min-width:0;height:34px;font-size:13px;padding:0 4px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;border:2px solid #6fb2a0;background:linear-gradient(#3f8a72,#245443);color:#fff;cursor:pointer;text-shadow:0 1px 2px #0008}';
++'.mbq{display:flex;gap:6px;padding:6px 8px;flex-wrap:wrap}.mbq .b{flex:1 1 0;min-width:0;height:40px;font-size:12px;padding:0 2px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;border:2px solid #6fb2a0;background:linear-gradient(#3f8a72,#245443);color:#fff;cursor:pointer;text-shadow:0 1px 2px #0008}';
 var sty=document.createElement('style');sty.textContent=css;document.head.appendChild(sty);
 
 /* ---------------- frame ---------------- */
@@ -89,23 +89,24 @@ function lawArt(g,bg,arr){return tile(bg[0],bg[1],GL[g]+(arr?arrow(arr):''))}
 /* ---------------- 1. LAWS ---------------- */
 /* PLACEHOLDER: names other than Full Mobilization and Flourishing Export Trade, and every cost other than those two, are ours (not on a shot). */
 var LAWS=[
- {id:'export',n:'Flourishing Export Trade',art:'chest',bg:['#3a7a6a','#2a5a52'],arr:G_,fam:'trade',cost:300000,L:[['+20% to base selling price','g'],['+20% to base purchase price','r']],mod:{sell:.2,buy:.2}},
- {id:'peace',n:'Green Peace',art:'plaque',bg:['#6a8a4a','#4a6a32'],arr:R_,fam:'prod',cost:100000,L:[['+15% to the amount of food and resources produced','g'],['-20% to military goods production volume','r']]},
- {id:'cheap',n:'Open Market',art:'crate',bg:['#4a7a9a','#325a7a'],arr:T_,fam:'trade',cost:250000,L:[['-20% to base purchase price','g'],['-20% to base selling price','r']],mod:{sell:-.2,buy:-.2}},
- {id:'angry',n:'Hard Line',art:'angry',bg:['#8a5a3a','#6a3a22'],arr:G_,fam:'rel',cost:120000,L:[['International relations with all states improve by 0.015% per day','g'],['+10% chance of attack','r']]},
- {id:'wall',n:'Builders Decree',art:'wall',bg:['#7a4a3a','#5a3228'],arr:R_,fam:'build',cost:150000,L:[['Factory and mine construction time is reduced by 15%','g'],['-30% to military goods production volume','r']]},
- {id:'pram',n:'Population Brake',art:'pram',bg:['#7a6a8a','#5a4a6a'],arr:null,fam:'birth',cost:60000,L:[['While the law is in effect, the birth rate will not exceed the death rate','n']]},
- {id:'mil5',n:'War Footing I',art:'gear',bg:['#5a6a6a','#3a4a4a'],arr:null,fam:'mil',cost:50000,L:[['Military goods production speed +5%','g'],['Resource and food production speed -5%','r']]},
- {id:'mil15',n:'War Footing II',art:'vest',bg:['#5a6a4a','#3a4a32'],arr:null,fam:'mil',cost:90000,L:[['Military goods production speed +15%','g'],['Resource and food production speed -20%','r']]},
- {id:'mil25',n:'War Footing III',art:'wings',bg:['#4a5a7a','#324262'],arr:null,fam:'mil',cost:130000,L:[['Military goods production speed +25%','g'],['Resource and food production speed -30%','r']]},
- {id:'cuffs',n:'Iron Order',art:'cuffs',bg:['#6a6a6a','#4a4a4a'],arr:null,fam:'order',cost:160000,L:[["The president's ratings go up +100%",'g'],['The population will decrease by -3%','r']]},
- {id:'mil45',n:'War Footing IV',art:'gas',bg:['#5a6a3a','#3a4a22'],arr:null,fam:'mil',cost:170000,L:[['Military goods production speed +45%','g'],['Resource and food production speed -50%','r']]},
- {id:'mil50',n:'Full Mobilization',art:'dozer',bg:['#8a7a3a','#6a5a22'],arr:null,fam:'mil',cost:200000,L:[['Military goods production speed +50%','g'],['Resource and food production speed -60%','r']]}
+ {id:'export',n:'Flourishing Export Trade',art:'chest',bg:['#3a7a6a','#2a5a52'],arr:G_,fam:'trade',cost:300000,L:[['+20% to base selling price','g'],['+20% to base purchase price','r']],fx:{sell:.2,buy:.2}},
+ {id:'peace',n:'Green Peace',art:'plaque',bg:['#6a8a4a','#4a6a32'],arr:R_,fam:'prod',cost:100000,L:[['+15% to the amount of food and resources produced','g'],['-20% to military goods production volume','r']],fx:{res:.15,mil:-.2}},
+ {id:'cheap',n:'Open Market',art:'crate',bg:['#4a7a9a','#325a7a'],arr:T_,fam:'trade',cost:250000,L:[['-20% to base purchase price','g'],['-20% to base selling price','r']],fx:{sell:-.2,buy:-.2}},
+ {id:'angry',n:'Hard Line',art:'angry',bg:['#8a5a3a','#6a3a22'],arr:G_,fam:'rel',cost:120000,L:[['International relations with all states improve by 0.015% per day','g'],['+10% chance of attack','r']],fx:{rel:.015,atk:.1}},
+ {id:'wall',n:'Builders Decree',art:'wall',bg:['#7a4a3a','#5a3228'],arr:R_,fam:'build',cost:150000,L:[['Factory and mine construction time is reduced by 15%','g'],['-30% to military goods production volume','r']],fx:{cons:.15,mil:-.3}},
+ {id:'pram',n:'Population Brake',art:'pram',bg:['#7a6a8a','#5a4a6a'],arr:null,fam:'birth',cost:60000,L:[['While the law is in effect, the birth rate will not exceed the death rate','n']],fx:{birth:1}},
+ {id:'mil5',n:'War Footing I',art:'gear',bg:['#5a6a6a','#3a4a4a'],arr:null,fam:'mil',cost:50000,L:[['Military goods production speed +5%','g'],['Resource and food production speed -5%','r']],fx:{mil:.05,res:-.05}},
+ {id:'mil15',n:'War Footing II',art:'vest',bg:['#5a6a4a','#3a4a32'],arr:null,fam:'mil',cost:90000,L:[['Military goods production speed +15%','g'],['Resource and food production speed -20%','r']],fx:{mil:.15,res:-.2}},
+ {id:'mil25',n:'War Footing III',art:'wings',bg:['#4a5a7a','#324262'],arr:null,fam:'mil',cost:130000,L:[['Military goods production speed +25%','g'],['Resource and food production speed -30%','r']],fx:{mil:.25,res:-.3}},
+ {id:'cuffs',n:'Iron Order',art:'cuffs',bg:['#6a6a6a','#4a4a4a'],arr:null,fam:'order',cost:160000,L:[["The president's ratings go up +100%",'g'],['The population will decrease by -3%','r']],fx:{appr:1,pop:-.03}},
+ {id:'mil45',n:'War Footing IV',art:'gas',bg:['#5a6a3a','#3a4a22'],arr:null,fam:'mil',cost:170000,L:[['Military goods production speed +45%','g'],['Resource and food production speed -50%','r']],fx:{mil:.45,res:-.5}},
+ {id:'mil50',n:'Full Mobilization',art:'dozer',bg:['#8a7a3a','#6a5a22'],arr:null,fam:'mil',cost:200000,L:[['Military goods production speed +50%','g'],['Resource and food production speed -60%','r']],fx:{mil:.5,res:-.6}}
 ];
 MB.LAWS=LAWS;
 function lawById(i){for(var k=0;k<LAWS.length;k++)if(LAWS[k].id===i)return LAWS[k]}
 function lawActive(id){var a=st().laws;for(var i=0;i<a.length;i++)if(a[i].id===id&&a[i].e>S.day)return a[i]}
-MB.mod=function(k){var t=0;st().laws.forEach(function(a){var l=lawById(a.id);if(l&&l.mod&&a.e>S.day&&l.mod[k])t+=l.mod[k]});return t};
+MB.mod=function(k){var t=0;st().laws.forEach(function(a){var l=lawById(a.id);if(l&&l.fx&&a.e>S.day&&l.fx[k])t+=l.fx[k]});return t};
+MB.off=function(k){var h=st().off[k];return h&&h.pct?h.pct/100:0};
 function openLaws(){
  var h='<div class="mbt" style="margin:6px 6px 0">Laws</div><div class="mbg">';
  LAWS.forEach(function(l,i){
@@ -127,6 +128,7 @@ MB.lawBuy=function(i){
  S.coins-=l.cost;
  var m=st();m.laws=m.laws.filter(function(a){var o=lawById(a.id);return a.e>S.day&&!(o&&o.fam===l.fam)}); /* PLACEHOLDER: one law per family replaces the old one (L3). */
  m.laws.push({id:l.id,s:S.day,e:S.day+365});
+ if(l.fx&&l.fx.pop)S.pop=Math.round(S.pop*(1+l.fx.pop)); /* Iron Order: the one-time population cut */
  undialog();try{updHUD()}catch(e){}
  say(l.n+' is in effect for 365 days')};
 
@@ -148,16 +150,16 @@ function banner(c1,c2,k){return '<svg viewBox="0 0 100 70" preserveAspectRatio="
 function sil(q){return '<svg viewBox="0 0 40 50"><rect width="40" height="50" fill="#33474a"/><circle cx="20" cy="17" r="8" fill="#0e1a1c"/><path d="M5 50c0-14 6-20 15-20s15 6 15 20z" fill="#0e1a1c"/>'+(q?'<text x="20" y="38" text-anchor="middle" font-size="26" font-weight="800" fill="#f4e8c0" stroke="#000" stroke-width=".6">?</text>':'')+'</svg>'}
 /* PLACEHOLDER: only Chief of General Staff is on a shot with tiers. The other offices reuse its ladder (5, 10, 15, 50) with their own lever wording, ours. */
 var OFF=[
- {k:'house',n:'Ministry of Housing',lever:'Housing construction speed',c:['#6a8aa8','#4a6a58'],e:'house',hm:1,info:1},
+ {k:'house',n:'Ministry of Housing',lever:'Population growth',c:['#6a8aa8','#4a6a58'],e:'house',hm:1,info:1},
  {k:'power',n:'Power Industry',lever:'Electricity output',c:['#4a6a8a','#3a4a58'],e:'bolt',hm:1},
  {k:'constr',n:'Minister of Construction',lever:'Construction speed',c:['#a88a58','#6a5a3a'],e:'crane'},
- {k:'comm',n:'Minister of Commerce',lever:'Trade income',c:['#8a7a4a','#5a5a32'],e:'coins'},
+ {k:'comm',n:'Minister of Commerce',lever:'Selling price',c:['#8a7a4a','#5a5a32'],e:'coins'},
  {k:'fin',n:'Minister of Finance',lever:'Tax income',c:['#5a7a6a','#3a5a48'],e:'bank',fig:'fin'},
- {k:'bank',n:'Head of the Central Bank',lever:'Interest and inflation control',c:['#7a6a8a','#4a4a62'],e:'bank'},
- {k:'cgs',n:'Chief of General Staff',lever:'Whole army attack and defense',c:['#6a7a5a','#3a4a32'],e:'star',fig:'gen',wired:1},
+ {k:'bank',n:'Head of the Central Bank',lever:'Interest on loans to other states',c:['#7a6a8a','#4a4a62'],e:'bank'},
+ {k:'cgs',n:'Chief of General Staff',lever:'Whole army attack and defense',c:['#6a7a5a','#3a4a32'],e:'star',fig:'gen'},
  {k:'land',n:'Land Forces Commander',lever:'Land units attack and defense',c:['#7a7a5a','#4a4a32'],e:'tank'},
  {k:'fleet',n:'Fleet Commander',lever:'Naval units attack and defense',c:['#4a7a9a','#2a4a6a'],e:'ship'},
- {k:'space',n:'Minister of Space Logistics',lever:'Space program speed',c:['#3a3a6a','#1a1a3a'],e:'rocket'}];
+ {k:'space',n:'Minister of Space Logistics',lever:'Space research speed',c:['#3a3a6a','#1a1a3a'],e:'rocket'}];
 var TIER=[{r:'IV',pct:50,cost:0,col:'#d0902a',lock:1},{r:'III',pct:15,cost:1500,col:'#7a3aa8'},{r:'II',pct:10,cost:1000,col:'#2f8a4a'},{r:'I',pct:5,cost:500,col:'#2f6ab0'}];
 MB.OFF=OFF;
 var NAMES=['Idris Calder','Marek Voss','Tamsin Roe','Joaquin Prade','Lena Hartwig','Oskar Delmar','Noor Hadley','Silas Brandt','Ines Moreau','Kofi Lanham'];
@@ -166,14 +168,14 @@ function face(seed,sz){try{if(window.LEAD26&&LEAD26.face)return LEAD26.face({h:h
 function hiredName(o){try{if(o.fig&&window.P3CH&&P3CH.fig){var f=P3CH.fig(o.fig);if(f&&f.n)return f.n}}catch(e){}return NAMES[hash('mb'+o.k)%NAMES.length]}
 function perDayAll(){var t=0,m=st();Object.keys(m.off).forEach(function(k){var h=m.off[k];if(h&&h.cost)t+=h.cost});if(m.svc.set)t+=m.svc.pips*70;return t}
 MB.perDay=perDayAll;
-MB.cgsBonus=function(){var h=st().off.cgs;return h&&h.pct?h.pct/100:0};
+
 function openOffices(){
  var m=st(),h='<div class="mbt" style="margin:6px 6px 0">Government</div><div class="mbg">';
  /* service card */
  h+='<div class="mbo wide"><div class="mbt">Emergency Services<span class="ii" onclick="MA3B.info(\'svc\')">i</span></div><div class="ban">'+banner('#8a5a5a','#5a3a3a','cross')+'</div>'
-  +'<div class="chip">'+(typeof ic==='function'?ic('coin',16):'')+C(m.svc.pips*70)+' per day</div><div class="pips">';
- for(var p=1;p<=20;p++)h+='<i class="'+(p<=m.svc.pips?'f':'')+'" onclick="MA3B.pip('+p+')"></i>';
- h+='</div></div>';
+  +'<div class="chip">'+(typeof ic==='function'?ic('coin',16):'')+(m.svc.set?C(m.svc.pips*70)+' per day':'Free until you set it')+'</div><div class="pips'+(m.svc.set?'':' dim')+'">';
+ for(var p=1;p<=20;p++)h+='<i class="'+(p<=(m.svc.set||!m.svc.set?m.svc.pips:0)?'f':'')+'" onclick="MA3B.pip('+p+')"></i>';
+ h+='</div>'+(m.svc.set&&m.svc.pips>0?'<div style="text-align:center"><div class="pipoff" onclick="MA3B.pip(0)">Turn off</div></div>':'')+'</div>';
  OFF.forEach(function(o){
   var hi=m.off[o.k];
   h+='<div class="mbo"><div class="mbt">'+o.n+(o.info?'<span class="ii" onclick="MA3B.info(\''+o.k+'\')">i</span>':'')+'</div><div class="ban">'+banner(o.c[0],o.c[1],o.e)
@@ -183,7 +185,12 @@ function openOffices(){
    +'<div style="height:'+'0'+'"></div></div>'});
  open('off',h+'</div>')}
 MB.openOffices=openOffices;
-MB.pip=function(n){var m=st();m.svc.pips=n;m.svc.set=1;openOffices();var s=panel.scrollTop;panel.scrollTop=s}; /* G5: tapping a pip sets funding to it. PLACEHOLDER: funding changes nothing yet, effect not seen. */
+MB.pip=function(n){var m=st();n=Math.max(0,Math.min(20,n|0));
+ if(m.svc.set&&m.svc.pips===n&&n>0)n=0; /* tapping the selected pip again turns funding off */
+ if(n===0){m.svc.pips=0;m.svc.set=1;openOffices();return}
+ if(!m.svc.set||m.svc.pips===0){dialog('<div class="mbt" style="margin:6px">Emergency Services</div><div class="bd" style="text-align:center;font-size:13px;padding:14px">Funding '+n+' of 20 costs '+C(n*70)+' coins every day until you turn it off. It lowers deaths by '+Math.round(n/20*50)+'%.</div><div class="ft"><div class="b" onclick="MA3B.undialog()">Cancel</div><div class="b gold" onclick="MA3B.pipGo('+n+')">Fund</div></div>');return}
+ m.svc.pips=n;m.svc.set=1;openOffices()};
+MB.pipGo=function(n){var m=st();m.svc.pips=n;m.svc.set=1;undialog();openOffices()}; /* Emergency Services: cost 70 per pip per day is ours; effect = fewer deaths (negative popDelta cut by up to 50%) */
 MB.info=function(k){var o=offBy(k);dialog('<div class="mbt" style="margin:6px">'+(o?o.n:'Emergency Services')+'</div><div class="bd" style="text-align:center;font-size:13px;padding:14px">'+(o?o.lever+': tiers I to III, 5%, 10% and 15%.':'Funding level in 20 steps. Tap a square to set it.')+'</div><div class="ft"><div class="b" onclick="MA3B.undialog()">Close</div></div>')}; /* G8 PLACEHOLDER: popup copy is not on a shot. */
 MB.build=function(){try{close();openBuild()}catch(e){}}; /* G1 PLACEHOLDER: hammer opens the build dialog. */
 MB.hire=function(k){
@@ -247,24 +254,58 @@ MB.rush=function(i){var it=inflight()[i];if(!it)return;var gm=Math.max(2,Math.ro
 MB.rushDo=function(i,gm){var it=inflight()[i];if(!it){undialog();return}if(S.gems<gm){say('Not enough prestige');return}
  S.gems-=gm;S.q=S.q.filter(function(x){return x!==it});finish(it);undialog();try{updHUD()}catch(e){}MB.openHist()}; /* T1: the play button expedites the delivery for gems. */
 MB.sellAll=function(){
- var tot=0,ls=[];RES.forEach(function(r){var q=Math.floor(S.res[r[0]]||0);if(q>0){var v=Math.round(q*(RPRICE[r[0]]||0)*(1+MB.mod('sell')));tot+=v;ls.push([r[0],q,v])}});
+ var tot=0,ls=[];RES.forEach(function(r){var q=Math.floor(S.res[r[0]]||0);if(q>0){var v=Math.round(q*(RPRICE[r[0]]||0)*sellMult());tot+=v;ls.push([r[0],q,v])}});
  if(!ls.length){say('Nothing to sell');return}
  /* T2 PLACEHOLDER: sells every resource at the market price after a confirm; wording is ours. */
  dialog('<div class="mbt" style="margin:6px">Sell Everything</div><div class="bd" style="text-align:center;font-size:13px;padding:12px">Sell all stock for '+C(tot)+' coins?</div><div class="ft"><div class="b" onclick="MA3B.undialog()">Cancel</div><div class="b gold" onclick="MA3B.sellDo()">Sell</div></div>')};
-MB.sellDo=function(){var m=st(),tot=0;RES.forEach(function(r){var q=Math.floor(S.res[r[0]]||0);if(q>0){var v=Math.round(q*(RPRICE[r[0]]||0)*(1+MB.mod('sell')));S.res[r[0]]-=q;S.coins+=v;tot+=v;m.th.push({d:S.day,k:'Sell',res:r[0],qty:q,cost:v})}});
+MB.sellDo=function(){var m=st(),tot=0;RES.forEach(function(r){var q=Math.floor(S.res[r[0]]||0);if(q>0){var v=Math.round(q*(RPRICE[r[0]]||0)*sellMult());S.res[r[0]]-=q;S.coins+=v;tot+=v;m.th.push({d:S.day,k:'Sell',res:r[0],qty:q,cost:v})}});
  if(m.th.length>400)m.th=m.th.slice(-400);undialog();try{updHUD()}catch(e){}say('Sold for '+C(tot)+' coins');MB.openHist()};
 
-/* ---------------- hooks ---------------- */
+/* ---------------- hooks: every law and tier moves a number the engine already tracks ---------------- */
+var LAND={inf:1,can:1,apc:1,tank:1},NAVY={sub:1,ship:1,carr:1};
+function shares(){var t=0,l=0,n=0;try{UNITS.forEach(function(u){var v=(S.units[u.id]||0)*u.pw;t+=v;if(LAND[u.id])l+=v;if(NAVY[u.id])n+=v})}catch(e){}return t?{l:l/t,n:n/t}:{l:0,n:0}}
+function armyMult(){var sh=shares();return 1+MB.off('cgs')+MB.off('land')*sh.l+MB.off('fleet')*sh.n}
+MB.armyMult=armyMult;
+function sellMult(){return 1+MB.mod('sell')+MB.off('comm')}
+MB.sellQuote=function(){var tot=0;RES.forEach(function(r){var q=Math.floor(S.res[r[0]]||0);if(q>0)tot+=Math.round(q*(RPRICE[r[0]]||0)*sellMult())});return tot};
 (function(){var f=window.finish||finish;if(typeof f!=='function')return;
  window.finish=finish=function(it){var r=f.apply(this,arguments);try{if(it&&it.t==='trade'){var m=st();m.th.push({d:S.day,k:'Buy',res:it.res,qty:it.qty,cost:it.paid||Math.round(it.qty*(RPRICE[it.res]||1)),iso:it.iso});if(m.th.length>400)m.th=m.th.slice(-400)}}catch(e){}return r}})();
-(function(){var f=window.trPrice||trPrice;if(typeof f!=='function')return;window.trPrice=trPrice=function(){var p=f.apply(this,arguments);try{var b=MB.mod('buy');if(b)p=Math.round(p*(1+b)*100)/100}catch(e){}return p}})(); /* laws 1 and 3 change the buy price */
-(function(){var f=window.armyPower||armyPower;if(typeof f!=='function')return;window.armyPower=armyPower=function(){var p=f.apply(this,arguments);try{var b=MB.cgsBonus();if(b)p*=1+b}catch(e){}return p}})(); /* Chief of General Staff, whole army */
-(function(){var f=window.tickDay||tickDay;if(typeof f!=='function')return;window.tickDay=tickDay=function(){var r=f.apply(this,arguments);try{daily()}catch(e){}return r}})();
-function daily(){var m=st();if(!m.laws.length&&!Object.keys(m.off).length&&!m.svc.set)return;
+/* buy price: laws 1 and 3 */
+(function(){var f=window.trPrice||trPrice;if(typeof f!=='function')return;window.trPrice=trPrice=function(){var p=f.apply(this,arguments);try{var b=MB.mod('buy');if(b)p=Math.round(p*(1+b)*100)/100}catch(e){}return p}})();
+/* army power: Chief of General Staff (all), Land Forces (land units), Fleet Commander (ships) */
+(function(){var f=window.armyPower||armyPower;if(typeof f!=='function')return;window.armyPower=armyPower=function(){var p=f.apply(this,arguments);try{p*=armyMult()}catch(e){}return p}})();
+(function(){var f=window.myPow47;if(typeof f!=='function')return;window.myPow47=myPow47=function(){var p=f.apply(this,arguments);try{p*=armyMult();var a=MB.mod('atk');if(a)p/=1+a}catch(e){}return p}})(); /* law 4: the ultimatum check sees our defence 10% lower, so attacks come 10% more readily */
+/* production: military goods (law families) and resources and food */
+(function(){var f=window.perDay||perDay;if(typeof f!=='function')return;window.perDay=perDay=function(){var pd=f.apply(this,arguments);try{
+  var mil=MB.mod('mil'),res=MB.mod('res'),fin=MB.off('fin');
+  EQP.forEach(function(e){var k=e[0];if(mil&&pd[k]>0)pd[k]+=pd[k]*mil});
+  RES.forEach(function(e){var k=e[0];if(!res)return;var prod=pd[k]+(k==='food'?S.pop/1e6*100:0);if(prod>0)pd[k]+=prod*res});
+  if(fin&&pd.coins){var tax=S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1);pd.coins+=tax*fin}
+ }catch(e){}return pd}})();
+/* electricity: Power Industry */
+(function(){var f=window.elecGen||elecGen;if(typeof f!=='function')return;window.elecGen=elecGen=function(){var g=f.apply(this,arguments);try{g*=1+MB.off('power')}catch(e){}return g}})();
+/* ratings: Iron Order doubles the target the approval moves toward */
+(function(){var f=window.apprTarget||apprTarget;if(typeof f!=='function')return;window.apprTarget=apprTarget=function(){var t=f.apply(this,arguments);try{var a=MB.mod('appr');if(a)t=Math.min(100,t*(1+a))}catch(e){}return t}})();
+/* loans to other states: Head of the Central Bank adds to the 10% interest */
+(function(){var f=window.loanTick||loanTick;if(typeof f!=='function')return;window.loanTick=loanTick=function(){var b=MB.off('bank');if(!b)return f.apply(this,arguments);
+  var L=(S.loans||[]).filter(function(l){return !l.done&&S.day>=l.due}),c0=S.coins,exp=0,x=0;L.forEach(function(l){exp+=Math.round(l.amt*1.1);x+=l.amt*.1});
+  var r=f.apply(this,arguments);if(L.length&&S.coins-c0>=exp-2)S.coins+=Math.round(x*b);return r}})();
+function speedFor(it){var s=0;try{var b=BYID[it.id];s+=MB.off('constr');if(b&&(b.cat==='m'||b.cat==='w'||b.cat==='f'))s+=MB.mod('cons')}catch(e){}return s}
+(function(){var f=window.tickDay||tickDay;if(typeof f!=='function')return;window.tickDay=tickDay=function(){
+  try{(S.q||[]).forEach(function(it){if(it.t!=='build')return;var s=speedFor(it);if(!s)return;it._ac=(it._ac||0)+s;while(it._ac>=1&&it.left>1){it.left--;it._ac-=1}});
+   var sp=MB.off('space');if(sp&&S.rpar&&S.rpar.space&&S.rpar.space.left>1)S.rpar.space.left=Math.max(1,S.rpar.space.left-sp)}catch(e){}
+  var r=f.apply(this,arguments);try{daily()}catch(e){}return r}})();
+function daily(){var m=st();
+ /* Housing: more people join each day. Population brake: no growth. */
+ var h=MB.off('house');if(h&&S.popDelta>0){var x=Math.round(S.popDelta*h);S.pop+=x;S.popDelta+=x}
+ if(S.ma3b&&S.ma3b.svc&&S.ma3b.svc.set&&S.ma3b.svc.pips>0&&S.popDelta<0){var sv=Math.round(-S.popDelta*.5*S.ma3b.svc.pips/20);S.pop+=sv;S.popDelta+=sv}
+ if(MB.mod('birth')&&S.popDelta>0){S.pop-=S.popDelta;S.popDelta=0}
+ var rl=MB.mod('rel');if(rl&&S.rel)Object.keys(S.rel).forEach(function(i){if(i!==MY&&!(S.cap&&S.cap[i]))S.rel[i]=Math.min(100,S.rel[i]+rl)});
+ if(!m.laws.length&&!Object.keys(m.off).length&&!m.svc.set)return;
  var keep=[];m.laws.forEach(function(a){if(a.e>S.day)keep.push(a);else{var l=lawById(a.id);say((l?l.n:'A law')+' has run its 365 days')}});m.laws=keep;
  Object.keys(m.off).forEach(function(k){var h=m.off[k];if(!h||h.since===S.day)return;if(S.coins>=h.cost)S.coins-=h.cost;else{delete m.off[k];say(offBy(k).n+' left: no coins for the salary')}});
  if(m.svc.set&&m.svc.pips>0){var c=m.svc.pips*70;if(S.coins>=c)S.coins-=c;else{m.svc.pips=0;say('Emergency Services funding stopped: no coins')}}}
 /* entry points: one strip at the top of the Government panel (the hub strip is the fixed badge grid) */
 (function(){var f=window.openGov||openGov;if(typeof f!=='function')return;
- window.openGov=openGov=function(){var r=f.apply(this,arguments);try{var b=document.querySelector('.sbody');if(b&&!b.querySelector('.mbq'))b.insertAdjacentHTML('afterbegin','<div class="mbq"><div class="b" onclick="MA3B.openLaws()">Laws</div><div class="b" onclick="MA3B.openOffices()">Offices</div><div class="b" onclick="MA3B.openRank()">Rankings</div><div class="b" onclick="MA3B.openHist()">Trade history</div></div>')}catch(e){}return r}})();
+ window.openGov=openGov=function(){var r=f.apply(this,arguments);try{var b=document.querySelector('.sbody');if(b&&!b.querySelector('.mbq'))b.insertAdjacentHTML('afterbegin','<div class="mbq"><div class="b" onclick="MA3B.openLaws()">Laws</div><div class="b" onclick="MA3B.openOffices()">Offices</div><div class="b" onclick="MA3B.openRank()">Rankings</div><div class="b" onclick="MA3B.openHist()">Trades</div></div>')}catch(e){}return r}})();
 })();
