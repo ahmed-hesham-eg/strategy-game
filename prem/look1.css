@@ -297,3 +297,19 @@ html body .dlg.own34 .ow34bf:not(#z){min-width:0!important}
   html body .dlg.own34 .mfoot:not(#z){padding:3px 10px!important}
   html body .dlg.own34 .ow34row:not(#z){padding:4px clamp(8px,2.4%,14px)!important}
 }
+
+/* ref03's strips, measured against our 534px panel (ref03 779 scaled by 0.685): every strip the same height, pitch 31.4, gap 4.5, label 5px in from the strip's left edge and value 5px from its right, label type 8% smaller than ours was */
+html body .dlg.own34 .ow34row:not(#z){height:clamp(21px,3.1vw,39px)!important;margin:0 0 clamp(3px,.53vw,7px)!important;padding:0 clamp(5px,.59vw,8px)!important;align-items:center!important;box-sizing:border-box!important}
+html body .dlg.own34 .ow34row:not(#z):last-child{margin-bottom:0!important}
+html body .dlg.own34 .ow34row>span:not(#z),html body .dlg.own34 .ow34v:not(#z){font-size:clamp(9px,1.42vw,13px)!important;line-height:1!important}
+html body .dlg.own34 .ow34v>svg:not(#z){height:clamp(13px,1.8vw,17px)!important;width:auto!important;vertical-align:-2px!important}
+html body .dlg.own34 .ow34gold:not(#z){font-size:clamp(9px,1.42vw,13px)!important}
+
+/* no Close button: MA 3 closes these panels with the X alone, and ref03 spends the space on the parchment tail under the Attractions strip */
+html body .dlg.own34 .mfoot:not(#z){display:none!important}
+html body .dlg.own34 .sbody.ow34:not(#z){padding-bottom:clamp(12px,2.9vw,40px)!important}
+
+/* flags: cloth top 5px below the panel top (ref03) and about 9.6 scaled of overhang past the frame edge, not 5.8 */
+html body .dlg>.bn .m3fl:not(#z){top:-3px!important}
+html body .dlg>.bn .m3fl.m3l:not(#z){left:calc(-14px - 1.8%)!important}
+html body .dlg>.bn .m3fl.m3r:not(#z){right:calc(-14px - 1.8%)!important}

@@ -718,7 +718,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
-<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261206280000"><script src="prem/early60.js?v=20261206280000"></script><!--/early60-->
+<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261206290000"><script src="prem/early60.js?v=20261206290000"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
@@ -3356,6 +3356,8 @@ ICONS.gem34='<path d="M8 5h16l5 7-13 16L3 12z" fill="#e8bc60" stroke="#5a3f0e" s
 ICONS.head34='<circle cx="16" cy="11" r="7" fill="#d6c3bd" stroke="#4a3a34" stroke-width="2"/><path d="M3 30c1-8 6-11 13-11s12 3 13 11z" fill="#a98d86" stroke="#4a3a34" stroke-width="2"/>';
 ICONS.face34f='<circle cx="16" cy="16" r="13" fill="#8fbf22" stroke="#3f5a0c" stroke-width="2"/><path d="M7 9l7 3M25 9l-7 3" stroke="#2f3a0a" stroke-width="2.2" stroke-linecap="round"/><path d="M9 22h14" stroke="#2f3a0a" stroke-width="2.2" stroke-linecap="round"/>';
 ICONS.arm34='<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 9.5C9.5 14 11 19.5 13.5 23.5" stroke="#5a2a08" stroke-width="12.6"/><path d="M13.5 23.5C15.5 20.5 18 16.5 20 13" stroke="#5a2a08" stroke-width="9.4"/><circle cx="21.8" cy="10.4" r="5" fill="#5a2a08" stroke="none"/><path d="M10.5 9.5C9.5 14 11 19.5 13.5 23.5" stroke="#e08a3c" stroke-width="9.2"/><path d="M13.5 23.5C15.5 20.5 18 16.5 20 13" stroke="#e08a3c" stroke-width="6"/><circle cx="21.8" cy="10.4" r="3.5" fill="#e08a3c" stroke="none"/><path d="M16.6 12.6C15.8 16 15.2 19 14.8 21.2" stroke="#5a2a08" stroke-width="1.7"/><path d="M9.6 12.4C9 15.4 9.8 18.4 11.2 20.6" stroke="#ffd0a0" stroke-width="1.8"/></g>';
+ICONS.gold='<path d="M6 20l4-9 7-4 8 3 3 7-5 7-11 1z" fill="#f0c040" stroke="#7a5410" stroke-width="2"/><path d="M11 12l6 3M18 7l-2 8M26 11l-7 2" stroke="#b8871c" stroke-width="1.6" fill="none"/>';
+ICONS.book='<path d="M5 7c4-2 7-2 11 1 4-3 7-3 11-1v17c-4-2-7-2-11 1-4-3-7-3-11-1z" fill="#8a3a2a" stroke="#3a1408" stroke-width="2"/><path d="M16 8v17" stroke="#3a1408" stroke-width="1.6"/><path d="M9 11h5M9 15h5M19 11h5M19 15h5" stroke="#e8d8b0" stroke-width="1.2"/>';
 ICONS.face34a='<circle cx="16" cy="16" r="13" fill="#e8a63a" stroke="#7a4a10" stroke-width="2"/><path d="M7 9l7 4M25 9l-7 4" stroke="#3a2a0a" stroke-width="2.2" stroke-linecap="round"/><path d="M10 24c2-3 4-4 6-4s4 1 6 4" fill="none" stroke="#3a2a0a" stroke-width="2.2" stroke-linecap="round"/>';
 exGem=function(){toast('Prestige is earned by playing, not bought')};
 (function(){const _g=claimGift;claimGift=function(){if(S.gift<1){toast('The daily gift is not ready yet');return}S.gift--;S.gems+=5;toast('+5 prestige from the gift');updHUD()}})();
@@ -4940,12 +4942,12 @@ function openCountry34(tab){
    let h='<div class="bn"><span>'+me.name+' · '+(me.cap||'')+'</span></div><div class="sbody ow34">'
         +'<div class="ow34stats">'+st('gem34',fmt(S.gems))+st('arm34',fmt(pw))+st('head34',fmt(Math.round(S.pop)))+'<div class="ow34st">'+ic(f34[0],26)+'<b style="color:'+f34[2]+'">'+f34[1]+' ('+Math.round(S.appr)+')</b></div></div>'
     +rw('Resource Deposits:',(me.dep&&me.dep.length?me.dep.map(function(r){return ic(r,18)}).join(' '):'None'))+rw('Number of votes in the UN:',ic('thumb',18)+' '+(me.votes||1))
-        +rw('Religion:',me.rel)
-    +rw('Ideology:',me.ide)
-    +'<div class="ow34row"><span>Balance of Forces:</span><span class="ow34v ow34bf">'+flag(MY,22,15)+'<span class="ow34bar"><i style="width:'+bf+'%"></i></span>'+(rival?flag(rival,22,15):'')+'</span></div>'
+        +rw('Religion:',ic('book',18)+' '+me.rel)
+    +rw('Ideology:',ic('star',18)+' '+me.ide)
+    +'<div class="ow34row"><span>Balance of Forces:</span><span class="ow34v ow34bf">'+(rival?flag(rival,22,15):'')+'<span class="ow34bar" style="position:relative;overflow:hidden;background:#3fb04a"><i style="position:absolute;right:0;left:auto;top:0;bottom:0;width:18%;background:#c0392b;border-right:0"></i><b style="position:absolute;left:82%;top:-1px;bottom:-1px;width:2px;margin-left:-1px;background:#f0c040"></b></span>'+flag(MY,22,15)+'</span></div>'
     +rw('Attractions:','<span class="ow34gold">'+ic('coin',14,'vertical-align:-2px')+' Level '+((S.cf34.cul||0)+(S.cf34.spo||0))+'/10</span>')
     +'</div>'
-    +'<div class="mfoot"><div class="btn green" onclick="closeModal()">Close</div></div>';
+    ;
    fmodal(mdl(h,'min(640px,calc(100% - 16px))'))}catch(e){console.log('country34',e)}}
 window.openCountry34=openCountry34;
 /* ---------- deposits box on the map ---------- */
@@ -6584,7 +6586,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261206280000';
+window.BUILD50='20261206290000';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6985,7 +6987,7 @@ window.addEventListener('load',function(){var t0=Date.now(),go=false;
 
 
 
-<!--map3--><script src="map3/map3.js?v=20261206280000"></script><script src="map3/dossier3.js?v=20261206280000"></script><script src="map3/fix3.js?v=20261206280000"></script><!--/map3-->
+<!--map3--><script src="map3/map3.js?v=20261206290000"></script><script src="map3/dossier3.js?v=20261206290000"></script><script src="map3/fix3.js?v=20261206290000"></script><!--/map3-->
 
 
 
@@ -7944,17 +7946,17 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END--><script src="prem/p3.js?v=20261206280000"></script>
-<script src="prem/nuc65.js?v=20261206280000"></script>
-<script src="prem/res71.js?v=20261206280000"></script>
-<script src="prem/battle73.js?v=20261206280000"></script>
-<script src="prem/setup73.js?v=20261206280000"></script>
+</script><!--L4-END--><script src="prem/p3.js?v=20261206290000"></script>
+<script src="prem/nuc65.js?v=20261206290000"></script>
+<script src="prem/res71.js?v=20261206290000"></script>
+<script src="prem/battle73.js?v=20261206290000"></script>
+<script src="prem/setup73.js?v=20261206290000"></script>
 
 
 
 
 
-<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261206280000"><script src="prem/ui70.js?v=20261206280000"></script><!--/UI70-->
+<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261206290000"><script src="prem/ui70.js?v=20261206290000"></script><!--/UI70-->
 
 
 
@@ -9682,7 +9684,7 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261206280000"><link rel="stylesheet" href="prem/kit60.css?v=20261206280000"><link rel="stylesheet" href="prem/look1.css?v=20261206280000"><script src="prem/strings_en.js?v=20261206280000"></script><script src="prem/prem_data.js?v=20261206280000"></script><script src="prem/prem60.js?v=20261206280000"></script><script src="prem/kit60.js?v=20261206280000"></script><script src="prem/end60.js?v=20261206280000"></script><script src="prem/sum13.js?v=20261206280000"></script><script src="prem/ma3b.js?v=20261206280000"></script><script src="prem/un80.js?v=20261206280000"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261206290000"><link rel="stylesheet" href="prem/kit60.css?v=20261206290000"><link rel="stylesheet" href="prem/look1.css?v=20261206290000"><script src="prem/strings_en.js?v=20261206290000"></script><script src="prem/prem_data.js?v=20261206290000"></script><script src="prem/prem60.js?v=20261206290000"></script><script src="prem/kit60.js?v=20261206290000"></script><script src="prem/end60.js?v=20261206290000"></script><script src="prem/sum13.js?v=20261206290000"></script><script src="prem/ma3b.js?v=20261206290000"></script><script src="prem/un80.js?v=20261206290000"></script><!--/prem60-->
 <style id="xb83">/* pk83: the X sits inside the dialog box instead of hanging off the corner, where an ancestor clipped it and the top bar took the press. Last rule in the page, so it wins over the corner offsets set earlier. */
 html body .dlg .xb,html body .dlg.sheet>.xb{top:6px!important;right:6px!important}
 @media (max-width:600px){
