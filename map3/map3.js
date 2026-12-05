@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('map3.js@20261206020000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('map3.js@20261206080000');/*bld*/
 /* lane 3 (living map): map3.js
    One canvas layer (#anim3) over the SVG map, pointer-events none. Draws: drifting clouds, day-night tint,
    lit city lights on the night side, war smoke, glowing borders (yours gold, enemies red), event pulses
@@ -97,7 +97,7 @@ function draw(now){
     g3.addColorStop(0,'rgba(60,50,45,'+(.5*(1-u)).toFixed(3)+')');g3.addColorStop(1,'rgba(60,50,45,0)');cx.fillStyle=g3;cx.fillRect(px-rr,py-rr,rr*2,rr*2)}
   if(S.pick)pulses.length=0;
   var placed=[];
-  for(var e=0;e<pulses.length;e++){var ev=pulses[e];var age=(now-ev.t)/1000;if(age>6){pulses.splice(e,1);e--;continue}
+  for(var e=0;e<pulses.length;e++){var ev=pulses[e];var age=Math.max(0,(now-ev.t)/1000);if(age>6){pulses.splice(e,1);e--;continue}
     var ex=V.x+ev.x*k,ey=V.y+ev.y*k;if(ex<-40||ex>W+40||ey<-40||ey>H+40)continue;
     for(var ring=0;ring<3;ring++){var u2=((age*.55+ring/3)%1);cx.strokeStyle=ev.c;cx.globalAlpha=(1-u2)*Math.min(1,(6-age))*.9;cx.lineWidth=2;cx.beginPath();cx.arc(ex,ey,6+u2*26,0,7);cx.stroke()}
     cx.globalAlpha=Math.min(1,6-age);cx.fillStyle=ev.c;cx.beginPath();cx.arc(ex,ey,4,0,7);cx.fill();cx.strokeStyle='#fff';cx.lineWidth=1.2;cx.stroke();
@@ -146,5 +146,6 @@ function loop(now){raf=requestAnimationFrame(loop);if(document.hidden||red()){la
 function boot(){try{if(typeof MAP!=='undefined'&&typeof CD!=='undefined'&&typeof V!=='undefined'&&setup()){resize();hook();easeWheel();if(!raf)raf=requestAnimationFrame(loop)}}catch(e){window.ERR3=''+e}}
 window.addEventListener('resize',function(){resize()});
 setInterval(function(){boot();resize();hook()},1000);boot();
+window.map3t=function(ms){var k=V.k;pulses.push({x:(W/2-V.x)/k,y:(H/2-V.y)/k,t:performance.now()+ms,l:'gate',c:'#ff4a3a'});return pulses.length};
 window.map3=function(){return{lvl:LVL,ema:Math.round(ema),mask:!!MASK,glints:glints.length,ships:ships.length,pulses:pulses.length,parts:parts.length,clouds:clouds.length,w:W,h:H,err:window.ERR3||null}};
 })();
