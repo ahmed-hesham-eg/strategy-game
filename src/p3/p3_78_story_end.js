@@ -68,7 +68,13 @@ ST.ending=function(){const d=ST.endingData();if(!d)return false;
  if(d.rec.length)d.rec.forEach(function(r){h+='<div style="'+sm+';line-height:1.35;padding:3px 0;border-bottom:1px solid rgba(120,90,30,.25)">&bull; '+r[1]+'</div>'});
  else h+='<div style="'+sm+';opacity:.8">'+'You left few marks. The record is short.'+'</div>';
  h+='<div style="'+sm+';opacity:.75;margin-top:6px">'+'You answered '+d.done+' of '+d.total+' chapters.'+'</div>';
- const dlg='<div class="dlg mdl" style="width:min(600px,calc(100% - 12px));height:calc(100% - 10px)"><div class="bn"><span>'+'The ending'+'</span></div><div style="flex:1;min-height:0;overflow:auto;padding:6px 10px;font-size:12px">'+h+'</div><div class="mfoot" style="flex:none;flex-wrap:wrap"><div class="btn green" onclick="closeModal();openChron9()">'+'Chronicle'+'</div><div class="btn gold" onclick="closeModal()">'+'Continue'+'</div><div class="btn green" onclick="closeModal();newGame()">'+'New game'+'</div></div><div class="xb" onclick="closeModal()">'+ic('x',16)+'</div></div>';
+ const stackEnd=(window.innerWidth||900)<520;
+ const bw=stackEnd?'width:100%':'flex:1 1 0;min-width:0';
+ const foot='<div style="display:flex;'+(stackEnd?'flex-direction:column;gap:6px':'gap:8px')+';width:100%">'
+  +'<div class="btn green" style="'+bw+'" onclick="closeModal();openChron9()">'+'Chronicle'+'</div>'
+  +'<div class="btn gold" style="'+bw+'" onclick="closeModal()">'+'Continue'+'</div>'
+  +'<div class="btn green" style="'+bw+'" onclick="closeModal();newGame()">'+'New game'+'</div></div>';
+ const dlg='<div class="dlg mdl" style="width:min(600px,calc(100% - 12px));height:calc(100% - 10px)"><div class="bn"><span>'+'The ending'+'</span></div><div style="flex:1;min-height:0;overflow:auto;padding:6px 10px;font-size:12px">'+h+'</div><div class="mfoot" style="flex:none">'+foot+'</div><div class="xb" onclick="closeModal()">'+ic('x',16)+'</div></div>';
  fmodal(dlg);ST.endOpen=true;return true};
 const _cm=closeModal;closeModal=function(){ST.endOpen=false;return _cm.apply(this,arguments)};
 const _l=window.lang22;window.lang22=function(){const r=_l&&_l.apply(this,arguments);try{if(ST.endOpen)ST.ending()}catch(e){}return r};

@@ -531,3 +531,6 @@ and Close, so a player who finished act IV had nothing to do with the ending the
   even when asked for a chapter with no gap, and with ST.GAP patched to 0 in the check itself the scheduler must
   still return at least 3. Patching the constant to 0 fails the check instead of quietly removing the wait.
 - #p3t76 additionally asserts the cost section and both buttons are on the screen, in English.
+Layout of the ending's buttons: at phone width the three end-of-game actions stack one per row at equal
+width; from 520px up they sit in one row at equal width. A two-plus-one wrap made the last thing a player
+sees look accidental.
