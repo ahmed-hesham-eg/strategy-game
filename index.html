@@ -718,7 +718,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
-<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261205160000"><script src="prem/early60.js?v=20261205160000"></script><!--/early60-->
+<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261205221500"><script src="prem/early60.js?v=20261205221500"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
@@ -728,7 +728,9 @@ input{user-select:text;-webkit-user-select:text}
 <div id="toast"></div>
 <div id="start"><div class="stc"><div class="stban"><div class="sttl">World Strategy</div></div><div class="stsub">Trade, research, build an army and take the world.</div><div class="btn gold stgo" id="stbtn">Start Game</div><div class="stn"><div class="stsub">Your name</div><input id="nm" maxlength="20" placeholder="Commander" autocomplete="off"><div class="btn gold stgo" id="nmgo">Continue</div></div></div></div>
 <div id="pickbar"></div><div id="stat"></div><div id="rlegend"><i style="background:#0b6e27"></i>75+<i style="background:#3fae45"></i>60<i style="background:#d9d36a"></i>42<i style="background:#f09a3a"></i>25<i style="background:#d03626"></i>hostile</div>
-<script>/* ---------- ICONS ---------- */
+<script>/* parking lane (MA 3 parity): 1 = our addition parked (hidden, logic intact), 0 = restored. */
+window.CFG_PARK=Object.assign({minister_face:1,mission_extras:1,inbox_tabs:1,gov_cards:1,rank_tile:1},window.CFG_PARK||{});
+/* ---------- ICONS ---------- */
 const ICONS={
 coin:'<circle cx="16" cy="16" r="13" fill="#f3c23a" stroke="#8a5a10" stroke-width="2"/><circle cx="16" cy="16" r="9" fill="none" stroke="#b97d16" stroke-width="2"/><path d="M13 20V12l3 4 3-4v8" fill="none" stroke="#8a5a10" stroke-width="2"/>',
 gem:'<path d="M8 5h16l5 7-13 16L3 12z" fill="#e0243a" stroke="#6a0a18" stroke-width="2"/><path d="M3 12h26M12 5l-3 7 7 16 7-16-3-7" fill="none" stroke="#ff9aa8" stroke-width="1.5"/>',
@@ -2543,7 +2545,7 @@ function mClaim(id){const m=(S.mAct||[]).find(x=>x.id===id);if(!m||mprog(m)<m.n)
 checkMission=function(){(S.mAct||[]).forEach(m=>{if(!m.rdy&&mprog(m)>=m.n){m.rdy=1;toast('Mission complete: '+m.t+'. Open Missions to claim.')}})};
 openQuests=function(){S._qopen=1;checkMission();const act=S.mAct||[];let h='<div class="bn"><span>Missions &middot; Experience '+S.xp+'</span></div><div class="sbody">';
  const rw=o=>{let r='';for(const x in o)r+='<span class="rwi">'+(x==='xp'?'':ic(x==='coins'?'coin':x,16))+fmt(o[x])+(x==='xp'?' XP':x==='coins'?' coins':x==='gems'?' prestige':'')+'</span>';return r};
- const tg=t=>'<span style="font-size:11px;font-weight:700;color:#fff;background:'+TIERS[t-1][1]+';border-radius:5px;padding:1px 6px;margin-left:6px">'+TIERS[t-1][0]+'</span>';
+ const tg=t=>CFG_PARK.mission_extras?'':'<span style="font-size:11px;font-weight:700;color:#fff;background:'+TIERS[t-1][1]+';border-radius:5px;padding:1px 6px;margin-left:6px">'+TIERS[t-1][0]+'</span>';
  h+='<div class="sub">Your missions ('+act.length+' of 3)</div>';
  if(!act.length)h+='<p class="pt">Pick a mission below. They match how your country is doing now.</p>';
  act.forEach(m=>{const p=Math.min(mprog(m),m.n),pc=Math.min(100,Math.round(100*p/m.n)),ok=p>=m.n;h+='<div class="qcard cur"><div class="qic">'+ic(m.ic,36)+'</div><div class="qmid"><div class="qt" style="background:linear-gradient(#4a8f8d,#2f6f6f)">'+m.t+tg(m.tier)+'</div><div class="qpb"><i style="width:'+pc+'%"></i><span>'+fmt(p)+' / '+fmt(m.n)+'</span></div><div class="qrw">Reward: '+rw(m.rw)+'</div></div>'+(ok?'<div class="btn gold sm" onclick="mClaim(\''+m.id+'\')">Claim</div>':'<div class="btn sm" onclick="mDrop(\''+m.id+'\')">Drop</div>')+'</div>'});
@@ -3428,7 +3430,7 @@ function tabOf11(m){if(m.tab)return m.tab;const c=m.cat,id=m.ev||m.id||'';if(/sp
 function mailItem11(m,flagIso){return m}
 function senderIcon11(m){if(m.iso&&CD[m.iso])return'<svg viewBox="0 0 90 60" width="36" height="24" style="border:1px solid #2a2418;flex:none">'+flagInner(CD[m.iso].flag)+'</svg>';return ic('c_'+m.cat,30)}
 S.mtab11=S.mtab11||'all';
-openMail=function(sel){const b=S.inbox10||[];const tab=S.mtab11||'all';const L=b.map((m,i)=>[m,i]).filter(x=>tab==='all'||tabOf11(x[0])===tab);
+openMail=function(sel){const b=S.inbox10||[];const tab=CFG_PARK.inbox_tabs?'all':(S.mtab11||'all');const L=b.map((m,i)=>[m,i]).filter(x=>tab==='all'||tabOf11(x[0])===tab);
  if(sel===undefined||typeof sel!=='number')sel=S.msel11;const cur=L.find(x=>x[1]===sel)||L[0];S.msel11=cur?cur[1]:undefined;if(cur&&!cur[0].read){cur[0].read=1}badge10();
  let t='';TABS11.forEach(x=>{const n=b.filter(m=>(x[0]==='all'||tabOf11(m)===x[0])&&!m.read).length;t+='<div onclick="S.mtab11=\''+x[0]+'\';S.msel11=undefined;openMail()" style="padding:3px 8px;font:700 12px Georgia,serif;border-radius:6px 6px 0 0;cursor:pointer;white-space:nowrap;background:'+(x[0]===tab?'#f6efd8':'rgba(255,255,255,.3)')+';border:1px solid #9a7a2a;border-bottom:0">'+x[1]+(n?' <span style="background:#c8102e;color:#fff;border-radius:7px;padding:0 4px;font-size:11px">'+n+'</span>':'')+'</div>'});
  let l='';if(!L.length)l='<p style="font-size:12px;padding:8px;margin:0">Nothing here.</p>';
@@ -3447,7 +3449,7 @@ openMail=function(sel){const b=S.inbox10||[];const tab=S.mtab11||'all';const L=b
    c.ev.opts.forEach((o,j)=>{const nx=o.next?(((EVENTS.find(x=>x.id===o.next.id)||{}).title)||''):'';r+='<div class="btn '+(j?'green':'gold')+'" style="margin:4px 0 0;flex-direction:column;line-height:1.25;padding:3px 8px;height:auto" onclick="pickMail11('+j+')"><b style="font-size:12px">'+tok10(o.t,c.tk)+'</b><span style="font-size:11px;font-weight:700;background:rgba(255,248,224,.95);border-radius:6px;padding:2px 6px;margin-top:2px">'+pv10(o,c.tk)+(nx?' &middot; <span style="color:#7a4e00">Later: '+tok10(nx,c.tk)+'</span>':'')+'</span></div>'});
    r+='</div>'}
   else r+=(m.body||(m.ev?'<p class="pt">No answer was given. The matter passed.</p>':'<p class="pt" style="font-size:12px">'+(m.text||'')+'</p>'))}
- fmodal('<div class="dlg mdl" style="width:min(720px,calc(100% - 12px));height:calc(100% - 10px)"><div class="bn"><span>Inbox</span></div><div style="display:flex;gap:3px;padding:4px 8px 0;overflow-x:auto;flex:none">'+t+'</div><div style="display:flex;flex:1;min-height:0;margin:0 8px;border:1px solid #9a7a2a;background:#f6efd8"><div style="width:42%;overflow:auto;border-right:1px solid #9a7a2a">'+l+'</div><div style="flex:1;overflow:auto;padding:7px">'+r+'</div></div><div class="mfoot" style="flex:none"><div class="btn green" onclick="closeModal()">Close</div><div class="btn gold" onclick="delMail11()">Delete all messages</div></div><div class="xb" onclick="closeModal()">'+ic('x',16)+'</div></div>')};
+ fmodal('<div class="dlg mdl" style="width:min(720px,calc(100% - 12px));height:calc(100% - 10px)"><div class="bn"><span>Inbox</span></div>'+(CFG_PARK.inbox_tabs?'':'<div style="display:flex;gap:3px;padding:4px 8px 0;overflow-x:auto;flex:none">'+t+'</div>')+'<div style="display:flex;flex:1;min-height:0;margin:0 8px;border:1px solid #9a7a2a;background:#f6efd8"><div style="width:42%;overflow:auto;border-right:1px solid #9a7a2a">'+l+'</div><div style="flex:1;overflow:auto;padding:7px">'+r+'</div></div><div class="mfoot" style="flex:none"><div class="btn green" onclick="closeModal()">Close</div><div class="btn gold" onclick="delMail11()">Delete all messages</div></div><div class="xb" onclick="closeModal()">'+ic('x',16)+'</div></div>')};
 function mailPick11(i){const m=(S.inbox10||[])[i];if(!m)return;m.read=1;S.msel11=i;badge10();openMail(i)}
 function pickMail11(j){pick9(j);openMail()}
 function delMail11(){S.inbox10=[];S.msel11=undefined;badge10();openMail()}
@@ -4001,7 +4003,7 @@ function missionImg(t){const s=String(t||'').toLowerCase();for(const k of MK)if(
 const _oq=openQuests;
 openQuests=function(){const r=_oq.apply(this,arguments);try{
   const q=document.querySelector('.qcard.cur .qic');
-  if(q&&!q.querySelector('img')){const t=(document.querySelector('.qcard.cur .qt')||{}).textContent||'';q.innerHTML=im(missionImg(t),'46px')}
+  if(!CFG_PARK.mission_extras&&q&&!q.querySelector('img')){const t=(document.querySelector('.qcard.cur .qt')||{}).textContent||'';q.innerHTML=im(missionImg(t),'46px')}
 }catch(e){}return r};
 })();
 
@@ -4711,7 +4713,7 @@ function advisor31(k){
   const a=ADV[k];if(!a)return 0;
   try{
     const f=(window.LEAD26&&LEAD26.face)?LEAD26.face({h:hash('adv31'+k)},64):'';
-    let h='<div class="bn"><span>'+a.role+'</span></div><div class="mpad" style="padding:8px 12px"><div style="display:flex;gap:10px;align-items:flex-start"><div style="flex:none;width:64px;height:64px;border-radius:8px;overflow:hidden;border:2px solid #b8912f">'+f+'</div><div style="min-width:0"><div style="font-size:12px;font-weight:700">'+a.name+'</div><div class="pt" style="font-size:12px">'+a.tip+'</div></div></div>'
+    let h='<div class="bn"><span>'+a.role+'</span></div><div class="mpad" style="padding:8px 12px">'+(CFG_PARK.minister_face?'<div class="pt" style="font-size:12px">'+a.tip+'</div>':'<div style="display:flex;gap:10px;align-items:flex-start"><div style="flex:none;width:64px;height:64px;border-radius:8px;overflow:hidden;border:2px solid #b8912f">'+f+'</div><div style="min-width:0"><div style="font-size:12px;font-weight:700">'+a.name+'</div><div class="pt" style="font-size:12px">'+a.tip+'</div></div></div>')
      +'<div style="font-size:12px;font-weight:700;margin:6px 0 2px">What affects it</div>'+a.fx().map(function(x){return'<div class="pt" style="font-size:12px;margin:1px 0">&bull; '+x+'</div>'}).join('')+'</div>'
      +'<div class="mfoot"><div class="btn gold adv31go" onclick="closeModal();'+a.go+'">'+a.btn+'</div><div class="btn green" onclick="closeModal()">Close</div></div>';
     fmodal(mdl(h,'min(500px,calc(100% - 16px))'));return 1}catch(e){console.log('adv31',e);return 0}}
@@ -6547,7 +6549,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261205160000';
+window.BUILD50='20261205221500';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6947,7 +6949,7 @@ window.addEventListener('load',function(){var t0=Date.now(),go=false;
 
 
 
-<!--map3--><script src="map3/map3.js?v=20261205160000"></script><script src="map3/dossier3.js?v=20261205160000"></script><script src="map3/fix3.js?v=20261205160000"></script><!--/map3-->
+<!--map3--><script src="map3/map3.js?v=20261205221500"></script><script src="map3/dossier3.js?v=20261205221500"></script><script src="map3/fix3.js?v=20261205221500"></script><!--/map3-->
 
 
 
@@ -7906,13 +7908,13 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END--><script src="prem/p3.js?v=20261205160000"></script>
+</script><!--L4-END--><script src="prem/p3.js?v=20261205221500"></script>
 
 
 
 
 
-<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261205160000"><script src="prem/ui70.js?v=20261205160000"></script><!--/UI70-->
+<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261205221500"><script src="prem/ui70.js?v=20261205221500"></script><!--/UI70-->
 
 
 
@@ -9639,7 +9641,7 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261205160000"><link rel="stylesheet" href="prem/kit60.css?v=20261205160000"><script src="prem/strings_en.js?v=20261205160000"></script><script src="prem/prem_data.js?v=20261205160000"></script><script src="prem/prem60.js?v=20261205160000"></script><script src="prem/kit60.js?v=20261205160000"></script><script src="prem/end60.js?v=20261205160000"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261205221500"><link rel="stylesheet" href="prem/kit60.css?v=20261205221500"><script src="prem/strings_en.js?v=20261205221500"></script><script src="prem/prem_data.js?v=20261205221500"></script><script src="prem/prem60.js?v=20261205221500"></script><script src="prem/kit60.js?v=20261205221500"></script><script src="prem/end60.js?v=20261205221500"></script><!--/prem60-->
 <style id="xb83">/* pk83: the X sits inside the dialog box instead of hanging off the corner, where an ancestor clipped it and the top bar took the press. Last rule in the page, so it wins over the corner offsets set earlier. */
 html body .dlg .xb,html body .dlg.sheet>.xb{top:6px!important;right:6px!important}
 @media (max-width:600px){

@@ -810,3 +810,12 @@ Written from main's decisions of 2026-12-05. Evidence: research catalogue rows 6
 - U9 The State/Product list (catalogue row 64) is aid requests, not trade, and belongs to this cluster. No trade lane touches it. INFERRED-SETTLED on three reasons: the per-row verb is Help; All countries is the only row priced in a coin while every state row carries a product; the IMF requirement counts aid sent to other nations.
 
 **Scope:** sections 7, 8 and 9 do not start building on this decision set. Main opens that milestone after the current one closes; the briefs are now build-ready so a lane can start the day it opens with no question coming back.
+
+## 46. Parking lane (lane/parking, base fee53f9): what came off and what stayed
+All switches live in `window.CFG_PARK` (index.html, first script); 1 = our addition parked, 0 = restored. Logic is untouched in every case.
+- **Step 3, Advisors chat entry: HELD, not shipped.** Reason 1: no reference screenshot settles whether MA 3 has this entry in the same bottom-left cluster. Reason 2: the badges are a fixed 3x2 grid (menu, treasury, advisors / missions, research, army; #47, `#bl` grid rules with `display:flex!important` cells), so hiding one leaves an empty cell, which the no-hole check forbids. Parent decision: leave the entry and the grid exactly as they are; the research lane is settling it from the new shots. The pk87 system is untouched.
+- **Step 4, minister popups:** `minister_face` removes the portrait and the person's name from the seven indicator popups (advisor31). Role title bar, one-line meaning, "What affects it" bullets, deep-link button and Close stay. incomeTip22 and econModal never carried a portrait or name, so they are unchanged. The Military might popup was already ref24-shaped.
+- **Step 5, missions:** `mission_extras` removes the Priority pill and the photo thumbnail on the active mission (its icon stays, like the Available rows). Drop, Accept, Claim stay.
+- **Step 6, inbox:** `inbox_tabs` removes the six-tab strip and forces the one list (all mail). Mail types are still stored and routed. The separate Diplomacy letters screen (opened from diplomacy) keeps its own strip so a player is never stranded there.
+- **Steps 7 and 8 (government cards, rankings): deliberately not touched**, per parent instruction (research lane found those screens are a different shape).
+- Not in this lane: deposits, build-card pass, trade dialog, research hub.

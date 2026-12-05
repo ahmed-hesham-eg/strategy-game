@@ -1,10 +1,10 @@
 # GAME STATE (update on every merge)
 
-Corrected 2026-12-05 against main **fee53f9** (pk87), build **20261205201500**. Live: https://ahmed-hesham-eg.github.io/strategy-game/ was checked cache-busted on that same stamp. Everything below was read from that tree; nothing here is carried from an older note.
+Corrected 2026-12-05 against main at the **pk89** release (build **20261205221500**), which carries the pk88 build-panel package and the pk89 parking package on top of pk87. Live: https://ahmed-hesham-eg.github.io/strategy-game/ was checked cache-busted on that same stamp. Everything below was read from that tree; nothing here is carried from an older note.
 
-## Counted in the running game at fee53f9
+## Counted in the running game at the pk89 tree (build 20261205221500)
 - **Events:** 226 in `EVENTS`, every one with a meaning line and at least two options, **66 chain-capable** (`chainOnly`). `EVENTS2` holds 108 of them separately (9 chain-only). By category: politics 38, military 34, diplomacy 26, media 22, crisis 21, health 18, energy 17, disaster 16, and the rest spread over economy, trade and the story acts.
-- **Research:** 4 branches - Economy, Warfare, Diplomacy, Space Exploration - each 8 rows x 5 columns, **160 nodes** in total. There is no Internal branch.
+- **Research:** 4 branches - Economy, Warfare, Diplomacy, Space Exploration - each 8 rows, the first seven of five nodes and the last of two, so 37 nodes per branch and **148 nodes** in total. There is no Internal branch. (An earlier note said 160; that was 8 rows x 5 columns arithmetic, not the count in the data.)
 - **Named characters (pk87):** six figures - general, finance, spymaster, party chairman, foreign minister, opposition leader. Each keeps a ledger of acts with day and weight, speaks in Your people and Talk, and writes answerable letters. Demands can be granted or refused with real effects; below loyalty 40 (`DOUBT=40`) a figure refuses the order and Overrule costs 10 loyalty and 1 approval. Switches `CFG_PEOPLE {demand, refuse, acts}` all default on. The menu's "Your people" entry opens the pk87 screen (`openPeople`), not pk75's `openPeople95`.
 - **Victory:** `WIN {mil:180, rel:181, ide:181}` or the Venus goal. **Defeat:** `checkEnd()` ends the game with a revolt when population falls below a tenth of the start.
 - **Story:** four acts of chapters behind the Story campaign screen; the Chronicle is the journal.
