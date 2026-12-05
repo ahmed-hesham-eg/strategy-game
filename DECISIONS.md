@@ -665,3 +665,10 @@ conditional is open, consumed so a run does not repeat one.
 ## #27 - pk82 release line (2026-12-05)
 - The verifier's PASS named d2afff1 (stamp 20261205085900). Released to main at the commit that carries this entry, which differs from the verified tree only by this record.
 - Tags: stable-pk82 on the release commit, stable-pre-pk82 on cd23493 (the pk81 release).
+
+## #28 - The panel X is unpressable on four screens, and the gate that proves it (2026-12-05, pk83)
+- tests/click_gate.py now opens every panel and, for each, requires the X's centre to be the topmost element at its own point and one press to close the panel. Run against the released pk82 it fails on four, which matches what the verifier measured with real presses: Leader and missions, State affairs and Government report "the X at [1036,16 or 21,44,44] is under DIV#top.", and the Newspaper reports "the X at [1036,140,44,44] is under DIV#.ov dim".
+- Two different causes, both measured, neither fixed yet:
+  1. The three panels whose X sits at y 16-21 put the middle of a 44x44 X at y ~38-43, inside the top bar's 0-44 strip. document.elementsFromPoint at that point returns #top, #app, #root, body, html - no dialog element at all - so the X is not merely painted under the bar, it is not there to press. .ov overflow was ruled out: forcing overflow visible changed nothing.
+  2. The Newspaper's X is under a second, stale scrim: elementsFromPoint returns ".ov dim" (rect 0-576) above the dialog's own ".ov" (rect 44-576), so a dim overlay from another dialog is still on top.
+- Not fixed in this build on purpose: the first needs the real clipping ancestor identified, and the second needs the stale scrim traced to whatever fails to remove it. Guessing at either would have shipped an unverified layout change.
