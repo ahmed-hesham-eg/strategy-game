@@ -536,3 +536,31 @@ width; from 520px up they sit in one row at equal width. A two-plus-one wrap mad
 sees look accidental.
 The ending's five numbers are an even grid: five in a row from 560px up, three then two below that, always
 equal widths. Labels wrap whole rather than ellipsizing.
+
+## pk77: the gate split, and what actually held the world back
+
+The calm gap was one clock: any answer stamped 35 days during which no ordinary decision could open, and
+chapters arrive every 3 to 40 days, so the gap never reopened. The gate is now split:
+
+- a chapter answer stamps its own chapter gate at 5 days and stamps nothing else;
+- any other answer stamps the ordinary gate at 10 days and stamps nothing else;
+- neither blocks the other kind; the urgent-chain rule is untouched (one per 30 days).
+
+The ui50 check proves each half: a chapter stamps 5 and leaves the ordinary gate alone, a chapter is still
+offered inside the ordinary gap, an ordinary answer stamps 10 and leaves the chapter gate alone, and no
+ordinary decision is offered inside its own gap.
+
+Splitting the gate alone did not move ordinary events (1 to 7 per 240 days). The limiter was the ordinary
+decision clock in dec24: 23 to 46 game days between ordinary decisions, with a second copy inline in the
+page. Both are now 11 to 16 game days, chosen by the owner.
+
+Measured three times at 11 to 16, 240 days, every card answered as it appears:
+
+- run 1: 36 chapters, 13 ordinary cards, 13 distinct, 12 due slots that found nothing eligible
+- run 2: 35 chapters, 7 ordinary cards, 7 distinct, 11 due slots that found nothing eligible
+- run 3: 37 chapters, 8 ordinary cards, 8 distinct, 9 due slots that found nothing eligible
+
+No repeats in any run. The spread is the events' own conditions, not the clock: about a third of due slots
+find no event whose condition is open. Counting only the world's events (not the characters' own crises),
+the runs are 6, 7 and 6. Next step agreed: a fallback tier of always-eligible events drawn only when nothing
+conditional is open, consumed so a run does not repeat one.
