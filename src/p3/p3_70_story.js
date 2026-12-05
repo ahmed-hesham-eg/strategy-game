@@ -113,7 +113,7 @@ function lapse(b){const q=Q();const it=S.scene9;const tk=(it&&it.tk)||{};const t
  try{chron9('You let "'+t(b.title)+'" pass.');
   const ib=(S.inbox10||[]).find(function(m){return m.story===b.id});
   if(ib){ib.read=1;ib.body='<p class="pt">No answer was given. '+t(b.lapseText||'The matter passed and the country moved on without you.')+'</p>'}}catch(e){}
- S.scene9=null;q.pending=null;q.nextDay=S.day+(b.gap||5);P3.st().story=q;restore()}
+ S.scene9=null;q.pending=null;q.nextDay=S.day+(ST.GAP||b.gap||3);P3.st().story=q;restore()}
 
 /* ---------- record the choice, then move the clock ---------- */
 const _pick=pick9;
@@ -121,7 +121,7 @@ pick9=function(i){const it=S.scene9;const b=it&&ST.byId(it.id);const r=_pick.app
  try{if(b&&!S.scene9){const q=Q();const o=b.opts[i];const tk=it.tk||{};const label=tok10((o&&o.t)||'?',tk);
   let raw=(o&&o.t)||'';try{const e1=EVENTS.find(function(e){return e.id===b.id});if(e1&&e1._en&&e1._en.opts[i])raw=e1._en.opts[i].t}catch(e){}
   q.done[b.id]={day:S.day,c:i,t:label,t0:raw};q.log.unshift({d:S.day,id:b.id,c:i,title:tok10(b.title,tk),title0:b.title,t:label,t0:raw});
-  if(q.pending===b.id)q.pending=null;q.nextDay=S.day+(b.gap||5);P3.st().story=q;restore();
+  if(q.pending===b.id)q.pending=null;q.nextDay=S.day+(ST.GAP||b.gap||3);P3.st().story=q;restore();
   try{const ib=(S.inbox10||[]).find(function(m){return m.story===b.id});if(ib){ib.read=1;ib.body='<p class="pt" style="font-size:12px">You chose: <b>'+label+'</b>.</p><p class="pt" style="font-size:12px">'+pv10(o,tk)+'</p>'}}catch(e){}
   if(b.after)try{b.after(S,tk)}catch(e){}}}catch(e){console.log('story pick',e)}
  return r};
@@ -146,6 +146,7 @@ ST.due=function(){const q=Q();if(!MY||!S.day||S.over)return null;
 
 /* ---------- the director: one chapter at a time, from real state ---------- */
 ST.HOLDCAP=10;
+ST.GAP=3;/* days between chapters. Random decisions keep the 35-day calm gap (S.calm50); chapters do not. */
 /* the act's last chapter answered: open the next act. Never displaces an open card and never waits for one. */
 function actDone(){const q=Q();const a=ST.actOf(q.act);return !!(a&&!a.stub&&a.chapters.every(function(id){return q.done[id]}))}
 function turnAct(){const q=Q();if(!actDone())return false;if(!ST.actOf(q.act+1))return false;advance();return true}

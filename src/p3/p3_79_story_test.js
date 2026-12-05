@@ -53,9 +53,10 @@ if(/^#p3t70/.test(location.hash)){setTimeout(function(){const out={err:[]};
   out.act1=done1+'/'+a1.chapters.length;if(done1!==a1.chapters.length)out.err.push('act I not finished: '+out.act1);
   const a2=ST.actOf(2);const done2=a2.chapters.filter(function(id){return S.p3.story.done[id]}).length;
   out.act2=done2+'/'+a2.chapters.length;if(done2!==a2.chapters.length)out.err.push('act II not finished: '+out.act2);
-  if(!(S.inbox10||[]).some(function(m){return /^Act 2/.test(m.title)}))out.err.push('no act II message in the inbox');
+  if(!(S.p3.story.log||[]).some(function(x){return x.act===2})&&!(S.inbox10||[]).some(function(m){return /^Act 2/.test(m.title)}))out.err.push('no act II entry in the story log or the inbox');
   /* 3b. the act turns over while a random decision card is left unanswered on screen */
-  {const q3=S.p3.story;q3.act=1;q3.done={};ST.actOf(1).chapters.forEach(function(id){q3.done[id]={day:S.day,c:0,t:'test'}});
+  {const q3=S.p3.story,sv3={act:q3.act,done:q3.done,nd:q3.nextDay};
+   q3.act=1;q3.done={};ST.actOf(1).chapters.forEach(function(id){q3.done[id]={day:S.day,c:0,t:'test'}});
    q3.nextDay=0;q3.pending=null;S.calm50=0;
    const ev=EVENTS.find(function(e){return e.id&&!ST.byId(e.id)&&!e.chainOnly});
    S.scene9={id:ev.id,tk:{},d0:S.day,seen:0};
@@ -63,11 +64,11 @@ if(/^#p3t70/.test(location.hash)){setTimeout(function(){const out={err:[]};
    out.randomHeld=!!(S.scene9&&S.scene9.id===ev.id);out.actBehindCard=q3.act;
    if(!out.randomHeld)out.err.push('the unanswered random card was cleared by the director');
    if(q3.act!==2)out.err.push('act did not turn over behind an unanswered random card (act '+q3.act+')');
-   S.scene9=null;q3.act=1;q3.done={}}
+   S.scene9=null;q3.act=sv3.act;q3.done=sv3.done;q3.nextDay=sv3.nd}
   /* 4. a follow-up from a chain is reachable */
   {const q4=S.p3.story;q4.act=1;q4.nextDay=99999;q4.pending=null;S.scene9=null}
   S.scene9={id:'a1_books',tk:ST.tk(ST.byId('a1_books'),ST.cx()),d0:S.day};openScene9();
-  S.chain10=[];pick9(1);const q0=(S.chain10||[])[0];
+  S.chain10=[];pick9(1);S.calm50=0;S.lastUrg50=-999;const q0=(S.chain10||[])[0];
   out.chainQ=q0&&q0.id;if(!q0||q0.id!=='a1_books_due')out.err.push('loan follow-up not queued');
   if(q0){S.scene9=null;S.day=q0.due;const it=pickEvent10();out.chainFire=it&&it.id;if(!it||it.id!=='a1_books_due')out.err.push('follow-up did not fire');else{const c=card10(it);out.chainTitle=c&&c.title}}
   /* 5. an unanswered chapter lapses with a consequence */

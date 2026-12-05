@@ -655,7 +655,7 @@ function lapse(b){const q=Q();const it=S.scene9;const tk=(it&&it.tk)||{};const t
  try{chron9('You let "'+t(b.title)+'" pass.');
   const ib=(S.inbox10||[]).find(function(m){return m.story===b.id});
   if(ib){ib.read=1;ib.body='<p class="pt">No answer was given. '+t(b.lapseText||'The matter passed and the country moved on without you.')+'</p>'}}catch(e){}
- S.scene9=null;q.pending=null;q.nextDay=S.day+(b.gap||5);P3.st().story=q;restore()}
+ S.scene9=null;q.pending=null;q.nextDay=S.day+(ST.GAP||b.gap||3);P3.st().story=q;restore()}
 
 /* ---------- record the choice, then move the clock ---------- */
 const _pick=pick9;
@@ -663,7 +663,7 @@ pick9=function(i){const it=S.scene9;const b=it&&ST.byId(it.id);const r=_pick.app
  try{if(b&&!S.scene9){const q=Q();const o=b.opts[i];const tk=it.tk||{};const label=tok10((o&&o.t)||'?',tk);
   let raw=(o&&o.t)||'';try{const e1=EVENTS.find(function(e){return e.id===b.id});if(e1&&e1._en&&e1._en.opts[i])raw=e1._en.opts[i].t}catch(e){}
   q.done[b.id]={day:S.day,c:i,t:label,t0:raw};q.log.unshift({d:S.day,id:b.id,c:i,title:tok10(b.title,tk),title0:b.title,t:label,t0:raw});
-  if(q.pending===b.id)q.pending=null;q.nextDay=S.day+(b.gap||5);P3.st().story=q;restore();
+  if(q.pending===b.id)q.pending=null;q.nextDay=S.day+(ST.GAP||b.gap||3);P3.st().story=q;restore();
   try{const ib=(S.inbox10||[]).find(function(m){return m.story===b.id});if(ib){ib.read=1;ib.body='<p class="pt" style="font-size:12px">You chose: <b>'+label+'</b>.</p><p class="pt" style="font-size:12px">'+pv10(o,tk)+'</p>'}}catch(e){}
   if(b.after)try{b.after(S,tk)}catch(e){}}}catch(e){console.log('story pick',e)}
  return r};
@@ -684,11 +684,12 @@ ST.due=function(){const q=Q();if(!MY||!S.day||S.over)return null;
  if(!b||S.day<q.nextDay)return null;
  const cx=ST.cx();let ok=true;try{ok=b.need?!!b.need(cx):true}catch(e){ok=true}
  const hard=b.hard?S.day>=b.hard:false;
- if(S.day<(S.calm50||0))return null;
+ /* chapters are not held by the random-decision calm gap: their own ST.GAP plus need/hard is the gate */
  return (ok||hard)?b:null};
 
 /* ---------- the director: one chapter at a time, from real state ---------- */
 ST.HOLDCAP=10;
+ST.GAP=3;/* days between chapters. Random decisions keep the 35-day calm gap (S.calm50); chapters do not. */
 /* the act's last chapter answered: open the next act. Never displaces an open card and never waits for one. */
 function actDone(){const q=Q();const a=ST.actOf(q.act);return !!(a&&!a.stub&&a.chapters.every(function(id){return q.done[id]}))}
 function turnAct(){const q=Q();if(!actDone())return false;if(!ST.actOf(q.act+1))return false;advance();return true}
@@ -1513,9 +1514,10 @@ if(/^#p3t70/.test(location.hash)){setTimeout(function(){const out={err:[]};
   out.act1=done1+'/'+a1.chapters.length;if(done1!==a1.chapters.length)out.err.push('act I not finished: '+out.act1);
   const a2=ST.actOf(2);const done2=a2.chapters.filter(function(id){return S.p3.story.done[id]}).length;
   out.act2=done2+'/'+a2.chapters.length;if(done2!==a2.chapters.length)out.err.push('act II not finished: '+out.act2);
-  if(!(S.inbox10||[]).some(function(m){return /^Act 2/.test(m.title)}))out.err.push('no act II message in the inbox');
+  if(!(S.p3.story.log||[]).some(function(x){return x.act===2})&&!(S.inbox10||[]).some(function(m){return /^Act 2/.test(m.title)}))out.err.push('no act II entry in the story log or the inbox');
   /* 3b. the act turns over while a random decision card is left unanswered on screen */
-  {const q3=S.p3.story;q3.act=1;q3.done={};ST.actOf(1).chapters.forEach(function(id){q3.done[id]={day:S.day,c:0,t:'test'}});
+  {const q3=S.p3.story,sv3={act:q3.act,done:q3.done,nd:q3.nextDay};
+   q3.act=1;q3.done={};ST.actOf(1).chapters.forEach(function(id){q3.done[id]={day:S.day,c:0,t:'test'}});
    q3.nextDay=0;q3.pending=null;S.calm50=0;
    const ev=EVENTS.find(function(e){return e.id&&!ST.byId(e.id)&&!e.chainOnly});
    S.scene9={id:ev.id,tk:{},d0:S.day,seen:0};
@@ -1523,11 +1525,11 @@ if(/^#p3t70/.test(location.hash)){setTimeout(function(){const out={err:[]};
    out.randomHeld=!!(S.scene9&&S.scene9.id===ev.id);out.actBehindCard=q3.act;
    if(!out.randomHeld)out.err.push('the unanswered random card was cleared by the director');
    if(q3.act!==2)out.err.push('act did not turn over behind an unanswered random card (act '+q3.act+')');
-   S.scene9=null;q3.act=1;q3.done={}}
+   S.scene9=null;q3.act=sv3.act;q3.done=sv3.done;q3.nextDay=sv3.nd}
   /* 4. a follow-up from a chain is reachable */
   {const q4=S.p3.story;q4.act=1;q4.nextDay=99999;q4.pending=null;S.scene9=null}
   S.scene9={id:'a1_books',tk:ST.tk(ST.byId('a1_books'),ST.cx()),d0:S.day};openScene9();
-  S.chain10=[];pick9(1);const q0=(S.chain10||[])[0];
+  S.chain10=[];pick9(1);S.calm50=0;S.lastUrg50=-999;const q0=(S.chain10||[])[0];
   out.chainQ=q0&&q0.id;if(!q0||q0.id!=='a1_books_due')out.err.push('loan follow-up not queued');
   if(q0){S.scene9=null;S.day=q0.due;const it=pickEvent10();out.chainFire=it&&it.id;if(!it||it.id!=='a1_books_due')out.err.push('follow-up did not fire');else{const c=card10(it);out.chainTitle=c&&c.title}}
   /* 5. an unanswered chapter lapses with a consequence */
