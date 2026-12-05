@@ -28,7 +28,7 @@ var ORGS=[
   req:[['Send aid to other nations more than 100 times',function(){return pct((S.un80aid||0),100)}],
        ['Grant loans worth 10,000,000 gold',function(){return pct((S.un80loans||0),1e7)}],
        ['Build 10 higher educational institutions',function(){return pct((S.bcnt&&S.bcnt.edu80)||0,10)}]]},
- {id:'WTO',n:'World Trade Organization',gold:2000000,gems:4015,
+ {id:'WTO',n:'World Trade Organization',ben:'Purchase price: <b>-5%</b>',gold:2000000,gems:4015,
   req:[['Make over 100 trade deals to buy products',function(){return pct((S.un80buys||0),100)}],
        ['Sell total products worth 10,000,000 gold',function(){return pct((S.un80sold||0),1e7)}],
        ['Build 20 colleges',function(){return pct((S.bcnt&&S.bcnt.col80)||0,20)}]]},
@@ -38,6 +38,13 @@ var ORGS=[
  {id:'IMO',n:'International Maritime Organization'},
  {id:'IAEA',n:'International Atomic Energy Agency'},
  {id:'ILO',n:'International Labor Organization'}];
+
+/* The festival shop is behind a flag and OFF in this release: its eight tiles carry a placeholder
+   glyph where MA 3 shows a photograph, and a shop with no goods is the one screen in this package
+   that reads as unfinished. Turning it on is one switch, `window.UN80_FESTIVALS = true` set before
+   this module loads (or `UN80.festivals(true)` at runtime before the menu is opened). Nothing else
+   in the module depends on it: the data, the grid and the screen are all built and tested. */
+var FEST_ON=function(){try{return window.UN80_FESTIVALS===true}catch(e){return false}};
 
 /* F5: the eight festival names live in one table so a future public build swaps eight strings here.
    FIFA World Cup, Olympic Games and Davis Cup are marks of their owners; this build is private. */
@@ -202,7 +209,7 @@ function tickReview(){try{var u=st(),k;for(k in u.rev){if(S.day>=u.rev[k]){u.mem
 setInterval(tickReview,1500);
 
 /* ---------------- festivals (row 60) ---------------- */
-U80.openFest=function(){css();
+U80.openFest=function(){css();if(!FEST_ON())return;
   var h='<div class="u80f">'+FEST.map(function(f){
     return '<div class="u80fc"><div class="ph" style="background:linear-gradient('+f[2]+',#1c2530)">'+ic('trophy',20)+'</div>'
       +'<div class="pr">'+fc(f[1])+ic('coin',9)+'</div><div class="nm">'+esc(f[0])+'</div></div>'}).join('')+'</div>';
@@ -335,6 +342,24 @@ U80.openRatings=function(){css();
       if(isFinite(t)&&t>0)o.coins=o.coins+t*0.05}}catch(e){}
     return o};
 }catch(e){}})();
+/* the flag, switchable at runtime for a build that wants the shop: UN80.festivals(true) */
+U80.festivals=function(on){try{window.UN80_FESTIVALS=!!on}catch(e){}return FEST_ON()};
+U80.festivalFlag=FEST_ON;
+
+
+/* the WTO's purchase price, -5% while the membership is active. `trPrice` is the same hook the
+   escrow, sanctions and sea-price systems already wrap (index.html:1965, :2140, :2675), so this is
+   the established shape and it moves the number the trade dialog shows and records. The selling
+   half of MA 3's line is not printed: this build has no single sell-price function (each sell site
+   reads RPRICE directly), so +5% on selling waits for one shared sell helper. DECISIONS 61. */
+(function(){try{
+  var _tp=window.trPrice;
+  if(typeof _tp==='function')window.trPrice=function(){
+    var p=_tp.apply(this,arguments);
+    try{if(isMember('WTO')&&isFinite(p)&&p>0)p=Math.round(p*0.95*100)/100}catch(e){}
+    return p};
+}catch(e){}})();
+
 /* ---------------- entries in the menu ---------------- */
 (function(){try{
   var _m=window.openMenu;
@@ -344,7 +369,7 @@ U80.openRatings=function(){css();
       var d=document.createElement('div');d.className='u80menu';
       d.style.cssText='display:flex;flex-direction:column;gap:8px;margin-top:8px';
       d.innerHTML='<div class="btn gold" onclick="closeModal();UN80.openHub()">United Nations</div>'
-        +'<div class="btn gold" onclick="closeModal();UN80.openFest()">Festivals</div>';
+        +(FEST_ON()?'<div class="btn gold" onclick="closeModal();UN80.openFest()">Festivals</div>':'');
       box.appendChild(d)}}catch(e){}return r};
 }catch(e){}})();
 
