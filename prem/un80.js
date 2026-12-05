@@ -28,7 +28,7 @@ var ORGS=[
   req:[['Send aid to other nations more than 100 times',function(){return pct((S.un80aid||0),100)}],
        ['Grant loans worth 10,000,000 gold',function(){return pct((S.un80loans||0),1e7)}],
        ['Build 10 higher educational institutions',function(){return pct((S.bcnt&&S.bcnt.edu80)||0,10)}]]},
- {id:'WTO',n:'World Trade Organization',ben:'<b>Selling price +5%, purchase price -5%</b>',gold:2000000,gems:4015,
+ {id:'WTO',n:'World Trade Organization',gold:2000000,gems:4015,
   req:[['Make over 100 trade deals to buy products',function(){return pct((S.un80buys||0),100)}],
        ['Sell total products worth 10,000,000 gold',function(){return pct((S.un80sold||0),1e7)}],
        ['Build 20 colleges',function(){return pct((S.bcnt&&S.bcnt.col80)||0,20)}]]},
@@ -321,6 +321,20 @@ U80.openRatings=function(){css();
     +'<div class="btn teal" style="display:inline-block;padding:8px 14px;background:linear-gradient(#2f8a74,#1c5a4a);color:#fff">Increase the President&rsquo;s Ratings</div></div>';
   sheet('Ratings',h,'<div class="btn" onclick="UN80.openDipl()">Back</div>')};
 
+
+/* ---------------- the admission benefits that move a number ----------------
+   DECISIONS 61: the IMF adds 5% to the daily tax income and the WTO takes 5% off the purchase
+   price. Both are wrappers so the module stays the only file that changes. The WTO's other half,
+   "selling price +5%", is NOT printed on the card: this build has no player sell-to-state path for
+   it to act on, and a printed promise that moves nothing is worse than a shorter line. */
+(function(){try{
+  var _pd=window.perDay;
+  if(typeof _pd==='function')window.perDay=function(){
+    var o=_pd.apply(this,arguments);
+    try{if(o&&isFinite(o.coins)&&isMember('IMF')){var t=(S.taxes||0)*(S.taxr||20)/20;
+      if(isFinite(t)&&t>0)o.coins=o.coins+t*0.05}}catch(e){}
+    return o};
+}catch(e){}})();
 /* ---------------- entries in the menu ---------------- */
 (function(){try{
   var _m=window.openMenu;
