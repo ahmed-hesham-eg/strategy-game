@@ -718,7 +718,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
-<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261205212500"><script src="prem/early60.js?v=20261205212500"></script><!--/early60-->
+<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261205223000"><script src="prem/early60.js?v=20261205223000"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
@@ -1465,7 +1465,11 @@ function openMail(){infoModal('Mail','<p class="pt"><b>Welcome, President.</b> T
 function openNews(){const l=S.log.slice(0,12).map(x=>'<p class="pt">Day '+x.d+': '+x.t+'</p>').join('')||'<p class="pt">No news yet. Press play.</p>';infoModal('News',l,'doc')}
 function claimGift(){if(S.gift<1){toast('The daily gift is not ready yet');return}S.gift--;S.gems+=5;toast('+5 gems from the gift');updHUD()}
 function openRocket(){infoModal('Space Program','<p class="pt">Space research level: '+branchLv('space')+' of 25. Reach Venus at level 5, Mars at 10, Mercury at 15 and Jupiter at 20. At 25 you win the space race.</p>','doc',['Open lab','openBranch(\'space\')'])}
-function setSpeed(n){S.speed=n;clearInterval(window._tm);if(n){tickDay();window._tm=setInterval(tickDay,n===1?2600:900)}updHUD()}
+/* the length of one game day, in seconds. The clock reads DAY_SECONDS and nothing else does:
+   change this one number to change the pace of the whole game. */
+var DAY_SECONDS=8;function dayMs(){return Math.round(DAY_SECONDS*1000)}
+function fastMs(){return Math.round(dayMs()/2.9)}
+function setSpeed(n){S.speed=n;clearInterval(window._tm);if(n){tickDay();window._tm=setInterval(tickDay,n===1?dayMs():fastMs())}updHUD()}
 var timer;
 /* ================= INIT ================= */
 Object.values(CD).forEach(c=>c.army0=c.army);
@@ -6267,7 +6271,7 @@ window.gateRun50=function(){try{if(document.querySelector('.un50'))return;const 
 /* fix50: the first two tutorial builds (power plants, farms) must be affordable from the starting stock in every country */
 (function(){const _b=beginGame;beginGame=function(){const r=_b.apply(this,arguments);try{if(S&&!S._st50&&(S.day||0)<=1){S._st50=1;const need={};['thermal','farm'].forEach(id=>{const n=hn(id),c=BYID[id].cost;for(const x in c)need[x]=(need[x]||0)+c[x]*n});for(const x in need)if(x!=='coins'&&(S.res[x]||0)<need[x])S.res[x]=need[x]}}catch(e){}return r}})();
 /* fix50: resuming after a panel closes must not tick an extra day (setSpeed ticks once) */
-window.resume50=function(n){S.speed=n;clearInterval(window._tm);if(n)window._tm=setInterval(tickDay,n===1?2600:900);updHUD()};
+window.resume50=function(n){S.speed=n;clearInterval(window._tm);if(n)window._tm=setInterval(tickDay,n===1?dayMs():fastMs());updHUD()};
 /* fix50: relation checks use the rounded number the header shows, and the reason says how to raise relations */
 (function(){ACTS.forEach(a=>{const o=a.need;if(typeof o!=='function'||a._n50)return;a._n50=1;a.need=function(c){const v=S.rel[c.iso];let r;S.rel[c.iso]=Math.round(v);try{r=o.apply(this,arguments)}finally{S.rel[c.iso]=v}
   const m=r&&/^Relations must be at least (\d+)/.exec(r);if(m)return 'Relations must be at least '+m[1]+' (now '+Math.round(v)+'). '+((typeof SH!=='undefined'&&SH.pg===2)?'Send Gift or Improve Relations here, or do a Send Troops visit.':'Open the Gifts tab on this sheet for Send Gift or Improve Relations, or do a Send Troops visit.');return r}})})();
@@ -6546,7 +6550,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261205212500';
+window.BUILD50='20261205223000';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6946,7 +6950,7 @@ window.addEventListener('load',function(){var t0=Date.now(),go=false;
 
 
 
-<!--map3--><script src="map3/map3.js?v=20261205212500"></script><script src="map3/dossier3.js?v=20261205212500"></script><script src="map3/fix3.js?v=20261205212500"></script><!--/map3-->
+<!--map3--><script src="map3/map3.js?v=20261205223000"></script><script src="map3/dossier3.js?v=20261205223000"></script><script src="map3/fix3.js?v=20261205223000"></script><!--/map3-->
 
 
 
@@ -7905,13 +7909,13 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END--><script src="prem/p3.js?v=20261205212500"></script>
+</script><!--L4-END--><script src="prem/p3.js?v=20261205223000"></script>
 
 
 
 
 
-<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261205212500"><script src="prem/ui70.js?v=20261205212500"></script><!--/UI70-->
+<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261205223000"><script src="prem/ui70.js?v=20261205223000"></script><!--/UI70-->
 
 
 
@@ -9638,7 +9642,7 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261205212500"><link rel="stylesheet" href="prem/kit60.css?v=20261205212500"><script src="prem/strings_en.js?v=20261205212500"></script><script src="prem/prem_data.js?v=20261205212500"></script><script src="prem/prem60.js?v=20261205212500"></script><script src="prem/kit60.js?v=20261205212500"></script><script src="prem/end60.js?v=20261205212500"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261205223000"><link rel="stylesheet" href="prem/kit60.css?v=20261205223000"><script src="prem/strings_en.js?v=20261205223000"></script><script src="prem/prem_data.js?v=20261205223000"></script><script src="prem/prem60.js?v=20261205223000"></script><script src="prem/kit60.js?v=20261205223000"></script><script src="prem/end60.js?v=20261205223000"></script><!--/prem60-->
 <style id="xb83">/* pk83: the X sits inside the dialog box instead of hanging off the corner, where an ancestor clipped it and the top bar took the press. Last rule in the page, so it wins over the corner offsets set earlier. */
 html body .dlg .xb,html body .dlg.sheet>.xb{top:6px!important;right:6px!important}
 @media (max-width:600px){
