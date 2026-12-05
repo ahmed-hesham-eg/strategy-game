@@ -233,6 +233,11 @@ html body .ov>.dlg.sheet>.bkb:not(#z){width:34px!important;height:34px!important
 /* short viewport: the sheet starts at the top of its layer, and its margin puts the panel's top at the HUD's bottom + the X's height + 2, since the layer already begins at the HUD's bottom */
 @media (max-height:520px){
   html body .ov>.dlg.sheet:not(#z){align-self:flex-start!important;margin-top:36px!important;margin-bottom:0!important}
-  /* the country panel fills a 477 viewport, so its X straddles the panel's top edge to stay visible */
-  html body .dlg.own34>.xb:not(#z){top:-20px!important}
+  /* the country panel takes the same top position and keeps its whole close control on screen: the panel gets what the viewport has left under the bar and above the bottom edge, and the vertical rhythm tightens to use it */
+  /* the country panel anchors to the viewport, not to its layer, so it sits the same distance under the bar whatever opens it */
+  html body .ov>.dlg.own34:not(#z){position:fixed!important;left:50%!important;right:auto!important;top:96px!important;transform:translateX(-50%)!important;margin:0!important;max-height:calc(100vh - 100px)!important}
+  html body .dlg.own34 .m9chips:not(#z){padding:0 8px 0!important}
+  html body .dlg.own34 .sbody.ow34:not(#z){padding:0 10px 0!important}
+  html body .dlg.own34 .ow34row:not(#z){margin:0!important;padding:2px 12px!important}
+  html body .dlg.own34 .ow34stats:not(#z){padding:0 0 4px!important}
 }
