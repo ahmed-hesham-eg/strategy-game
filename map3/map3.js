@@ -73,6 +73,10 @@ function drawSea(now,dt,k,still){
   cx.globalAlpha=1}
 function draw(now){
   if(!cv||!W||!MY||typeof S==='undefined'||!S)return;
+  /* MA3 parity switch: the decorative layers paint by default, exactly as the shipped build does
+     (day-night tint, sea glints, ships, news pings, border glow, war smoke, city lights, sheen).
+     Set window.MA3PURE=false in a parity harness to compare a still against MA 3 without them. */
+  if(window.MA3PURE===false){cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);return}
   var dt=Math.min(.1,(now-last)/1000||0);last=now;var k=V.k,still=red();
   cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
   var sl=sunLon(now);
@@ -124,7 +128,7 @@ function names3(lx,ly,lw,c,now,placed){try{if(!NR3||now-NR3t>300){NR3t=now;NR3=[
 function addPulse(text){
   try{var seen={},N=names(),tl=text,found=0;
     for(var i=0;i<N.length&&found<2;i++){if(tl.indexOf(N[i][0])>=0&&!seen[N[i][1]]){seen[N[i][1]]=1;var m=CD[N[i][1]].m;if(!m)continue;var kk=kind(text);
-      var lbl=arl3(kk[1],N[i][1],CD[N[i][1]].name),dup=0;for(var d=0;d<pulses.length;d++){if(pulses[d].l===lbl){pulses[d].t=performance.now();dup=1;break}}if(!dup)pulses.push({x:m.cx,y:m.cy,t:performance.now(),c:kk[0],k:kk[1],i:N[i][1],n:CD[N[i][1]].name,get l(){return arl3(this.k,this.i,this.n)}});found++;tl=tl.split(N[i][0]).join('')}}
+      var lbl=arl3(kk[1],N[i][1],CD[N[i][1]].name),dup=0;for(var d=0;d<pulses.length;d++){if(pulses[d].i===N[i][1]){pulses[d].t=performance.now();dup=1;break}}if(!dup)pulses.push({x:m.cx,y:m.cy,t:performance.now(),c:kk[0],k:kk[1],i:N[i][1],n:CD[N[i][1]].name,get l(){return arl3(this.k,this.i,this.n)}});found++;tl=tl.split(N[i][0]).join('')}}
     while(pulses.length>8)pulses.shift();
     if(red()&&found)draw(performance.now())}catch(e){window.ERR3=''+e}}
 window.mapPulse3=addPulse;
