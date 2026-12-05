@@ -718,7 +718,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
-<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261205093500"><script src="prem/early60.js?v=20261205093500"></script><!--/early60-->
+<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261205124500"><script src="prem/early60.js?v=20261205124500"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
@@ -1825,6 +1825,7 @@ function applyProfile(){const c=CD[MY];const s=Math.max(.004,Math.pow(c.pop/332.
   base0.r=0;base0.i=0;Object.values(CD).forEach(x=>{if(x.iso===MY)return;if(x.rel===c.rel)base0.r++;if(x.ide===c.ide)base0.i++});S.relig=31;S.ideo=127;
   S.world=null;PARTRES&&Object.keys(PARTRES).forEach(k=>delete PARTRES[k])}
 function beginGame(iso){const nm=S.name;MY=iso;S=newState();S.name=nm;S.sel=null;S.pick=false;applyProfile();
+ try{S.sn22={day:S.day||1,coins:S.coins,pop:S.pop,appr:S.appr}}catch(e){}
   const pb=$('#pickbar');pb.style.display='none';$('#app').classList.remove('picking');closeMain();_LY=null;
   $('#flagw').innerHTML=flag(MY,40,40,'width:100%;height:100%');const sv=$('#flagw svg');if(sv)sv.setAttribute('preserveAspectRatio','xMidYMid slice');
   S.missions=buildMissions();S.mi=0;startMission();S.speed=0;
@@ -3300,7 +3301,7 @@ window.decHold9=function(){try{const it=S.scene9;return !!(it&&!it.seen)}catch(e
 const _td10=tickDay;tickDay=function(){snap10();_td10();if(S.over||!MY)return;try{
  if(S.scene9&&!isStory9()&&S.day-S.scene9.d0>=CFG10.expireDays){const c=card10(S.scene9);if(c)chron9('You let the matter of "'+c.title+'" pass.');const ib=(S.inbox10||[]).find(m=>m.ev===S.scene9.id);if(ib){ib.ev=null;ib.body='<p class="pt">No answer was given. The matter passed.</p>'}if(c)inbox10({cat:'politics',title:'Decision expired: '+c.title,from:'Your office',body:'<p class="pt" style="font-size:12px">You did not answer in time, so the matter passed. No option was applied and nothing changed.</p>'});S.scene9=null}
  if(S.day>=7&&S.day>=(S.d24next||0)&&!S.scene9){const it=pickEvent10();if(it){const c=card10(it);S.scene9=it;S.lastWk9=S.day;try{S.d24next=S.day+(11+(hash('d24'+S.day)%6))}catch(e){}inbox10({cat:c.cat,title:c.title,from:CATNAME10[c.cat],ev:it.id});wnews(c.title+'. Tap this bar or open the Inbox.')}else{try{S.d24next=S.day+5}catch(e){}}}
- if(S.day>=CFG10.reportEveryDays&&S.day%CFG10.reportEveryDays===0&&S.lastRp10!==S.day){S.lastRp10=S.day;const pd=perDay(),g=Math.round(elecGen()),u=Math.round(elecUse());
+ if(S.day>=CFG10.reportEveryDays&&S.day%CFG10.reportEveryDays===0&&S.lastRp10!==S.day){S.lastRp10=S.day;try{updHUD()}catch(e){}const pd=perDay(),g=Math.round(elecGen()),u=Math.round(elecUse());
   inbox10({cat:'economy',title:'Treasurer: monthly report',from:'Treasurer',body:'<p class="pt" style="font-size:12px">Treasury: <b>'+fmt(S.coins)+'</b>. Income per day: <b>'+fmt(Math.round(pd.coins))+'</b>.</p><p class="pt" style="font-size:12px">Power: '+g+' made, '+u+' used'+(u>g?' (<b style="color:#b02020">short</b>)':'')+'. Mood: '+Math.round(S.appr)+'%. Tax rate: '+(S.taxr||20)+'.</p>'+((ctx10()||{short:[]}).short.length?'<p class="pt" style="font-size:12px;color:#b02020">Short of: '+ctx10().short.map(r=>RESN9[r]||r).join(', ')+'.</p>':'')})}
  if(S.scene9)setNB9();badge10();arrows10()}catch(e){console.log('ev10',e)}};
 /* ---- change arrows and tooltips ---- */
@@ -6543,7 +6544,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261205093500';
+window.BUILD50='20261205124500';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6943,7 +6944,7 @@ window.addEventListener('load',function(){var t0=Date.now(),go=false;
 
 
 
-<!--map3--><script src="map3/map3.js?v=20261205093500"></script><script src="map3/dossier3.js?v=20261205093500"></script><script src="map3/fix3.js?v=20261205093500"></script><!--/map3-->
+<!--map3--><script src="map3/map3.js?v=20261205124500"></script><script src="map3/dossier3.js?v=20261205124500"></script><script src="map3/fix3.js?v=20261205124500"></script><!--/map3-->
 
 
 
@@ -7902,13 +7903,13 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END--><script src="prem/p3.js?v=20261205093500"></script>
+</script><!--L4-END--><script src="prem/p3.js?v=20261205124500"></script>
 
 
 
 
 
-<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261205093500"><script src="prem/ui70.js?v=20261205093500"></script><!--/UI70-->
+<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261205124500"><script src="prem/ui70.js?v=20261205124500"></script><!--/UI70-->
 
 
 
@@ -8456,16 +8457,16 @@ window.ltReply22=function(act){
 function iso0(p){return p.iso}
 /* item 6a: a monthly "State of the nation" letter from the cabinet. Every number has its cause beside it. */
 (function(){const _t=tickDay;tickDay=function(){const r=_t.apply(this,arguments);try{if(!MY||S.over||!S.day||S.day%30!==0)return r;
- const now={day:S.day,coins:S.coins,pop:S.pop,appr:S.appr};const sn=S.sn22||{day:Math.max(0,S.day-30),coins:S.coins0||now.coins,pop:S.pop0||now.pop,appr:S.appr0||now.appr};S.sn22=now;
+ const now={day:S.day,coins:S.coins,pop:S.pop,appr:S.appr};const hadSnap=!!S.sn22;const sn=S.sn22||{day:Math.max(0,S.day-30),coins:now.coins,pop:now.pop,appr:now.appr};S.sn22=now;
  let pd=0;try{pd=(perDay()||{}).coins||0}catch(e){}
- const dC=now.coins-sn.coins,dP=now.pop-sn.pop,dA=now.appr-sn.appr;
+ const dC=hadSnap?now.coins-sn.coins:null,dP=hadSnap?now.pop-sn.pop:null,dA=hadSnap?now.appr-sn.appr:null;
  let top=null;const agg={};for(const iso in (S.rl22||{})){(S.rl22[iso]||[]).forEach(x=>{if(x.d>=sn.day){const k=iso+'|'+x.src;agg[k]=(agg[k]||0)+x.v}})}
  for(const k in agg){if(!top||Math.abs(agg[k])>Math.abs(agg[top]))top=k}
  const rel=top?('the biggest move was '+CD[top.split('|')[0]].name+' '+(agg[top]>0?'+':'')+Math.round(agg[top])+', because '+top.split('|')[1]):'no big change this month';
  const row=(a,b,c)=>'<p class="pt" style="font-size:12px;margin:0 0 4px"><b>'+a+':</b> '+b+' <span style="opacity:.8">Cause: '+c+'</span></p>';
- const body=row('Treasury',(dC>=0?'+':'-')+fmt(Math.abs(dC))+' this month','net income is '+(pd>=0?'+':'-')+fmt(Math.abs(pd))+' a day at a tax rate of '+(S.taxr||20)+'%.')
-  +row('Mood',Math.round(now.appr)+'% ('+(dA>=0?'+':'')+dA.toFixed(1)+' points)','taxes at '+(S.taxr||20)+'% and the decisions you took.')
-  +row('Population',fmt(now.pop)+' ('+(dP>=0?'+':'-')+fmt(Math.abs(dP))+')','food supply and the growth of the economy.')
+ try{updHUD()}catch(e){}const body=row('Treasury',fmt(now.coins)+(dC===null?'':' ('+(dC>=0?'+':'-')+fmt(Math.abs(dC))+' this month)'),'net income is '+(pd>=0?'+':'-')+fmt(Math.abs(pd))+' a day at a tax rate of '+(S.taxr||20)+'%.')
+  +row('Mood',Math.round(now.appr)+'%'+(dA===null?'':' ('+(dA>=0?'+':'')+dA.toFixed(1)+' points)'),'taxes at '+(S.taxr||20)+'% and the decisions you took.')
+  +row('Population',fmt(now.pop)+(dP===null?'':' ('+(dP>=0?'+':'-')+fmt(Math.abs(dP))+')'),'food supply and the growth of the economy.')
   +row('Relations',top?'moved this month':'steady',''+rel+'.');
  inbox10({cat:'politics',title:'State of the nation: '+dd10(S.day),from:'Cabinet',body:body})
  }catch(e){try{(window.__lt22err||(window.__lt22err=[])).push('sotn '+e)}catch(e2){}}return r}})();
@@ -9635,7 +9636,7 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261205093500"><link rel="stylesheet" href="prem/kit60.css?v=20261205093500"><script src="prem/strings_en.js?v=20261205093500"></script><script src="prem/prem_data.js?v=20261205093500"></script><script src="prem/prem60.js?v=20261205093500"></script><script src="prem/kit60.js?v=20261205093500"></script><script src="prem/end60.js?v=20261205093500"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261205124500"><link rel="stylesheet" href="prem/kit60.css?v=20261205124500"><script src="prem/strings_en.js?v=20261205124500"></script><script src="prem/prem_data.js?v=20261205124500"></script><script src="prem/prem60.js?v=20261205124500"></script><script src="prem/kit60.js?v=20261205124500"></script><script src="prem/end60.js?v=20261205124500"></script><!--/prem60-->
 <style id="xb83">/* pk83: the X sits inside the dialog box instead of hanging off the corner, where an ancestor clipped it and the top bar took the press. Last rule in the page, so it wins over the corner offsets set earlier. */
 html body .dlg .xb,html body .dlg.sheet>.xb{top:6px!important;right:6px!important}
 @media (max-width:600px){
@@ -9654,4 +9655,9 @@ html body .dlg .bn>span{padding-right:44px!important}
  if(g&&g!==o)G.fmodal=wrap(g);
 }catch(e){}})();</script>
 
+<style id="upd85">/* pk85: the "new version is ready" bar sat over the dialog footer at phone width (its rect covered the Inbox Close button), so the first press hit the bar and the Close looked dead. It is hidden while a dialog is open, and only its own buttons take a press. */
+body.dlgopen28 #updbar{display:none!important}
+#updbar{pointer-events:none}
+#updbar button{pointer-events:auto}
+</style>
 </body></html>

@@ -124,6 +124,32 @@ OVERSCRIM = """
 (function(x,y){var t=document.elementFromPoint(x,y);
  return !!(t&&t.classList&&t.classList.contains('ov'))})"""
 
+
+# the real update bar, rebuilt with the same id and inline styles, so its geometry is the one the game uses
+UPDBAR = r"""
+(function(){var o=document.getElementById('updbar');if(o)o.remove();
+ var d=document.createElement('div');d.id='updbar';
+ d.style.cssText='position:fixed;left:50%;bottom:62px;transform:translateX(-50%);z-index:99999;background:#1f4f5c;color:#fff;border:2px solid #d8b24a;border-radius:10px;padding:8px 12px;font:13px Georgia,serif;display:flex;gap:8px;align-items:center';
+ d.innerHTML='<span>A new version of the game is ready.</span>';
+ ['Update','Later'].forEach(function(t){var x=document.createElement('button');x.textContent=t;x.style.cssText='font:bold 13px Georgia,serif;padding:6px 14px;border-radius:7px;border:1px solid #6a4a10;min-height:32px';d.appendChild(x)});
+ document.body.appendChild(d);
+ var q=d.getBoundingClientRect();return {shown:getComputedStyle(d).display!=='none',rect:[Math.round(q.left),Math.round(q.top),Math.round(q.width),Math.round(q.height)]}})()
+"""
+
+
+# the visible dialog's Close button, and whether it is the topmost element at its own centre
+CLOSEPT = r"""
+(function(){function vis(e){var q=e.getBoundingClientRect();if(q.width<4||q.height<4)return false;var c=getComputedStyle(e);
+ return c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>0.02}
+ var d=[].slice.call(document.querySelectorAll('.dlg')).filter(vis).pop(); if(!d)return {err:'no visible dialog'};
+ var c=[].slice.call(d.querySelectorAll('.btn')).filter(function(x){return /Close/i.test(x.textContent)})[0];
+ if(!c)return {err:'no Close button'};
+ var q=c.getBoundingClientRect(), x=Math.round(q.left+q.width/2), y=Math.round(q.top+q.height/2);
+ var t=document.elementFromPoint(x,y);
+ return {x:x,y:y,close:[Math.round(q.left),Math.round(q.top),Math.round(q.width),Math.round(q.height)],
+  top:t?(t.id||t.tagName+'.'+String(t.className||'').slice(0,18)):'none', ok:!!(t&&(t===c||c.contains(t)))}})()
+"""
+
 def serve(root, port):
     class H(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a): pass
@@ -229,6 +255,25 @@ def main():
                     errs.append('%dx%d: one press on the %s button %d (%s) left %r open instead of closing the panel' % (vw, vh, nb['where'], i, nb['label'], after))
                 if 'BAR' in clicks:
                     errs.append('%dx%d: one press on the %s button %d (%s) was delivered twice - the scrim closed the panel and the click also reached the bar' % (vw, vh, nb['where'], i, nb['label']))
+
+            # the update bar must not sit over a dialog's footer
+            b.ev("try{closeModal()}catch(e){};try{closeMain()}catch(e){}"); time.sleep(0.35)
+            b.ev("try{openPaper4()}catch(e){}"); time.sleep(1.0)
+            bar = b.ev(UPDBAR)
+            time.sleep(0.45)
+            still = b.ev("(function(){var d=document.getElementById('updbar');return d?getComputedStyle(d).display!=='none':false})()")
+            if still:
+                errs.append('%dx%d: the update bar stays on screen over an open dialog (rect %s)' % (vw, vh, bar.get('rect') if isinstance(bar, dict) else '?'))
+            st2 = b.ev(CLOSEPT)
+            if isinstance(st2, dict) and not st2.get('err'):
+                if not st2.get('ok'):
+                    errs.append('%dx%d: with the update bar on the page, the dialog Close at %s is under %s' % (vw, vh, st2.get('close'), st2.get('top')))
+                else:
+                    press(b, st2['x'], st2['y'])
+                    time.sleep(0.6)
+                    if b.ev(TITLE) != 'none':
+                        errs.append('%dx%d: one press on the dialog Close did not close it while the update bar was on the page' % (vw, vh))
+            b.ev("var u=document.getElementById('updbar');if(u)u.remove();1")
 
             # pressing inside the dialog must do nothing
             b.ev("try{closeModal()}catch(e){};try{closeMain()}catch(e){}"); time.sleep(0.35)
