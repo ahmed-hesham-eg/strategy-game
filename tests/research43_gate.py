@@ -27,6 +27,31 @@ beginGame('EGY');closeModal();S.bcnt.lab=Math.max(1,S.bcnt.lab||0);S.fl={};
  var figs=c2.map(function(e){return (e.innerText.match(/(\d+)\s*(?=\n?\s*0\/5)/)||[])[1]});
  chk(b+' level-I unfinished card shows 43',[figs[0]],['43']);
  closeModal()});
+
+/* card and dialog must agree, fresh game (speed x1.00) and with a speed bonus */
+function pair(tag,b,r,c,want){
+ S.rs[b]=S.rs[b].map(function(x){return x.map(function(){return 0})});
+ for(var cc=0;cc<c;cc++)for(var rr=0;rr<5;rr++)S.rs[b][rr][cc]=1;
+ S.rpar={};S.rcur=null;S.rcur2=null;RB=b;openBranch(b);
+ var node=document.querySelector('.bnode[data-n="'+r+'-'+c+'"]')||document.querySelectorAll('.bnode')[c*5+r];
+ var card=((node.querySelector('.bcos')||{}).textContent||'').trim();
+ nodeClick(r,c);var d=document.querySelector('.mdl');var tx=d?d.innerText.replace(/\s+/g,' '):'';
+ var tm=(/Time: (\d+) days/.exec(tx)||[])[1],bt=(/Research\s*(\d+) d\./.exec(tx)||[])[1];
+ var sp=(/Speed: x([\d.]+)/.exec(tx)||[])[1];
+ chk(tag+' card/dialog/button agree',[card,tm,bt],[String(want),String(want),String(want)]);
+ closeModal();return sp}
+S.bcnt.lab=1;S.min=S.min||{};S.min.hea=1;S.min.eco=1;S.fl={};
+var sp0=pair('fresh eco col I','eco',0,0,43);chk('fresh game lab speed',sp0,'1');
+D.forEach(function(d,c){['eco','war','dip','space'].forEach(function(b){pair('fresh '+b+' col '+(c+1),b,2,c,d)})});
+S.bcnt.lab=3;var sp3=pair('lab 3 eco col I','eco',0,0,Math.ceil(43/(.75+.25*3)));chk('lab 3 is faster, not slower',[parseFloat(sp3)>1],[true]);
+pair('lab 3 war col V','war',1,4,Math.ceil(688/(.75+.25*3)));
+S.bcnt.lab=1;
+S.rs.eco[0][0]=5;RB='eco';openBranch('eco');nodeClick(0,0);var dt=(document.querySelector('.mdl')||{innerText:''}).innerText.replace(/\s+/g,' ');
+chk('finished card dialog says completed, no Time',[/Completed/.test(dt),/Time:/.test(dt)],[true,false]);closeModal();
+
+S.bcnt.lab=1;S.min.hea=1;S.min.eco=1;S.rs.eco=S.rs.eco.map(function(x){return x.map(function(){return 0})});S.rpar={};S.rcur=null;S.rcur2=null;S.over=null;
+doRes(0,0,0,'eco');var n0=0;for(var i=0;i<60&&S.rpar.eco;i++){S.over=null;tickDay();n0++}
+chk('card of 43 days finishes in 43 ticks at x1.00',[n0,S.rs.eco[0][0]],[43,1]);
 out.pass=out.fail.length===0;return JSON.stringify({pass:out.pass,n:out.rows.length,fail:out.fail.slice(0,12),nf:out.fail.length})})()"""
 port=9500+os.getpid()%400
 p=subprocess.Popen(['google-chrome','--headless=new','--no-sandbox','--disable-gpu','--remote-debugging-port=%d'%port,'--allow-file-access-from-files','--user-data-dir=/tmp/prof_r%d'%port,'about:blank'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
