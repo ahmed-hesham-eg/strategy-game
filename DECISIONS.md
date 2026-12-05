@@ -611,3 +611,7 @@ conditional is open, consumed so a run does not repeat one.
 - Longest stretch with no card on screen at all: 16, 13 and 14 days across the three runs. The verifier's 70, 58, 46 and 84-day stretches are therefore "no ordinary card", not "no card": the calm window plus the clock, not chapter clustering.
 - The fallback tier is not in this build. Its slots were blocked rather than empty, so forcing it in would have been a pacing change made blind. It is recorded in IDEAS.md #14 as a next-milestone design with what the two wiring attempts taught.
 - The ordinary clock is deterministic: the due days are a hash of the day, so every run fires on the same days and only the card filling the slot varies.
+
+## #18 - pk77 release line (2026-12-05)
+- Released to main: fdddc8c, tags stable-pk77 (fdddc8c) and stable-pre-pk77 (95d37df), live sw.js VERSION 20261205080943 on https://ahmed-hesham-eg.github.io/strategy-game/.
+- The verifier's PASS named 6ed5606. fdddc8c is one commit later and differs only in this file - index.html and sw.js are byte-identical to the verified build - so the release hash and the verification hash both stand and both mean the same build.
