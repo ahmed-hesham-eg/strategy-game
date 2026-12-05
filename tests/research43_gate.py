@@ -104,6 +104,14 @@ window.nc43=function(){return{sci:50}};window.dom43=function(){return['sci']};aw
 chk('science focus on with the dialog open: all say 40',[dt(),dbtn(),card(1,0)],['40 days','40','40']);
 window.nc43=function(){return{}};window.dom43=function(){return null};await sl(1200);
 closeModal();
+doRes(0,0,0,'war');openBranch('war');window.elecUse=function(){return 0};await sl(300);nodeClick(0,0);await sl(300);
+function rl(){var n=[].slice.call(document.querySelectorAll('.mbody .pt b')).filter(function(x){return /^Researching now/.test(x.textContent)});return n.map(function(x){return x.textContent})}
+function lf(){var a=S.rpar.war;return Math.ceil(a.left/rate42().r)}
+var q=function(){var m=/Researching now: (\d+) d left/.exec(rl()[0]||'');return [rl().length,dt(),dbtn(),card(0,0),m?m[1]:null]};
+var w0=lf();chk('running dialog: one Researching-now line, Time, button, card and line all say days left',q(),[1,w0+' days',''+w0,''+w0,''+w0]);
+window.elecUse=function(){return 1e12};await sl(1200);var w1=lf();
+chk('running dialog after power drop: all five say the new days left and it grew',[q(),w1>w0],[[1,w1+' days',''+w1,''+w1,''+w1],true]);
+closeModal();S.rpar={};S.rcur=null;S.rcur2=null;window.elecUse=function(){return 0};
 doRes(0,0,0,'war');openBranch('war');var a0=parseInt(card(0,0));window.elecUse=function(){return 1e12};await sl(1200);var a1=parseInt(card(0,0));
 chk('running card re-reads at the new rate',[a1>a0&&a1===Math.ceil(S.rpar.war.left/rate42().r)],[true]);
 window.elecUse=_eu;window.nc43=_nc;window.dom43=_dm;

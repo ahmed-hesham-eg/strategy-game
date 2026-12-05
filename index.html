@@ -721,7 +721,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
-<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261206082300"><script src="prem/early60.js?v=20261206082300"></script><!--/early60-->
+<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261206082800"><script src="prem/early60.js?v=20261206082800"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
@@ -5587,7 +5587,7 @@ function daysTxt42(d){return d>=360?(Math.round(d/36.5)/10)+' years':d>=60?Math.
  if(o){const d=dur42(RB,r,c);o.left=d;o.total=d;o.cost=cs;S.coins-=cs;updHUD();toast('Research started: '+realDays50(RB,r,c)+' days at current speed')}return}
  return _d.apply(this,arguments)}})();
 (function(){const _n=nodeClick;nodeClick=function(r,c){_n.apply(this,arguments);try{const b=RB,nm=RTREE[b].rows[r][c];if(nlocked(b,r,c)||nlv(b,r,c)>=5)return;const d=dur42(b,r,c),R=rate42(),cs=cost42(b,r,c),real=R.r>0?effDays(b,r,c):0;
- const pt=document.querySelector('.mbody .pt');if(!pt)return;let h=pt.innerHTML;h=h.replace(/<b>Time:<\/b>[\s\S]*?(<br>|$)/,'<b>Time:</b> <span class="r43dt">'+(real?real+' days':'needs a Research Lab')+'</span>.<br><b>Cost:</b> '+fmt(cs)+' coins.<br><b>Speed:</b> <span class="r43ds">'+(R.r?'x'+(Math.round(R.r*100)/100)+' (labs x'+R.lab.toFixed(2)+', scientists x'+R.sci.toFixed(1)+', power x'+R.pw+', funding x'+R.fund.toFixed(1)+(R.cb>0?', science focus x'+(1+R.cb).toFixed(2):'')+')':'0, build a lab')+'</span>.<br><span class="r43dp">'+(R.r&&R.pw<1?'<b style="color:#a81818">Power shortage: research runs at half speed until electricity covers demand.</b><br>':'')+'</span>');pt.innerHTML=h;window.__r43d={b:b,r:r,c:c};
+ const pt=document.querySelector('.mbody .pt');if(!pt)return;let h=pt.innerHTML;h=h.replace(/<b>Time:<\/b>[\s\S]*?(<br>|$)/,'<b>Time:</b> <span class="r43dt">'+(real?real+' days':'needs a Research Lab')+'</span>.<br><b>Cost:</b> '+fmt(cs)+' coins.<br><b>Speed:</b> <span class="r43ds">'+(R.r?'x'+(Math.round(R.r*100)/100)+' (labs x'+R.lab.toFixed(2)+', scientists x'+R.sci.toFixed(1)+', power x'+R.pw+', funding x'+R.fund.toFixed(1)+(R.cb>0?', science focus x'+(1+R.cb).toFixed(2):'')+')':'0, build a lab')+'</span>.<br><span class="r43dp">'+(R.r&&R.pw<1?'<b style="color:#a81818">Power shortage: research runs at half speed until electricity covers demand.</b><br>':'')+'</span>');pt.innerHTML=h;window.__r43d={b:b,r:r,c:c};setTimeout(function(){try{r43dlg()}catch(e){}},80);
  document.querySelectorAll('.mfoot .btn.green .sub').forEach(e=>{e.innerHTML=ic('clock',14)+(real?real+' d.':'no lab')});try{if(S.rcur&&(!open2()||S.rcur2)){const g=document.querySelector('.mfoot .btn.green');if(g){g.style.opacity='.45';g.style.filter='grayscale(1)';g.setAttribute('aria-disabled','true')}}}catch(e){}}catch(e){console.log('d42',e)}}})();
 (function(){const _t=tickDay;tickDay=function(){const a=S.rcur,b=S.rcur2;S.rcur=null;S.rcur2=null;let e;try{_t.apply(this,arguments)}catch(x){e=x}
  if(S.over||!MY){S.rcur=S.rcur||a;S.rcur2=S.rcur2||b;if(e)throw e;return}
@@ -6253,7 +6253,10 @@ window.r43live=function(force){try{const h=document.querySelector('.bhd');if(!h|
     if(t.textContent!==txt)t.textContent=txt;
     let b=cos.querySelector('.pwm');if(slow&&!b){b=document.createElement('i');b.className='pwm';b.title='Power shortage: half speed';b.style.cssText='font-style:normal;color:#a81818;margin-left:2px';b.textContent='\u26a1';cos.appendChild(b)}else if(!slow&&b)b.remove()});
   r43hdr()}catch(e){}};
-window.r43dlg=function(){try{const d=window.__r43d,pt=document.querySelector('.mbody .pt');if(!d||!pt||!pt.querySelector('.r43dt'))return;const R=rate42();const real=R.r>0?effDays(d.b,d.r,d.c):0;
+window.r43dlg=function(){try{const d=window.__r43d,pt=document.querySelector('.mbody .pt');if(!d||!pt||!pt.querySelector('.r43dt'))return;const R=rate42();const ra=(S.rpar&&S.rpar[d.b])||null;const run=ra&&ra.r===d.r&&ra.c===d.c?ra:null;const real=R.r>0?(run?realLeft50(run):effDays(d.b,d.r,d.c)):0;
+ if(run){const bs=[].slice.call(pt.querySelectorAll('b')).filter(function(x){return /^Researching now/.test(x.textContent)});const L=realLeft50(run),pg=run.total?Math.round((1-run.left/run.total)*100):0,rt='Researching now: '+L+' d left ('+pg+'%)';
+  if(bs.length){bs.slice(1).forEach(function(x){const p=x.previousSibling;x.remove();if(p&&p.nodeName==='BR')p.remove()});const k=bs[0];if(k.textContent!==rt)k.textContent=rt;k.style.color='#0b5a2a'}
+  else pt.insertAdjacentHTML('beforeend','<b style="color:#0b5a2a">'+rt+'</b>')}
  const tt=real?real+' days':'needs a Research Lab';const e1=pt.querySelector('.r43dt');if(e1.textContent!==tt)e1.textContent=tt;
  const sp=R.r?'x'+(Math.round(R.r*100)/100)+' (labs x'+R.lab.toFixed(2)+', scientists x'+R.sci.toFixed(1)+', power x'+R.pw+', funding x'+R.fund.toFixed(1)+(R.cb>0?', science focus x'+(1+R.cb).toFixed(2):'')+')':'0, build a lab';const e2=pt.querySelector('.r43ds');if(e2&&e2.textContent!==sp)e2.textContent=sp;
  const e3=pt.querySelector('.r43dp');const w=(R.r&&R.pw<1)?'<b style="color:#a81818">Power shortage: research runs at half speed until electricity covers demand.</b><br>':'';if(e3&&(!!e3.firstChild)!==!!w)e3.innerHTML=w;
@@ -6582,7 +6585,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261206082300';
+window.BUILD50='20261206082800';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6983,7 +6986,7 @@ window.addEventListener('load',function(){var t0=Date.now(),go=false;
 
 
 
-<!--map3--><script src="map3/map3.js?v=20261206082300"></script><script src="map3/dossier3.js?v=20261206082300"></script><script src="map3/fix3.js?v=20261206082300"></script><!--/map3-->
+<!--map3--><script src="map3/map3.js?v=20261206082800"></script><script src="map3/dossier3.js?v=20261206082800"></script><script src="map3/fix3.js?v=20261206082800"></script><!--/map3-->
 
 
 
@@ -7942,13 +7945,13 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END--><script src="prem/p3.js?v=20261206082300"></script>
+</script><!--L4-END--><script src="prem/p3.js?v=20261206082800"></script>
 
 
 
 
 
-<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261206082300"><script src="prem/ui70.js?v=20261206082300"></script><!--/UI70-->
+<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261206082800"><script src="prem/ui70.js?v=20261206082800"></script><!--/UI70-->
 
 
 
@@ -9727,5 +9730,5 @@ html body .dlg .ibody .itext{max-height:none!important;overflow:visible!importan
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261206082300"><link rel="stylesheet" href="prem/kit60.css?v=20261206082300"><script src="prem/strings_en.js?v=20261206082300"></script><script src="prem/prem_data.js?v=20261206082300"></script><script src="prem/prem60.js?v=20261206082300"></script><script src="prem/kit60.js?v=20261206082300"></script><script src="prem/end60.js?v=20261206082300"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261206082800"><link rel="stylesheet" href="prem/kit60.css?v=20261206082800"><script src="prem/strings_en.js?v=20261206082800"></script><script src="prem/prem_data.js?v=20261206082800"></script><script src="prem/prem60.js?v=20261206082800"></script><script src="prem/kit60.js?v=20261206082800"></script><script src="prem/end60.js?v=20261206082800"></script><!--/prem60-->
 </body></html>
