@@ -55,10 +55,11 @@ ST.endingData=function(){const k=ST.endKind();if(!k)return null;const cx=ST.cx()
 ST.ending=function(){const d=ST.endingData();if(!d)return false;
  const U=function(a){return a};
  const sm='font-size:11px';const cx=d.cx;
- const stat=function(l,v){return '<div style="flex:1 1 120px;min-width:100px;background:rgba(255,255,255,.55);border:1px solid rgba(120,90,30,.35);border-radius:6px;padding:3px 6px"><div style="'+sm+';opacity:.75">'+l+'</div><b style="font-size:13px">'+v+'</b></div>'};
+ const stat=function(l,v){return '<div style="background:rgba(255,255,255,.55);border:1px solid rgba(120,90,30,.35);border-radius:6px;padding:3px 6px;min-width:0"><div style="'+sm+';opacity:.75;line-height:1.15">'+l+'</div><b style="font-size:13px">'+v+'</b></div>'};
  let h='<div style="background:rgba(255,244,214,.9);border:1px solid rgba(184,145,47,.8);border-radius:8px;padding:7px 9px;margin-bottom:6px"><b style="font-size:14px">'+U(d.end.t)+'</b> <span style="'+sm+';opacity:.8">&middot; '+U(d.verdict)+'</span><p class="pt" style="font-size:12px;margin:5px 0 0">'+U(d.end.x)+'</p></div>';
  h+='<div style="margin:6px 0 3px"><b style="font-size:12px">'+'What it cost'+'</b></div>';
- h+='<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px">'
+ const cols=(window.innerWidth||900)>=560?5:3;
+ h+='<div style="display:grid;grid-template-columns:repeat('+cols+',minmax(0,1fr));gap:5px;margin-bottom:6px">'
   +stat('Day',N(d.day))
   +stat('Mood',N(Math.round(cx.appr)+'%'))
   +stat('Opposition',N(Math.round(cx.opp)+'%'))

@@ -534,3 +534,5 @@ and Close, so a player who finished act IV had nothing to do with the ending the
 Layout of the ending's buttons: at phone width the three end-of-game actions stack one per row at equal
 width; from 520px up they sit in one row at equal width. A two-plus-one wrap made the last thing a player
 sees look accidental.
+The ending's five numbers are an even grid: five in a row from 560px up, three then two below that, always
+equal widths. Labels wrap whole rather than ellipsizing.
