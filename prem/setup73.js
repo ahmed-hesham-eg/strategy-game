@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('setup73.js@20261206103000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('setup73.js@20261206117000');/*bld*/
 /* MA 3 parity: the ATTACK SETUP screen, reshaped to Ahmed's own recording (catalogue
    MA3_AHMED_RECORDING_ATTACK_01, frames a_071 and a_075). Decision 78 in DECISIONS.md.
    SEEN in the footage and built to it: the two-sided header with both flags and names, a comparison bar
@@ -16,6 +16,10 @@ if(window.SET73)return;window.SET73=1;
 try{var st=document.createElement('style');st.id='s73css';st.textContent=[
  'html body .atk div.urow{overflow:hidden}',
  'html body .atk div.urow .ua{max-height:100%;overflow:hidden}',
+ /* the unit art is 52 tall and the short-screen row is 50, so the art's own box, its link, its svg and its
+    image all hung 2px below the row. Every one of them is capped to the box that holds it. */
+ 'html body .atk div.urow .ua>*,html body .atk div.urow .ua a,html body .atk div.urow .ua svg,html body .atk div.urow .ua img{display:block;max-height:100%!important;overflow:hidden}',
+ '@media (max-height:520px){html body .atk div.urow .ua{height:auto!important;max-height:46px!important;overflow:hidden}html body .atk div.urow .ua a,html body .atk div.urow .ua svg,html body .atk div.urow .ua img{height:46px!important;max-height:46px!important;width:auto!important}html body .atk div.urow .upbtn{max-height:44px;overflow:hidden}html body .atk div.urow .ua .a13c{height:46px!important;max-height:46px!important;overflow:hidden}html body .atk div.urow .ua .a13c svg{height:46px!important;max-height:46px!important}}',
  'html body .atk .ucols{overflow-y:auto}',
  'html body #f2 .mfoot .btn.s73b{height:44px!important;min-height:44px!important}',
  /* the forecast line under the odds (prem/p3.js #p3fc) is taller than the 32px the shipped sheet gives
@@ -113,8 +117,21 @@ function order73(){
   ORDR.forEach(function(id){if(by[id])cs[1].appendChild(by[id])});
  }
 }
-window.renderAttack=function(){RA0.apply(this,arguments);try{decorate();order73()}catch(e){console.log('set73',e)}};
-window.atUpd=function(){var r=UP0.apply(this,arguments);try{fill();order73()}catch(e){}return r};
+window.renderAttack=function(){RA0.apply(this,arguments);try{decorate();order73();fc73()}catch(e){console.log('set73',e)}};
+window.atUpd=function(){var r=UP0.apply(this,arguments);try{fill();order73();fc73()}catch(e){}return r};
+/* The shipped odds line already says the win chance in a sentence ("Win chance: 100%, victory is certain."),
+   so our forecast line must not say it again: it keeps the two things that sentence does not carry, the
+   losses on each side and the days. The numbers still come from P3.forecast, so it is the same forecast,
+   printed once. */
+function fc73(){
+ try{
+  var e=document.getElementById('p3fc');if(!e)return;
+  var f=window.P3&&P3.forecast?P3.forecast(AT.iso,AT.u):null;
+  if(!f||f.none)return;
+  var t='Losses '+Math.round(f.lossWin*100)+'% if you win / '+Math.round(f.lossLose*100)+'% if you lose &middot; '+f.days+' d';
+  if(e.innerHTML!==t)e.innerHTML=t;
+ }catch(x){}
+}
 
 /* ---------------- Change: pick the country the army marches from ---------------- */
 function pick(){
@@ -223,7 +240,18 @@ if(/^#p3t73a$/.test(location.hash)){setTimeout(function(){
     if(x.width&&(x.right>rr.right+1||x.bottom>rr.bottom+1||x.left<rr.left-1))spill.push((c.className||c.tagName)+':'+Math.round(x.right-rr.right)+'/'+Math.round(x.bottom-rr.bottom))})});
   out.spill=spill.slice(0,3);if(spill.length)out.err.push('a row spills its own box: '+spill.slice(0,3).join(','));
   out.rowH=Math.round(document.querySelector('.atk .urow').getBoundingClientRect().height);
-  var cand=[].filter.call(document.querySelectorAll('.atk div'),function(e){return /Win chance[\s\S]*losses[\s\S]*\d\s*d\s*$/.test((e.textContent||'').trim())});
+  var ob=document.querySelector('.atk .odds');
+  if(ob){out.chanceN=((ob.textContent||'').match(/chance/gi)||[]).length;if(out.chanceN!==1)out.err.push('the odds box says "chance" '+out.chanceN+' times')}
+  out.rowSpill=[];
+  [].forEach.call(document.querySelectorAll('.atk .urow'),function(r){
+   var rb=r.getBoundingClientRect();
+   [].forEach.call(r.querySelectorAll('*'),function(e){
+    var eb=e.getBoundingClientRect();
+    if(eb.height>0&&eb.bottom>rb.bottom+.5)out.rowSpill.push((e.id||e.className||e.tagName)+' +'+Math.round(eb.bottom-rb.bottom)+'px');
+   });
+  });
+  if(out.rowSpill.length)out.err.push('inside a row, '+out.rowSpill.slice(0,4).join(', ')+' paint below the row');
+  var cand=[].filter.call(document.querySelectorAll('.atk div'),function(e){return /Losses[\s\S]*if you win[\s\S]*if you lose[\s\S]*\d\s*d\s*$/.test((e.textContent||'').trim())});
   var fcs=cand.filter(function(e){return !cand.some(function(o){return o!==e&&e.contains(o)})});
   out.fcN=fcs.length;
   if(fcs.length!==1)out.err.push(out.fcN+' elements carry the forecast line');
