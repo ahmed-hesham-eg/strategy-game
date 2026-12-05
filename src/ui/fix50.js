@@ -212,7 +212,7 @@ window.gateRun50=function(){try{if(document.querySelector('.un50'))return;const 
 /* fix50: the first two tutorial builds (power plants, farms) must be affordable from the starting stock in every country */
 (function(){const _b=beginGame;beginGame=function(){const r=_b.apply(this,arguments);try{if(S&&!S._st50&&(S.day||0)<=1){S._st50=1;const need={};['thermal','farm'].forEach(id=>{const n=hn(id),c=BYID[id].cost;for(const x in c)need[x]=(need[x]||0)+c[x]*n});for(const x in need)if(x!=='coins'&&(S.res[x]||0)<need[x])S.res[x]=need[x]}}catch(e){}return r}})();
 /* fix50: resuming after a panel closes must not tick an extra day (setSpeed ticks once) */
-window.resume50=function(n){S.speed=n;clearInterval(window._tm);if(n)window._tm=setInterval(tickDay,n===1?2600:900);updHUD()};
+window.resume50=function(n){S.speed=n;clearInterval(window._tm);if(n)window._tm=setInterval(tickDay,n===1?dayMs():fastMs());updHUD()};
 /* fix50: relation checks use the rounded number the header shows, and the reason says how to raise relations */
 (function(){ACTS.forEach(a=>{const o=a.need;if(typeof o!=='function'||a._n50)return;a._n50=1;a.need=function(c){const v=S.rel[c.iso];let r;S.rel[c.iso]=Math.round(v);try{r=o.apply(this,arguments)}finally{S.rel[c.iso]=v}
   const m=r&&/^Relations must be at least (\d+)/.exec(r);if(m)return 'Relations must be at least '+m[1]+' (now '+Math.round(v)+'). '+((typeof SH!=='undefined'&&SH.pg===2)?'Send Gift or Improve Relations here, or do a Send Troops visit.':'Open the Gifts tab on this sheet for Send Gift or Improve Relations, or do a Send Troops visit.');return r}})})();

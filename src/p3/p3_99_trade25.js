@@ -32,13 +32,29 @@ function per1000(iso,res,w){
   p*=1+(50-rel(iso))/500;
   return Math.max(1,Math.round(p));
 }
+/* Delivery days come from the distance between the buyer and the seller state, in three bands:
+   neighbour 3-5, same region 8-12, far 20-30. The number is a hash of the two state codes, so a
+   reopened dialog, the Buy button and the contract all carry the same days. Instantly skips it. */
+var NEAR_MAX=380,REGION_MAX=1200;
+function bandOf(iso){var d=(typeof dist==='function'?dist(iso):0)||0;return d<=NEAR_MAX?0:d<=REGION_MAX?1:2}
+function pairSeed(a,b){var s=String(a||'')+'|'+String(b||''),h=2166136261;
+  for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}
+  return Math.abs(h)}
+var W_MIN=.8,W_MAX=1.35;
 function offerDays(iso,res,w){
   if(w){var L=pool().map(function(c){return offerDays(c.iso,res,false)});
-    return L.length?Math.max(2,Math.min(30,Math.round(Math.max.apply(null,L)*1.15))):2}
-  var d=(typeof dist==='function'?dist(iso):0)||0;
-  var wgt=RESW[res]||1;
-  return Math.max(2,Math.min(30,Math.round(d/150*wgt)));
+    return L.length?Math.max.apply(null,L):2}
+  var b=bandOf(iso),h=pairSeed(MY||'',iso);
+  var lo=b===0?3:b===1?8:20,hi=b===0?5:b===1?12:30;
+  /* inside the band a heavy product sits near the top and a light one near the bottom; the hash of the
+     pair decides the rest, so the same pair always reads the same days. The band edges are hard limits. */
+  var wt=RESW[res]||1;
+  var wf=Math.max(0,Math.min(1,(wt-W_MIN)/(W_MAX-W_MIN)));
+  var pf=(h%1000)/999;
+  var t=.6*wf+.4*pf;
+  return Math.max(lo,Math.min(hi,lo+Math.round((hi-lo)*t)));
 }
+R25.bandOf=bandOf;
 function sellerStock(iso,res,w){
   if(w)return pool().reduce(function(s,c){return s+Math.max(0,Math.floor(stock22(c,res)))},0);
   try{return Math.max(0,Math.floor(stock22(CD[iso],res)))}catch(e){return 0}
@@ -343,13 +359,15 @@ if(/^#p3t99a$/.test(location.hash)){setTimeout(async function(){
   if(S.gems!==g0-R25.offer().gems)out.err.push('Instantly charged '+(g0-S.gems)+' not '+R25.offer().gems);
   if(!(out.instant.wood>0))out.err.push('Instantly delivered nothing');
   closeModal();TR.iso=iso;TR.wm=false;TR.res='wood';renderTrade();
-  /* days vary by country and by product, never by quantity */
+  /* days follow the distance between the two states: the same for every product, never by quantity */
   const dq1=R25.offerDays(TR.iso,TR.res,false);R25.setQty(1);const dq2=R25.offerDays(TR.iso,TR.res,false);R25.setQty(qTest);
   if(dq1!==dq2)out.err.push('days move with quantity');
   const cds=Object.values(CD).filter(function(c){return c.iso!==MY&&!S.cap[c.iso]});
   const mid=cds.slice().sort(function(a,b){return dist(a.iso)-dist(b.iso)})[Math.floor(cds.length/2)].iso;
   out.daysProd=['water','wood','engine'].map(function(r){return R25.offerDays(mid,r,false)});
   if(new Set(out.daysProd).size<2)out.err.push('days do not vary by product: '+out.daysProd);
+  if(out.daysProd[2]-out.daysProd[0]<1)out.err.push('a heavy product does not travel slower than a light one: '+out.daysProd);
+  if(Math.max.apply(null,out.daysProd)-Math.min.apply(null,out.daysProd)>10)out.err.push('product weight moved days outside the band: '+out.daysProd);
   const dsC=cds.map(function(c){return R25.offerDays(c.iso,'wood',false)});
   out.daysCountry=[Math.min.apply(null,dsC),Math.max.apply(null,dsC)];
   if(new Set(dsC).size<2)out.err.push('days do not vary by country');
