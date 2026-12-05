@@ -87,3 +87,9 @@ Six sepia illustrations, one per front-page kind (war, council, trade, home, vic
 - **Unique:** a front page that actually shows the lead story is what makes the newspaper read as a newspaper rather than a text card.
 - **Serves:** the newspaper moment ("it reads like a real paper").
 - **Cost:** low-medium, six pictures. Until they exist the front page runs headline-only, which is what pk77 ships.
+
+## 14. World events inside the calm window (deferred to the next milestone)
+Twelve world cards whose cause lives outside the player's country (a fair two countries over, a drought next door, an ally's election, a border valley between two neighbours, a partner's currency collapse, a distant fleet exercise, a foreign court ruling, northern airports shut by ash, a record harvest abroad, a far country's default, a distant city's games bid, a railway opening), each with two options whose effects are labelled on the card.
+- **What we learned:** the empty slots they were meant to fill are not empty. The calm window (5 days after a chapter, 10 after an ordinary answer) makes the selector refuse on a due day, and the slot then retries until the window ends. Wiring the tier into the selector never fires; wiring it into the calm branch fires every day unless it is spaced, and it moves the ordinary clock unless it is held back.
+- **Where it belongs:** a pacing design for the next milestone - decide whether texture may open inside the calm window, how often, and whether it re-arms the clock - not a content drop squeezed into a build.
+- **Cost:** the twelve cards are written; the wiring and its pacing rule are the work.

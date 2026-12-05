@@ -33,7 +33,7 @@ preload([A+'intro1.webp']);
 try{const m=/VERSION="?(\d+)/.exec('');$('#ver60').textContent='v'+(window.GAME_VER||'')}catch(e){}
 try{const v=$('#ver60');if(v){v.dataset.b=window.BUILD50||'';v.textContent=T('Build')+' '+(window.BUILD50||'')}}catch(e){}
 function fs(){try{startGame&&0}catch(e){}const de=document.documentElement;try{const rq=de.requestFullscreen||de.webkitRequestFullscreen;if(rq){const p=rq.call(de,{navigationUI:'hide'});if(p&&p.then)p.then(lockLand,lockLand);else lockLand()}else lockLand()}catch(e){try{lockLand()}catch(_){}}}
-$('#pbNew').addEventListener('click',()=>{fs();menu.classList.add('nm');setTimeout(()=>{const i=$('#nm60');try{i.value=localStorage.getItem('ws_name')||''}catch(e){}i.focus()},60)});
+$('#pbNew').addEventListener('click',()=>{menu.classList.add('nm');setTimeout(()=>{const i=$('#nm60');try{i.value=localStorage.getItem('ws_name')||''}catch(e){}i.focus()},60)});
 $('#pbBack').addEventListener('click',()=>menu.classList.remove('nm'));
 function go(){const v=($('#nm60').value||'').trim().slice(0,20)||T('Commander');$('#nm').value=v;menu.classList.remove('nm');intro(()=>{nameDone()})}
 $('#pbGo').addEventListener('click',go);$('#nm60').addEventListener('keydown',e=>{if(e.key==='Enter')go()});

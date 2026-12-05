@@ -603,3 +603,10 @@ conditional is open, consumed so a run does not repeat one.
 - The rest of the tradeoff is unchanged: corruption still buys army quiet (+0.004 loyalty a point above 30), still costs public mood (-0.003 a point a day) and still carries the scandal risk above 25%.
 - The Politics slider text and the Budget line carry the same number, now a cost: "At 15%: costs 11 coins a day in the Treasury".
 - Measured on day 40 of an Egypt run (tax line 217 a day): 0% costs 0 (net +60), 15% costs -11 (net +49), 100% costs -76 (net -16).
+
+## #17 - Decision density: the target is met, and the card mix is on the record (2026-12-05, pk77)
+- Ordinary decisions per 240-day run at the 11-16 day clock: 13, 13 and 14, all distinct (13, 13, 14 distinct ids), so the "double figures every run" target is met.
+- Chapters per run: 35. The mix is therefore about 13 ordinary cards to 35 chapters, which is what the player actually sees; the world is not the main source of decisions yet.
+- Longest stretch with no card on screen at all: 16, 13 and 14 days across the three runs. The verifier's 70, 58, 46 and 84-day stretches are therefore "no ordinary card", not "no card": the calm window plus the clock, not chapter clustering.
+- The fallback tier is not in this build. Its slots were blocked rather than empty, so forcing it in would have been a pacing change made blind. It is recorded in IDEAS.md #14 as a next-milestone design with what the two wiring attempts taught.
+- The ordinary clock is deterministic: the due days are a hash of the day, so every run fires on the same days and only the card filling the slot varies.
