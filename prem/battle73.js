@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('battle73.js@20261206119000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('battle73.js@20261206120000');/*bld*/
 /* MA 3 parity: the BATTLE screen, the 2.5 seconds between an army arriving and the result.
    Lane ma3-battle, base a1b59e7 (the setup package head). Decision 79 in DECISIONS.md.
 
@@ -32,7 +32,9 @@ try{
   '#b73 .b73bar{height:16px;border-radius:9px;background:#1f5f5f;border:2px solid #0f3a3a;overflow:hidden}',
   '#b73 .b73bar i{display:block;height:100%;width:0;background:linear-gradient(#4ccf5a,#2a8a3a);transition:width '+DUR+'ms linear}',
   '#b73 .b73num{display:flex;justify-content:space-between;font:700 12px/1.2 system-ui,-apple-system,sans-serif;color:#3a2c12}',
+  '#b73 .b73cap{font:600 10.5px/1.2 system-ui,-apple-system,sans-serif;color:#5a4520;text-align:center}',
   '#b73 .b73line{font:600 11.5px/1.2 system-ui,-apple-system,sans-serif;color:#5a4520;text-align:center;min-height:14px}',
+  'body.b73dim #pz33,body.b73dim #pz50,body.b73dim #bot{visibility:hidden!important}',
   '#b73 .b73skip{font:400 10px/1.2 system-ui,-apple-system,sans-serif;opacity:.6;text-align:center}'
  ].join('');document.head.appendChild(st)
 }catch(e){}
@@ -57,6 +59,7 @@ function cardHTML(n){
   +'<div class="b73side r"><span>'+nm(n.iso)+'</span>'+fl(n.iso)+'</div></div>'
   +'<div class="b73bar"><i id="b73fill" data-p="'+p+'"></i></div>'
   +'<div class="b73num"><span>Your force <b id="b73att">'+money(n.att)+'</b></span><span>Their defence <b id="b73def">'+money(n.def)+'</b></span></div>'
+  +'<div class="b73cap" id="b73cap">Strength: yours '+p+'% of the two forces, theirs '+(100-p)+'%</div>'
   +'<div class="b73line" id="b73line">Fighting at '+nm(n.iso)+'... strength lost <b id="b73lost">'+money(n.lost)+'</b></div>'
   +'<div class="b73skip">Tap to skip</div>'
   +'</div></div>';
@@ -76,17 +79,22 @@ function play(n,done){
   var f=document.getElementById('f2');
   if(!f)return done();
   try{f.innerHTML=cardHTML(n);f.style.display='block'}catch(e){return done()}
+  /* for these 2.5 seconds the card owns the screen: the paused cue, the pause pill and the bottom HUD are
+     not telling the player to press anything behind it, and they come back the moment it hands over. */
+  try{document.body.classList.add('b73dim')}catch(e){}
   var ov=document.getElementById('b73ov'),bar=document.getElementById('b73fill'),ended=false,tm=null;
   function end(){
    if(ended)return;ended=true;
    if(tm)clearTimeout(tm);
    try{if(ov)ov.remove()}catch(e){}
+   try{document.body.classList.remove('b73dim')}catch(e){}
    try{document.getElementById('f2').innerHTML=''}catch(e){}
-   try{done()}catch(e){console.log('battle73 done',e)}
+   try{done()}catch(e){window.__b73dbg='done threw: '+e;console.log('battle73 done',e)}
   }
   /* the fill animates on the transition; a frame later so the browser sees the change */
   try{requestAnimationFrame(function(){if(bar)bar.style.width=(bar.getAttribute('data-p')||'50')+'%'})}catch(e){if(bar)bar.style.width=(bar.getAttribute('data-p')||'50')+'%'}
   window.__b73end=end;
+  window.__b73dbg='card up, f2='+(!!document.getElementById('f2'));
   tm=setTimeout(end,DUR);
   if(ov)ov.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();end()},true);
   if(ov)ov.addEventListener('touchstart',function(e){e.preventDefault();e.stopPropagation();end()},{passive:false,capture:true});
@@ -195,7 +203,7 @@ function battle73Gate(){
         var t0=Date.now();out.autoSeen=!!document.getElementById('b73');
         (function wait(){
          if(document.getElementById('r71')){out.autoMs=Date.now()-t0;out.autoOk=out.autoMs<=BAT73.DUR+1500;if(!out.autoOk)out.err.push('the battle screen took '+out.autoMs+'ms to hand over');return checkReduce()}
-         if(Date.now()-t0>BAT73.DUR+6000){out.autoTrace={card:!!document.getElementById('b73'),r71:!!document.getElementById('r71'),end:typeof window.__b73end};out.err.push('the battle screen never handed over (card at start: '+out.autoSeen+')');return checkReduce()}
+         if(Date.now()-t0>BAT73.DUR+6000){out.autoTrace={card:!!document.getElementById('b73'),r71:!!document.getElementById('r71'),end:typeof window.__b73end,dbg:String(window.__b73dbg||''),res:S.res71?1:0};out.err.push('the battle screen never handed over (card at start: '+out.autoSeen+')');return checkReduce()}
          setTimeout(wait,100)})()
        })
       }catch(e){out.err.push('threw: '+e)}
