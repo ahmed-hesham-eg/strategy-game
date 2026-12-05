@@ -302,17 +302,15 @@ U80.add=function(){var d=U80.dlg,cat=CATS.filter(function(c){return c.k===d.cat}
 /* ---------------- state diplomacy list (row 78) ---------------- */
 U80.openDipl=function(){css();
   var L=live().sort(function(a,b){return CD[a].name<CD[b].name?-1:1});
-  var ten=0,neu=0;
-  var rows=L.map(function(i){var r=S.rel[i]||50,word,cnt,cls;
-    if(r<=35){ten++;word='tension';cnt=ten;cls='u80ten'}else if(r>=65){word='neutrality';cnt=0;cls='u80neu'}
-    else{neu++;word='neutrality';cnt=neu;cls='u80neu'}
-    return {i:i,r:r,word:word,cls:cls}});
-  /* U6: the counts are numbers of states, not points, and nothing in this build moves them */
-  var body=rows.map(function(x,n){
-    var show=x.cls==='u80ten'?'tension ('+ten+')':'neutrality ('+neu+')';
-    return '<div class="u80row">'+flag(x.i)+'<span class="nm">'+CD[x.i].name+'</span>'
-      +'<span class="'+x.cls+'">'+show+'</span>'
-      +'<div class="u80pin" onclick="UN80.pin(\''+x.i+'\')">'+ic('pin',14)+'</div>'
+  /* the bracket carries that row's own diplomacy value, not a count of states: footage shows the
+     numbers running 48, 49, 50, 49 down one list, and a single state's own panel reads
+     "neutrality (50)" for itself. A count of states cannot change row to row. The class words and
+     their 35/65 thresholds are ours. DECISIONS 64. */
+  var body=L.map(function(i,n){
+    var r=Math.round(S.rel[i]||50),low=r<=35,cls=low?'u80ten':'u80neu',show=(low?'tension':'neutrality')+' ('+r+')';
+    return '<div class="u80row">'+flag(i)+'<span class="nm">'+CD[i].name+'</span>'
+      +'<span class="'+cls+'">'+show+'</span>'
+      +'<div class="u80pin" onclick="UN80.pin(\''+i+'\')">'+ic('pin',14)+'</div>'
       +(n===0?'<div class="u80pin" style="background:linear-gradient(#8a8478,#5a5648);opacity:.8"><svg width="12" height="12" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="#e8d9a8"/><path d="M8 11V8a4 4 0 018 0v3" stroke="#e8d9a8" stroke-width="2.5" fill="none"/></svg></div>':'')
       +'</div>'}).join('');
   var h='<div style="display:flex;align-items:center;gap:8px;font:700 12px Georgia,serif;color:#1c5a4a;background:#d8e8e0;border-radius:6px;padding:5px 8px;margin-bottom:6px">'
