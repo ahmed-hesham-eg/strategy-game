@@ -730,6 +730,8 @@ input{user-select:text;-webkit-user-select:text}
 <div id="pickbar"></div><div id="stat"></div><div id="rlegend"><i style="background:#0b6e27"></i>75+<i style="background:#3fae45"></i>60<i style="background:#d9d36a"></i>42<i style="background:#f09a3a"></i>25<i style="background:#d03626"></i>hostile</div>
 <script>/* parking lane (MA 3 parity): 1 = our addition parked (hidden, logic intact), 0 = restored. */
 window.CFG_PARK=Object.assign({minister_face:1,mission_extras:1,inbox_tabs:1,gov_cards:1,rank_tile:1},window.CFG_PARK||{});
+/* with the Diplomacy screen's tab strip parked, opening the Inbox from its own entry points returns to the one list */
+document.addEventListener('click',function(e){try{if(!CFG_PARK.inbox_tabs)return;var t=e.target&&e.target.closest&&e.target.closest('[onclick="openMail()"]');if(t&&typeof S!=='undefined')S.mtab11='all'}catch(_){}},true);
 /* ---------- ICONS ---------- */
 const ICONS={
 coin:'<circle cx="16" cy="16" r="13" fill="#f3c23a" stroke="#8a5a10" stroke-width="2"/><circle cx="16" cy="16" r="9" fill="none" stroke="#b97d16" stroke-width="2"/><path d="M13 20V12l3 4 3-4v8" fill="none" stroke="#8a5a10" stroke-width="2"/>',
@@ -8313,7 +8315,7 @@ window.isoOf22=function(m){if(m.iso&&CD[m.iso])return m.iso;const t=((m.title||'
   });
   badge10();
  } else r='<p style="font-size:12px;padding:10px;margin:0">Select a country.</p>';
- fmodal('<div class="dlg mdl" style="width:min(720px,calc(100% - 12px));height:calc(100% - 10px)"><div class="bn"><span>Diplomacy</span></div><div style="display:flex;gap:3px;padding:4px 8px 0;overflow-x:auto;flex:none">'+t+'</div><div style="display:flex;flex:1;min-height:0;margin:0 8px;border:1px solid #9a7a2a;background:#f6efd8"><div style="width:42%;overflow:auto;border-right:1px solid #9a7a2a">'+l+'</div><div style="flex:1;overflow:auto;padding:7px">'+r+'</div></div><div class="mfoot" style="flex:none"><div class="btn green" onclick="closeModal()">Close</div></div><div class="xb" onclick="closeModal()">'+ic('x',16)+'</div></div>');
+ fmodal('<div class="dlg mdl" style="width:min(720px,calc(100% - 12px));height:calc(100% - 10px)"><div class="bn"><span>Diplomacy</span></div>'+(CFG_PARK.inbox_tabs?'':'<div style="display:flex;gap:3px;padding:4px 8px 0;overflow-x:auto;flex:none">'+t+'</div>')+'<div style="display:flex;flex:1;min-height:0;margin:0 8px;border:1px solid #9a7a2a;background:#f6efd8"><div style="width:42%;overflow:auto;border-right:1px solid #9a7a2a">'+l+'</div><div style="flex:1;overflow:auto;padding:7px">'+r+'</div></div><div class="mfoot" style="flex:none"><div class="btn green" onclick="closeModal()">Close</div></div><div class="xb" onclick="closeModal()">'+ic('x',16)+'</div></div>');
 }})();
 /* item 4 slice 2: a live ally request renders as a structured card in the country's thread -
    what they want, what it costs, what each answer means, the deadline; replies are buttons */
