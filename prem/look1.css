@@ -281,7 +281,7 @@ html body .dlg.own34 .ow34row:not(#z):last-child{margin-bottom:0!important}
 
 /* panel is 63% of the viewport at every frame, so vw tracks its width: the four chips hold one line, a chip word never splits from its number, and no row label wraps. The chips row was a block with inline children, so it wrapped whatever flex-wrap said: the row itself becomes flex, children never grow, and the Balance of Forces bar absorbs the squeeze instead of a label. */
 html body .dlg.own34 .ow34stats:not(#z){display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:clamp(3px,2.5vw,34px)!important;padding:4px clamp(10px,4%,40px) 8px!important}
-html body .dlg.own34 .ow34stats>.ow34st:not(#z){flex:0 0 auto!important;white-space:nowrap!important;min-width:0!important;gap:clamp(2px,.72vw,10px)!important}
+html body .dlg.own34 .ow34stats>.ow34st:not(#z){flex:0 0 auto!important;white-space:nowrap!important;min-width:max-content!important;gap:clamp(2px,.72vw,10px)!important}
 html body .dlg.own34 .ow34st b:not(#z){font-size:clamp(8px,1.68vw,14.5px)!important;font-weight:400!important;white-space:nowrap!important}
 html body .dlg.own34 .ow34st svg:not(#z){font-size:clamp(14px,2.19vw,28px)!important;width:clamp(14px,2.19vw,28px)!important;height:clamp(14px,2.19vw,28px)!important}
 html body .dlg.own34 .ow34row:not(#z){flex-wrap:nowrap!important;padding:5px clamp(8px,2.4%,14px)!important}
@@ -321,3 +321,16 @@ html body .dlg.own34:not(#z){background-image:linear-gradient(rgb(238,219,184),r
 html body .dlg.own34 .ow34stats:not(#z){padding-top:clamp(6px,1.2vw,14px)!important;padding-bottom:clamp(8px,1.5vw,18px)!important}
 html body .dlg.own34 .ow34gold svg:not(#z){font-size:clamp(11px,1.55vw,15px)!important;width:clamp(11px,1.55vw,15px)!important;height:clamp(11px,1.55vw,15px)!important}
 html body .dlg.own34 .ow34row:not(#z){height:clamp(23px,3.1vw,39px)!important}
+
+/* main's crop: at 390x844 the chips row painted across the panel's gold inner frame (row 90-305 against verticals at 107/278). The floors were the problem, not the clamps: at this width the four chips have to shrink under the frame, so the floors come down and the row keeps its own padding at zero */
+@media (max-width:520px){
+  html body .dlg.own34 .ow34stats:not(#z){padding-left:0!important;padding-right:0!important;gap:2px!important}
+  html body .dlg.own34 .ow34stats>.ow34st:not(#z){gap:1px!important}
+  html body .dlg.own34 .ow34st svg:not(#z){font-size:clamp(10px,2.19vw,28px)!important;width:clamp(10px,2.19vw,28px)!important;height:clamp(10px,2.19vw,28px)!important}
+  html body .dlg.own34 .ow34st b:not(#z){font-size:clamp(7px,1.68vw,14.5px)!important}
+}
+/* main's crop: at 844x390 the arm's left edge touches the "150". The arm art fills its box, so the row needs real air between a number and the next icon on the short frames */
+@media (max-height:400px){
+  html body .dlg.own34 .ow34stats:not(#z){gap:14px!important}
+  html body .dlg.own34 .ow34stats>.ow34st:not(#z){gap:7px!important}
+}
