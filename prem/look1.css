@@ -222,10 +222,17 @@ html body .dlg>.bn .m3fl.m3r:not(#z):after{right:0!important;left:auto!important
 /* close X: centre just outside the panel's right edge, above the band, clear of the cloth and of the HUD */
 html body .dlg>.xb:not(#z){top:-20px!important;right:-30px!important}
 html body .dlg>.bkb:not(#z){top:-20px!important;right:38px!important}
-/* the X is 40px at both widths and its bottom edge sits on the panel's top, so its top is 40px above the panel */
-html body .ov>.dlg.sheet>.xb:not(#z){width:40px!important;height:40px!important;top:-40px!important;right:-30px!important;z-index:60!important}
+/* close control, one rule for both dialogs: max(5.8% of the panel's width, 40px).
+   5.8% of ref21's 779-wide panel is 46; 5.8% of our 534 panel is 31 and of our 247 panel is 14,
+   so the 40px floor wins at both our widths and the control stays tappable. */
+html body .ov>.dlg.sheet>.xb:not(#z),
+html body .dlg.own34>.xb:not(#z){width:max(5.8%,40px)!important;height:auto!important;aspect-ratio:1/1!important;z-index:60!important}
+html body .ov>.dlg.sheet>.xb:not(#z){top:-40px!important;right:-30px!important}
+html body .dlg.own34>.xb:not(#z){top:-44px!important;right:-26px!important}
 html body .ov>.dlg.sheet>.bkb:not(#z){width:34px!important;height:34px!important;top:-40px!important;right:36px!important;z-index:60!important}
 /* short viewport: the sheet starts at the top of its layer, and its margin puts the panel's top at the HUD's bottom + the X's height + 2, since the layer already begins at the HUD's bottom */
 @media (max-height:520px){
   html body .ov>.dlg.sheet:not(#z){align-self:flex-start!important;margin-top:36px!important;margin-bottom:0!important}
+  /* the country panel fills a 477 viewport, so its X straddles the panel's top edge to stay visible */
+  html body .dlg.own34>.xb:not(#z){top:-20px!important}
 }
