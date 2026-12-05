@@ -276,5 +276,25 @@ html body .dlg.own34 .ow34row:not(#z):last-child{margin-bottom:0!important}
   html body .dlg.own34 .ow34row:not(#z){margin:0 0 3px!important;padding:2px 12px!important}
 }
 @media (max-height:400px){
-  html body .dlg.own34 .ow34row:not(#z){margin:0!important;padding:0 12px!important}
+  html body .dlg.own34 .ow34row:not(#z){margin:0 0 3px!important;padding:0 12px!important}
+}
+
+/* panel is 63% of the viewport at every frame, so vw tracks its width: the four chips hold one line, a chip word never splits from its number, and no row label wraps. The chips row was a block with inline children, so it wrapped whatever flex-wrap said: the row itself becomes flex, children never grow, and the Balance of Forces bar absorbs the squeeze instead of a label. */
+html body .dlg.own34 .ow34stats:not(#z){display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:clamp(2px,.6vw,12px)!important;padding:4px clamp(10px,4%,40px) 8px!important}
+html body .dlg.own34 .ow34stats>.ow34st:not(#z){flex:0 0 auto!important;white-space:nowrap!important;min-width:0!important;gap:clamp(2px,.5vw,7px)!important}
+html body .dlg.own34 .ow34st b:not(#z){font-size:clamp(7px,1.75vw,13px)!important;white-space:nowrap!important}
+html body .dlg.own34 .ow34st svg:not(#z){font-size:clamp(12px,2.4vw,24px)!important;width:clamp(12px,2.4vw,24px)!important;height:clamp(12px,2.4vw,24px)!important}
+html body .dlg.own34 .ow34row:not(#z){flex-wrap:nowrap!important;padding:5px clamp(8px,2.4%,14px)!important}
+html body .dlg.own34 .ow34row>span:not(#z){flex:0 1 auto!important;min-width:0!important;overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important;font-size:clamp(8.5px,1.62vw,13px)!important}
+html body .dlg.own34 .ow34v:not(#z){flex:0 0 auto!important;white-space:nowrap!important;font-size:clamp(8.5px,1.62vw,13px)!important}
+html body .dlg.own34 .ow34bar:not(#z){min-width:0!important;flex:1 1 auto!important}
+html body .dlg.own34 .ow34bf:not(#z){min-width:0!important}
+
+/* 844x390 keeps its strip gap (main: the gap is never gated to 0); the height it needs comes out of the label type and the stats padding, not out of the gap */
+@media (max-height:400px){
+  html body .dlg.own34 .ow34row>span:not(#z),html body .dlg.own34 .ow34v:not(#z){font-size:11.5px!important}
+  html body .dlg.own34 .ow34stats:not(#z){padding:4px 60px 3px!important}
+  html body .dlg.own34 .ow34st b:not(#z){font-size:11.5px!important}
+  html body .dlg.own34 .mfoot:not(#z){padding:3px 10px!important}
+  html body .dlg.own34 .ow34row:not(#z){padding:4px clamp(8px,2.4%,14px)!important}
 }
