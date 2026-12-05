@@ -454,3 +454,6 @@ The 11 big snow-deleting ellipses are gone: the snow bake is pk67 again. The onl
 ## pk70 Kyrgyzstan patch at full power; label shadow tried and dropped
 Kyrgyzstan snow-dim patch now pulls 100% of the snow brightening back to the pk65 ground (never below pk65): core about 84x18 map units around the label (label bbox + padding at k=1), feathered out to about 210x46. Everything else as pk69.
 Label legibility shadow (stacked faint dark strokes behind label text) was built and measured: at 3 layers it added only 2-8 luma of contrast on weak labels (Turkmenistan 33->37, Pakistan 31->37, USA 35->43 by my ring metric) and already read as a brown smudge/halo on bright desert at 2x. Dropped; label code unchanged. Real contrast on bright ground needs a darker or wider halo, which would be visible.
+
+## pk71 light snow on Rockies, Andes and Scandinavia only
+Same terrain-derived snow rule as pk67 (relief roughness, noise-broken, shading kept), but inside three soft-edged lon/lat boxes (Rockies -126..-103 x 35..59, Andes -79..-62 x -46..-8, Scandes 4..21 x 58..71) the roughness threshold is lowered from 0.66 to 0.50-0.52. Outside the boxes the bake is pk70 pixel for pixel (Himalaya/Asia diff max 0). No new art, no sprites. The Kyrgyzstan patch and border gutter are carried over unchanged.
