@@ -54,7 +54,12 @@ function openMail(){infoModal('Mail','<p class="pt"><b>Welcome, President.</b> T
 function openNews(){const l=S.log.slice(0,12).map(x=>'<p class="pt">Day '+x.d+': '+x.t+'</p>').join('')||'<p class="pt">No news yet. Press play.</p>';infoModal('News',l,'doc')}
 function claimGift(){if(S.gift<1){toast('The daily gift is not ready yet');return}S.gift--;S.gems+=5;toast('+5 gems from the gift');updHUD()}
 function openRocket(){infoModal('Space Program','<p class="pt">Space research level: '+branchLv('space')+' of 25. Reach Venus at level 5, Mars at 10, Mercury at 15 and Jupiter at 20. At 25 you win the space race.</p>','doc',['Open lab','openBranch(\'space\')'])}
-function setSpeed(n){S.speed=n;clearInterval(window._tm);if(n){tickDay();window._tm=setInterval(tickDay,n===1?2600:900)}updHUD()}
+/* the length of one game day, in seconds. This is the source the single-file build is made from;
+   the shipped index.html carries the same constant and the same two readers. */
+var DAY_SECONDS=(typeof DAY_SECONDS==='number')?DAY_SECONDS:8;
+function dayMs(){return Math.round(DAY_SECONDS*1000)}
+function fastMs(){return Math.round(dayMs()/2.9)}
+function setSpeed(n){S.speed=n;clearInterval(window._tm);if(n){tickDay();window._tm=setInterval(tickDay,n===1?dayMs():fastMs())}updHUD()}
 var timer;
 /* ================= INIT ================= */
 Object.values(CD).forEach(c=>c.army0=c.army);
