@@ -20,7 +20,7 @@ openActModal=function(a,c,off){
     fmodal(mdl(h))}catch(e){console.log('emb33',e);return _oa.apply(this,arguments)}};
 const _fi=finish;
 finish=function(it){const was=it&&it.t==='act'&&it.k==='embassy'&&it.off;const r=_fi.apply(this,arguments);
-  try{if(was){const f=fl(it.iso);['trade','research','pact','alliance'].forEach(function(k){if(f[k]){f[k]=0;if(k==='research'&&S.rbonus>0)S.rbonus--}});rel(it.iso,-18);note('Embassy closed in '+CD[it.iso].name+'. Treaties that needed it have ended.')}}catch(e){}
+  try{if(was){const f=fl(it.iso);['trade','research','pact','alliance'].forEach(function(k){if(f[k]){f[k]=0;if(k==='research'&&S.rbonus>0)S.rbonus--}});window._relWhy='You closed the embassy in '+CD[it.iso].name;rel(it.iso,-18);window._relWhy='';note('Embassy closed in '+CD[it.iso].name+'. Treaties that needed it have ended.')}}catch(e){}
   return r};
 const _rs=renderSheet;
 renderSheet=function(){const r=_rs.apply(this,arguments);

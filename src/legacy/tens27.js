@@ -2,7 +2,7 @@
    Before trouble with a hostile neighbour there are two clear warnings and a deadline.
    Calm: inbox messages only, no popups. If the deadline passes with relations still bad, relations fall. */
 (function(){
-function left27(){try{if(S.scene9){const l=Math.max(0,CFG10.expireDays-(S.day-S.scene9.d0));const c=(typeof card10==='function')?card10(S.scene9):null;return{k:'dec',l:l,t:(c?c.title:'Decision')+': '+l+' day'+(l===1?'':'s')+' left'}}}catch(e){}return null}
+function left27(){try{if(S.scene9){const c=(typeof card10==='function')?card10(S.scene9):null;const ti=c?c.title:'Decision';if(window.decHold9&&decHold9())return{k:'dec',l:9999,t:ti+': waits for you'};const l=Math.max(0,scene9Lapse22()-(S.day-S.scene9.d0));return{k:'dec',l:l,t:ti+': '+l+' day'+(l===1?'':'s')+' left'}}}catch(e){}return null}
 function ten27(){const t=S.t27;if(!t||t.done)return null;const l=Math.max(0,t.d0+t.dl-S.day);return{k:'ten',l:l,iso:t.iso,t:CD[t.iso].name+': '+(t.st>=2?'final warning, ':'warning, ')+l+(l===1?' day':' days')}}
 function chip27(){
   try{
@@ -22,7 +22,7 @@ tickDay=function(){const r=_td.apply(this,arguments);
     if(t&&!t.done){
       const c=CD[t.iso],age=S.day-t.d0,rel=S.rel[t.iso];
       if(rel>=45){t.done=1;inbox10({cat:'diplomacy',title:'Tension eased with '+c.name,from:'Foreign office',body:'<p class="pt" style="font-size:12px">Talks worked. '+c.name+' pulled its troops back from the border.</p>'});wnews('Tension eased with '+c.name+'.');S.t27next=S.day+40+Math.floor(Math.random()*30)}
-      else if(age>=t.dl){t.done=1;S.rel[t.iso]=Math.max(0,rel-10);S.t27fail=(S.t27fail||0)+1;inbox10({cat:'diplomacy',title:'Deadline passed: '+c.name,from:'Foreign office',body:'<p class="pt" style="font-size:12px">You did not calm things down in time. Relations with '+c.name+' fell by 10, to '+Math.round(S.rel[c.iso])+'. No war has been declared and no army is moving against you. If relations keep falling, the next crisis can lead to war. Gifts, a pact or an embassy can still repair them.</p>'});wnews('Deadline passed. Relations with '+c.name+' fell.');S.t27next=S.day+40+Math.floor(Math.random()*30)}
+      else if(age>=t.dl){t.done=1;S.rel[t.iso]=Math.max(0,rel-10);try{rlog22(t.iso,S.rel[t.iso]-rel,'Deadline passed: '+c.name)}catch(e){}S.t27fail=(S.t27fail||0)+1;inbox10({cat:'diplomacy',title:'Deadline passed: '+c.name,from:'Foreign office',body:'<p class="pt" style="font-size:12px">You did not calm things down in time. Relations with '+c.name+' fell by 10, to '+Math.round(S.rel[c.iso])+'. No war has been declared and no army is moving against you. If relations keep falling, the next crisis can lead to war. Gifts, a pact or an embassy can still repair them.</p>'});wnews('Deadline passed. Relations with '+c.name+' fell.');S.t27next=S.day+40+Math.floor(Math.random()*30)}
       else if(age>=Math.floor(t.dl/2)&&t.st<2){t.st=2;inbox10({cat:'diplomacy',title:'FINAL warning: '+c.name+' ('+(t.dl-age)+' days)',from:'Foreign office',body:'<p class="pt" style="font-size:12px">'+c.name+' is moving forces. You have '+(t.dl-age)+' days. Raise relations above 45 with a gift, a pact or an embassy.</p>'});wnews('Final warning from '+c.name+'.')}
     }else if(S.day>=(S.t27next||(S.t27next=S.day+30))&&!evOpen()){
       const ids=Object.keys(CD).filter(i=>i!==MY&&!(S.cap&&S.cap[i])&&CD[i].army&&S.rel[i]<35).sort((a,b)=>CD[b].army-CD[a].army).slice(0,6);
@@ -52,6 +52,6 @@ if(location.hash==='#tens27'){setTimeout(function(){
   S.t27next=S.day;tickDay();var iso2=S.t27&&S.t27.iso;S.rel[iso2]=60;tickDay();out.eased=S.t27&&S.t27.done?1:0;
   var hot=document.getElementById('ten27');out.hot=hot?1:0;
  }catch(e){out.err.push(e.message)}
- console.log('AUDIT '+JSON.stringify(out));console.log('TENS27 '+JSON.stringify(out));
+ console.log('AUDIT '+JSON.stringify(out));console.log('TENS27 '+(out.err.length?'FAIL ':'PASS ')+JSON.stringify(out));
 },1400)}
 })();

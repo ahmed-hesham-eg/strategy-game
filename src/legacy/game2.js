@@ -53,15 +53,15 @@ function rtStep(t,force){if(!force&&(document.hidden||t-rtLast<40))return;rtLast
 (function loop(t){requestAnimationFrame(loop);rtStep(t)})(0);
 /* ---- game events that react to play ---- */
 function evOpen(){return F2.style.display==='block'}
-function evEnvoys(){if(S.coins<5000){toast('You need 5,000 coins to send envoys');return}S.coins-=5000;Object.keys(CD).forEach(i=>{if(i!==MY&&!S.cap[i]&&S.rel[i]<55)rel(i,3)});note('Envoys calmed the region: relations improved.');updHUD()}
-function evGrain(){if(S.coins<8000){toast('You need 8,000 coins to buy grain');return}S.coins-=8000;S.res.food+=2000000;note('2M food bought. The shortage is over for now.');updHUD()}
+function evEnvoys(){if(S.coins<5000){toast('You need 5,000 coins to send envoys');return}S.coins-=5000;window._relWhy='You sent envoys to calm the region';try{Object.keys(CD).forEach(i=>{if(i!==MY&&!S.cap[i]&&S.rel[i]<55)rel(i,3)})}finally{window._relWhy=''}note('Envoys calmed the region: relations improved.');updHUD()}
+function evGrain(){try{const def=Math.max(0,-foodSurplus());TR.q=Math.max(50000,Math.ceil(def*30/50000)*50000)}catch(e){}openTrade('food');toast('Grain comes by trade contract now: delivery takes a few days.')}
 function evSpy(){S.xp+=2;note('Counter-intelligence tightened. +2 experience.');updHUD()}
 function gameEvents(){const d=S.day;if(!d||S.over)return;if(d%3===0)worldTick();
   if(d%15===0){const n=Object.keys(S.fl).filter(i=>S.fl[i].trade&&!S.cap[i]&&i!==MY).length;if(n){const g=n*6000;S.coins+=g;note('Trade boom: '+n+' partner'+(n>1?'s':'')+' brought in '+fmt(g)+' coins.')}}
-  Object.keys(S.fl).forEach(i=>{const f=S.fl[i];if(!CD[i]||i===MY)return;if(f.sanction){if(!f._sr)f._sr=d;else if(d-f._sr===6&&!S.cap[i]){rel(i,-5);S.coins=Math.max(0,S.coins-3000);note(CD[i].name+' answered your sanctions with a trade ban (-3,000 coins).')}}else f._sr=0});
+  Object.keys(S.fl).forEach(i=>{const f=S.fl[i];if(!CD[i]||i===MY)return;if(f.sanction){if(!f._sr)f._sr=d;else if(d-f._sr===6&&!S.cap[i]){window._relWhy=CD[i].name+' answered your sanctions with a trade ban';rel(i,-5);window._relWhy='';S.coins=Math.max(0,S.coins-3000);note(CD[i].name+' answered your sanctions with a trade ban (-3,000 coins).')}}else f._sr=0});
   const caps=Object.keys(S.cap);if(caps.length>(S._ncap||0)){S._ncap=caps.length;const c=CD[caps[caps.length-1]];
     if(!evOpen())infoModal('The world reacts','<p class="pt">The fall of '+c.name+' alarmed its neighbours. Several capitals demand an explanation.</p><p class="pt">Send envoys to calm the region, or ignore it and let relations cool.</p>','doc',['Send envoys (5,000)','evEnvoys()']);else note('Neighbours of '+c.name+' are alarmed.')}
-  if(d%7===0&&foodSurplus()<0)if(!evOpen()&&!S.scene9&&d%21===0)infoModal('Food shortage','<p class="pt">Your people eat more than your farms produce. The population is shrinking.</p><p class="pt">Buy grain now, or build farms and food plants.</p>','doc',['Buy 2M food (8,000)','evGrain()']);else note('Food shortage: the population is shrinking.');
+  if(d%7===0&&foodSurplus()<0)if(!evOpen()&&!S.scene9&&d%21===0)infoModal('Food shortage','<p class="pt">Your people eat more than your farms produce. The population is shrinking.</p><p class="pt">Sign a grain contract in Trade (delivery takes a few days), or build farms and food plants.</p>','doc',['Buy 2M food (8,000)','evGrain()']);else note('Food shortage: the population is shrinking.');
   if(d%23===0){const r=['oil','iron','wood','concrete'][hash('ev'+d)%4],q=(1+hash('q'+d)%4)*1500;S.res[r]+=q;note('Discovery: '+fc(q)+' '+RNAME[r]+' found in your territory.')}
   if(d%31===0&&!evOpen()&&!S.scene9){const c=Object.values(CD).filter(x=>x.iso!==MY&&!S.cap[x.iso]&&S.rel[x.iso]<35)[0];if(c)infoModal('Spy ring uncovered','<p class="pt">Your security services caught agents from '+c.name+'. Tighten counter-intelligence?</p>','doc',['Tighten','evSpy()'])}
 }
@@ -70,5 +70,5 @@ function lockLand(){try{const o=screen.orientation;if(o&&o.lock){const p=o.lock(
   try{const f=screen.lockOrientation||screen.webkitLockOrientation||screen.mozLockOrientation||screen.msLockOrientation;if(f)f.call(screen,'landscape')}catch(e){}}
 function fsAsk(){if(window._fsAsk)return;window._fsAsk=1;try{const de=document.documentElement;const rq=de.requestFullscreen||de.webkitRequestFullscreen||de.mozRequestFullScreen||de.msRequestFullscreen;if(rq){const p=rq.call(de,{navigationUI:'hide'});if(p&&p.then)p.then(lockLand,lockLand);else lockLand()}else lockLand()}catch(e){try{lockLand()}catch(_){}}}
 (function(){const s=$('#start');if(!s)return;if(ISTEST){s.style.display='none';return}
-  s.style.backgroundImage='linear-gradient(#0d2a4acc,#0b1a2eee),url(data:image/jpeg;base64,'+window.RELIEF+')';
+  s.style.backgroundImage='linear-gradient(#0d2a4acc,#0b1a2eee),url(assets/relief_bg.jpg)';
   $('#stbtn').addEventListener('click',startGame)})();
