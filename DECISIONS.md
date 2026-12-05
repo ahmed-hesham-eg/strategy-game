@@ -475,3 +475,24 @@ Tried 12% and 20% multiplicative darkening (bright ground only, core = label bbo
 
 ## pk73 service worker waits for the menu, revalidates instead of re-downloading
 1) index.html registers the service worker only once the Start button is usable (not 'wait') plus 1.5 s, then 2.5 s more (fallback 60 s after load), instead of a fixed 8 s after load. The precache therefore does not compete with the map textures or HUD scripts still loading. 2) sw.js install now adds each file with cache:'no-cache' (revalidate, 304 when the page already holds it) instead of cache:'reload' (forced full re-download of index.html and about 30 files). Cache list, cache-first fetch handler, update prompt and activation are unchanged.
+
+## pk75: named characters (your people)
+
+Six domestic figures sit around the government: chief of the general staff, finance minister, spymaster,
+party chairman, foreign minister and opposition leader. Names and portraits come from the existing
+rival-leader pools, so nothing new is invented for them.
+
+- Loyalty 0-100 per figure. It moves only on the story's own flags, the choices the player actually took,
+  and every move is remembered with its day and its sentence. No numbers are invented: the flags are the
+  ones the campaign already sets.
+- Each figure drifts toward a target read from state that already exists: army loyalty, treasury days,
+  corruption, mood, relations, opposition seats.
+- Below 25 a figure turns: the general defects, or backs a coup when the army is already unhappy; the
+  spymaster and the opposition leader leak; the others resign. Resignation and defection install a new
+  figure with a clean memory.
+- A crisis arrives as a normal decision card and an unanswered card settles itself after six days. The
+  never-lapse-unseen rule holds: the card stays open and unanswered in the inbox, it just stops waiting
+  forever.
+- Above 70 a figure pays a small bonus through mechanisms that already exist: battle strength, income,
+  mood, opposition seats.
+- Screen: Menu > Grand strategy > Your people, listed second in the hub so it is not buried. Gate: #p3t96.
