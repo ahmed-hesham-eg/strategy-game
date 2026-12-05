@@ -24,21 +24,49 @@ var U80=window.UN80={ready:1,version:'pk94'};
 
 /* ---------------- data ---------------- */
 /* eight banners, four across two rows, in the order the grid shows them (brief 7.1) */
+/* Eight banners, in the order the grid shows them. Only seven open a dialog: the IMO's screen has
+   never been seen, so its shield is drawn and inert. Every bonus line and requirement below is
+   MA 3's own wording from the 2026-12-05 recording, except the two marked OURS. */
+function b80(k){return (S.bcnt&&S.bcnt[k])||0}
+function rk80(k){try{return RANK29.ranks()[k].rank}catch(e){return 99}}
+/* a "top 50 by X" requirement, read off the world rank we already track: in the top 50 is 100%,
+   and below it the row moves toward 100 as the rank climbs. OURS: MA 3 ranks more indices than we
+   have, so each row names the index we read. DECISIONS 65. */
+function top5080(k){var r=rk80(k);return r<=50?100:Math.max(0,Math.round((100-r)/50*100))}
+function allies80(){var n=0;try{Object.keys(S.rel||{}).forEach(function(i){if(i!==MY&&(S.rel[i]||0)>=65)n++})}catch(e){}return n}
+/* OURS: MA 3 has sea pollution; we read the clean share of our own power instead */
+function clean80(){var t=b80('thermal'),a=b80('alt'),nu=b80('nuclear'),all=t+a+nu;return all?Math.round((a+nu)/all*100):0}
+
 var ORGS=[
  {id:'IMF',n:'International Monetary Fund',ben:'Tax revenue: <b>+5%</b>',gold:5000000,gems:10015,
   req:[['Send aid to other nations more than 100 times',function(){return pct((S.un80aid||0),100)}],
        ['Grant loans worth 10,000,000 gold',function(){return pct((S.un80loans||0),1e7)}],
-       ['Build 10 higher educational institutions',function(){return pct((S.bcnt&&S.bcnt.edu80)||0,10)}]]},
+       ['Build 10 higher educational institutions',function(){return pct(b80('lab'),10)}]]},
  {id:'WTO',n:'World Trade Organization',ben:'Purchase price: <b>-5%</b>',gold:2000000,gems:4015,
   req:[['Make over 100 trade deals to buy products',function(){return pct((S.un80buys||0),100)}],
        ['Sell total products worth 10,000,000 gold',function(){return pct((S.un80sold||0),1e7)}],
-       ['Build 20 colleges',function(){return pct((S.bcnt&&S.bcnt.col80)||0,20)}]]},
- {id:'INTERPOL',n:'Interpol'},
- {id:'WHO',n:'World Health Organization'},
- {id:'WIPO',n:'World Intellectual Property Organization'},
+       ['Build 20 colleges',function(){return pct(b80('lab'),20)}]]},
+ {id:'INTERPOL',n:'Interpol',gold:500000,gems:1015,
+  req:[['Be one of the top 50 states by security',function(){return top5080('army')}],
+       ['Be one of the top 50 states by protection of citizens rights',function(){return top5080('pre')}],
+       ['Build 10 police academies',function(){return pct(b80('barracks'),10)}]]},
+ {id:'WHO',n:'World Health Organization',gold:500000,gems:1015,
+  req:[['Be one of the top 50 states by healthcare',function(){return top5080('eco')}],
+       ['Be one of the top 50 spotted states in the world',function(){return top5080('pre')}],
+       ['Build 10 hospitals',function(){return 0},false]]},
+ {id:'WIPO',n:'World Intellectual Property Organization',gold:3000000,gems:10015,
+  req:[['Make a research agreement with 30 states',function(){return pct(allies80(),30)}],
+       ['Be one of the top 50 states by innovation',function(){return top5080('eco')}],
+       ['Build 10 research centers',function(){return pct(b80('lab'),10)}]]},
  {id:'IMO',n:'International Maritime Organization'},
- {id:'IAEA',n:'International Atomic Energy Agency'},
- {id:'ILO',n:'International Labor Organization'}];
+ {id:'IAEA',n:'International Atomic Energy Agency',gold:1000000,gems:2015,
+  req:[['Reduce sea pollution levels to low',function(){return pct(clean80(),50)}],
+       ['Build 10 diagnostic centers',function(){return 0},false],
+       ['Build 10 nuclear power plants',function(){return pct(b80('nuclear'),10)}]]},
+ {id:'ILO',n:'International Labor Organization',ben:'<b>+3%</b> to the amount of food and resources produced',gold:5000000,gems:10015,
+  req:[['Be one of the top 50 states by education',function(){return top5080('eco')}],
+       ['Be one of the top 50 states by housing stock quality',function(){return top5080('pre')}],
+       ['Build 100 apartment buildings',function(){return 0},false]]}];
 
 /* The festival shop is behind a flag and OFF in this release: its eight tiles carry a placeholder
    glyph where MA 3 shows a photograph, and a shop with no goods is the one screen in this package
@@ -175,7 +203,9 @@ U80.openOrg=function(id){css();
   var h='<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">'
     +'<div class="em" style="width:44px;height:44px;border-radius:50%;background:radial-gradient(#e8d9a8,#b89a58);border:2px solid #8a6a2a;display:flex;align-items:center;justify-content:center;font:700 12px Georgia,serif;color:#4a3a1a">'+o.id.slice(0,3)+'</div>'
     +'<div><div style="font:700 14px Georgia,serif;color:#2a1a00">'+o.n+'</div>'
-    +'<div style="font-size:12px;color:#3a2a10">'+o.ben+'</div></div></div>'
+    /* the bonus line is printed only where the build actually grants it: a promise the engine does
+       not keep is worse than a shorter dialog (DECISIONS 61, and 65 for the four not wired) */
+    +(o.ben?'<div style="font-size:12px;color:#3a2a10">'+o.ben+'</div>':'')+'</div></div>'
     +'<div style="font-weight:700;font-size:12px;color:#2a1a00;margin-bottom:6px">Admission requirements:</div>'
     +rows+status;
   var foot='<div class="u80ft">'
@@ -197,6 +227,13 @@ U80.reqSheet=function(id,i){css();
 U80.apply=function(id){var o=orgById(id);if(!o||!o.gold)return;
   if(isMember(id)){toast('Already a member');return}
   if(inReview(id)){toast('The application is under review for '+reviewLeft(id)+' more days');return}
+  /* MA 3 refuses an application whose requirements are not all met, and takes nothing when it does:
+     "You must meet all of the organizations requirements before you apply". A row whose system this
+     build does not have (marked false) shows MA 3's words at 0% and does not gate, so a player is
+     never locked out by a requirement that cannot move. DECISIONS 65. */
+  var short_=o.req.filter(function(r){return r[2]!==false&&r[1]()<100});
+  if(short_.length){sheet('Admission','<div style="font-size:13px;color:#2a1a00;line-height:1.4">You must meet all of the organizations requirements before you apply</div>',
+    '<div class="btn" onclick="UN80.openOrg(\''+id+'\')">Close</div>');return}
   if(S.coins<o.gold){toast('Not enough coins: need '+fc(o.gold)+', have '+fc(S.coins));return}
   S.coins-=o.gold;st().rev[id]=S.day+30;updHUD();toast('Application sent. Review time: 30 days');U80.openOrg(id)};
 U80.skip=function(id){var o=orgById(id);if(!o||!o.gold)return;
@@ -344,8 +381,14 @@ U80.openRatings=function(){css();
   var _pd=window.perDay;
   if(typeof _pd==='function')window.perDay=function(){
     var o=_pd.apply(this,arguments);
-    try{if(o&&isFinite(o.coins)&&isMember('IMF')){var t=(S.taxes||0)*(S.taxr||20)/20;
-      if(isFinite(t)&&t>0)o.coins=o.coins+t*0.05}}catch(e){}
+    try{
+      if(o&&isFinite(o.coins)&&isMember('IMF')){var t=(S.taxes||0)*(S.taxr||20)/20;
+        if(isFinite(t)&&t>0)o.coins=o.coins+t*0.05}
+      /* the ILO's "+3% to the amount of food and resources produced": the same per-day production
+         the panel shows, raised by 3% while the membership is active */
+      if(o&&isMember('ILO')){['food','wood','iron','oil','water','rubber','rare','uranium','concrete'].forEach(function(k){
+        if(isFinite(o[k])&&o[k]>0)o[k]=o[k]*1.03})}
+    }catch(e){}
     return o};
 }catch(e){}})();
 /* the flag, switchable at runtime for a build that wants the shop: UN80.festivals(true) */
