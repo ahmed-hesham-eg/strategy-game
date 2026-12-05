@@ -282,7 +282,7 @@ html body .dlg.own34 .ow34row:not(#z):last-child{margin-bottom:0!important}
 /* panel is 63% of the viewport at every frame, so vw tracks its width: the four chips hold one line, a chip word never splits from its number, and no row label wraps. The chips row was a block with inline children, so it wrapped whatever flex-wrap said: the row itself becomes flex, children never grow, and the Balance of Forces bar absorbs the squeeze instead of a label. */
 html body .dlg.own34 .ow34stats:not(#z){display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:clamp(3px,2.5vw,34px)!important;padding:4px clamp(10px,4%,40px) 8px!important}
 html body .dlg.own34 .ow34stats>.ow34st:not(#z){flex:0 0 auto!important;white-space:nowrap!important;min-width:0!important;gap:clamp(2px,.72vw,10px)!important}
-html body .dlg.own34 .ow34st b:not(#z){font-size:clamp(8px,1.3vw,17px)!important;white-space:nowrap!important}
+html body .dlg.own34 .ow34st b:not(#z){font-size:clamp(8px,1.68vw,14.5px)!important;font-weight:400!important;white-space:nowrap!important}
 html body .dlg.own34 .ow34st svg:not(#z){font-size:clamp(14px,2.19vw,28px)!important;width:clamp(14px,2.19vw,28px)!important;height:clamp(14px,2.19vw,28px)!important}
 html body .dlg.own34 .ow34row:not(#z){flex-wrap:nowrap!important;padding:5px clamp(8px,2.4%,14px)!important}
 html body .dlg.own34 .ow34row>span:not(#z){flex:0 1 auto!important;min-width:0!important;overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important;font-size:clamp(8.5px,1.62vw,13px)!important}
@@ -299,7 +299,7 @@ html body .dlg.own34 .ow34bf:not(#z){min-width:0!important}
 }
 
 /* ref03's strips, measured against our 534px panel (ref03 779 scaled by 0.685): every strip the same height, pitch 31.4, gap 4.5, label 5px in from the strip's left edge and value 5px from its right, label type 8% smaller than ours was */
-html body .dlg.own34 .ow34row:not(#z){height:clamp(21px,3.1vw,39px)!important;margin:0 0 clamp(3px,.53vw,7px)!important;padding:0 clamp(5px,.59vw,8px)!important;align-items:center!important;box-sizing:border-box!important}
+html body .dlg.own34 .ow34row:not(#z){height:clamp(21px,3.1vw,39px)!important;margin:0 0 clamp(4px,.62vw,8px)!important;padding:0 clamp(5px,.59vw,8px)!important;align-items:center!important;box-sizing:border-box!important}
 html body .dlg.own34 .ow34row:not(#z):last-child{margin-bottom:0!important}
 html body .dlg.own34 .ow34row>span:not(#z),html body .dlg.own34 .ow34v:not(#z){font-size:clamp(9px,1.42vw,13px)!important;line-height:1!important}
 html body .dlg.own34 .ow34v>svg:not(#z){height:clamp(13px,1.8vw,17px)!important;width:auto!important;vertical-align:-2px!important}
@@ -307,7 +307,7 @@ html body .dlg.own34 .ow34gold:not(#z){font-size:clamp(9px,1.42vw,13px)!importan
 
 /* no Close button: MA 3 closes these panels with the X alone, and ref03 spends the space on the parchment tail under the Attractions strip */
 html body .dlg.own34 .mfoot:not(#z){display:none!important}
-html body .dlg.own34 .sbody.ow34:not(#z){padding-bottom:clamp(12px,2.9vw,40px)!important}
+html body .dlg.own34 .sbody.ow34:not(#z){padding-bottom:clamp(14px,4.47vw,44px)!important}
 
 /* flags: cloth top 5px below the panel top (ref03) and about 9.6 scaled of overhang past the frame edge, not 5.8 */
 html body .dlg>.bn .m3fl:not(#z){top:-3px!important}
@@ -316,3 +316,8 @@ html body .dlg>.bn .m3fl.m3r:not(#z){right:calc(-14px - 1.8%)!important}
 
 /* the panel's own parchment is about 30 levels darker than ref03's at the same spot inside the panel (ours 208,184,149 under the chips row, ref03 236,216,180, ref21 235,217,182), which is why ref21's own olive reads fainter on ours: the word is the ref's colour, the parchment under it was not. Lighten this dialog's parchment to the ref's tone and leave every other dialog alone */
 html body .dlg.own34:not(#z){background-image:linear-gradient(rgb(238,219,184),rgb(230,210,172))!important}
+
+/* main's last geometry round: header block 80 scaled, Attractions pill 20.5 scaled, 390x844 strip floor 23px */
+html body .dlg.own34 .ow34stats:not(#z){padding-top:clamp(6px,1.2vw,14px)!important;padding-bottom:clamp(8px,1.5vw,18px)!important}
+html body .dlg.own34 .ow34gold svg:not(#z){font-size:clamp(11px,1.55vw,15px)!important;width:clamp(11px,1.55vw,15px)!important;height:clamp(11px,1.55vw,15px)!important}
+html body .dlg.own34 .ow34row:not(#z){height:clamp(23px,3.1vw,39px)!important}
