@@ -877,3 +877,34 @@ Title wrapped mid-word and the unread dot sat on the title. At max-width 420px t
 - Long-haul orders tie coins up through the existing prepaid rule: `doTrade` takes the coins at signing and queues `left = trDays()`, so a 30-day order has the money out of the treasury for 30 game days. Nothing new was needed.
 - Gates: new #p3t100a covers the constant, the three bands, the same pair twice, the Buy label against the queued days, light against heavy inside the band, and the construction bands. #p3t99a's old assertion that delivery days must differ by product was replaced: days differ by product only inside the band now, and by country always. #pf12 waited 6 seconds at speed 1 expecting 1-4 days, which assumed 3 seconds a day; it now waits `dayMs()*2+200` and expects about two days.
 - Measured with real mouse taps on the HUD: play advanced 2 days in 17.0s (8.5 s/day), pause moved 0 days in 10.0s, fast advanced 3 days in 10.0s (fastMs 2759). The tutorial's first step pauses time by design, which is why a tap looks like it did nothing while the tutorial is up.
+
+## 53. MA 3 screens, lane ma3b: where it lives and how it is built
+- One new module, `prem/ma3b.js` (styles injected from it), loaded by one script tag in index.html, listed in sw.js and in tests/stamp.py. State is `S.ma3b`, created on first use, so old saves load untouched. The module wraps `openGov`, `finish`, `trPrice`, `armyPower` and `tickDay`; nothing else in index.html changed.
+- Entry points: one strip at the top of the Government panel (Laws, Offices, Rankings, Trade history). The hub strip is the fixed badge grid and stays untouched. PLACEHOLDER: MA 3's own entry (gavel and ministry tabs) is not reproduced.
+- Frame: parchment panel, scrollbar right, round back button outside the panel, same at 390x844 and 844x477.
+
+## 54. Laws (brief 1, section 6 L1, L2, L3, L5, L7, L8)
+- Twelve laws from a data table (`MA3B.LAWS`), card order and wording as in row 68. Card: art, effect lines only, green or red per line, no title, cost or timer. Dialog: art, name, coin line with an inert + stepper, effect lines in maroon, Cancel, Select with clock and 365 d.
+- Select charges the cost, runs 365 days, then drops silently with a toast. Select on an unaffordable cost is refused with "Not enough coins" (PLACEHOLDER, not on a shot). One law per family replaces the old one (L3 working rule).
+- Names and costs: Full Mobilization 200,000 and Flourishing Export Trade 300,000 are SEEN. Every other name and cost is ours (PLACEHOLDER). Which card carries those two names is INFERRED (bulldozer, chest).
+- Effects wired: laws 1 and 3 change the buy price (`trPrice`) and the Sell Everything price. All other law effects are display only. GAP.
+- The grid does not mark active laws (L6 not settled).
+
+## 55. Government offices (brief 2, G1 G3 G5 G7)
+- Order, titles, "?" portrait, hammer on Housing and Power Industry, (i) on Housing and the service card, wide service card with "N per day" chip and 20 pips. Banners are drawn here.
+- Hire dialog: tiers IV to I, Roman badge, bonus line, cost line, one Hire button, no gem button. IV is locked, no price, "Not available in this build" (G3). Tiers I to III cost 500, 1,000 and 1,500 coins per day (SEEN for the Chief of General Staff; reused for all other offices, PLACEHOLDER, with our own lever wording).
+- Hired card (G7): portrait, name, tier and per-day cost on the banner; Dismiss is in the hire dialog. Names for Finance and General Staff come from the named characters (P3CH); the rest from a small own list. A second hire in one office replaces the first, no refund (G2). The first day is paid at hiring, then daily; no coins means the office is left with a toast.
+- Pips (G5): a pip is 1/20 of full funding at 70 per pip, tap sets funding. Shown at 10 filled and free until the player first taps a pip, so existing saves do not start paying 700 a day. Funding has no effect yet (GAP).
+- Effects wired: Chief of General Staff multiplies `armyPower`. All other tiers are display only (GAP).
+- Hammer opens the build panel (G1).
+
+## 56. Rankings (brief 3, R1, R2)
+- Header "State / Military Power" with fist, alphabetical rows with flag, name, number with separators, one action slot. Number is our `CD[iso].army`, so the figures differ from MA 3's (data, not shape).
+- One action slot (R1): on the military tab it opens the army view (attack screen) of that state; disabled on our own row (our own row is bold; R5 open). The "▼" is a marker only (R3). Metrics live in one `METRIC` object (R2).
+
+## 57. Trade history (brief 4, T1 T3)
+- Header sentence verbatim, Buy / Sell / Sell Everything, four columns, shield with gem and coin, Bonuses footer (inert). In-flight rows come from the live queue: green Buy, days left with clock, progress bar, play button, quantity with product icon, cost, flag. Finished rows come from a log written when a delivery lands (`finish` wrapper); contracts signed before this build show as in-flight only.
+- Buy and Sell filter, tap again to clear (T3). Play expedites for prestige at the trade dialog's own rate (T1), with a confirm. Sell Everything confirms, then sells every resource at the market price (PLACEHOLDER wording and mechanic, T2). Sell rows print red (T4 PLACEHOLDER). Rows older than 180 days are hidden, not deleted (T6).
+
+## 58. Gaps left open in this milestone
+Entry from the MA 3 hub tabs, every law and tier effect except the buy price and army power, pip funding effect, (i) popup copy, Sell wording, Bonuses drawer, Sell Everything wording, expiry behaviour of laws. All carry PLACEHOLDER in `prem/ma3b.js`.
