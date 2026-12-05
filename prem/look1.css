@@ -267,3 +267,14 @@ html body .dlg.mdl:has(.ow34stats) .ow34stats:not(#z){padding:4px 12% 8px!import
 
 /* the band's flags are decoration: out of the flow and out of the hit-test, so a tap anywhere on the X (which sits above the band's right end) reaches the X, not a cloth */
 html body .dlg>.bn .m3fl:not(#z){pointer-events:none!important}
+
+/* ref03: the body's rows are full-width parchment strips with the panel's own parchment showing in a gap between them, not cards inset from the edges. The gap is part of the rhythm: it narrows in the same two gated steps as the row padding, so 844x390 keeps the height it needs to fit without a scroller */
+html body .dlg.own34 .sbody.ow34:not(#z){padding:0!important}
+html body .dlg.own34 .ow34row:not(#z){margin:0 0 6px!important;padding:5px 14px!important;border-radius:3px!important;background:linear-gradient(#f5ebd0,#ebdebc)!important;box-shadow:inset 0 1px 0 #fffae8,inset 0 -1px 0 #bfa97f!important}
+html body .dlg.own34 .ow34row:not(#z):last-child{margin-bottom:0!important}
+@media (max-height:520px){
+  html body .dlg.own34 .ow34row:not(#z){margin:0 0 3px!important;padding:2px 12px!important}
+}
+@media (max-height:400px){
+  html body .dlg.own34 .ow34row:not(#z){margin:0!important;padding:0 12px!important}
+}
