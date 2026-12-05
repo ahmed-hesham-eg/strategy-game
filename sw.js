@@ -1,4 +1,4 @@
-const VERSION="20261206130000";
+const VERSION="20261206150000";
 const CACHE="ws-"+VERSION;
 const V="?v="+VERSION;
 /* core files must all land in the cache or the install fails: no build may activate half-filled */
@@ -14,13 +14,12 @@ for(let i=1;i<=11;i++)OPTIONAL.push("assets/prem/leader"+i+".webp");
 
 function pre(urls){return caches.open(CACHE).then(c=>Promise.all(urls.map(u=>c.add(new Request(u,{cache:"no-cache"})))))}
 
-/* a first install takes over at once; an update waits for the page's Update prompt, because taking over under a running page would leave that page on its old scripts while every new request came from the new cache */
+/* every install takes over at once: a client poisoned by a mixed build runs a dead page that can never send SKIP_WAITING, so waiting for the page's prompt would strand it. A stamped miss falls back to the network (below), so an old page under a new worker is no longer fatal */
 self.addEventListener("install",e=>{
  e.waitUntil(
   pre(CORE.concat(STAMPED))
    .then(()=>pre(OPTIONAL).catch(()=>0))
-   .then(()=>self.clients.matchAll({type:"window"}))
-   .then(cs=>{if(!cs.some(c=>c.controller))return self.skipWaiting()})
+   .then(()=>self.skipWaiting())
  );
 });
 self.addEventListener("message",e=>{if(e.data&&e.data.type==="SKIP_WAITING")self.skipWaiting()});
@@ -33,11 +32,12 @@ self.addEventListener("fetch",e=>{
  const r=e.request;if(r.method!=="GET")return;
  const u=new URL(r.url);if(u.origin!==location.origin)return;
  const stamped=u.searchParams.get("v");
- if(stamped){ /* a versioned script or stylesheet: this build's cache only, a miss is a hard failure */
+ if(stamped){ /* a versioned script or stylesheet: this build's cache first, a miss falls back to the network */
   e.respondWith(caches.open(CACHE).then(c=>c.match(r,{ignoreSearch:false})).then(m=>{
    if(m)return m;
-   console.warn("sw: "+u.pathname+" is not in build "+VERSION+" (asked with v="+stamped+")");
-   return new Response("/* not in build "+VERSION+" */",{status:504,statusText:"not in this build",headers:{"Content-Type":"text/javascript"}});
+   /* a miss means a version-skewed page, not a missing file: fetch it. The query string only versions the cache; the network serves the file itself */
+   console.warn("sw: "+u.pathname+" is not in build "+VERSION+" (asked with v="+stamped+"), fetching from network");
+   return fetch(r);
   }));
   return;
  }
