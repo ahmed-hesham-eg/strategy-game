@@ -58,8 +58,9 @@ const PERS=[
  {k:'scholar',n:'Scholar',d:'Values research and calm.',up:'research',ch:'We hear you cut research. A poor choice for a great nation.',fr:'Share your research and we will share ours.'},
  {k:'fox',n:'Fox',d:'Plays both sides. Hard to read.',up:'any',ch:'Friends can change. Be careful whom you trust.',fr:'We would like to keep you close. For now.'}];
 function H(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822507);h^=h>>>13;h=Math.imul(h,3266489909);h^=h>>>16;return h>>>0}
+const UF=(function(){const S1=['Al','Bran','Cor','Dal','Em','Fen','Gor','Hal','Ivor','Jas','Kor','Lor','Mal','Nor','Os','Per','Ras','Sal','Tor','Ven','Yar','Zan'],E1=['an','ar','en','ik','im','on','or','os','us','el','id','ak','ir'];const L=[];S1.forEach(function(a){E1.forEach(function(b){L.push(a+b)})});let R=null;return function(iso){if(!R){R={};Object.keys(CD).sort().forEach(function(k,i){R[k]=L[(i*37)%L.length]})}return R[iso]||L[0]}})();
 function leader(iso){
-  const h=H('L26'+iso),p=PERS[h%PERS.length],r=NAM[REG[iso]||'intl'],tt=titleFor(iso),pool=(/^(King|Emir|Sultan|Supreme Leader)$/.test(tt)&&r.f.some(x=>x[1]==='m'))?r.f.filter(x=>x[1]==='m'):r.f,f=pool[(h>>>3)%pool.length],l=r.l[(h>>>7)%r.l.length];
+  const h=H('L26'+iso),p=PERS[h%PERS.length],r=NAM[REG[iso]||'intl'],tt=titleFor(iso),pool=(/^(King|Emir|Sultan|Supreme Leader)$/.test(tt)&&r.f.some(x=>x[1]==='m'))?r.f.filter(x=>x[1]==='m'):r.f,hn=h+((window.P3LS&&window.P3LS[iso])|0),f=pool[(hn>>>3)%pool.length],l=r.l[(hn>>>7)%r.l.length];
   return {iso:iso,g:f[1],name:r.rev?l+' '+f[0]:f[0]+' '+l,title:tt,p:p,h:h};
 }
 /* a drawn bust: skin, hair and suit colours come from the hash. No real face. */
@@ -68,16 +69,14 @@ function face(L,sz){
    hair=['#2a1d14','#4a3322','#7a5a34','#b9b3a8','#1b1b1b','#8a4a22'][(h>>>5)%6],
    suit=['#2f3f5f','#3d2f4a','#2f4a3c','#4a2f2f','#3a3a3a','#27506a'][(h>>>8)%6],
    tie=['#b02828','#d9b45a','#2f6a9a','#3a8a4a'][(h>>>12)%4],
-   fem=L.g==='f',style=(h>>>14)%4,glass=(h>>>16)%3===0,beard=!fem&&(h>>>18)%4===0;
+   style=(h>>>14)%4,glass=(h>>>16)%3===0,beard=(h>>>18)%4===0;
   let s='<svg viewBox="0 0 100 100" style="width:'+sz+'px;height:'+sz+'px;display:block"><rect width="100" height="100" fill="#cfd8e2"/>'
    +'<rect y="62" width="100" height="38" fill="#b7c2cf"/>'
    +'<path d="M10 100c2-22 16-32 40-32s38 10 40 32z" fill="'+suit+'"/>'
    +'<path d="M42 68l8 16 8-16z" fill="#fff"/><path d="M47 72h6l2 22-5 4-5-4z" fill="'+tie+'"/>'
-   +(fem?(style%2?'<path d="M28 44c-2-24 8-34 22-34s24 10 22 34c0 14-4 24-8 28H36c-4-4-8-14-8-28z" fill="'+hair+'"/>':'<circle cx="50" cy="12" r="9" fill="'+hair+'"/>'):'')
    +'<rect x="43" y="56" width="14" height="14" rx="4" fill="'+skin+'"/>'
    +'<ellipse cx="50" cy="40" rx="17" ry="21" fill="'+skin+'"/>';
-  if(fem){s+='<path d="M32 40c-2-18 8-26 18-26s20 8 18 26c-3-9-8-14-18-14s-15 5-18 14z" fill="'+hair+'"/>'}
-  else if(style===0)s+='<path d="M33 36c0-16 10-22 17-22s17 6 17 22c-4-8-10-11-17-11s-13 3-17 11z" fill="'+hair+'"/>';
+  if(style===0)s+='<path d="M33 36c0-16 10-22 17-22s17 6 17 22c-4-8-10-11-17-11s-13 3-17 11z" fill="'+hair+'"/>';
   else if(style===1)s+='<path d="M32 40c-3-20 8-28 18-28s21 8 18 28c-2-10-6-16-18-16s-16 6-18 16z" fill="'+hair+'"/><path d="M32 40v14M68 40v14" stroke="'+hair+'" stroke-width="4"/>';
   else if(style===2)s+='<path d="M33 30c4-12 30-12 34 0-8-5-26-5-34 0z" fill="'+hair+'"/>';
   else s+='<path d="M32 34c2-14 12-20 18-20s16 6 18 20c-6-4-10-8-18-8s-12 4-18 8z" fill="'+hair+'"/><circle cx="32" cy="42" r="3" fill="'+hair+'"/>';
@@ -85,7 +84,6 @@ function face(L,sz){
    +'<path d="M40 36q3-2 6 0M54 36q3-2 6 0" stroke="'+hair+'" stroke-width="1.6" fill="none"/>'
    +'<path d="M50 42v8" stroke="#00000033" stroke-width="1.5"/>'
    +'<path d="M44 53q6 3 12 0" stroke="#7a3a2a" stroke-width="2" fill="none" stroke-linecap="round"/>';
-  if(fem)s+='<path d="M39 39l-3-2M61 39l3-2" stroke="#222" stroke-width="1.4"/><path d="M44.5 53q5.5 4 11 0q-5.5 1.5-11 0z" fill="#b02848"/><circle cx="32.5" cy="52" r="2.2" fill="#d9b45a"/><circle cx="67.5" cy="52" r="2.2" fill="#d9b45a"/>';
   if(beard)s+='<path d="M35 46c2 14 10 16 15 16s13-2 15-16c-3 6-8 8-15 8s-12-2-15-8z" fill="'+hair+'" opacity=".92"/>';
   if(glass)s+='<circle cx="43" cy="41" r="5.4" fill="none" stroke="#222" stroke-width="1.3"/><circle cx="57" cy="41" r="5.4" fill="none" stroke="#222" stroke-width="1.3"/><path d="M48.4 41h3.2" stroke="#222" stroke-width="1.3"/>';
   return s+'</svg>';
@@ -100,14 +98,15 @@ function mood(iso){
   if(r>=25)return {t:'Cold',r:r,c:'#e08a2a'};
   return {t:'Hostile',r:r,c:'#c93a2a'};
 }
+window._fc26i=function(iso){return face(leader(iso),96)};
 function openLeader26(iso){
   try{
     const L=leader(iso),m=mood(iso),c=CD[iso];
     const likes={army:'Likes a strong army.',trade:'Likes trade and open ports.',gift:'Likes gifts and respect.',research:'Likes research and peace.',any:'Hard to read.'}[L.p.up];
-    const fl0=(S.fl&&S.fl[iso])||{},met=Object.keys(fl0).some(k=>fl0[k])||(S.q||[]).some(q=>q&&q.iso===iso)||!!(S.mact&&Object.keys(S.mact).length&&false);const wd=(S._wd&&S._wd[iso]!==undefined)||(window.war47of&&war47of(iso));const msg=wd?'We remember the war. Do not expect warm words from us yet.':!met?(m.r>=55?'We have heard good things about you. Let us get to know each other.':'We have not dealt with you before. Show us what kind of neighbour you will be.'):m.r<40?L.p.ch:(m.r>=55?L.p.fr:'We are watching. Nothing more to say for now.');
+    const fl0=(S.fl&&S.fl[iso])||{},met=metMe26(iso)||(S.q||[]).some(q=>q&&q.iso===iso);const wd=(S._wd&&S._wd[iso]!==undefined)||(window.war47of&&war47of(iso));const msg=wd?'We remember the war. Do not expect warm words from us yet.':!met?(m.r>=55?'We have heard good things about you. Let us get to know each other.':'We have not dealt with you before. Show us what kind of neighbour you will be.'):m.r<40?L.p.ch:(m.r>=55?L.p.fr:'We are watching. Nothing more to say for now.');
     const h='<div class="bn">'+flag(iso,22,15)+'<span>'+L.title+' '+L.name+'</span></div>'
      +'<div class="mbody" style="display:flex;gap:10px;align-items:flex-start;padding:8px">'
-     +'<div style="flex:none;width:96px;height:96px;border:2px solid #b8912f;border-radius:6px;overflow:hidden">'+(window.portrait60?'<img src="assets/prem/leader'+portrait60(iso).n+'.webp" alt="" style="width:100%;height:100%;object-fit:cover">':face(L,96))+'</div>'
+     +'<div style="flex:none;width:96px;height:96px;border:2px solid #b8912f;border-radius:6px;overflow:hidden">'+(window.portrait60?'<img src="assets/prem/leader'+portrait60(iso).n+'.webp" alt="" style="width:100%;height:100%;object-fit:cover" onerror="this.outerHTML=window._fc26i(\''+iso+'\')">':face(L,96))+'</div>'
      +'<div style="flex:1;font-size:12px;line-height:1.35">'
      +'<div><b>'+c.name+'</b> &middot; '+L.p.n+'</div><div>'+L.p.d+'</div><div>'+likes+'</div>'
      +'<div style="margin:5px 0"><b>Attitude:</b> <span style="color:'+m.c+';font-weight:700">'+m.t+' ('+m.r+')</span></div>'
@@ -134,9 +133,9 @@ tickDay=function(){const r=_td.apply(this,arguments);
     S.l26next=S.day+14+H('n26'+S.day)%13;
     const ids=Object.keys(CD).filter(i=>i!==MY&&!(S.cap&&S.cap[i])&&CD[i].army).sort((a,b)=>CD[b].army-CD[a].army).slice(0,12);
     if(!ids.length)return r;
-    const iso=ids[H('p26'+S.day)%ids.length],L=leader(iso),m=mood(iso),adj26=((window.ADJ22||{})[MY]||[]).includes(iso),fk26=(S.fl&&S.fl[iso])||{},known26=adj26||Object.keys(fk26).some(k=>fk26[k])||(S._wd&&S._wd[iso]!==undefined),hostile=m.r<35&&known26;
+    const iso=ids[H('p26'+S.day)%ids.length],L=leader(iso),m=mood(iso),known26=metMe26(iso),hostile=m.r<35&&known26;
     inbox10({cat:'diplomacy',title:hostile?'Challenge from '+CD[iso].name:'Message from '+CD[iso].name,from:L.title+' '+L.name,
-      body:'<p class="pt" style="font-size:12px">'+(hostile?L.p.ch:(m.r<35?'We have not dealt with you before. Let us see what kind of partner you will be.':L.p.fr))+'</p><p class="pt" style="font-size:12px">Attitude: <b>'+m.t+'</b>. Open their country to answer.</p>'});
+      body:'<p class="pt" style="font-size:12px">'+(hostile?L.p.ch:(!known26||m.r<35?'We have not dealt with you before. Let us see what kind of partner you will be.':L.p.fr))+'</p><p class="pt" style="font-size:12px">Attitude: <b>'+m.t+'</b>. Open their country to answer.</p>'});
     S.l26log=(S.l26log||0)+1;
   }catch(e){console.log('l26',e)}
   return r};

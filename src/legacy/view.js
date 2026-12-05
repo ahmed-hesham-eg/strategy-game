@@ -43,7 +43,7 @@ function renderSheet(){
   b+='<div style="padding:6px 10px 0"><div class="btn gold" style="text-align:center" onclick="tradeWith50(SH.iso)">Trade with '+c.name+'</div></div>';
   b+='<div class="sbody">';
   if(SH.pg<=2){b+='<div class="agrid">';ACTS.filter(a=>a.pg===SH.pg).forEach(a=>{const dead=a.flag&&fg[a.flag];
-    b+='<div class="acard'+(dead?' dead':'')+'" onclick="actClick(\''+a.k+'\')"><div class="th">'+actThumb(a.art,a.k)+'<i class="abadge">'+ic(AIC[a.k]||'info',15)+'</i></div><div class="cap">'+(dead?a.off:a.n)+'</div></div>'});b+='</div>'}
+    b+='<div class="acard'+(dead?' dead':'')+'" onclick="actClick(\''+a.k+'\')"><div class="th">'+actThumb(a.art,a.k)+'<i class="abadge">'+ic(AIC[a.k]||'info',15)+'</i></div><div class="cap">'+a.n+'</div></div>'});b+='</div>'}
   else if(SH.pg===3){
     let rows=[['Resource Deposits:','<span style="display:flex;gap:6px">'+c.dep.map(d=>ic(d==='gold'?'coin':d,20)).join('')+'</span>'],['Number of votes in the UN:',ic('thumb',18)+' '+c.votes],['Religion:',ic(c.rel==='Islam'?'islam':'cross',18)+' '+c.rel],['Ideology:',ic('sstar',18)+' '+c.ide]];
     rows.forEach(x=>{b+='<div class="row"><span>'+x[0]+'</span><span class="rv">'+x[1]+'</span></div>'});
@@ -60,7 +60,7 @@ function renderSheet(){
 /* ================= ATTACK ================= */
 function renderAttack(){const c=CD[AT.iso];
   const L=['inf','apc','heli','sub','carr'],R=['can','tank','bomb','ship'];
-  const row=id=>{const u=UBYID[id];return '<div class="urow"><div class="ua">'+unitArt(u.art,56,32)+'</div><div class="un">'+u.n+':</div><input class="numin" id="an_'+id+'" type="number" min="0" max="'+S.units[id]+'" value="0" oninput="atSet(\''+id+'\',this.value,1)"><div class="upbtn" onclick="atSet(\''+id+'\','+S.units[id]+')">'+ic('up',16)+'</div><input type="range" id="as_'+id+'" min="0" max="'+S.units[id]+'" step="1" value="0" oninput="atSet(\''+id+'\',this.value)"></div>'};
+  const row=id=>{const u=UBYID[id];return '<div class="urow"><div class="ua">'+unitArt(u.art,88,52)+'</div><div class="un">'+u.n+':</div><input class="numin" id="an_'+id+'" type="number" min="0" max="'+S.units[id]+'" value="0" oninput="atSet(\''+id+'\',this.value,1)"><div class="upbtn" onclick="atSet(\''+id+'\','+S.units[id]+')">'+ic('up',16)+'</div><input type="range" id="as_'+id+'" min="0" max="'+S.units[id]+'" step="1" value="0" oninput="atSet(\''+id+'\',this.value)"></div>'};
   let h='<div class="atk"><div class="ahd"><div class="side">'+flag(MY,26,17)+'<span>United States</span></div><b class="vs">VS</b><div class="side">'+flag(AT.iso,26,17)+'<span>'+c.name+'</span></div><div class="odds"><div class="obar"><i id="atbar"></i><u></u></div><div id="atodds"></div></div></div>'
    +'<div class="ucols"><div class="ucol">'+L.map(row).join('')+'</div><div class="ucol">'+R.map(row).join('')+'</div></div>'
    +'<div class="afoot"><div class="cost">Cost: <span id="atc1"></span><span id="atc2"></span></div><div class="btn teal" onclick="openMil()">Cancel</div><div class="btn gold two" id="atgo" onclick="atGo()">Attack<span class="sub">'+ic('clock',14)+atkDays(AT.iso)+' d.</span></div></div></div>';
@@ -70,24 +70,30 @@ function atUpd(){const c=CD[AT.iso],p=atPower()*(1+rbonus('war')+S.callBonus),d=
   $('#atbar').style.width=Math.round(p/(p+d||1)*100)+'%';$('#atodds').textContent=p?'Your power '+fmt(p)+' vs '+fmt(d):'Pick units to send';
   $('#atgo').className='btn two gold'}
 /* ================= INIT ================= */
-measure();buildMap();initUI();setNav(null);updHUD();
+measure();buildMap();initUI();setNav(null);updHUD();window.loadLand=function(){try{if(window.__ll)return;window.__ll=1;var up=function(id,src){var i=new Image();i.onload=function(){var e=document.getElementById(id);if(e)e.setAttribute('href',src)};i.src=src};up('landlo','assets/map/landbake.jpg');setTimeout(function(){up('seaov','assets/map/seaov.png')},1500)}catch(e){}};try{if(document.readyState==='complete')setTimeout(window.loadLand,1200);else window.addEventListener('load',function(){setTimeout(window.loadLand,1200)},{once:true})}catch(e){setTimeout(function(){window.loadLand()},1200)}
 /* ================= RESEARCH ================= */
 function openResearch(){
   let h='<div class="bn"><span>Research</span></div><div class="sbody"><div class="rgrid">';
   Object.keys(RTREE).forEach(k=>{const t=RTREE[k];const lv=branchLv(k);let nxt='',cost='';outer:for(let c=0;c<5;c++)for(let r=0;r<5;r++){if(nlv(k,r,c)<5&&!nlocked(k,r,c)){nxt=t.rows[r][c];cost=rcost(k,r,c);break outer}}
-    h+='<div class="rcard'+(k==='space'&&lv===0?' gray':'')+'" onclick="openBranch(\''+k+'\')"><div class="rimg">'+researchPhoto(t.art,k)+'</div><div class="rstrip">'+nxt+'<b>'+cost+' d.</b></div><div class="rname">'+t.n+'</div><div class="rcost">'+lv+'/25</div><div class="pbar"><i style="width:'+(lv*4)+'%"></i></div></div>'});
+    h+='<div class="rcard'+(k==='space'&&lv===0?' gray':'')+'" onclick="openBranch(\''+k+'\')"><div class="rimg">'+researchPhoto(t.art,k)+'</div><div class="rstrip">'+nxt+'<b>'+(cost>=120?daysTxt42(cost).replace(' years','y').replace(' months',' mo').replace(' weeks',' wk'):cost+' d.')+'</b></div><div class="rname">'+t.n+'</div><div class="rcost">'+lv+'/25'+(k==='space'?' · Venus needs 20':'')+'</div><div class="pbar"><i style="width:'+(lv*4)+'%"></i></div></div>'});
   h+='</div><div class="rstat">'+(S.rcur?'Researching: '+RTREE[S.rcur.b].rows[S.rcur.r][S.rcur.c]+' ('+S.rcur.left+' d. left)':'Lab is idle. Pick a branch.')+'</div></div>';
   fshow('research',dlg(h,{cls:'res',w:'min(640px,calc(100% - 16px))'}),{re:openResearch});setNavMain(4)}
 function renderBranch(){const t=RTREE[RB];
-  let h='<div class="bhd"><div class="back" onclick="openResearch()">'+ic('back',18)+'</div><span>'+t.n+'</span><em>Branch bonus +'+Math.round(rbonus(RB)*100)+'% ('+t.eff+')</em></div><div class="ngrid">';
-  for(let r=0;r<5;r++)for(let c=0;c<5;c++){const lv=nlv(RB,r,c),lk=nlocked(RB,r,c),run=S.rcur&&S.rcur.b===RB&&S.rcur.r===r&&S.rcur.c===c;const nm=t.rows[r][c];const cs=rcost(RB,r,c);
-    h+='<div class="ncell'+(c<4?' hl':'')+(r<4?' vl':'')+'"><div class="node2'+(lk?' lock':'')+(lv>=5?' max':'')+(run?' run':'')+'" onclick="nodeClick('+r+','+c+')"><div class="ni2">'+ic(nodeIcon(RB,nm),22)+'</div><div class="nm2">'+nm+'</div><div class="tr2" style="background:'+TCOL[c]+'">'+ROM[c]+'</div><div class="nb">'+ic('clock',12)+cs+'<div class="pb2"><i style="width:'+(lv*20)+'%"></i></div>'+lv+'/5</div></div></div>'}
-  h+='</div>';
-  fshow('branch','<div class="branch">'+h+'</div>',{full:1,re:renderBranch});setNav(null)}
+  let h='<div class="bhd"><div class="back" onclick="openResearch()">'+ic('back',18)+'</div><span>'+t.n+'</span><em>Branch bonus +'+Math.round(rbonus(RB)*100)+'% ('+t.eff+')</em></div><div class="btree"><div class="bcols">';
+  for(let c=0;c<5;c++){h+='<div class="bcol">';
+    for(let r=0;r<5;r++){const lv=nlv(RB,r,c),lk=nlocked(RB,r,c),run=S.rcur&&S.rcur.b===RB&&S.rcur.r===r&&S.rcur.c===c;const nm=t.rows[r][c];const cs=rcost(RB,r,c);
+      h+='<div class="bnode'+(lk?' lock':'')+(lv>=5?' max':'')+(run?' run':'')+'" onclick="nodeClick('+r+','+c+')">'
+        +'<div class="bchip t'+c+'">'+(lv>=5?'\u2713':(run?'\u25b6':(ROM[c]||'I')))+'</div>'
+        +'<div class="bart22">'+ic(nodeIcon(RB,nm),32)+'</div>'
+        +'<div class="bmain"><div class="bnm">'+nm+'</div><div class="brow">'+(lv>=5?'':'<span class="bcos">'+ic('clock',12)+cs+'</span>')+'<div class="bpb"><i style="width:'+(lv*20)+'%"></i></div><span class="blv">'+lv+'/5</span>'+(c===0&&!lk&&lv<5?'<span class="bnext">&raquo;</span>':'')+'</div></div>'
+        +'</div>'}
+    h+='</div>'}
+  h+='</div></div>';
+  fshow('branch','<div class="branch2">'+h+'</div>',{full:1,re:renderBranch});setNav(null)}
 function nodeClick(r,c){const nm=RTREE[RB].rows[r][c],lv=nlv(RB,r,c);if(nlocked(RB,r,c)){toast('Research the previous card in the row first');return}
   const cs=rcost(RB,r,c),gm=Math.max(1,Math.ceil(cs*.5));const bonus=Math.round(rbonus(RB)*100);
   const h='<div class="bn"><span>'+nm+'</span></div><div class="mbody"><div class="mic">'+ic(nodeIcon(RB,nm),56)+'</div><div class="pt">Tier '+ROM[c]+'. Level '+lv+'/5.<br>Each level adds 1% to the '+RTREE[RB].n+' branch bonus ('+RTREE[RB].eff+'). Branch bonus now: +'+bonus+'%.<br>'+(S.rcur?'<span class="red">The lab is busy with another card.</span>':'')+'</div></div>'
-   +(lv>=5?'<div class="mfoot grn">Fully researched</div>':'<div class="mfoot"><div class="btn gold two" onclick="doRes('+r+','+c+',1)">Instantly<span class="sub">'+PST(15)+gm+' prestige</span></div><div class="btn green two" onclick="doRes('+r+','+c+',0)">Research<span class="sub">'+ic('clock',14)+cs+' d.</span></div></div>');
+   +(lv>=5?'<div class="mfoot grn">Fully researched</div>':'<div class="mfoot"><div class="btn gold two" onclick="doRes('+r+','+c+',1,\''+RB+'\')">Instantly<span class="sub">'+PST(15)+gm+' prestige</span></div><div class="btn green two" onclick="doRes('+r+','+c+',0,\''+RB+'\')">Research<span class="sub">'+ic('clock',14)+cs+' d.</span></div></div>');
   fmodal(mdl(h,'min(420px,calc(100% - 16px))'))}
 
 /* ================= MODAL KIT ================= */
@@ -98,8 +104,18 @@ function twoBtn(a,b){return '<div class="mfoot">'+a+b+'</div>'}
 function costRows(cost){let h='';for(const r in cost){const have=r==='coins'?S.coins:r==='gems'?S.gems:S.res[r];const ok=have>=cost[r];h+='<div class="crow"><span class="ci">'+ic(r==='coins'?'coin':r==='gems'?'gem':r,20)+'</span><span class="cv">'+(ok?'':'<span class="red">')+fmt(have)+(ok?'':'</span>')+'<span class="red">-'+fmt(cost[r])+'</span></span><span class="plus" onclick="openTrade(\''+r+'\')">+</span></div>'}return h}
 function PST(s){return '<svg class="ic" viewBox="0 0 32 32" style="font-size:'+(s||14)+'px"><path d="M16 2l4.2 8.8 9.8 1.2-7.2 6.7 1.9 9.7L16 23.6 7.3 28.4l1.9-9.7L2 12l9.8-1.2z" fill="#ffd84a" stroke="#7a4a08" stroke-width="2" stroke-linejoin="round"/></svg>'}
 function infoModal(title,body,kind,btn){fmodal(mdl('<div class="bn"><span>'+title+'</span></div><div class="ibody"><div class="char">'+charSVG(kind)+'</div><div class="itext">'+body+'</div></div><div class="mfoot"><div class="btn green" onclick="closeModal()">Close</div>'+(btn?'<div class="btn gold" onclick="closeModal();'+btn[1]+'">'+btn[0]+'</div>':'')+'</div>','min(560px,calc(100% - 16px))'))}
-function openActModal(a,c,off){const cost=off?{}:actCost(a,c),dd=actDays(a,c),gm=Math.max(1,Math.ceil(dd*.7));
-  const h='<div class="bn"><span>'+(off?a.off:a.n)+' · '+c.name+'</span></div><div class="mbody"><div class="mth">'+actThumb(a.art,'m'+a.k)+'</div><div class="mcol">'+costRows(cost)+(Object.keys(cost).length?'':'<div class="pt">Costs nothing.</div>')+'</div></div><div class="pt mpad">'+a.info+'</div>'
+function actTruth22(a,c){
+  if(a.k==='giftarmy'){const n=Math.round(S.units.inf*.02);const rb=rbonus('dip'),mf=.1*((S.min&&S.min.for)||0);let xr=0;try{xr=window.sum?sum((e,l)=>e.t==='dip'?e.pct*l/100:0):0}catch(e){}
+    const g=14*(1+xr)*(1+rb+mf);
+    const parts=['14 base'];if(mf>0)parts.push('+'+Math.round(mf*100)+'% Foreign minister level '+S.min.for);if(rb+xr>0)parts.push('+'+Math.round((rb+xr)*100)+'% Diplomacy research');
+    const relTxt='Relations +'+fmt(Math.round(g*10)/10)+' ('+parts.join(', ')+').';
+    if(n<=0)return '<div class="crow"><span class="ci">'+ic('helmet',20)+'</span><span class="cv">'+fmt(S.units.inf)+'</span></div>'
+     +'<div class="pt" style="font-size:12px">Exact cost: 2% of your infantry, but 2% of '+fmt(S.units.inf)+' rounds to 0. You have no infantry to send, so nothing is sent and relations do not change.</div>';
+    return '<div class="crow"><span class="ci">'+ic('helmet',20)+'</span><span class="cv">'+fmt(S.units.inf)+'<span class="red">-'+fmt(n)+'</span></span></div>'
+     +'<div class="pt" style="font-size:12px">Exact cost: 2% of your infantry ('+fmt(n)+' soldiers now). Chance they take the gift: 100%, they always take it. Their army then gains '+fmt(n*2)+' power, exactly double what you send. '+relTxt+'</div>'}
+  return ''}
+function openActModal(a,c,off){const cost=off?{}:actCost(a,c),dd=actDays(a,c),gm=Math.max(1,Math.ceil(dd*.7));const truth22=actTruth22(a,c);
+  const h='<div class="bn"><span>'+(off?a.off:a.n)+' · '+c.name+'</span></div><div class="mbody"><div class="mth">'+actThumb(a.art,'m'+a.k)+'</div><div class="mcol">'+costRows(cost)+(Object.keys(cost).length?'':(truth22||'<div class="pt">Costs nothing.</div>'))+'</div></div><div class="pt mpad">'+a.info+'</div>'
   +twoBtn('<div class="btn gold two" onclick="runAct(\''+a.k+'\','+(off?1:0)+',1)">Instantly<span class="sub">'+PST(15)+gm+' prestige</span></div>','<div class="btn green two" onclick="runAct(\''+a.k+'\','+(off?1:0)+',0)">Start<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
   fmodal(mdl(h))}
 function pickCountry(title,cb,filter){window._pk=cb;const list=Object.values(CD).filter(c=>c.iso!==MY&&!S.cap[c.iso]&&(!filter||filter(c))).sort((a,b)=>b.pop-a.pop).slice(0,60);
@@ -117,16 +133,16 @@ function renderBuild(){
   CATS.forEach(c=>{b+='<div class="btab'+(BC===c[0]?' on':'')+'" onclick="BC=\''+c[0]+'\';renderBuild()">'+ic(c[1],22)+'</div>'});
   b+='<div class="btab" onclick="openChain()">'+ic('bulb',22)+'</div></div><div class="sbody"><div class="bgrid">';
   BLD.filter(x=>x.cat===BC).forEach(x=>{const n=S.bcnt[x.id];const q=S.bq[x.id]||0;
-    const chipT=x.cat==='p'?ic('bolt',16)+' '+fc(n*x.elec):(function(){const r=Object.keys(x.cost)[0];return ic(r,16)+' '+fmt(x.cost[r])})();
-    b+='<div class="bcard" onclick="openBuildModal(\''+x.id+'\')"><div class="pcard2"><div class="tip" onclick="event.stopPropagation();infoBld(\''+x.id+'\')">i</div><div class="bcnt">'+fmt(n)+(q?' <span class="grn">+'+q+'</span>':'')+'</div><div class="bart">'+bArt(x.id,100,70)+'</div><div class="bchip">'+chipT+'</div></div><div class="bname">'+x.n+(x.cat==='p'?'<div style="font-size:10px;opacity:.85">Cost '+(function(){const r=Object.keys(x.cost).filter(k=>k!=='coins')[0]||'coins';return ic(r==='coins'?'coin':r,11)+' '+fmt(x.cost[r])})()+' each</div>':'')+'</div></div>'});
+    const chipT=(function(){const r=Object.keys(x.cost)[0];return ic(r==='coins'?'coin':r,16)+' '+fmt(x.cost[r])})();
+    b+='<div class="bcard" onclick="openBuildModal(\''+x.id+'\')"><div class="pcard2"><div class="tip" onclick="event.stopPropagation();infoBld(\''+x.id+'\')">i</div><div class="bcnt">'+fmt(n)+(q?' <span class="grn">+'+q+'</span>':'')+'</div><div class="bart">'+bArt(x.id,100,70)+'</div><div class="bchip">'+chipT+'</div></div><div class="bname">'+x.n+(x.cat==='p'?'<div style="font-size:.7em;opacity:.85">'+ic('bolt',11)+' +'+x.elec+' each</div>':'')+'</div></div>'});
   b+='</div></div></div><div class="bonus" onclick="openBonus()">'+ic('tria',14)+ic('info',16)+'Bonuses</div>';
-  fshow('build',dlg(b,{cls:'bdlg',w:'min(720px,calc(100% - 16px))'}),{re:renderBuild});setNavMain(3)}
+  fshow('build',dlg(b,{cls:'bdlg',w:'min(70vw,920px)'}),{re:renderBuild});setNavMain(3)}
 function infoBld(id){const b=BYID[id];fmodal(mdl('<div class="bn"><span>'+b.n+'</span></div><div class="mbody"><div class="mth bart">'+bArt(id,160,120)+'</div><div class="pt">'+b.info+'<br><br>'+(b.elec?'Gives '+b.elec+' electricity each.':'Uses '+b.use+' electricity each.')+'<br>Builds in '+b.days+' days.</div></div><div class="mfoot"><div class="btn green" onclick="closeModal()">Close</div></div>','min(520px,calc(100% - 16px))'))}
-function renderBM(){const b=BYID[BM.id],cost=bmCost();const gm=bgems(b,BM.q);
+function renderBM(){const b=BYID[BM.id],cost=bmCost();
   const h='<div class="bn"><span>'+b.n+'</span></div><div class="mbody"><div class="mth bart">'+bArt(b.id,160,120)+'</div><div class="mcol">'+costRows(cost)+'</div></div>'
    +bar2(0,BM.q,'bmq','BM.q=Math.max(1,Math.floor(+this.value||1));bmUpd()','bmMax()','+10','BM.q+=10;renderBM()')
    +'<div class="mrows"><div class="row"><span>Production per day:</span><span class="rv">'+bmProd()+'</span></div>'+(b.use?'<div class="row"><span>Electricity consumption:</span><span class="rv">'+Math.round(b.use*BM.q*100)/100+' '+ic('bolts',16)+'</span></div>':'')+'</div>'
-   +twoBtn('<div class="btn gold two" onclick="doBuild(1)">Instantly<span class="sub">'+PST(15)+gm+' prestige</span></div>','<div class="btn green two" onclick="doBuild(0)">Build<span class="sub">'+ic('clock',14)+b.days+' d.</span></div>');
+   +twoBtn('<div class="btn gold two" onclick="doBuild(1)" title="Instantly: finishes now for gold. 1.5 gold per build-day, more for larger orders. 20-day cooldown after each rush.">Instantly<span class="sub">'+ic('gold',14)+rushCost50('build')+' gold'+(S.rushCd&&S.day<S.rushCd?' · rests '+(S.rushCd-S.day)+' d':'')+'</span></div>','<div class="btn teal two" onclick="doBuild(0)">Build<span class="sub">'+ic('clock',14)+b.days+' d.</span></div>');
   fmodal(mdl(h,'min(540px,calc(100% - 16px))'))}
 function bmProd(){const b=BYID[BM.id],m=1+rbonus('eco');if(b.out){const r=Object.keys(b.out)[0];return fmt(b.out[r]*BM.q*m)+' '+ic(r==='coins'?'coin':r,18)}return fmt(b.elec*BM.q)+' '+ic('bolts',18)}
 /* trade */
@@ -134,7 +150,7 @@ function renderTrade(){if(!CD[TR.iso]){TR.iso='CAN'}const c=CD[TR.iso];const pri
   const h='<div class="bn"><span>Trade</span></div><div class="trsel"><div><label>Product:</label><div class="sel" onclick="event.stopPropagation();openRes(1,1)">'+ic('tri',10)+ic(TR.res,20)+RNAME[TR.res]+'</div></div><div><label>State:</label><div class="sel" onclick="pickTrade()">'+ic('tri',10)+flag(TR.iso,24,16)+c.name+'</div></div></div>'
    +bar2(0,TR.q,'trq','TR.q=Math.max(1,Math.floor(+this.value||1));trUpd()','trMax()',((window.PREF22&&PREF22.lang==='ar')?'+1000':'+1k'),'TR.q+=1000;renderTrade()')
    +'<div class="mrows"><div class="row"><span>Contract price:</span><span class="rv">'+fmt(price)+' '+ic('coin',20)+' <span style="font-size:11px;opacity:.7">('+fmt(Math.round(price/TR.q*100)/100)+' / unit)</span></span></div></div>'
-   +twoBtn('<div class="btn gold two" onclick="doTrade(1)">Instantly<span class="sub">'+PST(15)+gm+' prestige</span></div>','<div class="btn green two" onclick="doTrade(0)">Buy<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
+   +twoBtn('','<div class="btn green two" onclick="doTrade(0)">Sign contract<span class="sub">'+ic('clock',14)+'delivery '+dd+' d.</span></div>');
   fmodal(mdl(h,'min(500px,calc(100% - 16px))'));S.mode='res'}
 /* ================= MILITARY / ARMY ================= */
 function openMil(){const P=[['attack','Attack Country'],['spy','Espionage'],['sabotage','Sabotage'],['capt','Captured Territories'],['nuke','Nuclear Program']];let h='<div class="pgrid">';
@@ -144,11 +160,11 @@ function renderArmy(){let h='<div class="bn"><span>Army</span></div><div class="
   UNITS.forEach(u=>{h+='<div class="ucard" onclick="openTrain(\''+u.id+'\')"><div class="pcard2"><div class="tip" onclick="event.stopPropagation();infoUnit(\''+u.id+'\')">i</div><div class="bcnt">'+fc(S.units[u.id])+(S.bq['u'+u.id]?' <span class="grn">+'+fmt(S.bq['u'+u.id])+'</span>':'')+'</div><div class="uart">'+unitArt(u.art,100,60)+'</div><div class="ufoot"><span>'+ic('coin',12)+fmt(u.coin)+'</span><span style="color:#c05a1a">'+ic('arm',12)+u.pw+'</span></div></div><div class="bname">'+u.n+'</div></div>'});
   h+='</div></div><div class="dep"><span>Troop deployment point: <b>'+S.dep+'</b></span><div class="btn teal sm" onclick="chDep()">Change</div><div class="btn teal sm" onclick="openTrain(\'tank\')">'+ic('hammer',16)+'</div></div>';
   fshow('army',dlg(h,{cls:'armydlg',w:'min(660px,calc(100% - 16px))'}),{group:'mil',tab:1,re:renderArmy})}
-function renderTrain(){const u=UBYID[TU.id],cost=tuCost(),dd=tuDays(),gm=Math.max(1,Math.ceil(dd*.9));
+function renderTrain(){const u=UBYID[TU.id],cost=tuCost(),dd=tuDays();
   const h='<div class="bn"><span>'+u.n+'</span></div><div class="mbody"><div class="mth bart" style="aspect-ratio:16/10">'+unitArt(u.art,160,100)+'</div><div class="mcol">'+costRows(cost)+'</div></div>'
    +bar2(0,TU.q,'tuq','TU.q=Math.max(1,Math.floor(+this.value||1));tuUpd()','tuMax()','+10','TU.q+=10;renderTrain()')
    +'<div class="mrows"><div class="row"><span>Power added:</span><span class="rv">'+fc(u.pw*TU.q)+' '+ic('arm',16)+'</span></div><div class="row"><span>In service now:</span><span>'+fc(S.units[u.id])+'</span></div></div>'
-   +twoBtn('<div class="btn gold two" onclick="doTrain(1)">Instantly<span class="sub">'+PST(15)+gm+' prestige</span></div>','<div class="btn green two" onclick="doTrain(0)">Train<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
+   +twoBtn('<div class="btn gold two" onclick="doTrain(1)" title="Instantly: finishes now for gold. 1.2 gold per training-day, more for larger batches. 20-day cooldown after each rush.">Instantly<span class="sub">'+ic('gold',14)+rushCost50('train')+' gold'+(S.rushCd&&S.day<S.rushCd?' · rests '+(S.rushCd-S.day)+' d':'')+'</span></div>','<div class="btn teal two" onclick="doTrain(0)">Train<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
   fmodal(mdl(h,'min(540px,calc(100% - 16px))'))}
 function showEnd(k){const w=k==='win';fmodal(mdl('<div class="bn" style="background:linear-gradient(#'+(w?'4a9b98,#1b5352':'b85a4a,#6a2a20')+')"><span>'+(w?'Victory':'Revolt')+'</span></div><div class="pt" style="padding:14px 20px;text-align:center;font-size:15px">'+(w?'You hold the world. Your name goes into the books of '+dstr()+'.':'The people fell below a tenth of what they were. They rose against you and the government is gone. The game is over.')+'</div><div class="mfoot"><div class="btn green" onclick="newGame()">New Game</div><div class="btn gold" onclick="closeModal()">Close</div></div>','min(480px,calc(100% - 16px))'))}
 /* ================= VICTORY ================= */

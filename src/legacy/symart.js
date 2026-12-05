@@ -46,3 +46,10 @@ const shield='<path d="M50 6l36 12v28c0 22-16 36-36 46C30 82 14 68 14 46V18z" '+
 avatarSVG=function(){return '<svg viewBox="0 0 100 100" style="width:100%;height:100%;display:block"><rect width="100" height="100" fill="#3a4a72"/><g transform="translate(14 12) scale(.72)">'+shield+'<path d="M50 24l6 14 15 1-12 10 4 15-13-8-13 8 4-15-12-10 15-1z" fill="'+Y+'"/></g></svg>'};
 charSVG=function(kind){const doc=kind==='doc';return '<svg viewBox="0 0 200 300" style="width:100%;height:100%;display:block"><defs><linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+(doc?'#2a6a7a':'#52627f')+'"/><stop offset="1" stop-color="#1e2636"/></linearGradient></defs><rect width="200" height="300" fill="url(#cb)"/><g transform="translate(20 70) scale(1.6)">'+(doc?GL.research:shield+'<path d="M50 24l6 14 15 1-12 10 4 15-13-8-13 8 4-15-12-10 15-1z" fill="'+Y+'"/>')+'</g></svg>'};
 })();
+
+/* CTXT country data (iso|capital|population M|army M|religion|ideology|flag). Rebuilt 2026-12-01 (batch 4):
+   population: Wikipedia "List of countries and dependencies by population" (July 2026 estimates where given);
+   army: Wikipedia "List of countries by number of military and paramilitary personnel" (active+reserve, no paramilitary);
+   capitals: Wikipedia "List of national capitals". Micro-territories absent from those lists: rounded figures from their
+   Wikipedia country articles. Syria and Libya keep their previous game values (no reliable current figures; Wikipedia omits them).
+   Countries with no standing armed forces have army 0. Deposits (below) come from STOCK22 real production data. */

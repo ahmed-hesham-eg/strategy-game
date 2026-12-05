@@ -2,7 +2,7 @@
    Military: capture 180 countries. Religious: 181 countries share your religion. Ideological: 181 share your ideology.
    Space: research the Space branch, build a Spaceport, then reach the Moon, Mars and Venus in that order. */
 (function(){
-const WIN={mil:180,rel:181,ide:181};
+const WIN={mil:180,rel:181,ide:181};window.WIN=WIN;
 const MIS=[{k:'moon',n:'Moon',lv:8,cost:300000,days:20},{k:'mars',n:'Mars',lv:14,cost:600000,days:30},{k:'venus',n:'Venus',lv:20,cost:900000,days:40}];
 const PORT_LV=3;
 if(window.ASSETS13&&ASSETS13.bld&&!ASSETS13.bld.spaceport)ASSETS13.bld.spaceport='airbase';
@@ -31,17 +31,17 @@ tickDay=function(){const r=_td.apply(this,arguments);
   }catch(e){console.log('vic35',e)}
   return r};
 function bar(v){return'<div style="height:9px;border-radius:5px;background:rgba(0,0,0,.18);overflow:hidden;margin:3px 0"><div style="height:100%;width:'+Math.round(Math.max(0,Math.min(1,v))*100)+'%;background:#2a8a3a"></div></div>'}
-function card(t,rule,x,mx,tot){return'<div style="flex:1;min-width:0;background:rgba(255,255,255,.6);border:1px solid #b8912f;border-radius:8px;padding:5px 7px"><div style="font-size:12px;font-weight:800">'+t+'</div><div style="font-size:11px;min-height:44px">'+rule+'</div><div style="font-size:15px;font-weight:800">'+x+' <span style="font-size:11px;font-weight:600">of '+mx+' needed</span></div>'+bar(x/mx)+'<div style="font-size:11px;opacity:.75">'+(function(){var A=(window.PREF22&&PREF22.lang==='ar'),g=function(v){try{return sg(v)}catch(e){return v}};return g(Math.round(x/mx*100))+'% &middot; '+(mx-x>0?(A?g(mx-x)+' متبقٍ':g(mx-x)+' to go'):(A?'اكتمل':'done'))})()+'</div></div>'}
+function card(t,rule,x,mx,tot){return'<div style="flex:1;min-width:0;background:rgba(255,255,255,.6);border:1px solid #b8912f;border-radius:8px;padding:5px 7px"><div style="font-size:12px;font-weight:800">'+t+'</div><div style="font-size:11px;min-height:44px">'+rule+'</div><div style="font-size:15px;font-weight:800">'+x+' <span style="font-size:11px;font-weight:600">of '+mx+' needed</span></div>'+bar(x/mx)+'<div style="font-size:11px;opacity:.75">'+(function(){var A=(window.PREF22&&PREF22.lang==='ar'),g=function(v){try{return sg(v)}catch(e){return v}};return g(Math.round(x/mx*100))+'% &middot; '+(mx-x>0?g(mx-x)+' to go':'done')})()+'</div></div>'}
 openVictory=function(){
-  try{const me=CD[MY],caps=Object.keys(S.cap||{}).length,tot=Object.keys(CD).length-1,s=sp(),d=s.done,l=lv(),nx=nextMis();
+  try{const me=CD[MY],vs=vicState(),caps=vs.caps,tot=vs.tot,s=sp(),d=s.done,l=lv(),nx=nextMis();
     let h='<div class="bn"><span>Victory</span></div><div style="padding:6px 10px;max-height:296px;overflow:auto"><div style="display:flex;gap:6px">'
      +card('Military','Capture '+WIN.mil+' of the '+tot+' countries.',caps,WIN.mil)
-     +card('Religious','Get '+WIN.rel+' countries to share '+me.rel+'. Send missionaries.',S.relig,WIN.rel)
-     +card('Ideological','Get '+WIN.ide+' countries to share '+me.ide+'. Spread it with coups and aid.',S.ideo,WIN.ide)+'</div>'
-     +'<div style="font-size:13px;font-weight:800;margin:8px 0 2px">Space victory <span style="font-size:11px;font-weight:600">('+Math.round(spaceFrac()*100)+'%)</span></div>'+bar(spaceFrac())
-     +'<div style="font-size:11px;margin-bottom:3px">Win by doing all of this: research the Space branch, build a Spaceport, then reach the Moon, Mars and Venus in that order.</div>'
+     +card('Religious','Get '+WIN.rel+' countries to share '+me.rel+'. Send missionaries.',vs.relig,WIN.rel)
+     +card('Ideological','Get '+WIN.ide+' countries to share '+me.ide+'. Spread it with coups and aid.',vs.ide,WIN.ide)+'</div>'
+     +'<div style="font-size:13px;font-weight:800;margin:8px 0 2px">Space victory <span style="font-size:11px;font-weight:600">('+Math.round(vs.space*100)+'%)</span></div>'+bar(vs.space)
+     +'<div style="font-size:11px;margin-bottom:3px">Win by doing all of this: research the Space branch to level '+MIS[2].lv+', build a Spaceport, then reach the Moon, Mars and Venus in that order. The bar counts 5 equal steps of 20%: Space level '+MIS[2].lv+', the Spaceport, the Moon, Mars and Venus.</div>'
      +'<div style="display:flex;gap:6px;flex-wrap:wrap">';
-    h+='<div style="flex:1;min-width:150px;background:rgba(255,255,255,.6);border:1px solid #b8912f;border-radius:8px;padding:4px 7px;font-size:12px"><b>1. Space research</b><br>Level '+l+' of '+MIS[2].lv+' (needed for Venus)</div>';
+    h+='<div style="flex:1;min-width:150px;background:rgba(255,255,255,.6);border:1px solid #b8912f;border-radius:8px;padding:4px 7px;font-size:12px"><b>1. Space research</b><br>Level '+l+' of '+MIS[2].lv+' needed for Venus (the branch goes to 25)</div>';
     h+='<div style="flex:1;min-width:150px;background:rgba(255,255,255,.6);border:1px solid #b8912f;border-radius:8px;padding:4px 7px;font-size:12px"><b>2. Spaceport</b><br>'+(hasPort()?'<span style="color:#2a8a3a">Built</span>':'Not built. Needs Space level '+PORT_LV+'.')+'</div>';
     MIS.forEach(function(m,i){const done=d[m.k],fly=s.cur&&s.cur.k===m.k,ready=nx&&nx.k===m.k&&!s.cur;
       h+='<div style="flex:1;min-width:150px;background:rgba(255,255,255,.6);border:1px solid #b8912f;border-radius:8px;padding:4px 7px;font-size:12px"><b>'+(i+3)+'. '+m.n+'</b><br>'+(done?'<span style="color:#2a8a3a">Reached on '+dd10(done)+'</span>':fly?'Flying: '+s.cur.left+' days left':'Needs Space level '+m.lv+', cost '+fmt(m.cost)+', '+m.days+' days')

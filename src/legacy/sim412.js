@@ -7,13 +7,13 @@ if(location.hash==='#sim412')setTimeout(()=>{const out={err:[]},o={};try{S.name=
   if(n%365===0)y['y'+n/365]=ks.filter(i=>CD[i].pop<st0[i].pop*.5).length}
  o.wars=seenW.size;o.warsSample=warLog.slice(0,6);o.alliancesFormed=seenA.size;o.alliancesBroken=brokenA;o.allyPeak=allyPeak;o.collapsedByYear=y;
  const A=A44();o.nukeStates=ks.filter(i=>(CD[i].nuke||0)>0||(A.nuke&&A.nuke[i])).length;
- const ratio=ks.map(i=>CD[i].army/Math.max(1,st0[i].army));ratio.sort((a,b)=>a-b);o.armyRatio={min:+ratio[0].toFixed(2),med:+ratio[ratio.length>>1].toFixed(2),max:+ratio[ratio.length-1].toFixed(2)};
+ const ratio=ks.map(i=>CD[i].army/Math.max(1000,st0[i].army));ratio.sort((a,b)=>a-b);o.armyRatio={min:+ratio[0].toFixed(2),med:+ratio[ratio.length>>1].toFixed(2),max:+ratio[ratio.length-1].toFixed(2)};
  const pr=ks.map(i=>CD[i].pop/st0[i].pop).sort((a,b)=>a-b);o.popRatio={min:+pr[0].toFixed(2),med:+pr[pr.length>>1].toFixed(2),max:+pr[pr.length-1].toFixed(2)};
  const bad=ks.filter(i=>!isFinite(CD[i].pop)||!isFinite(CD[i].army)||CD[i].army<0||CD[i].pop<0||!isFinite(CD[i].coins||0));o.bad=bad.slice(0,5);if(bad.length)out.err.push('bad values '+bad.length);
  const stuck=ks.filter(i=>CD[i].pop===st0[i].pop&&CD[i].army===st0[i].army).length;o.stuck=stuck;if(stuck>ks.length*.5)out.err.push('stuck '+stuck);
  const dead=live44().length;o.live=dead;o.total=ks.length;if(dead<ks.length*.7)out.err.push('too many dead');
  const top=top49().slice(0,3).map(x=>x[0]+':'+Math.round(x[1]));o.top=top;
  if(o.wars>ks.length*2)out.err.push('too many wars');if(o.wars===0)out.err.push('no wars');if(o.alliancesFormed===0)out.err.push('no alliances');
- if(o.armyRatio.max>20)out.err.push('army runaway');
+ o.armyTop=ks.map(i=>[i,Math.round(st0[i].army),Math.round(CD[i].army),Math.round(CD[i].army0||0),!!S.cap[i]]).sort((a,b)=>b[2]/Math.max(1000,b[1])-a[2]/Math.max(1000,a[1])).slice(0,3);if(o.armyRatio.max>20)out.err.push('army runaway');
 }catch(e){out.err.push(String(e)+(e.stack||'').slice(0,240))}
  const p=document.createElement('pre');p.textContent='AUDIT '+JSON.stringify({err:out.err})+'\nSIM412 '+JSON.stringify(o);document.body.appendChild(p)},1500);

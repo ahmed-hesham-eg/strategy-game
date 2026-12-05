@@ -10,7 +10,7 @@ window.IMG13={
  cat:{economy:'events/economy_crisis',military:'events/border_buildup',politics:'events/election_day',energy:'events/blackout_city',disaster:'events/earthquake',health:'events/epidemic_hospital',diplomacy:'events/summit_meeting',media:'events/press_conference',crisis:'events/economy_crisis'}};
 function img13url(p){return ASSETS13.base+p+'.webp'}
 function img13box(base,p,cls){return '<div class="a13c '+(cls||'')+'">'+base+'<img alt="" decoding="async" src="'+img13url(p)+'" onload="var i=this,q=i.parentNode;(i.decode?i.decode():Promise.resolve()).then(function(){q.classList.add(\'ok\')},function(){q.classList.add(\'ok\')})" onerror="this.remove()"></div>'}
-function evArt13(id,cat){const p=IMG13.ev[id]||IMG13.cat[cat];return p?'ev:'+p+':'+cat:'cat_'+cat}
+function evArt13(id,cat){const p=IMG13.ev[id]||IMG13.cat[cat];if(p)return'ev:'+p+':'+cat;return (window.GLY&&GLY['cat_'+id])?'cat_'+id:'cat_'+cat}
 (function(){const st=document.createElement('style');st.textContent='.a13c{position:relative;width:100%;height:100%;overflow:hidden}.a13c>svg{width:100%!important;height:100%!important;display:block}.a13c>img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}.a13c.ok>img{opacity:1}.a13c.ok>svg{visibility:hidden}';document.head.appendChild(st)})();
 const _at13=actThumb;
 actThumb=function(k,i){const ks=String(k);if(ks.indexOf('ev:')===0){const a=ks.split(':');return img13box(_at13('cat_'+(a[2]||'economy'),i),a[1])}

@@ -1,3 +1,7 @@
+/* parking lane (MA 3 parity): 1 = our addition parked (hidden, logic intact), 0 = restored. */
+window.CFG_PARK=Object.assign({minister_face:1,mission_extras:1,inbox_tabs:1,gov_cards:1,rank_tile:1},window.CFG_PARK||{});
+/* with the Diplomacy screen's tab strip parked, opening the Inbox from its own entry points returns to the one list */
+document.addEventListener('click',function(e){try{if(!CFG_PARK.inbox_tabs)return;var t=e.target&&e.target.closest&&e.target.closest('[onclick="openMail()"]');if(t&&typeof S!=='undefined')S.mtab11='all'}catch(_){}},true);
 /* ---------- ICONS ---------- */
 const ICONS={
 coin:'<circle cx="16" cy="16" r="13" fill="#f3c23a" stroke="#8a5a10" stroke-width="2"/><circle cx="16" cy="16" r="9" fill="none" stroke="#b97d16" stroke-width="2"/><path d="M13 20V12l3 4 3-4v8" fill="none" stroke="#8a5a10" stroke-width="2"/>',
