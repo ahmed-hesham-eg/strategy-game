@@ -19,7 +19,7 @@ ST.q=Q;
 
 /* ---------- live readings: every cause line is built from these ---------- */
 ST.cx=function(){const me=CD[MY]||{};let pd={coins:0};try{pd=perDay()||{coins:0}}catch(e){}
- const inc=Math.max(1,Math.abs(pd.coins||1));let I={};try{I=ident9()||{}}catch(e){}
+ const net=(pd&&pd.coins)||0;let I={};try{I=ident9()||{}}catch(e){}
  const rl=function(i){return S.rel&&S.rel[i]!=null?S.rel[i]:30};
  let w={wars:[],loy:70,exh:0,rep:60};try{w=w47()}catch(e){}
  const near=(I.near||[]).slice();const weak=near.slice().sort(function(a,b){return rl(a.iso)-rl(b.iso)})[0]||null;
@@ -28,7 +28,7 @@ ST.cx=function(){const me=CD[MY]||{};let pd={coins:0};try{pd=perDay()||{coins:0}
  let short=[];try{short=(ctx10()||{}).short||[]}catch(e){}
  let g=0,u=0;try{g=elecGen();u=elecUse()}catch(e){}
  const wars=(w.wars||[]);
- return{day:S.day||0,coins:S.coins||0,days:Math.min(999,(S.coins||0)/inc),appr:S.appr==null?60:S.appr,pop:S.pop||0,
+ return{day:S.day||0,coins:S.coins||0,net:net,days:net<0?(S.coins||0)/Math.max(1,-net):Infinity,appr:S.appr==null?60:S.appr,pop:S.pop||0,
   tax:S.taxr||20,opp:S.opp||45,me:me,rival:rival,patron:patron,weak:weak,ra:ra,rel:rl,near:near,I:I,
   short:short,wars:wars,loy:w.loy==null?70:w.loy,exh:w.exh||0,rep:w.rep==null?60:w.rep,
   min:S.min||{},pw:g-u,atWar:wars.some(function(x){return x.a===MY||x.b===MY})}};
@@ -199,7 +199,7 @@ ST.open=function(){ST.reg();const q=Q();const cx=ST.cx();const a=ST.actOf(q.act)
   +'<b style="font-size:13px">Act '+a.roman+': '+a.name+'</b><div style="font-size:11px;opacity:.85;margin-top:2px">'+a.goal+'</div></div>';
  /* live state the act reads */
  h+=P3.row('<span style="opacity:.8">What the story reads right now</span>',
-  '<span style="font-size:11px">Mood '+Math.round(cx.appr)+'% &middot; treasury '+Math.round(cx.days)+' days &middot; army vs '+P3.name(cx.rival?cx.rival.iso:'')+' '+cx.ra.toFixed(2)+'x'
+  '<span style="font-size:11px">Mood '+Math.round(cx.appr)+'% &middot; '+(isFinite(cx.days)?'treasury '+Math.round(cx.days)+' days':'treasury growing')+' &middot; army vs '+P3.name(cx.rival?cx.rival.iso:'')+' '+cx.ra.toFixed(2)+'x'
   +(cx.weak?' &middot; '+cx.weak.name+' relations '+Math.round(cx.rel(cx.weak.iso)):'')+'</span>');
  /* chapters */
  h+='<div style="margin-top:5px"></div>';
