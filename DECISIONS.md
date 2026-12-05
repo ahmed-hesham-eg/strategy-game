@@ -780,3 +780,33 @@ The gender defect was two handlers, not a sentence. pk75 registered its own open
 - Gate #p3t98 queues one build per tab, then fails on any overlapping row, any card without its numbers, or any tab without a date under a queued card.
 - (pk88 follow-up) The "No deposit" tag is behind window.FLAGS98.depositTag, default off, code intact; the deposit rule and its toast are unchanged. The finish-date badge now sits inside its own card face under the cost chip, wraps to two lines on narrow cards, one badge per card (all orders of that type: "+N" is the total, the date is the soonest). Gate #p3t98 checks the badge is inside its card with no overflow.
 - (pk88 follow-up 2, verifier round 6) The finish-date chip is two fixed lines: "+N" on top, the date under it, each line unbroken, so "12-22-2025" never splits at 390. The N is read from the same queued count the card's green number uses, so the chip and the green number always agree. Every card reserves the same 26px chip space (a hidden placeholder where no order is running) and a per-row pass lifts the other faces to the tallest in that row, so a card with an order is never taller than its neighbours. Port is not on the locked list: a fresh EGY game already owns two ports, so the list stays at the 15 main recorded.
+
+## 45. MA 3 parity research: organisations, festivals and the UN cluster (2026-12-05)
+
+Written from main's decisions of 2026-12-05. Evidence: research catalogue rows 60 to 79, briefs sections 6 to 9. Governing rule for all of them: **reproduce every SEEN element exactly, stub or leave inert everything NOT SEEN, invent no mechanic, and mark every placeholder with a PLACEHOLDER comment in code** so it is findable when the real behaviour turns up.
+
+**Organisations (briefs 6.7, section 7)**
+- O1 Requirements never gate Apply. Apply is lit at 13 / 0 / 0 in the shot, so it stays lit at any progress and pressing it charges the printed gold. The percentages are informational only. *Why:* gating would contradict SEEN evidence.
+- O2 The requirement arrow opens a one-line detail sheet (text plus current progress) and never navigates away. *Why:* nothing in the shot implies a destination.
+- O3 The 30-day review is a real timer that blocks the benefit; the gem button skips the timer, not the requirements. INFERRED, logged. *Why:* review time with a clock plus a separate gem price only reads as timer plus skip.
+- O4 A state may hold several memberships at once; no leave action, because no leave affordance is on screen.
+- O5 Only IMF and WTO get working dialogs. The other six banners are present, pressable, open nothing. *Why:* their benefits, requirements and prices are NOT SEEN.
+- O6 No gem formula is encoded. Printed gem prices (IMF 10,015, WTO 4,015) show and work; everything else is inert. *Why:* two data points are a lead, not a rule.
+
+**Festivals (briefs 6.8, section 8)**
+- F1, F2 The tiles are inert: grid, names, prices, back arrow, nothing else. No purchase, timer, effect or cooldown invented. *Why:* the screen shows a price and a name and no control at all.
+- F3, F4 The ratings link stays a doc note, not a mechanic; hosting versus attending is not wired either way.
+- F5 Ship MA 3's names exactly as printed, FIFA World Cup included, revised the same day from an earlier generic-names decision which is withdrawn. *Why:* the build is private and never published, and Ahmed checks our screens side by side against his own, where a renamed tile reads as a mismatch. The eight names live in **one table**, not inlined, so a future public build swaps eight strings in one place. The trademark note in briefs 8.3 is why that table exists.
+
+**United Nations (briefs 6.9, section 9)**
+- U1 The four padlocked resolution categories stay locked and non-interactive, exactly as the shot shows. No unlock condition invented.
+- U2 FOR/AGAINST is a forecast, not a live tally, and comes from a documented PLACEHOLDER model (allied states for, hostile against, neutral split by tension), replaceable in one place.
+- U3 Add introduces the resolution; the player's own vote is implicit and counted in the forecast. No separate vote UI.
+- U4 The 339 is days left before the resolution's own expiry date, not the 30-day voting window. *Why:* 339 cannot be a 30-day vote.
+- U5 Resolutions are global: every state votes and the player can be targeted. PLACEHOLDER, logged.
+- U6 The count in "tension (n)" and "neutrality (n)" is a number of states, not points. Nothing moves it; the list is read-only and the pin jumps to the state on the map. *Why:* what moves tension is NOT SEEN, so nothing moves it.
+- U7 The ratings button is present and inert until its cost and effect are seen.
+- U8 Relationship Level, Religion and Ideology are present and inert.
+- U9 The State/Product list (catalogue row 64) is aid requests, not trade, and belongs to this cluster. No trade lane touches it. INFERRED-SETTLED on three reasons: the per-row verb is Help; All countries is the only row priced in a coin while every state row carries a product; the IMF requirement counts aid sent to other nations.
+
+**Scope:** sections 7, 8 and 9 do not start building on this decision set. Main opens that milestone after the current one closes; the briefs are now build-ready so a lane can start the day it opens with no question coming back.
