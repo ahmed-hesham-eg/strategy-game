@@ -702,6 +702,11 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
+
+
+
+
+
 <!--early60--><link rel="stylesheet" href="prem/early60.css"><script src="prem/early60.js"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -3278,7 +3283,7 @@ window.isStory9=function(){try{const it=S.scene9;return !!(it&&window.P3S&&windo
 window.decHold9=function(){try{const it=S.scene9;return !!(it&&!it.seen)}catch(e){return false}};
 const _td10=tickDay;tickDay=function(){snap10();_td10();if(S.over||!MY)return;try{
  if(S.scene9&&!isStory9()&&S.day-S.scene9.d0>=CFG10.expireDays){const c=card10(S.scene9);if(c)chron9('You let the matter of "'+c.title+'" pass.');const ib=(S.inbox10||[]).find(m=>m.ev===S.scene9.id);if(ib){ib.ev=null;ib.body='<p class="pt">No answer was given. The matter passed.</p>'}if(c)inbox10({cat:'politics',title:'Decision expired: '+c.title,from:'Your office',body:'<p class="pt" style="font-size:12px">You did not answer in time, so the matter passed. No option was applied and nothing changed.</p>'});S.scene9=null}
- if(S.day>=7&&S.day>=(S.d24next||0)&&!S.scene9){const it=pickEvent10();if(it){const c=card10(it);S.scene9=it;S.lastWk9=S.day;try{S.d24next=S.day+(23+(hash('d24'+S.day)%24))}catch(e){}inbox10({cat:c.cat,title:c.title,from:CATNAME10[c.cat],ev:it.id});wnews(c.title+'. Tap this bar or open the Inbox.')}else{try{S.d24next=S.day+5}catch(e){}}}
+ if(S.day>=7&&S.day>=(S.d24next||0)&&!S.scene9){const it=pickEvent10();if(it){const c=card10(it);S.scene9=it;S.lastWk9=S.day;try{S.d24next=S.day+(11+(hash('d24'+S.day)%6))}catch(e){}inbox10({cat:c.cat,title:c.title,from:CATNAME10[c.cat],ev:it.id});wnews(c.title+'. Tap this bar or open the Inbox.')}else{try{S.d24next=S.day+5}catch(e){}}}
  if(S.day>=CFG10.reportEveryDays&&S.day%CFG10.reportEveryDays===0&&S.lastRp10!==S.day){S.lastRp10=S.day;const pd=perDay(),g=Math.round(elecGen()),u=Math.round(elecUse());
   inbox10({cat:'economy',title:'Treasurer: monthly report',from:'Treasurer',body:'<p class="pt" style="font-size:12px">Treasury: <b>'+fmt(S.coins)+'</b>. Income per day: <b>'+fmt(Math.round(pd.coins))+'</b>.</p><p class="pt" style="font-size:12px">Power: '+g+' made, '+u+' used'+(u>g?' (<b style="color:#b02020">short</b>)':'')+'. Mood: '+Math.round(S.appr)+'%. Tax rate: '+(S.taxr||20)+'.</p>'+((ctx10()||{short:[]}).short.length?'<p class="pt" style="font-size:12px;color:#b02020">Short of: '+ctx10().short.map(r=>RESN9[r]||r).join(', ')+'.</p>':'')})}
  if(S.scene9)setNB9();badge10();arrows10()}catch(e){console.log('ev10',e)}};
@@ -4159,7 +4164,7 @@ if(location.hash==='#next23'){setTimeout(function(){
    1 to 2 real minutes at normal speed (23 to 46 game days), never two at once, always state-triggered. */
 (function(){
 /* --- the clock lives on the save: S.d24next is the first day a new decision may open --- */
-function d24gap(){try{return 23+(hash('d24'+(S.day||0))%24)}catch(e){return 30}}
+function d24gap(){try{return 11+(hash('d24'+(S.day||0))%6)}catch(e){return 14}}
 function d24init(){try{if(!S||S.day==null)return;if(!S.d24next)S.d24next=Math.max(7,(S.day||0)+d24gap())}catch(e){}}
 const _td24=tickDay;
 tickDay=function(){d24init();return _td24.apply(this,arguments)};
@@ -6446,7 +6451,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261205041218';
+window.BUILD50='20261205044346';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -7837,10 +7842,11 @@ try{const _os=window.openSet22;window.openSet22=function(){const r=_os&&_os.appl
   const d=document.createElement('div');d.className='pf50set';
   d.innerHTML='<b>Pause when a window is open</b><div style="display:flex;gap:8px;flex-wrap:wrap">'+b('dec','Decisions only')+b('never','Never')+b('always','Always')+'</div>';
   m.appendChild(d)}}catch(e){}return r}}catch(e){}
-/* calm gap: after a decision, no new non-urgent decision for 35 game days (90 real seconds at normal speed); urgent chain crises at most one per 30 days */
-try{const _p9=pick9;pick9=function(i){const r=_p9.apply(this,arguments);try{S.calm50=S.day+35}catch(e){}return r}}catch(e){}
+/* calm gap, split: a chapter answer holds the next chapter for 5 game days and nothing else; any other answer holds the next ordinary decision for 10. Neither blocks the other kind. Urgent chain crises stay at one per 30 days. */
+try{const _p9=pick9;pick9=function(i){let ch=0;try{const it=S.scene9;ch=(it&&window.P3S&&P3S.byId&&P3S.byId(it.id))?1:0}catch(e){}
+ const r=_p9.apply(this,arguments);try{if(ch){S.calmCh50=S.day+5}else{S.calmEv50=S.day+10;S.calm50=S.day+10}}catch(e){}return r}}catch(e){}
 try{const _pe=pickEvent10;pickEvent10=function(){
- try{if((typeof S!=='undefined'&&S)&&S.missions&&S.day<(S.calm50||0)){
+ try{if((typeof S!=='undefined'&&S)&&S.missions&&S.day<((S.calmEv50||S.calm50)||0)){
   const q=S.chain10||[];const qi=q.findIndex(x=>x.due<=S.day);
   if(qi>=0&&(S.day-(S.lastUrg50||-999)>=30)){S.lastUrg50=S.day;return _pe.apply(this,arguments)}
   return null}}catch(e){}
@@ -7947,6 +7953,26 @@ if(location.hash==='#pf12'){window.addEventListener('load',()=>{setTimeout(()=>{
   if(S.lastUrg50!==50)err.push('urgent day not stamped');
   S.chain10=[{id:'e2_flood_after',mean:'Ruined fields mean less food and less tax this year. Roads left broken keep prices high long after the water is forgotten.',due:50,tok:{me:'EGY'}}];
   if(pickEvent10()!==null)err.push('second urgent inside a month allowed');
+  /* the calm gap is split: a chapter holds the next chapter 5 days and nothing else; any other answer holds
+     the next ordinary decision 10 days and nothing else. Each gate must stamp its own kind and only its own. */
+  try{
+   const q9=P3.st().story;const svq={done:q9.done,nextDay:q9.nextDay,pending:q9.pending,log:q9.log,calm:S.calm50,scene:S.scene9,day:S.day,cch:S.calmCh50,cev:S.calmEv50};
+   const a9=window.P3S.actOf(q9.act);const nx9=a9&&a9.chapters.filter(function(i){return !q9.done[i]})[0];const b9=nx9&&window.P3S.byId(nx9);
+   if(!b9)err.push('gap stamp: no chapter to test');
+   else{
+    S.calmCh50=0;S.calmEv50=0;S.scene9={id:b9.id,d0:S.day,seen:1,tk:{}};pick9(0);
+    if(S.calmCh50!==S.day+5)err.push('gap stamp: a chapter answer stamped the chapter gate '+(S.calmCh50-S.day)+' days, expected 5');
+    if((S.calmEv50||0)>S.day)err.push('gap stamp: a chapter answer also blocked ordinary decisions');
+    S.calmEv50=S.day+10;S.calmCh50=0;q9.nextDay=0;S.scene9=null;
+    if(!STdue50())err.push('gap stamp: the ordinary gap also held the next chapter');
+   }
+   S.calmCh50=0;S.calmEv50=0;S.calm50=0;S.scene9={id:'e2_flood',d0:S.day,seen:1};pick9(0);
+   if(S.calmEv50!==S.day+10)err.push('gap stamp: an ordinary answer stamped the ordinary gate '+(S.calmEv50-S.day)+' days, expected 10');
+   if((S.calmCh50||0)>S.day)err.push('gap stamp: an ordinary answer also blocked the next chapter');
+   S.calm50=S.day+10;S.calmEv50=S.day+10;S.calmCh50=0;
+   if(pickEvent10())err.push('gap stamp: an ordinary decision was offered inside its own gap');
+   q9.done=svq.done;q9.nextDay=svq.nextDay;q9.pending=svq.pending;q9.log=svq.log;S.calm50=svq.calm;S.calmCh50=svq.cch;S.calmEv50=svq.cev;S.scene9=svq.scene;S.day=svq.day;
+  }catch(e){err.push('gap stamp check failed: '+e.message)}
   /* deadline floor */
   const ed=CFG10.expireDays;CFG10.expireDays=2;
   S.calm50=0;S.scene9={id:'e2_flood',d0:59};S.day=60;
@@ -9477,6 +9503,11 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 <script>try{var _sb=document.getElementById("stbtn");if(_sb){_sb.disabled=false;_sb.classList.remove("wait");_sb.removeAttribute("aria-disabled")}}catch(e){}</script>
+
+
+
+
+
 
 
 

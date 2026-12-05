@@ -2,7 +2,7 @@
    1 to 2 real minutes at normal speed (23 to 46 game days), never two at once, always state-triggered. */
 (function(){
 /* --- the clock lives on the save: S.d24next is the first day a new decision may open --- */
-function d24gap(){try{return 23+(hash('d24'+(S.day||0))%24)}catch(e){return 30}}
+function d24gap(){try{return 11+(hash('d24'+(S.day||0))%6)}catch(e){return 14}}
 function d24init(){try{if(!S||S.day==null)return;if(!S.d24next)S.d24next=Math.max(7,(S.day||0)+d24gap())}catch(e){}}
 const _td24=tickDay;
 tickDay=function(){d24init();return _td24.apply(this,arguments)};

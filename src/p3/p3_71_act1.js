@@ -1,4 +1,4 @@
-/* p3_71_act1.js (lane 5): Act I, The first fifty days. Seven chapters, four follow-ups.
+/* p3_71_act1.js (lane 5): Act I, The first fifty days. Nine chapters, five follow-ups.
    Each chapter reads the real state in need() and says the same numbers in cause(). */
 (function(){
 const ST=window.P3S;if(!ST)return;
@@ -8,7 +8,7 @@ const nm=function(c){return c.weak?c.weak.name:'your neighbour'};
 ST.a({n:1,roman:'I',name:'The first fifty days',
  open:'You are in office. The books are worse than the campaign said, the neighbours are testing you, and the army is watching what you pay it. Nothing here is a warm-up: every choice sets a flag the second act reads back to you.',
  goal:'Take the chair, meet the first crisis, and decide what kind of government this is.',
- chapters:['a1_oath','a1_books','a1_neighbour','a1_generals','a1_street','a1_test','a1_review']});
+ chapters:['a1_oath','a1_books','a1_neighbour','a1_cabinet','a1_generals','a1_street','a1_subsidy','a1_test','a1_review']});
 
 ST.b({id:'a1_oath',cat:'politics',from:'Your office',gap:6,hard:8,lapse:12,
  title:'The oath',
@@ -46,6 +46,24 @@ ST.b({id:'a1_neighbour',cat:'diplomacy',from:'Foreign ministry',gap:6,hard:24,la
        {t:'Reject the claim in public',fx:{rel:{nb:-6},appr:+2},log:'You rejected the border claim of {nb} in public.'},
        {t:'Leave the letter unanswered',fx:{rel:{nb:-2}},log:'You left the letter from {nb} unanswered.'}]});
 
+ST.b({id:'a1_cabinet',cat:'politics',from:'Your office',gap:5,hard:20,lapse:12,
+ title:'The cabinet you inherit',
+ text:'Six of your ministers were appointed by the government you beat. Two of them have already offered to stay, which is either loyalty or a way of keeping the cars.',
+ cause:function(c){return 'Day '+c.day+'. Mood '+Math.round(c.appr)+'% and the treasury covers '+Math.round(c.days)+' days. The opposition holds '+Math.round(c.opp)+'% of the seats.'},
+ need:function(c){return c.day>=14},
+ adv:{fin:'Every new minister arrives with a team and a budget line.',ppl:'The first appointments are read as the real programme.',spy:'Two of the six still report to the party that appointed them.'},
+ opts:[{t:'Keep all six in their chairs',fx:{coins:+0.03,min:{eco:-1},appr:-2,flag:'kept_cabinet'},log:'You kept the inherited ministers in their chairs.'},
+       {t:'Replace them with your own people',cost:{coins:.04},fx:{appr:+3,opp:-2,min:{eco:+1},flag:'own_cabinet'},next:{id:'a1_cabinet_due',days:18},log:'You replaced the inherited ministers with your own people.'},
+       {t:'Keep the two who offered to stay',fx:{appr:+1,opp:+1,min:{sec:+1},flag:'half_cabinet'},log:'You kept the two ministers who offered to stay and replaced the other four.'}]});
+
+ST.b({id:'a1_cabinet_due',cat:'politics',chainOnly:1,from:'Your office',
+ title:'The minister you replaced',
+ text:'The minister you removed has not gone quietly. He kept copies of what he signed, and a newspaper has started asking what is in them.',
+ adv:{spy:'He has been in the building twice since he left.',ppl:'A sacked minister is a story. A prosecuted one is a week.',fin:'His contracts are still running in three ministries.'},
+ opts:[{t:'Buy his silence with a post abroad',cost:{coins:.03},fx:{appr:-1,flag:'bought_minister'},log:'You bought the minister silence with a post abroad.'},
+       {t:'Publish his files before the paper does',fx:{appr:+3,opp:-2,min:{sec:+1},flag:'published_minister'},log:'You published his files before the paper could.'},
+       {t:'Let the paper run the story',fx:{appr:-3,opp:+2},log:'You let the paper run the story about the minister you sacked.'}]});
+
 ST.b({id:'a1_generals',cat:'military',from:'Defence ministry',gap:7,hard:33,lapse:14,
  title:'The generals ask for a meeting',
  text:'Three corps commanders want to see you together. Officially it is about equipment. In practice it is about whether this government pays on time and who it promotes.',
@@ -79,6 +97,16 @@ ST.b({id:'a1_street_anger',cat:'politics',chainOnly:1,from:'Interior ministry',
  adv:{ppl:'They are not asking for much. They are asking again.',war:'The army is not eager to clear a square for you.'},
  opts:[{t:'Settle now, at a higher price',cost:{coins:.07},fx:{appr:+4,opp:-2},log:'You settled with the street at a higher price.'},
        {t:'Clear the square',fx:{appr:-6,opp:+4,flag:'crackdown'},log:'You cleared the square.'}]});
+
+ST.b({id:'a1_subsidy',cat:'economy',from:'Treasury',gap:4,hard:44,lapse:12,
+ title:'The bread subsidy',
+ text:'The subsidy on bread costs more this year than the whole ministry of health. The dealers have already priced in a cut and the queues have not.',
+ cause:function(c){return 'The tax rate is '+c.tax+'% and the treasury covers '+Math.round(c.days)+' days. The subsidy is the largest single line in the budget.'},
+ need:function(c){return c.day>=36},
+ adv:{fin:'Every month we keep it is a month the schools do not get.',ppl:'Bread is the one price everyone can quote from memory.',for:'{nb} sells us the wheat and knows exactly how short we are.'},
+ opts:[{t:'End the subsidy this month',fx:{coins:+0.08,appr:-5,opp:+2,flag:'subsidy_cut'},log:'You ended the bread subsidy.'},
+       {t:'Keep it and tax imported wheat',fx:{coins:+0.03,appr:-1,rel:{nb:-5},flag:'wheat_tax'},log:'You kept the subsidy and taxed imported wheat.'},
+       {t:'Keep the price and cut the top half',cost:{coins:.03},fx:{appr:+2,min:{eco:+1},flag:'subsidy_target'},log:'You kept the bread price and cut the subsidy for the top half.'}]});
 
 ST.b({id:'a1_test',cat:'crisis',from:'Your office',gap:7,hard:50,lapse:12,
  title:'The first crisis: {crisis}',

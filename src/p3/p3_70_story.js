@@ -177,6 +177,7 @@ function pre(){if(!MY||S.over||!S.day||S.pick||!CD[MY])return;ST.reg();const q=Q
  if(turnAct())return;
  const b=ST.due();if(!b)return;
  if(S.day<q.nextDay)return;
+ if(S.day<((S.calmCh50)||0))return;
  show(b)}
 /* the weekly random director stands aside while a chapter is waiting */
 const _pe=pickEvent10;

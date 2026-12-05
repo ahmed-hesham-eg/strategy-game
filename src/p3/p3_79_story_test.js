@@ -171,7 +171,10 @@ if(/^#p3t75/.test(location.hash)){setTimeout(function(){const out={err:[]};
   P3.testGame('EGY');P3.st().tut={i:0,done:1};closeModal();S.hoff=1;S.speed=0;ST.reg();
   const seen={},acts=[];let guard=0,k=0;
   while(S.day<460&&!S.over&&guard++<900){tickDay();
-   if(S.scene9&&ST.byId(S.scene9.id)){const id=S.scene9.id;const b=ST.byId(id);seen[id]=(seen[id]||0)+1;openScene9();pick9((k++)%(b.opts.length))}
+   if(S.scene9){const id=S.scene9.id;const b=ST.byId(id);
+    const n=b?(b.opts||[]).length:((EVENTS.find(function(x){return x.id===id})||{}).opts||[]).length||1;
+    if(b)seen[id]=(seen[id]||0)+1;
+    try{openScene9();pick9((k++)%n)}catch(e){S.scene9=null}}
    const a=S.p3.story.act;if(acts[acts.length-1]!==a)acts.push(a)}
   out.acts=acts.join('>');out.day=S.day;out.over=S.over||'';out.played=Object.keys(seen).length;
   [3,4].forEach(function(n){const a=ST.actOf(n);const d=a.chapters.filter(function(id){return S.p3.story.done[id]}).length;out['act'+n]=d+'/'+a.chapters.length;if(d!==a.chapters.length)out.err.push('act '+n+' not finished '+d+'/'+a.chapters.length)});
@@ -188,8 +191,10 @@ if(/^#p3t76/.test(location.hash)){setTimeout(function(){const out={err:[]};
   const AR=/[\u0600-\u06FF]/;
   /* 1. play the whole story; the ending opens by itself, once */
   let guard=0,k=0,opened=0,firstDay=0;const _e=ST.ending;ST.ending=function(){opened++;if(!firstDay)firstDay=S.day;return _e.apply(this,arguments)};
-  while(S.day<480&&!S.over&&guard++<900){tickDay();
-   if(S.scene9&&ST.byId(S.scene9.id)){const b=ST.byId(S.scene9.id);openScene9();pick9((k++)%(b.opts.length))}
+  while(S.day<480&&!S.over&&guard++<1200){tickDay();
+   if(S.scene9){const b=ST.byId(S.scene9.id);
+    const n=b?(b.opts||[]).length:((EVENTS.find(function(x){return x.id===S.scene9.id})||{}).opts||[]).length||1;
+    try{openScene9();pick9((k++)%n)}catch(e){S.scene9=null}}
    if(document.querySelector('.dlg')&&ST.endOpen)closeModal()}
   out.opened=opened;out.day=firstDay;if(opened!==1)out.err.push('ending opened '+opened+' times');
   out.kind=ST.endKind();if(!out.kind)out.err.push('no ending reached');

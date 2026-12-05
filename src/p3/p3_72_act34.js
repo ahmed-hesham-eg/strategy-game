@@ -9,7 +9,7 @@ const F=function(n){return !!(S.fl10&&S.fl10[n])};
 ST.a({n:3,roman:'III',name:'The long game',
  open:'The pressure of the second act is behind you. What you built in two years either compounds or rots, and the country has started to ask what the plan is.',
  goal:'Turn survival into a plan: the economy, the region and the vote.',
- chapters:['a3_plan','a3_factory','a3_border','a3_vote','a3_graft','a3_winter','a3_verdict']});
+ chapters:['a3_plan','a3_factory','a3_border','a3_tax','a3_vote','a3_graft','a3_emigration','a3_winter','a3_verdict']});
 
 ST.b({id:'a3_plan',cat:'politics',from:'Your office',gap:7,hard:134,lapse:14,
  title:'The plan',
@@ -44,6 +44,16 @@ ST.b({id:'a3_border',cat:'military',from:'Defence ministry',gap:7,hard:158,lapse
        {t:'Offer a non aggression treaty',next:{id:'a3_border_after',days:24},fx:{rel:{rival:+9},appr:+1,flag:'treaty'},log:'You offered {rival} a non aggression treaty.'},
        {t:'Bring {patron} into the talks',fx:{rel:{patron:+4,rival:+3}},log:'You brought {patron} into the border talks.'}]});
 
+ST.b({id:'a3_tax',cat:'economy',from:'Treasury',gap:5,hard:143,lapse:14,
+ title:'The tax you promised to change',
+ text:'The plan is paid for out of revenue nobody has voted for yet. Three drafts are on the desk: a wider base, a lower rate, and the loopholes that have not been touched since the last government.',
+ cause:function(c){return 'Tax stands at '+c.tax+'% and the treasury covers '+Math.round(c.days)+' days. The plan needs next year revenue to arrive on time.'},
+ need:function(c){return c.day>=140},
+ adv:{fin:'A lower rate collected properly beats a high rate collected badly.',ppl:'They forgive a tax they can understand.',party:'Three of those loopholes belong to people who sit in your cabinet.'},
+ opts:[{t:'Widen the base and lower the rate',fx:{coins:+0.06,appr:+2,opp:+2,min:{eco:+1},flag:'tax_broad'},log:'You widened the tax base and lowered the rate.'},
+       {t:'Cut the rate now and borrow the difference',fx:{appr:+4,coins:-0.05,flag:'tax_cut'},log:'You cut the tax rate and borrowed the difference.'},
+       {t:'Close the loopholes the party uses',fx:{coins:+0.08,appr:+1,opp:-2,flag:'tax_loophole'},log:'You closed the loopholes the party had been using.'}]});
+
 ST.b({id:'a3_vote',cat:'politics',from:'Interior ministry',gap:7,hard:172,lapse:14,
  title:'The election date',
  text:'{past} The constitution says the vote is due this year and the opposition has begun to say the date out loud.',
@@ -65,6 +75,16 @@ ST.b({id:'a3_graft',cat:'media',from:'Your office',gap:7,hard:186,lapse:14,
  opts:[{t:'Remove him and publish the file',fx:{appr:+4,opp:-2,min:{sec:+1},clearflag:'dirty'},log:'You removed your own ally and published the file.'},
        {t:'Move him quietly to another post',fx:{appr:-3,opp:+3,flag:'cover_up'},log:'You moved him quietly to another post.'},
        {t:'Let the courts decide',fx:{appr:+1,min:{sec:+1}},log:'You left the matter to the courts.'}]});
+
+ST.b({id:'a3_emigration',cat:'politics',from:'Your office',gap:6,hard:168,lapse:14,
+ title:'The ones who leave',
+ text:'Three foreign companies and a hospital in the Gulf are recruiting the engineers your plan is built on. The passport office has a queue and the universities have started counting who did not come back.',
+ cause:function(c){return 'Mood '+Math.round(c.appr)+'%, opposition '+Math.round(c.opp)+'% of the seats, treasury '+Math.round(c.days)+' days. The plan needs the engineers the country is exporting.'},
+ need:function(c){return c.day>=160},
+ adv:{ppl:'They are not leaving because they are poor. They are leaving because nothing here is finished.',fin:'A graduate who leaves takes the cost of his education with him.',for:'Every one of them is a reference for somebody else country.'},
+ opts:[{t:'Match what they are offered abroad',cost:{coins:.06},fx:{appr:+3,min:{eco:+1},flag:'keep_talent'},log:'You matched the foreign offers and kept the engineers.'},
+       {t:'Let them go and tax the recruiters',fx:{coins:+0.05,appr:-2,min:{eco:-1},flag:'talent_tax'},log:'You let the engineers go and taxed the recruiters.'},
+       {t:'Bond the graduates to five years here',fx:{appr:-4,min:{eco:+1},flag:'graduate_bond'},log:'You bonded the graduates to five years of service.'}]});
 
 ST.b({id:'a3_winter',cat:'crisis',from:'Your office',gap:7,hard:200,lapse:14,
  title:'The hard winter',
@@ -116,7 +136,17 @@ ST.b({id:'a3_vote_after',cat:'politics',chainOnly:1,from:'Interior ministry',
 ST.a({n:4,roman:'IV',name:'What you leave',
  open:'The last act is the country after you, and the file the historians will read.',
  goal:'Settle the country and decide what outlasts this government.',
- chapters:['a4_heir','a4_generals','a4_debt','a4_archive','a4_last','a4_final']});
+ chapters:['a4_budget','a4_heir','a4_generals','a4_debt','a4_archive','a4_congress','a4_last','a4_final']});
+
+ST.b({id:'a4_budget',cat:'economy',from:'Treasury',gap:7,hard:218,lapse:14,
+ title:'The last budget',
+ text:'The last budget of this government is being drafted in a room with too many people in it. Every ministry has a queue and a case, and the number at the bottom of the page is the only one that matters.',
+ cause:function(c){return 'The treasury covers '+Math.round(c.days)+' days of spending, mood is '+Math.round(c.appr)+'%, and army loyalty is '+Math.round(c.loy)+' of 100.'},
+ need:function(c){return c.day>=214},
+ adv:{fin:'A solvent country is the only gift that is never returned.',ppl:'They will remember what you protected in the last year.',war:'The army reads the last budget as a promise about the next government.'},
+ opts:[{t:'Balance the books and cut the ministries',fx:{coins:+0.09,appr:-4,min:{eco:-1},loy:-2,flag:'budget_cut'},log:'You balanced the last budget and cut the ministries.'},
+       {t:'Spend it on wages and services',cost:{coins:.09},fx:{appr:+4,min:{hea:+1},flag:'budget_spend'},log:'You spent the last budget on wages and services.'},
+       {t:'Pay down the debt first',cost:{coins:.06},fx:{appr:-1,rel:{patron:+4},min:{for:+1},flag:'budget_debt'},log:'You put the last budget into the debt.'}]});
 
 ST.b({id:'a4_heir',cat:'politics',from:'Your office',gap:7,hard:244,lapse:14,
  title:'The question of who comes next',
@@ -161,6 +191,16 @@ ST.b({id:'a4_archive',cat:'media',from:'Your office',gap:7,hard:286,lapse:14,
  opts:[{t:'Open everything',fx:{appr:+4,opp:-2,flag:'archive_open'},log:'You opened the whole archive to the historians.'},
        {t:'Open it with names removed',fx:{appr:+1},log:'You opened the archive with names removed.'},
        {t:'Seal it for thirty years',fx:{appr:-4,opp:+3,flag:'archive_sealed'},log:'You sealed the archive for thirty years.'}]});
+
+ST.b({id:'a4_congress',cat:'politics',from:'Party headquarters',gap:6,hard:258,lapse:14,
+ title:'The party congress',
+ text:'The party meets next month and the machine has three requests: money for the district offices, the candidate lists left alone, and a promise that the next government remembers who built this one.',
+ cause:function(c){return 'Mood '+Math.round(c.appr)+'%, opposition '+Math.round(c.opp)+'% of the seats, treasury '+Math.round(c.days)+' days. The party holds the offices that count the votes.'},
+ need:function(c){return c.day>=254},
+ adv:{fin:'The districts cost more every year and deliver less every year.',spy:'Two district chairs are counting delegates for a candidate you have not met.',ppl:'Nobody outside this building can name the people asking.'},
+ opts:[{t:'Fund the machine and leave the lists alone',cost:{coins:.05},fx:{appr:+2,opp:+2,flag:'party_funded'},log:'You funded the party machine and left the lists alone.'},
+       {t:'Open the lists to a primary',fx:{appr:+3,opp:-3,flag:'party_open'},log:'You opened the party lists to a primary.'},
+       {t:'Retire the old guard at the congress',fx:{appr:-2,loy:-2,min:{sec:+1},flag:'party_purge'},log:'You retired the old guard at the party congress.'}]});
 
 ST.b({id:'a4_last',cat:'crisis',from:'Your office',gap:7,hard:300,lapse:14,
  title:'The last crisis: {crisis}',

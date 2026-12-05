@@ -1,4 +1,4 @@
-/* p3_72_act2.js (lane 5): Act II, The test. Seven chapters, four follow-ups.
+/* p3_72_act2.js (lane 5): Act II, The test. Nine chapters, five follow-ups.
    This act reads back what act I set: the tone of the first speech, the loan, the audit, the purge,
    the crackdown. Options themselves change with those flags (optsFor), so the same chapter is not
    the same chapter twice. */
@@ -9,7 +9,17 @@ const F=function(n){return !!(S.fl10&&S.fl10[n])};
 ST.a({n:2,roman:'II',name:'The test',
  open:'The first fifty days are over. Now the world pushes back: a neighbour tests the border, the price of what you import moves, and the people who kept quiet in the spring have organised. Act I decisions are named back to you here.',
  goal:'Hold the country together while the pressure lands, and keep the army, the street and your friends abroad on the same side.',
- chapters:['a2_pressure','a2_price','a2_square','a2_favour','a2_scandal','a2_storm','a2_verdict']});
+ chapters:['a2_press','a2_pressure','a2_price','a2_square','a2_favour','a2_scandal','a2_draft','a2_storm','a2_verdict']});
+
+ST.b({id:'a2_press',cat:'media',from:'Your office',gap:6,hard:58,lapse:12,
+ title:'The press corps',
+ text:'The first press conference of the second year is in a room too small for the number of cameras. Three of the questions are about the same file and none of them are about the economy.',
+ cause:function(c){return 'Mood '+Math.round(c.appr)+'%, opposition '+Math.round(c.opp)+'% of the seats, treasury '+Math.round(c.days)+' days.'},
+ need:function(c){return c.day>=54},
+ adv:{ppl:'They will print the first sentence you say and nothing after it.',spy:'Two of the reporters are on somebody else payroll.',for:'Foreign desks read the transcript, not the article.'},
+ opts:[{t:'Take every question and answer plainly',fx:{appr:+3,opp:-1,min:{for:+1},flag:'open_press'},log:'You took every question at the press conference and answered plainly.'},
+       {t:'Read a statement and take two questions',fx:{appr:-1,min:{sec:+1},flag:'tight_press'},log:'You read a statement and took two questions.'},
+       {t:'Move the briefing to a friendly paper',cost:{coins:.03},fx:{appr:+1,opp:+3,flag:'friendly_press'},log:'You moved the briefing to a paper that supports you.'}]});
 
 ST.b({id:'a2_pressure',cat:'military',from:'Defence ministry',gap:7,hard:72,lapse:12,
  title:'{rival} moves on the border',
@@ -68,6 +78,23 @@ ST.b({id:'a2_scandal',cat:'media',from:'Your office',gap:7,hard:104,lapse:12,
  opts:[{t:'Sack the minister on the same day',fx:{appr:+4,opp:-2,min:{eco:+1}},log:'You sacked the minister the day the files appeared.'},
        {t:'Stand by him and investigate slowly',next:{id:'a2_scandal_after',days:14},fx:{appr:-4,opp:+3,flag:'cover_up'},log:'You stood by the minister and opened a slow investigation.'},
        {t:'Publish everything and prosecute',next:{id:'a2_scandal_after',days:16},cost:{coins:.03},fx:{appr:+2,min:{sec:+1}},log:'You published the files and sent the case to court.'}]});
+
+ST.b({id:'a2_draft',cat:'military',from:'Defence ministry',gap:4,hard:98,lapse:12,
+ title:'The draft',
+ text:'The general staff wants two more classes called up before the autumn. The universities want their students back in September and have said so in writing.',
+ cause:function(c){return (c.rival?(c.rival.name+' fields about '+c.ra.toFixed(1)+' times your army. '):'')+'Army loyalty is '+Math.round(c.loy)+' of 100 and the treasury covers '+Math.round(c.days)+' days.'},
+ need:function(c){return c.day>=90},
+ adv:{war:'Two more classes and we match them on paper.',fin:'A conscript costs a third of a professional.',ppl:'Every family with a son of nineteen is reading this decision.'},
+ opts:[{t:'Call up two more classes',fx:{army:+0.04,loy:+3,appr:-4,flag:'draft'},next:{id:'a2_draft_after',days:16},log:'You called up two more classes.'},
+       {t:'Pay for a professional corps instead',cost:{coins:.08},fx:{army:+0.03,loy:+6,appr:+1,flag:'professional_army'},log:'You paid for a professional corps instead of a larger draft.'},
+       {t:'Hold the intake and fund the universities',fx:{army:-0.02,loy:-5,appr:+3,min:{eco:+1},flag:'no_draft'},log:'You held the draft and put the money into the universities.'}]});
+
+ST.b({id:'a2_draft_after',cat:'military',chainOnly:1,from:'Defence ministry',
+ title:'The first intake reports',
+ text:'Two classes are in barracks and one of them is short by four hundred names. The recruiters say the lists were never complete. The officers say the lists were sold.',
+ adv:{war:'Four hundred men is a battalion, and the line is measured in battalions.',spy:'Somebody was paid for those names.',ppl:'The families are asking where their sons went.'},
+ opts:[{t:'Punish the recruiters publicly',fx:{appr:+2,loy:-3,min:{sec:+1},flag:'draft_scandal'},log:'You punished the recruiters and published the names.'},
+       {t:'Fill the gap with money and say nothing',cost:{coins:.04},fx:{loy:+4,appr:-1,flag:'draft_paid'},log:'You paid to fill the missing names and said nothing.'}]});
 
 ST.b({id:'a2_storm',cat:'crisis',from:'Your office',gap:8,hard:112,lapse:12,
  title:'The second crisis: {crisis}',

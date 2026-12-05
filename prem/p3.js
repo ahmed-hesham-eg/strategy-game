@@ -720,6 +720,7 @@ function pre(){if(!MY||S.over||!S.day||S.pick||!CD[MY])return;ST.reg();const q=Q
  if(turnAct())return;
  const b=ST.due();if(!b)return;
  if(S.day<q.nextDay)return;
+ if(S.day<((S.calmCh50)||0))return;
  show(b)}
 /* the weekly random director stands aside while a chapter is waiting */
 const _pe=pickEvent10;
@@ -775,7 +776,7 @@ beginGame=function(){const r=_bg.apply(this,arguments);try{P3.st().story={act:1,
 window.P3STORY=ST;
 })();
 
-/* p3_71_act1.js (lane 5): Act I, The first fifty days. Seven chapters, four follow-ups.
+/* p3_71_act1.js (lane 5): Act I, The first fifty days. Nine chapters, five follow-ups.
    Each chapter reads the real state in need() and says the same numbers in cause(). */
 (function(){
 const ST=window.P3S;if(!ST)return;
@@ -785,7 +786,7 @@ const nm=function(c){return c.weak?c.weak.name:'your neighbour'};
 ST.a({n:1,roman:'I',name:'The first fifty days',
  open:'You are in office. The books are worse than the campaign said, the neighbours are testing you, and the army is watching what you pay it. Nothing here is a warm-up: every choice sets a flag the second act reads back to you.',
  goal:'Take the chair, meet the first crisis, and decide what kind of government this is.',
- chapters:['a1_oath','a1_books','a1_neighbour','a1_generals','a1_street','a1_test','a1_review']});
+ chapters:['a1_oath','a1_books','a1_neighbour','a1_cabinet','a1_generals','a1_street','a1_subsidy','a1_test','a1_review']});
 
 ST.b({id:'a1_oath',m:'The tone of your first speech sets how the army, the street and your neighbours read you for the whole term.',cat:'politics',from:'Your office',gap:6,hard:8,lapse:12,
  title:'The oath',
@@ -823,6 +824,24 @@ ST.b({id:'a1_neighbour',m:'Your answer on the border market sets the tone with {
        {t:'Reject the claim in public',fx:{rel:{nb:-6},appr:+2},log:'You rejected the border claim of {nb} in public.'},
        {t:'Leave the letter unanswered',fx:{rel:{nb:-2}},log:'You left the letter from {nb} unanswered.'}]});
 
+ST.b({id:'a1_cabinet',m:'Keeping the old ministers is cheap and looks like the last government. Replacing them costs money and buys you a machine that answers the phone.',cat:'politics',from:'Your office',gap:5,hard:20,lapse:12,
+ title:'The cabinet you inherit',
+ text:'Six of your ministers were appointed by the government you beat. Two of them have already offered to stay, which is either loyalty or a way of keeping the cars.',
+ cause:function(c){return 'Day '+c.day+'. Mood '+Math.round(c.appr)+'% and the treasury covers '+Math.round(c.days)+' days. The opposition holds '+Math.round(c.opp)+'% of the seats.'},
+ need:function(c){return c.day>=14},
+ adv:{fin:'Every new minister arrives with a team and a budget line.',ppl:'The first appointments are read as the real programme.',spy:'Two of the six still report to the party that appointed them.'},
+ opts:[{t:'Keep all six in their chairs',fx:{coins:+0.03,min:{eco:-1},appr:-2,flag:'kept_cabinet'},log:'You kept the inherited ministers in their chairs.'},
+       {t:'Replace them with your own people',cost:{coins:.04},fx:{appr:+3,opp:-2,min:{eco:+1},flag:'own_cabinet'},next:{id:'a1_cabinet_due',days:18},log:'You replaced the inherited ministers with your own people.'},
+       {t:'Keep the two who offered to stay',fx:{appr:+1,opp:+1,min:{sec:+1},flag:'half_cabinet'},log:'You kept the two ministers who offered to stay and replaced the other four.'}]});
+
+ST.b({id:'a1_cabinet_due',m:'A minister with files can be bought, published or ignored, and each one has a price you pay later.',cat:'politics',chainOnly:1,from:'Your office',
+ title:'The minister you replaced',
+ text:'The minister you removed has not gone quietly. He kept copies of what he signed, and a newspaper has started asking what is in them.',
+ adv:{spy:'He has been in the building twice since he left.',ppl:'A sacked minister is a story. A prosecuted one is a week.',fin:'His contracts are still running in three ministries.'},
+ opts:[{t:'Buy his silence with a post abroad',cost:{coins:.03},fx:{appr:-1,flag:'bought_minister'},log:'You bought the minister silence with a post abroad.'},
+       {t:'Publish his files before the paper does',fx:{appr:+3,opp:-2,min:{sec:+1},flag:'published_minister'},log:'You published his files before the paper could.'},
+       {t:'Let the paper run the story',fx:{appr:-3,opp:+2},log:'You let the paper run the story about the minister you sacked.'}]});
+
 ST.b({id:'a1_generals',m:'The generals decide whether you lead the army or it leads you. Each answer buys loyalty at a price.',cat:'military',from:'Defence ministry',gap:7,hard:33,lapse:14,
  title:'The generals ask for a meeting',
  text:'Three corps commanders want to see you together. Officially it is about equipment. In practice it is about whether this government pays on time and who it promotes.',
@@ -857,6 +876,16 @@ ST.b({id:'a1_street_anger',m:'A crowd that keeps coming back is a signal. Talk, 
  opts:[{t:'Settle now, at a higher price',cost:{coins:.07},fx:{appr:+4,opp:-2},log:'You settled with the street at a higher price.'},
        {t:'Clear the square',fx:{appr:-6,opp:+4,flag:'crackdown'},log:'You cleared the square.'}]});
 
+ST.b({id:'a1_subsidy',m:'Bread is the one price everyone can quote from memory. Ending the subsidy saves real money today and costs mood that is hard to win back.',cat:'economy',from:'Treasury',gap:4,hard:44,lapse:12,
+ title:'The bread subsidy',
+ text:'The subsidy on bread costs more this year than the whole ministry of health. The dealers have already priced in a cut and the queues have not.',
+ cause:function(c){return 'The tax rate is '+c.tax+'% and the treasury covers '+Math.round(c.days)+' days. The subsidy is the largest single line in the budget.'},
+ need:function(c){return c.day>=36},
+ adv:{fin:'Every month we keep it is a month the schools do not get.',ppl:'Bread is the one price everyone can quote from memory.',for:'{nb} sells us the wheat and knows exactly how short we are.'},
+ opts:[{t:'End the subsidy this month',fx:{coins:+0.08,appr:-5,opp:+2,flag:'subsidy_cut'},log:'You ended the bread subsidy.'},
+       {t:'Keep it and tax imported wheat',fx:{coins:+0.03,appr:-1,rel:{nb:-5},flag:'wheat_tax'},log:'You kept the subsidy and taxed imported wheat.'},
+       {t:'Keep the price and cut the top half',cost:{coins:.03},fx:{appr:+2,min:{eco:+1},flag:'subsidy_target'},log:'You kept the bread price and cut the subsidy for the top half.'}]});
+
 ST.b({id:'a1_test',m:'This is the first proof of how you govern under pressure. The country remembers what you did on day one of it.',cat:'crisis',from:'Your office',gap:7,hard:50,lapse:12,
  title:'The first crisis: {crisis}',
  text:'It arrived on a Tuesday and it was not the crisis in the plan. {crisisline} The country is watching how fast you answer.',
@@ -888,7 +917,7 @@ ST.b({id:'a1_review',m:'The first review sets your first reputation. It decides 
        {t:'Reshuffle the cabinet',cost:{coins:.04},fx:{appr:+3,opp:-2,flag:'fresh_team'},log:'You reshuffled the cabinet at the first review.'}]});
 })();
 
-/* p3_72_act2.js (lane 5): Act II, The test. Seven chapters, four follow-ups.
+/* p3_72_act2.js (lane 5): Act II, The test. Nine chapters, five follow-ups.
    This act reads back what act I set: the tone of the first speech, the loan, the audit, the purge,
    the crackdown. Options themselves change with those flags (optsFor), so the same chapter is not
    the same chapter twice. */
@@ -899,7 +928,17 @@ const F=function(n){return !!(S.fl10&&S.fl10[n])};
 ST.a({n:2,roman:'II',name:'The test',
  open:'The first fifty days are over. Now the world pushes back: a neighbour tests the border, the price of what you import moves, and the people who kept quiet in the spring have organised. Act I decisions are named back to you here.',
  goal:'Hold the country together while the pressure lands, and keep the army, the street and your friends abroad on the same side.',
- chapters:['a2_pressure','a2_price','a2_square','a2_favour','a2_scandal','a2_storm','a2_verdict']});
+ chapters:['a2_press','a2_pressure','a2_price','a2_square','a2_favour','a2_scandal','a2_draft','a2_storm','a2_verdict']});
+
+ST.b({id:'a2_press',m:'The press decides which of your numbers the country hears first. Answering plainly costs you nothing but a promise you will have to keep.',cat:'media',from:'Your office',gap:6,hard:58,lapse:12,
+ title:'The press corps',
+ text:'The first press conference of the second year is in a room too small for the number of cameras. Three of the questions are about the same file and none of them are about the economy.',
+ cause:function(c){return 'Mood '+Math.round(c.appr)+'%, opposition '+Math.round(c.opp)+'% of the seats, treasury '+Math.round(c.days)+' days.'},
+ need:function(c){return c.day>=54},
+ adv:{ppl:'They will print the first sentence you say and nothing after it.',spy:'Two of the reporters are on somebody else payroll.',for:'Foreign desks read the transcript, not the article.'},
+ opts:[{t:'Take every question and answer plainly',fx:{appr:+3,opp:-1,min:{for:+1},flag:'open_press'},log:'You took every question at the press conference and answered plainly.'},
+       {t:'Read a statement and take two questions',fx:{appr:-1,min:{sec:+1},flag:'tight_press'},log:'You read a statement and took two questions.'},
+       {t:'Move the briefing to a friendly paper',cost:{coins:.03},fx:{appr:+1,opp:+3,flag:'friendly_press'},log:'You moved the briefing to a paper that supports you.'}]});
 
 ST.b({id:'a2_pressure',m:'Moving troops answers force with force; talking keeps room to manoeuvre. {rival} reads every choice as a measure of you.',cat:'military',from:'Defence ministry',gap:7,hard:72,lapse:12,
  title:'{rival} moves on the border',
@@ -958,6 +997,23 @@ ST.b({id:'a2_scandal',m:'A scandal handled openly costs a minister; hidden, it c
  opts:[{t:'Sack the minister on the same day',fx:{appr:+4,opp:-2,min:{eco:+1}},log:'You sacked the minister the day the files appeared.'},
        {t:'Stand by him and investigate slowly',next:{id:'a2_scandal_after',days:14},fx:{appr:-4,opp:+3,flag:'cover_up'},log:'You stood by the minister and opened a slow investigation.'},
        {t:'Publish everything and prosecute',next:{id:'a2_scandal_after',days:16},cost:{coins:.03},fx:{appr:+2,min:{sec:+1}},log:'You published the files and sent the case to court.'}]});
+
+ST.b({id:'a2_draft',m:'Conscripts are cheap and cannot be sent home. Professionals cost money and stay loyal to the budget that pays them.',cat:'military',from:'Defence ministry',gap:4,hard:98,lapse:12,
+ title:'The draft',
+ text:'The general staff wants two more classes called up before the autumn. The universities want their students back in September and have said so in writing.',
+ cause:function(c){return (c.rival?(c.rival.name+' fields about '+c.ra.toFixed(1)+' times your army. '):'')+'Army loyalty is '+Math.round(c.loy)+' of 100 and the treasury covers '+Math.round(c.days)+' days.'},
+ need:function(c){return c.day>=90},
+ adv:{war:'Two more classes and we match them on paper.',fin:'A conscript costs a third of a professional.',ppl:'Every family with a son of nineteen is reading this decision.'},
+ opts:[{t:'Call up two more classes',fx:{army:+0.04,loy:+3,appr:-4,flag:'draft'},next:{id:'a2_draft_after',days:16},log:'You called up two more classes.'},
+       {t:'Pay for a professional corps instead',cost:{coins:.08},fx:{army:+0.03,loy:+6,appr:+1,flag:'professional_army'},log:'You paid for a professional corps instead of a larger draft.'},
+       {t:'Hold the intake and fund the universities',fx:{army:-0.02,loy:-5,appr:+3,min:{eco:+1},flag:'no_draft'},log:'You held the draft and put the money into the universities.'}]});
+
+ST.b({id:'a2_draft_after',m:'A short intake is a discipline problem or a corruption problem, and the army will judge which one you decide it is.',cat:'military',chainOnly:1,from:'Defence ministry',
+ title:'The first intake reports',
+ text:'Two classes are in barracks and one of them is short by four hundred names. The recruiters say the lists were never complete. The officers say the lists were sold.',
+ adv:{war:'Four hundred men is a battalion, and the line is measured in battalions.',spy:'Somebody was paid for those names.',ppl:'The families are asking where their sons went.'},
+ opts:[{t:'Punish the recruiters publicly',fx:{appr:+2,loy:-3,min:{sec:+1},flag:'draft_scandal'},log:'You punished the recruiters and published the names.'},
+       {t:'Fill the gap with money and say nothing',cost:{coins:.04},fx:{loy:+4,appr:-1,flag:'draft_paid'},log:'You paid to fill the missing names and said nothing.'}]});
 
 ST.b({id:'a2_storm',m:'This crisis is yours and nobody will blame the past. The way you handle it is the way you will be remembered.',cat:'crisis',from:'Your office',gap:8,hard:112,lapse:12,
  title:'The second crisis: {crisis}',
@@ -1032,7 +1088,7 @@ const F=function(n){return !!(S.fl10&&S.fl10[n])};
 ST.a({n:3,roman:'III',name:'The long game',
  open:'The pressure of the second act is behind you. What you built in two years either compounds or rots, and the country has started to ask what the plan is.',
  goal:'Turn survival into a plan: the economy, the region and the vote.',
- chapters:['a3_plan','a3_factory','a3_border','a3_vote','a3_graft','a3_winter','a3_verdict']});
+ chapters:['a3_plan','a3_factory','a3_border','a3_tax','a3_vote','a3_graft','a3_emigration','a3_winter','a3_verdict']});
 
 ST.b({id:'a3_plan',m:'The plan commits the coins and the years ahead. A bold plan can fail visibly; a safe plan leaves the country where it is.',cat:'politics',from:'Your office',gap:7,hard:134,lapse:14,
  title:'The plan',
@@ -1067,6 +1123,16 @@ ST.b({id:'a3_border',m:'{rival} is asking what you want. Your answer sets the bo
        {t:'Offer a non aggression treaty',next:{id:'a3_border_after',days:24},fx:{rel:{rival:+9},appr:+1,flag:'treaty'},log:'You offered {rival} a non aggression treaty.'},
        {t:'Bring {patron} into the talks',fx:{rel:{patron:+4,rival:+3}},log:'You brought {patron} into the border talks.'}]});
 
+ST.b({id:'a3_tax',m:'A wider base collects from everyone and is unpopular. A lower rate is popular and leaves a hole. Closing the loopholes costs you the people in this room.',cat:'economy',from:'Treasury',gap:5,hard:143,lapse:14,
+ title:'The tax you promised to change',
+ text:'The plan is paid for out of revenue nobody has voted for yet. Three drafts are on the desk: a wider base, a lower rate, and the loopholes that have not been touched since the last government.',
+ cause:function(c){return 'Tax stands at '+c.tax+'% and the treasury covers '+Math.round(c.days)+' days. The plan needs next year revenue to arrive on time.'},
+ need:function(c){return c.day>=140},
+ adv:{fin:'A lower rate collected properly beats a high rate collected badly.',ppl:'They forgive a tax they can understand.',party:'Three of those loopholes belong to people who sit in your cabinet.'},
+ opts:[{t:'Widen the base and lower the rate',fx:{coins:+0.06,appr:+2,opp:+2,min:{eco:+1},flag:'tax_broad'},log:'You widened the tax base and lowered the rate.'},
+       {t:'Cut the rate now and borrow the difference',fx:{appr:+4,coins:-0.05,flag:'tax_cut'},log:'You cut the tax rate and borrowed the difference.'},
+       {t:'Close the loopholes the party uses',fx:{coins:+0.08,appr:+1,opp:-2,flag:'tax_loophole'},log:'You closed the loopholes the party had been using.'}]});
+
 ST.b({id:'a3_vote',m:'The date of the election is also the date of your judgment. Early, on time or late each carries a political price.',cat:'politics',from:'Interior ministry',gap:7,hard:172,lapse:14,
  title:'The election date',
  text:'{past} The constitution says the vote is due this year and the opposition has begun to say the date out loud.',
@@ -1088,6 +1154,16 @@ ST.b({id:'a3_graft',m:'This time the file came from your own side. Protecting yo
  opts:[{t:'Remove him and publish the file',fx:{appr:+4,opp:-2,min:{sec:+1},clearflag:'dirty'},log:'You removed your own ally and published the file.'},
        {t:'Move him quietly to another post',fx:{appr:-3,opp:+3,flag:'cover_up'},log:'You moved him quietly to another post.'},
        {t:'Let the courts decide',fx:{appr:+1,min:{sec:+1}},log:'You left the matter to the courts.'}]});
+
+ST.b({id:'a3_emigration',m:'Paying them to stay costs the treasury. Letting them go costs the plan. Binding them costs you the young.',cat:'politics',from:'Your office',gap:6,hard:168,lapse:14,
+ title:'The ones who leave',
+ text:'Three foreign companies and a hospital in the Gulf are recruiting the engineers your plan is built on. The passport office has a queue and the universities have started counting who did not come back.',
+ cause:function(c){return 'Mood '+Math.round(c.appr)+'%, opposition '+Math.round(c.opp)+'% of the seats, treasury '+Math.round(c.days)+' days. The plan needs the engineers the country is exporting.'},
+ need:function(c){return c.day>=160},
+ adv:{ppl:'They are not leaving because they are poor. They are leaving because nothing here is finished.',fin:'A graduate who leaves takes the cost of his education with him.',for:'Every one of them is a reference for somebody else country.'},
+ opts:[{t:'Match what they are offered abroad',cost:{coins:.06},fx:{appr:+3,min:{eco:+1},flag:'keep_talent'},log:'You matched the foreign offers and kept the engineers.'},
+       {t:'Let them go and tax the recruiters',fx:{coins:+0.05,appr:-2,min:{eco:-1},flag:'talent_tax'},log:'You let the engineers go and taxed the recruiters.'},
+       {t:'Bond the graduates to five years here',fx:{appr:-4,min:{eco:+1},flag:'graduate_bond'},log:'You bonded the graduates to five years of service.'}]});
 
 ST.b({id:'a3_winter',m:'The cold tests whether the plan was real. Spending now protects people and the treasury; saving leaves them cold.',cat:'crisis',from:'Your office',gap:7,hard:200,lapse:14,
  title:'The hard winter',
@@ -1139,7 +1215,17 @@ ST.b({id:'a3_vote_after',m:'The count decides who holds power. Accept it, challe
 ST.a({n:4,roman:'IV',name:'What you leave',
  open:'The last act is the country after you, and the file the historians will read.',
  goal:'Settle the country and decide what outlasts this government.',
- chapters:['a4_heir','a4_generals','a4_debt','a4_archive','a4_last','a4_final']});
+ chapters:['a4_budget','a4_heir','a4_generals','a4_debt','a4_archive','a4_congress','a4_last','a4_final']});
+
+ST.b({id:'a4_budget',m:'The last budget is the one that outlives you. Every line you protect is a line somebody else loses.',cat:'economy',from:'Treasury',gap:7,hard:218,lapse:14,
+ title:'The last budget',
+ text:'The last budget of this government is being drafted in a room with too many people in it. Every ministry has a queue and a case, and the number at the bottom of the page is the only one that matters.',
+ cause:function(c){return 'The treasury covers '+Math.round(c.days)+' days of spending, mood is '+Math.round(c.appr)+'%, and army loyalty is '+Math.round(c.loy)+' of 100.'},
+ need:function(c){return c.day>=214},
+ adv:{fin:'A solvent country is the only gift that is never returned.',ppl:'They will remember what you protected in the last year.',war:'The army reads the last budget as a promise about the next government.'},
+ opts:[{t:'Balance the books and cut the ministries',fx:{coins:+0.09,appr:-4,min:{eco:-1},loy:-2,flag:'budget_cut'},log:'You balanced the last budget and cut the ministries.'},
+       {t:'Spend it on wages and services',cost:{coins:.09},fx:{appr:+4,min:{hea:+1},flag:'budget_spend'},log:'You spent the last budget on wages and services.'},
+       {t:'Pay down the debt first',cost:{coins:.06},fx:{appr:-1,rel:{patron:+4},min:{for:+1},flag:'budget_debt'},log:'You put the last budget into the debt.'}]});
 
 ST.b({id:'a4_heir',m:'Naming a successor secures the country after you and weakens you today. Silence keeps power and leaves a gap.',cat:'politics',from:'Your office',gap:7,hard:244,lapse:14,
  title:'The question of who comes next',
@@ -1184,6 +1270,16 @@ ST.b({id:'a4_archive',m:'Opening the files rewrites your record and costs allies
  opts:[{t:'Open everything',fx:{appr:+4,opp:-2,flag:'archive_open'},log:'You opened the whole archive to the historians.'},
        {t:'Open it with names removed',fx:{appr:+1},log:'You opened the archive with names removed.'},
        {t:'Seal it for thirty years',fx:{appr:-4,opp:+3,flag:'archive_sealed'},log:'You sealed the archive for thirty years.'}]});
+
+ST.b({id:'a4_congress',m:'The machine that won you two elections is the same machine that will choose your successor. Feeding it costs money. Opening it costs the machine.',cat:'politics',from:'Party headquarters',gap:6,hard:258,lapse:14,
+ title:'The party congress',
+ text:'The party meets next month and the machine has three requests: money for the district offices, the candidate lists left alone, and a promise that the next government remembers who built this one.',
+ cause:function(c){return 'Mood '+Math.round(c.appr)+'%, opposition '+Math.round(c.opp)+'% of the seats, treasury '+Math.round(c.days)+' days. The party holds the offices that count the votes.'},
+ need:function(c){return c.day>=254},
+ adv:{fin:'The districts cost more every year and deliver less every year.',spy:'Two district chairs are counting delegates for a candidate you have not met.',ppl:'Nobody outside this building can name the people asking.'},
+ opts:[{t:'Fund the machine and leave the lists alone',cost:{coins:.05},fx:{appr:+2,opp:+2,flag:'party_funded'},log:'You funded the party machine and left the lists alone.'},
+       {t:'Open the lists to a primary',fx:{appr:+3,opp:-3,flag:'party_open'},log:'You opened the party lists to a primary.'},
+       {t:'Retire the old guard at the congress',fx:{appr:-2,loy:-2,min:{sec:+1},flag:'party_purge'},log:'You retired the old guard at the party congress.'}]});
 
 ST.b({id:'a4_last',m:'The last crisis lands in the quiet month, and the country is looking at you. It is the last test and the one people will retell.',cat:'crisis',from:'Your office',gap:7,hard:300,lapse:14,
  title:'The last crisis: {crisis}',
@@ -1404,21 +1500,42 @@ const REC=[
  ['audit','You audited the ministries in the first weeks.'],
  ['debt','You borrowed to meet the first payroll.'],
  ['cut_payroll','You cut the public payroll to close the gap.'],
+ ['kept_cabinet','You kept the ministers the last government appointed.'],
+  ['own_cabinet','You replaced the inherited cabinet with your own people.'],
  ['purge_army','You purged part of the officer corps.'],
  ['young_officers','You promoted the young officers.'],
+ ['subsidy_cut','You ended the bread subsidy.'],
+  ['wheat_tax','You kept the bread subsidy and taxed imported wheat.'],
+  ['subsidy_target','You kept the price of bread and cut the subsidy for the top half.'],
  ['crackdown','You used force on the opposition in the square.'],
  ['ban','You banned the opposition rally.'],
+ ['open_press','You answered every question at the press conference.'],
+  ['friendly_press','You moved the briefings to a paper that supported you.'],
  ['cover_up','You protected your own people at least once.'],
  ['dirty','You spared a company the courts should have reached.'],
+ ['draft','You called up two more classes.'],
+  ['professional_army','You paid for a professional army instead of a larger draft.'],
+  ['no_draft','You held the draft and funded the universities.'],
  ['path_industry','The five year plan led with industry.'],
  ['path_army','The five year plan led with the army.'],
  ['path_trade','The five year plan led with trade and treaties.'],
+ ['tax_broad','You widened the tax base and lowered the rate.'],
+  ['tax_cut','You cut the tax rate and borrowed the difference.'],
+  ['tax_loophole','You closed the loopholes your own party used.'],
  ['fair_vote','You held the vote on time with observers.'],
  ['postponed','You postponed the vote.'],
  ['managed_vote','You held the vote and managed the campaign.'],
+ ['keep_talent','You matched foreign salaries to keep the engineers.'],
+  ['graduate_bond','You bonded the graduates to five years of service.'],
  ['heir_open','You set a date for an open succession contest.'],
+ ['budget_cut','You balanced the last budget by cutting the ministries.'],
+  ['budget_spend','You spent the last budget on wages and services.'],
+  ['budget_debt','You put the last budget into the debt.'],
  ['heir_party','You named your own successor.'],
  ['heir_none','You never answered who comes next.'],
+ ['party_funded','You funded the party machine to the end.'],
+  ['party_open','You opened your party lists to a primary.'],
+  ['party_purge','You retired the old guard at the party congress.'],
  ['gen_loyal','You paid the generals and asked for their word.'],
  ['gen_civil','You put the army under a civilian council.'],
  ['base_deal','You gave your patron a base for the debt.'],
@@ -1647,7 +1764,10 @@ if(/^#p3t75/.test(location.hash)){setTimeout(function(){const out={err:[]};
   P3.testGame('EGY');P3.st().tut={i:0,done:1};closeModal();S.hoff=1;S.speed=0;ST.reg();
   const seen={},acts=[];let guard=0,k=0;
   while(S.day<460&&!S.over&&guard++<900){tickDay();
-   if(S.scene9&&ST.byId(S.scene9.id)){const id=S.scene9.id;const b=ST.byId(id);seen[id]=(seen[id]||0)+1;openScene9();pick9((k++)%(b.opts.length))}
+   if(S.scene9){const id=S.scene9.id;const b=ST.byId(id);
+    const n=b?(b.opts||[]).length:((EVENTS.find(function(x){return x.id===id})||{}).opts||[]).length||1;
+    if(b)seen[id]=(seen[id]||0)+1;
+    try{openScene9();pick9((k++)%n)}catch(e){S.scene9=null}}
    const a=S.p3.story.act;if(acts[acts.length-1]!==a)acts.push(a)}
   out.acts=acts.join('>');out.day=S.day;out.over=S.over||'';out.played=Object.keys(seen).length;
   [3,4].forEach(function(n){const a=ST.actOf(n);const d=a.chapters.filter(function(id){return S.p3.story.done[id]}).length;out['act'+n]=d+'/'+a.chapters.length;if(d!==a.chapters.length)out.err.push('act '+n+' not finished '+d+'/'+a.chapters.length)});
@@ -1664,8 +1784,10 @@ if(/^#p3t76/.test(location.hash)){setTimeout(function(){const out={err:[]};
   const AR=/[\u0600-\u06FF]/;
   /* 1. play the whole story; the ending opens by itself, once */
   let guard=0,k=0,opened=0,firstDay=0;const _e=ST.ending;ST.ending=function(){opened++;if(!firstDay)firstDay=S.day;return _e.apply(this,arguments)};
-  while(S.day<480&&!S.over&&guard++<900){tickDay();
-   if(S.scene9&&ST.byId(S.scene9.id)){const b=ST.byId(S.scene9.id);openScene9();pick9((k++)%(b.opts.length))}
+  while(S.day<480&&!S.over&&guard++<1200){tickDay();
+   if(S.scene9){const b=ST.byId(S.scene9.id);
+    const n=b?(b.opts||[]).length:((EVENTS.find(function(x){return x.id===S.scene9.id})||{}).opts||[]).length||1;
+    try{openScene9();pick9((k++)%n)}catch(e){S.scene9=null}}
    if(document.querySelector('.dlg')&&ST.endOpen)closeModal()}
   out.opened=opened;out.day=firstDay;if(opened!==1)out.err.push('ending opened '+opened+' times');
   out.kind=ST.endKind();if(!out.kind)out.err.push('no ending reached');
@@ -2508,12 +2630,12 @@ const TURN=35; /* below this they are ready to turn: resign, leak, defect or wor
 
 /* what each one remembers, and what it costs them */
 const CARES={
- gen:{purge_army:[-26,'You purged the officer corps and did not tell me first.'],gen_loyal:[+18,'You backed the officers who stood by you.'],gen_civil:[-12,'You used the army for police work.'],cut_payroll:[-8,'You cut pay while the army held the border.'],young_officers:[+8,'You promoted the young officers.'],path_army:[+12,'You made the army the lead of the plan.'],crackdown:[+5,'You let the army restore order when asked.'],war_lost:[-14,'You spent the army and lost.']},
- fin:{audit:[+15,'You ordered the audit I asked for.'],debt:[-14,'You borrowed without a repayment plan.'],bad_debt:[-12,'You rescheduled a loan and left me to explain it.'],second_bailout:[-10,'A second bailout, and again nobody asked me.'],last_bailout:[-8,'The last bailout came from my own budget.'],cut_payroll:[+7,'You cut the payroll when the gap opened.'],path_industry:[+10,'You put industry at the front of the plan.'],foreign_plant:[-6,'You gave the plant away without a tax line.'],rebuild:[+6,'You funded the rebuild properly.']},
- spy:{crackdown:[+12,'You let the service do its work.'],arrests:[+10,'You backed the arrests.'],purge_army:[-8,'The purge cost me two of my best officers.'],archive_sealed:[+8,'You kept the archive closed.'],archive_open:[-10,'You opened the archive to everyone.'],dirty:[-15,'Your people were dirty and I found out with the press.'],cover_up:[+10,'You covered it, and I did it.'],silent:[-6,'You said nothing when they named my service.']},
- party:{tone_bread:[+6,'You promised work and bread.'],tone_law:[+6,'You promised law and unity.'],tone_iron:[-4,'You promised order, not the party.'],managed_vote:[+12,'You let the machine deliver the vote.'],fair_vote:[-10,'You let a fair vote decide and we nearly lost.'],heir_party:[+15,'You named a successor from the party.'],heir_open:[-12,'You opened the succession to anyone.'],heir_none:[-8,'You left the succession to chance.'],postponed:[-6,'You postponed the vote we had prepared.'],boast:[-8,'You took the credit the party earned.']},
- for:{treaty:[+12,'You kept the treaty.'],guarantee:[+8,'You took the guarantee and did not squander it.'],path_trade:[+10,'You made trade and treaties the lead.'],foreign_plant:[+4,'The plant brought the consortium closer.'],base_deal:[+6,'You signed the base deal I negotiated.'],tone_iron:[-8,'You spoke of strength and my envoys paid for it.'],bad_debt:[-8,'A rescheduled loan is a promise broken abroad.'],debt:[-4,'The borrowing is known in every capital.']},
- opp:{crackdown:[-22,'You sent police to a square that was not yet violent.'],arrests:[-15,'You arrested people who had not been charged.'],ban:[-16,'You banned us and called it order.'],fair_vote:[+12,'You accepted a result you could have contested.'],honest:[+8,'You told the country the truth about the books.'],cover_up:[-12,'You covered it up and blamed the press.'],dirty:[-8,'Your people were dirty and you knew.'],managed_vote:[-15,'You managed the vote and called it a victory.'],archive_open:[+8,'You opened the archive.'],archive_sealed:[-8,'You sealed the archive.'],rebuild:[+6,'You rebuilt what the flood took.']}};
+ gen:{purge_army:[-26,'You purged the officer corps and did not tell me first.'],gen_loyal:[+18,'You backed the officers who stood by you.'],gen_civil:[-12,'You used the army for police work.'],cut_payroll:[-8,'You cut pay while the army held the border.'],young_officers:[+8,'You promoted the young officers.'],path_army:[+12,'You made the army the lead of the plan.'],crackdown:[+5,'You let the army restore order when asked.'],war_lost:[-14,'You spent the army and lost.'],draft:[+10,'You found the men the army asked for.'],professional_army:[+14,'You paid for soldiers instead of borrowing our sons.'],no_draft:[-12,'You left the line short to fund a university.'],draft_paid:[+6,'You fixed the shortfall without a scandal.'],budget_cut:[-8,'You cut the army to balance a page.'],budget_spend:[+4,'You spent the last budget on the country, not the barracks.']},
+ fin:{audit:[+15,'You ordered the audit I asked for.'],debt:[-14,'You borrowed without a repayment plan.'],bad_debt:[-12,'You rescheduled a loan and left me to explain it.'],second_bailout:[-10,'A second bailout, and again nobody asked me.'],last_bailout:[-8,'The last bailout came from my own budget.'],cut_payroll:[+7,'You cut the payroll when the gap opened.'],path_industry:[+10,'You put industry at the front of the plan.'],foreign_plant:[-6,'You gave the plant away without a tax line.'],rebuild:[+6,'You funded the rebuild properly.'],kept_cabinet:[+7,'You kept the ministers who knew where the money was.'],own_cabinet:[-5,'Your new ministers are learning the budget from scratch.'],published_minister:[-6,'You published the contracts before I saw them.'],subsidy_cut:[+12,'You ended the subsidy I could not defend.'],subsidy_target:[+6,'You targeted the subsidy instead of ending it.'],wheat_tax:[-5,'You taxed the wheat and left me the bill.'],professional_army:[-6,'You bought a professional army and sent me the bill.'],tax_broad:[+12,'You widened the base instead of inventing a rate.'],tax_cut:[-10,'You cut the rate and left me to borrow the difference.'],tax_loophole:[+10,'You closed the loopholes I have been writing about for years.'],keep_talent:[-6,'You matched foreign salaries out of my budget.'],talent_tax:[+8,'You found revenue in the recruiters.'],budget_cut:[+14,'You balanced the last budget.'],budget_spend:[-12,'You spent the last reserve on wages.'],budget_debt:[+10,'You paid the debt before the party asked.']},
+ spy:{crackdown:[+12,'You let the service do its work.'],arrests:[+10,'You backed the arrests.'],purge_army:[-8,'The purge cost me two of my best officers.'],archive_sealed:[+8,'You kept the archive closed.'],archive_open:[-10,'You opened the archive to everyone.'],dirty:[-15,'Your people were dirty and I found out with the press.'],cover_up:[+10,'You covered it, and I did it.'],silent:[-6,'You said nothing when they named my service.'],half_cabinet:[+5,'You kept the two ministers who talked to us.'],friendly_press:[+8,'You stopped briefing the ones who leak.'],open_press:[-6,'You opened the room to the people who print our secrets.'],party_purge:[+6,'You cleared the people who were counting delegates.']},
+ party:{tone_bread:[+6,'You promised work and bread.'],tone_law:[+6,'You promised law and unity.'],tone_iron:[-4,'You promised order, not the party.'],managed_vote:[+12,'You let the machine deliver the vote.'],fair_vote:[-10,'You let a fair vote decide and we nearly lost.'],heir_party:[+15,'You named a successor from the party.'],heir_open:[-12,'You opened the succession to anyone.'],heir_none:[-8,'You left the succession to chance.'],postponed:[-6,'You postponed the vote we had prepared.'],boast:[-8,'You took the credit the party earned.'],own_cabinet:[+10,'You gave the ministries to our own people.'],kept_cabinet:[-8,'You kept the men the last government left behind.'],bought_minister:[+6,'You looked after a man who served the state.'],tight_press:[+6,'You kept the message short and the party in line.'],tax_loophole:[-14,'You closed the loopholes our own people live on.'],party_funded:[+14,'You funded the districts that count the votes.'],party_open:[-12,'You opened the lists to anyone with a following.'],party_purge:[-16,'You retired the people who built this party.']},
+ for:{treaty:[+12,'You kept the treaty.'],guarantee:[+8,'You took the guarantee and did not squander it.'],path_trade:[+10,'You made trade and treaties the lead.'],foreign_plant:[+4,'The plant brought the consortium closer.'],base_deal:[+6,'You signed the base deal I negotiated.'],tone_iron:[-8,'You spoke of strength and my envoys paid for it.'],bad_debt:[-8,'A rescheduled loan is a promise broken abroad.'],debt:[-4,'The borrowing is known in every capital.'],wheat_tax:[-8,'You put a tariff on a neighbour who sells us wheat.'],keep_talent:[+6,'You kept the people your plan needs.'],budget_debt:[+8,'You paid your debts before you left.']},
+ opp:{crackdown:[-22,'You sent police to a square that was not yet violent.'],arrests:[-15,'You arrested people who had not been charged.'],ban:[-16,'You banned us and called it order.'],fair_vote:[+12,'You accepted a result you could have contested.'],honest:[+8,'You told the country the truth about the books.'],cover_up:[-12,'You covered it up and blamed the press.'],dirty:[-8,'Your people were dirty and you knew.'],managed_vote:[-15,'You managed the vote and called it a victory.'],archive_open:[+8,'You opened the archive.'],archive_sealed:[-8,'You sealed the archive.'],rebuild:[+6,'You rebuilt what the flood took.'],own_cabinet:[-4,'You cleared out a government and called it reform.'],subsidy_cut:[-14,'You took the bread out of the poorest kitchen in the country.'],subsidy_target:[+4,'You kept the price of bread.'],friendly_press:[-10,'You chose your press and called it a briefing.'],open_press:[+8,'You answered everything, including the file.'],draft:[-12,'You put nineteen year olds on the border to save a budget line.'],professional_army:[+6,'You paid for the army instead of conscripting our children.'],no_draft:[+10,'You let the students stay at their desks.'],tax_cut:[+6,'You cut the tax and borrowed from our children.'],tax_broad:[-6,'You widened the base to pay for your plan.'],graduate_bond:[-12,'You chained the graduates to the state.'],keep_talent:[+8,'You paid the engineers to stay.'],talent_tax:[+4,'You taxed the people who hire our graduates.'],budget_cut:[-10,'You closed the clinics to balance a page.'],budget_spend:[+8,'You spent it on the people who needed it.'],party_open:[+8,'You opened your own lists before anyone asked.']}};
 
 /* what keeps loyalty up, read from the live state */
 function target(k){
