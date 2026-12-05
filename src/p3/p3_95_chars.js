@@ -263,7 +263,7 @@ const _pd=perDay;
 perDay=function(){const o=_pd.apply(this,arguments);try{if(MY&&o&&on('fin')&&isFinite(o.coins)){const c=Object.assign({},o);c.coins=o.coins*1.02;return c}}catch(e){}return o};
 
 /* ---------- screen ---------- */
-function openTalk(k){
+function openTalk95(k){
  const f=fig(k),r=ROLE[k];
  let h='<div style="display:flex;gap:9px;align-items:center;margin-bottom:6px"><div style="flex:none">'+crest(f,50)+'</div>'
   +'<div><b style="font-size:13px">'+f.n+'</b><div style="font-size:11px;opacity:.85">'+r.t+'</div><div style="font-size:11px">Loyalty <b>'+Math.round(f.loy)+'</b>/100</div></div></div>';
@@ -275,7 +275,7 @@ function openTalk(k){
  f.mem.slice(0,8).forEach(function(m){h+=P3.row('<span style="font-size:11px">Day '+m.d+': '+m.t+'</span>','<span style="font-size:11px;color:'+(m.v>0?'#2e6a2a':'#a81818')+'">'+(m.v>0?'+':'')+m.v+'</span>')});
  P3.card(f.n+' - '+r.t,h);
 }
-function openPeople(){
+function openPeople95(){
  const nar=(window.innerWidth||900)<520;
  const list=all();
  let h=nar?'':'<div style="font-size:10.5px;opacity:.85;margin-bottom:4px">Six people run what you decide. Each one remembers your choices by name, and each one can stop working for you.</div>';
@@ -303,8 +303,8 @@ function openPeople(){
  h+='<div style="font-size:10px;line-height:12px;opacity:.78;margin-top:3px">Above 70 they earn the bonus. Below 35 they turn: a resignation, a leak, a defection, or worse if it is the general.</div>';
  P3.card('Your people',h);
 }
-window.P3CH={open:openPeople,talk:openTalk,all:all,fig:fig,resolve:resolve,fire:fire,apply:apply,tick:tick,target:target,replace:replace};
-P3.reg('people','Your people','Six named figures: the general, the finance minister, the spymaster, the party chairman, the foreign minister and the opposition leader. They remember your decisions and they can turn.',openPeople,
+window.P3CH={open:openPeople95,talk:openTalk95,all:all,fig:fig,resolve:resolve,fire:fire,apply:apply,tick:tick,target:target,replace:replace};
+P3.reg('people','Your people','Six named figures: the general, the finance minister, the spymaster, the party chairman, the foreign minister and the opposition leader. They remember your decisions and they can turn.',openPeople95,
  function(){const l=all();const bad=l.filter(function(f){return f.loy<TURN}).length;
   const min=Math.round(Math.min.apply(null,l.map(function(f){return f.loy})));
   return bad?(bad+' of six unhappy, lowest '+min):('all six steady, lowest '+min);});
@@ -361,7 +361,7 @@ if(/^#p3t96/.test(location.hash)){setTimeout(function(){const out={err:[]};
    if(!S.scene9)out.err.push('double-fire: a legitimate crisis was blocked by the guard');
    S.scene9=null;f2.cr=null}
   /* the screen lists six */
-  closeModal();openPeople();const t=document.body.innerText;
+  closeModal();P3CH.open();const t=document.body.innerText;
   out.screen=/Your people/.test(t)&&L.every(function(f){return t.indexOf(f.n)>=0});
   if(!out.screen)out.err.push('screen missing a figure');closeModal();
   /* stability */

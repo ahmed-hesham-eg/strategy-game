@@ -41,7 +41,13 @@ function pct(v){return Math.round(v)+'%'}
 function portrait(k,sz,ring){
  const f=fig(k);sz=sz||56;
  let svg='';
- try{svg=(window.LEAD26&&LEAD26.face)?LEAD26.face({h:hash('p97'+k+(f.n||'')),g:sex(k)},sz):''}catch(e){}
+ let hh=hash('p97'+k+(f.n||''));
+ if(sex(k)==='f')hh=(hh|(1<<18));            /* the shipped face() draws a beard when these bits are 0 */
+ try{svg=(window.LEAD26&&LEAD26.face)?LEAD26.face({h:hh,g:sex(k)},sz):''}catch(e){}
+ if(svg&&sex(k)==='f'){                       /* the shipped face() has no female variant, so the hair and the earrings are drawn here, in the same 100x100 bust */
+  const hair=['#2a1d14','#4a3322','#7a5a34','#b9b3a8','#1b1b1b','#8a4a22'][(hh>>>5)%6];
+  svg=String(svg).replace('</svg>','<path d="M31 42c-3-24 9-32 19-32s22 8 19 32c1 16-3 25-7 29h-7c4-9 6-18 6-26-3-9-8-13-11-13s-8 4-11 13c0 8 2 17 6 26h-7c-4-4-8-13-7-29z" fill="'+hair+'"/><circle cx="32.5" cy="52" r="2" fill="#d9b45a"/><circle cx="67.5" cy="52" r="2" fill="#d9b45a"/></svg>');
+ }
  if(!svg){const ini=String(f.n||'?').split(/\s+/).map(function(w){return w.charAt(0)}).slice(0,2).join('').toUpperCase();
   svg='<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 40 40"><rect width="40" height="40" fill="#d8cbaa"/><text x="20" y="26" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#4a3712">'+ini+'</text></svg>'}
  const bd=ring?'3px':'2px';
@@ -661,6 +667,9 @@ CH.replace=function(f){
  return r;
 };
 CH.open=openPeople;CH.talk=openTalk;
+/* the menu entry was registered by pk75 against its own screen; point it at this one so the
+   player's route and the function are the same route */
+try{const e=(P3.sys||[]).filter(function(x){return x.id==='people'})[0];if(e){e.fn=openPeople;e.desc='Six named figures who remember what you did: the general, the finance minister, the spymaster, the party chairman, the foreign minister and the opposition leader. Each keeps a file on your choices, sends a demand, and can refuse or turn.'}}catch(e){}
 window.P3CH2={open:openPeople,talk:openTalk,letter:openLetter,answer:answer,overrule:overrule,ask:ask,replace:replace,
  portrait:portrait,stance:stance,stanceLine:stanceLine,mem:memAll,acts:memAdd,watch:watch,
  fire:fireDemand,demandOpen:demandOpen,release:releaseHeld,peopleLine:peopleLine,ACTS:ACTS,DEMAND:DEMAND,
@@ -688,6 +697,29 @@ if(/^#p3t97y$/.test(location.hash)){setTimeout(function(){
 },1600)}
 
 
+
+
+if(/^#p3t97y3$/.test(location.hash)){setTimeout(function(){
+ const out={err:[]};
+ try{
+  P3.testGame('EGY');P3.st().tut={i:0,done:1};closeModal();S.hoff=1;S.speed=0;
+  S.p3.story.nextDay=99999;S.d24next=99999;S.calm50=0;S.scene9=null;
+  fig('party').loy=52;
+  const ent=(P3.sys||[]).filter(function(x){return x.id==='people'})[0];out.nsys=(P3.sys||[]).filter(function(x){return x.id==='people'}).length;if(ent)ent.fn();
+  const d0=document.querySelector('#f2 .dlg');out.list=!!d0&&/Your people/.test(d0.innerText);
+  const b=[].slice.call(document.querySelectorAll('#f2 .dlg div')).filter(function(e){return e.textContent==='Talk'&&/party/.test(e.getAttribute('onclick')||'')})[0];
+  out.btn=!!b;if(b)b.click();
+  const d=document.querySelector('#f2 .dlg'),t=d?d.innerText:'';
+  out.title=(t.split('\n')[0]||'').slice(0,40);
+  out.ask=(t.match(/Ask what [a-z]+ needs/)||['none'])[0];
+  out.mem=(t.match(/What [a-z]+ remembers/)||['none'])[0];
+  out.rep=(t.match(/Replace [a-z]+/)||['none'])[0];
+  const hh=hash('p97party'+(fig('party').n||''));
+  const sf=String(LEAD26.face({h:hh,g:'f'},40)),sm=String(LEAD26.face({h:hh,g:'m'},40));
+  out.fem_diff=sf!==sm;out.p=String(portrait('party',40));out.hasFemMark=out.p.indexOf('#b02848')>=0;
+ }catch(e){out.err.push(String(e&&e.message||e))}
+ P3.report('P3T97Y3',out);
+},1700)}
 
 /* ---------- 10. the gate ---------- */
 if(/^#p3t97$/.test(location.hash)){setTimeout(function(){

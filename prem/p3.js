@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('p3.js@20261205180000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('p3.js@20261205184000');/*bld*/
 
 /* p3_10_core.js (builder 2, phase 3, ideas 21-32): shared helpers, state S.p3 and the "Grand strategy" hub (Menu > Grand strategy).
    Every phase-3 system registers a screen here with P3.reg(). All state lives in S.p3 so it is saved and loaded with the game. */
@@ -2874,7 +2874,7 @@ const _pd=perDay;
 perDay=function(){const o=_pd.apply(this,arguments);try{if(MY&&o&&on('fin')&&isFinite(o.coins)){const c=Object.assign({},o);c.coins=o.coins*1.02;return c}}catch(e){}return o};
 
 /* ---------- screen ---------- */
-function openTalk(k){
+function openTalk95(k){
  const f=fig(k),r=ROLE[k];
  let h='<div style="display:flex;gap:9px;align-items:center;margin-bottom:6px"><div style="flex:none">'+crest(f,50)+'</div>'
   +'<div><b style="font-size:13px">'+f.n+'</b><div style="font-size:11px;opacity:.85">'+r.t+'</div><div style="font-size:11px">Loyalty <b>'+Math.round(f.loy)+'</b>/100</div></div></div>';
@@ -2886,7 +2886,7 @@ function openTalk(k){
  f.mem.slice(0,8).forEach(function(m){h+=P3.row('<span style="font-size:11px">Day '+m.d+': '+m.t+'</span>','<span style="font-size:11px;color:'+(m.v>0?'#2e6a2a':'#a81818')+'">'+(m.v>0?'+':'')+m.v+'</span>')});
  P3.card(f.n+' - '+r.t,h);
 }
-function openPeople(){
+function openPeople95(){
  const nar=(window.innerWidth||900)<520;
  const list=all();
  let h=nar?'':'<div style="font-size:10.5px;opacity:.85;margin-bottom:4px">Six people run what you decide. Each one remembers your choices by name, and each one can stop working for you.</div>';
@@ -2914,8 +2914,8 @@ function openPeople(){
  h+='<div style="font-size:10px;line-height:12px;opacity:.78;margin-top:3px">Above 70 they earn the bonus. Below 35 they turn: a resignation, a leak, a defection, or worse if it is the general.</div>';
  P3.card('Your people',h);
 }
-window.P3CH={open:openPeople,talk:openTalk,all:all,fig:fig,resolve:resolve,fire:fire,apply:apply,tick:tick,target:target,replace:replace};
-P3.reg('people','Your people','Six named figures: the general, the finance minister, the spymaster, the party chairman, the foreign minister and the opposition leader. They remember your decisions and they can turn.',openPeople,
+window.P3CH={open:openPeople95,talk:openTalk95,all:all,fig:fig,resolve:resolve,fire:fire,apply:apply,tick:tick,target:target,replace:replace};
+P3.reg('people','Your people','Six named figures: the general, the finance minister, the spymaster, the party chairman, the foreign minister and the opposition leader. They remember your decisions and they can turn.',openPeople95,
  function(){const l=all();const bad=l.filter(function(f){return f.loy<TURN}).length;
   const min=Math.round(Math.min.apply(null,l.map(function(f){return f.loy})));
   return bad?(bad+' of six unhappy, lowest '+min):('all six steady, lowest '+min);});
@@ -2972,7 +2972,7 @@ if(/^#p3t96/.test(location.hash)){setTimeout(function(){const out={err:[]};
    if(!S.scene9)out.err.push('double-fire: a legitimate crisis was blocked by the guard');
    S.scene9=null;f2.cr=null}
   /* the screen lists six */
-  closeModal();openPeople();const t=document.body.innerText;
+  closeModal();P3CH.open();const t=document.body.innerText;
   out.screen=/Your people/.test(t)&&L.every(function(f){return t.indexOf(f.n)>=0});
   if(!out.screen)out.err.push('screen missing a figure');closeModal();
   /* stability */
@@ -3027,7 +3027,13 @@ function pct(v){return Math.round(v)+'%'}
 function portrait(k,sz,ring){
  const f=fig(k);sz=sz||56;
  let svg='';
- try{svg=(window.LEAD26&&LEAD26.face)?LEAD26.face({h:hash('p97'+k+(f.n||'')),g:sex(k)},sz):''}catch(e){}
+ let hh=hash('p97'+k+(f.n||''));
+ if(sex(k)==='f')hh=(hh|(1<<18));            /* the shipped face() draws a beard when these bits are 0 */
+ try{svg=(window.LEAD26&&LEAD26.face)?LEAD26.face({h:hh,g:sex(k)},sz):''}catch(e){}
+ if(svg&&sex(k)==='f'){                       /* the shipped face() has no female variant, so the hair and the earrings are drawn here, in the same 100x100 bust */
+  const hair=['#2a1d14','#4a3322','#7a5a34','#b9b3a8','#1b1b1b','#8a4a22'][(hh>>>5)%6];
+  svg=String(svg).replace('</svg>','<path d="M31 42c-3-24 9-32 19-32s22 8 19 32c1 16-3 25-7 29h-7c4-9 6-18 6-26-3-9-8-13-11-13s-8 4-11 13c0 8 2 17 6 26h-7c-4-4-8-13-7-29z" fill="'+hair+'"/><circle cx="32.5" cy="52" r="2" fill="#d9b45a"/><circle cx="67.5" cy="52" r="2" fill="#d9b45a"/></svg>');
+ }
  if(!svg){const ini=String(f.n||'?').split(/\s+/).map(function(w){return w.charAt(0)}).slice(0,2).join('').toUpperCase();
   svg='<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 40 40"><rect width="40" height="40" fill="#d8cbaa"/><text x="20" y="26" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#4a3712">'+ini+'</text></svg>'}
  const bd=ring?'3px':'2px';
@@ -3603,7 +3609,7 @@ function replace(k){
  CH.replace(f);
  syncCab();
  try{wnews('A new '+ROLES[k].toLowerCase()+' takes office.')}catch(e){}
- try{closeModal();openPeople()}catch(e){}
+ try{closeModal();P3CH.open()}catch(e){}
  updHUD();
 }
 function CFG14fire(){try{return CFG14.fireCost||1}catch(e){return 1}}
@@ -3633,6 +3639,9 @@ CH.replace=function(f){
  return r;
 };
 CH.open=openPeople;CH.talk=openTalk;
+/* the menu entry was registered by pk75 against its own screen; point it at this one so the
+   player's route and the function are the same route */
+try{const e=(P3.sys||[]).filter(function(x){return x.id==='people'})[0];if(e){e.fn=openPeople;e.desc='Six named figures who remember what you did: the general, the finance minister, the spymaster, the party chairman, the foreign minister and the opposition leader. Each keeps a file on your choices, sends a demand, and can refuse or turn.'}}catch(e){}
 window.P3CH2={open:openPeople,talk:openTalk,letter:openLetter,answer:answer,overrule:overrule,ask:ask,replace:replace,
  portrait:portrait,stance:stance,stanceLine:stanceLine,mem:memAll,acts:memAdd,watch:watch,
  fire:fireDemand,demandOpen:demandOpen,release:releaseHeld,peopleLine:peopleLine,ACTS:ACTS,DEMAND:DEMAND,
@@ -3660,6 +3669,29 @@ if(/^#p3t97y$/.test(location.hash)){setTimeout(function(){
 },1600)}
 
 
+
+
+if(/^#p3t97y3$/.test(location.hash)){setTimeout(function(){
+ const out={err:[]};
+ try{
+  P3.testGame('EGY');P3.st().tut={i:0,done:1};closeModal();S.hoff=1;S.speed=0;
+  S.p3.story.nextDay=99999;S.d24next=99999;S.calm50=0;S.scene9=null;
+  fig('party').loy=52;
+  const ent=(P3.sys||[]).filter(function(x){return x.id==='people'})[0];out.nsys=(P3.sys||[]).filter(function(x){return x.id==='people'}).length;if(ent)ent.fn();
+  const d0=document.querySelector('#f2 .dlg');out.list=!!d0&&/Your people/.test(d0.innerText);
+  const b=[].slice.call(document.querySelectorAll('#f2 .dlg div')).filter(function(e){return e.textContent==='Talk'&&/party/.test(e.getAttribute('onclick')||'')})[0];
+  out.btn=!!b;if(b)b.click();
+  const d=document.querySelector('#f2 .dlg'),t=d?d.innerText:'';
+  out.title=(t.split('\n')[0]||'').slice(0,40);
+  out.ask=(t.match(/Ask what [a-z]+ needs/)||['none'])[0];
+  out.mem=(t.match(/What [a-z]+ remembers/)||['none'])[0];
+  out.rep=(t.match(/Replace [a-z]+/)||['none'])[0];
+  const hh=hash('p97party'+(fig('party').n||''));
+  const sf=String(LEAD26.face({h:hh,g:'f'},40)),sm=String(LEAD26.face({h:hh,g:'m'},40));
+  out.fem_diff=sf!==sm;out.p=String(portrait('party',40));out.hasFemMark=out.p.indexOf('#b02848')>=0;
+ }catch(e){out.err.push(String(e&&e.message||e))}
+ P3.report('P3T97Y3',out);
+},1700)}
 
 /* ---------- 10. the gate ---------- */
 if(/^#p3t97$/.test(location.hash)){setTimeout(function(){
@@ -3805,7 +3837,7 @@ if(/^#p3t97f/.test(location.hash)){setTimeout(function(){
   const m=(S.inbox10||[])[0];
   out.month=/Your people\./.test(String(m&&m.body));
   if(!out.month)out.err.push('the monthly letter does not carry a line from them');
-  openPeople();
+  P3CH.open();
   const d=document.querySelector('#f2 .dlg');
   out.screen=!!d&&KEYS.every(function(k){return String(d.innerText).indexOf(fig(k).n)>=0});
   if(!out.screen)out.err.push('the screen is missing a figure');
