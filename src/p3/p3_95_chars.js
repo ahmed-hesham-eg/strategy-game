@@ -59,13 +59,16 @@ function target(k){
 /* ---------- one figure ---------- */
 function mkFig(k,salt){
  const r=ROLE[k];
+ const part=function(n){const w=String(n||'').split(/\s+/);return {f:(w[0]||'').toLowerCase(),s:(w[w.length-1]||'').toLowerCase()}};
+ const prev=CH.fig[k]&&CH.fig[k].n;
  const clash=function(name){
   if(!name)return false;
-  const sur=name.split(/\s+/).pop().toLowerCase();
+  const p=part(name);
+  if(prev){const q=part(prev);if(p.f===q.f||p.s===q.s)return true}
   return ROLES.some(function(x){
    if(x.k===k||!CH.fig[x.k]||!CH.fig[x.k].n)return false;
-   const o=CH.fig[x.k].n;
-   return o.toLowerCase()===name.toLowerCase()||o.split(/\s+/).pop().toLowerCase()===sur});
+   const q=part(CH.fig[x.k].n);
+   return p.f===q.f||p.s===q.s});
  };
  let L=null,t=0;
  while(t<60){
@@ -272,19 +275,29 @@ function openTalk(k){
 function openPeople(){
  const list=all();
  let h='<div style="font-size:10.5px;opacity:.85;margin-bottom:4px">Six people run what you decide. Each one remembers your choices by name, and each one can stop working for you.</div>';
+ const nar=(window.innerWidth||900)<520;
  list.forEach(function(f){
   const r=ROLE[f.k],last=f.mem[0];
   const col=f.loy<TURN?'#b3261e':f.loy>=70?'#2a8a3a':'#b8912f';
-  h+='<div style="display:flex;gap:6px;align-items:center;padding:1px 0;border-bottom:1px solid rgba(120,90,30,.22)">'
-   +'<div style="flex:none">'+crest(f,24)+'</div>'
+  const nm='<b style="font-size:11.5px">'+f.n+'</b>';
+  const rl='<span style="font-size:10px;color:#5a4a28">'+r.t+'</span>';
+  h+='<div style="display:flex;gap:7px;align-items:center;padding:1px 0;border-bottom:1px solid rgba(120,90,30,.22)">'
+   +'<div style="flex:none">'+crest(f,nar?22:24)+'</div>'
    +'<div style="flex:1;min-width:0">'
-   +'<div style="font-size:11px;line-height:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b>'+f.n+'</b> <span style="font-size:9px;opacity:.72">'+r.t+'</span></div>'
-   +'<div style="display:flex;align-items:center;gap:5px;margin-top:2px"><div style="flex:0 0 66%">'+P3.bar(f.loy/100,col,4)+'</div>'
-   +'<div style="flex:none;font-size:9.5px;line-height:9px;color:'+col+'">'+Math.round(f.loy)+'</div></div></div>'
+   +(nar?('<div style="line-height:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+nm+'</div>'
+        +'<div style="display:flex;align-items:center;gap:5px;line-height:11px;margin-top:1px">'
+        +'<div style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+rl+'</div>'
+        +'<div style="flex:none;font-size:11px;font-weight:700;color:#3a2a10">'+Math.round(f.loy)+'</div></div>'
+        +'<div style="margin-top:2px">'+P3.bar(f.loy/100,col,4)+'</div>')
+      :('<div style="line-height:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+nm+' '+rl+'</div>'
+        +'<div style="display:flex;align-items:center;gap:6px;margin-top:2px">'
+        +'<div style="flex:0 1 300px;min-width:48px">'+P3.bar(f.loy/100,col,4)+'</div>'
+        +'<div style="flex:none;font-size:11px;font-weight:700;line-height:11px;color:#3a2a10">'+Math.round(f.loy)+'</div></div>'))
+   +'</div>'
    +'<div style="flex:none;cursor:pointer;font-size:10px;font-weight:700;color:#3a2a10;padding:3px 9px;border-radius:5px;border:1px solid #8a6b22;background:linear-gradient(#f6e4ac,#cfa74f 55%,#a5822f);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 1px rgba(0,0,0,.22);text-shadow:0 1px 0 rgba(255,255,255,.3)" onclick="closeModal();P3CH.talk(\''+f.k+'\')">Talk</div>'
    +'</div>';
  });
- h+='<div style="font-size:10px;opacity:.75;margin-top:3px">Above 70 they earn the bonus. Below 35 they turn: a resignation, a leak, a defection, or worse if it is the general.</div>';
+ h+='<div style="font-size:10px;opacity:.78;margin-top:3px'+(nar?'':';white-space:nowrap;overflow:hidden;text-overflow:ellipsis')+'">Above 70 they earn the bonus. Below 35 they turn.</div>';
  P3.card('Your people',h);
 }
 window.P3CH={open:openPeople,talk:openTalk,all:all,fig:fig,resolve:resolve,fire:fire,apply:apply,tick:tick,target:target,replace:replace};
@@ -307,6 +320,8 @@ if(/^#p3t96/.test(location.hash)){setTimeout(function(){const out={err:[]};
   L.forEach(function(f){if(!f.n||!isFinite(f.loy))out.err.push('bad figure '+f.k)});
   const sur=L.map(function(f){return f.n.split(/\s+/).pop().toLowerCase()});
   if(new Set(sur).size!==L.length)out.err.push('two figures share a surname');
+  const fst=L.map(function(f){return f.n.split(/\s+/)[0].toLowerCase()});
+  if(new Set(fst).size!==L.length)out.err.push('two figures share a first name');
   if(new Set(L.map(function(f){return Math.round(f.loy)})).size<4)out.err.push('starting loyalty looks cloned');
   /* memory: a story flag moves the right person */
   const g0=fig('gen').loy;S.fl10=S.fl10||{};S.fl10.purge_army=1;S.day=Math.max(S.day||0,2);tick();
