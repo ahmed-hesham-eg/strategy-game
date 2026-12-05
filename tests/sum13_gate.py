@@ -40,6 +40,15 @@ for(var i=0;i<seeds.length;i++){S.taxes=seeds[i][0];S.taxr=seeds[i][1];S.appr=se
  // Borrow and Repay rows hold at a huge debt
  ex().debt=1157820000;S.coins=1e9;openNation('bud');await sl(200);
  [].slice.call(document.querySelectorAll('.sbody .row')).filter(function(r){return /^(Borrow|Repay) /.test(r.firstChild.textContent)}).forEach(function(r){var b=r.querySelector('.btn'),rr=r.getBoundingClientRect(),br=b.getBoundingClientRect(),lr=r.firstChild.getBoundingClientRect();n++;if(br.bottom>rr.bottom+1||br.top<rr.top-1||lr.height>24)bad.push(r.firstChild.textContent+' clips: button '+Math.round(br.top)+'-'+Math.round(br.bottom)+' row '+Math.round(rr.top)+'-'+Math.round(rr.bottom)+' label h '+Math.round(lr.height))});
+ // one name everywhere, incl. the money tooltip; no stale names left in the source; axis reads day-month; Borrow at 1e18
+ var src=document.documentElement.outerHTML;n++;if(/Other income \(mines|Buildings, trade, other|Other income and modifiers/.test(src))bad.push('stale name for the balancing figure still in the page source');
+ var NM='Other items (balancing figure)';
+ [1,-1].forEach(function(sg){var t0=document.getElementById('inc50');if(t0)t0.remove();var pd0=perDay;S.taxes=300;perDay=function(){var o=pd0.apply(this,arguments);return Object.assign({},o,{coins:(S.taxes*(S.taxr||20)/20)-upkeep18()-(ex().debt*.0004*(1+ex().rate/10))+sg*50})};incomeTip22();perDay=pd0;var t=document.getElementById('inc50');var names=t?[].slice.call(t.querySelectorAll('.r span')).map(function(e){return e.firstChild.textContent}):[];n++;if(names.indexOf(NM)<0)bad.push('tooltip (oth '+(sg>0?'+':'-')+') has no row named "'+NM+'": '+names.join('|'));var o2=[].slice.call(t?t.querySelectorAll('.r'):[]).filter(function(r){return r.firstChild.firstChild.textContent===NM})[0];if(o2){var b=o2.querySelector('b');n++;if(sgn(b.textContent)<0&&isGreen(getComputedStyle(b).color))bad.push('tooltip plug negative in green');}if(t)t.remove()});
+ S.fin12=[{d:0,tax:3000,oth:1000,min:900,int:0,net:3100},{d:30,tax:3000,oth:1000,min:900,int:0,net:3100}];openNation('bud');await sl(200);
+ var tx=[].slice.call(document.querySelectorAll('.sbody svg text')).map(function(e){return e.textContent});n++;if(!tx.length||tx.some(function(x){return !/^\d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)$/.test(x)}))bad.push('chart axis labels not day-month: '+tx.join('|'));
+ ex().debt=1e18;S.coins=1e18;openNation('bud');await sl(200);
+ [].slice.call(document.querySelectorAll('.sbody .row')).filter(function(r){return /^(Borrow|Repay) /.test(r.firstChild.textContent)}).forEach(function(r){var b=r.querySelector('.btn'),rr=r.getBoundingClientRect(),br=b.getBoundingClientRect(),lr=r.firstChild.getBoundingClientRect();n++;if(br.bottom>rr.bottom+1||br.top<rr.top-1||br.right>rr.right+1||lr.right>br.left+1||lr.height>24||/e\+|\d{7,}B|\.\dB/.test(r.firstChild.textContent))bad.push('1e18 '+r.firstChild.textContent+' clips: label r '+Math.round(lr.right)+' button l '+Math.round(br.left)+' row r '+Math.round(rr.right)+' h '+Math.round(lr.height))});
+
 }
 return JSON.stringify({n:n,bad:bad,err:window.ERRSUM13||null})})()
 """
