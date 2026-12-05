@@ -313,3 +313,6 @@ html body .dlg.own34 .sbody.ow34:not(#z){padding-bottom:clamp(12px,2.9vw,40px)!i
 html body .dlg>.bn .m3fl:not(#z){top:-3px!important}
 html body .dlg>.bn .m3fl.m3l:not(#z){left:calc(-14px - 1.8%)!important}
 html body .dlg>.bn .m3fl.m3r:not(#z){right:calc(-14px - 1.8%)!important}
+
+/* the panel's own parchment is about 30 levels darker than ref03's at the same spot inside the panel (ours 208,184,149 under the chips row, ref03 236,216,180, ref21 235,217,182), which is why ref21's own olive reads fainter on ours: the word is the ref's colour, the parchment under it was not. Lighten this dialog's parchment to the ref's tone and leave every other dialog alone */
+html body .dlg.own34:not(#z){background-image:linear-gradient(rgb(238,219,184),rgb(230,210,172))!important}
