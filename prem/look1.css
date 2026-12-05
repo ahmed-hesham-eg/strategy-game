@@ -241,3 +241,10 @@ html body .ov>.dlg.sheet>.bkb:not(#z){width:34px!important;height:34px!important
   html body .dlg.own34 .ow34row:not(#z){margin:0!important;padding:2px 12px!important}
   html body .dlg.own34 .ow34stats:not(#z){padding:0 0 4px!important}
 }
+/* an even shorter landscape frame (844x390) takes one more notch so the panel still fits without scrolling */
+@media (max-height:400px){
+  html body .dlg.own34 .ow34row:not(#z){padding:0 12px!important}
+  html body .dlg.own34 .ow34stats:not(#z){padding:0!important}
+  html body .dlg.own34 .bn:not(#z){margin-top:2px!important}
+  html body .dlg.own34 .mfoot:not(#z){padding:4px 10px 4px!important}
+}
