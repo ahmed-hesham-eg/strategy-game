@@ -661,3 +661,7 @@ conditional is open, consumed so a run does not repeat one.
 - touch-action: manipulation on html, body and the controls, so the browser stops holding a tap to see whether it is the first half of a double-tap. This only removes double-tap zoom; pinch-zoom is untouched, and the viewport meta is left exactly as it was - user scaling is an accessibility decision, not ours to change tonight.
 - Gate #touch82 asserts it: every visible control it samples reports touch-action manipulation, and at least six controls must be on screen for the check to count.
 - Open, reported by the verifier and not fixed in this build: with a panel open a tap on the bottom nav row is delivered twice (scrim gets the press, the nav button underneath gets the click), and several dialogs' close button sits under the top bar. I could not turn either into a trustworthy measurement yet: my probe took document.querySelector('.dlg'), which returns a stale hidden dialog from a previous screen, so the coordinates it reported were not the visible dialog's. Next build starts by selecting the visible dialog only, then fixes and gates both.
+
+## #27 - pk82 release line (2026-12-05)
+- The verifier's PASS named d2afff1 (stamp 20261205085900). Released to main at the commit that carries this entry, which differs from the verified tree only by this record.
+- Tags: stable-pk82 on the release commit, stable-pre-pk82 on cd23493 (the pk81 release).
