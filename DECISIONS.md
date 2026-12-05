@@ -564,3 +564,20 @@ No repeats in any run. The spread is the events' own conditions, not the clock: 
 find no event whose condition is open. Counting only the world's events (not the characters' own crises),
 the runs are 6, 7 and 6. Next step agreed: a fallback tier of always-eligible events drawn only when nothing
 conditional is open, consumed so a run does not repeat one.
+
+### next steps agreed with the owner (pk77, in this order)
+
+1. repeated character crisis: same figure fires on consecutive days with a new id each day. resolve() stamps
+   f.lastCr on the answer path, so some path clears the card without reaching it. Figures are reachable in a
+   probe as P3CH.fig('fin') (P3CH exposes fig/all/fire/apply/resolve, not the raw store).
+2. newspaper lead: collapse the picture column for all six kinds, headline spans the column, no beige box;
+   six sepia lead pictures go in IDEAS.md.
+3. corruption rebuild: breakdown line with label, sign and amount summing to HUD income, scaling on income
+   and never on the treasury, a visible cost in approval and scandal risk, the Politics figure reading the
+   same number, assertions at 0/15/100, balance logged here.
+4. the speech row hit target and the cold-load first click on New Game.
+5. fallback tier: a due slot that finds nothing eligible draws from a tier of always-eligible world events,
+   consumed so a run does not repeat one, and never outranking a real conditional event. Target: ordinary
+   events in double figures in every run, distinct equal to total, no more than a small share of slots empty.
+   If a dozen is not enough, report the number rather than widening it quietly.
+6. then the gates, crops and the zip.
