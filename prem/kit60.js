@@ -379,10 +379,14 @@ renderBuild=function(){var r=_rb.apply(this,arguments);try{document.querySelecto
   if(typeof S==='undefined'||!S||!S.pick)return;
   var t=ev.target;if(!t||!t.closest||!t.closest('#map'))return;
   if(t.closest('#pickbar,.btn,#top,#bot,#dos60'))return;
-  if(moved)return;
-  if(!window.PKSET)return;   /* the map is still moving: a tap now would resolve against a framing nobody saw */
-  var iso=isoAt(ev.clientX,ev.clientY)||near(ev.clientX,ev.clientY);
+  /* pk119: once the tap is ours it stops here, whatever happens next. It used to return and let fix34's
+     document listener run the old ring walk, so a tap on a moving map still selected a country - a gate
+     that hands the tap to the code it replaces is not a gate. Nothing is selected unless the framing has
+     settled, so a moving map selects nothing at all. */
   ev.stopPropagation();ev.preventDefault();
+  if(moved)return;             /* a pan, not a tap */
+  if(!window.PKSET)return;     /* the map is still moving */
+  var iso=isoAt(ev.clientX,ev.clientY)||near(ev.clientX,ev.clientY);
   if(!iso)return;
   try{onCountry(iso)}catch(e){}
  },true)}catch(e){}})();
