@@ -1,7 +1,7 @@
 {
  "size": "1280x800",
  "tree": "/home/sandbox/sg",
- "commit": "f30513c",
+ "commit": "bae12dd",
  "build50": "20261206560000",
  "gate": "pick17",
  "full": false,
@@ -11,16 +11,16 @@
    "x": 553,
    "y": 490,
    "want": "GHA",
-   "got": "CIV",
-   "note": "integrator table: selected GHA (ring CIV 10px, nearest GHA 2px); observed on this tree: CIV"
+   "got": "GHA",
+   "note": "integrator table: selected GHA (ring CIV 10px, nearest GHA 2px); observed on this tree: GHA"
   },
   {
    "label": "A #7",
    "x": 599,
    "y": 326,
    "want": "FRA",
-   "got": "ITA",
-   "note": "integrator table: selected ITA (ring ITA 6px, nearest FRA 2px); observed on this tree: ITA"
+   "got": "FRA",
+   "note": "integrator table: selected ITA (ring ITA 6px, nearest FRA 2px); observed on this tree: FRA"
   }
  ],
  "rows": [
@@ -29,7 +29,7 @@
    "x": 651,
    "y": 210,
    "want": null,
-   "got": "EST",
+   "got": "FIN",
    "live_selected": "EST",
    "ring": "EST",
    "nearest": "FIN",
@@ -40,7 +40,7 @@
    "x": 561,
    "y": 495,
    "want": null,
-   "got": "NGA",
+   "got": "GHA",
    "live_selected": "NGA",
    "ring": "NGA",
    "nearest": "GHA",
@@ -62,7 +62,7 @@
    "x": 488,
    "y": 464,
    "want": null,
-   "got": "GIN",
+   "got": "GNB",
    "live_selected": "GIN",
    "ring": "GIN",
    "nearest": "SEN",
@@ -73,20 +73,20 @@
    "x": 553,
    "y": 490,
    "want": "GHA",
-   "got": "CIV",
+   "got": "GHA",
    "under": [
-    "GIN"
+    "GHA"
    ],
-   "gate_nearest": "GIN",
+   "gate_nearest": "GHA",
    "gate_nearest_px": 1,
-   "note": "integrator table: selected GHA (ring CIV 10px, nearest GHA 2px); observed on this tree: CIV"
+   "note": "integrator table: selected GHA (ring CIV 10px, nearest GHA 2px); observed on this tree: GHA"
   },
   {
    "label": "A #6 (informational)",
    "x": 592,
    "y": 502,
    "want": null,
-   "got": "GNQ",
+   "got": "STP",
    "live_selected": "GNQ",
    "ring": "GNQ",
    "nearest": "STP",
@@ -97,11 +97,11 @@
    "x": 599,
    "y": 326,
    "want": "FRA",
-   "got": "ITA",
+   "got": "FRA",
    "under": [],
    "gate_nearest": "FRA",
    "gate_nearest_px": 1,
-   "note": "integrator table: selected ITA (ring ITA 6px, nearest FRA 2px); observed on this tree: ITA"
+   "note": "integrator table: selected ITA (ring ITA 6px, nearest FRA 2px); observed on this tree: FRA"
   },
   {
    "label": "A #8 (informational)",
@@ -119,7 +119,7 @@
    "x": 711,
    "y": 317,
    "want": null,
-   "got": "GEO",
+   "got": "RUS",
    "live_selected": "GEO",
    "ring": "GEO",
    "nearest": "RUS",
@@ -130,30 +130,27 @@
    "x": 232,
    "y": 446,
    "want": null,
-   "got": "NIC",
+   "got": "HND",
    "live_selected": "NIC",
    "ring": "NIC",
    "nearest": "HND",
    "nearest_px": 6
   }
  ],
- "fails": [
-  "A #5 (553,490): wanted GHA, got CIV  [under ['GIN'], gate nearest GIN at 1 px]",
-  "A #7 (599,326): wanted FRA, got ITA  [under [], gate nearest FRA at 1 px]"
- ],
+ "fails": [],
  "lines": [
   "ok   A0. the real start path reaches the picker (New Game, Begin, empty name) [ok]",
   "ok   A1. the picker is open (S.pick True)",
   "ok   A2. 10 seeded trials for 1280x800 in the JSON",
-  "     #1 (651,210) ring EST nearest FIN 2px -> EST",
-  "     #2 (561,495) ring NGA nearest GHA 8px -> NGA",
+  "     #1 (651,210) ring EST nearest FIN 2px -> FIN (differs from the live run)",
+  "     #2 (561,495) ring NGA nearest GHA 8px -> GHA (differs from the live run)",
   "     #3 (526,236) ring GBR nearest IRL 8px -> GBR",
-  "     #4 (488,464) ring GIN nearest SEN 8px -> GIN",
-  "FAIL A #5 (553,490): wanted GHA, got CIV  [under ['GIN'], gate nearest GIN at 1 px]",
-  "     #6 (592,502) ring GNQ nearest STP 2px -> GNQ",
-  "FAIL A #7 (599,326): wanted FRA, got ITA  [under [], gate nearest FRA at 1 px]",
+  "     #4 (488,464) ring GIN nearest SEN 8px -> GNB (differs from the live run)",
+  "ok   A #5 (553,490): wanted GHA, got GHA  [under ['GHA'], gate nearest GHA at 1 px]",
+  "     #6 (592,502) ring GNQ nearest STP 2px -> STP (differs from the live run)",
+  "ok   A #7 (599,326): wanted FRA, got FRA  [under [], gate nearest FRA at 1 px]",
   "     #8 (859,329) ring CHN nearest KGZ 6px -> CHN",
-  "     #9 (711,317) ring GEO nearest RUS 6px -> GEO",
-  "     #10 (232,446) ring NIC nearest HND 6px -> NIC"
+  "     #9 (711,317) ring GEO nearest RUS 6px -> RUS (differs from the live run)",
+  "     #10 (232,446) ring NIC nearest HND 6px -> HND (differs from the live run)"
  ]
 }

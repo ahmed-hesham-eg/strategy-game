@@ -348,3 +348,34 @@ renderBuild=function(){var r=_rb.apply(this,arguments);try{document.querySelecto
   var _u2=updHUD;updHUD=function(){var r=_u2.apply(this,arguments);try{br()}catch(e){}return r};
   setInterval(br,500);window.addEventListener('resize',br);br()
 }catch(e){}})();
+/* fix58 (pk119): on the country picker a tap selects the country under the finger, and a tap in a gap
+   selects the nearest one by distance. pk116 fix34 walked 8 angles per ring from 6px out, took the first
+   .cp it met in scan order, and only ran when the tap missed every .cp. Both halves went wrong: a route
+   line drawn over a country swallowed the tap (a tap on Denmark selected Germany), and inside a ring,
+   scan order beat distance (a tap 2px from Sweden selected Finland 6px away). Now the tap asks
+   elementsFromPoint first, so an overlay no longer hides the country under it, and a gap tap searches 32
+   angles at 1px steps from 1px to the cap and takes the country met at the smallest radius. Defended
+   cap: 22px, the same reach fix34 had, so a tap in open ocean still selects nothing. A pointer that
+   moved more than 8px is a pan, not a tap, and is left to the map. */
+(function(){try{
+ var CAP=22,ANG=32,down=null,moved=0;
+ function isoAt(x,y){var st=document.elementsFromPoint(x,y)||[];for(var i=0;i<st.length;i++){var e=st[i];
+  if(!e||!e.dataset||!e.dataset.i||!e.closest)continue;if(!e.closest('#map'))continue;return e.dataset.i}return null}
+ function near(x,y){var best=null,bd=1e9;
+  for(var r=1;r<=CAP;r++){var hit=0;
+   for(var k=0;k<ANG;k++){var q=k*2*Math.PI/ANG;var iso=isoAt(Math.round(x+Math.cos(q)*r),Math.round(y+Math.sin(q)*r));
+    if(!iso)continue;hit=1;if(r<bd){bd=r;best=iso}}
+   if(hit&&r>=bd+2)break}
+  return best}
+ document.addEventListener('pointerdown',function(ev){down=[ev.clientX,ev.clientY];moved=0},true);
+ document.addEventListener('pointermove',function(ev){if(!down)return;if(Math.hypot(ev.clientX-down[0],ev.clientY-down[1])>8)moved=1},true);
+ window.addEventListener('click',function(ev){
+  if(typeof S==='undefined'||!S||!S.pick)return;
+  var t=ev.target;if(!t||!t.closest||!t.closest('#map'))return;
+  if(t.closest('#pickbar,.btn,#top,#bot,#dos60'))return;
+  if(moved)return;
+  var iso=isoAt(ev.clientX,ev.clientY)||near(ev.clientX,ev.clientY);
+  ev.stopPropagation();ev.preventDefault();
+  if(!iso)return;
+  try{onCountry(iso)}catch(e){}
+ },true)}catch(e){}})();

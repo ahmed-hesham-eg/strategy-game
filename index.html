@@ -1809,6 +1809,9 @@ function startGame(){startStep2()}
 function nameDone(){const v=($('#nm').value||'').trim().slice(0,20)||'Commander';S.name=v;try{localStorage.setItem('ws_name',v)}catch(e){}
   const s=$('#start');$('#app').classList.remove('picking');s.classList.add('gone');setTimeout(()=>{s.style.display='none'},400);enterPick()}
 function enterPick(){clearInterval(window._tm);const nm=S.name;S=newState();S.name=nm;S.pick=true;S.sel=null;MY='USA';closeMain();_LY=null;
+  /* pk119: the start screen goes at once. It used to fade for 400ms and stay in the hit stack, so a tap
+     in that window hit the overlay instead of the map. */
+  const s0=$('#start');if(s0){s0.classList.add('gone');s0.style.pointerEvents='none';s0.style.display='none'}
   $('#app').classList.add('picking');const pb=$('#pickbar');pb.style.display='flex';pb.innerHTML='<div class="pkhint">Tap any country on the map to choose it. Drag to move and pinch to zoom.</div>';
   V.k=.2;V.x=MW/2-mproj(10,20)[0]*V.k;V.y=MH/2-mproj(10,20)[1]*V.k;clampV();measure();drawMap()}
 function selectStart(i){const c=CD[i];if(!c)return;S.sel=i;const p=profile(i),t=p.t;const pb=$('#pickbar');
@@ -7035,10 +7038,10 @@ function notes(){try{
  if(!pre)return;
  var d=document.createElement('div');d.id='notesbar';d.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:99999;background:#1f4f5c;color:#fff;border:2px solid #d8b24a;border-radius:10px;padding:10px 14px;font:13px/1.4 Georgia,serif;width:min(560px,calc(100% - 24px));max-height:calc(100vh - 40px);overflow:auto;box-sizing:border-box;box-shadow:0 4px 14px rgba(0,0,0,.6)';
  d.innerHTML='<span style="display:block;line-height:1.35"><b>New in this build</b><br>'
-  +'The Stock list is in three groups now - Resources, Equipment and Food - and prints full figures.<br>'
-  +'The X closes it; there is no title bar and no Close button at the bottom.<br>'
+  +'The first tap on the start map picks the country under your finger; a tap just off a country picks the nearest one.<br>'
+  +'The start screen is gone the moment the map appears, so that first tap always lands on the map.<br>'
   +'GAPS: 10 open.<br>'
-  +'Next: the start-map picker, then the bottom action bar.</span>';
+  +'Next: the bottom action bar.</span>';
  var x=document.createElement('button');x.textContent='Got it';x.style.cssText='font:bold 13px Georgia,serif;padding:6px 14px;border-radius:7px;border:1px solid #6a4a10;background:#f2c24a;color:#2a1a00;min-height:32px;margin-top:6px';x.onclick=function(){d.remove()};d.appendChild(x);
  d.onclick=function(){d.remove()};
  document.body.appendChild(d)}catch(e){}}
