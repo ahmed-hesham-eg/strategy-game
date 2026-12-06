@@ -106,3 +106,8 @@ The red "No deposit" tag and dimmed card for buildings whose resource the countr
 - **Unique:** it lets a player pay prestige to rush a large order instead of a small one, which is a different economy from MA 3's flat fee.
 - **Serves:** the Instantly decision Ahmed has to make after parity, not before it.
 - **Cost:** one flag. No code to write.
+
+## 18. Which rows belong in the Resources group (scope question, not a defect)
+- **What:** ref18 (the MA 3 stock list) shows seven resource rows: Wood, Concrete, Oil, Iron, Rare Earth Metals, Rubber, Uranium, then an Equipment group of Armor, Barrel and Engine. Our Resources group also carries water, salt and food.
+- **Question:** whether the extra three belong in that list, or live elsewhere (food on the population screen, for instance). The refs raise it and do not answer it.
+- **Source:** ref18 and ref16 of the 25 MA 3 refs (`MA3_refs_original`, zip sha256 c26decbc41881c9c7afeeda7ab54bd26be0369a1e2301a46ecca0f59718de573). Nothing changed in the game.
