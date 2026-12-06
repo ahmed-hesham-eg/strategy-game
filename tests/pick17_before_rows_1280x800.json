@@ -1,10 +1,10 @@
 {
  "size": "1280x800",
  "tree": "/tmp/sg_base",
- "commit": "3a57b7e",
- "build50": "20261206560000",
+ "commit": "3ad9e62",
+ "build50": "20261206580000",
  "dirty": false,
- "pkset_present": false,
+ "pkset_present": true,
  "gate": "pick17",
  "full": false,
  "asserted": [
@@ -13,23 +13,23 @@
    "x": 553,
    "y": 490,
    "want": "GHA",
-   "got": "CIV",
-   "note": "integrator table: selected GHA (ring CIV 10px, nearest GHA 2px); observed on this tree: CIV"
+   "got": "GHA",
+   "note": "integrator table: selected GHA (ring CIV 10px, nearest GHA 2px); observed on this tree: GHA"
   },
   {
    "label": "A #7",
    "x": 599,
    "y": 326,
    "want": "FRA",
-   "got": "ITA",
-   "note": "integrator table: selected ITA (ring ITA 6px, nearest FRA 2px); observed on this tree: ITA"
+   "got": "FRA",
+   "note": "integrator table: selected ITA (ring ITA 6px, nearest FRA 2px); observed on this tree: FRA"
   },
   {
    "label": "A1c the same tap settled",
    "x": 599,
    "y": 326,
    "want": "FRA",
-   "got": "ITA",
+   "got": "FRA",
    "note": ""
   }
  ],
@@ -39,8 +39,8 @@
    "x": 651,
    "y": 210,
    "want": null,
-   "got": "EST",
-   "pkset": null,
+   "got": "FIN",
+   "pkset": true,
    "live_selected": "EST",
    "ring": "EST",
    "nearest": "FIN",
@@ -51,8 +51,8 @@
    "x": 561,
    "y": 495,
    "want": null,
-   "got": "NGA",
-   "pkset": null,
+   "got": "GHA",
+   "pkset": true,
    "live_selected": "NGA",
    "ring": "NGA",
    "nearest": "GHA",
@@ -64,7 +64,7 @@
    "y": 236,
    "want": null,
    "got": "GBR",
-   "pkset": null,
+   "pkset": true,
    "live_selected": "GBR",
    "ring": "GBR",
    "nearest": "IRL",
@@ -75,8 +75,8 @@
    "x": 488,
    "y": 464,
    "want": null,
-   "got": "GIN",
-   "pkset": null,
+   "got": "GNB",
+   "pkset": true,
    "live_selected": "GIN",
    "ring": "GIN",
    "nearest": "SEN",
@@ -87,23 +87,23 @@
    "x": 553,
    "y": 490,
    "want": "GHA",
-   "got": "CIV",
+   "got": "GHA",
    "k": 0.2,
-   "pkset": null,
+   "pkset": true,
    "under": [
-    "GIN"
+    "GHA"
    ],
-   "gate_nearest": "GIN",
+   "gate_nearest": "GHA",
    "gate_nearest_px": 1,
-   "note": "integrator table: selected GHA (ring CIV 10px, nearest GHA 2px); observed on this tree: CIV"
+   "note": "integrator table: selected GHA (ring CIV 10px, nearest GHA 2px); observed on this tree: GHA"
   },
   {
    "label": "A #6 (informational)",
    "x": 592,
    "y": 502,
    "want": null,
-   "got": "GNQ",
-   "pkset": null,
+   "got": "STP",
+   "pkset": true,
    "live_selected": "GNQ",
    "ring": "GNQ",
    "nearest": "STP",
@@ -114,21 +114,21 @@
    "x": 599,
    "y": 326,
    "want": "FRA",
-   "got": "ITA",
+   "got": "FRA",
    "k": 0.2,
-   "pkset": null,
+   "pkset": true,
    "under": [],
    "gate_nearest": "FRA",
    "gate_nearest_px": 1,
-   "note": "integrator table: selected ITA (ring ITA 6px, nearest FRA 2px); observed on this tree: ITA"
+   "note": "integrator table: selected ITA (ring ITA 6px, nearest FRA 2px); observed on this tree: FRA"
   },
   {
    "label": "A #8 (informational)",
    "x": 859,
    "y": 329,
    "want": null,
-   "got": "CHN",
-   "pkset": null,
+   "got": "KGZ",
+   "pkset": true,
    "live_selected": "CHN",
    "ring": "CHN",
    "nearest": "KGZ",
@@ -139,8 +139,8 @@
    "x": 711,
    "y": 317,
    "want": null,
-   "got": "GEO",
-   "pkset": null,
+   "got": "RUS",
+   "pkset": true,
    "live_selected": "GEO",
    "ring": "GEO",
    "nearest": "RUS",
@@ -151,8 +151,8 @@
    "x": 232,
    "y": 446,
    "want": null,
-   "got": "NIC",
-   "pkset": null,
+   "got": "HND",
+   "pkset": true,
    "live_selected": "NIC",
    "ring": "NIC",
    "nearest": "HND",
@@ -163,8 +163,8 @@
    "x": 599,
    "y": 326,
    "want": null,
-   "got": "CAN",
-   "pkset": null,
+   "got": null,
+   "pkset": true,
    "note": "camera moving, tap inside the move"
   },
   {
@@ -172,37 +172,48 @@
    "x": 599,
    "y": 326,
    "want": "FRA",
-   "got": "ITA",
+   "got": "FRA",
    "k": 0.2,
-   "pkset": null
+   "pkset": true
+  },
+  {
+   "label": "A1d press held across the transition",
+   "x": 599,
+   "y": 326,
+   "want": null,
+   "got": "FRA",
+   "clicks": [
+    [
+     0,
+     0,
+     "DIV"
+    ]
+   ],
+   "note": "pointerdown on #start, released on the map"
   }
  ],
  "fails": [
-  "A1a. #start is gone the moment the picker opens (display flex, opacity 1)",
-  "A1p. this tree carries the tap gate (window.PKSET absent)",
-  "A #5 (553,490): wanted GHA, got CIV  [under ['GIN'], gate nearest GIN at 1 px]",
-  "A #7 (599,326): wanted FRA, got ITA  [under [], gate nearest FRA at 1 px]",
-  "A1b. a tap while the map is still moving selects nothing (got CAN)",
-  "A1c. the same tap once the framing has settled selects FRA (got ITA, k 0.2)"
+  "A1d. a press that began on the start screen selects nothing when released on the map (got FRA, 1 click(s) on the map)"
  ],
  "lines": [
   "ok   A0. the real start path reaches the picker (New Game, Begin, empty name) [ok]",
-  "FAIL A1a. #start is gone the moment the picker opens (display flex, opacity 1)",
-  "ok   A1. the picker is open (S.pick True, framing k 0.2 settled None)",
-  "FAIL A1p. this tree carries the tap gate (window.PKSET absent)",
+  "ok   A1a. #start is gone the moment the picker opens (display none, opacity 0)",
+  "ok   A1. the picker is open (S.pick True, framing k 0.2 settled True)",
+  "ok   A1p. this tree carries the tap gate (window.PKSET present)",
   "ok   A2. 10 seeded trials for 1280x800 in the JSON",
-  "     #1 (651,210) ring EST nearest FIN 2px -> EST",
-  "     #2 (561,495) ring NGA nearest GHA 8px -> NGA",
+  "     #1 (651,210) ring EST nearest FIN 2px -> FIN (differs from the live run)",
+  "     #2 (561,495) ring NGA nearest GHA 8px -> GHA (differs from the live run)",
   "     #3 (526,236) ring GBR nearest IRL 8px -> GBR",
-  "     #4 (488,464) ring GIN nearest SEN 8px -> GIN",
-  "FAIL A #5 (553,490): wanted GHA, got CIV  [under ['GIN'], gate nearest GIN at 1 px]",
-  "     #6 (592,502) ring GNQ nearest STP 2px -> GNQ",
-  "FAIL A #7 (599,326): wanted FRA, got ITA  [under [], gate nearest FRA at 1 px]",
-  "     #8 (859,329) ring CHN nearest KGZ 6px -> CHN",
-  "     #9 (711,317) ring GEO nearest RUS 6px -> GEO",
-  "     #10 (232,446) ring NIC nearest HND 6px -> NIC",
-  "FAIL A1b. a tap while the map is still moving selects nothing (got CAN)",
-  "FAIL A1c. the same tap once the framing has settled selects FRA (got ITA, k 0.2)",
-  "     A1q. no tap gate on this tree (negative control): pkset is null in every row"
+  "     #4 (488,464) ring GIN nearest SEN 8px -> GNB (differs from the live run)",
+  "ok   A #5 (553,490): wanted GHA, got GHA  [under ['GHA'], gate nearest GHA at 1 px]",
+  "     #6 (592,502) ring GNQ nearest STP 2px -> STP (differs from the live run)",
+  "ok   A #7 (599,326): wanted FRA, got FRA  [under [], gate nearest FRA at 1 px]",
+  "     #8 (859,329) ring CHN nearest KGZ 6px -> KGZ (differs from the live run)",
+  "     #9 (711,317) ring GEO nearest RUS 6px -> RUS (differs from the live run)",
+  "     #10 (232,446) ring NIC nearest HND 6px -> HND (differs from the live run)",
+  "ok   A1b. a tap while the map is still moving selects nothing (got None)",
+  "ok   A1c. the same tap once the framing has settled selects FRA (got FRA, k 0.2)",
+  "FAIL A1d. a press that began on the start screen selects nothing when released on the map (got FRA, 1 click(s) on the map)",
+  "ok   A1q. the tap gate was open for every tap (13 rows, 0 without it)"
  ]
 }

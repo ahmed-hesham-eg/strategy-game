@@ -1,9 +1,9 @@
 {
  "size": "1280x800",
  "tree": "/home/sandbox/sg",
- "commit": "387f23c",
+ "commit": "3ad9e62",
  "build50": "20261206580000",
- "dirty": true,
+ "dirty": false,
  "pkset_present": true,
  "gate": "pick17",
  "full": false,
@@ -91,9 +91,9 @@
    "k": 0.2,
    "pkset": true,
    "under": [
-    "GHA"
+    "GIN"
    ],
-   "gate_nearest": "GHA",
+   "gate_nearest": "GIN",
    "gate_nearest_px": 1,
    "note": "integrator table: selected GHA (ring CIV 10px, nearest GHA 2px); observed on this tree: GHA"
   },
@@ -127,7 +127,7 @@
    "x": 859,
    "y": 329,
    "want": null,
-   "got": "CHN",
+   "got": "KGZ",
    "pkset": true,
    "live_selected": "CHN",
    "ring": "CHN",
@@ -203,10 +203,10 @@
   "     #2 (561,495) ring NGA nearest GHA 8px -> GHA (differs from the live run)",
   "     #3 (526,236) ring GBR nearest IRL 8px -> GBR",
   "     #4 (488,464) ring GIN nearest SEN 8px -> GNB (differs from the live run)",
-  "ok   A #5 (553,490): wanted GHA, got GHA  [under ['GHA'], gate nearest GHA at 1 px]",
+  "ok   A #5 (553,490): wanted GHA, got GHA  [under ['GIN'], gate nearest GIN at 1 px]",
   "     #6 (592,502) ring GNQ nearest STP 2px -> STP (differs from the live run)",
   "ok   A #7 (599,326): wanted FRA, got FRA  [under [], gate nearest FRA at 1 px]",
-  "     #8 (859,329) ring CHN nearest KGZ 6px -> CHN",
+  "     #8 (859,329) ring CHN nearest KGZ 6px -> KGZ (differs from the live run)",
   "     #9 (711,317) ring GEO nearest RUS 6px -> RUS (differs from the live run)",
   "     #10 (232,446) ring NIC nearest HND 6px -> HND (differs from the live run)",
   "ok   A1b. a tap while the map is still moving selects nothing (got None)",

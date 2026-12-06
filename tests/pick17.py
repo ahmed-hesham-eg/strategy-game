@@ -44,15 +44,17 @@ ap.add_argument('--full', action='store_true')
 ap.add_argument('--shots', action='store_true')
 a = ap.parse_args()
 SIZE = '%dx%d' % (a.w, a.h)
-def _git(args):
+def _git(args, cwd):
     try:
-        return subprocess.check_output(['git', '-C', os.path.dirname(HERE)] + args,
+        return subprocess.check_output(['git', '-C', cwd] + args,
                                        stderr=subprocess.DEVNULL).decode().strip()
     except Exception:
         return ''
-COMMIT = _git(['rev-parse', '--short', 'HEAD'])
-DIRTY = bool(_git(['status', '--porcelain', '--', 'index.html', 'prem/kit60.js']))
-BUILD50 = (_git(['show', 'HEAD:index.html']) or '').split("BUILD50='")[-1].split("'")[0] if COMMIT else ''
+# the commit that is actually being served: --root may point at another worktree or checkout, and a before
+# table labelled with this clone's HEAD would be a false provenance
+COMMIT = _git(['rev-parse', '--short', 'HEAD'], a.root)
+DIRTY = bool(_git(['status', '--porcelain', '--', 'index.html', 'prem/kit60.js'], a.root))
+BUILD50 = (_git(['show', 'HEAD:index.html'], a.root) or '').split("BUILD50='")[-1].split("'")[0] if COMMIT else ''
 OUT = a.out or os.path.join(HERE, 'pick17_rows_%s.json' % SIZE)
 fails, lines, rows = [], [], []
 HASFLAG = [None]

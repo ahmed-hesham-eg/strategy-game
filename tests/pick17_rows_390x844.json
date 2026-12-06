@@ -1,9 +1,9 @@
 {
  "size": "390x844",
  "tree": "/home/sandbox/sg",
- "commit": "387f23c",
+ "commit": "3ad9e62",
  "build50": "20261206580000",
- "dirty": true,
+ "dirty": false,
  "pkset_present": true,
  "gate": "pick17",
  "full": false,
@@ -164,7 +164,7 @@
    "y": 222,
    "want": null,
    "got": null,
-   "pkset": false,
+   "pkset": true,
    "note": "camera moving, tap inside the move"
   },
   {
