@@ -9085,8 +9085,11 @@ window.openSpace=function(k){try{var M=VIC35.mis,s=sp(),m=M.find(function(x){ret
  fmodal(mdl(h,'min(520px,calc(100% - 16px))'))}catch(e){console.log('m8sp',e)}};
 window.openRocket=function(){openSpace((VIC35.mis.find(function(m){return!sp().done[m.k]})||VIC35.mis[0]).k)};
 window.openStock=function(){try{function prod(k){var b=BLD.find(function(x){return x.out&&x.out[k]});if(!b)return true;return((S.bcnt&&S.bcnt[b.id])||0)>0}
- function row(r){var q=S.res[r[0]]||0,ok=prod(r[0]);return '<div class="sr'+(ok?'':' lo')+'">'+ic(r[0],22)+'<span>'+r[1]+'</span><b>'+fmt(Math.round(q))+'</b>'+(ok?'':'<div class="nox" onclick="closeModal();BC=\'m\';openBuild()">'+ic('factory',14)+'</div>')+'</div>'}
- var h='<div class="bn"><span>Stock</span></div><div class="stk"><div class="sh">'+ic('iron',18)+'Resources</div>'+RES.map(row).join('')+'<div class="sh">'+ic('armor',18)+'Equipment</div>'+EQP.map(row).join('')+'</div><div class="mfoot"><div class="btn green" onclick="closeModal()">Close</div></div>';
+ function row(r){var q=S.res[r[0]]||0,ok=prod(r[0]);return '<div class="sr'+(ok?'':' lo')+'">'+ic(r[0],22)+'<span>'+r[1]+'</span><b>'+fc(q)+'</b>'+(ok?'':'<div class="nox" onclick="closeModal();BC=\'m\';openBuild()">'+ic('factory',14)+'</div>')+'</div>'}
+ /* pk117: three groups as in ref26 (Resources, Equipment, Food), full figures, no title bar and no bottom Close; the X is the close. "Food" is our own row (DECISIONS 123). */
+ var G=[['iron','Resources',['wood','concrete','oil','iron','rare','rubber','uranium']],['armor','Equipment',['armor','barrel','engine']],['food','Food',['water','salt','food']]];
+ var all=RES.concat(EQP);
+ var h='<div class="stk" style="padding-top:30px;max-height:min(460px,calc(100vh - 70px))">'+G.map(function(g){return '<div class="sh">'+ic(g[0],18)+g[1]+'</div>'+g[2].map(function(k){return row(all.filter(function(r){return r[0]===k})[0])}).join('')}).join('')+'</div>';
  fmodal(mdl(h,'min(420px,calc(100% - 16px))'))}catch(e){console.log('m8stk',e)}};
 /* stock list from the explain popups and the treasury */
 var _ex=window.explain;
