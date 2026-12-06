@@ -1,6 +1,8 @@
 {
  "size": "390x844",
  "tree": "/home/sandbox/sg",
+ "commit": "f30513c",
+ "build50": "20261206560000",
  "gate": "pick17",
  "full": false,
  "asserted": [
@@ -10,7 +12,7 @@
    "y": 222,
    "want": "SWE",
    "got": "FIN",
-   "note": "integrator table: selected FIN (ring FIN 6px, nearest SWE 2px); observed on this tree: None"
+   "note": "integrator table: selected FIN (ring FIN 6px, nearest SWE 2px); observed on this tree: FIN"
   },
   {
    "label": "A #9",
@@ -18,7 +20,7 @@
    "y": 289,
    "want": "DNK",
    "got": "DEU",
-   "note": "integrator table: selected DEU (ring DEU 6px, nearest DNK 2px); observed on this tree: FIN"
+   "note": "integrator table: selected DEU (ring DEU 6px, nearest DNK 2px); observed on this tree: DEU"
   }
  ],
  "rows": [
@@ -53,7 +55,7 @@
    "under": [],
    "gate_nearest": "SWE",
    "gate_nearest_px": 1,
-   "note": "integrator table: selected FIN (ring FIN 6px, nearest SWE 2px); observed on this tree: None"
+   "note": "integrator table: selected FIN (ring FIN 6px, nearest SWE 2px); observed on this tree: FIN"
   },
   {
    "label": "A #4 (informational)",
@@ -121,7 +123,7 @@
    ],
    "gate_nearest": "DNK",
    "gate_nearest_px": 1,
-   "note": "integrator table: selected DEU (ring DEU 6px, nearest DNK 2px); observed on this tree: FIN"
+   "note": "integrator table: selected DEU (ring DEU 6px, nearest DNK 2px); observed on this tree: DEU"
   },
   {
    "label": "A #10 (informational)",

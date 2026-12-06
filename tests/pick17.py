@@ -29,7 +29,7 @@ evidence a human tap would.
 
 Usage: python3 tests/pick17.py --w 390 --h 844 [--out FILE] [--full] [--shots]
 """
-import sys, os, time, json, functools, http.server, threading, argparse
+import sys, os, time, json, functools, http.server, threading, argparse, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cdp import B
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -44,13 +44,22 @@ ap.add_argument('--full', action='store_true')
 ap.add_argument('--shots', action='store_true')
 a = ap.parse_args()
 SIZE = '%dx%d' % (a.w, a.h)
+def _git(args):
+    try:
+        return subprocess.check_output(['git', '-C', os.path.dirname(HERE)] + args,
+                                       stderr=subprocess.DEVNULL).decode().strip()
+    except Exception:
+        return ''
+COMMIT = _git(['rev-parse', '--short', 'HEAD'])
+BUILD50 = (_git(['show', 'HEAD:index.html']) or '').split("BUILD50='")[-1].split("'")[0] if COMMIT else ''
 OUT = a.out or os.path.join(HERE, 'pick17_rows_%s.json' % SIZE)
 fails, lines, rows = [], [], []
 def say(ok, msg):
     lines.append(('ok   ' if ok else 'FAIL ') + msg)
     if not ok: fails.append(msg)
 def flush():
-    json.dump({'size': SIZE, 'tree': a.root, 'gate': 'pick17', 'full': bool(a.full),
+    json.dump({'size': SIZE, 'tree': a.root, 'commit': COMMIT, 'build50': BUILD50,
+               'gate': 'pick17', 'full': bool(a.full),
                'asserted': [{'label': r['label'], 'x': r['x'], 'y': r['y'], 'want': r['want'],
                              'got': r['got'], 'note': r.get('note', '')} for r in rows if r.get('want')],
                'rows': rows, 'fails': fails, 'lines': lines}, open(OUT, 'w'), indent=1)
@@ -106,15 +115,15 @@ def tap(b, x, y):
     b.cmd('Input.dispatchTouchEvent', type='touchStart', touchPoints=[{'x': x, 'y': y}]); time.sleep(0.05)
     b.cmd('Input.dispatchTouchEvent', type='touchEnd', touchPoints=[])
 
-got_sel = [None]
 def one(b, x, y, expect, label, note=''):
     b.ev(RESET); time.sleep(0.5)
     info = json.loads(b.ev("JSON.stringify({under:P17.under(%d,%d),nearest:P17.nearest(%d,%d)})" % (x, y, x, y)))
     tap(b, x, y); time.sleep(0.55)
-    got = json.loads(b.ev(SEL)); got_sel[0] = got['sel']
+    got = json.loads(b.ev(SEL))
     rows.append({'label': label, 'x': x, 'y': y, 'want': expect, 'got': got['sel'],
                  'under': info['under'], 'gate_nearest': info['nearest']['iso'],
-                 'gate_nearest_px': info['nearest']['d'], 'note': note})
+                 'gate_nearest_px': info['nearest']['d'],
+                 'note': note + ('; observed on this tree: %s' % got['sel'] if note else '')})
     flush()
     if expect is None:
         ok = got['sel'] is None
@@ -143,8 +152,8 @@ try:
             exp = ASSERT.get((SIZE, i))
             if exp:
                 one(b, t['x'], t['y'], exp, 'A #%d' % i,
-                    'integrator table: selected %s (ring %s %spx, nearest %s %spx); observed on this tree: %s'
-                    % (t['selected'], t['ring_pick'], t['ring_r'], t['nearest'], t['nearest_d'], got_sel[0]))
+                    'integrator table: selected %s (ring %s %spx, nearest %s %spx)'
+                    % (t['selected'], t['ring_pick'], t['ring_r'], t['nearest'], t['nearest_d']))
             else:
                 b.ev(RESET); time.sleep(0.4)
                 tap(b, t['x'], t['y']); time.sleep(0.5)

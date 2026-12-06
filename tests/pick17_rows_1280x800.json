@@ -1,6 +1,8 @@
 {
  "size": "1280x800",
  "tree": "/home/sandbox/sg",
+ "commit": "f30513c",
+ "build50": "20261206560000",
  "gate": "pick17",
  "full": false,
  "asserted": [
@@ -10,7 +12,7 @@
    "y": 490,
    "want": "GHA",
    "got": "CIV",
-   "note": "integrator table: selected GHA (ring CIV 10px, nearest GHA 2px); observed on this tree: None"
+   "note": "integrator table: selected GHA (ring CIV 10px, nearest GHA 2px); observed on this tree: CIV"
   },
   {
    "label": "A #7",
@@ -18,7 +20,7 @@
    "y": 326,
    "want": "FRA",
    "got": "ITA",
-   "note": "integrator table: selected ITA (ring ITA 6px, nearest FRA 2px); observed on this tree: CIV"
+   "note": "integrator table: selected ITA (ring ITA 6px, nearest FRA 2px); observed on this tree: ITA"
   }
  ],
  "rows": [
@@ -77,7 +79,7 @@
    ],
    "gate_nearest": "GIN",
    "gate_nearest_px": 1,
-   "note": "integrator table: selected GHA (ring CIV 10px, nearest GHA 2px); observed on this tree: None"
+   "note": "integrator table: selected GHA (ring CIV 10px, nearest GHA 2px); observed on this tree: CIV"
   },
   {
    "label": "A #6 (informational)",
@@ -99,7 +101,7 @@
    "under": [],
    "gate_nearest": "FRA",
    "gate_nearest_px": 1,
-   "note": "integrator table: selected ITA (ring ITA 6px, nearest FRA 2px); observed on this tree: CIV"
+   "note": "integrator table: selected ITA (ring ITA 6px, nearest FRA 2px); observed on this tree: ITA"
   },
   {
    "label": "A #8 (informational)",

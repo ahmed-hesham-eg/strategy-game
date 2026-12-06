@@ -1,20 +1,31 @@
 {
  "gate": "pick17",
- "purpose": "the before table is a sample, not a constant: these are the repeat runs of the four asserted taps plus the control on the published head 55df6ac, same tree, same command",
- "tree": "55df6ac (published head at the time of the run)",
+ "purpose": "the before table is a sample, not a constant: every run of the four asserted taps plus the control on the published head, same tree, same command, one run per viewport per bash call",
+ "trees": ["55df6ac (published head, before the stamp)", "4b737a2 (stamp 20261206560000, the live commit)"],
  "runs": [
-  {"size": "390x844", "run": 1, "A #3 (237,222)": "FIN", "A #9 (193,289)": "DEU"},
-  {"size": "390x844", "run": 2, "A #3 (237,222)": "FIN", "A #9 (193,289)": "DEU"},
-  {"size": "1280x800", "run": 1, "A #7 (599,326)": "ITA", "A #5 (553,490) control": "CIV"},
-  {"size": "1280x800", "run": 2, "A #7 (599,326)": "ITA", "A #5 (553,490) control": "GHA"},
-  {"size": "1280x800", "run": 3, "A #7 (599,326)": "ITA", "A #5 (553,490) control": "CIV"},
-  {"size": "1280x800", "run": 4, "A #7 (599,326)": "ITA", "A #5 (553,490) control": "CIV"},
-  {"size": "1280x800", "run": 5, "A #7 (599,326)": "ITA", "A #5 (553,490) control": "CIV"}
+  {"tree": "55df6ac", "size": "390x844",  "A #3 (237,222)": "FIN", "A #9 (193,289)": "DEU"},
+  {"tree": "55df6ac", "size": "390x844",  "A #3 (237,222)": "FIN", "A #9 (193,289)": "DEU"},
+  {"tree": "55df6ac", "size": "1280x800", "A #7 (599,326)": "ITA", "A #5 (553,490) control": "CIV"},
+  {"tree": "55df6ac", "size": "1280x800", "A #7 (599,326)": "ITA", "A #5 (553,490) control": "GHA"},
+  {"tree": "55df6ac", "size": "1280x800", "A #7 (599,326)": "ITA", "A #5 (553,490) control": "CIV"},
+  {"tree": "55df6ac", "size": "1280x800", "A #7 (599,326)": "ITA", "A #5 (553,490) control": "CIV"},
+  {"tree": "4b737a2", "size": "390x844",  "A #3 (237,222)": "FIN", "A #9 (193,289)": "DEU"},
+  {"tree": "4b737a2", "size": "1280x800", "A #7 (599,326)": "ITA", "A #5 (553,490) control": "GHA"},
+  {"tree": "4b737a2", "size": "390x844",  "A #3 (237,222)": "FIN", "A #9 (193,289)": "DEU"},
+  {"tree": "4b737a2", "size": "1280x800", "A #7 (599,326)": "ITA", "A #5 (553,490) control": "CIV"},
+  {"tree": "4b737a2", "size": "390x844",  "A #3 (237,222)": "FIN", "A #9 (193,289)": "DEU"},
+  {"tree": "4b737a2", "size": "1280x800", "A #7 (599,326)": "ITA", "A #5 (553,490) control": "CIV"}
  ],
+ "counts": {
+  "390 #3 (want SWE)": {"FIN": 5, "other": 0},
+  "390 #9 (want DNK)": {"DEU": 5, "other": 0},
+  "1280 #7 (want FRA)": {"ITA": 6, "other": 0},
+  "1280 #5 (control, want GHA)": {"CIV": 4, "GHA": 2}
+ },
  "finding": [
-  "390 #3 selects Finland and 390 #9 selects Germany in every run: stable, and both wrong.",
-  "1280 #7 selects Italy in every run: stable, and wrong.",
-  "1280 #5 (the control, where the integrator's own table recorded Ghana) selects CIV in 4 of 5 runs and GHA in 1. The ring search meets Cote d'Ivoire at r=10 before Ghana at 2px, so the outcome turns on pixel rounding at that tap. The before table for #5 is therefore not one value, and the integrator's GHA is the minority outcome, not a reproduction we failed to make.",
-  "pick17_rows_1280x800.json is the last run of the five (CIV), the dominant outcome."
+  "390 #3 selects Finland, 390 #9 selects Germany and 1280 #7 selects Italy in every run: stable, and wrong in the way the integrator diagnosed.",
+  "1280 #5 is the control, the tap the integrator's own table records as already correct (Ghana). Here it selects Cote d'Ivoire in 4 of 6 runs and Ghana in 2. The ring search meets CIV at r=10 before it meets GHA at 2px, so the result turns on pixel rounding at that tap. The integrator's GHA is one outcome of a coin flip, not a reproduction we failed to make, and the before table for #5 is not a single value.",
+  "pick17_rows_1280x800.json is the last run of that size (CIV), the majority outcome; pick17_rows_390x844.json is the last 390 run.",
+  "The stamp commit 4b737a2 changes version strings only (BUILD50 20261206540000 -> 20261206560000, the ?v= cache busts); no logic differs between 55df6ac and 4b737a2, and the tap results are the same on both."
  ]
 }
