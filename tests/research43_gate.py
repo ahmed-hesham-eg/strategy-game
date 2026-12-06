@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Research ladder gate: days per COLUMN 43/86/172/344/688 on every card of every branch, gem rush ceil(days/2),
+"""Research ladder gate: days per COLUMN 44/87/174/348/696 (43.5 doubled, rounded up; ref06 and ref17) on every card of every branch, gem rush ceil(days/2),
 card figure on screen, and no day figure on a finished 5/5 card. usage: research43_gate.py [index.html]"""
 import sys,os,json,time,subprocess,websocket,urllib.request
 F=os.path.abspath(sys.argv[1]) if len(sys.argv)>1 else '/tmp/strategy-game/index.html'
-JS=r"""(function(){var out={fail:[],rows:[]};var D=[43,86,172,344,688];
+JS=r"""(function(){var out={fail:[],rows:[]};var D=[44,87,174,348,696];
 function chk(n,got,want){var ok=JSON.stringify(got)===JSON.stringify(want);out.rows.push([n,got,want,ok?1:0]);if(!ok)out.fail.push(n+' got '+JSON.stringify(got)+' want '+JSON.stringify(want))}
 var _seed=12345;Math.random=function(){_seed=(_seed*1664525+1013904223)%4294967296;return _seed/4294967296};
 beginGame('EGY');closeModal();S.bcnt.lab=Math.max(1,S.bcnt.lab||0);S.fl={};
@@ -26,7 +26,7 @@ beginGame('EGY');closeModal();S.bcnt.lab=Math.max(1,S.bcnt.lab||0);S.fl={};
  chk(b+' finished card prints no day figure',done.map(function(e){return e.innerText.replace(/\s+/g,' ').replace(/[^\d\/ ]/g,'').trim().split(' ').filter(function(x){return x&&x!=='5/5'}).length}).slice(0,1),[0]);
  var c2=cards.filter(function(e){return /0\/5/.test(e.innerText)});
  var figs=c2.map(function(e){return (e.innerText.match(/(\d+)\s*(?=\n?\s*0\/5)/)||[])[1]});
- chk(b+' level-I unfinished card shows 43',[figs[0]],['43']);
+ chk(b+' level-I unfinished card shows 44',[figs[0]],['44']);
  closeModal()});
 
 /* card and dialog must agree, fresh game (speed x1.00) and with a speed bonus */
@@ -42,17 +42,17 @@ function pair(tag,b,r,c,want){
  chk(tag+' card/dialog/button agree',[card,tm,bt],[String(want),String(want),String(want)]);
  closeModal();return sp}
 S.bcnt.lab=1;S.min=S.min||{};S.min.hea=1;S.min.eco=1;S.fl={};
-var sp0=pair('fresh eco col I','eco',0,0,43);chk('fresh game lab speed',sp0,'1');
+var sp0=pair('fresh eco col I','eco',0,0,44);chk('fresh game lab speed',sp0,'1');
 D.forEach(function(d,c){['eco','war','dip','space'].forEach(function(b){pair('fresh '+b+' col '+(c+1),b,2,c,d)})});
-S.bcnt.lab=3;var sp3=pair('lab 3 eco col I','eco',0,0,Math.ceil(43/(.75+.25*3)));chk('lab 3 is faster, not slower',[parseFloat(sp3)>1],[true]);
-pair('lab 3 war col V','war',1,4,Math.ceil(688/(.75+.25*3)));
+S.bcnt.lab=3;var sp3=pair('lab 3 eco col I','eco',0,0,Math.ceil(44/(.75+.25*3)));chk('lab 3 is faster, not slower',[parseFloat(sp3)>1],[true]);
+pair('lab 3 war col V','war',1,4,Math.ceil(696/(.75+.25*3)));
 S.bcnt.lab=1;
 S.rs.eco[0][0]=5;RB='eco';openBranch('eco');nodeClick(0,0);var dt=(document.querySelector('.mdl')||{innerText:''}).innerText.replace(/\s+/g,' ');
 chk('finished card dialog says completed, no Time',[/Completed/.test(dt),/Time:/.test(dt)],[true,false]);closeModal();
 
 
 var _eu=window.elecUse;window.elecUse=function(){return 1e12};S.bcnt.lab=1;
-var rb=rate42();var spb=pair('blackout eco col I','eco',0,0,Math.ceil(43/rb.r-1e-9));chk('blackout power factor is half',[rb.pw],[0.5]);spb='0.5';
+var rb=rate42();var spb=pair('blackout eco col I','eco',0,0,Math.ceil(44/rb.r-1e-9));chk('blackout power factor is half',[rb.pw],[0.5]);spb='0.5';
 var nodeB=document.querySelector('.bnode[data-n="0-0"]');RB='eco';S.rs.eco=S.rs.eco.map(function(x){return x.map(function(){return 0})});openBranch('eco');
 var mk=!!document.querySelector('.bnode[data-n="0-0"] .pwm');
 nodeClick(0,0);var tb=(document.querySelector('.mdl')||{innerText:''}).innerText.replace(/\s+/g,' ');closeModal();
@@ -81,25 +81,25 @@ var _eu=window.elecUse,_nc=window.nc43,_dm=window.dom43;window.nc43=function(){r
 beginGame('EGY');closeModal();S.over=null;S.bcnt.lab=1;S.min=S.min||{};S.min.hea=1;S.min.eco=1;S.fl={};S.rpar={};RB='war';openBranch('war');
 function card(r,c){var e=document.querySelector('.bnode[data-n="'+r+'-'+c+'"] .bcos');return e?e.textContent.replace(/\u26a1/g,'').replace(/[^\d]/g,''):null}
 function hdr(){var h=document.querySelector('.bhd'),em=h&&h.querySelector('em'),m=h&&h.querySelector('.hsm');var l=!!(em&&/half speed/.test(em.textContent)&&em.getClientRects().length),k=!!(m&&m.getClientRects().length&&getComputedStyle(m).display!=='none');return [l,k]}
-chk('open: idle card reads 43',[card(1,0)],['43']);
+chk('open: idle card reads 44',[card(1,0)],['44']);
 window.elecUse=function(){return 1e12};await sl(1200);
-chk('power drops with the screen open: idle card re-reads 86',[card(1,0)],['86']);
+chk('power drops with the screen open: idle card re-reads 88',[card(1,0)],['88']);
 var h1=hdr();chk('power drops: header states it exactly once',[h1[0]!==h1[1]],[true]);
 window.elecUse=function(){return 0};await sl(1200);
-chk('power back: card re-reads 43 and no marker',[card(1,0),hdr()[0]||hdr()[1]],['43',false]);
+chk('power back: card re-reads 44 and no marker',[card(1,0),hdr()[0]||hdr()[1]],['44',false]);
 window.nc43=function(){return{sci:50}};window.dom43=function(){return['sci']};await sl(1200);
 chk('science focus on with the screen open: card re-reads 40',[card(1,0)],['40']);
 window.nc43=function(){return{}};window.dom43=function(){return null};await sl(1200);
-chk('science focus gone: card re-reads 43',[card(1,0)],['43']);
+chk('science focus gone: card re-reads 44',[card(1,0)],['44']);
 function dt(){var e=document.querySelector('.mbody .pt .r43dt');return e?e.textContent:null}
 function dbtn(){var e=document.querySelector('.mfoot .btn.green .sub');return e?e.textContent.replace(/[^\d]/g,''):null}
 function dpw(){return !!document.querySelector('.mbody .pt .r43dp b')}
 nodeClick(1,0);await sl(100);
-chk('dialog open: Time, button and card say 43, no power line',[dt(),dbtn(),card(1,0),dpw()],['43 days','43','43',false]);
+chk('dialog open: Time, button and card say 44, no power line',[dt(),dbtn(),card(1,0),dpw()],['44 days','44','44',false]);
 window.elecUse=function(){return 1e12};await sl(1200);
-chk('power drops with the dialog open: Time, button and card say 86 and the warning appears',[dt(),dbtn(),card(1,0),dpw()],['86 days','86','86',true]);
+chk('power drops with the dialog open: Time, button and card say 88 and the warning appears',[dt(),dbtn(),card(1,0),dpw()],['88 days','88','88',true]);
 window.elecUse=function(){return 0};await sl(1200);
-chk('power back with the dialog open: all say 43, warning gone',[dt(),dbtn(),card(1,0),dpw()],['43 days','43','43',false]);
+chk('power back with the dialog open: all say 44, warning gone',[dt(),dbtn(),card(1,0),dpw()],['44 days','44','44',false]);
 window.nc43=function(){return{sci:50}};window.dom43=function(){return['sci']};await sl(1200);
 chk('science focus on with the dialog open: all say 40',[dt(),dbtn(),card(1,0)],['40 days','40','40']);
 window.nc43=function(){return{}};window.dom43=function(){return null};await sl(1200);

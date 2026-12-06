@@ -217,6 +217,10 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .bart{aspect-ratio:120/90;overflow:hidden}.bart svg{width:100%!important;height:100%!important;display:block}
 .pcard2 .bart{width:76%;margin:0 auto}
 .bchip{height:20px;margin-top:3px;background:linear-gradient(#3f8d8b,#1f5f5f);border-radius:3px;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;gap:3px;border:1px solid #17555a}
+/* pk111: the build card's cost is the refs' wide teal pill at the card's foot (ref08: wood 66,548).
+   Scoped to .pcard2 because .bchip is also the research tree's tier badge (I..V). */
+.pcard2 .bchip{height:30px;margin-top:5px;border-radius:5px;background:linear-gradient(#54adaa,#2b7674);font-size:14px;font-weight:700;letter-spacing:.2px;gap:6px;border:1px solid #1b6060;box-shadow:inset 0 1px 0 #ffffff40,0 1px 2px #0003}
+.pcard2 .bchip svg{font-size:18px!important}
 .bname{margin-top:3px;font-size:12px;min-height:26px}
 .bonus{flex:none;margin:0 6px 6px 46px;height:22px;background:linear-gradient(#3f8d8b,#1f5f5f);color:#fff;font-size:12px;display:flex;align-items:center;gap:6px;padding:0 10px;border-radius:3px;cursor:pointer}
 .bdlg{height:100%}
@@ -1121,7 +1125,7 @@ const RTREE={
  war:{n:'Warfare',art:'war',icon:'helmet',eff:'attack power',rows:[['Infantry Officer School','Exoskeleton Integration','Laser Guidance System','Use of 30-mm Cannons','National Unity'],['Use of 152-mm Cannons','Use of 122-mm Cannons','Increase Bombing Accuracy','Hypersonic Cruise Missiles','Funding Program'],['Use of 23-mm Cannons','Installation of Anti-Shock Shields','Guided Torpedo Tubes','Set of Navigation Aids','Base Activation in Neutral Zones'],['Tungsten Carbide Armor','Increase Lifting Weight','Ballistic Missiles','Interceptor Missile Installation','Center of Strategic Military Research'],['Recruitment of High-Level Officers','Counterintelligence Division','Equip Saboteurs with Advanced Technology','Sabotage Planning Center','Improved Logistics']]},
  dip:{n:'Diplomacy',art:'dip',icon:'embassy',eff:'relation gains',rows:[['Benefits for Embassy','Getting Down to Business','International Relations','Form a Majority',"Don't Fall Foul"],['Negotiator','Foreign Policy','Cultural Influence','Respected and Feared','Politically Dominant'],['Good Manners','Early Mobilization','Peacetime','Trust-Based Relations','Take the Best'],['A Warm Welcome','Free Medicine','National Academy of Sciences','Winners Write History','Rule of Law'],['Necessary Solution','Due Respect','Big Feasts','Shared Traditions','Tourist Center']]},
  space:{n:'Space Exploration',art:'space',icon:'rocket',eff:'space program',rows:[['Rocket Fuel Research','Launch Pad Upgrade','Orbital Satellites','Space Station Module','Venus Probe'],['Heat Shield Alloys','Ion Engine Design','Lunar Survey','Mars Lander','Colony Habitats'],['Mission Control Center','Deep Space Radio','Asteroid Mining Plans','Life Support Systems','Jupiter Flyby'],['Astronaut Training','Zero-Gravity Medicine','Solar Panel Arrays','Fusion Reactor Tests','Terraforming Study'],['Space Law Treaty','Weather Satellites','Spy Satellite Network','Interplanetary Transit','Planetary Defense']]}};
-const RCOST=[43,86,172,344,688],RCOST1=[43,43,43,43,43];
+const RCOST=[44,87,174,348,696],RCOST1=[44,44,44,44,44];
 function rcost(b,r,c){return c===0?RCOST1[r]:RCOST[c]}
 const ROM=['I','II','III','IV','V'],TCOL=['#bdb7a6','#5cb85c','#8d9bc8','#c15ca8','#e9902a'];
 const ACTS=[
@@ -1656,7 +1660,7 @@ function bmProd(){const b=BYID[BM.id],m=1+rbonus('eco');if(b.out){const r=Object
 function renderTrade(){if(!CD[TR.iso]){TR.iso='CAN'}const c=CD[TR.iso];const price=trPrice(),dd=trDays(),gm=Math.max(2,Math.round(price/250));
   const h='<div class="bn"><span>Trade</span></div><div class="trsel"><div><label>Product:</label><div class="sel" onclick="event.stopPropagation();openRes(1,1)">'+ic('tri',10)+ic(TR.res,20)+RNAME[TR.res]+'</div></div><div><label>State:</label><div class="sel" onclick="pickTrade()">'+ic('tri',10)+flag(TR.iso,24,16)+c.name+'</div></div></div>'
    +bar2(0,TR.q,'trq','TR.q=Math.max(1,Math.floor(+this.value||1));trUpd()','trMax()',((window.PREF22&&PREF22.lang==='ar')?'+1000':'+1k'),'TR.q+=1000;renderTrade()')
-   +'<div class="mrows"><div class="row"><span>Contract price:</span><span class="rv">'+fmt(price)+' '+ic('coin',20)+' <span style="font-size:11px;opacity:.7">('+fmt(Math.round(price/TR.q*100)/100)+' / unit)</span></span></div></div>'
+   +'<div class="mrows"><div class="row"><span>Contract price:</span><span class="rv">'+fmt(price)+' '+ic('coin',20)+'</span></div><div class="row"><span>Price per unit:</span><span class="rv">'+fmt(Math.round(price/TR.q*100)/100)+' '+ic('coin',20)+'</span></div></div>'
    +twoBtn('','<div class="btn green two" onclick="doTrade(0)">Sign contract<span class="sub">'+ic('clock',14)+'delivery '+dd+' d.</span></div>');
   fmodal(mdl(h,'min(500px,calc(100% - 16px))'));S.mode='res'}
 /* ================= MILITARY / ARMY ================= */
@@ -1837,6 +1841,9 @@ function applyProfile(){const c=CD[MY];const s=Math.max(.004,Math.pow(c.pop/332.
   S.fl={};seedAlliances();
   base0.r=0;base0.i=0;Object.values(CD).forEach(x=>{if(x.iso===MY)return;if(x.rel===c.rel)base0.r++;if(x.ide===c.ide)base0.i++});S.relig=31;S.ideo=127;
   S.world=null;PARTRES&&Object.keys(PARTRES).forEach(k=>delete PARTRES[k])}
+/* pk111: the player's name can be empty - the start screen's input can be skipped - and a greeting
+   must never print "undefined". One helper so every composition of the name agrees. */
+function pname111(){try{return String((typeof S!=='undefined'&&S&&S.name!=null)?S.name:'').trim()}catch(e){return ''}}
 function beginGame(iso){const nm=S.name;MY=iso;S=newState();S.name=nm;S.sel=null;S.pick=false;applyProfile();
  try{S.sn22={day:S.day||1,coins:S.coins,pop:S.pop,appr:S.appr}}catch(e){}
   const pb=$('#pickbar');pb.style.display='none';$('#app').classList.remove('picking');closeMain();_LY=null;
@@ -1844,7 +1851,7 @@ function beginGame(iso){const nm=S.name;MY=iso;S=newState();S.name=nm;S.sel=null
   S.missions=buildMissions();S.mi=0;startMission();S.speed=0;
   centerOn(MY,MW/1560);updHUD();measure();drawMap();
   const p=profile(MY),t=p.t,m=S.missions[0];
-  infoModal('Welcome, '+S.name,'<p class="pt"><b>'+CD[MY].name+'</b> ('+p.title+'). '+p.text+'</p><p class="pt"><b>Friendly states:</b> '+relNames(t.allies)+'.<br><b>Rivals:</b> '+relNames(t.rivals)+'.<br><b>Tensions:</b> '+relNames(t.tense)+'.</p><p class="pt">First mission: <b>'+m.t+'</b></p>','man',['Start playing','setSpeed(1)'])}
+  infoModal('Welcome, '+(pname111()||'President'),'<p class="pt"><b>'+CD[MY].name+'</b> ('+p.title+'). '+p.text+'</p><p class="pt"><b>Friendly states:</b> '+relNames(t.allies)+'.<br><b>Rivals:</b> '+relNames(t.rivals)+'.<br><b>Tensions:</b> '+relNames(t.tense)+'.</p><p class="pt">First mission: <b>'+m.t+'</b></p>','man',['Start playing','setSpeed(1)'])}
 function newGame(){enterPick()}
 /* ---------- coupled economy ---------- */
 const _ns=newState;function govInit(s){s.min={eco:1,def:1,for:1,hea:1,sec:1};s.appr=62;s.taxr=20;s.opp=45;s.cd={};s.warw=0;s.mu=Math.max(8,Math.round((s.taxes||11)*.05));s.pop0=s.pop;return s}
