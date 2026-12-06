@@ -7035,10 +7035,10 @@ function notes(){try{
  if(!pre)return;
  var d=document.createElement('div');d.id='notesbar';d.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:99999;background:#1f4f5c;color:#fff;border:2px solid #d8b24a;border-radius:10px;padding:10px 14px;font:13px/1.4 Georgia,serif;width:min(560px,calc(100% - 24px));max-height:calc(100vh - 40px);overflow:auto;box-sizing:border-box;box-shadow:0 4px 14px rgba(0,0,0,.6)';
  d.innerHTML='<span style="display:block;line-height:1.35"><b>New in this build</b><br>'
-  +'Long press a resource name or a figure in the Resources dialog and it explains that resource: what you hold and how much it changes each day.<br>'
-  +'It no longer opens a research card with the same name.<br>'
-  +'GAPS: 8 open.<br>'
-  +'Next: the new reference screens, one at a time.</span>';
+  +'The Stock list is in three groups now - Resources, Equipment and Food - and prints full figures.<br>'
+  +'The X closes it; there is no title bar and no Close button at the bottom.<br>'
+  +'GAPS: 10 open.<br>'
+  +'Next: the start-map picker, then the bottom action bar.</span>';
  var x=document.createElement('button');x.textContent='Got it';x.style.cssText='font:bold 13px Georgia,serif;padding:6px 14px;border-radius:7px;border:1px solid #6a4a10;background:#f2c24a;color:#2a1a00;min-height:32px;margin-top:6px';x.onclick=function(){d.remove()};d.appendChild(x);
  d.onclick=function(){d.remove()};
  document.body.appendChild(d)}catch(e){}}

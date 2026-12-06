@@ -107,7 +107,8 @@ The red "No deposit" tag and dimmed card for buildings whose resource the countr
 - **Serves:** the Instantly decision Ahmed has to make after parity, not before it.
 - **Cost:** one flag. No code to write.
 
-## 18. Which rows belong in the Resources group (scope question, not a defect)
-- **What:** ref18 (the MA 3 stock list) shows seven resource rows: Wood, Concrete, Oil, Iron, Rare Earth Metals, Rubber, Uranium, then an Equipment group of Armor, Barrel and Engine. Our Resources group also carries water, salt and food.
-- **Question:** whether the extra three belong in that list, or live elsewhere (food on the population screen, for instance). The refs raise it and do not answer it.
-- **Source:** ref18 and ref16 of the 25 MA 3 refs (`MA3_refs_original`, zip sha256 c26decbc41881c9c7afeeda7ab54bd26be0369a1e2301a46ecca0f59718de573). Nothing changed in the game.
+## 18. The Food group and the goods we do not model (corrected from the ref, 2026-12-06)
+- **What the ref shows:** ref26 of the MA 3 refs (the stock panel) has three groups: Resources, Equipment (Armor, Barrel, Engine, Ship Parts) and Food (Water, Salt, Sugar, Bread). Our stock list had two groups and one row called "Food".
+- **What is ours, not theirs:** the single "Food" row is our own. No ref has a row by that name: MA 3 splits food into Bread and Sugar. Our row is the bucket every farm, fishery, bakery, food plant and meat plant fills and that eating draws on, so it stays and is labelled as ours (DECISIONS #123).
+- **What is theirs, not modelled:** Sugar, Bread and Ship Parts are MA 3 stock items we do not carry at all. Adding them as real goods is an economy change (G14 in GAPS.md), not a display change.
+- **Source:** ref26 of the 25-ref archive `MA3_refs_original` (zip sha256 c26decbc41881c9c7afeeda7ab54bd26be0369a1e2301a46ecca0f59718de573) and ref18 of the same set. Nothing in the game was changed by this note.
