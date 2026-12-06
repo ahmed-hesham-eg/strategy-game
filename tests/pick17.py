@@ -55,11 +55,13 @@ DIRTY = bool(_git(['status', '--porcelain', '--', 'index.html', 'prem/kit60.js']
 BUILD50 = (_git(['show', 'HEAD:index.html']) or '').split("BUILD50='")[-1].split("'")[0] if COMMIT else ''
 OUT = a.out or os.path.join(HERE, 'pick17_rows_%s.json' % SIZE)
 fails, lines, rows = [], [], []
+HASFLAG = [None]
 def say(ok, msg):
     lines.append(('ok   ' if ok else 'FAIL ') + msg)
     if not ok: fails.append(msg)
 def flush():
     json.dump({'size': SIZE, 'tree': a.root, 'commit': COMMIT, 'build50': BUILD50, 'dirty': DIRTY,
+               'pkset_present': bool(HASFLAG[0]),
                'gate': 'pick17', 'full': bool(a.full),
                'asserted': [{'label': r['label'], 'x': r['x'], 'y': r['y'], 'want': r['want'],
                              'got': r['got'], 'note': r.get('note', '')} for r in rows if r.get('want')],
@@ -110,6 +112,13 @@ BOOT = r"""(function(){
  var g=document.getElementById('nmgo'); if(!g) return 'no Begin'; g.click();
  return 'ok'; })()"""
 RESET = "(function(){try{enterPick()}catch(e){};try{P3TUT.skip()}catch(e){};return 1})()"
+# a real camera move, so the view is genuinely changing under the tap (this is what the verifier measured:
+# a tap resolving against a zoom nobody saw). It writes V every 16ms for 400ms, so it keeps moving whatever
+# the frame rate does; the tap lands about 50ms into it.
+UNSETTLE = ("(function(){var t0=Date.now(),k0=V.k,x0=V.x,y0=V.y;"
+            "var iv=setInterval(function(){var p=Math.min(1,(Date.now()-t0)/400);"
+            "V.k=k0*Math.pow(0.45/k0,p);V.x=x0-40*p;V.y=y0-25*p;clampV();drawMap();"
+            "if(p>=1)clearInterval(iv)},16);return 1})()")
 SEL = "JSON.stringify({sel:S.sel,pick:!!S.pick})"
 
 def tap(b, x, y):
@@ -134,6 +143,7 @@ def one(b, x, y, expect, label, note=''):
     tap(b, x, y); time.sleep(0.55)
     got = json.loads(b.ev(SEL))
     rows.append({'label': label, 'x': x, 'y': y, 'want': expect, 'got': got['sel'], 'k': st['k'],
+                 'pkset': st['set'],
                  'under': info['under'], 'gate_nearest': info['nearest']['iso'],
                  'gate_nearest_px': info['nearest']['d'],
                  'note': note + ('; observed on this tree: %s' % got['sel'] if note else '')})
@@ -159,6 +169,9 @@ try:
     fr = settle(b)
     st = json.loads(b.ev(SEL))
     say(st['pick'] is True, 'A1. the picker is open (S.pick %s, framing k %s settled %s)' % (st['pick'], fr['k'], fr['set']))
+    # a tree with the watcher always defines window.PKSET; the negative control (4b737a2) has neither
+    HASFLAG[0] = str(b.ev("typeof window.PKSET!=='undefined'")).lower() == 'true'
+    say(HASFLAG[0], 'A1p. this tree carries the tap gate (window.PKSET %s)' % ('present' if HASFLAG[0] else 'absent'))
     b.ev(HELP); time.sleep(0.2)
 
     if not GROUP:
@@ -172,16 +185,38 @@ try:
                     'integrator table: selected %s (ring %s %spx, nearest %s %spx)'
                     % (t['selected'], t['ring_pick'], t['ring_r'], t['nearest'], t['nearest_d']))
             else:
-                b.ev(RESET); time.sleep(0.1); settle(b)
+                b.ev(RESET); time.sleep(0.1); stx = settle(b)
                 tap(b, t['x'], t['y']); time.sleep(0.5)
                 got = json.loads(b.ev(SEL))
                 rows.append({'label': 'A #%d (informational)' % i, 'x': t['x'], 'y': t['y'],
-                             'want': None, 'got': got['sel'], 'live_selected': t['selected'],
+                             'want': None, 'got': got['sel'], 'pkset': stx['set'],
+                             'live_selected': t['selected'],
                              'ring': t['ring_pick'], 'nearest': t['nearest'], 'nearest_px': t['nearest_d']})
                 flush()
                 lines.append('     #%d (%d,%d) ring %s nearest %s %spx -> %s%s'
                              % (i, t['x'], t['y'], t['ring_pick'], t['nearest'], t['nearest_d'], got['sel'],
                                 '' if got['sel'] == t['selected'] else ' (differs from the live run)'))
+
+    # A1b/A1c: the gate itself. A camera move is started and a tap lands inside it - it must select
+    # nothing - then the picker is re-framed, settled, and the same pixel must select the right country.
+    px, py, piso = {'390x844': (237, 222, 'SWE'), '1280x800': (599, 326, 'FRA')}[SIZE]
+    b.ev(RESET); time.sleep(0.1); settle(b)
+    b.ev(UNSETTLE); time.sleep(0.02)
+    fm = json.loads(b.ev(STAB))
+    tap(b, px, py); time.sleep(0.45)
+    g1 = json.loads(b.ev(SEL))
+    rows.append({'label': 'A1b tap while moving', 'x': px, 'y': py, 'want': None, 'got': g1['sel'],
+                 'pkset': fm['set'], 'note': 'camera moving, tap inside the move'})
+    flush()
+    say(g1['sel'] is None, 'A1b. a tap while the map is still moving selects nothing (got %s)' % g1['sel'])
+    b.ev(RESET); time.sleep(0.1); st3 = settle(b)
+    tap(b, px, py); time.sleep(0.55)
+    g2 = json.loads(b.ev(SEL))
+    rows.append({'label': 'A1c the same tap settled', 'x': px, 'y': py, 'want': piso, 'got': g2['sel'],
+                 'k': st3['k'], 'pkset': st3['set']})
+    flush()
+    say(g2['sel'] == piso, 'A1c. the same tap once the framing has settled selects %s (got %s, k %s)'
+        % (piso, g2['sel'], st3['k']))
 
     if a.full:
         # E: a tap inside the opening window (informational - a CDP tap is not a human tap)
@@ -223,6 +258,16 @@ try:
             one(b, sea['x'], sea['y'], None, 'D open sea', 'unproven helper')
         else:
             lines.append('     D could not find an open-sea point (unproven)')
+
+    # the gate is only protection if it is open when the picker is: on a tree that has it, no row may
+    # have been tapped with the flag missing or false. null is legal only where the watcher does not exist.
+    if HASFLAG[0]:
+        bad = [r['label'] for r in rows
+               if not r['label'].startswith('A1b') and r.get('pkset') is not True]
+        say(not bad, 'A1q. the tap gate was open for every tap (%d rows, %d without it%s)'
+            % (len(rows), len(bad), '' if not bad else ': ' + ', '.join(bad[:5])))
+    else:
+        lines.append('     A1q. no tap gate on this tree (negative control): pkset is null in every row')
 
     if a.shots:
         b.ev(RESET); time.sleep(0.5)
