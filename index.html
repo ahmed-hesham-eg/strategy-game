@@ -7046,8 +7046,8 @@ function notes(){try{
  var d=document.createElement('div');d.id='notesbar';d.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:99999;background:#1f4f5c;color:#fff;border:2px solid #d8b24a;border-radius:10px;padding:10px 14px;font:13px/1.4 Georgia,serif;width:min(560px,calc(100% - 24px));max-height:calc(100vh - 40px);overflow:auto;box-sizing:border-box;box-shadow:0 4px 14px rgba(0,0,0,.6)';
  d.innerHTML='<span style="display:block;line-height:1.35"><b>New in this build</b><br>'
   +'The bottom bar is redone: the round tiles sit centred on a phone, the date sits on its plate, the playback buttons are the reference size, and the Paused pill is gone.<br>'
-  +'GAPS: 20 open.<br>'
-  +'Next: G17-G20, the four bar items deferred from pk123.</span>';
+  +'GAPS: 19 open.<br>'
+  +'Next: G22 first, the picker resolving a settled tap against a stale frame, then the bar art: G17-G20 and G23-G26.</span>';
  var x=document.createElement('button');x.textContent='Got it';x.style.cssText='font:bold 13px Georgia,serif;padding:6px 14px;border-radius:7px;border:1px solid #6a4a10;background:#f2c24a;color:#2a1a00;min-height:32px;margin-top:6px';x.onclick=function(){d.remove()};d.appendChild(x);
  d.onclick=function(){d.remove()};
  document.body.appendChild(d)}catch(e){}}
