@@ -33,7 +33,7 @@ gy, gx = np.gradient(Zs)
 cosp = np.cos(np.radians(lat))[:, None]
 MPP = (math.pi/180.0*6371000.0)/20.0
 dzdx = gx/(MPP*cosp); dzdy = gy/(MPP*cosp)
-VE = 25.0
+VE = float(__import__('os').environ.get('VE','25'))
 slope = np.arctan(VE*np.hypot(dzdx, dzdy))
 aspect = np.arctan2(dzdx, -dzdy)
 A = math.radians(315.0); Hh = math.radians(45.0)
