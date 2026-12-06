@@ -50,7 +50,13 @@ READ = r"""(function(){var d=document.querySelector('.dlg.mdl');if(!d)return JSO
  var x=d.querySelector('.xb'),h0=stk.querySelector('.sh'),xr=x&&x.getBoundingClientRect(),hr=h0&&h0.getBoundingClientRect(),dr=d.getBoundingClientRect();
  var overlap=!!(xr&&hr&&!(xr.bottom<=hr.top||xr.top>=hr.bottom||xr.right<=hr.left||xr.left>=hr.right));
  var over=[].slice.call(stk.querySelectorAll('*')).some(function(e){var r=e.getBoundingClientRect();return r.width>0&&(r.right>dr.right+1||r.left<dr.left-1)});
- return JSON.stringify({heads:groups.map(function(g){return g.h}),counts:groups.map(function(g){return g.rows.length}),names:groups.map(function(g){return g.rows.map(function(r){return r.n})}),rows:rows,bn:!!d.querySelector('.bn'),foot:!!d.querySelector('.mfoot'),x:!!x,overlap:overlap,over:over,food:Math.round(S.res.food)})})()"""
+ var fd=d.querySelector('.shint'),lastRow=[].slice.call(stk.querySelectorAll('.sr')).pop();
+ var st=getComputedStyle(stk),fr=fd&&fd.getBoundingClientRect(),lr=lastRow&&lastRow.getBoundingClientRect(),rr=stk.getBoundingClientRect();
+ return JSON.stringify({heads:groups.map(function(g){return g.h}),counts:groups.map(function(g){return g.rows.length}),names:groups.map(function(g){return g.rows.map(function(r){return r.n})}),rows:rows,bn:!!d.querySelector('.bn'),foot:!!d.querySelector('.mfoot'),x:!!x,overlap:overlap,over:over,food:Math.round(S.res.food),
+  scroll:{sh:stk.scrollHeight,ch:stk.clientHeight,st:stk.scrollTop,canScroll:stk.scrollHeight>stk.clientHeight+6,gutter:stk.offsetWidth-stk.clientWidth,bar:st.scrollbarWidth,col:st.scrollbarColor},
+  fade:fd?{h:Math.round(fr.height),w:Math.round(fr.width),op:getComputedStyle(fd).opacity,off:fd.classList.contains('off'),bottom:Math.round(fr.bottom),listBottom:Math.round(rr.bottom),pe:getComputedStyle(fd).pointerEvents}:null,
+  lastRow:lr?{n:lastRow.querySelector('span').textContent.trim(),bottom:Math.round(lr.bottom),dlgBottom:Math.round(dr.bottom),vh:innerHeight}:null,
+  width:{stk:Math.round(rr.width),dlg:Math.round(dr.width)}})})()"""
 try:
     b.go('http://127.0.0.1:%d/index.html' % a.port, 4.0); time.sleep(1.0)
     b.ev(BOOT); time.sleep(1.0)
@@ -68,6 +74,25 @@ try:
         say(not badb, 'E. badge on the rows with no producer (%s wrong); badges: %s' % (badb, [r['n'] for r in o['rows'] if r['badge']]))
         say(not o['bn'] and not o['foot'] and o['x'], 'F. title bar %s, bottom Close %s, X %s (wanted False, False, True)' % (o['bn'], o['foot'], o['x']))
         say(not o['overlap'] and not o['over'], 'G. X overlaps first heading: %s, sideways overflow: %s' % (o['overlap'], o['over']))
+        wd=o['width']
+        say(wd['stk']>=wd['dlg']-14, 'G2. the list spans the dialog, it did not shrink to its content (list %s, dialog %s)' % (wd['stk'], wd['dlg']))
+        # pk118: the list says it scrolls, and at 1920 the whole list is on screen without scrolling.
+        sc=o['scroll']; fd=o['fade']; lr=o['lastRow']
+        say(fd is not None, 'I. the list carries the build panel fade element (.shint)')
+        say(sc['bar']=='thin' and sc['col'] not in (None,'auto'), 'I2. the list asks for a thin visible scrollbar (scrollbar-width %r, color %r)' % (sc['bar'],sc['col']))
+        wide = a.w>=900
+        if wide:
+            say(not sc['canScroll'], 'K. at %d wide the whole list fits without scrolling (scrollHeight %d, clientHeight %d)' % (a.w, sc['sh'], sc['ch']))
+            say(lr and lr['bottom']<=lr['dlgBottom']+1 and lr['bottom']<=lr['vh'], 'K2. the last row (%s) is on screen and inside the dialog (row bottom %s, dialog bottom %s, viewport %s)' % (lr and lr['n'], lr and lr['bottom'], lr and lr['dlgBottom'], lr and lr['vh']))
+            say(fd and fd['off'], 'K3. with nothing to scroll the fade is off (off %s)' % (fd and fd['off']))
+        else:
+            say(sc['canScroll'], 'J. at %d wide the list scrolls (scrollHeight %d, clientHeight %d)' % (a.w, sc['sh'], sc['ch']))
+            say(fd and fd['h']>0 and fd['w']>0 and float(fd['op'])>0.5 and not fd['off'], 'J2. the fade is visible while there is more below (h %s, w %s, opacity %s, off %s)' % (fd and fd['h'], fd and fd['w'], fd and fd['op'], fd and fd['off']))
+            say(fd and abs(fd['bottom']-fd['listBottom'])<=6 and fd['pe']=='none', 'J3. the fade sits on the list bottom and takes no clicks (fade bottom %s, list bottom %s, pointer-events %s)' % (fd and fd['bottom'], fd and fd['listBottom'], fd and fd['pe']))
+            b.ev("var s=document.querySelector('.stk');s.scrollTop=s.scrollHeight;1"); time.sleep(0.5)
+            o2=json.loads(b.ev(READ)); fd2=o2['fade']
+            say(fd2 and fd2['off'], 'J4. scrolled to the bottom the fade goes off (off %s)' % (fd2 and fd2['off']))
+            b.ev("var s=document.querySelector('.stk');s.scrollTop=0;1"); time.sleep(0.4)
         if a.shots:
             print('shot', b.shot('stock17-top-%s' % a.tag))
             b.ev("var s=document.querySelector('.stk');s.scrollTop=s.scrollHeight;1"); time.sleep(0.4)

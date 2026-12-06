@@ -9059,6 +9059,11 @@ st.textContent=[
 'body .stk .sr{display:flex;align-items:center;gap:8px;height:36px;margin:2px 0;padding:0 8px;background:linear-gradient(#f6ecd2,#ead9ad);border-radius:4px;color:#2b2418;font-size:14px}',
 'body .stk .sr.lo{opacity:.82}body .stk .sr b{margin-left:auto;font-weight:normal}',
 'body .stk .sr .nox{width:24px;height:24px;border-radius:50%;background:#c43b2b;border:2px solid #f3d6c8;display:flex;align-items:center;justify-content:center;flex:none}',
+/* pk118: the stock list says it scrolls. A visible bar (ref26 has one) plus the build panel's own bottom fade (.shint, same convention). Cap stays 460 under 900px wide so the 390 case does not move; 680 above it so Food is on screen at 1920. */
+'body .stk.stk17{max-height:min(460px,calc(100vh - 70px));scrollbar-width:thin;scrollbar-color:#b8912f #6a4a1a33}',
+'body .stk.stk17::-webkit-scrollbar{width:11px}body .stk.stk17::-webkit-scrollbar-track{background:#6a4a1a33;border-radius:6px}body .stk.stk17::-webkit-scrollbar-thumb{background:#b8912f;border-radius:6px;border:2px solid #6a4a1a33}',
+'body .stkw{position:relative}body .stkw .stk{width:100%;box-sizing:border-box}body .stkw .shint{left:8px;right:8px;bottom:2px}',
+'@media (min-width:900px){body .stk.stk17{max-height:min(680px,calc(100vh - 90px))}}',
 'body .spx{padding:6px 12px;color:#2b2418}body .spx .big{display:flex;gap:10px;align-items:center}body .spx .big i{width:54px;height:54px;border-radius:50%;flex:none}',
 'body .spx .stp{display:flex;align-items:center;gap:8px;background:linear-gradient(#f6ecd2,#ead9ad);border:1px solid #cdb67f;border-radius:5px;padding:3px 8px;margin:3px 0;font-size:12px}',
 'body .spx .stp em{margin-left:auto;font-style:normal;font-weight:bold}',
@@ -9089,8 +9094,13 @@ window.openStock=function(){try{function prod(k){var b=BLD.find(function(x){retu
  /* pk117: three groups as in ref26 (Resources, Equipment, Food), full figures, no title bar and no bottom Close; the X is the close. "Food" is our own row (DECISIONS 123). */
  var G=[['iron','Resources',['wood','concrete','oil','iron','rare','rubber','uranium']],['armor','Equipment',['armor','barrel','engine']],['food','Food',['water','salt','food']]];
  var all=RES.concat(EQP);
- var h='<div class="stk" style="padding-top:30px;max-height:min(460px,calc(100vh - 70px))">'+G.map(function(g){return '<div class="sh">'+ic(g[0],18)+g[1]+'</div>'+g[2].map(function(k){return row(all.filter(function(r){return r[0]===k})[0])}).join('')}).join('')+'</div>';
- fmodal(mdl(h,'min(420px,calc(100% - 16px))'))}catch(e){console.log('m8stk',e)}};
+ var h='<div class="stkw"><div class="stk stk17" style="padding-top:30px">'+G.map(function(g){return '<div class="sh">'+ic(g[0],18)+g[1]+'</div>'+g[2].map(function(k){return row(all.filter(function(r){return r[0]===k})[0])}).join('')}).join('')+'</div><div class="shint off"><svg viewBox="0 0 22 14"><path d="M2 2l9 9 9-9" fill="none" stroke="#7a5a10" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>';
+ fmodal(mdl(h,'min(420px,calc(100% - 16px))'));
+ stkfade17()}catch(e){console.log('m8stk',e)}};
+/* pk118: the same fade the build panel uses (.shint), driven by the list's own scroll position. */
+function stkfade17(){try{var w=document.querySelector('#f2 .stkw');if(!w)return;var s=w.querySelector('.stk'),f=w.querySelector('.shint');if(!s||!f)return;
+ if(!s._sf17){s._sf17=1;s.addEventListener('scroll',stkfade17)}
+ f.classList.toggle('off',s.scrollHeight-s.scrollTop-s.clientHeight<6)}catch(e){}}
 /* stock list from the explain popups and the treasury */
 var _ex=window.explain;
 document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closest&&ev.target.closest('#topin .cnt');if(!t)return;var ix=[].indexOf.call(t.parentNode.querySelectorAll('.cnt'),t);if(ix===1||ix===2){ev.stopPropagation();ev.preventDefault();openStock()}},true);
