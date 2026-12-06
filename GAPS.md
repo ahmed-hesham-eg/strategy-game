@@ -3,11 +3,12 @@
 Completeness loop: gap check against the feature list at the end of each milestone; a milestone is not done until this file has zero open gaps.
 
 Corrected 2026-12-05 against main **fee53f9** (build 20261205201500). Each line below was read from that tree. Where a line could not be re-checked this pass it says so instead of claiming a status.
+G5 was re-read on 2026-12-06 against main **7805d9b** (pk108, build 20261206400000) and rewritten from that tree; every other line here is still the fee53f9 pass.
 
 ## Open
 - **G1 (economy, storage):** storage is still the patch-based design with no proper model. Not re-audited on fee53f9; status carried from 2026-12-01 and marked unverified.
 - **G4 (war):** the campaign is multi-turn and the front percentage is the war score, but occupation is not modelled and there are no provinces.
-- **G5 (UI, country sheet and Dossier overlap):** the country sheet no longer clips at 390 (clip_gate passes on it at fee53f9). The Dossier/Declare-war overlap was not re-checked; unverified.
+- **G5 (UI, the close control is clipped at 390 on five panels):** on a phone the round close control `DIV.xb` is cut 12-13px at the screen edge on build, army, research, mil and rules. `tests/clip_gate.py` measures every element against its nearest overflow-clipping ancestor, and for `DIV.xb` that ancestor is the full-viewport overlay, so the button's rect 362-402 sits 12px past the 390px screen edge; a 5x zoom of the army panel at 390 shows the circle sliced flat at the frame edge. The corner straddle itself is deliberate and consistent - 26px right of and 16px above the parchment on every panel at both sizes - and nothing clips at 1920x993. Live since pk106 (the look1 layer). `clip_gate` passes on the country sheet, so the country-sheet half of this line is closed; the Dossier/Declare-war overlap was not re-checked and stays unverified.
 - **G6 (start, tap-to-explain):** the explain mode exists - "Explain a number": tap "?" then any number, or long-press any number - with `tests/explain_gate.py` behind it. Per-number coverage was not audited number by number.
 - **G7 (start, #start41 starting-advantage labels):** not re-run on fee53f9.
 - **G8 (testinfra, in-page gates with no readable result):** not re-run on fee53f9.
