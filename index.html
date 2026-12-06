@@ -6918,18 +6918,30 @@ function screen50(){try{if(window.UI70&&window.UI70.screen)return window.UI70.sc
  const F1=document.getElementById('f1');if(F1&&F1.innerHTML&&F1.style.display!=='none'){const t=F1.querySelector('.bn,.ttl,h2,h3');return 'Screen: '+(t?t.textContent.trim().slice(0,40):'main')}
  const st=document.getElementById('start');if(st&&st.offsetParent)return 'Start screen';
  return 'Map'}catch(e){return 'unknown'}}
+/* pk109: one short label per tap. A wrapper button's textContent runs every child's words together
+   ("State affairsBudgetBankElectionSpies..."), and that is what a shared report must never look like,
+   so the button's own name wins, then the first single piece of text inside it. */
+function label50(b){try{
+ const at=k=>{try{const v=b.getAttribute(k);return v&&v.trim()?v.trim():''}catch(e){return ''}};
+ let t=at('data-l60')||at('title')||at('aria-label')||at('data-act');
+ if(!t){const own=[].slice.call(b.childNodes||[]).filter(n=>n.nodeType===3&&n.textContent.trim())[0];
+  if(own)t=own.textContent;
+  else{const k=[].slice.call(b.querySelectorAll('*')).filter(e=>!e.children.length&&(e.textContent||'').trim())[0];if(k)t=k.textContent}}
+ if(t&&/^[\d\s.,%+\-]+$/.test(t))t='';   /* "0" is not a name for what the player did */
+ if(!t)t=at('onclick')||b.id||b.className||'';
+ if(!t)t=(b.textContent||'').slice(0,40);
+ return String(t).replace(/\s+/g,' ').trim().slice(0,40)}catch(e){return ''}}
+window.label50=label50;
 window.screen50=screen50;
 document.addEventListener('click',e=>{try{
  const b=e.target&&e.target.closest?e.target.closest('.btn,[data-act],button,#next23,[onclick]'):null;if(!b)return;
  if(/reportBug50/.test(b.getAttribute('onclick')||'')||b.closest('#rp50'))return;
- /* pk109: an icon-only chrome button has no text, so it used to record nothing and the list stayed empty
-    in a real session. Fall back to the button's own name, then to the call it makes. */
- const t=(b.getAttribute('data-act')||(b.textContent||'').trim()||b.getAttribute('title')||b.getAttribute('data-l60')||b.getAttribute('aria-label')||b.getAttribute('onclick')||b.id||b.className||'').replace(/\s+/g,' ').trim().slice(0,60);if(!t)return;
+ const t=label50(b);if(!t)return;
  __ACT50.push({d:(window.S&&S.day)||0,s:screen50(),a:t});if(__ACT50.length>20)__ACT50.shift();
 }catch(x){}},true);
 /* pk109: the leader name the player typed never leaves the game. Ahmed shares these reports, so the
    text carries a placeholder instead of a raw custom name, and only the save's SIZE, never its contents. */
-function scrub50(t){try{var nm=((window.S&&S.name)||'').toString().trim();if(nm.length>=3)t=String(t).split(nm).join('<name>')}catch(e){}return t}
+function scrub50(t){try{var nm=((typeof S!=='undefined'&&S&&S.name)||'').toString().trim();if(nm.length>=3)t=String(t).split(nm).join('<name>')}catch(e){}return t}
 window.scrub50=scrub50;
 window.reportBug50=function(){try{
  const L=[];
@@ -6946,6 +6958,21 @@ window.reportBug50=function(){try{
  const txt=scrub50(L.join('\n'));
  infoModal('Report a problem','<p class="pt">Copy this text and send it with a short description of what went wrong.</p><textarea id="rp50" readonly style="width:100%;height:200px;background:#0e1526;color:#dfe7f5;border:1px solid #345;border-radius:8px;padding:8px;font:11px monospace">'+txt.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</textarea>','man',['Copy',"var t=document.getElementById('rp50');t.focus();t.select();try{var p=navigator.clipboard.writeText(t.value);if(p&&p.catch)p.catch(function(){try{document.execCommand('copy')}catch(e){}})}catch(e){try{document.execCommand('copy')}catch(e){}}"]);
 }catch(e){infoModal('Report a problem','Could not build the report: '+e,'man')}};
+/* pk109: at 390 the Menu holds 21 items and 6 of them sit below the fold; its sticky footer suppresses
+   the shared scroll pill, so the Menu states it itself while there is more below. */
+function menu50(){try{
+ const d=document.querySelector('#f2 .dlg');if(!d)return;
+ const bn=d.querySelector('.bn');if(!bn||!/^\s*Menu\s*$/i.test((bn.textContent||'').trim()))return;
+ d.classList.add('menu50');
+ const ib=d.querySelector('.ibody'),f=d.querySelector('.mfoot');if(!ib||!f)return;
+ if(!ib.dataset.m50){ib.dataset.m50='1';ib.addEventListener('scroll',menu50)}
+ const more=ib.scrollHeight>ib.clientHeight+4&&ib.scrollTop+ib.clientHeight<ib.scrollHeight-6;
+ const s=f.querySelector('.m50hint');
+ if(more){if(!s){const e=document.createElement('span');e.className='m50hint';e.textContent='\u25BC scroll for more';f.insertBefore(e,f.firstChild)}}
+ else if(s)s.remove();
+}catch(e){}}
+window.menu50=menu50;
+try{const _om50=window.openMenu;window.openMenu=function(){const r=_om50.apply(this,arguments);try{menu50();setTimeout(menu50,60)}catch(e){}return r}}catch(e){}
 try{const _os=window.openSet22;window.openSet22=function(){const r=_os&&_os.apply(this,arguments);try{const m=document.querySelector('#f2 .ibody')||document.querySelector('#f2 .mdl')||document.getElementById('f2');if(m&&!m.querySelector('.b50set')){const p=document.createElement('p');p.className='pt b50set';p.style.cssText='opacity:.7;margin:6px 0 0';p.textContent='Build '+(window.BUILD50||'?');m.appendChild(p)}}catch(e){}return r}}catch(e){}
 
 })();
@@ -9815,6 +9842,10 @@ html body .dlg .ibody .itext{max-height:none!important;overflow:visible!importan
 
 
 
+<style id="menu50">/* pk109: the Menu's own scroll notice, shown only while items remain below the fold. The shared
+   scroll pill is suppressed for a pane with a sticky footer (fix27), and the Menu has one. */
+html body .dlg.menu50 .m50hint{font:11px system-ui,sans-serif;color:#6a4a12;opacity:.9;margin-right:auto;padding:6px 4px;align-self:center;white-space:nowrap}
+</style>
 <style id="xb390">/* pk109: on a phone the round close control was cut 12-13px by the screen edge on the five wide panels (build, army, research, mil, rules). The corner straddle - 26px right of and 16px above the parchment - is the design and stays; the parchment under it is inset instead, so the 40px control lands inside the 390px screen with 4px to spare. Dialogs that already fit are untouched. */
 @media (max-width:430px){
 html body .dlg.bdlg,html body .dlg.armydlg,html body .dlg.res,html body .dlg.mildlg,html body .dlg.m3info.m3pop{
