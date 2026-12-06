@@ -1,7 +1,7 @@
 {
  "size": "390x844",
  "tree": "/tmp/sg_base",
- "commit": "3ad9e62",
+ "commit": "387f23c",
  "build50": "20261206580000",
  "dirty": false,
  "pkset_present": true,
@@ -164,7 +164,7 @@
    "y": 222,
    "want": null,
    "got": null,
-   "pkset": false,
+   "pkset": true,
    "note": "camera moving, tap inside the move"
   },
   {

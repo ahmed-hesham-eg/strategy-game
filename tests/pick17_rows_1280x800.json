@@ -1,7 +1,7 @@
 {
  "size": "1280x800",
  "tree": "/home/sandbox/sg",
- "commit": "3ad9e62",
+ "commit": "fb6c39e",
  "build50": "20261206580000",
  "dirty": false,
  "pkset_present": true,
@@ -91,9 +91,9 @@
    "k": 0.2,
    "pkset": true,
    "under": [
-    "GIN"
+    "GHA"
    ],
-   "gate_nearest": "GIN",
+   "gate_nearest": "GHA",
    "gate_nearest_px": 1,
    "note": "integrator table: selected GHA (ring CIV 10px, nearest GHA 2px); observed on this tree: GHA"
   },
@@ -203,7 +203,7 @@
   "     #2 (561,495) ring NGA nearest GHA 8px -> GHA (differs from the live run)",
   "     #3 (526,236) ring GBR nearest IRL 8px -> GBR",
   "     #4 (488,464) ring GIN nearest SEN 8px -> GNB (differs from the live run)",
-  "ok   A #5 (553,490): wanted GHA, got GHA  [under ['GIN'], gate nearest GIN at 1 px]",
+  "ok   A #5 (553,490): wanted GHA, got GHA  [under ['GHA'], gate nearest GHA at 1 px]",
   "     #6 (592,502) ring GNQ nearest STP 2px -> STP (differs from the live run)",
   "ok   A #7 (599,326): wanted FRA, got FRA  [under [], gate nearest FRA at 1 px]",
   "     #8 (859,329) ring CHN nearest KGZ 6px -> KGZ (differs from the live run)",
