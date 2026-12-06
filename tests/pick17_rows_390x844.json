@@ -1,8 +1,9 @@
 {
  "size": "390x844",
  "tree": "/home/sandbox/sg",
- "commit": "bae12dd",
+ "commit": "a7d4938",
  "build50": "20261206560000",
+ "dirty": false,
  "gate": "pick17",
  "full": false,
  "asserted": [

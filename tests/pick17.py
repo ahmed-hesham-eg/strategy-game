@@ -51,6 +51,7 @@ def _git(args):
     except Exception:
         return ''
 COMMIT = _git(['rev-parse', '--short', 'HEAD'])
+DIRTY = bool(_git(['status', '--porcelain', '--', 'index.html', 'prem/kit60.js']))
 BUILD50 = (_git(['show', 'HEAD:index.html']) or '').split("BUILD50='")[-1].split("'")[0] if COMMIT else ''
 OUT = a.out or os.path.join(HERE, 'pick17_rows_%s.json' % SIZE)
 fails, lines, rows = [], [], []
@@ -58,7 +59,7 @@ def say(ok, msg):
     lines.append(('ok   ' if ok else 'FAIL ') + msg)
     if not ok: fails.append(msg)
 def flush():
-    json.dump({'size': SIZE, 'tree': a.root, 'commit': COMMIT, 'build50': BUILD50,
+    json.dump({'size': SIZE, 'tree': a.root, 'commit': COMMIT, 'build50': BUILD50, 'dirty': DIRTY,
                'gate': 'pick17', 'full': bool(a.full),
                'asserted': [{'label': r['label'], 'x': r['x'], 'y': r['y'], 'want': r['want'],
                              'got': r['got'], 'note': r.get('note', '')} for r in rows if r.get('want')],
