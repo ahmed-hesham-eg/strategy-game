@@ -367,6 +367,12 @@ renderBuild=function(){var r=_rb.apply(this,arguments);try{document.querySelecto
     if(!iso)continue;hit=1;if(r<bd){bd=r;best=iso}}
    if(hit&&r>=bd+2)break}
   return best}
+ /* the framing has settled when V has not moved for three ticks: no tap resolves against a moving map */
+ var lk=null,still=0;
+ setInterval(function(){try{if(typeof V==='undefined'||!V)return;
+  var k=Math.round(V.k*1e4),x=Math.round(V.x*100),y=Math.round(V.y*100);
+  if(lk&&lk[0]===k&&lk[1]===x&&lk[2]===y)still++;else still=0;lk=[k,x,y];
+  window.PKSET=still>=2}catch(e){}},50);
  document.addEventListener('pointerdown',function(ev){down=[ev.clientX,ev.clientY];moved=0},true);
  document.addEventListener('pointermove',function(ev){if(!down)return;if(Math.hypot(ev.clientX-down[0],ev.clientY-down[1])>8)moved=1},true);
  window.addEventListener('click',function(ev){
@@ -374,6 +380,7 @@ renderBuild=function(){var r=_rb.apply(this,arguments);try{document.querySelecto
   var t=ev.target;if(!t||!t.closest||!t.closest('#map'))return;
   if(t.closest('#pickbar,.btn,#top,#bot,#dos60'))return;
   if(moved)return;
+  if(!window.PKSET)return;   /* the map is still moving: a tap now would resolve against a framing nobody saw */
   var iso=isoAt(ev.clientX,ev.clientY)||near(ev.clientX,ev.clientY);
   ev.stopPropagation();ev.preventDefault();
   if(!iso)return;

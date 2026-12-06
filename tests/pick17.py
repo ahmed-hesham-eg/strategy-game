@@ -116,12 +116,24 @@ def tap(b, x, y):
     b.cmd('Input.dispatchTouchEvent', type='touchStart', touchPoints=[{'x': x, 'y': y}]); time.sleep(0.05)
     b.cmd('Input.dispatchTouchEvent', type='touchEnd', touchPoints=[])
 
+STAB = "JSON.stringify({k:+V.k.toFixed(4),x:Math.round(V.x),y:Math.round(V.y),set:(window.PKSET===undefined?null:!!window.PKSET)})"
+def settle(b, tries=30):
+    """wait until the map has stopped moving, and for the tap gate when this tree has one.
+    A tap against a moving map is what the verifier's 12 reloads caught: same pixel, different zoom."""
+    last = None
+    for _ in range(tries):
+        st = json.loads(b.ev(STAB))
+        if last and st['k'] == last['k'] and st['x'] == last['x'] and st['y'] == last['y'] and st['set'] is not False:
+            return st
+        last = st; time.sleep(0.05)
+    return last
+
 def one(b, x, y, expect, label, note=''):
-    b.ev(RESET); time.sleep(0.5)
+    b.ev(RESET); time.sleep(0.1); st = settle(b)
     info = json.loads(b.ev("JSON.stringify({under:P17.under(%d,%d),nearest:P17.nearest(%d,%d)})" % (x, y, x, y)))
     tap(b, x, y); time.sleep(0.55)
     got = json.loads(b.ev(SEL))
-    rows.append({'label': label, 'x': x, 'y': y, 'want': expect, 'got': got['sel'],
+    rows.append({'label': label, 'x': x, 'y': y, 'want': expect, 'got': got['sel'], 'k': st['k'],
                  'under': info['under'], 'gate_nearest': info['nearest']['iso'],
                  'gate_nearest_px': info['nearest']['d'],
                  'note': note + ('; observed on this tree: %s' % got['sel'] if note else '')})
@@ -140,9 +152,13 @@ try:
     b.go('http://127.0.0.1:%d/index.html' % a.port, 4.2); time.sleep(1.0)
     boot = b.ev(BOOT)
     say(boot == 'ok', 'A0. the real start path reaches the picker (New Game, Begin, empty name) [%s]' % boot)
-    time.sleep(1.5)
+    sv = json.loads(b.ev("JSON.stringify({d:getComputedStyle(document.getElementById('start')).display,"
+                         "o:getComputedStyle(document.getElementById('start')).opacity})"))
+    say(sv['d'] == 'none', 'A1a. #start is gone the moment the picker opens (display %s, opacity %s)' % (sv['d'], sv['o']))
+    time.sleep(0.3)
+    fr = settle(b)
     st = json.loads(b.ev(SEL))
-    say(st['pick'] is True, 'A1. the picker is open (S.pick %s)' % st['pick'])
+    say(st['pick'] is True, 'A1. the picker is open (S.pick %s, framing k %s settled %s)' % (st['pick'], fr['k'], fr['set']))
     b.ev(HELP); time.sleep(0.2)
 
     if not GROUP:
@@ -156,7 +172,7 @@ try:
                     'integrator table: selected %s (ring %s %spx, nearest %s %spx)'
                     % (t['selected'], t['ring_pick'], t['ring_r'], t['nearest'], t['nearest_d']))
             else:
-                b.ev(RESET); time.sleep(0.4)
+                b.ev(RESET); time.sleep(0.1); settle(b)
                 tap(b, t['x'], t['y']); time.sleep(0.5)
                 got = json.loads(b.ev(SEL))
                 rows.append({'label': 'A #%d (informational)' % i, 'x': t['x'], 'y': t['y'],

@@ -1,0 +1,164 @@
+{
+ "size": "390x844",
+ "tree": "/tmp/sg_base",
+ "commit": "078682a",
+ "build50": "20261206560000",
+ "dirty": true,
+ "gate": "pick17",
+ "full": false,
+ "asserted": [
+  {
+   "label": "A #3",
+   "x": 237,
+   "y": 222,
+   "want": "SWE",
+   "got": "FIN",
+   "note": "integrator table: selected FIN (ring FIN 6px, nearest SWE 2px); observed on this tree: FIN"
+  },
+  {
+   "label": "A #9",
+   "x": 193,
+   "y": 289,
+   "want": "DNK",
+   "got": "DEU",
+   "note": "integrator table: selected DEU (ring DEU 6px, nearest DNK 2px); observed on this tree: DEU"
+  }
+ ],
+ "rows": [
+  {
+   "label": "A #1 (informational)",
+   "x": 263,
+   "y": 272,
+   "want": null,
+   "got": "LVA",
+   "live_selected": "LVA",
+   "ring": "RUS",
+   "nearest": "EST",
+   "nearest_px": 2
+  },
+  {
+   "label": "A #2 (informational)",
+   "x": 330,
+   "y": 575,
+   "want": null,
+   "got": "KEN",
+   "live_selected": "KEN",
+   "ring": "KEN",
+   "nearest": "TZA",
+   "nearest_px": 16
+  },
+  {
+   "label": "A #3",
+   "x": 237,
+   "y": 222,
+   "want": "SWE",
+   "got": "FIN",
+   "k": 0.2,
+   "under": [],
+   "gate_nearest": "SWE",
+   "gate_nearest_px": 1,
+   "note": "integrator table: selected FIN (ring FIN 6px, nearest SWE 2px); observed on this tree: FIN"
+  },
+  {
+   "label": "A #4 (informational)",
+   "x": 110,
+   "y": 277,
+   "want": null,
+   "got": "IRL",
+   "live_selected": "IRL",
+   "ring": "IRL",
+   "nearest": "GBR",
+   "nearest_px": 16
+  },
+  {
+   "label": "A #5 (informational)",
+   "x": 163,
+   "y": 247,
+   "want": null,
+   "got": "NOR",
+   "live_selected": "NOR",
+   "ring": "NOR",
+   "nearest": "GBR",
+   "nearest_px": 12
+  },
+  {
+   "label": "A #6 (informational)",
+   "x": 116,
+   "y": 280,
+   "want": null,
+   "got": "GBR",
+   "live_selected": "GBR",
+   "ring": "GBR",
+   "nearest": "IRL",
+   "nearest_px": 12
+  },
+  {
+   "label": "A #7 (informational)",
+   "x": 149,
+   "y": 532,
+   "want": null,
+   "got": "CIV",
+   "live_selected": "CIV",
+   "ring": "CIV",
+   "nearest": "GHA",
+   "nearest_px": 2
+  },
+  {
+   "label": "A #8 (informational)",
+   "x": 120,
+   "y": 340,
+   "want": null,
+   "got": "ESP",
+   "live_selected": "ESP",
+   "ring": "ESP",
+   "nearest": "FRA",
+   "nearest_px": 18
+  },
+  {
+   "label": "A #9",
+   "x": 193,
+   "y": 289,
+   "want": "DNK",
+   "got": "DEU",
+   "k": 0.2,
+   "under": [
+    "DNK"
+   ],
+   "gate_nearest": "DNK",
+   "gate_nearest_px": 1,
+   "note": "integrator table: selected DEU (ring DEU 6px, nearest DNK 2px); observed on this tree: DEU"
+  },
+  {
+   "label": "A #10 (informational)",
+   "x": 348,
+   "y": 382,
+   "want": null,
+   "got": "AZE",
+   "live_selected": "AZE",
+   "ring": "IRN",
+   "nearest": "AZE",
+   "nearest_px": 2
+  }
+ ],
+ "fails": [
+  "A1a. #start is gone the moment the picker opens (display flex, opacity 1)",
+  "A #3 (237,222): wanted SWE, got FIN  [under [], gate nearest SWE at 1 px]",
+  "A #9 (193,289): wanted DNK, got DEU  [under ['DNK'], gate nearest DNK at 1 px]"
+ ],
+ "lines": [
+  "ok   A0. the real start path reaches the picker (New Game, Begin, empty name) [ok]",
+  "FAIL A1a. #start is gone the moment the picker opens (display flex, opacity 1)",
+  "ok   A1. the picker is open (S.pick True, framing k 0.2 settled None)",
+  "ok   A2. 10 seeded trials for 390x844 in the JSON",
+  "     #1 (263,272) ring RUS nearest EST 2px -> LVA",
+  "     #2 (330,575) ring KEN nearest TZA 16px -> KEN",
+  "FAIL A #3 (237,222): wanted SWE, got FIN  [under [], gate nearest SWE at 1 px]",
+  "     #4 (110,277) ring IRL nearest GBR 16px -> IRL",
+  "     #5 (163,247) ring NOR nearest GBR 12px -> NOR",
+  "     #6 (116,280) ring GBR nearest IRL 12px -> GBR",
+  "     #7 (149,532) ring CIV nearest GHA 2px -> CIV",
+  "     #8 (120,340) ring ESP nearest FRA 18px -> ESP",
+  "FAIL A #9 (193,289): wanted DNK, got DEU  [under ['DNK'], gate nearest DNK at 1 px]",
+  "     #10 (348,382) ring IRN nearest AZE 2px -> AZE"
+ ]
+}

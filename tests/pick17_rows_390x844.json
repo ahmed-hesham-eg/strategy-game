@@ -1,9 +1,9 @@
 {
  "size": "390x844",
  "tree": "/home/sandbox/sg",
- "commit": "a7d4938",
+ "commit": "078682a",
  "build50": "20261206560000",
- "dirty": false,
+ "dirty": true,
  "gate": "pick17",
  "full": false,
  "asserted": [
@@ -53,6 +53,7 @@
    "y": 222,
    "want": "SWE",
    "got": "SWE",
+   "k": 0.2,
    "under": [],
    "gate_nearest": "SWE",
    "gate_nearest_px": 1,
@@ -119,6 +120,7 @@
    "y": 289,
    "want": "DNK",
    "got": "DNK",
+   "k": 0.2,
    "under": [
     "DNK"
    ],
@@ -141,7 +143,7 @@
  "fails": [],
  "lines": [
   "ok   A0. the real start path reaches the picker (New Game, Begin, empty name) [ok]",
-  "ok   A1. the picker is open (S.pick True)",
+  "ok   A1. the picker is open (S.pick True, framing k 0.2 settled True)",
   "ok   A2. 10 seeded trials for 390x844 in the JSON",
   "     #1 (263,272) ring RUS nearest EST 2px -> LVA",
   "     #2 (330,575) ring KEN nearest TZA 16px -> TZA (differs from the live run)",

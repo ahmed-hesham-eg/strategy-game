@@ -1,31 +1,107 @@
 {
  "gate": "pick17",
  "purpose": "the before table is a sample, not a constant: every run of the four asserted taps plus the control on the published head, same tree, same command, one run per viewport per bash call",
- "trees": ["55df6ac (published head, before the stamp)", "4b737a2 (stamp 20261206560000, the live commit)"],
+ "trees": [
+  "55df6ac (published head, before the stamp)",
+  "4b737a2 (stamp 20261206560000, the live commit)"
+ ],
  "runs": [
-  {"tree": "55df6ac", "size": "390x844",  "A #3 (237,222)": "FIN", "A #9 (193,289)": "DEU"},
-  {"tree": "55df6ac", "size": "390x844",  "A #3 (237,222)": "FIN", "A #9 (193,289)": "DEU"},
-  {"tree": "55df6ac", "size": "1280x800", "A #7 (599,326)": "ITA", "A #5 (553,490) control": "CIV"},
-  {"tree": "55df6ac", "size": "1280x800", "A #7 (599,326)": "ITA", "A #5 (553,490) control": "GHA"},
-  {"tree": "55df6ac", "size": "1280x800", "A #7 (599,326)": "ITA", "A #5 (553,490) control": "CIV"},
-  {"tree": "55df6ac", "size": "1280x800", "A #7 (599,326)": "ITA", "A #5 (553,490) control": "CIV"},
-  {"tree": "4b737a2", "size": "390x844",  "A #3 (237,222)": "FIN", "A #9 (193,289)": "DEU"},
-  {"tree": "4b737a2", "size": "1280x800", "A #7 (599,326)": "ITA", "A #5 (553,490) control": "GHA"},
-  {"tree": "4b737a2", "size": "390x844",  "A #3 (237,222)": "FIN", "A #9 (193,289)": "DEU"},
-  {"tree": "4b737a2", "size": "1280x800", "A #7 (599,326)": "ITA", "A #5 (553,490) control": "CIV"},
-  {"tree": "4b737a2", "size": "390x844",  "A #3 (237,222)": "FIN", "A #9 (193,289)": "DEU"},
-  {"tree": "4b737a2", "size": "1280x800", "A #7 (599,326)": "ITA", "A #5 (553,490) control": "CIV"}
+  {
+   "tree": "55df6ac",
+   "size": "390x844",
+   "A #3 (237,222)": "FIN",
+   "A #9 (193,289)": "DEU"
+  },
+  {
+   "tree": "55df6ac",
+   "size": "390x844",
+   "A #3 (237,222)": "FIN",
+   "A #9 (193,289)": "DEU"
+  },
+  {
+   "tree": "55df6ac",
+   "size": "1280x800",
+   "A #7 (599,326)": "ITA",
+   "A #5 (553,490) control": "CIV"
+  },
+  {
+   "tree": "55df6ac",
+   "size": "1280x800",
+   "A #7 (599,326)": "ITA",
+   "A #5 (553,490) control": "GHA"
+  },
+  {
+   "tree": "55df6ac",
+   "size": "1280x800",
+   "A #7 (599,326)": "ITA",
+   "A #5 (553,490) control": "CIV"
+  },
+  {
+   "tree": "55df6ac",
+   "size": "1280x800",
+   "A #7 (599,326)": "ITA",
+   "A #5 (553,490) control": "CIV"
+  },
+  {
+   "tree": "4b737a2",
+   "size": "390x844",
+   "A #3 (237,222)": "FIN",
+   "A #9 (193,289)": "DEU"
+  },
+  {
+   "tree": "4b737a2",
+   "size": "1280x800",
+   "A #7 (599,326)": "ITA",
+   "A #5 (553,490) control": "GHA"
+  },
+  {
+   "tree": "4b737a2",
+   "size": "390x844",
+   "A #3 (237,222)": "FIN",
+   "A #9 (193,289)": "DEU"
+  },
+  {
+   "tree": "4b737a2",
+   "size": "1280x800",
+   "A #7 (599,326)": "ITA",
+   "A #5 (553,490) control": "CIV"
+  },
+  {
+   "tree": "4b737a2",
+   "size": "390x844",
+   "A #3 (237,222)": "FIN",
+   "A #9 (193,289)": "DEU"
+  },
+  {
+   "tree": "4b737a2",
+   "size": "1280x800",
+   "A #7 (599,326)": "ITA",
+   "A #5 (553,490) control": "CIV"
+  }
  ],
  "counts": {
-  "390 #3 (want SWE)": {"FIN": 5, "other": 0},
-  "390 #9 (want DNK)": {"DEU": 5, "other": 0},
-  "1280 #7 (want FRA)": {"ITA": 6, "other": 0},
-  "1280 #5 (control, want GHA)": {"CIV": 4, "GHA": 2}
+  "390 #3 (want SWE)": {
+   "FIN": 5,
+   "other": 0
+  },
+  "390 #9 (want DNK)": {
+   "DEU": 5,
+   "other": 0
+  },
+  "1280 #7 (want FRA)": {
+   "ITA": 6,
+   "other": 0
+  },
+  "1280 #5 (control, want GHA)": {
+   "CIV": 4,
+   "GHA": 2
+  }
  },
  "finding": [
   "390 #3 selects Finland, 390 #9 selects Germany and 1280 #7 selects Italy in every run: stable, and wrong in the way the integrator diagnosed.",
   "1280 #5 is the control, the tap the integrator's own table records as already correct (Ghana). Here it selects Cote d'Ivoire in 4 of 6 runs and Ghana in 2. The ring search meets CIV at r=10 before it meets GHA at 2px, so the result turns on pixel rounding at that tap. The integrator's GHA is one outcome of a coin flip, not a reproduction we failed to make, and the before table for #5 is not a single value.",
   "pick17_rows_1280x800.json is the last run of that size (CIV), the majority outcome; pick17_rows_390x844.json is the last 390 run.",
   "The stamp commit 4b737a2 changes version strings only (BUILD50 20261206540000 -> 20261206560000, the ?v= cache busts); no logic differs between 55df6ac and 4b737a2, and the tap results are the same on both."
- ]
+ ],
+ "gate_change": "2026-12-06 (pk119, second pass): the gate now waits for the framing to settle before every tap, because the verifier's 12 reloads caught the picker accepting taps while its zoom was still moving (same pixel, k=0.429 or k=1.9568 instead of 0.2). pick17_rows_<size>.json hold the fixed tree; pick17_before_rows_<size>.json hold the same gate run against 4b737a2. With the settle wait in place the pre-fix numbers are unchanged: 390 #3 FIN, 390 #9 DEU, 1280 #7 ITA, and 1280 #5 landed GHA again (the coin flip already recorded above). The only new failure on the pre-fix tree is A1a, #start still display:flex when the picker opens."
 }
