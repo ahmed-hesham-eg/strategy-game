@@ -367,12 +367,15 @@ renderBuild=function(){var r=_rb.apply(this,arguments);try{document.querySelecto
     if(!iso)continue;hit=1;if(r<bd){bd=r;best=iso}}
    if(hit&&r>=bd+2)break}
   return best}
- /* the framing has settled when V has not moved for three ticks: no tap resolves against a moving map */
- var lk=null,still=0;
+ /* The tap gate. enterPick's pin sets PKSET=1 synchronously, so the picker is open to taps the moment it
+    is framed; this watcher only takes the flag away when the view actually moves (a pan, a pinch, any write
+    to V) and gives it back on the next tick that finds V where it left it. It never clears the flag on its
+    first sample: the old three-tick rule did, which is how a settled picker read false for over a second. */
+ var lk=null;
  setInterval(function(){try{if(typeof V==='undefined'||!V)return;
   var k=Math.round(V.k*1e4),x=Math.round(V.x*100),y=Math.round(V.y*100);
-  if(lk&&lk[0]===k&&lk[1]===x&&lk[2]===y)still++;else still=0;lk=[k,x,y];
-  window.PKSET=still>=2}catch(e){}},50);
+  if(lk&&(lk[0]!==k||lk[1]!==x||lk[2]!==y)){lk=[k,x,y];window.PKSET=0;return}
+  lk=[k,x,y];window.PKSET=1}catch(e){}},50);
  document.addEventListener('pointerdown',function(ev){down=[ev.clientX,ev.clientY];moved=0},true);
  document.addEventListener('pointermove',function(ev){if(!down)return;if(Math.hypot(ev.clientX-down[0],ev.clientY-down[1])>8)moved=1},true);
  window.addEventListener('click',function(ev){

@@ -1814,13 +1814,13 @@ function enterPick(){clearInterval(window._tm);const nm=S.name;S=newState();S.na
   /* pk119: the start screen goes at once. It used to fade for 400ms and stay in the hit stack, so a tap
      in that window hit the overlay instead of the map. */
   const s0=$('#start');if(s0){s0.style.transition='none';s0.classList.add('gone');s0.style.opacity='0';s0.style.visibility='hidden';s0.style.pointerEvents='none';s0.style.display='none'}
-  /* pk119: no camera animation may still be running when the picker is ready to take a tap. An in-flight
-     camTo keeps writing V.k after this function returns (and after the wide-screen wrapper below re-frames
-     it), so a tap could land in a gap for a framing the player never sees. Pin the final view with a
-     zero-length move, which cancels the running one, and hold the tap gate closed until it settles. */
-  setTimeout(function(){try{if(window.camTo60)camTo60(V.k,V.x,V.y,0)}catch(e){};window.PKSET=0},0);
   $('#app').classList.add('picking');const pb=$('#pickbar');pb.style.display='flex';pb.innerHTML='<div class="pkhint">Tap any country on the map to choose it. Drag to move and pinch to zoom.</div>';
-  V.k=.2;V.x=MW/2-mproj(10,20)[0]*V.k;V.y=MH/2-mproj(10,20)[1]*V.k;clampV();measure();drawMap()}
+  V.k=.2;V.x=MW/2-mproj(10,20)[0]*V.k;V.y=MH/2-mproj(10,20)[1]*V.k;clampV();measure();drawMap();
+  /* pk119: the framing is final when this returns. A zero-length camTo60 cancels any camera animation
+     still running and writes V once, synchronously, so nothing can paint between the framing and the pin
+     and the tap gate opens in the same tick instead of waiting for the view to stop. The wide-screen
+     wrapper below re-frames after this and pins again at its own end. */
+  try{if(window.camTo60)camTo60(V.k,V.x,V.y,0)}catch(e){}window.PKSET=1}
 function selectStart(i){const c=CD[i];if(!c)return;S.sel=i;const p=profile(i),t=p.t;const pb=$('#pickbar');
   pb.innerHTML='<div class="pkflag">'+flag(i,54,36)+'</div><div class="pkmid"><div class="pkname">'+c.name+' <span>'+p.title+'</span></div><div class="pkstat">'+ic('head',14)+fmt(c.pop)+'<span style="width:12px;display:inline-block"></span>'+ic('arm',14)+fmt(c.army)+'<span style="width:12px;display:inline-block"></span>'+ic('coin',14)+fmt(c.coins)+'</div><div class="pktxt">'+p.text+'</div><div class="pkrel"><b>Friendly states:</b> '+relNames(t.allies)+'. <b>Rivals:</b> '+relNames(t.rivals)+'. <b>Tense:</b> '+relNames(t.tense)+'</div></div><div class="btn gold pkgo" onclick="beginGame(\''+i+'\')">Play as<br>'+c.name+'</div>';
   drawMap()}
@@ -6370,7 +6370,7 @@ const _ra=renderArmy;renderArmy=function(){try{const o=depList50();if(o.length&&
 /* fix50: war unit screen: Cancel returns to the country sheet, says nothing was declared, and clears the reputation OK flag */
 (function(){try{const _ra=renderAttack;renderAttack=function(){const r=_ra.apply(this,arguments);try{const iso=AT.iso;document.querySelectorAll('.afoot .btn').forEach(b=>{if(b.textContent.trim()==='Cancel'){b.setAttribute('onclick',"S.cbok47=0;S._atpass47=0;closeMain();openSheet('"+iso+"',0);toast('War not declared. No reputation or relations penalty applied.')")}})}catch(e){}return r}}catch(e){window.ERRATK50=''+e}})();
 /* fix50: country-select map fits every playable country (Japan, New Zealand) on wide screens */
-(function(){try{const _ep=enterPick;enterPick=function(){const r=_ep.apply(this,arguments);try{measure();if(MW>=800){const ys=mproj(0,-42)[1]-mproj(0,64)[1];const k=Math.max(.1,Math.min(.2,(MW-50)/6060,(MH-80)/ys));V.k=k;V.x=MW/2-mproj(26,20)[0]*k;V.y=(MH-70)/2-((mproj(0,-42)[1]+mproj(0,64)[1])/2)*k;clampV();drawMap()}}catch(e){}return r}}catch(e){window.ERRPK50=''+e}})();
+(function(){try{const _ep=enterPick;enterPick=function(){const r=_ep.apply(this,arguments);try{measure();if(MW>=800){const ys=mproj(0,-42)[1]-mproj(0,64)[1];const k=Math.max(.1,Math.min(.2,(MW-50)/6060,(MH-80)/ys));V.k=k;V.x=MW/2-mproj(26,20)[0]*k;V.y=(MH-70)/2-((mproj(0,-42)[1]+mproj(0,64)[1])/2)*k;clampV();drawMap()}}catch(e){}try{if(window.camTo60)camTo60(V.k,V.x,V.y,0)}catch(e){}window.PKSET=1;return r}}catch(e){window.ERRPK50=''+e}})();
 /* fix50: the flag badge shows the whole flag (stars, canton) instead of cropping its sides */
 setInterval(function(){try{const s=document.querySelector('#flagw svg');if(s&&s.getAttribute('preserveAspectRatio')!=='xMidYMid meet'){s.setAttribute('preserveAspectRatio','xMidYMid meet');s.style.transform='scale(.92)'}}catch(e){}},500);
 /* fix50: on the country-select map a tap on a flag marker picks that country (tiny islands like Japan have almost no area to hit) */
