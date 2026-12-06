@@ -1,9 +1,10 @@
 {
  "size": "390x844",
  "tree": "/tmp/sg_base",
- "commit": "078682a",
+ "commit": "3a57b7e",
  "build50": "20261206560000",
- "dirty": true,
+ "dirty": false,
+ "pkset_present": false,
  "gate": "pick17",
  "full": false,
  "asserted": [
@@ -20,8 +21,16 @@
    "x": 193,
    "y": 289,
    "want": "DNK",
-   "got": "DEU",
-   "note": "integrator table: selected DEU (ring DEU 6px, nearest DNK 2px); observed on this tree: DEU"
+   "got": "SWE",
+   "note": "integrator table: selected DEU (ring DEU 6px, nearest DNK 2px); observed on this tree: SWE"
+  },
+  {
+   "label": "A1c the same tap settled",
+   "x": 237,
+   "y": 222,
+   "want": "SWE",
+   "got": "FIN",
+   "note": ""
   }
  ],
  "rows": [
@@ -31,6 +40,7 @@
    "y": 272,
    "want": null,
    "got": "LVA",
+   "pkset": null,
    "live_selected": "LVA",
    "ring": "RUS",
    "nearest": "EST",
@@ -42,6 +52,7 @@
    "y": 575,
    "want": null,
    "got": "KEN",
+   "pkset": null,
    "live_selected": "KEN",
    "ring": "KEN",
    "nearest": "TZA",
@@ -54,6 +65,7 @@
    "want": "SWE",
    "got": "FIN",
    "k": 0.2,
+   "pkset": null,
    "under": [],
    "gate_nearest": "SWE",
    "gate_nearest_px": 1,
@@ -65,6 +77,7 @@
    "y": 277,
    "want": null,
    "got": "IRL",
+   "pkset": null,
    "live_selected": "IRL",
    "ring": "IRL",
    "nearest": "GBR",
@@ -76,6 +89,7 @@
    "y": 247,
    "want": null,
    "got": "NOR",
+   "pkset": null,
    "live_selected": "NOR",
    "ring": "NOR",
    "nearest": "GBR",
@@ -87,6 +101,7 @@
    "y": 280,
    "want": null,
    "got": "GBR",
+   "pkset": null,
    "live_selected": "GBR",
    "ring": "GBR",
    "nearest": "IRL",
@@ -98,6 +113,7 @@
    "y": 532,
    "want": null,
    "got": "CIV",
+   "pkset": null,
    "live_selected": "CIV",
    "ring": "CIV",
    "nearest": "GHA",
@@ -109,6 +125,7 @@
    "y": 340,
    "want": null,
    "got": "ESP",
+   "pkset": null,
    "live_selected": "ESP",
    "ring": "ESP",
    "nearest": "FRA",
@@ -119,14 +136,15 @@
    "x": 193,
    "y": 289,
    "want": "DNK",
-   "got": "DEU",
+   "got": "SWE",
    "k": 0.2,
+   "pkset": null,
    "under": [
     "DNK"
    ],
    "gate_nearest": "DNK",
    "gate_nearest_px": 1,
-   "note": "integrator table: selected DEU (ring DEU 6px, nearest DNK 2px); observed on this tree: DEU"
+   "note": "integrator table: selected DEU (ring DEU 6px, nearest DNK 2px); observed on this tree: SWE"
   },
   {
    "label": "A #10 (informational)",
@@ -134,21 +152,44 @@
    "y": 382,
    "want": null,
    "got": "AZE",
+   "pkset": null,
    "live_selected": "AZE",
    "ring": "IRN",
    "nearest": "AZE",
    "nearest_px": 2
+  },
+  {
+   "label": "A1b tap while moving",
+   "x": 237,
+   "y": 222,
+   "want": null,
+   "got": "GRL",
+   "pkset": null,
+   "note": "camera moving, tap inside the move"
+  },
+  {
+   "label": "A1c the same tap settled",
+   "x": 237,
+   "y": 222,
+   "want": "SWE",
+   "got": "FIN",
+   "k": 0.2,
+   "pkset": null
   }
  ],
  "fails": [
   "A1a. #start is gone the moment the picker opens (display flex, opacity 1)",
+  "A1p. this tree carries the tap gate (window.PKSET absent)",
   "A #3 (237,222): wanted SWE, got FIN  [under [], gate nearest SWE at 1 px]",
-  "A #9 (193,289): wanted DNK, got DEU  [under ['DNK'], gate nearest DNK at 1 px]"
+  "A #9 (193,289): wanted DNK, got SWE  [under ['DNK'], gate nearest DNK at 1 px]",
+  "A1b. a tap while the map is still moving selects nothing (got GRL)",
+  "A1c. the same tap once the framing has settled selects SWE (got FIN, k 0.2)"
  ],
  "lines": [
   "ok   A0. the real start path reaches the picker (New Game, Begin, empty name) [ok]",
   "FAIL A1a. #start is gone the moment the picker opens (display flex, opacity 1)",
   "ok   A1. the picker is open (S.pick True, framing k 0.2 settled None)",
+  "FAIL A1p. this tree carries the tap gate (window.PKSET absent)",
   "ok   A2. 10 seeded trials for 390x844 in the JSON",
   "     #1 (263,272) ring RUS nearest EST 2px -> LVA",
   "     #2 (330,575) ring KEN nearest TZA 16px -> KEN",
@@ -158,7 +199,10 @@
   "     #6 (116,280) ring GBR nearest IRL 12px -> GBR",
   "     #7 (149,532) ring CIV nearest GHA 2px -> CIV",
   "     #8 (120,340) ring ESP nearest FRA 18px -> ESP",
-  "FAIL A #9 (193,289): wanted DNK, got DEU  [under ['DNK'], gate nearest DNK at 1 px]",
-  "     #10 (348,382) ring IRN nearest AZE 2px -> AZE"
+  "FAIL A #9 (193,289): wanted DNK, got SWE  [under ['DNK'], gate nearest DNK at 1 px]",
+  "     #10 (348,382) ring IRN nearest AZE 2px -> AZE",
+  "FAIL A1b. a tap while the map is still moving selects nothing (got GRL)",
+  "FAIL A1c. the same tap once the framing has settled selects SWE (got FIN, k 0.2)",
+  "     A1q. no tap gate on this tree (negative control): pkset is null in every row"
  ]
 }
