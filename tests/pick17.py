@@ -123,10 +123,22 @@ UNSETTLE = ("(function(){var k0=V.k,x0=V.x,y0=V.y,t0=Date.now();clearInterval(wi
             "var e=p<0.5?p*2:2-p*2;V.k=k0*(1+1.25*e);V.x=x0-40*e;V.y=y0-25*e;"
             "clampV();drawMap()},16);return 1})()")
 STOP = "(function(){clearInterval(window.__univ);window.__univ=null;return 1})()"
+# put the start screen back the way it is before Begin, so a press can begin on it
+SHOWSTART = ("(function(){var s=document.getElementById('start');if(!s)return 'no start';"
+             "s.style.display='';s.style.visibility='';s.style.opacity='';s.style.pointerEvents='';"
+             "s.classList.remove('gone');S.pick=false;return 'shown'})()")
+# the real Begin control: nameDone -> enterPick
+BEGIN = "(function(){var g=document.getElementById('nmgo');if(!g)return 'no Begin';g.click();return 1})()"
 SEL = "JSON.stringify({sel:S.sel,pick:!!S.pick})"
 
 def tap(b, x, y):
     b.cmd('Input.dispatchTouchEvent', type='touchStart', touchPoints=[{'x': x, 'y': y}]); time.sleep(0.05)
+    b.cmd('Input.dispatchTouchEvent', type='touchEnd', touchPoints=[])
+
+def tap_down(b, x, y):
+    b.cmd('Input.dispatchTouchEvent', type='touchStart', touchPoints=[{'x': x, 'y': y}])
+
+def tap_up(b):
     b.cmd('Input.dispatchTouchEvent', type='touchEnd', touchPoints=[])
 
 STAB = "JSON.stringify({k:+V.k.toFixed(4),x:Math.round(V.x),y:Math.round(V.y),set:(window.PKSET===undefined?null:!!window.PKSET)})"
@@ -223,6 +235,27 @@ try:
     say(g2['sel'] == piso, 'A1c. the same tap once the framing has settled selects %s (got %s, k %s)'
         % (piso, g2['sel'], st3['k']))
 
+    # A1d (G16): a press that starts on the start screen and is released after enterPick has removed it is
+    # retargeted onto the map, and the click it synthesizes used to select whatever country sat under the
+    # release point - measured on the live pk119 build, where a press on the start card at 573,288 selected
+    # Canada, 211px from the finger. The picker must ignore a press that did not begin on the map.
+    b.ev(RESET); time.sleep(0.1); settle(b)
+    b.ev(SHOWSTART); time.sleep(0.1)
+    b.ev("window.__g16=[];document.addEventListener('click',function(e){window.__g16.push([e.clientX,e.clientY,(e.target&&e.target.tagName)||'-'])},true)")
+    tap_down(b, px, py); time.sleep(0.1)
+    b.ev(BEGIN)                      # the real Begin path: nameDone -> enterPick, #start removed
+    time.sleep(0.25)
+    tap_up(b); time.sleep(0.6)
+    g3 = json.loads(b.ev(SEL))
+    clicks = json.loads(b.ev("JSON.stringify(window.__g16)"))
+    rows.append({'label': 'A1d press held across the transition', 'x': px, 'y': py, 'want': None,
+                 'got': g3['sel'], 'clicks': clicks, 'note': 'pointerdown on #start, released on the map'})
+    flush()
+    say(g3['sel'] is None, 'A1d. a press that began on the start screen selects nothing when released on the map'
+        ' (got %s, %d click(s) on the map)' % (g3['sel'], len(clicks)))
+    if not clicks:
+        lines.append('     A1d note: no click was delivered in this browser, so the case proves nothing here')
+
     if a.full:
         # E: a tap inside the opening window (informational - a CDP tap is not a human tap)
         b.ev(RESET); time.sleep(0.4)
@@ -267,8 +300,10 @@ try:
     # the gate is only protection if it is open when the picker is: on a tree that has it, no row may
     # have been tapped with the flag missing or false. null is legal only where the watcher does not exist.
     if HASFLAG[0]:
+        # rows that recorded a reading must show the gate open; A1b is the one row that must show it shut,
+        # and A1d deliberately records no reading because its press never belonged to the picker
         bad = [r['label'] for r in rows
-               if not r['label'].startswith('A1b') and r.get('pkset') is not True]
+               if 'pkset' in r and not r['label'].startswith('A1b') and r.get('pkset') is not True]
         say(not bad, 'A1q. the tap gate was open for every tap (%d rows, %d without it%s)'
             % (len(rows), len(bad), '' if not bad else ': ' + ', '.join(bad[:5])))
     else:

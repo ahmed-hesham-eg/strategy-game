@@ -380,8 +380,17 @@ renderBuild=function(){var r=_rb.apply(this,arguments);try{document.querySelecto
   if(lk[0]!==k||lk[1]!==x||lk[2]!==y){lk=[k,x,y];chg=now;window.PKSET=0;return}
   if(now-chg>=120)window.PKSET=1;
  }catch(e){}},30);
- document.addEventListener('pointerdown',function(ev){down=[ev.clientX,ev.clientY];moved=0},true);
- document.addEventListener('pointermove',function(ev){if(!down)return;if(Math.hypot(ev.clientX-down[0],ev.clientY-down[1])>8)moved=1},true);
+ function onMap(el){return !!(el&&el.closest&&el.closest('#map')&&!el.closest('#pickbar,.btn,#top,#bot,#dos60'))}
+ /* A press is remembered from pointerdown, not from the click. pk119 made #start vanish the moment the picker
+    opens, and a press that began on the start screen is retargeted onto the map when it is released: the
+    synthesized click then lands on the map at the release point and used to select whatever country was
+    under it (G16, measured on the live pk119 build - a press held on the start card at 573,288 selected
+    Canada, 211px away from the finger). A click only counts if the press that produced it began on the map
+    and began after the picker opened. */
+ document.addEventListener('pointerdown',function(ev){
+  down={x:ev.clientX,y:ev.clientY,t:Date.now(),onMap:onMap(ev.target),
+        pick:!!(typeof S!=='undefined'&&S&&S.pick)};moved=0},true);
+ document.addEventListener('pointermove',function(ev){if(!down)return;if(Math.hypot(ev.clientX-down.x,ev.clientY-down.y)>8)moved=1},true);
  window.addEventListener('click',function(ev){
   if(typeof S==='undefined'||!S||!S.pick)return;
   var t=ev.target;if(!t||!t.closest||!t.closest('#map'))return;
@@ -390,7 +399,10 @@ renderBuild=function(){var r=_rb.apply(this,arguments);try{document.querySelecto
      document listener run the old ring walk, so a tap on a moving map still selected a country - a gate
      that hands the tap to the code it replaces is not a gate. Nothing is selected unless the framing has
      settled, so a moving map selects nothing at all. */
+  var d=down;down=null;
   ev.stopPropagation();ev.preventDefault();
+  if(!d||!d.onMap||!d.pick)return;  /* the press did not begin on the map, or began before the picker opened */
+  if(Date.now()-d.t>4000)return;    /* a stale record, not this click's press */
   if(moved)return;             /* a pan, not a tap */
   if(!window.PKSET)return;     /* the map is still moving */
   var iso=isoAt(ev.clientX,ev.clientY)||near(ev.clientX,ev.clientY);
