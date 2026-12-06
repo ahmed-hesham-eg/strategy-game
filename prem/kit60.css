@@ -546,3 +546,31 @@ html body .dlg.natdlg .ntabs .nt{min-width:56px!important}
 html body .dlg.natdlg .ntabs{flex-wrap:wrap!important;justify-content:center!important;overflow-x:visible!important;overflow-y:visible!important;gap:2px 3px!important;padding:4px 6px!important}
 html body .dlg.natdlg .ntabs .nt{min-width:58px!important}
 }
+
+/* fix31 (pk111): the build panel's category rail sits outside the parchment as its own column over
+   the map, the way ref06 and ref08 draw it, so the card grid gets the rail's 42px back. */
+@media (min-width:701px){
+ html body .dlg.bdlg .bwrap{position:relative}
+ html body .dlg.bdlg .btabs{position:absolute;left:-54px;top:0;width:46px;padding:0;gap:6px}
+ html body .dlg.bdlg .btab{border-radius:7px;box-shadow:inset 0 0 0 2px #b8912f,0 2px 5px #0006}
+ html body .dlg.bdlg .bonus{margin-left:6px}
+}
+/* fix32 (pk111): no name may run under a neighbouring column, and on a short viewport the card
+   compacts so three rows fit the panel instead of the last row being cut at its bottom edge. */
+@media (max-width:700px){
+ html body .bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-height:640px) and (min-width:701px){
+ html body .dlg.bdlg .bgrid{gap:6px!important}
+ html body .dlg.bdlg .pcard2{padding:1px 3px 2px!important}
+ html body .dlg.bdlg .bart{width:38%!important}
+ html body .dlg.bdlg .bcnt{font-size:12px!important;line-height:1!important}
+ html body .dlg.bdlg .bchip{height:20px!important;font-size:11px!important;margin-top:2px!important}
+ html body .dlg.bdlg .bchip svg{font-size:13px!important}
+ html body .dlg.bdlg .bname{font-size:10.5px!important;min-height:0!important;margin-top:1px!important;line-height:1.05!important}
+ html body .dlg.bdlg .dtph98{height:16px!important;font-size:10px!important;line-height:16px!important;margin-top:1px!important}
+ html body .dlg.bdlg .bstat{font-size:10px!important;line-height:1.05!important}
+ html body .dlg.bdlg .stk{height:14px!important;font-size:10px!important;margin-top:1px!important}
+ html body .dlg.bdlg .bonus{height:22px!important;margin:2px 6px 3px!important}
+}
+}
