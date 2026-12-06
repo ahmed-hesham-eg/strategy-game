@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""explain16.py - "Explain a number" is reachable and explains the numbers on screen.
+
+Gap G6: the explain mode exists (M7: tap a top-bar chip or a left stat) but per-number
+coverage was never audited, and the Map layers entry point called P3X, which was not
+defined in this tree - the button did nothing. The lane5 layer (src/p3/p3_40_explain.js,
+b0dcfa5) is restored: 20 rule groups, a "?" button, long press. This gate reads the
+in-page audit that layer carries (#p3t40) and checks the entries by hand.
+
+Asserted:
+  A. the in-page audit ran and reported no errors
+  B. at least 85% of the numbers on the twelve real screens match a rule
+  C. the "?" button is in the HUD and toggling it turns explain mode on
+  D. long press on a number opens an explanation with live values
+  E. the Map layers "Explain a number" entry turns explain mode on
+
+Seen failing on 703ff72: A/B/C/D/E (no P3X, no button, no long press).
+
+Usage: python3 tests/explain16.py [--root DIR] [--shots] [--w W] [--h H] [--tag T]
+"""
+import sys, os, time, json, functools, http.server, threading, argparse
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from cdp import B
+
+ap = argparse.ArgumentParser()
+ap.add_argument('--root', default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ap.add_argument('--port', type=int, default=9531)
+ap.add_argument('--shots', action='store_true')
+ap.add_argument('--w', type=int, default=1920)
+ap.add_argument('--h', type=int, default=1080)
+ap.add_argument('--tag', default='1920')
+a = ap.parse_args()
+
+fails, lines = [], []
+
+
+def say(ok, msg):
+    lines.append(('ok   ' if ok else 'FAIL ') + msg)
+    if not ok:
+        fails.append(msg)
+
+
+class H(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *x):
+        pass
+
+
+srv = http.server.ThreadingHTTPServer(('127.0.0.1', a.port), functools.partial(H, directory=a.root))
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+os.environ.setdefault('PORT', '9996')
+b = B(a.w, a.h, 1)
+
+BOOT = ("try{P3.testGame('EGY');closeModal();S.hoff=1;S.speed=0;var s=document.getElementById('start');"
+        "if(s)s.style.display='none';try{P3TUT.skip()}catch(e){};openGov()}catch(e){};1")
+
+PRESS = r"""(function(){var d=document.querySelector('.dlg');if(!d)return 'nodlg';
+ var el=[].slice.call(d.querySelectorAll('*')).filter(function(e){return e.children.length===0&&/\d/.test(e.textContent||'')&&(e.textContent||'').length<28})[0];
+ if(!el)return 'nonum';
+ el.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,clientX:20,clientY:20}));return el.textContent.replace(/\s+/g,' ').trim()})()"""
+
+TAP = r"""(function(){var d=document.querySelector('.dlg');if(!d)return 'nodlg';
+ var el=[].slice.call(d.querySelectorAll('*')).filter(function(e){return e.children.length===0&&/\d/.test(e.textContent||'')&&(e.textContent||'').length<28})[0];
+ if(!el)return 'nonum';
+ el.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,clientX:20,clientY:20}));
+ el.dispatchEvent(new PointerEvent('pointerup',{bubbles:true,clientX:20,clientY:20}));
+ el.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:20,clientY:20}));return el.textContent.replace(/\s+/g,' ').trim()})()"""
+
+STATE = r"""(function(){return {p3x:typeof window.P3X, rules:(window.P3X&&P3X.rules)?P3X.rules.length:0,
+ mode:!!(window.P3X&&P3X.mode), btn:!!document.getElementById('p3xbtn'),
+ explained:/You tapped/.test(document.body.innerText), live:/Right now/.test(document.body.innerText)}})()"""
+
+try:
+    # ---- A/B: the in-page audit the restored layer carries
+    want = 'http://127.0.0.1:%d/index.html' % a.port
+    b.go(want + '#p3t40', 4.0)
+    href = b.ev('location.href') or ''
+    say(href.startswith(want), 'the page under test is the one served from %s (%s)' % (want, href[:80]))
+    rep, raw = None, ''
+    for _ in range(30):
+        raw = b.ev("(function(){var p=document.getElementById('auditout');return p?p.textContent:''})()") or ''
+        if raw.strip():
+            break
+        time.sleep(1.0)
+    if raw.strip().startswith('P3T40 '):
+        rep = json.loads(raw.strip()[6:])
+        say(True, 'the in-page audit ran (#p3t40)')
+        say(rep.get('err') == [], 'the audit reports no errors (%s)' % json.dumps(rep.get('err'))[:300])
+        cov = rep.get('coverage')
+        say(isinstance(cov, int) and cov >= 85, 'coverage of numbers on the twelve screens is %s%% (needs 85%%)' % cov)
+        say(rep.get('labels') and len(rep.get('miss') or []) == 0,
+            'every one of the %s sample labels matched a rule (missed %s)' % (rep.get('labels'), json.dumps(rep.get('miss'))))
+    else:
+        say(False, 'the in-page audit ran (#p3t40): no readable result, got %r' % raw[:120])
+
+    # ---- C/D/E on a fresh game
+    b.go('http://127.0.0.1:%d/index.html' % a.port, 4.0)
+    time.sleep(0.8)
+    b.ev(BOOT)
+    time.sleep(1.6)
+    s0 = b.ev(STATE)
+    say(s0['p3x'] == 'object' and (s0['rules'] or 0) >= 20, 'window.P3X exists with %s rules' % s0['rules'])
+    say(s0['btn'], 'the "?" button is in the HUD (#p3xbtn)')
+    if a.shots:
+        print('shot', b.shot('exp16-btn-%s' % a.tag))
+    tapped = b.ev(PRESS)
+    time.sleep(1.0)
+    s1 = b.ev(STATE)
+    say(s1['explained'] and s1['live'], 'long press on %r opened an explanation with live values' % tapped)
+    if a.shots:
+        print('shot', b.shot('exp16-longpress-%s' % a.tag))
+    b.ev("try{closeModal();P3X.swallow=0}catch(e){};1")
+    time.sleep(1.6)
+    # C: toggle on from the button, then tap a number in the panel
+    b.ev("try{P3X.swallow=0;document.getElementById('p3xbtn').click();1}catch(e){}")
+    time.sleep(0.5)
+    s2 = b.ev(STATE)
+    say(s2['mode'], 'the "?" button turns explain mode on')
+    if a.shots:
+        print('shot', b.shot('exp16-mode-%s' % a.tag))
+    b.ev(TAP)
+    time.sleep(0.9)
+    s3 = b.ev(STATE)
+    say(s3['explained'], 'a tap in explain mode opens the explanation')
+    say(not s3['mode'], 'explain mode switches itself off after one number')
+    b.ev("try{closeModal()}catch(e){};1")
+    time.sleep(0.4)
+    # E: the Map layers entry point
+    err = b.ev("(function(){var e='';window.addEventListener('error',function(x){e=String(x.message)});"
+               "try{closeModal();openLayers1()}catch(x){return 'throw '+x.message}"
+               "var b=[].slice.call(document.querySelectorAll('.dlg .btn')).filter(function(x){return /Explain a number/.test(x.textContent||'')})[0];"
+               "if(!b)return 'nobtn';b.click();return e?'err '+e:(window.P3X&&P3X.mode)?'on':'off'})()")
+    say(err == 'on', 'the Map layers "Explain a number" entry turns explain mode on (%s)' % err)
+    b.ev("try{P3X.toggle();closeModal()}catch(e){};1")
+finally:
+    b.close()
+    srv.shutdown()
+
+print('\n'.join(lines))
+print('EXPLAIN16 %s (%d fail)' % ('PASS' if not fails else 'FAIL', len(fails)))
+sys.exit(0 if not fails else 1)
