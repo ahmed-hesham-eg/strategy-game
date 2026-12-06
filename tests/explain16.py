@@ -135,6 +135,28 @@ try:
                "var b=[].slice.call(document.querySelectorAll('.dlg .btn')).filter(function(x){return /Explain a number/.test(x.textContent||'')})[0];"
                "if(!b)return 'nobtn';b.click();return e?'err '+e:(window.P3X&&P3X.mode)?'on':'off'})()")
     say(err == 'on', 'the Map layers "Explain a number" entry turns explain mode on (%s)' % err)
+    # F: a real touch press and release - the panel must survive the release
+    b.ev("try{closeModal();openGov()}catch(e){};1")
+    time.sleep(1.2)
+    pt = b.ev("(function(){var ds=document.querySelectorAll('.dlg');var d=ds[ds.length-1];if(!d)return null;"
+              "var el=[].slice.call(d.querySelectorAll('*')).filter(function(x){return x.children.length===0&&/\\d/.test(x.textContent||'')&&(x.textContent||'').length<28})[0];"
+              "if(!el)return null;var r=el.getBoundingClientRect();return {x:Math.round(r.left+r.width/2),y:Math.round(r.top+r.height/2)}})()")
+    if not pt:
+        say(False, 'a number in the government panel was found for the touch press')
+    else:
+        b.cmd('Input.dispatchTouchEvent', type='touchStart', touchPoints=[{'x': pt['x'], 'y': pt['y'], 'radiusX': 6, 'radiusY': 6, 'force': 1}])
+        time.sleep(0.9)
+        held = b.ev(STATE)
+        b.cmd('Input.dispatchTouchEvent', type='touchEnd', touchPoints=[])
+        time.sleep(0.6)
+        rel = b.ev(STATE)
+        time.sleep(1.6)
+        later = b.ev(STATE)
+        say(held['explained'], 'a real touch press opens the explanation while the finger is down')
+        say(rel['explained'], 'the explanation is still open 0.6s after the finger lifts')
+        say(later['explained'], 'the explanation is still open 2.2s after the finger lifts')
+        if a.shots:
+            print('shot', b.shot('exp16-touch-%s' % a.tag))
     b.ev("try{P3X.toggle();closeModal()}catch(e){};1")
 finally:
     b.close()

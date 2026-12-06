@@ -7035,10 +7035,11 @@ function notes(){try{
  if(!pre)return;
  var d=document.createElement('div');d.id='notesbar';d.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:99999;background:#1f4f5c;color:#fff;border:2px solid #d8b24a;border-radius:10px;padding:10px 14px;font:13px/1.4 Georgia,serif;width:min(560px,calc(100% - 24px));max-height:calc(100vh - 40px);overflow:auto;box-sizing:border-box;box-shadow:0 4px 14px rgba(0,0,0,.6)';
  d.innerHTML='<span style="display:block;line-height:1.35"><b>New in this build</b><br>'
-  +'Report a problem works now. It builds a report you can copy: build, country, date, screen, save size and your last 20 actions. Nothing is sent anywhere.<br>'
-  +'The close button no longer gets cut off at the edge of a narrow screen. The Menu says when there is more below.<br>'
-  +'All gates clean. GAPS: 8.<br>'
-  +'Next: back to the MA 3 gaps.</span>';
+  +'You can impose an embargo on a trading partner from the Trade dialog, and lift it the same way. Trade with that country stops while it stands.<br>'
+  +'Long press any number to see what it means, with your own figures. The panel now stays until you close it.<br>'
+  +'Materials explain themselves: how much you hold, how much changes each day, and the storage cap.<br>'
+  +'GAPS: 6 open.<br>'
+  +'Next: the storage model.</span>';
  var x=document.createElement('button');x.textContent='Got it';x.style.cssText='font:bold 13px Georgia,serif;padding:6px 14px;border-radius:7px;border:1px solid #6a4a10;background:#f2c24a;color:#2a1a00;min-height:32px;margin-top:6px';x.onclick=function(){d.remove()};d.appendChild(x);
  d.onclick=function(){d.remove()};
  document.body.appendChild(d)}catch(e){}}
