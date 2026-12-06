@@ -115,10 +115,14 @@ RESET = "(function(){try{enterPick()}catch(e){};try{P3TUT.skip()}catch(e){};retu
 # a real camera move, so the view is genuinely changing under the tap (this is what the verifier measured:
 # a tap resolving against a zoom nobody saw). It writes V every 16ms for 400ms, so it keeps moving whatever
 # the frame rate does; the tap lands about 50ms into it.
-UNSETTLE = ("(function(){var t0=Date.now(),k0=V.k,x0=V.x,y0=V.y;"
-            "var iv=setInterval(function(){var p=Math.min(1,(Date.now()-t0)/400);"
-            "V.k=k0*Math.pow(0.45/k0,p);V.x=x0-40*p;V.y=y0-25*p;clampV();drawMap();"
-            "if(p>=1)clearInterval(iv)},16);return 1})()")
+# A real camera move, so the view is genuinely changing under the tap - this is what the verifier measured
+# (a tap resolving against a zoom nobody saw). It oscillates until STOP, so the tap is inside it however long
+# the CDP input dispatch takes (at 1280 the click can arrive nearly a second after the touch).
+UNSETTLE = ("(function(){var k0=V.k,x0=V.x,y0=V.y,t0=Date.now();clearInterval(window.__univ);"
+            "window.__univ=setInterval(function(){var p=((Date.now()-t0)%900)/900;"
+            "var e=p<0.5?p*2:2-p*2;V.k=k0*(1+1.25*e);V.x=x0-40*e;V.y=y0-25*e;"
+            "clampV();drawMap()},16);return 1})()")
+STOP = "(function(){clearInterval(window.__univ);window.__univ=null;return 1})()"
 SEL = "JSON.stringify({sel:S.sel,pick:!!S.pick})"
 
 def tap(b, x, y):
@@ -209,6 +213,7 @@ try:
                  'pkset': fm['set'], 'note': 'camera moving, tap inside the move'})
     flush()
     say(g1['sel'] is None, 'A1b. a tap while the map is still moving selects nothing (got %s)' % g1['sel'])
+    b.ev(STOP); time.sleep(0.15)
     b.ev(RESET); time.sleep(0.1); st3 = settle(b)
     tap(b, px, py); time.sleep(0.55)
     g2 = json.loads(b.ev(SEL))
