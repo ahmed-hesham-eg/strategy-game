@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('un80.js@20261206160000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('un80.js@20261206380000');/*bld*/
 /* prem/un80.js (pk94): MA 3's United Nations cluster, the organisations grid with its admission
    dialog, and the festivals shop. Built from MA3_BUILD_BRIEFS sections 7, 8 and 9 and the decisions
    in section 6.7, 6.8 and 6.9 (all DECIDED 2026-12-05).
@@ -120,9 +120,11 @@ function glyph(k,size){size=size||22;
 function sheet(title,body,foot,wide){
   var h='<div class="bn"><span>'+title+'</span></div><div class="mrows" style="padding:8px 10px 10px">'+body+'</div>';
   if(foot)h+='<div class="mfoot">'+foot+'</div>';
-  fmodal(mdl(h,wide?'min(560px,calc(100vw - 16px))':null))
+  fmodal(mdl(h,wide?'min(560px,calc(100vw - 16px))':null));
+  var d=document.querySelector('.dlg'),b=d&&d.querySelector('.bkb');
+  if(b&&b.parentNode!==d)d.appendChild(b)
 }
-function backBtn(fn){return '<div class="btn" style="flex:none" onclick="'+fn+'">'+ic('tri',12)+' Back</div>'}
+function backBtn(fn){return '<div class="bkb" role="button" aria-label="Back" title="Back" onclick="'+fn+'"><svg viewBox="0 0 32 32" style="width:18px;height:18px"><path d="M20 5L9 16l11 11" fill="none" stroke="#f6ead0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'}
 function css(){if(document.getElementById('un80css'))return;
   var s=document.createElement('style');s.id='un80css';
   s.textContent=
@@ -480,3 +482,8 @@ U80.festivalFlag=FEST_ON;
     try{S.un80sold=(S.un80sold||0)+Math.max(0,Math.round((S.lastSale80||0)))}catch(e){}return r}}
 }catch(e){}})();
 })();
+
+/* Saudi Arabia's flag reads as its own flag at ribbon size: green field, a script band, and the sword (our own art, ref21 parity) */
+(function(){try{
+  if(typeof CD!=='undefined'&&CD.SAU){CD.SAU.flag='@f:D;k:W@17,13,4,11;k:W@23,16,3,8;k:W@28,13,5,11;k:W@35,16,3,8;k:W@40,13,6,11;k:W@48,16,3,8;k:W@53,13,4,11;k:W@59,16,3,8;k:W@64,13,6,11;k:W@72,16,3,8;k:W@16,37,58,5;k:W@13,33,4,13'}
+}catch(e){}})();

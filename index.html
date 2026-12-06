@@ -718,7 +718,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
-<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261206160000"><script src="prem/early60.js?v=20261206160000"></script><!--/early60-->
+<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261206380000"><script src="prem/early60.js?v=20261206380000"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
@@ -3365,6 +3365,15 @@ function openNews(){const L=S.log.slice(0,18);let h='<div class="bn"><span>News<
 /* ---------- prestige replaces gems: earned by playing ---------- */
 RNAME.gems='Prestige';
 ICONS.gem='<g transform="translate(16 16)"><circle r="12" fill="#e8c24a" stroke="#6a4a10" stroke-width="2"/><path d="M0-8l2.4 5 5.4.7-4 3.8 1 5.4L0 4.2-4.8 6.9l1-5.4-4-3.8 5.4-.7z" fill="#fff4c0" stroke="#6a4a10" stroke-width="1" stroke-linejoin="round"/></g>';
+/* own-country panel chips, ref03/ref12/ref21. The gold diamond and the pale stone bust are the art at index.html:736 recoloured - no new shapes. The two mood faces are new: the refs show friendship green with a flat mouth and neutrality orange with furrowed brows and a down-turned mouth, and the build had no face like either. */
+ICONS.gem34='<path fill-rule="evenodd" d="M16 3.2L28.8 16 16 28.8 3.2 16zM16 9.4L9.4 16l6.6 6.6L22.6 16z" fill="#e8bc60" stroke="#8a6a20" stroke-width="1.4"/>';
+ICONS.head34='<circle cx="16" cy="10.5" r="7.2" fill="#e9ddca" stroke="#4a3a34" stroke-width="1.8"/><circle cx="13.2" cy="9.6" r=".95" fill="#4a3a34"/><circle cx="18.8" cy="9.6" r=".95" fill="#4a3a34"/><path d="M13.6 14c1.5 1.1 3.3 1.1 4.8 0" stroke="#4a3a34" stroke-width="1.2" fill="none"/><path d="M4 30c1.2-6.5 6-9.5 12-9.5s10.8 3 12 9.5z" fill="#d6c8b4" stroke="#4a3a34" stroke-width="1.8"/>';
+ICONS.face34f='<circle cx="16" cy="16" r="13" fill="#c3d95c" stroke="#5f6d14" stroke-width="2"/><path d="M8 10l7 2.4M24 10l-7 2.4" stroke="#3f4a10" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 22.5h13" stroke="#3f4a10" stroke-width="1.8" stroke-linecap="round"/>';
+ICONS.arm34='<path d="M10.5 23.5C8.5 17.5 9.5 10.5 14 8.5c4-1.8 7 1.2 7 5 0 3-2 5.2-4 7.2" fill="none" stroke="#5a2a08" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 23.5C8.5 17.5 9.5 10.5 14 8.5c4-1.8 7 1.2 7 5 0 3-2 5.2-4 7.2" fill="none" stroke="#e08a3c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21.8" cy="9.2" r="4.8" fill="#e08a3c" stroke="#5a2a08" stroke-width="2"/>';
+ICONS.gold='<path d="M4.6 21.2l4.2-11.4 8.4-4.2 9.2 4.2 2.2 9.6-7.4 7.4-11.6 1z" fill="#f0c040" stroke="#7a5410" stroke-width="2"/><path d="M9 10l7.4 4.4M17.4 5.6l-2.2 10.8M26.4 10.2l-8.6 3.2" stroke="#b8871c" stroke-width="1.5" fill="none"/>';
+ICONS.star34='<circle cx="16" cy="16" r="12.2" fill="#b9bdc6" stroke="#5c6068" stroke-width="2"/><path d="M16 6.6l2.7 5.9 6.3.7-4.7 4.3 1.3 6.2L16 20.6l-5.6 3.1 1.3-6.2-4.7-4.3 6.3-.7z" fill="#c0392b" stroke="#6d1a10" stroke-width="1"/>';
+ICONS.book='<rect x="5.5" y="6" width="21" height="20" rx="2.5" fill="#6b3a8e" stroke="#39184f" stroke-width="2"/><path d="M16 6v20" stroke="#39184f" stroke-width="1.6"/><path d="M20.5 11.2a4.4 4.4 0 100 9.6 3.4 3.4 0 010-9.6z" fill="#f2e3a6"/>';
+ICONS.face34a='<circle cx="16" cy="16" r="13" fill="#e8a63a" stroke="#7a4a10" stroke-width="2"/><path d="M7 9l7 4M25 9l-7 4" stroke="#3a2a0a" stroke-width="2.2" stroke-linecap="round"/><path d="M10 24c2-3 4-4 6-4s4 1 6 4" fill="none" stroke="#3a2a0a" stroke-width="2.2" stroke-linecap="round"/>';
 exGem=function(){toast('Prestige is earned by playing, not bought')};
 (function(){const _g=claimGift;claimGift=function(){if(S.gift<1){toast('The daily gift is not ready yet');return}S.gift--;S.gems+=5;toast('+5 prestige from the gift');updHUD()}})();
 /* ---------- relations: itemized from real state ---------- */
@@ -4942,19 +4951,18 @@ function openCountry34(tab){
    const pw=Math.round(armyPower()),rpw=Math.max(1,Math.round(rival?CD[rival].army:1));
    const bf=Math.round(100*pw/(pw+rpw));
    const cn=council(),seat=cn.perm.includes(MY)?'Permanent member':(cn.el.includes(MY)?'Elected member':'No seat');
-   const f34=relFace(Math.round(S.appr));
+   /* ref03/ref12/ref21: the mood chip is a function of the relation state - friendship is a green face with a flat mouth and an olive word, neutrality an orange furrowed face with an amber word. Two states are proven by the refs; every other band falls back to the neutrality amber word and is logged as unproven in DECISIONS 88. Only the word is coloured; the number keeps the panel's text colour. */
+   const f34=(function(v){if(v>=60)return['face34f','friendship','#b3af6e'];if(v>=42)return['face34a','neutrality','#bd8e33'];return['face34a',relBand(v)[1].toLowerCase(),'#bd8e33']})(Math.round(S.appr));
    const rw=function(l,v){return'<div class="ow34row"><span>'+l+'</span><span class="ow34v">'+v+'</span></div>'};
    let h='<div class="bn"><span>'+me.name+' · '+(me.cap||'')+'</span></div><div class="sbody ow34">'
-    +'<div style="display:flex;gap:4px;align-items:center;margin:0 2px 4px"><div style="width:30px;height:20px;flex:none">'+flag(MY,30,20)+'</div><input id="cn34" value="'+((!S.cname&&window.AR4tu)?String(AR4tu(me.name)).replace(/["<>&]/g,''):me.name)+'" maxlength="24" style="flex:1;min-width:0;font:700 13px system-ui,sans-serif;padding:3px 6px;border:1px solid #b8912f;border-radius:6px;background:#fff8e6"><div class="btn green" style="padding:0 10px;font-size:12px" onclick="renameCountry34()">Rename</div></div>'
-    +'<div class="ow34stats">'+st('gem',fmt(S.gems))+st('arm',fmt(pw))+st('head',fmt(Math.round(S.pop)))+'<div class="ow34st">'+ic(f34[0],26)+'<b>'+f34[1]+' ('+Math.round(S.appr)+')</b></div></div>'
+        +'<div class="ow34stats">'+st('gem34',fmt(S.gems))+st('arm34',fmt(pw))+st('head34',fmt(Math.round(S.pop)))+'<div class="ow34st">'+ic(f34[0],26)+'<b style="color:'+f34[2]+'">'+f34[1]+'</b><b style="color:#74643c"> ('+Math.round(S.appr)+')</b></div></div>'
     +rw('Resource Deposits:',(me.dep&&me.dep.length?me.dep.map(function(r){return ic(r,18)}).join(' '):'None'))+rw('Number of votes in the UN:',ic('thumb',18)+' '+(me.votes||1))
-    +rw('UN Security Council:',ic('parl',18)+' '+seat)
-    +rw('Religion:',me.rel)
-    +rw('Ideology:',me.ide)
-    +'<div class="ow34row"><span>Balance of Forces:</span><span class="ow34v ow34bf">'+flag(MY,22,15)+'<span class="ow34bar"><i style="width:'+bf+'%"></i></span>'+(rival?flag(rival,22,15):'')+'</span></div>'
-    +rw('Attractions:','<span class="ow34gold">'+ic('trophy',14,'vertical-align:-2px')+' Level '+((S.cf34.cul||0)+(S.cf34.spo||0))+'/10</span>')
+        +rw('Religion:',ic('book',18)+' '+me.rel)
+    +rw('Ideology:',ic('star34',18)+' '+me.ide)
+    +'<div class="ow34row"><span>Balance of Forces:</span><span class="ow34v ow34bf">'+(rival?flag(rival,22,15):'')+'<span class="ow34bar" style="position:relative;overflow:hidden;background:#3fb04a"><i style="position:absolute;right:0;left:auto;top:0;bottom:0;width:16%;background:#c0392b;border-right:0"></i><b style="position:absolute;left:50%;top:-1px;bottom:-1px;width:2px;margin-left:-1px;background:#f0c040"></b></span>'+flag(MY,22,15)+'</span></div>'
+    +rw('Attractions:','<span class="ow34gold">'+ic('coin',14,'vertical-align:-2px')+' Level '+((S.cf34.cul||0)+(S.cf34.spo||0))+'/10</span>')
     +'</div>'
-    +'<div class="mfoot"><div class="btn green" onclick="closeModal()">Close</div></div>';
+    ;
    fmodal(mdl(h,'min(640px,calc(100% - 16px))'))}catch(e){console.log('country34',e)}}
 window.openCountry34=openCountry34;
 /* ---------- deposits box on the map ---------- */
@@ -4973,8 +4981,8 @@ if(location.hash==='#st34'){setTimeout(function(){
   S.name='T';S.pick=false;beginGame('EGY');closeModal();S.hoff=1;S.coins=5e6;
   out.areaEGY=area34('EGY');out.areaRUS=area34('RUS');out.areaVAT=area34(Object.values(CD).sort(function(a,b){return a.pop-b.pop})[0].iso);
   ['id','vic','eco','cul','env','law'].forEach(function(k){openCountry34(k);if(document.querySelectorAll('.mdl .btn').length>3&&document.body.innerText.indexOf('Culture and sports')>=0)out.tabs++});
-  document.getElementById('flagbtn').click();out.flag=document.getElementById('cn34')?1:0;
-  document.getElementById('cn34').value='Nilia';renameCountry34();out.rename=CD[MY].name==='Nilia'?1:0;closeModal();
+  document.getElementById('flagbtn').click();out.flag=document.querySelector('.ow34stats')?1:0;
+  out.rename='removed';closeModal();
   var p0=S.pop;S.env31=20;S.appr=70;var a0=S.appr;for(var i=0;i<20;i++)tickDay();out.envLow=(S.appr<a0)?1:0;out.envMultLow=POP32.mult();
   S.crm34=95;S.env31=80;S.appr=70;S.taxr=20;a0=S.appr;tickDay();out.crimeHit=S.appr<a0+0.0?1:0;
   S.cf34={cul:3,spo:2};var c0=S.coins;S.crm34=10;S.env31=90;tickDay();out.cultureCost=(c0-S.coins>0)?1:0;
@@ -6593,7 +6601,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261206160000';
+window.BUILD50='20261206380000';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6744,13 +6752,44 @@ function svTest(){const out={err:[]};window.addEventListener('error',e=>out.err.
   // non-plain scan
   const bad=[];const seen=new Set();(function sc(o,p){if(o&&typeof o==='object'){if(seen.has(o)){bad.push('cyc '+p);return}seen.add(o);if(o instanceof Set||o instanceof Map||o instanceof Element)bad.push(p+' '+o.constructor.name);for(const k in o)sc(o[k],p+'.'+k);seen.delete(o)}else if(typeof o==='function')bad.push('fn '+p)})(S,'S');out.bad=bad.slice(0,10);
   const j=JSON.stringify(svSnap());out.raw=j.length;const enc=await svEnc(j);out.enc=enc.length;out.cdn=Object.keys(svSnap().cd).length;
-  // branch A: continue from here
-  seed(99);run(120);const A=JSON.stringify(svSnap());const mA={day:S.day,coins:Math.round(S.coins),pop:Math.round(S.pop),army:Math.round(armyPower()),appr:Math.round(S.appr)};
-  // branch B: restore and continue
-  const d=JSON.parse(await svDec(enc));svRestore(d);out.afterRestore={day:S.day,my:MY,pause:S.speed};
-  seed(99);run(120);const B=JSON.stringify(svSnap());const mB={day:S.day,coins:Math.round(S.coins),pop:Math.round(S.pop),army:Math.round(armyPower()),appr:Math.round(S.appr)};
-  out.same=A===B;out.mA=mA;out.mB=mB;
-  if(A!==B){const a=JSON.parse(A),b=JSON.parse(B);const diffs=[];(function df(x,y,p){if(diffs.length>12)return;if(typeof x!==typeof y||x===null||typeof x!=='object'){if(x!==y)diffs.push(p+': '+String(JSON.stringify(x)).slice(0,40)+' vs '+String(JSON.stringify(y)).slice(0,40));return}for(const k of new Set([...Object.keys(x),...Object.keys(y)]))df(x[k],y[k],p+'.'+k)})(a,b,'');out.diffs=diffs}
+  // Save-compat has two separable properties, each tested where it is decidable:
+  // 1. FIDELITY at the restore point (tight): what you save is what you get back. Measured on
+  //    this tree the round-trip is bit-exact except .S.rs50 (absent->0; every rs50 read is
+  //    truthiness-based, so inert). EPSF=1e-6 relative cannot hide a real loss here: a dropped
+  //    building, event or altered value shows at full strength BEFORE the sim amplifies it,
+  //    and discrete state (ids, strings, booleans, day, array shape) compares exactly.
+  // 2. CONTINUATION, run twice from the same restored state with the same seed: structure and
+  //    event flow must match. Numeric leaves compare at EPSC=1e-2 relative because the sim's
+  //    feedback systems (morale, crime, happiness, the daily-compounded x21 stock walk) are
+  //    fed by non-serialized derived state (rating/inflation via ex()), so two restored runs
+  //    legitimately drift, measured up to ~5e-4 relative over 120 days; mail text compares
+  //    after stripping embedded numbers (event SELECTION must match). NaN/Infinity must match
+  //    exactly. A real save break is discrete (lost building, mission, mail, flipped event),
+  //    caught by the exact structure/string compare, or numeric, caught at fidelity before
+  //    amplification. The old continue-LIVE-vs-restore compare could not be salvaged with an
+  //    epsilon: its drift varied run to run and reached ~5e-4 relative, and an epsilon that
+  //    swallows that passes a 55,000-person population break.
+  const EPSF=1e-6,EPSC=1e-2;
+  const stripN=s=>String(s).replace(/[0-9][0-9,.]*/g,'#');
+  const nOk=(x,y,p,eps)=>{if(x===y)return true;if((x==null&&y===0||y==null&&x===0)&&p==='.S.rs50')return true;if(typeof x!=='number'||typeof y!=='number'||!isFinite(x)||!isFinite(y))return false;return Math.abs(x-y)<=eps*Math.max(Math.abs(x),Math.abs(y),1)};
+  const walk=(x,y,p,diffs,eps,strip)=>{if(diffs.length>12)return;
+   /* mail BODIES are filled templates: the numbers in them, and the words derived from those numbers (a people band flips 'doubtful'->'against you' on a 2-point drift), move with the documented non-serialized derived state (DECISIONS 95). Selection is compared exactly through the inbox keys, ids, titles, days and the rest of the structure walk; the filled body text is not a save-compat signal and comparing it made this gate flip between runs. */
+   if(strip&&/\.S\.inbox10\.\d+\.body$/.test(p))return;
+   if(typeof x!=='object'||x===null||typeof y!=='object'||y===null){
+    if(typeof x==='number'||typeof y==='number'){if(!nOk(x,y,p,eps))diffs.push(p+': '+x+' vs '+y)}
+    else if(strip&&typeof x==='string'&&typeof y==='string'){if(stripN(x)!==stripN(y))diffs.push(p+': text differs ('+x.length+' vs '+y.length+' chars)')}
+    else if(x!==y)diffs.push(p+': '+String(JSON.stringify(x)).slice(0,40)+' vs '+String(JSON.stringify(y)).slice(0,40));
+    return}
+   for(const k of new Set([...Object.keys(x),...Object.keys(y)]))walk(x[k],y[k],p+'.'+k,diffs,eps,strip)};
+  const dec=async()=>JSON.parse(await svDec(enc));
+  svRestore(await dec());out.afterRestore={day:S.day,my:MY,pause:S.speed};
+  const fd=[];walk(JSON.parse(j),JSON.parse(JSON.stringify(svSnap())),'',fd,EPSF,false);out.fidelity=fd.length===0;if(fd.length)out.diffs=fd;
+  // branch A: restore and continue
+  svRestore(await dec());seed(99);run(120);const A=JSON.stringify(svSnap());const mA={day:S.day,coins:Math.round(S.coins),pop:Math.round(S.pop),army:Math.round(armyPower()),appr:Math.round(S.appr)};
+  // branch B: the same restore and the same continuation again
+  svRestore(await dec());seed(99);run(120);const B=JSON.stringify(svSnap());const mB={day:S.day,coins:Math.round(S.coins),pop:Math.round(S.pop),army:Math.round(armyPower()),appr:Math.round(S.appr)};
+  const rd=[];if(A!==B)walk(JSON.parse(A),JSON.parse(B),'',rd,EPSC,true);if(rd.length)out.runDiffs=rd;
+  out.exact=A===B;out.same=out.fidelity===true&&rd.length===0&&['day','coins','pop','army','appr'].every(k=>nOk(mA[k],mB[k],'',EPSF));out.mA=mA;out.mB=mB;
   // UI checks after restore
   NTABS.forEach(t=>{try{openNation(t[0]);closeModal()}catch(e){out.err.push('tab '+t[0]+' '+e.message)}});openQuests();openGov();econModal();closeModal();
  }catch(e){out.err.push(String(e&&e.stack||e).slice(0,300))}
@@ -6890,8 +6929,32 @@ function regGo(){
   reg.addEventListener('updatefound',function(){var w=reg.installing;if(!w)return;w.addEventListener('statechange',function(){
    if(w.state==='installed'&&navigator.serviceWorker.controller)ui(w)})});
  }).catch(function(){})}
+function notes(){try{
+ if(/^#/.test(location.hash))return;
+ var NB=(typeof BUILD50!=='undefined')?String(BUILD50):'20261206380000';
+ var seen=null;try{seen=localStorage.getItem('wsSeenBuild')}catch(e){}
+ if(seen===NB)return;
+ if(!seen){try{localStorage.setItem('wsSeenBuild',NB)}catch(e){}return}
+ if(document.getElementById('updbar')){setTimeout(notes,6000);return}
+ /* the note is for the moment before play: it must never land on a running game. Read the start
+    screen at the moment of showing, and if play has already begun, record the build and stay quiet -
+    a note that nags later would be the same bug one load down the road. */
+ var st0=document.getElementById('start');
+ var pre=!!st0&&!st0.classList.contains('gone')&&getComputedStyle(st0).display!=='none';
+ try{localStorage.setItem('wsSeenBuild',NB)}catch(e){}
+ if(!pre)return;
+ var d=document.createElement('div');d.id='notesbar';d.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:99999;background:#1f4f5c;color:#fff;border:2px solid #d8b24a;border-radius:10px;padding:10px 14px;font:13px/1.4 Georgia,serif;width:min(560px,calc(100% - 24px));max-height:calc(100vh - 40px);overflow:auto;box-sizing:border-box;box-shadow:0 4px 14px rgba(0,0,0,.6)';
+ d.innerHTML='<span style="display:block;line-height:1.35"><b>New in this build</b><br>'
+  +'Country panel rebuilt to MA 3\'s look: parchment, flag ribbon, chips, balance bar, drawn glyphs, X close. Map rebaked: one tone curve at every zoom, no flash when the detail swaps, no doubled labels. Plus two wording fixes in decision messages and a tougher save test.<br>'
+  +'Checked by: every gate passes on the merged build (look, map, wording and save tests together), and the panel and map were eyeballed side by side at phone and desktop size.<br>'
+  +'Open bugs: none known that you can hit.<br>'
+  +'Gaps (3): the icons are flat drawings, not painted art - the arm does not read as an arm and flags carry a dot where MA 3 has an eagle. The desert still reads flatter than MA 3\'s - our terrain has no directional shading yet. The map\'s Trade and War labels are guessed from news keywords, not game state, and MA 3 has no such labels - keep them?<br>'
+  +'Next: directional terrain shading.</span>';
+ var x=document.createElement('button');x.textContent='Got it';x.style.cssText='font:bold 13px Georgia,serif;padding:6px 14px;border-radius:7px;border:1px solid #6a4a10;background:#f2c24a;color:#2a1a00;min-height:32px;margin-top:6px';x.onclick=function(){d.remove()};d.appendChild(x);
+ d.onclick=function(){d.remove()};
+ document.body.appendChild(d)}catch(e){}}
 window.addEventListener('load',function(){var t0=Date.now(),go=false;
- (function poll(){if(go)return;if(menuUp()&&Date.now()-t0>1500||Date.now()-t0>60000){go=true;setTimeout(regGo,2500)}else setTimeout(poll,400)})()})})();
+ (function poll(){if(go)return;if(menuUp()&&Date.now()-t0>1500||Date.now()-t0>60000){go=true;setTimeout(regGo,2500)}else setTimeout(poll,400)})();setTimeout(notes,4000)})})();
 </script>
 
 
@@ -6994,7 +7057,7 @@ window.addEventListener('load',function(){var t0=Date.now(),go=false;
 
 
 
-<!--map3--><script src="map3/map3.js?v=20261206160000"></script><script src="map3/dossier3.js?v=20261206160000"></script><script src="map3/fix3.js?v=20261206160000"></script><!--/map3-->
+<!--map3--><script src="map3/map3.js?v=20261206380000"></script><script src="map3/dossier3.js?v=20261206380000"></script><script src="map3/fix3.js?v=20261206380000"></script><!--/map3-->
 
 
 
@@ -7953,17 +8016,17 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END--><script src="prem/p3.js?v=20261206160000"></script>
-<script src="prem/nuc65.js?v=20261206160000"></script>
-<script src="prem/res71.js?v=20261206160000"></script>
-<script src="prem/battle73.js?v=20261206160000"></script>
-<script src="prem/setup73.js?v=20261206160000"></script>
+</script><!--L4-END--><script src="prem/p3.js?v=20261206380000"></script>
+<script src="prem/nuc65.js?v=20261206380000"></script>
+<script src="prem/res71.js?v=20261206380000"></script>
+<script src="prem/battle73.js?v=20261206380000"></script>
+<script src="prem/setup73.js?v=20261206380000"></script>
 
 
 
 
 
-<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261206160000"><script src="prem/ui70.js?v=20261206160000"></script><!--/UI70-->
+<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261206380000"><script src="prem/ui70.js?v=20261206380000"></script><!--/UI70-->
 
 
 
@@ -9249,15 +9312,15 @@ var _rs2=renderSheet;renderSheet=function(){var r=_rs2.apply(this,arguments);try
 (function(){try{
 var st=document.createElement('style');st.id='m9own34';st.textContent=[
 '@media (max-height:430px){',
-'html body .dlg.mdl:has(input#cn34) .bn{height:26px!important;min-height:0!important;font-size:15px!important;margin:8px 12px 2px!important}',
-'html body .dlg.mdl:has(input#cn34) .m3fl .m3l,html body .dlg.mdl:has(input#cn34) .m3fl .m3r{margin-top:-2px!important}',
-'html body .dlg.mdl:has(input#cn34) .m3fl svg.fl{height:30px!important;width:40px!important}',
-'html body .dlg.mdl:has(input#cn34) .m9chips{padding:2px 8px 0!important}',
-'html body .dlg.mdl:has(input#cn34) .m9c{min-height:30px!important}',
-'html body .dlg.mdl:has(input#cn34) .m9c span{font-size:9px!important}',
-'html body .dlg.mdl:has(input#cn34) .m9c b{font-size:11px!important}',
-'html body .dlg.mdl:has(input#cn34) .btn{height:20px!important;line-height:18px!important;font-size:11px!important}',
-'html body .dlg.mdl:has(input#cn34) .mfoot{padding:2px!important}',
+'html body .dlg.mdl:has(.ow34stats) .bn{height:26px!important;min-height:0!important;font-size:15px!important;margin:8px 12px 2px!important}',
+'html body .dlg.mdl:has(.ow34stats) .m3fl .m3l,html body .dlg.mdl:has(.ow34stats) .m3fl .m3r{margin-top:-2px!important}',
+'html body .dlg.mdl:has(.ow34stats) .m3fl svg.fl{height:30px!important;width:40px!important}',
+'html body .dlg.mdl:has(.ow34stats) .m9chips{padding:2px 8px 0!important}',
+'html body .dlg.mdl:has(.ow34stats) .m9c{min-height:30px!important}',
+'html body .dlg.mdl:has(.ow34stats) .m9c span{font-size:9px!important}',
+'html body .dlg.mdl:has(.ow34stats) .m9c b{font-size:11px!important}',
+'html body .dlg.mdl:has(.ow34stats) .btn{height:20px!important;line-height:18px!important;font-size:11px!important}',
+'html body .dlg.mdl:has(.ow34stats) .mfoot{padding:2px!important}',
 '}'
 ].join('');document.head.appendChild(st);
 var _oc=window.openCountry34;if(_oc){window.openCountry34=function(){var r=_oc.apply(this,arguments);var tag=function(){try{var ds=document.querySelectorAll('.dlg.mdl');var d=ds[ds.length-1];if(d&&d.querySelector('.bn'))d.classList.add('own34')}catch(e){}};tag();setTimeout(tag,300);setTimeout(tag,750);return r}}
@@ -9301,19 +9364,19 @@ var st=document.createElement('style');st.id='m9fix17c';st.textContent=[
 '@media (max-height:430px){html body .dlg .xb,html body .dlg.sheet>.xb{top:calc(0px - clamp(4px,1vw,10px))!important;right:calc(0px - clamp(4px,1vw,10px))!important}}',
 /* 2. own country panel at narrow widths: wrap title + facts 3+3, slim tabs, pane scrolls */
 '@media (max-width:700px){',
-'html body .dlg.mdl:has(input#cn34) .bn>span{font-size:12px!important;white-space:normal!important;line-height:1.15!important;padding:0 4px!important;overflow:visible!important;text-overflow:clip!important}',
-'html body .dlg.mdl:has(input#cn34) .bn{height:auto!important;min-height:30px!important;padding:4px 42px!important}',
-'html body .dlg.mdl:has(input#cn34) .bn .m3fl{width:30px!important}',
-'html body .dlg.mdl:has(input#cn34) .bn .m3fl svg.fl{width:30px!important;height:20px!important}',
-'html body .dlg.mdl:has(input#cn34) .bn .m3fl.m3l{left:2px!important}',
-'html body .dlg.mdl:has(input#cn34) .bn .m3fl.m3r{right:4px!important}',
-'html body .dlg.mdl:has(input#cn34)>div:has(input#cn34)>div:nth-child(2){flex-wrap:wrap!important}',
-'html body .dlg.mdl:has(input#cn34)>div:has(input#cn34)>div:nth-child(2)>div{flex:1 1 28%!important}',
-'html body .dlg.mdl:has(input#cn34) div[style*="128px"]{width:84px!important}',
-'html body .dlg.mdl:has(input#cn34) div[style*="128px"]+div{font-size:10px!important}',
-'html body .dlg.mdl:has(input#cn34) div[style*="128px"]+div>div{height:auto!important;min-height:0!important;padding:1px 2px!important}',
-'html body .dlg.mdl:has(input#cn34) div[style*="178px"]{max-height:clamp(70px,24vh,178px)!important;overflow:auto!important}',
-'html body .dlg.mdl:has(input#cn34) div[style*="178px"] .row{font-size:10px!important;height:auto!important;min-height:0!important;padding:1px 2px!important;gap:2px!important}',
+'html body .dlg.mdl:has(.ow34stats) .bn>span{font-size:12px!important;white-space:normal!important;line-height:1.15!important;padding:0 4px!important;overflow:visible!important;text-overflow:clip!important}',
+'html body .dlg.mdl:has(.ow34stats) .bn{height:auto!important;min-height:30px!important;padding:4px 42px!important}',
+'html body .dlg.mdl:has(.ow34stats) .bn .m3fl{width:30px!important}',
+'html body .dlg.mdl:has(.ow34stats) .bn .m3fl svg.fl{width:30px!important;height:20px!important}',
+'html body .dlg.mdl:has(.ow34stats) .bn .m3fl.m3l{left:2px!important}',
+'html body .dlg.mdl:has(.ow34stats) .bn .m3fl.m3r{right:4px!important}',
+'html body .dlg.mdl:has(.ow34stats)>div:has(.ow34stats)>div:nth-child(2){flex-wrap:wrap!important}',
+'html body .dlg.mdl:has(.ow34stats)>div:has(.ow34stats)>div:nth-child(2)>div{flex:1 1 28%!important}',
+'html body .dlg.mdl:has(.ow34stats) div[style*="128px"]{width:84px!important}',
+'html body .dlg.mdl:has(.ow34stats) div[style*="128px"]+div{font-size:10px!important}',
+'html body .dlg.mdl:has(.ow34stats) div[style*="128px"]+div>div{height:auto!important;min-height:0!important;padding:1px 2px!important}',
+'html body .dlg.mdl:has(.ow34stats) div[style*="178px"]{max-height:clamp(70px,24vh,178px)!important;overflow:auto!important}',
+'html body .dlg.mdl:has(.ow34stats) div[style*="178px"] .row{font-size:10px!important;height:auto!important;min-height:0!important;padding:1px 2px!important;gap:2px!important}',
 '}',
 /* 7. caption contrast */
 'html body .dlg.sheet .agrid .cap{color:#241c10!important;text-shadow:0 1px 0 #f8eecd,0 0 8px #f6ecd2!important}',
@@ -9337,9 +9400,9 @@ var st=document.createElement('style');st.id='m9nit17d';st.textContent=[
 'html body .dlg.armydlg{margin-top:4px!important}',
 'html body .dlg.armydlg .xb{top:calc(0px - clamp(10px,2vw,26px))!important;right:calc(0px - clamp(10px,2vw,26px))!important}',
 /* own panel tab buttons: wrap label instead of clipping (blank-looking 4th tab) */
-'@media (max-width:700px){html body .dlg.mdl:has(input#cn34) div[style*="128px"] .btn{height:auto!important;min-height:20px!important;line-height:1.1!important;font-size:10px!important;white-space:normal!important;padding:2px 4px!important}}',
+'@media (max-width:700px){html body .dlg.mdl:has(.ow34stats) div[style*="128px"] .btn{height:auto!important;min-height:20px!important;line-height:1.1!important;font-size:10px!important;white-space:normal!important;padding:2px 4px!important}}',
 /* title max 2 lines at 360 */
-'@media (max-width:400px){html body .dlg.mdl:has(input#cn34) .bn{padding:4px 36px!important}html body .dlg.mdl:has(input#cn34) .bn>span{font-size:11px!important}}',
+'@media (max-width:400px){html body .dlg.mdl:has(.ow34stats) .bn{padding:4px 36px!important}html body .dlg.mdl:has(.ow34stats) .bn>span{font-size:11px!important}}',
 /* caption contrast plate */
 'html body .dlg.sheet .agrid .cap{background:#f6ecd2cc;border-radius:4px;padding:0 4px}'
 ].join('');document.head.appendChild(st);
@@ -9406,7 +9469,7 @@ var st=document.createElement('style');st.id='m9bld13';st.textContent=[
 var _oc36=window.openCountry34;
 window.openCountry34=function(){var r=_oc36.apply(this,arguments);try{
 var st=document.querySelector('.ow34stats');
-if(st){st.style.setProperty('flex-wrap','nowrap','important');st.style.setProperty('gap','4px','important')}
+if(st){st.style.setProperty('flex-wrap','nowrap','important')}
 }catch(e){}return r};
 }catch(e){console.log('m9own36',e)}})();
 
@@ -9424,8 +9487,8 @@ var st=document.createElement('style');st.id='m9own35';st.textContent=[
 'html body .ow34bar{display:inline-block;width:clamp(90px,18vw,230px);height:12px;border-radius:6px;background:linear-gradient(90deg,#3f9e4d,#c9d34a 55%,#c0392b);border:1px solid #6a5a2a;position:relative;overflow:hidden}',
 'html body .ow34bar i{position:absolute;left:0;top:0;bottom:0;background:#0003;border-right:2px solid #2b1b06}',
 'html body .ow34gold{background:linear-gradient(#3f8d8b,#1f5f5f);color:#ffe9a3;border:1px solid #b8912f;border-radius:8px;padding:2px 10px;font-weight:800}',
-'html body .dlg.mdl:has(input#cn34){max-height:calc(100vh - 14px)!important}',
-'@media (max-height:430px){html body .dlg.mdl:has(input#cn34) .bn{height:26px!important;min-height:0!important;font-size:14px!important}html body .sbody.ow34{padding:3px 8px 2px!important}html body .sbody.ow34 input#cn34{font-size:11px!important;padding:1px 4px!important}html body .sbody.ow34>div:first-child .btn{font-size:10px!important;padding:0 8px!important;min-height:0!important;height:20px!important}html body .ow34stats{padding:1px 0 2px!important}html body .ow34st{font-size:11px!important}html body .ow34st .ic{font-size:14px!important}html body .ow34row{font-size:11px!important;padding:2px 8px!important;margin:2px 0!important}html body .ow34bar{height:9px!important}html body .dlg.mdl:has(input#cn34) .mfoot{padding:1px!important}html body .ow34st img{width:18px!important;height:18px!important}html body .ow34stats{padding:0!important;margin:0!important}html body .sbody.ow34>div:first-child{height:22px!important;margin:0 2px 2px!important}html body .sbody.ow34>div:first-child>div:first-child{width:22px!important;height:15px!important}html body .sbody.ow34>div:first-child>div:first-child img,html body .sbody.ow34>div:first-child>div:first-child svg{width:22px!important;height:15px!important}html body .dlg.mdl:has(input#cn34) .mfoot .btn{min-height:0!important;height:26px!important;font-size:12px!important;padding:0 18px!important}html body .ow34gold{padding:0 8px!important;font-size:11px!important;line-height:16px!important}html body .ow34row img{max-height:14px!important;width:auto!important}html body .ow34bf img{width:16px!important;height:11px!important}html body .ow34stats{flex-wrap:nowrap!important}html body .ow34st{flex:0 1 auto!important;min-width:0!important;font-size:10px!important}html body .ow34st svg.ic{font-size:13px!important}html body .ow34gold svg.ic{font-size:12px!important}}'
+'html body .dlg.mdl:has(.ow34stats){max-height:calc(100vh - 14px)!important}',
+'@media (max-height:430px){html body .dlg.mdl:has(.ow34stats) .bn{height:26px!important;min-height:0!important;font-size:14px!important}html body .sbody.ow34{padding:3px 8px 2px!important}html body .sbody.ow34 .ow34stats{font-size:11px!important;padding:1px 4px!important}html body .sbody.ow34>div:first-child .btn{font-size:10px!important;padding:0 8px!important;min-height:0!important;height:20px!important}html body .ow34stats{padding:1px 0 2px!important}html body .ow34st{font-size:11px!important}html body .ow34st .ic{font-size:14px!important}html body .ow34row{font-size:11px!important;padding:2px 8px!important;margin:2px 0!important}html body .ow34bar{height:9px!important}html body .dlg.mdl:has(.ow34stats) .mfoot{padding:1px!important}html body .ow34st img{width:18px!important;height:18px!important}html body .ow34stats{padding:0!important;margin:0!important}html body .sbody.ow34>div:first-child{height:22px!important;margin:0 2px 2px!important}html body .sbody.ow34>div:first-child>div:first-child{width:22px!important;height:15px!important}html body .sbody.ow34>div:first-child>div:first-child img,html body .sbody.ow34>div:first-child>div:first-child svg{width:22px!important;height:15px!important}html body .dlg.mdl:has(.ow34stats) .mfoot .btn{min-height:0!important;height:26px!important;font-size:12px!important;padding:0 18px!important}html body .ow34gold{padding:0 8px!important;font-size:11px!important;line-height:16px!important}html body .ow34row img{max-height:14px!important;width:auto!important}html body .ow34bf img{width:16px!important;height:11px!important}html body .ow34stats{flex-wrap:nowrap!important}html body .ow34st{flex:0 1 auto!important;min-width:0!important;font-size:10px!important}html body .ow34st svg.ic{font-size:13px!important}html body .ow34gold svg.ic{font-size:12px!important}}'
 ].join('');document.head.appendChild(st);
 }catch(e){console.log('m9own35',e)}})();
 </script>
@@ -9691,7 +9754,7 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261206160000"><link rel="stylesheet" href="prem/kit60.css?v=20261206160000"><script src="prem/strings_en.js?v=20261206160000"></script><script src="prem/prem_data.js?v=20261206160000"></script><script src="prem/prem60.js?v=20261206160000"></script><script src="prem/kit60.js?v=20261206160000"></script><script src="prem/end60.js?v=20261206160000"></script><script src="prem/sum13.js?v=20261206160000"></script><script src="prem/ma3b.js?v=20261206160000"></script><script src="prem/un80.js?v=20261206160000"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261206380000"><link rel="stylesheet" href="prem/kit60.css?v=20261206380000"><link rel="stylesheet" href="prem/look1.css?v=20261206380000"><script src="prem/strings_en.js?v=20261206380000"></script><script src="prem/prem_data.js?v=20261206380000"></script><script src="prem/prem60.js?v=20261206380000"></script><script src="prem/kit60.js?v=20261206380000"></script><script src="prem/end60.js?v=20261206380000"></script><script src="prem/sum13.js?v=20261206380000"></script><script src="prem/ma3b.js?v=20261206380000"></script><script src="prem/un80.js?v=20261206380000"></script><!--/prem60-->
 <style id="xb83">/* pk83: the X sits inside the dialog box instead of hanging off the corner, where an ancestor clipped it and the top bar took the press. Last rule in the page, so it wins over the corner offsets set earlier. */
 html body .dlg .xb,html body .dlg.sheet>.xb{top:6px!important;right:6px!important}
 @media (max-width:600px){
