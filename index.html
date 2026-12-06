@@ -7046,8 +7046,8 @@ function notes(){try{
  var d=document.createElement('div');d.id='notesbar';d.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:99999;background:#1f4f5c;color:#fff;border:2px solid #d8b24a;border-radius:10px;padding:10px 14px;font:13px/1.4 Georgia,serif;width:min(560px,calc(100% - 24px));max-height:calc(100vh - 40px);overflow:auto;box-sizing:border-box;box-shadow:0 4px 14px rgba(0,0,0,.6)';
  d.innerHTML='<span style="display:block;line-height:1.35"><b>New in this build</b><br>'
   +'The first tap on the start map picks the country under your finger; a tap just off a country picks the nearest one.<br>'
-  +'The start screen is gone the moment the map appears, so that first tap always lands on the map.<br>'
-  +'GAPS: 10 open.<br>'
+  +'The start screen is gone the moment the map appears, and a press that began on it selects nothing when you let go.<br>'
+  +'GAPS: 11 open.<br>'
   +'Next: the bottom action bar.</span>';
  var x=document.createElement('button');x.textContent='Got it';x.style.cssText='font:bold 13px Georgia,serif;padding:6px 14px;border-radius:7px;border:1px solid #6a4a10;background:#f2c24a;color:#2a1a00;min-height:32px;margin-top:6px';x.onclick=function(){d.remove()};d.appendChild(x);
  d.onclick=function(){d.remove()};

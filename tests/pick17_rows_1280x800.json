@@ -1,9 +1,9 @@
 {
  "size": "1280x800",
  "tree": "/home/sandbox/sg",
- "commit": "3a57b7e",
- "build50": "20261206560000",
- "dirty": false,
+ "commit": "387f23c",
+ "build50": "20261206580000",
+ "dirty": true,
  "pkset_present": true,
  "gate": "pick17",
  "full": false,
@@ -175,6 +175,21 @@
    "got": "FRA",
    "k": 0.2,
    "pkset": true
+  },
+  {
+   "label": "A1d press held across the transition",
+   "x": 599,
+   "y": 326,
+   "want": null,
+   "got": null,
+   "clicks": [
+    [
+     0,
+     0,
+     "DIV"
+    ]
+   ],
+   "note": "pointerdown on #start, released on the map"
   }
  ],
  "fails": [],
@@ -196,6 +211,7 @@
   "     #10 (232,446) ring NIC nearest HND 6px -> HND (differs from the live run)",
   "ok   A1b. a tap while the map is still moving selects nothing (got None)",
   "ok   A1c. the same tap once the framing has settled selects FRA (got FRA, k 0.2)",
-  "ok   A1q. the tap gate was open for every tap (12 rows, 0 without it)"
+  "ok   A1d. a press that began on the start screen selects nothing when released on the map (got None, 1 click(s) on the map)",
+  "ok   A1q. the tap gate was open for every tap (13 rows, 0 without it)"
  ]
 }
