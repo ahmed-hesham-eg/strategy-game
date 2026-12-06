@@ -1,0 +1,212 @@
+#!/usr/bin/env python3
+"""pick17.py - the first tap on the start-map picker selects the country nearest the finger.
+
+G15, pk118/pk119. The integrator's diagnosis on live pk116: a tap that does not land on a country
+path itself falls through to kit60.js fix34, which walks outward in rings of 6, 10, 14, 18 and 22 px
+at 8 angles and takes the FIRST country it meets in scan order, not the nearest by distance. On the
+zoomed-out picker that net reaches a neighbour: 8 of its 10 seeded gap taps at 390 and 9 of 10 at
+1280 selected the ring's first-found country instead of the nearest one, and its original
+reproduction had the finger on Egypt while Libya was selected.
+
+Points come from tests/pick17_points.json, the integrator's own seeded run (mulberry32, seed
+20261206, real taps, one tap per picker reset). Loaded, not retyped.
+
+DEFAULT RUN - cheap, well under a minute per viewport. The four cases the integrator vouched for
+plus the control in the other direction:
+  390 #3   (237,222) nearest Sweden 2px, live build selected Finland  -> must select SWE
+  390 #9   (193,289) nearest Denmark 2px, live build selected Germany -> must select DNK
+  1280 #7  (599,326) nearest France 2px, live build selected Italy    -> must select FRA
+  1280 #5  (553,490) nearest Ghana 2px, live build selected Ghana     -> must keep selecting GHA
+Every other trial in the JSON for that size is also tapped and printed, but does not decide PASS or
+FAIL: the integrator's nearest column is its own approximation and can differ by a pixel or two.
+Rows are written to --out (a JSON next to the points file) after every tap, so a killed run leaves
+a file behind.
+
+--full adds the unproven cases (B border pairs, C microstates at their edge, D open sea, E a tap in
+the opening window). They are not part of PASS/FAIL while their scanning helpers are still slow and
+unreliable, and E is informational anyway: a CDP tap that beats enterPick's 400ms fade is not
+evidence a human tap would.
+
+Usage: python3 tests/pick17.py --w 390 --h 844 [--out FILE] [--full] [--shots]
+"""
+import sys, os, time, json, functools, http.server, threading, argparse
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from cdp import B
+HERE = os.path.dirname(os.path.abspath(__file__))
+ap = argparse.ArgumentParser()
+ap.add_argument('--root', default=os.path.dirname(HERE))
+ap.add_argument('--port', type=int, default=9571)
+ap.add_argument('--w', type=int, default=390)
+ap.add_argument('--h', type=int, default=844)
+ap.add_argument('--tag', default='')
+ap.add_argument('--out', default='')
+ap.add_argument('--full', action='store_true')
+ap.add_argument('--shots', action='store_true')
+a = ap.parse_args()
+SIZE = '%dx%d' % (a.w, a.h)
+OUT = a.out or os.path.join(HERE, 'pick17_rows_%s.json' % SIZE)
+fails, lines, rows = [], [], []
+def say(ok, msg):
+    lines.append(('ok   ' if ok else 'FAIL ') + msg)
+    if not ok: fails.append(msg)
+def flush():
+    json.dump({'size': SIZE, 'tree': a.root, 'gate': 'pick17', 'full': bool(a.full),
+               'asserted': [{'label': r['label'], 'x': r['x'], 'y': r['y'], 'want': r['want'],
+                             'got': r['got'], 'note': r.get('note', '')} for r in rows if r.get('want')],
+               'rows': rows, 'fails': fails, 'lines': lines}, open(OUT, 'w'), indent=1)
+class H(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *x): pass
+srv = http.server.ThreadingHTTPServer(('127.0.0.1', a.port), functools.partial(H, directory=a.root))
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+os.environ.setdefault('PORT', '9996')
+
+PTS = json.load(open(os.path.join(HERE, 'pick17_points.json')))
+GROUP = [s for s in PTS if s['size'] == SIZE]
+ASSERT = {('390x844', 3): 'SWE', ('390x844', 9): 'DNK', ('1280x800', 7): 'FRA', ('1280x800', 5): 'GHA'}
+
+HELP = r"""
+window.P17=(function(){
+ function maprect(){ var m=document.getElementById('mapw').getBoundingClientRect(); return [Math.round(m.left),Math.round(m.top),Math.round(m.right),Math.round(m.bottom)]; }
+ function under(x,y){ return (document.elementsFromPoint(x,y)||[]).map(function(e){return e&&e.dataset&&e.dataset.i||null}).filter(Boolean); }
+ function nearest(x,y){ for(var r=1;r<=44;r++){ for(var k=0;k<16;k++){ var q=k*Math.PI/8, u=under(Math.round(x+Math.cos(q)*r),Math.round(y+Math.sin(q)*r)); if(u.length) return {iso:u[0],d:r}; } } return {iso:null,d:null}; }
+ function rectof(iso){ var ps=[].slice.call(document.querySelectorAll('#world path.cp[data-i="'+iso+'"]')); if(!ps.length) return null;
+  var r=ps[0].getBoundingClientRect(), M=maprect();
+  return {l:Math.max(Math.round(r.left),M[0]+1),t:Math.max(Math.round(r.top),M[1]+1),r:Math.min(Math.round(r.right),M[2]-1),b:Math.min(Math.round(r.bottom),M[3]-1)}; }
+ function inside(iso){ var R=rectof(iso); if(!R) return null;
+  for(var y=R.t;y<=R.b;y+=2){ for(var x=R.l;x<=R.r;x+=2){ if(under(x,y).indexOf(iso)>=0) return [x,y]; } } return null; }
+ function walk(a,b){ var A=rectof(a),B=rectof(b); if(!A||!B) return null;
+  var l=Math.max(A.l,B.l),rr=Math.min(A.r,B.r),t=Math.max(A.t,B.t),bo=Math.min(A.b,B.b);
+  if(l>=rr||t>=bo) return null;
+  for(var y=t;y<=bo;y++){ for(var x=l;x<=rr;x++){ var u=under(x,y);
+   if(u.indexOf(a)>=0){ if(under(x+2,y).indexOf(b)>=0) return {a:[x,y],b:[x+3,y]}; if(under(x,y+2).indexOf(b)>=0) return {a:[x,y],b:[x,y+3]}; }
+   if(u.indexOf(b)>=0){ if(under(x+2,y).indexOf(a)>=0) return {a:[x+3,y],b:[x,y]}; if(under(x,y+2).indexOf(a)>=0) return {a:[x,y+3],b:[x,y]}; } } }
+  return null; }
+ function edge(iso){ var c=inside(iso); if(!c) return null;
+  for(var k=0;k<16;k++){ var q=k*Math.PI/8;
+   for(var r=2;r<=6;r++){ var x=Math.round(c[0]+Math.cos(q)*r), y=Math.round(c[1]+Math.sin(q)*r);
+    if(!under(x,y).length){ var nn=nearest(x,y); if(nn.iso===iso&&nn.d<=5) return [x,y]; break; } } }
+  return null; }
+ function opensea(){ var M=maprect();
+  for(var y=M[1]+20;y<M[3]-20;y+=17){ for(var x=M[0]+20;x<M[2]-20;x+=17){
+   if(under(x,y).length) continue; var nn=nearest(x,y); if(!nn.iso) return {x:x,y:y,d:'>44'}; } } return null; }
+ return {nearest:nearest,under:under,border:walk,edge:edge,opensea:opensea,inside:inside,rectof:rectof,maprect:maprect};
+})(); 1
+"""
+
+BOOT = r"""(function(){
+ var e=[].slice.call(document.querySelectorAll('div')).filter(function(x){return x.children.length===0&&(x.textContent||'').trim()==='New Game'})[0];
+ if(!e) return 'no New Game'; e.click();
+ var v=document.getElementById('nm'); if(v) v.value='';
+ var g=document.getElementById('nmgo'); if(!g) return 'no Begin'; g.click();
+ return 'ok'; })()"""
+RESET = "(function(){try{enterPick()}catch(e){};try{P3TUT.skip()}catch(e){};return 1})()"
+SEL = "JSON.stringify({sel:S.sel,pick:!!S.pick})"
+
+def tap(b, x, y):
+    b.cmd('Input.dispatchTouchEvent', type='touchStart', touchPoints=[{'x': x, 'y': y}]); time.sleep(0.05)
+    b.cmd('Input.dispatchTouchEvent', type='touchEnd', touchPoints=[])
+
+got_sel = [None]
+def one(b, x, y, expect, label, note=''):
+    b.ev(RESET); time.sleep(0.5)
+    info = json.loads(b.ev("JSON.stringify({under:P17.under(%d,%d),nearest:P17.nearest(%d,%d)})" % (x, y, x, y)))
+    tap(b, x, y); time.sleep(0.55)
+    got = json.loads(b.ev(SEL)); got_sel[0] = got['sel']
+    rows.append({'label': label, 'x': x, 'y': y, 'want': expect, 'got': got['sel'],
+                 'under': info['under'], 'gate_nearest': info['nearest']['iso'],
+                 'gate_nearest_px': info['nearest']['d'], 'note': note})
+    flush()
+    if expect is None:
+        ok = got['sel'] is None
+    else:
+        ok = got['sel'] == expect
+    say(ok, '%s (%d,%d): wanted %s, got %s  [under %s, gate nearest %s at %s px]'
+        % (label, x, y, expect, got['sel'], info['under'], info['nearest']['iso'], info['nearest']['d']))
+    return ok
+
+b = None
+try:
+    b = B(a.w, a.h, 1)
+    b.go('http://127.0.0.1:%d/index.html' % a.port, 4.2); time.sleep(1.0)
+    boot = b.ev(BOOT)
+    say(boot == 'ok', 'A0. the real start path reaches the picker (New Game, Begin, empty name) [%s]' % boot)
+    time.sleep(1.5)
+    st = json.loads(b.ev(SEL))
+    say(st['pick'] is True, 'A1. the picker is open (S.pick %s)' % st['pick'])
+    b.ev(HELP); time.sleep(0.2)
+
+    if not GROUP:
+        say(False, 'A. no points in tests/pick17_points.json for %s' % SIZE)
+    else:
+        say(len(GROUP[0]['trials']) == 10, 'A2. %d seeded trials for %s in the JSON' % (len(GROUP[0]['trials']), SIZE))
+        for i, t in enumerate(GROUP[0]['trials'], 1):
+            exp = ASSERT.get((SIZE, i))
+            if exp:
+                one(b, t['x'], t['y'], exp, 'A #%d' % i,
+                    'integrator table: selected %s (ring %s %spx, nearest %s %spx); observed on this tree: %s'
+                    % (t['selected'], t['ring_pick'], t['ring_r'], t['nearest'], t['nearest_d'], got_sel[0]))
+            else:
+                b.ev(RESET); time.sleep(0.4)
+                tap(b, t['x'], t['y']); time.sleep(0.5)
+                got = json.loads(b.ev(SEL))
+                rows.append({'label': 'A #%d (informational)' % i, 'x': t['x'], 'y': t['y'],
+                             'want': None, 'got': got['sel'], 'live_selected': t['selected'],
+                             'ring': t['ring_pick'], 'nearest': t['nearest'], 'nearest_px': t['nearest_d']})
+                flush()
+                lines.append('     #%d (%d,%d) ring %s nearest %s %spx -> %s%s'
+                             % (i, t['x'], t['y'], t['ring_pick'], t['nearest'], t['nearest_d'], got['sel'],
+                                '' if got['sel'] == t['selected'] else ' (differs from the live run)'))
+
+    if a.full:
+        # E: a tap inside the opening window (informational - a CDP tap is not a human tap)
+        b.ev(RESET); time.sleep(0.4)
+        tgt = json.loads(b.ev("JSON.stringify(P17.inside('EGY'))"))
+        if tgt:
+            tap(b, tgt[0], tgt[1]); time.sleep(0.6)
+            got = json.loads(b.ev(SEL))
+            rows.append({'label': 'E opening window', 'x': tgt[0], 'y': tgt[1], 'want': 'EGY', 'got': got['sel'], 'note': 'informational'})
+            flush()
+            lines.append('     E opening-window tap at (%d,%d) -> %s (informational)' % (tgt[0], tgt[1], got['sel']))
+        else:
+            lines.append('     E no EGY point found (informational)')
+        # B: border pairs
+        for (p, q) in [('EGY', 'LBY'), ('SWE', 'FIN')]:
+            bp = json.loads(b.ev("JSON.stringify(P17.border('%s','%s'))" % (p, q)))
+            if not bp:
+                lines.append('     B could not find the %s/%s border on screen (unproven)' % (p, q))
+            else:
+                one(b, bp['a'][0], bp['a'][1], p, 'B %s side' % p, 'unproven helper')
+                one(b, bp['b'][0], bp['b'][1], q, 'B %s side' % q, 'unproven helper')
+        # C: microstates at their edge, only where they are big enough to have an edge
+        for iso in ('AND', 'LUX'):
+            r = json.loads(b.ev("JSON.stringify(P17.rectof('%s'))" % iso))
+            if not r:
+                lines.append('     C %s not on the map (unproven)' % iso)
+                continue
+            wpx, hpx = r['r'] - r['l'], r['b'] - r['t']
+            if wpx < 4 or hpx < 4:
+                lines.append('     C %s is %dx%d px here, too small to have a tappable edge (unproven)' % (iso, wpx, hpx))
+                continue
+            c = json.loads(b.ev("JSON.stringify(P17.inside('%s'))" % iso))
+            e2 = json.loads(b.ev("JSON.stringify(P17.edge('%s'))" % iso))
+            if c: one(b, c[0], c[1], iso, 'C %s on the map' % iso, 'unproven helper')
+            if e2: one(b, e2[0], e2[1], iso, 'C %s 3px outside' % iso, 'unproven helper')
+        # D: open sea selects nothing
+        sea = json.loads(b.ev("JSON.stringify(P17.opensea())"))
+        if sea:
+            one(b, sea['x'], sea['y'], None, 'D open sea', 'unproven helper')
+        else:
+            lines.append('     D could not find an open-sea point (unproven)')
+
+    if a.shots:
+        b.ev(RESET); time.sleep(0.5)
+        print('shot', b.shot('pick17-%s' % (a.tag or SIZE)))
+finally:
+    try: b.close()
+    except Exception: pass
+    flush()
+    srv.shutdown()
+print('\n'.join(lines))
+print('rows', OUT)
+print('RESULT', 'PASS' if not fails else 'FAIL (%d)' % len(fails))
+sys.exit(1 if fails else 0)

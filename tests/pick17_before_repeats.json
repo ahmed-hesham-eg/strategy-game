@@ -1,0 +1,20 @@
+{
+ "gate": "pick17",
+ "purpose": "the before table is a sample, not a constant: these are the repeat runs of the four asserted taps plus the control on the published head 55df6ac, same tree, same command",
+ "tree": "55df6ac (published head at the time of the run)",
+ "runs": [
+  {"size": "390x844", "run": 1, "A #3 (237,222)": "FIN", "A #9 (193,289)": "DEU"},
+  {"size": "390x844", "run": 2, "A #3 (237,222)": "FIN", "A #9 (193,289)": "DEU"},
+  {"size": "1280x800", "run": 1, "A #7 (599,326)": "ITA", "A #5 (553,490) control": "CIV"},
+  {"size": "1280x800", "run": 2, "A #7 (599,326)": "ITA", "A #5 (553,490) control": "GHA"},
+  {"size": "1280x800", "run": 3, "A #7 (599,326)": "ITA", "A #5 (553,490) control": "CIV"},
+  {"size": "1280x800", "run": 4, "A #7 (599,326)": "ITA", "A #5 (553,490) control": "CIV"},
+  {"size": "1280x800", "run": 5, "A #7 (599,326)": "ITA", "A #5 (553,490) control": "CIV"}
+ ],
+ "finding": [
+  "390 #3 selects Finland and 390 #9 selects Germany in every run: stable, and both wrong.",
+  "1280 #7 selects Italy in every run: stable, and wrong.",
+  "1280 #5 (the control, where the integrator's own table recorded Ghana) selects CIV in 4 of 5 runs and GHA in 1. The ring search meets Cote d'Ivoire at r=10 before Ghana at 2px, so the outcome turns on pixel rounding at that tap. The before table for #5 is therefore not one value, and the integrator's GHA is the minority outcome, not a reproduction we failed to make.",
+  "pick17_rows_1280x800.json is the last run of the five (CIV), the dominant outcome."
+ ]
+}

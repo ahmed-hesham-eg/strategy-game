@@ -1,0 +1,157 @@
+{
+ "size": "1280x800",
+ "tree": "/home/sandbox/sg",
+ "gate": "pick17",
+ "full": false,
+ "asserted": [
+  {
+   "label": "A #5",
+   "x": 553,
+   "y": 490,
+   "want": "GHA",
+   "got": "CIV",
+   "note": "integrator table: selected GHA (ring CIV 10px, nearest GHA 2px); observed on this tree: None"
+  },
+  {
+   "label": "A #7",
+   "x": 599,
+   "y": 326,
+   "want": "FRA",
+   "got": "ITA",
+   "note": "integrator table: selected ITA (ring ITA 6px, nearest FRA 2px); observed on this tree: CIV"
+  }
+ ],
+ "rows": [
+  {
+   "label": "A #1 (informational)",
+   "x": 651,
+   "y": 210,
+   "want": null,
+   "got": "EST",
+   "live_selected": "EST",
+   "ring": "EST",
+   "nearest": "FIN",
+   "nearest_px": 2
+  },
+  {
+   "label": "A #2 (informational)",
+   "x": 561,
+   "y": 495,
+   "want": null,
+   "got": "NGA",
+   "live_selected": "NGA",
+   "ring": "NGA",
+   "nearest": "GHA",
+   "nearest_px": 8
+  },
+  {
+   "label": "A #3 (informational)",
+   "x": 526,
+   "y": 236,
+   "want": null,
+   "got": "GBR",
+   "live_selected": "GBR",
+   "ring": "GBR",
+   "nearest": "IRL",
+   "nearest_px": 8
+  },
+  {
+   "label": "A #4 (informational)",
+   "x": 488,
+   "y": 464,
+   "want": null,
+   "got": "GIN",
+   "live_selected": "GIN",
+   "ring": "GIN",
+   "nearest": "SEN",
+   "nearest_px": 8
+  },
+  {
+   "label": "A #5",
+   "x": 553,
+   "y": 490,
+   "want": "GHA",
+   "got": "CIV",
+   "under": [
+    "GIN"
+   ],
+   "gate_nearest": "GIN",
+   "gate_nearest_px": 1,
+   "note": "integrator table: selected GHA (ring CIV 10px, nearest GHA 2px); observed on this tree: None"
+  },
+  {
+   "label": "A #6 (informational)",
+   "x": 592,
+   "y": 502,
+   "want": null,
+   "got": "GNQ",
+   "live_selected": "GNQ",
+   "ring": "GNQ",
+   "nearest": "STP",
+   "nearest_px": 2
+  },
+  {
+   "label": "A #7",
+   "x": 599,
+   "y": 326,
+   "want": "FRA",
+   "got": "ITA",
+   "under": [],
+   "gate_nearest": "FRA",
+   "gate_nearest_px": 1,
+   "note": "integrator table: selected ITA (ring ITA 6px, nearest FRA 2px); observed on this tree: CIV"
+  },
+  {
+   "label": "A #8 (informational)",
+   "x": 859,
+   "y": 329,
+   "want": null,
+   "got": "CHN",
+   "live_selected": "CHN",
+   "ring": "CHN",
+   "nearest": "KGZ",
+   "nearest_px": 6
+  },
+  {
+   "label": "A #9 (informational)",
+   "x": 711,
+   "y": 317,
+   "want": null,
+   "got": "GEO",
+   "live_selected": "GEO",
+   "ring": "GEO",
+   "nearest": "RUS",
+   "nearest_px": 6
+  },
+  {
+   "label": "A #10 (informational)",
+   "x": 232,
+   "y": 446,
+   "want": null,
+   "got": "NIC",
+   "live_selected": "NIC",
+   "ring": "NIC",
+   "nearest": "HND",
+   "nearest_px": 6
+  }
+ ],
+ "fails": [
+  "A #5 (553,490): wanted GHA, got CIV  [under ['GIN'], gate nearest GIN at 1 px]",
+  "A #7 (599,326): wanted FRA, got ITA  [under [], gate nearest FRA at 1 px]"
+ ],
+ "lines": [
+  "ok   A0. the real start path reaches the picker (New Game, Begin, empty name) [ok]",
+  "ok   A1. the picker is open (S.pick True)",
+  "ok   A2. 10 seeded trials for 1280x800 in the JSON",
+  "     #1 (651,210) ring EST nearest FIN 2px -> EST",
+  "     #2 (561,495) ring NGA nearest GHA 8px -> NGA",
+  "     #3 (526,236) ring GBR nearest IRL 8px -> GBR",
+  "     #4 (488,464) ring GIN nearest SEN 8px -> GIN",
+  "FAIL A #5 (553,490): wanted GHA, got CIV  [under ['GIN'], gate nearest GIN at 1 px]",
+  "     #6 (592,502) ring GNQ nearest STP 2px -> GNQ",
+  "FAIL A #7 (599,326): wanted FRA, got ITA  [under [], gate nearest FRA at 1 px]",
+  "     #8 (859,329) ring CHN nearest KGZ 6px -> CHN",
+  "     #9 (711,317) ring GEO nearest RUS 6px -> GEO",
+  "     #10 (232,446) ring NIC nearest HND 6px -> NIC"
+ ]
+}
