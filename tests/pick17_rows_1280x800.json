@@ -1,9 +1,9 @@
 {
  "size": "1280x800",
  "tree": "/home/sandbox/sg",
- "commit": "078682a",
+ "commit": "4235129",
  "build50": "20261206560000",
- "dirty": true,
+ "dirty": false,
  "gate": "pick17",
  "full": false,
  "asserted": [
@@ -111,7 +111,7 @@
    "x": 859,
    "y": 329,
    "want": null,
-   "got": "CHN",
+   "got": "KGZ",
    "live_selected": "CHN",
    "ring": "CHN",
    "nearest": "KGZ",
@@ -153,7 +153,7 @@
   "ok   A #5 (553,490): wanted GHA, got GHA  [under ['GHA'], gate nearest GHA at 1 px]",
   "     #6 (592,502) ring GNQ nearest STP 2px -> STP (differs from the live run)",
   "ok   A #7 (599,326): wanted FRA, got FRA  [under [], gate nearest FRA at 1 px]",
-  "     #8 (859,329) ring CHN nearest KGZ 6px -> CHN",
+  "     #8 (859,329) ring CHN nearest KGZ 6px -> KGZ (differs from the live run)",
   "     #9 (711,317) ring GEO nearest RUS 6px -> RUS (differs from the live run)",
   "     #10 (232,446) ring NIC nearest HND 6px -> HND (differs from the live run)"
  ]

@@ -1,9 +1,9 @@
 {
  "size": "390x844",
  "tree": "/home/sandbox/sg",
- "commit": "078682a",
+ "commit": "4235129",
  "build50": "20261206560000",
- "dirty": true,
+ "dirty": false,
  "gate": "pick17",
  "full": false,
  "asserted": [
@@ -143,6 +143,7 @@
  "fails": [],
  "lines": [
   "ok   A0. the real start path reaches the picker (New Game, Begin, empty name) [ok]",
+  "ok   A1a. #start is gone the moment the picker opens (display none, opacity 0)",
   "ok   A1. the picker is open (S.pick True, framing k 0.2 settled True)",
   "ok   A2. 10 seeded trials for 390x844 in the JSON",
   "     #1 (263,272) ring RUS nearest EST 2px -> LVA",
