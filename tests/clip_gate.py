@@ -94,6 +94,13 @@ JS_MEASURE = r"""(function(){
    var over=Math.round(r.right-pr.right), left=Math.round(pr.left-r.left);
    var panSel=inPan(e);
    if(panSel){ if(over>1&&pan.length<3)pan.push({pan:panSel,over:over,txt:(e.textContent||'').replace(/\s+/g,' ').trim().slice(0,20)}); return }
+   var vw=window.innerWidth, edge=Math.round(r.right-vw), edgeL=Math.round(-r.left);
+   if((edge>1||edgeL>1)&&!inPan(e)){
+     bad.push({el:e.tagName+'.'+String(e.className||'').slice(0,20),over:Math.max(edge,edgeL),left:left,
+       edge:'viewport',box:[0,vw],rect:[Math.round(r.left),Math.round(r.right)],
+       in:'viewport',ofx:'-',txt:(e.textContent||'').replace(/\s+/g,' ').trim().slice(0,28)});
+     return;
+   }
    if(over>1){
      bad.push({el:e.tagName+'.'+String(e.className||'').slice(0,20),over:over,left:left,
        box:[Math.round(pr.left),Math.round(pr.right)],rect:[Math.round(r.left),Math.round(r.right)],
@@ -123,6 +130,8 @@ JS_MEASURE = r"""(function(){
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--game', default=os.path.join(os.path.dirname(HERE), 'index.html'))
+    ap.add_argument('--width', type=int, default=VIEW_W)
+    ap.add_argument('--height', type=int, default=VIEW_H)
     ap.add_argument('--verbose', action='store_true')
     a = ap.parse_args()
     root = os.path.dirname(os.path.abspath(a.game))
@@ -132,7 +141,7 @@ def main():
     srv = http.server.ThreadingHTTPServer(('127.0.0.1', 8971), functools.partial(H, directory=root))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     os.environ['PORT'] = '9971'
-    b = B(VIEW_W, VIEW_H, 1)
+    b = B(a.width, a.height, 1)
     fails = []
     try:
         b.go('http://127.0.0.1:8971/index.html', 3.5)
@@ -186,7 +195,7 @@ def main():
         print('CLIP GATE FAIL (%d)' % len(fails))
         for f in fails: print(' -', f)
         return 1
-    print('CLIP GATE PASS (%d screens, %dx%d)' % (len(SCREENS), VIEW_W, VIEW_H))
+    print('CLIP GATE PASS (%d screens, %dx%d)' % (len(SCREENS), a.width, a.height))
     return 0
 
 

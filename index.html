@@ -6908,7 +6908,50 @@ if(location.hash==='#winp22')setTimeout(()=>{const out={err:[],rows:[]};try{
  showBattle=_sb;window.note=_nt;updHUD=_uh;
 }catch(e){out.err.push(String(e))}
  const p=document.createElement('pre');p.textContent='WINP22 '+JSON.stringify(out);document.body.appendChild(p)},2500);
-</script><script>
+</script>
+<script>
+/* batch5: Report a problem (FAST PATH) - copyable plain-text report: build, country, in-game date, screen, last 20 player actions, save size */
+(function(){
+window.__ACT50=[];
+function screen50(){try{if(window.UI70&&window.UI70.screen)return window.UI70.screen()}catch(e){}try{
+ const F2=document.getElementById('f2');if(F2&&F2.innerHTML&&F2.style.display!=='none'){const t=F2.querySelector('.bn,.ttl,h2,h3');return 'Window: '+(t?t.textContent.trim().slice(0,40):'dialog')}
+ const F1=document.getElementById('f1');if(F1&&F1.innerHTML&&F1.style.display!=='none'){const t=F1.querySelector('.bn,.ttl,h2,h3');return 'Screen: '+(t?t.textContent.trim().slice(0,40):'main')}
+ const st=document.getElementById('start');if(st&&st.offsetParent)return 'Start screen';
+ return 'Map'}catch(e){return 'unknown'}}
+window.screen50=screen50;
+document.addEventListener('click',e=>{try{
+ const b=e.target&&e.target.closest?e.target.closest('.btn,[data-act],button,#next23,[onclick]'):null;if(!b)return;
+ if(/reportBug50/.test(b.getAttribute('onclick')||'')||b.closest('#rp50'))return;
+ /* pk109: an icon-only chrome button has no text, so it used to record nothing and the list stayed empty
+    in a real session. Fall back to the button's own name, then to the call it makes. */
+ const t=(b.getAttribute('data-act')||(b.textContent||'').trim()||b.getAttribute('title')||b.getAttribute('data-l60')||b.getAttribute('aria-label')||b.getAttribute('onclick')||b.id||b.className||'').replace(/\s+/g,' ').trim().slice(0,60);if(!t)return;
+ __ACT50.push({d:(window.S&&S.day)||0,s:screen50(),a:t});if(__ACT50.length>20)__ACT50.shift();
+}catch(x){}},true);
+/* pk109: the leader name the player typed never leaves the game. Ahmed shares these reports, so the
+   text carries a placeholder instead of a raw custom name, and only the save's SIZE, never its contents. */
+function scrub50(t){try{var nm=((window.S&&S.name)||'').toString().trim();if(nm.length>=3)t=String(t).split(nm).join('<name>')}catch(e){}return t}
+window.scrub50=scrub50;
+window.reportBug50=function(){try{
+ const L=[];
+ L.push('Build: '+(window.BUILD50||'?'));
+ const hasG=(typeof S!=='undefined')&&S&&S.missions&&(typeof MY!=='undefined')&&(typeof CD!=='undefined')&&CD[MY];
+ L.push('Country: '+(hasG?CD[MY].name+' ('+MY+')':'none (no game running)'));
+ let dt='-';try{if(hasG)dt=(typeof dstr==='function'?dstr()+' ':'')+'(day '+S.day+')'}catch(e){}
+ L.push('In-game date: '+(hasG?dt:'-'));
+ L.push('Screen: '+scrub50(screen50()));
+ let sz='-';try{if(hasG&&typeof svSnap==='function')sz=(Math.round(JSON.stringify(svSnap()).length/102.4)/10)+' KB'}catch(e){}
+ L.push('Save size: '+sz);
+ L.push('Last '+__ACT50.length+' '+(__ACT50.length===1?'action':'actions')+' (newest last):');
+ __ACT50.forEach(a=>L.push('  d'+a.d+' ['+scrub50(a.s)+'] '+scrub50(a.a)));
+ const txt=scrub50(L.join('\n'));
+ infoModal('Report a problem','<p class="pt">Copy this text and send it with a short description of what went wrong.</p><textarea id="rp50" readonly style="width:100%;height:200px;background:#0e1526;color:#dfe7f5;border:1px solid #345;border-radius:8px;padding:8px;font:11px monospace">'+txt.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</textarea>','man',['Copy',"var t=document.getElementById('rp50');t.focus();t.select();try{var p=navigator.clipboard.writeText(t.value);if(p&&p.catch)p.catch(function(){try{document.execCommand('copy')}catch(e){}})}catch(e){try{document.execCommand('copy')}catch(e){}}"]);
+}catch(e){infoModal('Report a problem','Could not build the report: '+e,'man')}};
+try{const _os=window.openSet22;window.openSet22=function(){const r=_os&&_os.apply(this,arguments);try{const m=document.querySelector('#f2 .ibody')||document.querySelector('#f2 .mdl')||document.getElementById('f2');if(m&&!m.querySelector('.b50set')){const p=document.createElement('p');p.className='pt b50set';p.style.cssText='opacity:.7;margin:6px 0 0';p.textContent='Build '+(window.BUILD50||'?');m.appendChild(p)}}catch(e){}return r}}catch(e){}
+
+})();
+
+</script>
+<script>
 (function(){if(!('serviceWorker' in navigator))return;
 var prompted=false;
 function ui(w){if(prompted||!w)return;prompted=true;
@@ -8212,39 +8255,6 @@ if(location.hash==='#chain9')setTimeout(()=>{const out={err:[]};window.onerror=(
 </script>
 
 <script>
-/* batch5: Report a problem (FAST PATH) - copyable plain-text report: build, country, in-game date, screen, last 20 player actions, save size */
-(function(){
-window.__ACT50=[];
-function screen50(){try{if(window.UI70&&window.UI70.screen)return window.UI70.screen()}catch(e){}try{
- const F2=document.getElementById('f2');if(F2&&F2.innerHTML&&F2.style.display!=='none'){const t=F2.querySelector('.bn,.ttl,h2,h3');return 'Window: '+(t?t.textContent.trim().slice(0,40):'dialog')}
- const F1=document.getElementById('f1');if(F1&&F1.innerHTML&&F1.style.display!=='none'){const t=F1.querySelector('.bn,.ttl,h2,h3');return 'Screen: '+(t?t.textContent.trim().slice(0,40):'main')}
- const st=document.getElementById('start');if(st&&st.offsetParent)return 'Start screen';
- return 'Map'}catch(e){return 'unknown'}}
-window.screen50=screen50;
-document.addEventListener('click',e=>{try{
- const b=e.target&&e.target.closest?e.target.closest('.btn,[data-act],button,#next23,[onclick]'):null;if(!b)return;
- const t=(b.getAttribute('data-act')||b.textContent||'').replace(/\s+/g,' ').trim().slice(0,60);if(!t)return;
- __ACT50.push({d:(window.S&&S.day)||0,s:screen50(),a:t});if(__ACT50.length>20)__ACT50.shift();
-}catch(x){}},true);
-window.reportBug50=function(){try{
- const L=[];
- L.push('Build: '+(window.BUILD50||'?'));
- const hasG=(typeof S!=='undefined')&&S&&S.missions&&(typeof MY!=='undefined')&&(typeof CD!=='undefined')&&CD[MY];
- L.push('Country: '+(hasG?CD[MY].name+' ('+MY+')':'none (no game running)'));
- L.push('In-game date: '+(hasG?'Day '+S.day:'-'));
- L.push('Screen: '+screen50());
- let sz='-';try{if(hasG&&typeof svSnap==='function')sz=(Math.round(JSON.stringify(svSnap()).length/102.4)/10)+' KB'}catch(e){}
- L.push('Save size: '+sz);
- L.push('Last '+__ACT50.length+' actions (newest last):');
- __ACT50.forEach(a=>L.push('  d'+a.d+' ['+a.s+'] '+a.a));
- infoModal('Report a problem','<p class="pt">Copy this text and send it with a short description of what went wrong.</p><textarea id="rp50" readonly style="width:100%;height:200px;background:#0e1526;color:#dfe7f5;border:1px solid #345;border-radius:8px;padding:8px;font:11px monospace">'+L.join('\n').replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</textarea>','man',['Copy',"var t=document.getElementById('rp50');t.focus();t.select();try{var p=navigator.clipboard.writeText(t.value);if(p&&p.catch)p.catch(function(){try{document.execCommand('copy')}catch(e){}})}catch(e){try{document.execCommand('copy')}catch(e){}}"]);
-}catch(e){infoModal('Report a problem','Could not build the report: '+e,'man')}};
-try{const _os=window.openSet22;window.openSet22=function(){const r=_os&&_os.apply(this,arguments);try{const m=document.querySelector('#f2 .ibody')||document.querySelector('#f2 .mdl')||document.getElementById('f2');if(m&&!m.querySelector('.b50set')){const p=document.createElement('p');p.className='pt b50set';p.style.cssText='opacity:.7;margin:6px 0 0';p.textContent='Build '+(window.BUILD50||'?');m.appendChild(p)}}catch(e){}return r}}catch(e){}
-
-})();
-
-</script>
-<script>
 /* #rep50: Report-a-problem builds a complete copyable report */
 if(location.hash==='#rep50'){window.addEventListener('load',()=>{setTimeout(()=>{
  const err=[];
@@ -8263,11 +8273,11 @@ if(location.hash==='#rep50'){window.addEventListener('load',()=>{setTimeout(()=>
   else{const v=ta.value;
    if(!/Build: \d{14}/.test(v))err.push('no build line');
    if(v.indexOf('Country: Egypt (EGY)')<0)err.push('no country line');
-   if(!/In-game date: Day \d+/.test(v))err.push('no date line');
+   if(!/In-game date: .*\(day \d+\)/.test(v))err.push('no date line: '+(v.match(/In-game date: .*/)||['?'])[0]);
    if(v.indexOf('Screen: Window: Menu')<0&&v.indexOf('Screen: Menu')<0)err.push('screen line wrong: '+(v.match(/Screen: .*/)||['?'])[0]);
    if(!/Save size: [\d.]+ KB/.test(v))err.push('no save size');
-   if(__ACT50.length<=n0)err.push('click not recorded');
-   if(v.indexOf('Report a problem')<0)err.push('actions not in report');}
+   if(__ACT50.length!==n0)err.push('the report button recorded itself');
+   if(v.indexOf('Report a problem')>=0)err.push('report lists its own button');}
   openSet22();const st=document.getElementById('f2');if(st&&!/Build \d{14}/.test(st.textContent))err.push('build not in Settings');
   /* acceptance: local copy only, strict fields, no free text, no network */
   try{S.name='ZZTOPTEST'}catch(e){}
@@ -9805,4 +9815,10 @@ html body .dlg .ibody .itext{max-height:none!important;overflow:visible!importan
 
 
 
+<style id="xb390">/* pk109: on a phone the round close control was cut 12-13px by the screen edge on the five wide panels (build, army, research, mil, rules). The corner straddle - 26px right of and 16px above the parchment - is the design and stays; the parchment under it is inset instead, so the 40px control lands inside the 390px screen with 4px to spare. Dialogs that already fit are untouched. */
+@media (max-width:430px){
+html body .dlg.bdlg,html body .dlg.armydlg,html body .dlg.res,html body .dlg.mildlg,html body .dlg.m3info.m3pop{
+ width:calc(100vw - 60px)!important;max-width:calc(100vw - 60px)!important;margin-left:auto!important;margin-right:auto!important}
+}
+</style>
 </body></html>
