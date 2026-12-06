@@ -30,6 +30,7 @@ ap.add_argument('--shots', action='store_true')
 ap.add_argument('--w', type=int, default=1920)
 ap.add_argument('--h', type=int, default=1080)
 ap.add_argument('--tag', default='1920')
+ap.add_argument('--marker', default='1', help='1 = the tree carries the restored explain layer, 0 = it must not')
 a = ap.parse_args()
 
 fails, lines = [], []
@@ -76,14 +77,17 @@ try:
     b.go(want + '#p3t40', 4.0)
     href = b.ev('location.href') or ''
     say(href.startswith(want), 'the page under test is the one served from %s (%s)' % (want, href[:80]))
+    m = b.ev("(function(){return !!(window.P3X&&P3X.rules&&P3X.rules.some(function(r){return r.key==='corrupt'}))})()")
+    say(m == (a.marker == '1'), 'the loaded tree is the one asked for (corruption rule present=%r, expected %r)' % (m, a.marker == '1'))
     rep, raw = None, ''
     for _ in range(30):
-        raw = b.ev("(function(){var p=document.getElementById('auditout');return p?p.textContent:''})()") or ''
+        raw = b.ev("(function(){var ps=document.querySelectorAll('pre');for(var i=0;i<ps.length;i++){if((ps[i].textContent||'').indexOf('P3T40 ')>-1)return ps[i].textContent}return ''})()") or ''
         if raw.strip():
             break
         time.sleep(1.0)
-    if raw.strip().startswith('P3T40 '):
-        rep = json.loads(raw.strip()[6:])
+    line = [x for x in raw.split('\n') if x.startswith('P3T40 ')]
+    if line:
+        rep = json.loads(line[0][6:])
         say(True, 'the in-page audit ran (#p3t40)')
         say(rep.get('err') == [], 'the audit reports no errors (%s)' % json.dumps(rep.get('err'))[:300])
         cov = rep.get('coverage')
