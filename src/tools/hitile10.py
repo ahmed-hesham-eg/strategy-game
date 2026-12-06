@@ -22,6 +22,7 @@ f=(rows-r0)[:,None,None]; i0=np.floor(f).astype(int); i1=np.minimum(i0+1,b.shape
 a=b[i0[:,0,0]]*(1-fr)+b[i1[:,0,0]]*fr
 del b
 r,g,bb=a[:,:,0],a[:,:,1],a[:,:,2]
+GN=g-(r+bb)/2.0                     # source greenness: the land-cover signal, not the relief
 m=(bb>r+6)&(bb>g+2)
 if m.any(): a[m]=np.array([205,175,130],np.float32)
 H0=(a*Wc).sum(2).copy()
@@ -93,6 +94,15 @@ if _os.environ.get('DUMPLR'):
     import numpy as _np
     _np.save('/tmp/lr_tile.npy', Lr)
 a=ramp(Lr)
+# one value family for all land: the ramp's bright end (239,213,165) is brighter than any
+# desert in the refs. gain it to the measured desert (178,150,112) per channel, so the base
+# of every land pixel is desert and everything else is darkening toward forest.
+# base restored: land runs from forest (116,117,65) to sand (239,213,165), a span of about
+# 120 units in red, which is where the contrast lives. an earlier pass gated the ramp down
+# to the desert median and crushed std from 40 to 21; that was comparing a mostly-vegetated
+# frame's median to a mostly-sand frame's median, and it was wrong.
+if os.environ.get('SANDGAIN'):
+    a=a*np.array([float(v) for v in os.environ['SANDGAIN'].split(',')],np.float32)[None,None,:]
 # directional shading applied to the colour, after the ramp, because the ramp is flat
 # above Lr 1.2 where desert sand sits (red pinned at 255) and a term applied in Lr space
 # there does nothing. flat ground has no slope so its factor is 1 and the sand p50 holds.
@@ -112,6 +122,66 @@ if not (0.2 <= _fmin and _fmax <= 3.0):
     raise SystemExit('shading factor out of range: field=%s ST=%.3f min %.3f max %.3f'
                      % (MODE, ST, _fmin, _fmax))
 a=np.clip(a*SDIR[:,:,None],0,255)
+# --- vegetation: two axes, two inputs from the source raster -------------------
+# coverage: how much vegetation at all, smooth between greenness 13 and 25 so the
+# transition is a gradient and not a cut-out. dry end is a hard zero below 13.
+# biome: which vegetation, from the source's own blue-versus-green balance. tropical
+# reads yellow-green (b level with g), boreal reads blue-green (b well above g).
+# colour at both ends is measured from the refs; nothing is invented in between.
+# luminance comes from the vegetation colour itself, never from the sand ramp.
+if os.environ.get('VEG','1')=='1':
+    # --- vegetation from the ESA WorldCover class map ----------------------------
+    # classes arrive as classes, not as a threshold on a continuous field: desert, cropland,
+    # forest and grassland are different numbers, so nothing has to be split by a cut point.
+    # palette is fixed and measured: forest (67,73,56), open ground (184,178,120).
+    CLS=np.load('/tmp/work/bake/out/wc_class_global.npy')
+    K=CLS[y0:y1, x0:x1]
+    # forest from ref13's dark quartile as measured (116,117,65), not the darkest pixels
+    # inside it; open ground is no longer a separate material, only a hue step on the way.
+    OPEN=np.array([184,178,120],np.float32); FOREST=np.array([116,117,65],np.float32)
+    # weight per class: 0 = open ground, 1 = forest. only these two ends exist.
+    WGT=np.zeros(256,np.float32)
+    for _c,_w in ((10,1.00),(95,1.00),(20,0.55),(100,0.50),(30,0.35),(40,0.25),(60,0.0)):
+        WGT[_c]=_w
+    w=WGT[K]
+    if os.environ.get('DUMPK'):
+        print('K uniq', dict(zip(*[x.tolist() for x in np.unique(K,return_counts=True)])))
+        print('w mean %.3f max %.3f'%(w.mean(),w.max()))
+    # built-up (50) follows whatever surrounds it: a city reads as the land it sits in, so a
+    # coastline city does not become a grey patch in the sea.
+    bm=(K==50)
+    if bm.any():
+        from scipy.ndimage import gaussian_filter as _gf
+        num=_gf(np.where(bm,0.0,w),1.6); den=_gf((~bm).astype(np.float32),1.6)
+        w=np.where(bm,num/np.maximum(den,1e-3),w)
+    # class 80 over land is inland water: leave the base alone. lakes are a separate feature.
+    w=np.where(K==80,0.0,w)
+    # soften class edges so a 5.3 km cell is not a visible square
+    from scipy.ndimage import gaussian_filter as _gf2
+    # class weight blended with its own blurred version: cropland inside a forest region
+    # reads as lighter forest, while a large cropland plain stays open because its
+    # neighbourhood is cropland too. this is what removes the pale holes.
+    w=0.45*w+0.55*_gf2(w,4.0)
+    # within-class variation from the source's own luminance: a forest is not one flat green.
+    # referenced to a local mean so the texture comes through and the level does not drift.
+    _H=np.asarray(src.crop((x0,y0,x1,y1)).convert('L')).astype(np.float32)
+    _lb=_gf2(_H,10.0)
+    tex=np.clip(np.power(np.maximum(_H,1.0)/np.maximum(_lb,1.0),0.8),0.78,1.30)
+    tex=_gf2(tex,1.5)
+    w3=w[:,:,None]
+    _SDc=SDIR if SDIR.shape[:2]==(H,W) else SDIR[:H,:W]
+    base_c=a/np.maximum(_SDc,1e-3)[:,:,None]
+    vc=(base_c*(1-w3)+FOREST[None,None,:]*w3)*tex[:,:,None]
+    _SD=SDIR if SDIR.shape[:2]==(H,W) else SDIR[:H,:W]
+    dev=_SD[:,:,None]-1.0
+    Lb=(a*Wc).sum(2,keepdims=True)/np.maximum(_SD[:,:,None],1e-3)
+    Lv=(vc*Wc).sum(2,keepdims=True)
+    # clamp the swing: with a dark base the luminance ratio is large, and an unclamped
+    # term crushes forest shadows to black (soot). same lit/shadow direction, bounded.
+    _sw=np.clip(dev*(Lb/np.maximum(Lv,1e-3)),-0.45,0.45)
+    vsh=vc*(1.0+_sw)
+    a=a*(1-w3)+vsh*w3
+    a=np.clip(a,0,255)
 assert a.shape[:2]==(H,W), a.shape
 tile=Image.fromarray(np.clip(a,0,255).astype(np.uint8))
 rv=json.load(open('/tmp/work/bake/rivers_hi.json'))
