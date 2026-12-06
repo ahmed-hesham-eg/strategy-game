@@ -6207,8 +6207,12 @@ window.evalPause50=function(){try{
   if(!S||S.pick||!S.missions||S.over||titleUp()){if(S&&S.rs50&&titleUp()){const s=S.rs50;S.rs50=0;window.__apr50=0;resume50(s)}chip();return}
   const pm=(window.PREF22&&PREF22.pause)||'dec';
   const ov=(window.anyWin50?anyWin50():overlayOpen());const dec=ov&&decisionOpen50();
-  const want=ov&&!window.__noap&&(pm==='always'||(pm==='dec'&&dec));
-  if(want){if(S.speed>0){const again=!!S.rs50;S.rs50=S.speed;window.__apr50=dec?'decision':'window';setSpeed(0);if(again)toast('Time is paused while '+(dec?'a decision':'a window')+' is open. Close it to resume.')}}
+  /* DECISIONS #108: a pending decision holds time, seen or unseen. The card promises "It waits for you. It
+     does not expire until you read it", and a loop that runs past a decision breaks that promise whether the
+     decision then expires or not. Only an explicit 'Never pause' setting lets the loop run on. */
+  const pend=!!S.scene9&&pm!=='never';
+  const want=pend||(ov&&!window.__noap&&(pm==='always'||(pm==='dec'&&dec)));
+  if(want){if(S.speed>0){const again=!!S.rs50;S.rs50=S.speed;window.__apr50=pend?'decision':'window';setSpeed(0);if(again)toast('Time is paused while '+(pend?'a decision':'a window')+' is open. Close it to resume.')}}
   else if(S.rs50){window._free50=(window._free50||0)+1;if(window._free50>=2){window._free50=0;const s=S.rs50;S.rs50=0;window.__apr50=0;resume50(s)}}
   if(ov)window._free50=0;
   chip()}catch(e){}};
@@ -8163,8 +8167,9 @@ if(location.hash==='#pf12'){window.addEventListener('load',()=>{setTimeout(()=>{
   S.scene9={id:'e2_flood',d0:S.day};openScene9();evalPause50();
   if(S.speed!==0||window.__apr50!=='decision')err.push('dec: decision window did not pause (speed '+S.speed+', reason '+window.__apr50+')');
   const rs=S.rs50;closeModal();await wait(700);evalPause50();
-  if(S.speed!==1)err.push('dec: close did not resume (rs was '+rs+')');
-  S.scene9=null;
+  if(S.speed!==0)err.push('dec: closing an unanswered decision resumed the clock (#108: a pending decision holds time)');
+  S.scene9=null;await wait(700);evalPause50();
+  if(S.speed!==1)err.push('dec: answering did not resume (rs was '+rs+')');
   if(!document.getElementById('pfchip'))err.push('time chip missing');
   /* chip/clock consistency (playtest S22 #1): while chip shows paused, zero day drift; after resume, single-interval rate */
   PREF22.pause='always';setSpeed(1);S.scene9={id:'e2_flood',d0:S.day};openScene9();evalPause50();
@@ -8172,24 +8177,29 @@ if(location.hash==='#pf12'){window.addEventListener('load',()=>{setTimeout(()=>{
   if(!chipShown)err.push('chip not shown while paused by decision');
   const dA=S.day;await wait(7000);
   if(S.day!==dA)err.push('clock advanced while pause chip shown ('+dA+' -> '+S.day+')');
-  closeModal();await wait(700);evalPause50();
-  if(S.speed!==1)err.push('did not resume after closing decision');
+  closeModal();S.scene9=null;await wait(700);evalPause50();
+  if(S.speed!==1)err.push('did not resume after answering the decision');
   const dB=S.day;const waitMs=dayMs()*2+200;await wait(waitMs);
   const adv=S.day-dB;const exp=Math.round(waitMs/dayMs());
   if(adv<exp-1||adv>exp+1)err.push('resume rate wrong: '+adv+' days in '+waitMs+'ms at speed 1 (expected about '+exp+')');
   setSpeed(0);S.scene9=null;
-  /* arrival path (verifier 2b): a decision arriving while time runs must not force-pause; opening it pauses with reason; closing resumes */
+  /* arrival path (#108, supersedes verifier 2b): a decision arriving while time runs now holds the clock at once,
+     with the same reason a card pause uses; opening it changes nothing; answering resumes at the saved speed */
   PREF22.pause='dec';setSpeed(1);S.scene9=null;S.calm50=0;S.d24next=S.day;
   tickDay();
   const arrived=S.scene9;
   if(!arrived)err.push('arrival: no decision delivered on tick');
   else{
-   if(S.speed!==1)err.push('arrival: waiting decision force-paused the clock (speed '+S.speed+')');
+   evalPause50();
+   if(S.speed!==0||window.__apr50!=='decision'||S.rs50!==1)err.push('arrival: pending decision did not hold the clock (speed '+S.speed+', apr '+window.__apr50+', rs '+S.rs50+')');
+   const dArr=S.day;await wait(900);
+   if(S.day!==dArr)err.push('arrival: clock advanced with a decision pending ('+dArr+' -> '+S.day+')');
    openScene9();evalPause50();
-   if(S.speed!==0||window.__apr50!=='decision'||S.rs50!==1)err.push('arrival: open decision did not pause with reason (speed '+S.speed+', apr '+window.__apr50+', rs '+S.rs50+')');
+   if(S.speed!==0||window.__apr50!=='decision')err.push('arrival: open decision lost the pause reason (speed '+S.speed+', apr '+window.__apr50+')');
    closeModal();await wait(700);evalPause50();
-   if(S.speed!==1)err.push('arrival: close did not resume to saved speed (speed '+S.speed+')');
-   S.scene9=null}
+   if(S.speed!==0)err.push('arrival: closing an unanswered decision resumed the clock (speed '+S.speed+')');
+   S.scene9=null;await wait(700);evalPause50();
+   if(S.speed!==1)err.push('arrival: answering did not resume to saved speed (speed '+S.speed+')')}
   /* single chip (verifier): old #pz50 indicator must never exist beside the time chip */
   if(document.getElementById('pz50'))err.push('old pz50 chip still present');
   /* story gap (supersedes the ui50 4a/4b story-calm check): a random calm gap must never hold a chapter,
