@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('kit60.js@20261206580000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('kit60.js@20261206620000');/*bld*/
 /* kit60.js: lane 2 item 3. Window animations, ghost close, number tick and flash, parallax. */
 (function(){
 'use strict';
@@ -273,16 +273,8 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
 (function(){try{document.addEventListener('click',function(ev){var t=ev.target;if(!t||!t.classList||!t.classList.contains('ov'))return;
   if(t.getAttribute('data-keep')){ev.stopPropagation();ev.preventDefault();return}
   ev.stopPropagation();ev.preventDefault();try{closeModal()}catch(e){}try{closeMain()}catch(e){}},true)}catch(e){}})();
-/* fix33/fix57: the "Paused, press Play" cue shows whenever the game is paused (new game, or Play then Pause); wording says start before the first Play and continue after it. Dialogs hide it by CSS (dlgopen28). */
-(function(){try{var played=false;
- try{var _bg60=beginGame;beginGame=function(){played=false;return _bg60.apply(this,arguments)}}catch(e){}
- setInterval(function(){var e=document.getElementById('pz33');
-  var ok=false;try{ok=!!(S&&!S.pick&&!S.over&&S.missions&&document.getElementById('bplay')&&document.getElementById('top').getClientRects().length&&!document.getElementById('app').classList.contains('picking')&&!document.getElementById('app').classList.contains('pick60'))}catch(x){}
-  if(ok&&S.speed>0)played=true;
-  var show=ok&&S.speed===0;
-  if(show&&!e){e=document.createElement('div');e.id='pz33';e.innerHTML='<i></i><span></span>';e.onclick=function(){var p=document.getElementById('bplay');if(p)p.click()};document.body.appendChild(e)}
-  if(show&&e){var w=played?'c':'s';if(e.dataset.w!==w+(window.PREF22&&PREF22.lang)){e.dataset.w=w+(window.PREF22&&PREF22.lang);var ar=!!(window.PREF22&&PREF22.lang==='ar');e.setAttribute('dir',ar?'rtl':'ltr');e.style.direction=ar?'rtl':'ltr';e.lang=ar?'ar':'en';e.firstChild.nextSibling.innerHTML=played?(window.T60?T60('Paused. Press <b>Play</b> to continue.'):'Paused. Press <b>Play</b> to continue.'):(window.T60?T60('Paused. Press <b>Play</b> to start.'):'Paused. Press <b>Play</b> to start.')}}
-  else if(!show&&e)e.remove()},300)}catch(e){}})();
+/* pk123 (DECISIONS 131): the "Paused, press Play" pill (#pz33) is gone. It sat in the bottom bar region,
+   where MA3 (ref36) has nothing, and the pause button already shows the paused state. Not relocated. */
 /* fix34: on the country picker, a tap that lands just outside a country (ocean or a gap, up to 22px away) picks the nearest one, so small countries are easy to hit */
 (function(){try{document.addEventListener('click',function(ev){
   if(typeof S==='undefined'||!S||!S.pick)return;var t=ev.target;if(!t||!t.closest||!t.closest('#map'))return;if(t.classList&&t.classList.contains('cp'))return;

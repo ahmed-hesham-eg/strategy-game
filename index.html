@@ -722,7 +722,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
-<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261206580000"><script src="prem/early60.js?v=20261206580000"></script><!--/early60-->
+<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261206620000"><script src="prem/early60.js?v=20261206620000"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
@@ -769,7 +769,7 @@ menu:'<path d="M5 9h22M5 16h22M5 23h22" stroke="#6b3f10" stroke-width="4" stroke
 chest:'<rect x="3" y="12" width="26" height="15" rx="2" fill="#8a4a2a" stroke="#3a1a0a" stroke-width="2"/><path d="M3 14c0-7 26-7 26 0" fill="#a85a2a" stroke="#3a1a0a" stroke-width="2"/><circle cx="12" cy="19" r="4" fill="#e0243a"/><circle cx="20" cy="20" r="4" fill="#f3c23a"/>',
 chat:'<path d="M3 5h20a2 2 0 012 2v12a2 2 0 01-2 2H13l-6 5v-5H3a2 2 0 01-2-2V7a2 2 0 012-2z" fill="#b8651a" stroke="#6b3f10" stroke-width="1.5"/><path d="M13 12h16a2 2 0 012 2v9a2 2 0 01-2 2h-3v4l-5-4H15" fill="#7a3a10" stroke="#3a1a0a" stroke-width="1.5"/>',
 flask:'<path d="M12 3h8v8l7 14a3 3 0 01-3 4H8a3 3 0 01-3-4l7-14z" fill="#dff1ff" stroke="#3a6a9a" stroke-width="2"/><path d="M8 22h16l3 4a2 2 0 01-2 3H7a2 2 0 01-2-3z" fill="#e84a3a"/>',
-boot:'<path d="M9 3h9v12l9 5c2 1 3 3 3 5v3H5V3z" fill="#7a4a24" stroke="#2a1608" stroke-width="2"/><path d="M5 25h25" stroke="#2a1608" stroke-width="3"/><path d="M9 9h9M9 14h9" stroke="#c89a62" stroke-width="2"/>',
+boot:'<path d="M9 3h9v12l9 5c2 1 3 3 3 5v3H5V3z" fill="#7a4a24" stroke="#2a1608" stroke-width="2"/><path d="M5 25h25" stroke="#2a1608" stroke-width="3"/><path d="M9 9h9M9 14h9" stroke="#c89a62" stroke-width="2"/>',bootgo:'<path d="M9 3h9v12l9 5c2 1 3 3 3 5v3H5V3z" fill="#7a4a24" stroke="#2a1608" stroke-width="2"/><path d="M5 25h25" stroke="#2a1608" stroke-width="3"/><path d="M9 9h9M9 14h9" stroke="#c89a62" stroke-width="2"/><path d="M20 9h9l-5-5M29 9l-5 5" stroke="#2f7bd6" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
 gift:'<rect x="4" y="12" width="24" height="16" fill="#e8d6a0" stroke="#5a4a2a" stroke-width="2"/><rect x="3" y="8" width="26" height="6" fill="#f4e6b8" stroke="#5a4a2a" stroke-width="2"/><path d="M16 8v20" stroke="#d84a3a" stroke-width="4"/><path d="M16 8c-6-6-9 0-4 1M16 8c6-6 9 0 4 1" fill="none" stroke="#d84a3a" stroke-width="2.5"/>',
 news:'<rect x="3" y="4" width="26" height="24" rx="2" fill="#efe9dc" stroke="#6a6a72" stroke-width="2"/><rect x="7" y="8" width="10" height="7" fill="#8a8a92"/><path d="M19 9h6M19 13h6M7 19h18M7 23h18" stroke="#6a6a72" stroke-width="2"/>',
 embassy:'<path d="M3 11l13-8 13 8z" fill="#e8e4dc" stroke="#4a4a52" stroke-width="2"/><path d="M6 13h4v12H6zM14 13h4v12h-4zM22 13h4v12h-4z" fill="#e8e4dc" stroke="#4a4a52" stroke-width="2"/><rect x="3" y="25" width="26" height="4" fill="#cfcac0" stroke="#4a4a52" stroke-width="2"/>',
@@ -1538,7 +1538,7 @@ function updHUD(){
 }
 function initUI(){
   const q=(cls,icn,fn,extra)=>'<div class="qb '+cls+'" onclick="'+fn+'">'+ic(icn,20)+(extra||'')+'</div>';
-  $('#bl').innerHTML=q('','menu','openMenu()')+q('','chest','openTreasury()')+q('','chat','openChat()')+q('','tasks','openQuests()')+q('','flask','openResearch()','<div class="ring" id="ringlab"><i></i></div>')+q('teal','tankic','openArmy()');
+  $('#bl').innerHTML=q('','menu','openMenu()')+q('','chest','openTreasury()')+q('','chat','openChat()')+q('','tasks','openQuests()')+q('','flask','openResearch()','<div class="ring" id="ringlab"><i></i></div>')+q('teal','bootgo','openArmy()');
   $('#hudl').innerHTML='<div class="fb" onclick="openMail()">'+ic('env',30)+'</div><div class="fb sqr" onclick="openRocket()">'+ic('rocket',26)+'<div class="ring" id="ringrock"><i></i></div></div>';
   $('#hudr').innerHTML='<div class="fb" onclick="claimGift()">'+ic('gift',30)+'</div><div class="fb" onclick="openNews()">'+ic('news',30)+'</div>';
   $('#br').innerHTML='<div id="date"></div><div class="qb" id="bplay" onclick="setSpeed(1)">'+ic('play',16)+'</div><div class="qb on" id="bpause" onclick="setSpeed(0)">'+ic('pause',16)+'</div><div class="qb" id="bff" onclick="setSpeed(5)">'+ic('ff',16)+'</div>';
@@ -6631,7 +6631,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261206580000';
+window.BUILD50='20261206620000';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -7045,10 +7045,9 @@ function notes(){try{
  if(!pre)return;
  var d=document.createElement('div');d.id='notesbar';d.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:99999;background:#1f4f5c;color:#fff;border:2px solid #d8b24a;border-radius:10px;padding:10px 14px;font:13px/1.4 Georgia,serif;width:min(560px,calc(100% - 24px));max-height:calc(100vh - 40px);overflow:auto;box-sizing:border-box;box-shadow:0 4px 14px rgba(0,0,0,.6)';
  d.innerHTML='<span style="display:block;line-height:1.35"><b>New in this build</b><br>'
-  +'The first tap on the start map picks the country under your finger; a tap just off a country picks the nearest one.<br>'
-  +'The start screen is gone the moment the map appears, and a press that began on it selects nothing when you let go.<br>'
-  +'GAPS: 11 open.<br>'
-  +'Next: the bottom action bar.</span>';
+  +'The bottom bar is redone: the round tiles sit centred on a phone, the date sits on its plate, the playback buttons are the reference size, and the Paused pill is gone.<br>'
+  +'GAPS: 20 open.<br>'
+  +'Next: G17-G20, the four bar items deferred from pk123.</span>';
  var x=document.createElement('button');x.textContent='Got it';x.style.cssText='font:bold 13px Georgia,serif;padding:6px 14px;border-radius:7px;border:1px solid #6a4a10;background:#f2c24a;color:#2a1a00;min-height:32px;margin-top:6px';x.onclick=function(){d.remove()};d.appendChild(x);
  d.onclick=function(){d.remove()};
  document.body.appendChild(d)}catch(e){}}
@@ -7156,7 +7155,7 @@ window.addEventListener('load',function(){var t0=Date.now(),go=false;
 
 
 
-<!--map3--><script src="map3/map3.js?v=20261206580000"></script><script src="map3/dossier3.js?v=20261206580000"></script><script src="map3/fix3.js?v=20261206580000"></script><!--/map3-->
+<!--map3--><script src="map3/map3.js?v=20261206620000"></script><script src="map3/dossier3.js?v=20261206620000"></script><script src="map3/fix3.js?v=20261206620000"></script><!--/map3-->
 
 
 
@@ -8115,17 +8114,17 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END--><script src="prem/p3.js?v=20261206580000"></script>
-<script src="prem/nuc65.js?v=20261206580000"></script>
-<script src="prem/res71.js?v=20261206580000"></script>
-<script src="prem/battle73.js?v=20261206580000"></script>
-<script src="prem/setup73.js?v=20261206580000"></script>
+</script><!--L4-END--><script src="prem/p3.js?v=20261206620000"></script>
+<script src="prem/nuc65.js?v=20261206620000"></script>
+<script src="prem/res71.js?v=20261206620000"></script>
+<script src="prem/battle73.js?v=20261206620000"></script>
+<script src="prem/setup73.js?v=20261206620000"></script>
 
 
 
 
 
-<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261206580000"><script src="prem/ui70.js?v=20261206580000"></script><!--/UI70-->
+<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261206620000"><script src="prem/ui70.js?v=20261206620000"></script><!--/UI70-->
 
 
 
@@ -9606,6 +9605,10 @@ var st=document.createElement('style');st.id='m9hud1';st.textContent=[
 'html body #bl{grid-template-columns:repeat(3,clamp(40px,4.4vw,56px))!important;grid-auto-rows:clamp(40px,8.7vh,50px)!important;gap:5px!important}',
 'html body #br{flex-wrap:nowrap!important;width:auto!important}',
 'html body #br .qb{flex:0 0 auto!important}',
+/* pk123 (#47 kept): the 118px lift stays. At <=420px the 3x2 grid owns the bottom-left corner: 2 rows of
+   clamp(40px,8.7vh,50px) plus the 5px row gap is 105px at 390x844, and the grid sits 6px off the bottom, so its
+   top edge is 111px up. 118 = 111 + 7, which puts the round row's bottom edge 7px above the grid top instead of
+   through it. The row is centred over the viewport (bar123css), not over the space the grid leaves. */
 '@media (max-width:420px){html body #bot #nav{bottom:118px!important}}',
 '@media (max-width:420px){html body #top{padding:4px 56px!important}}',
 'html body #br .qb{width:clamp(36px,3.9vw,50px)!important;height:clamp(32px,7.8vh,45px)!important}',
@@ -9614,6 +9617,25 @@ var st=document.createElement('style');st.id='m9hud1';st.textContent=[
 ].join('');document.head.appendChild(st);
 }catch(e){console.log('m9hud1',e)}})();
 </script>
+
+<script>
+/* pk123 (DECISIONS 131): the bottom bar against ref36. #47 stands (no bar strip, #bot stays height 0) and #49
+   stands (ref36 governs the tile shape; ref27's hexagons are a different state, not a different geometry).
+   What this block changes: the round row is centred at phone widths, and the playback buttons take the ref
+   proportion of a left tile. The tile art needs nothing here: a 2x crop of the live grid against ref36 shows the
+   tiles already gold (row 1) and green (row 2) with the embossed edge, and a computed-style read of the first
+   tile is identical on 387f23c and on this branch. The date plate lives in prem/look1.css:13, in the rule that
+   owns #date, because a later !important rule there outranks anything added here. */
+(function(){try{
+var st=document.createElement('style');st.id='bar123css';
+st.textContent=[
+'@media (max-width:760px){html body #bot #nav{left:50%!important;transform:translateX(-50%)!important;justify-content:center!important}}',
+'html body #br .qb{width:calc(clamp(40px,4.4vw,56px)*0.79)!important;height:calc(clamp(40px,4.4vw,56px)*0.75)!important}'
+].join('');document.head.appendChild(st);
+}catch(e){console.log('bar123',e)}})();
+
+</script>
+
 
 
 
@@ -9839,7 +9861,7 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261206580000"><link rel="stylesheet" href="prem/kit60.css?v=20261206580000"><link rel="stylesheet" href="prem/look1.css?v=20261206580000"><script src="prem/strings_en.js?v=20261206580000"></script><script src="prem/prem_data.js?v=20261206580000"></script><script src="prem/prem60.js?v=20261206580000"></script><script src="prem/kit60.js?v=20261206580000"></script><script src="prem/end60.js?v=20261206580000"></script><script src="prem/sum13.js?v=20261206580000"></script><script src="prem/ma3b.js?v=20261206580000"></script><script src="prem/un80.js?v=20261206580000"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261206620000"><link rel="stylesheet" href="prem/kit60.css?v=20261206620000"><link rel="stylesheet" href="prem/look1.css?v=20261206620000"><script src="prem/strings_en.js?v=20261206620000"></script><script src="prem/prem_data.js?v=20261206620000"></script><script src="prem/prem60.js?v=20261206620000"></script><script src="prem/kit60.js?v=20261206620000"></script><script src="prem/end60.js?v=20261206620000"></script><script src="prem/sum13.js?v=20261206620000"></script><script src="prem/ma3b.js?v=20261206620000"></script><script src="prem/un80.js?v=20261206620000"></script><!--/prem60-->
 <style id="xb83">/* pk83: the X sits inside the dialog box instead of hanging off the corner, where an ancestor clipped it and the top bar took the press. Last rule in the page, so it wins over the corner offsets set earlier. */
 html body .dlg .xb,html body .dlg.sheet>.xb{top:6px!important;right:6px!important}
 @media (max-width:600px){
