@@ -718,7 +718,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
-<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261206320000"><script src="prem/early60.js?v=20261206320000"></script><!--/early60-->
+<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261206380000"><script src="prem/early60.js?v=20261206380000"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
@@ -6601,7 +6601,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261206320000';
+window.BUILD50='20261206380000';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -6931,20 +6931,27 @@ function regGo(){
  }).catch(function(){})}
 function notes(){try{
  if(/^#/.test(location.hash))return;
- var NB=(typeof BUILD50!=='undefined')?String(BUILD50):'20261206320000';
+ var NB=(typeof BUILD50!=='undefined')?String(BUILD50):'20261206380000';
  var seen=null;try{seen=localStorage.getItem('wsSeenBuild')}catch(e){}
  if(seen===NB)return;
- try{localStorage.setItem('wsSeenBuild',NB)}catch(e){}
- if(!seen)return;
+ if(!seen){try{localStorage.setItem('wsSeenBuild',NB)}catch(e){}return}
  if(document.getElementById('updbar')){setTimeout(notes,6000);return}
+ /* the note is for the moment before play: it must never land on a running game. Read the start
+    screen at the moment of showing, and if play has already begun, record the build and stay quiet -
+    a note that nags later would be the same bug one load down the road. */
+ var st0=document.getElementById('start');
+ var pre=!!st0&&!st0.classList.contains('gone')&&getComputedStyle(st0).display!=='none';
+ try{localStorage.setItem('wsSeenBuild',NB)}catch(e){}
+ if(!pre)return;
  var d=document.createElement('div');d.id='notesbar';d.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:99999;background:#1f4f5c;color:#fff;border:2px solid #d8b24a;border-radius:10px;padding:10px 14px;font:13px/1.4 Georgia,serif;width:min(560px,calc(100% - 24px));max-height:calc(100vh - 40px);overflow:auto;box-sizing:border-box;box-shadow:0 4px 14px rgba(0,0,0,.6)';
- d.innerHTML='<span style="display:block;line-height:1.35"><b>New build 20261206320000</b><br>'
+ d.innerHTML='<span style="display:block;line-height:1.35"><b>New in this build</b><br>'
   +'Country panel rebuilt to MA 3\'s look: parchment, flag ribbon, chips, balance bar, drawn glyphs, X close. Map rebaked: one tone curve at every zoom, no flash when the detail swaps, no doubled labels. Plus two wording fixes in decision messages and a tougher save test.<br>'
   +'Checked by: every gate passes on the merged build (look, map, wording and save tests together), and the panel and map were eyeballed side by side at phone and desktop size.<br>'
   +'Open bugs: none known that you can hit.<br>'
   +'Gaps (3): the icons are flat drawings, not painted art - the arm does not read as an arm and flags carry a dot where MA 3 has an eagle. The desert still reads flatter than MA 3\'s - our terrain has no directional shading yet. The map\'s Trade and War labels are guessed from news keywords, not game state, and MA 3 has no such labels - keep them?<br>'
   +'Next: directional terrain shading.</span>';
  var x=document.createElement('button');x.textContent='Got it';x.style.cssText='font:bold 13px Georgia,serif;padding:6px 14px;border-radius:7px;border:1px solid #6a4a10;background:#f2c24a;color:#2a1a00;min-height:32px;margin-top:6px';x.onclick=function(){d.remove()};d.appendChild(x);
+ d.onclick=function(){d.remove()};
  document.body.appendChild(d)}catch(e){}}
 window.addEventListener('load',function(){var t0=Date.now(),go=false;
  (function poll(){if(go)return;if(menuUp()&&Date.now()-t0>1500||Date.now()-t0>60000){go=true;setTimeout(regGo,2500)}else setTimeout(poll,400)})();setTimeout(notes,4000)})})();
@@ -7050,7 +7057,7 @@ window.addEventListener('load',function(){var t0=Date.now(),go=false;
 
 
 
-<!--map3--><script src="map3/map3.js?v=20261206320000"></script><script src="map3/dossier3.js?v=20261206320000"></script><script src="map3/fix3.js?v=20261206320000"></script><!--/map3-->
+<!--map3--><script src="map3/map3.js?v=20261206380000"></script><script src="map3/dossier3.js?v=20261206380000"></script><script src="map3/fix3.js?v=20261206380000"></script><!--/map3-->
 
 
 
@@ -8009,17 +8016,17 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END--><script src="prem/p3.js?v=20261206320000"></script>
-<script src="prem/nuc65.js?v=20261206320000"></script>
-<script src="prem/res71.js?v=20261206320000"></script>
-<script src="prem/battle73.js?v=20261206320000"></script>
-<script src="prem/setup73.js?v=20261206320000"></script>
+</script><!--L4-END--><script src="prem/p3.js?v=20261206380000"></script>
+<script src="prem/nuc65.js?v=20261206380000"></script>
+<script src="prem/res71.js?v=20261206380000"></script>
+<script src="prem/battle73.js?v=20261206380000"></script>
+<script src="prem/setup73.js?v=20261206380000"></script>
 
 
 
 
 
-<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261206320000"><script src="prem/ui70.js?v=20261206320000"></script><!--/UI70-->
+<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261206380000"><script src="prem/ui70.js?v=20261206380000"></script><!--/UI70-->
 
 
 
@@ -9747,7 +9754,7 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261206320000"><link rel="stylesheet" href="prem/kit60.css?v=20261206320000"><link rel="stylesheet" href="prem/look1.css?v=20261206320000"><script src="prem/strings_en.js?v=20261206320000"></script><script src="prem/prem_data.js?v=20261206320000"></script><script src="prem/prem60.js?v=20261206320000"></script><script src="prem/kit60.js?v=20261206320000"></script><script src="prem/end60.js?v=20261206320000"></script><script src="prem/sum13.js?v=20261206320000"></script><script src="prem/ma3b.js?v=20261206320000"></script><script src="prem/un80.js?v=20261206320000"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261206380000"><link rel="stylesheet" href="prem/kit60.css?v=20261206380000"><link rel="stylesheet" href="prem/look1.css?v=20261206380000"><script src="prem/strings_en.js?v=20261206380000"></script><script src="prem/prem_data.js?v=20261206380000"></script><script src="prem/prem60.js?v=20261206380000"></script><script src="prem/kit60.js?v=20261206380000"></script><script src="prem/end60.js?v=20261206380000"></script><script src="prem/sum13.js?v=20261206380000"></script><script src="prem/ma3b.js?v=20261206380000"></script><script src="prem/un80.js?v=20261206380000"></script><!--/prem60-->
 <style id="xb83">/* pk83: the X sits inside the dialog box instead of hanging off the corner, where an ancestor clipped it and the top bar took the press. Last rule in the page, so it wins over the corner offsets set earlier. */
 html body .dlg .xb,html body .dlg.sheet>.xb{top:6px!important;right:6px!important}
 @media (max-width:600px){
