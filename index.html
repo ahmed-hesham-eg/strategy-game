@@ -6947,8 +6947,8 @@ function notes(){try{
  d.innerHTML='<span style="display:block;line-height:1.35"><b>New in this build</b><br>'
   +'Mountains and ridges now come from real elevation data and are lit from one direction.<br>'
   +'The Inbox message list and the Army unit list are back. A layout rule added in pk106 was taking the whole panel.<br>'
-  +'Four of five gates clean; the fifth&apos;s only error is the Report a problem item below.<br>'
-  +'Open bugs: 1 low - the Report a problem menu item throws and does nothing. GAPS: 9. Next: your look.</span>';
+  +'Gates are clean except two known items: the Report a problem menu item throws, and the close button is cut 12px at the screen edge on a phone.<br>'
+  +'GAPS: 9. Next: your look - tell me what reads wrong and I will fix it.</span>';
  var x=document.createElement('button');x.textContent='Got it';x.style.cssText='font:bold 13px Georgia,serif;padding:6px 14px;border-radius:7px;border:1px solid #6a4a10;background:#f2c24a;color:#2a1a00;min-height:32px;margin-top:6px';x.onclick=function(){d.remove()};d.appendChild(x);
  d.onclick=function(){d.remove()};
  document.body.appendChild(d)}catch(e){}}
