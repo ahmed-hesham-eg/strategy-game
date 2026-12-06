@@ -784,6 +784,13 @@ window.P3STORY=ST;
 const ST=window.P3S;if(!ST)return;
 const F=function(n){return !!(S.fl10&&S.fl10[n])};
 const nm=function(c){return c.weak?c.weak.name:'your neighbour'};
+/* DECISIONS #106: the treasury sentence names its subject once. With a growing treasury
+   (days === Infinity, the normal state at day 0) the old composition read "The treasury
+   holds 1.2M and the treasury does not run out at today's income." Both cause lines that
+   open with "The treasury holds" now go through one composer, and the growing branch only
+   adds a predicate. tail is the finite-branch continuation after "N days of spending". */
+ST.treHold=function(c,tail){const h='The treasury holds '+fmt(c.coins);
+ return isFinite(c.days)?h+', about '+Math.round(c.days)+' days of spending'+(tail===undefined?" at today's income":tail)+'.':h+" and does not run out at today's income."};
 
 ST.a({n:1,roman:'I',name:'The first fifty days',
  open:'You are in office. The books are worse than the campaign said, the neighbours are testing you, and the army is watching what you pay it. Nothing here is a warm-up: every choice sets a flag the second act reads back to you.',
@@ -802,7 +809,7 @@ ST.b({id:'a1_oath',m:'The tone of your first speech sets how the army, the stree
 ST.b({id:'a1_books',m:'The treasury decides what you can promise for months. An audit finds money and enemies, a loan buys time and a debt, a payroll cut saves coins and costs mood.',cat:'economy',from:'Treasury',gap:6,hard:15,lapse:14,
  title:'The books you inherited',
  text:'The outgoing finance minister left three folders and no explanation. Revenue is short, the payroll is due in eleven days, and two ministries have stopped answering the phone.',
- cause:function(c){return 'The treasury holds '+fmt(c.coins)+(isFinite(c.days)?', about '+Math.round(c.days)+' days of spending at today\'s income':' and the treasury does not run out at today\'s income')+'. The tax rate is '+c.tax+'%.'},
+ cause:function(c){return ST.treHold(c)+' The tax rate is '+c.tax+'%.'},
  need:function(c){return c.days<95||c.day>9},
  adv:{fin:'An audit finds money. It also finds enemies.',ppl:'Wages a week late and the mood turns.',for:'{patron} would lend, with conditions.'},
  opts:[{t:'Order a full audit',fx:{coins:+0.05,appr:-2,flag:'audit'},log:'You ordered a full audit of the ministries.'},
@@ -1106,7 +1113,7 @@ ST.b({id:'a3_plan',m:'The plan commits the coins and the years ahead. A bold pla
 ST.b({id:'a3_factory',m:'The plant brings jobs and taxes years away, and costs land and a tax holiday now. The terms decide who really benefits.',cat:'economy',from:'Treasury',gap:7,hard:146,lapse:14,
  title:'The factory question',
  text:'A consortium offers to build a large plant outside the capital. It needs land, a tax holiday and a decision on who owns it. {path}',
- cause:function(c){return 'The treasury holds '+fmt(c.coins)+(isFinite(c.days)?', about '+Math.round(c.days)+' days of spending':' and the treasury does not run out at today\'s income')+'. Tax is '+c.tax+'%.'+(F('debt')||F('bad_debt')?' The loan is still on the books.':'')},
+ cause:function(c){return ST.treHold(c,'')+' Tax is '+c.tax+'%.'+(F('debt')||F('bad_debt')?' The loan is still on the books.':'')},
  need:function(c){return c.days>25},
  vars:function(c){return{path:F('path_industry')?'It is exactly what your plan promised, so refusing it would be read as the plan failing.':'It was not in your plan, which is why they came to you directly.'}},
  adv:{fin:'A tax holiday is revenue you give up now for revenue you may never see.',ppl:'Jobs are the only word they listen for.',for:'The consortium is from {patron}.'},

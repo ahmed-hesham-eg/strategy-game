@@ -530,3 +530,19 @@ body:has(#hint.on) #dep34{margin-top:14px}
  .mr11 .md11{position:absolute!important;top:6px;right:5px}
  .mr11>div{width:100%;overflow-wrap:normal;word-break:normal}
 }
+
+/* fix30 (pk110): the State affairs strip holds all fourteen tabs on one line at desktop width.
+   It wrapped because "Book" needed 36px more than the 832px box the 840px dialog gives it: the
+   fourteen tabs are 817px wide at their 58px floor, plus 39px of gap and 12px of padding, 868 in
+   all. Tabs now take a 56px floor and a 2px gap, 825px in the same box, and the strip never wraps
+   at desktop width: if a wider font pushes it past the box it scrolls sideways instead of dropping
+   a tab onto a second row. Label size is unchanged at 10px, so no text shrinks.
+   Phones keep the wrap: at 390 the panel is 247px wide and the strip is 239px, so fourteen tabs in
+   one row would hide eleven of them behind a scroll. Five wrapped rows keep every tab reachable. */
+html body .dlg.natdlg .ntabs{flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto!important;overflow-y:hidden!important;gap:2px!important;padding:4px 4px!important;scrollbar-width:none}
+html body .dlg.natdlg .ntabs::-webkit-scrollbar{display:none}
+html body .dlg.natdlg .ntabs .nt{min-width:56px!important}
+@media (max-width:700px){
+html body .dlg.natdlg .ntabs{flex-wrap:wrap!important;justify-content:center!important;overflow-x:visible!important;overflow-y:visible!important;gap:2px 3px!important;padding:4px 6px!important}
+html body .dlg.natdlg .ntabs .nt{min-width:58px!important}
+}
