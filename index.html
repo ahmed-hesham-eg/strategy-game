@@ -1558,8 +1558,14 @@ function renderSheet(){
   b+='<div class="bn">'+flag(SH.iso,22,15)+'<span>'+c.name+' · '+c.cap+'</span></div>';
   b+='<div class="stats">'+chip('coin',fmt(c.coins))+chip('arm',fmt(c.iso===MY?armyPower():c.army))+chip('head',fmt(c.pop))+'<span class="rl">'+ic(f[0],18)+f[1]+' ('+r+')</span></div>';
   b+='<div class="sbody">';
-  if(SH.pg<=2){b+='<div class="agrid">';ACTS.filter(a=>a.pg===SH.pg).forEach(a=>{const dead=a.flag&&fg[a.flag];
-    b+='<div class="acard'+(dead?' dead':'')+'" onclick="actClick(\''+a.k+'\')"><div class="th">'+actThumb(a.art,a.k)+'<i class="abadge">'+ic(AIC[a.k]||'info',15)+'</i></div><div class="cap">'+a.n+'</div></div>'});b+='</div>'}
+  if(SH.pg<=2){b+='<div class="agrid">';ACTS.filter(a=>a.pg===SH.pg).forEach(a=>{
+    /* A treaty you already hold shows the way back in the same slot, as the reference does: Embassy becomes
+       Destroy Embassy, Non-Aggression Pact becomes Break Non-Aggression Pact, Trade Agreement becomes
+       Terminate Trade Agreement (ref21, Canada). The engine already modelled it - `off` on the action, the
+       flag toggled in finish() - but the card kept printing the positive label and struck it, so the way
+       back was invisible and a player who signed a treaty could never undo it from this page. */
+    const have=a.flag&&fg[a.flag],inv=!!(have&&a.off),dead=!!have&&!inv;
+    b+='<div class="acard'+(dead?' dead':'')+'" onclick="actClick(\''+a.k+'\')"><div class="th">'+actThumb(a.art,a.k)+'<i class="abadge">'+ic(AIC[a.k]||'info',15)+'</i></div><div class="cap">'+(inv?a.off:a.n)+'</div></div>'});b+='</div>'}
   else if(SH.pg===3){
     let rows=[['Resource Deposits:','<span style="display:flex;gap:6px">'+c.dep.map(d=>ic(d==='gold'?'coin':d,20)).join('')+'</span>'],['Number of votes in the UN:',ic('thumb',18)+' '+c.votes],['Religion:',ic(c.rel==='Islam'?'islam':'cross',18)+' '+c.rel],['Ideology:',ic('sstar',18)+' '+c.ide]];
     rows.forEach(x=>{b+='<div class="row"><span>'+x[0]+'</span><span class="rv">'+x[1]+'</span></div>'});
@@ -10052,7 +10058,7 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207667000"><link rel="stylesheet" href="prem/kit60.css?v=20261207667000"><link rel="stylesheet" href="prem/look1.css?v=20261207667000"><script src="prem/strings_en.js?v=20261207667000"></script><script src="prem/prem_data.js?v=20261207667000"></script><script src="prem/prem60.js?v=20261207667000"></script><script src="prem/kit60.js?v=20261207667000"></script><script src="prem/end60.js?v=20261207667000"></script><script src="prem/sum13.js?v=20261207667000"></script><script src="prem/ma3b.js?v=20261207667000"></script><script src="prem/un80.js?v=20261207667000"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207668000"><link rel="stylesheet" href="prem/kit60.css?v=20261207668000"><link rel="stylesheet" href="prem/look1.css?v=20261207668000"><script src="prem/strings_en.js?v=20261207668000"></script><script src="prem/prem_data.js?v=20261207668000"></script><script src="prem/prem60.js?v=20261207668000"></script><script src="prem/kit60.js?v=20261207668000"></script><script src="prem/end60.js?v=20261207668000"></script><script src="prem/sum13.js?v=20261207668000"></script><script src="prem/ma3b.js?v=20261207668000"></script><script src="prem/un80.js?v=20261207668000"></script><!--/prem60-->
 <style id="xb83">/* pk83: the X sits inside the dialog box instead of hanging off the corner, where an ancestor clipped it and the top bar took the press. Last rule in the page, so it wins over the corner offsets set earlier. */
 html body .dlg .xb,html body .dlg.sheet>.xb{top:6px!important;right:6px!important}
 @media (max-width:600px){
