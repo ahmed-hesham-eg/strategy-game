@@ -1215,6 +1215,11 @@ function fc(n){return Math.round(n).toLocaleString('en-US')}
 function dstr(){const d=new Date(Date.UTC(2025,10,24+S.day));const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return d.getUTCDate()+' '+M[d.getUTCMonth()]+' '+d.getUTCFullYear()}
 function armyPower(){let p=0;UNITS.forEach(u=>p+=S.units[u.id]*u.pw);const G=S.gar||{};Object.keys(G).forEach(i=>{const g=G[i]||{};UNITS.forEach(u=>p+=(g[u.id]||0)*u.pw)});return p}
 function relFace(v){const w=relBand(v)[1];return v>=60?['smile',w]:v>=25?['angry',w]:['rage',w]}
+/* The mood slot is one vocabulary in two places - the country sheet's header and the own-country card - so both read it
+   from here and cannot drift apart. ref09 shows "neutrality (47)" and ref21 "friendship (73)", lowercase word, score in
+   parentheses: friendship from 60 and neutrality from 42 are the two bands the frames prove. Bands below 42 are unshown by
+   any frame; they keep our own ladder's words, lowercased, and are logged as unproven in DECISIONS 88 and 234. */
+function moodWord(v){v=Math.round(v);if(v>=60)return['face34f','friendship','#b3af6e'];if(v>=42)return['face34a','neutrality','#bd8e33'];return['face34a',relBand(v)[1].toLowerCase(),'#bd8e33']}
 /* ================= ECONOMY ================= */
 S.baseLoad=0;S.baseLoad=elecGen()-19-BLD.filter(b=>b.cat!=='p').reduce((a,b)=>a+b.start*b.use,0);
 function foodSurplus(){return Math.round(perDay().food)}
@@ -1612,9 +1617,9 @@ function initUI(){
 /* ================= COUNTRY SHEET ================= */
 const AIC={embassy:'embassy',pact:'book',alliance:'shake',trade:'tradeship',research:'flask',troops:'helmet',call:'helmet',sanction:'nosanc',attack:'swords',spy:'eye',sabotage:'bomb',nuke:'atom',coup:'skull',annex:'pin',askatk:'swords',insult:'tongue',giftarmy:'helmet',gift:'gift',improve:'smile',sov:'sstar',aid:'coin',donate:'pin',ideo:'book',mission:'cross'};
 function renderSheet(){
-  const c=CD[SH.iso],r=Math.round(S.rel[SH.iso]),f=relFace(r),fg=fl(SH.iso);let b='';
+  const c=CD[SH.iso],r=Math.round(S.rel[SH.iso]),f=relFace(r),mw=moodWord(r),fg=fl(SH.iso);let b='';
   b+='<div class="bn">'+flag(SH.iso,22,15)+'<span>'+c.name+' · '+c.cap+'</span></div>';
-  b+='<div class="stats">'+chip('coin',fmt(c.coins))+chip('food',fmt(c.iso===MY?Math.round(S.res.food):c.food))+chip('head',fmt(c.pop))+'<span class="rl">'+ic(f[0],18)+f[1]+' ('+r+')</span></div>';
+  b+='<div class="stats">'+chip('coin',fmt(c.coins))+chip('food',fmt(c.iso===MY?Math.round(S.res.food):c.food))+chip('head',fmt(c.pop))+'<span class="rl">'+ic(mw[0],18)+'<b style="color:'+mw[2]+'">'+mw[1]+'</b> ('+r+')</span></div>';
   b+='<div class="sbody">';
   if(SH.pg<=2){b+='<div class="agrid">';ACTS.filter(a=>a.pg===SH.pg&&(a.pg!==2||(window.FLAGS98&&window.FLAGS98.sheetExtra))).forEach(a=>{
     /* A treaty you already hold shows the way back in the same slot, as the reference does: Embassy becomes
@@ -5247,7 +5252,7 @@ function openCountry34(tab){
    const bf=Math.round(100*pw/(pw+rpw));
    const cn=council(),seat=cn.perm.includes(MY)?'Permanent member':(cn.el.includes(MY)?'Elected member':'No seat');
    /* ref03/ref12/ref21: the mood chip is a function of the relation state - friendship is a green face with a flat mouth and an olive word, neutrality an orange furrowed face with an amber word. Two states are proven by the refs; every other band falls back to the neutrality amber word and is logged as unproven in DECISIONS 88. Only the word is coloured; the number keeps the panel's text colour. */
-   const f34=(function(v){if(v>=60)return['face34f','friendship','#b3af6e'];if(v>=42)return['face34a','neutrality','#bd8e33'];return['face34a',relBand(v)[1].toLowerCase(),'#bd8e33']})(Math.round(S.appr));
+   const f34=moodWord(S.appr);
    const rw=function(l,v){return'<div class="ow34row"><span>'+l+'</span><span class="ow34v">'+v+'</span></div>'};
    let h='<div class="bn"><span>'+me.name+' · '+(me.cap||'')+'</span></div><div class="sbody ow34">'
         +'<div class="ow34stats">'+st('gem34',fmt(S.gems))+st('arm34',fmt(pw))+st('head34',fmt(Math.round(S.pop)))+'<div class="ow34st">'+ic(f34[0],26)+'<b style="color:'+f34[2]+'">'+f34[1]+'</b><b style="color:#74643c"> ('+Math.round(S.appr)+')</b></div></div>'
