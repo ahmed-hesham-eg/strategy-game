@@ -2029,3 +2029,22 @@ Same state the chip already marks, so the same rows and the same rule: `.rfl:has
 - **Measured after:** `dlgopen28` is true in the same evaluate that calls `openWar18()`, at t=0 instead of t≈100ms.
 - **The overlap itself was already closed on this head** by the room's own toast rule, which keys on `.dlg.wroom` being in the DOM rather than on the class: the probe toast ("Your capital is the only gathering point...") renders at y2..26 at t=0, at 50ms, at 100ms and at 400ms, clear of the bar at y434..474 at every sample. The y409 and y154 the integrator measured are the two pre-rule positions, i.e. the served build probed did not carry the room's toast rule yet. The class fix still stands on its own: every other rule keyed on `dlgopen28` (`#updbar`, `#newsbar`, `#pz33` hidden) was also arriving up to 300ms late for this room.
 - **Proof:** `tests/warroom_toast.py` gained a check per size - the room sets `dlgopen28` in the same tick it paints - 12 checks over 1280x576, 844x390 and 390x844, 12 passed / 0 failed. The other three fixtures are green on the same head: 14/14, 22/22, 5/5.
+
+## 232. Country-sheet pages 3 and 4 are parked and unreachable, pending a frame (2026-12-07)
+- **What happened.** The country sheet used to carry a page rail (the `dip` nav group: treaties, hostile, gifts, info, relations). ref09 and ref21 show no secondary navigation on that sheet at all, so the rail came off in `a44fac1` and the sheet now keeps the standard bottom bar.
+- **Parked, not deleted.** Pages 3 and 4 still render if called. Their only control anywhere was that rail; nothing else in the UI reaches them now. `#sheet/ISO/3` and `#sheet/ISO/4` (the hash route at `index.html:1544`) and the audit harness (`index.html:7153`, `src/legacy/audit.js`) still open them.
+- **What page 3 holds:** resource deposits, number of UN votes, religion, ideology, balance-of-forces bar, attractions.
+- **What page 4 holds:** the permanent relation changes - different ideology -0.0034, different religion -0.0034, shared ideology and religion +0.0068, embassy +0.02, non-aggression pact +0.01, defensive alliance +0.03, trade agreement +0.015, sanctions -0.05.
+- **Why it stays parked.** No frame shows a country-detail surface, so where these belong is a question for the frames, not for a new button. A page that renders but cannot be reached is better than an invented control.
+
+## 233. The sheet's second stat is food, and its ratio is ours (2026-12-07)
+- **Designed, not copied.** ref09's four stats are money, food, population, mood, and the second one carries a bread icon, so the slot is real. We model no food stock per country, so each country gets `c.food = round(pop * 0.04)` beside the existing `c.coins = round(pop * 0.01)` (`index.html:1099`).
+- **The ratio is ours.** No frame prices a country's food, so 0.04 is a chosen figure, not a measured one. It is here so nobody later mistakes it for something the frame showed.
+- **The player's own country** reads the real stock, `S.res.food`.
+
+## 234. The mood slot reads one vocabulary in two places, and our friendship band was wrong (2026-12-07)
+- **Frames.** ref09 reads "neutrality (47)", ref21 "friendship (73)" - lowercase word, score in parentheses.
+- **Real finding.** Our ladder put the top band at 75 (`v>=75 'Very friendly'`, `v>=60 'Friendly'`), so a relation of 73 read "Friendly" on the sheet while the own-country card, which had its own bands at 60/42, already read "friendship". The frame at 73 proves the card's boundary and disproves the sheet's. The score was not bent; the boundary moved to the frame's.
+- **Fix.** One function, `moodWord(v)`, read by both the sheet header and the own-country card, so they cannot drift: 60 and above "friendship", 42 and above "neutrality", below that our own ladder's words lowercased ("tense", "hostile").
+- **Unproven bands.** Every band below 42 is unshown by any frame and is logged as unproven here and in DECISIONS 88. The old separate "Very friendly" band is gone: the frames show no separate top band, so 90 reads "friendship" too.
+- **Proof.** Sheet and card both read "neutrality (47)" and "friendship (73)"; frames `mood-neutrality-EGY-1280.png` and `mood-friendship-EGY-1280.png`.
