@@ -241,7 +241,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .qdlg,.mildlg{max-height:100%}
 .qexp{text-align:center;font-size:15px;color:#3b2c12;padding:8px 6px 10px;font-family:Georgia,serif}
 .qexp b{color:#c0392b;font-weight:700}
-.qcard.cur{cursor:pointer}
+.qcard.cur{cursor:pointer}.qcard.cur .qchev{width:15px;height:15px;flex:none;margin-left:auto;opacity:.55;color:#6a5a3a}
 .qdlg .sbody{scrollbar-width:thin;scrollbar-color:#b8912f #0000}
 .qdlg .sbody::-webkit-scrollbar{width:8px}
 .qdlg .sbody::-webkit-scrollbar-track{background:#e3d2a6}
@@ -2639,7 +2639,7 @@ openQuests=function(){S._qopen=1;checkMission();const act=S.mAct||[];let h='<div
  const tg=t=>CFG_PARK.mission_extras?'':'<span style="font-size:11px;font-weight:700;color:#fff;background:'+TIERS[t-1][1]+';border-radius:5px;padding:1px 6px;margin-left:6px">'+TIERS[t-1][0]+'</span>';
 
  if(!act.length)h+='<p class="pt">Pick a mission below. They match how your country is doing now.</p>';
- act.forEach(m=>{const p=Math.min(mprog(m),m.n),ok=p>=m.n;h+='<div class="qcard cur" onclick="mOpen(\''+m.id+'\')"><div class="qic">'+ic(m.ic,36)+'</div><div class="qmid"><div class="qt" style="background:'+qbg(m.tier)+'">'+m.t+' ('+fmt(p)+'/'+fmt(m.n)+')'+tg(m.tier)+'</div><div class="qrw">Reward: '+rw(m.rw)+'</div></div>'+(ok?'<div class="btn gold sm" onclick="event.stopPropagation();mClaim(\''+m.id+'\')">Claim</div>':'')+'</div>'});
+ act.forEach(m=>{const p=Math.min(mprog(m),m.n),ok=p>=m.n;h+='<div class="qcard cur" onclick="mOpen(\''+m.id+'\')"><div class="qic">'+ic(m.ic,36)+'</div><div class="qmid"><div class="qt" style="background:'+qbg(m.tier)+'">'+m.t+' ('+fmt(p)+'/'+fmt(m.n)+')'+tg(m.tier)+'</div><div class="qrw">Reward: '+rw(m.rw)+'</div></div>'+(ok?'<div class="btn gold sm" onclick="event.stopPropagation();mClaim(\''+m.id+'\')">Claim</div>':'<svg class="qchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5l7 6.5-7 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')+'</div>'});
  const off=MCAT().filter(d=>!act.some(a=>a.id===d.id)&&d.when()&&!(S.mDone||[]).some(x=>x.split(':')[0]===d.id&&(d.tier<3||true)&&S.day-(+x.split(':')[1])<(d.tier<3?40:120)));
  off.sort((a,b)=>a.tier-b.tier);
  if(!act.length&&!off.length)h+='<p class="pt">Nothing new yet. Keep ruling and new missions will appear.</p>';
