@@ -21,6 +21,21 @@ These four are the integrator's seeded points moved the smallest distance that g
 least 6px (SEED below says where each came from and why). Every row prints its margin.
 Every other trial in the JSON for that size is also tapped and printed, but does not decide PASS or
 FAIL: the integrator's nearest column is its own approximation and can differ by a pixel or two.
+
+A3 (G21): the real map cannot be made to discriminate. With a stable seed the country a tap must select is
+clearly the nearest, so fix58's nearest-by-distance and fix34's first-found ring walk return the same
+country and the four asserted rows above pass on the pre-fix tree as well (measured: pick17 PASSes on
+387f23c). G21 therefore needs a case that puts the distance rule on the spot, and the map will not do it:
+the point has to be a near-tie with a known answer, which no real coastline at any zoom provides on demand.
+A3 builds that near-tie synthetically and calls the shipped resolver directly: two shapes are added to
+#world as paths carrying class 'cp' and their own data-i, 5 CSS px and 2 CSS px from the finger and both
+inside the resolver's 22px cap, then one real press and click is dispatched at that pixel. The resolver
+itself is not touched, copied or re-implemented - the same listener, the same 1px steps, the same 32
+angles, the same cap - only its input is synthetic. It must return the shape 2px away, not the one 5px
+away. The case also measures the distances itself and reports what a first-found walk starting at 6px
+(fix34's rings) picks on the same geometry, and fails if that walk would pick the same shape, so the case
+cannot quietly stop discriminating. Measured: the nearer shape is chosen on db1f5b2, the farther one on
+bae12dd (build 20261206560000, the tree before fix58 landed).
 Rows are written to --out (a JSON next to the points file) after every tap, so a killed run leaves
 a file behind.
 
@@ -184,6 +199,152 @@ def settle(b, tries=30):
         last = st; time.sleep(0.05)
     return last
 
+# A3 (G21): a synthetic near-tie, resolved by the shipped resolver. The two shapes are the only synthetic
+# thing here; the cap, the step, the angles and the distance rule are the page's own code.
+G21_SETUP = r"""(function(){
+ var out={};
+ out.pick=(typeof S!=='undefined'&&!!S.pick);
+ out.pkset=(window.PKSET===undefined?null:!!window.PKSET);
+ var w=document.getElementById('world'), m=document.getElementById('mapw');
+ if(!w||!m)return JSON.stringify({err:'no #world/#mapw'});
+ var mr=m.getBoundingClientRect();
+ function isoUnder(x,y){var st=document.elementsFromPoint(x,y)||[];for(var i=0;i<st.length;i++){var e=st[i];
+  if(e&&e.dataset&&e.dataset.i&&e.closest&&e.closest('#map'))return e.dataset.i}return null}
+ function clearOf(x,y,r){for(var rr=1;rr<=r;rr++){for(var a=0;a<32;a++){var q=a*2*Math.PI/32;
+  if(isoUnder(Math.round(x+Math.cos(q)*rr),Math.round(y+Math.sin(q)*rr)))return false}}return true}
+ var pt=null;
+ for(var y=mr.top+60;y<mr.top+mr.height-60&&!pt;y+=13){for(var x=mr.left+60;x<mr.left+mr.width-60;x+=13){
+  if(!isoUnder(x,y)&&clearOf(x,y,26)){pt=[x,y];break}}}
+ if(!pt)return JSON.stringify({err:'no open-water point 26px clear of every country'});
+ var ctm=w.getScreenCTM();if(!ctm)return JSON.stringify({err:'#world has no screen CTM'});
+ var p=new DOMPoint(pt[0],pt[1]).matrixTransform(ctm.inverse());
+ var k=(typeof V!=='undefined'&&V&&V.k)?V.k:0.2;
+ function rect(id,x0,x1){var el=document.createElementNS('http://www.w3.org/2000/svg','path');
+  el.setAttribute('class','cp');el.setAttribute('data-i',id);
+  el.setAttribute('d','M'+x0+' -40L'+x1+' -40L'+x1+' 40L'+x0+' 40Z');
+  el.setAttribute('fill','#3355aa');el.setAttribute('stroke','none');
+  el.setAttribute('transform','translate('+p.x+','+p.y+')');w.appendChild(el);return el}
+ rect('G21FAR', 5/k, 60/k);
+ rect('G21NEAR', -60/k, -2/k);
+ window.__G21MP=[+p.x.toFixed(2),+p.y.toFixed(2)];
+ window.__G21=[];
+ window.__G21_ON=window.onCountry;
+ window.onCountry=function(i){window.__G21.push(i)};
+ out.pt=pt;out.mp=window.__G21MP;out.k=+k.toFixed(4);
+ out.mr=[Math.round(mr.left),Math.round(mr.top),Math.round(mr.width),Math.round(mr.height)];
+ return JSON.stringify(out)})()"""
+
+# the distances, measured by the gate itself in client px (1px steps, 32 angles, up to the 22px cap), and what
+# a first-found walk over fix34's rings (6,10,14,18,22 px at 8 angles) picks on the same geometry
+G21_PROBE = r"""(function(){
+ var w=document.getElementById('world'),mp=window.__G21MP;
+ if(!mp)return JSON.stringify({err:'no map point recorded'});
+ var ctm=w.getScreenCTM();
+ function synth(x,y){var st=document.elementsFromPoint(x,y)||[];for(var i=0;i<st.length;i++){var e=st[i];
+  if(e&&e.dataset&&e.dataset.i&&/^G21/.test(e.dataset.i)&&e.closest&&e.closest('#map'))return e.dataset.i}return null}
+ var c=new DOMPoint(mp[0],mp[1]).matrixTransform(ctm);
+ var d={};
+ for(var rr=1;rr<=22;rr++){for(var a=0;a<32;a++){var q=a*2*Math.PI/32;
+  var iso=synth(Math.round(c.x+Math.cos(q)*rr),Math.round(c.y+Math.sin(q)*rr));
+  if(iso&&d[iso]===undefined)d[iso]=rr}}
+ var oldRule=null;
+ for(var r2=6;r2<=22&&!oldRule;r2+=4){for(var a2=0;a2<8;a2++){var q2=a2*Math.PI/4;
+  var iso2=synth(Math.round(c.x+Math.cos(q2)*r2),Math.round(c.y+Math.sin(q2)*r2));
+  if(iso2){oldRule=iso2;break}}}
+ return JSON.stringify({client:[+c.x.toFixed(1),+c.y.toFixed(1)],dist:d,old_rule:oldRule})})()"""
+
+G21_CLEAN = r"""(function(){
+ try{[].slice.call(document.querySelectorAll('#world path.cp')).forEach(function(e){
+  if(e.dataset&&/^G21/.test(e.dataset.i||''))e.parentNode.removeChild(e)})}catch(e){}
+ try{if(window.__G21_ON){window.onCountry=window.__G21_ON;window.__G21_ON=null}}catch(e){}
+ return JSON.stringify({left:[].slice.call(document.querySelectorAll('#world path.cp')).filter(function(e){
+  return /^G21/.test((e.dataset&&e.dataset.i)||'')}).length,pick:!!(window.S&&S.pick)})})()"""
+
+
+def resolver_case(b):
+    """A3 (G21): the resolver picks the nearest country by distance on a synthetic near-tie.
+
+    The shapes and the press are synthetic; the resolver is the page's own, unmodified. The distances are
+    measured by the gate, and the case reports what a first-found walk starting at 6px would pick, so a
+    case that stops discriminating is caught instead of passing quietly."""
+    # the picker has to be open, or the tap is answered by the gameplay click handler instead of the picker's
+    # resolver and the case would pass without testing anything. Measured after the ten informational taps:
+    # enterPick() sets S.pick=true, but a case that runs on without it can land in gameplay.
+    open_now = False
+    for _ in range(6):
+        b.ev(RESET); time.sleep(0.2); settle(b)
+        if b.ev("(typeof S!=='undefined')&&!!S.pick") is True:
+            open_now = True
+            break
+    if not open_now:
+        say(False, 'A3. the picker could be opened for the case (S.pick never became true after 6 tries)')
+        return
+    setup = b.ev(G21_SETUP)
+    s = json.loads(setup) if isinstance(setup, str) else {'err': 'the page returned %r' % (setup,)}
+    if s.get('err'):
+        say(False, 'A3. the synthetic near-tie was set up (%s)' % s['err'])
+        return
+    probe = b.ev(G21_PROBE)
+    probe = json.loads(probe) if isinstance(probe, str) else {'err': 'the page returned %r' % (probe,)}
+    if probe.get('err'):
+        say(False, 'A3. the near-tie could be measured (%s)' % probe['err'])
+        b.ev(G21_CLEAN)
+        return
+    dist = probe.get('dist') or {}
+    d_near, d_far = dist.get('G21NEAR'), dist.get('G21FAR')
+    before = json.loads(b.ev("JSON.stringify({pick:(typeof S!=='undefined'&&!!S.pick),"
+                             "pkset:(window.PKSET===undefined?null:!!window.PKSET)})"))
+    if before.get('pick') is not True:
+        say(False, 'A3. the picker was still open when the case fired (S.pick %s) - the tap would have gone '
+                   'to the gameplay handler, not the resolver' % before.get('pick'))
+        b.ev(G21_CLEAN)
+        return
+    b.ev("window.FIX58AIM=undefined;1")
+    x, y = s['pt']
+    b.ev("(function(){var w=document.getElementById('world');"
+         "w.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,clientX:%d,clientY:%d,pointerId:1,"
+         "pointerType:'touch',isPrimary:true}));"
+         "w.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,clientX:%d,clientY:%d}));return 1})()"
+         % (x, y, x, y))
+    time.sleep(0.3)
+    got = json.loads(b.ev("JSON.stringify({calls:(window.__G21||[]).slice(),"
+                          "pkset:(window.PKSET===undefined?null:!!window.PKSET),sel:S.sel,"
+                          "aim:!!window.FIX58AIM,"
+                          "pick:(typeof S!=='undefined'&&!!S.pick)})"))
+    chosen = (got.get('calls') or [None])[0]
+    rows.append({'label': 'A3 synthetic near-tie', 'x': x, 'y': y, 'want': 'G21NEAR', 'got': chosen,
+                 'pkset': got.get('pkset'), 'k': s.get('k'), 'dist': dist, 'old_rule': probe.get('old_rule'),
+                 'note': 'resolver called directly with two synthetic countries; not a real tap'})
+    flush()
+    say(before.get('pick') is True and before.get('pkset') in (None, True),
+        'A3a. the picker was open to a tap when the case ran (S.pick %s, window.PKSET %s%s)'
+        % (before.get('pick'), before.get('pkset'),
+           ', this tree carries no tap gate' if before.get('pkset') is None else ''))
+    # the picker's own resolver leaves window.FIX58AIM behind on every tap it resolves. On a tree that carries
+    # the tap gate that marker is the difference between "the resolver answered" and "some click handler did".
+    if before.get('pkset') is not None:
+        say(got.get('aim') is True,
+            'A3a2. the picker resolver answered the tap, not a gameplay click handler (window.FIX58AIM %s)'
+            % got.get('aim'))
+    else:
+        lines.append('     A3a2. this tree carries no tap gate (pre-fix58): no resolver marker to read')
+    say(d_near is not None and d_far is not None and d_near < d_far,
+        'A3b. the near-tie is real: one country %s px from the finger, the other %s px (both inside the 22px cap)'
+        % (d_near, d_far))
+    say(chosen == 'G21NEAR',
+        'A3c. the resolver took the nearer country (%s px away) and not the farther one (%s px away): got %s'
+        % (d_near, d_far, chosen))
+    say(probe.get('old_rule') == 'G21FAR',
+        'A3d. the case discriminates: a first-found walk over rings from 6px takes %s on the same geometry'
+        % probe.get('old_rule'))
+    left = json.loads(b.ev(G21_CLEAN))
+    say(left.get('left') == 0,
+        'A3e. the synthetic countries are gone, so no later case sees them (%d left; S.pick %s afterwards)'
+        % (left.get('left'), left.get('pick')))
+    if left.get('pick') is not True:
+        b.ev(RESET); time.sleep(0.1)
+
+
 def one(b, x, y, expect, label, note=''):
     b.ev(RESET); time.sleep(0.1); st = settle(b)
     info = json.loads(b.ev("JSON.stringify({under:P17.under(%d,%d),nearest:P17.nearest(%d,%d)})" % (x, y, x, y)))
@@ -221,6 +382,12 @@ try:
     HASFLAG[0] = str(b.ev("typeof window.PKSET!=='undefined'")).lower() == 'true'
     say(HASFLAG[0], 'A1p. this tree carries the tap gate (window.PKSET %s)' % ('present' if HASFLAG[0] else 'absent'))
     b.ev(HELP); time.sleep(0.2)
+
+    # A3 (G21): the distance rule itself, on a synthetic near-tie, because the real map cannot be made to
+    # discriminate (see the docstring). Runs while the picker is freshly open and settled, before any tap
+    # has changed the state it needs.
+    resolver_case(b)
+    time.sleep(0.2)
 
     if not GROUP:
         say(False, 'A. no points in tests/pick17_points.json for %s' % SIZE)

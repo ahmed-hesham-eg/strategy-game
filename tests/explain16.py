@@ -4,12 +4,18 @@
 Gap G6: the explain mode exists (M7: tap a top-bar chip or a left stat) but per-number
 coverage was never audited, and the Map layers entry point called P3X, which was not
 defined in this tree - the button did nothing. The lane5 layer (src/p3/p3_40_explain.js,
-b0dcfa5) is restored: 20 rule groups, a "?" button, long press. This gate reads the
+b0dcfa5) is restored: 30 rule groups, a "?" button, long press. This gate reads the
 in-page audit that layer carries (#p3t40) and checks the entries by hand.
 
 Asserted:
   A. the in-page audit ran and reported no errors
-  B. at least 85% of the numbers on the twelve real screens match a rule
+  B. at least 85% of the numbers on the twenty real screens match a rule, and the audit measured at least
+     twenty screens and at least 300 numbers (the widening from twelve screens and 20 rule groups)
+
+Panels are not cleared between screens by the game, so a number read while an earlier screen's panel is
+still open is that panel's number, not the screen's. The lane that widened the coverage found the audit
+counting that way and fixed it there; this gate clears the same three panel hosts before it reads or
+presses a number, so the gate and the audit measure the same thing.
   C. the "?" button is in the HUD and toggling it turns explain mode on
   D. long press on a number opens an explanation with live values
   E. the Map layers "Explain a number" entry turns explain mode on
@@ -52,8 +58,12 @@ threading.Thread(target=srv.serve_forever, daemon=True).start()
 os.environ.setdefault('PORT', '9996')
 b = B(a.w, a.h, 1)
 
+# the three panel hosts, cleared the way the widened in-page audit clears them between screens
+CLEAR = ("['fl','f1','f2'].forEach(function(id){var e=document.getElementById(id);"
+         "if(e){e.innerHTML='';e.style.display='none'}})")
+
 BOOT = ("try{P3.testGame('EGY');closeModal();S.hoff=1;S.speed=0;var s=document.getElementById('start');"
-        "if(s)s.style.display='none';try{P3TUT.skip()}catch(e){};openGov()}catch(e){};1")
+        "if(s)s.style.display='none';try{P3TUT.skip()}catch(e){};" + CLEAR + ";openGov()}catch(e){};1")
 
 PRESS = r"""(function(){var d=document.querySelector('.dlg');if(!d)return 'nodlg';
  var el=[].slice.call(d.querySelectorAll('*')).filter(function(e){return e.children.length===0&&/\d/.test(e.textContent||'')&&(e.textContent||'').length<28})[0];
@@ -91,7 +101,13 @@ try:
         say(True, 'the in-page audit ran (#p3t40)')
         say(rep.get('err') == [], 'the audit reports no errors (%s)' % json.dumps(rep.get('err'))[:300])
         cov = rep.get('coverage')
-        say(isinstance(cov, int) and cov >= 85, 'coverage of numbers on the twelve screens is %s%% (needs 85%%)' % cov)
+        say(isinstance(cov, int) and cov >= 85, 'coverage of numbers on the twenty screens is %s%% (needs 85%%)' % cov)
+        screens, numbers = rep.get('screens'), rep.get('numbers')
+        say(isinstance(screens, int) and screens >= 20,
+            'the audit measured %s screens (needs 20; the count was twelve before the coverage was widened)'
+            % screens)
+        say(isinstance(numbers, int) and numbers >= 300,
+            'the audit measured %s numbers on screen (needs 300; it was 302 at the widening)' % numbers)
         say(rep.get('labels') and len(rep.get('miss') or []) == 0,
             'every one of the %s sample labels matched a rule (missed %s)' % (rep.get('labels'), json.dumps(rep.get('miss'))))
     else:
@@ -113,7 +129,7 @@ try:
     say(s1['explained'] and s1['live'], 'long press on %r opened an explanation with live values' % tapped)
     if a.shots:
         print('shot', b.shot('exp16-longpress-%s' % a.tag))
-    b.ev("try{closeModal();P3X.swallow=0}catch(e){};1")
+    b.ev("try{closeModal();" + CLEAR + ";openGov();P3X.swallow=0}catch(e){};1")
     time.sleep(1.6)
     # C: toggle on from the button, then tap a number in the panel
     b.ev("try{P3X.swallow=0;document.getElementById('p3xbtn').click();1}catch(e){}")
@@ -131,12 +147,12 @@ try:
     time.sleep(0.4)
     # E: the Map layers entry point
     err = b.ev("(function(){var e='';window.addEventListener('error',function(x){e=String(x.message)});"
-               "try{closeModal();openLayers1()}catch(x){return 'throw '+x.message}"
+               "try{closeModal();" + CLEAR + ";openLayers1()}catch(x){return 'throw '+x.message}"
                "var b=[].slice.call(document.querySelectorAll('.dlg .btn')).filter(function(x){return /Explain a number/.test(x.textContent||'')})[0];"
                "if(!b)return 'nobtn';b.click();return e?'err '+e:(window.P3X&&P3X.mode)?'on':'off'})()")
     say(err == 'on', 'the Map layers "Explain a number" entry turns explain mode on (%s)' % err)
     # F: a real touch press and release - the panel must survive the release
-    b.ev("try{closeModal();openGov()}catch(e){};1")
+    b.ev("try{closeModal();" + CLEAR + ";openGov()}catch(e){};1")
     time.sleep(1.2)
     pt = b.ev("(function(){var ds=document.querySelectorAll('.dlg');var d=ds[ds.length-1];if(!d)return null;"
               "var el=[].slice.call(d.querySelectorAll('*')).filter(function(x){return x.children.length===0&&/\\d/.test(x.textContent||'')&&(x.textContent||'').length<28})[0];"
