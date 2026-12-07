@@ -9318,7 +9318,7 @@ window.openVictory=function(){try{var vs=vicState(),tot=vs.tot,s=sp(),W=window.W
  var nx=VIC35.mis.find(function(m){return!s.done[m.k]});
  VIC35.mis.slice().reverse().forEach(function(m){var a=PLAN[m.k];
   h+='<div class="pt2" onclick="openSpace(\''+m.k+'\')">'+(a?'<i class="a9p" data-a9="1" style="left:'+(PAD[m.k]||20)+'px"><img class="vicart" src="assets/panel/'+a+'.png" alt=""></i>':'<i style="left:'+(PAD[m.k]||20)+'px"></i>')+'<span>'+m.n+'</span></div>'});
- h+='</div></div><div class="rkbar" onclick="openRank29()">'+ic('trophy',20)+'<span>Ranking among players</span>'+'<b class="rr">&#8635;</b></div><div class="mfoot"><div class="btn green vclose" onclick="closeModal()">Close</div></div>';
+ h+='</div></div><div class="rkbar" onclick="openRank29()">'+'<svg class="up161" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 6 L20 17 L2 17 Z" fill="#efe3c6"/></svg>'+ic('trophy',20)+'<span>Ranking among players</span>'+'<b class="rr">&#8635;</b></div><div class="mfoot"><div class="btn green vclose" onclick="closeModal()">Close</div></div>';
  fmodal(mdl(h,''));const _d=document.querySelector('#f2 .dlg');
  if(_d){_d.classList.add('m3vic');if(window.CFG161&&CFG161.vicCloseX)_d.classList.add('vicx161')}}catch(e){console.log('m8vic',e)}};
 window.openSpace=function(k){try{var M=VIC35.mis,s=sp(),m=M.find(function(x){return x.k===k})||M[0],i=M.indexOf(m),nx=M.find(function(x){return!s.done[x.k]}),d=s.done[m.k],f=s.cur&&s.cur.k===m.k,l=lv(),ready=nx&&nx.k===m.k&&!s.cur;
@@ -10379,4 +10379,11 @@ html body .dlg.m3vic .mfoot{flex:0 0 auto!important;height:60px!important;margin
 html body .dlg.m3vic .mfoot .vclose{width:183px!important;height:42px!important;background:linear-gradient(#3f8f88,#2a6a63)!important;border:1px solid #1f4d49!important;border-radius:6px!important;color:#fff!important;font:400 22px/40px Roboto,Arial,system-ui,sans-serif!important;text-align:center!important;box-shadow:inset 0 1px 0 rgba(190,230,225,.5),0 2px 4px #0006!important;text-shadow:0 1px 2px #0007!important;margin:0!important}
 }
 </style>
-</body></html>
+<style id="look161b">
+html body .dlg.m3pop .m3pad{height:305px!important;overflow-y:auto!important;scrollbar-width:none!important;padding-top:5px!important}
+html body .dlg.m3pop .m3pad::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+html body .dlg.m3pop{background:#dcc6a1!important;background-image:linear-gradient(to bottom,rgba(220,198,161,0) 372px,rgba(220,198,161,.96) 387px)!important}
+html body .dlg.m3vic .rkbar{position:relative!important}
+html body .dlg.m3vic .rkbar svg.up161{position:absolute!important;left:2px!important;top:50%!important;transform:translateY(-50%)!important}
+html body .dlg.m3vic .mfoot .vclose{margin-top:-4px!important;height:45px!important;background:linear-gradient(#397d72,#375a56)!important;border:1px solid #24514b!important;color:#f4efe2!important}
+</style></body></html>
