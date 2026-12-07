@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('res71.js@20261207500000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('res71.js@20261207510000');/*bld*/
 /* MA 3 parity: the battle RESULT screen.
    Lane ma3-spy-nuclear, base 01d68af (pk94 + the staged tap-target fix). Decisions 71-75 in DECISIONS.md.
    Shape from watched gameplay (briefs 10.5, evidence log 01, video szae-RwOaH4): VICTORY with a medal badge
