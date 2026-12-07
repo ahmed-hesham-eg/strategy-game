@@ -3876,7 +3876,7 @@ function alertUpd11(){const el=document.getElementById('alert10');if(!el)return;
  new MutationObserver(function(){var now=!!document.querySelector('.dlg');
   if(now!==last){last=now;try{alertUpd11()}catch(e){}}}).observe(document.body,{childList:true,subtree:true});
  new MutationObserver(function(){try{alertUpd11()}catch(e){}}).observe(document.body,{attributes:true,attributeFilter:['class']});
-}catch(e){}})()
+}catch(e){}})();
 (function(){const _u=updHUD;updHUD=function(){_u();try{alertUpd11()}catch(e){}}})();
 /* ---- test: every library decision mail renders a body and options; a displaced decision mail never renders empty ---- */
 if(location.hash==='#mail59')setTimeout(()=>{const out={err:[]};try{
