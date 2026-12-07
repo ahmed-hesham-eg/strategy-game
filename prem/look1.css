@@ -469,6 +469,23 @@ html body .dlg.sheet .stats>span:nth-child(3)::before{margin-top:6.953px!importa
   html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z){top:6px!important}
   html body .dlg.sheet .stats{font-size:19.84px!important}
   html body .dlg.sheet:has(.acard):not(#z):not(#z) .stats{gap:17.92px!important;column-gap:17.92px!important}
+  html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z){width:573.95px!important;top:6px!important;left:calc(50% - 13.44px)!important}
+  html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z) span:not(#z):not(#z){font-size:20.736px!important}
+  /* Country popup (own34): the gaps and the row's margin and padding are live viewport units at the design width, so
+     they are restated here. Its max-height uses the design height rather than the viewport's, so a popup cannot grow
+     past the design box on a tall window. */
+  html body .dlg.own34 .ow34stats:not(#z){gap:32px!important}
+  html body .dlg.own34 .ow34stats>.ow34st:not(#z){gap:9.22px!important}
+  html body .dlg.own34 .ow34row:not(#z){margin:0 0 7.94px!important;padding:0 7.55px!important}
+  html body .ov>.dlg.own34:not(#z){max-height:calc(100vh / (100vw / 1280px) - 100px)!important}
+  html body .dlg>.bn .m3fl:not(#z){--ph:min(199.68px, calc(100vh / (100vw / 1280px) * 0.10))}
+  /* Top bar and ribbon: every clamp whose middle term is a viewport unit, restated at its design value. The base
+     rules keep the clamps, so below 1281 the rendering is unchanged; above it these pin the design-width size. */
+  html body #topin#topin>.cnt{font-size:19px!important}
+  html body .dlg>.bn span{font-size:25.34px!important}
+  html body .dlg:has(.bn .m3fl)>.bn span{font-size:15px!important}
+  html body .dlg:has(.bn .m3fl)>.bn:not(#z){height:35px!important}
+  html body .dlg>.bn .m3fl:not(#z){--fw:133.12px;--ph:199.68px}
   html body .dlg.sheet .stats>span:nth-child(1){margin-left:142px;width:76px}
   html body .dlg.sheet .stats>span:nth-child(2){width:99px}
   html body .dlg.sheet .stats>span:nth-child(3){width:110px}
