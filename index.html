@@ -47,6 +47,8 @@ svg.ic{width:1em;height:1em;display:inline-block;vertical-align:middle;flex:none
 .qb:active,.hex:active,.btn:active{filter:brightness(.88);transform:translateY(1px)}
 .hex{width:42px;height:46px;clip-path:polygon(50% 0,100% 12%,100% 82%,50% 100%,0 82%,0 12%);background:linear-gradient(#52a890,#2a6558);display:flex;align-items:center;justify-content:center;color:#f6ead0;cursor:pointer}
 .hex.on{background:linear-gradient(#f6e6b0,#cdb06a);color:#4a3a1a;width:48px;height:52px}
+#nav .hex.pent{width:46px;height:48px;clip-path:polygon(50% 0,100% 26%,100% 100%,0 100%,0 26%);background:linear-gradient(#2b302c,#1b201e);color:#cfc7ae}
+#nav .hex.pent.on{width:52px;height:58px;background:linear-gradient(#f6e6b0,#cdb06a);color:#4a3a1a;transform:translateY(-6px)}
 #date{color:#fff;font-weight:bold;font-size:13px;margin-right:6px;white-space:nowrap;text-shadow:0 1px 2px #000}
 #toast{position:absolute;left:50%;top:44px;transform:translateX(-50%);background:#2b2531ee;color:#fff;border:2px solid #b8912f;border-radius:8px;padding:6px 14px;font-size:13px;z-index:200;opacity:0;pointer-events:none;transition:opacity .25s;max-width:80%;text-align:center}
 #toast.on{opacity:1}
@@ -1372,7 +1374,7 @@ let toastT;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add
 function chip(icon,txt,extra){return '<span style="display:inline-flex;align-items:center;gap:4px;'+(extra||'')+'">'+ic(icon,26)+txt+'</span>'}
 /* ================= NAV ================= */
 const MAINNAV=[['shake','openEmbassy()'],['helmet','openArmy()'],['tradeship','openTrade()'],['factory','openBuild()'],['flask','openResearch()'],['swords','openMil()'],['trophy','openVictory()']];
-const GROUPS={dip:[['shake',0],['swords',1],['gift',2],['book',3],['smile',4]],mil:[['swords','openMil()'],['helmet','openArmy()'],['crate','openArsenal()']],quest:[['book','openQuests()'],['trophy','openVictory()'],['gear','openMenu()']]};
+const GROUPS={dip:[['bank',0],['helmet',1],['gift',2],['book',3],['smile',4]],mil:[['swords','openMil()'],['helmet','openArmy()'],['crate','openArsenal()']],quest:[['book','openQuests()'],['trophy','openVictory()'],['gear','openMenu()']]};
 /* ================= HUD ================= */
 function tri(r){const d=S.last[r]!==undefined?S.res[r]-S.last[r]:0;return d>=0?ic('tria',16):ic('tri',16)}
 /* ================= MAP ================= */
@@ -1585,8 +1587,10 @@ function closeModal(){F2.innerHTML='';F2.style.display='none'}
 /* nav */
 function setNav(g,tab){let h='';
   const hx=(n,fn,on)=>'<div class="hex'+(on?' on':'')+'" onclick="'+fn+'">'+ic(n,on?24:22)+'</div>';
+  /* the sheet's tabs: a pentagon, flat and dark when it is not the page you are on, beige and lifted when it is */
+  const pent=(n,fn,on)=>'<div class="hex pent'+(on?' on':'')+'" title="'+({bank:'Contracts',helmet:'War',gift:'Gifts',book:'Country',smile:'Relations'}[n]||'')+'" onclick="'+fn+'">'+ic(n,on?24:22)+'</div>';
   if(!g)MAINNAV.forEach(n=>h+=hx(n[0],n[1]));
-  else GROUPS[g].forEach((n,i)=>h+=hx(n[0],g==='dip'?'sheetPage('+n[1]+')':n[1],i===tab));
+  else GROUPS[g].forEach((n,i)=>h+=(g==='dip'?pent(n[0],'sheetPage('+n[1]+')',i===tab):hx(n[0],n[1],i===tab)));
   $('#nav').innerHTML=h}
 /* HUD */
 function AVW(){return '<span class="avc">'+avatarSVG()+'</span><i class="avb">'+ic('head',13)+'</i>'}
@@ -1621,7 +1625,7 @@ function renderSheet(){
   b+='<div class="bn">'+flag(SH.iso,22,15)+'<span>'+c.name+' · '+c.cap+'</span></div>';
   b+='<div class="stats">'+chip('coin',fmt(c.coins))+chip('food',fmt(c.iso===MY?Math.round(S.res.food):c.food))+chip('head',fmt(c.pop))+'<span class="rl">'+ic(mw[0],18)+'<b style="color:'+mw[2]+'">'+mw[1]+'</b> ('+r+')</span></div>';
   b+='<div class="sbody">';
-  if(SH.pg<=2){b+='<div class="agrid">';ACTS.filter(a=>a.pg===SH.pg&&(a.pg!==2||(window.FLAGS98&&window.FLAGS98.sheetExtra))).forEach(a=>{
+  if(SH.pg<=2){b+='<div class="agrid">';ACTS.filter(a=>a.pg===SH.pg).forEach(a=>{
     /* A treaty you already hold shows the way back in the same slot, as the reference does: Embassy becomes
        Destroy Embassy, Non-Aggression Pact becomes Break Non-Aggression Pact, Trade Agreement becomes
        Terminate Trade Agreement (ref21, Canada). The engine already modelled it - `off` on the action, the
@@ -1655,11 +1659,14 @@ function renderSheet(){
    gifts, info, relations) is therefore not drawn. Pages 3 and 4 have no other control anywhere, so they stay in the
    code reachable by the #sheet/ISO/3 hash route and by the audit harness, and nothing replaces them until Ahmed says
    what he wants there. */
-  fshow('sheet',dlg(b,{cls:'sheet',w:'min(620px,calc(100% - 16px))'}),{mode:'coin',re:renderSheet})
-  /* the four ref36 medallions are map chrome, absolutely placed over the map's tile row; they floated over the sheet
-     and read as a page rail that ref09 and ref21 do not have. They stay on the map and are hidden while the sheet is up. */
-  if(!document.getElementById('shHid125')){const st=document.createElement('style');st.id='shHid125';
-    st.textContent='html body:has(.dlg.sheet) #med125{display:none!important}';document.head.appendChild(st)}}
+  /* ref09_bar3x/ref22_bar3x: the country sheet's five pages live in the BOTTOM BAR, not inside the sheet - bank/columns
+     for the contract eight, helmet for the war eight, gift box for the eight gift actions, folded book for the country
+     detail, smiley for the permanent relation changes. The current page is raised into a beige pentagon; the rest sit
+     flat and dark. Both action tabs are always present and the sheet opens on the one the country's state calls for
+     (sheetHome), because a tab that appears and disappears is worse than one that is always there - a decision, not a
+     frame fact (DECISIONS 235). */
+  fshow('sheet',dlg(b,{cls:'sheet',w:'min(620px,calc(100% - 16px))'}),{group:'dip',tab:SH.pg,mode:'coin',re:renderSheet})
+}
 /* ================= ATTACK ================= */
 function renderAttack(){const c=CD[AT.iso];
   const L=['inf','apc','heli','sub','carr'],R=['can','tank','bomb','ship'];
@@ -3515,6 +3522,7 @@ ICONS.arm34='<path d="M10.5 23.5C8.5 17.5 9.5 10.5 14 8.5c4-1.8 7 1.2 7 5 0 3-2 
 ICONS.gold='<path d="M4.6 21.2l4.2-11.4 8.4-4.2 9.2 4.2 2.2 9.6-7.4 7.4-11.6 1z" fill="#f0c040" stroke="#7a5410" stroke-width="2"/><path d="M9 10l7.4 4.4M17.4 5.6l-2.2 10.8M26.4 10.2l-8.6 3.2" stroke="#b8871c" stroke-width="1.5" fill="none"/>';
 ICONS.star34='<circle cx="16" cy="16" r="12.2" fill="#b9bdc6" stroke="#5c6068" stroke-width="2"/><path d="M16 6.6l2.7 5.9 6.3.7-4.7 4.3 1.3 6.2L16 20.6l-5.6 3.1 1.3-6.2-4.7-4.3 6.3-.7z" fill="#c0392b" stroke="#6d1a10" stroke-width="1"/>';
 ICONS.book='<rect x="5.5" y="6" width="21" height="20" rx="2.5" fill="#6b3a8e" stroke="#39184f" stroke-width="2"/><path d="M16 6v20" stroke="#39184f" stroke-width="1.6"/><path d="M20.5 11.2a4.4 4.4 0 100 9.6 3.4 3.4 0 010-9.6z" fill="#f2e3a6"/>';
+ICONS.bank='<path d="M16 4l12 7H4z" fill="#e8d6a0" stroke="#6b5526" stroke-width="1.8" stroke-linejoin="round"/><rect x="4.6" y="12.4" width="22.8" height="2.6" fill="#e8d6a0" stroke="#6b5526" stroke-width="1.4"/><rect x="6.6" y="16" width="3.2" height="8.4" fill="#e8d6a0" stroke="#6b5526" stroke-width="1.3"/><rect x="14.4" y="16" width="3.2" height="8.4" fill="#e8d6a0" stroke="#6b5526" stroke-width="1.3"/><rect x="22.2" y="16" width="3.2" height="8.4" fill="#e8d6a0" stroke="#6b5526" stroke-width="1.3"/><rect x="4.6" y="25.2" width="22.8" height="2.6" fill="#e8d6a0" stroke="#6b5526" stroke-width="1.4"/>';
 ICONS.face34a='<circle cx="16" cy="16" r="13" fill="#e8a63a" stroke="#7a4a10" stroke-width="2"/><path d="M7 9l7 4M25 9l-7 4" stroke="#3a2a0a" stroke-width="2.2" stroke-linecap="round"/><path d="M10 24c2-3 4-4 6-4s4 1 6 4" fill="none" stroke="#3a2a0a" stroke-width="2.2" stroke-linecap="round"/>';
 exGem=function(){toast('Gems are earned by playing, not bought')};
 (function(){const _g=claimGift;claimGift=function(){if(S.gift<1){toast('The daily gift is not ready yet');return}S.gift--;S.gems+=5;toast('+5 gems from the gift');updHUD()}})();
