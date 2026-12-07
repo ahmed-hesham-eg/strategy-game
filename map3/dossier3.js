@@ -92,6 +92,7 @@ function foreign(iso){
   try{if(fl(iso).trade)trade.push({mine:1})}catch(e){}
   try{(S.q||[]).forEach(function(x){if(x.t==='trade'&&x.iso===iso)trade.push(x)})}catch(e){}
   try{if(typeof t15==='function')(t15().deals||[]).forEach(function(x){if(x.iso===iso)trade.push(x)})}catch(e){}
+  var L={name:'',title:''};try{L=(window.LEAD26&&window.LEAD26.leader?window.LEAD26.leader(iso):null)||L}catch(e){}
   var chip=function(t,v){return'<div style="flex:1;min-width:0;background:rgba(255,255,255,.6);border:1px solid #b8912f;border-radius:8px;padding:2px 6px"><div style="font-size:11px;opacity:.8">'+t+'</div><div style="font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+v+'</div></div>'};
   h+='<div class="bn"><span>'+esc(c.name)+' dossier</span></div><div style="padding:4px 8px 0"><div style="display:flex;gap:6px;align-items:center;margin-bottom:4px"><div style="width:34px;height:23px;flex:none">'+flag(iso,34,23)+'</div><b style="font-size:14px">'+esc(c.name)+'</b><span style="font-size:12px;opacity:.8">capital '+esc(c.cap||'-')+'</span></div>'
    +'<div style="display:flex;gap:4px">'+chip('People',fmt(Math.round(c.pop||0)))+chip('Army',fmt(Math.round(c.army||0)))+chip('Treasury',fmt(Math.round(c.coins||0)))+chip('Relations',r+' / 100')+chip('Religion',esc(c.rel))+chip('Ideology',esc(c.ide))+'</div></div>'
@@ -103,7 +104,13 @@ function foreign(iso){
    +row('Trade routes with you',trade.length)
    +head('Their world')+row('Allies',theirAl.length?theirAl.map(function(i){return esc(CD[i].name)}).join(', '):'none known')
    +row('Resource deposits',(c.dep&&c.dep.length)?c.dep.join(', '):'none')
-   +'</div><div class="mfoot"><div class="btn gold" onclick="closeModal();openSheet(\''+iso+'\',0)">Actions</div><div class="btn green" onclick="closeModal()">Close</div></div>';
+   +'</div>'
+   /* The leader panel's door. It had none a player could reach: the sheet's leader row was removed for
+      ref21 and the other two doors need a border crisis running. The Dossier is our own surface, so the
+      control lives here. Name and title come from the same leader()/titleFor() the panel itself uses, so
+      the two cannot disagree. Real size and a real press target, unlike the dead 0x0 node it replaces. */
+   +(iso===MY?'':'<div class="ldrow26" id="ldrow26" role="button" tabindex="0" onclick="try{closeModal();openLeader26(\''+iso+'\')}catch(e){}" style="display:flex;align-items:center;gap:8px;min-height:32px;margin:6px 10px;padding:5px 9px;border:1px solid #b8912f;border-radius:8px;background:rgba(255,255,255,.65);cursor:pointer"><b style="font-size:12px">'+esc(L.name||'Their leader')+'</b><span style="font-size:11px;opacity:.85">'+esc(L.title||'Leader')+'</span><span style="margin-left:auto;font-size:11px;opacity:.8">Talk to their leader</span></div>')
+   +'<div class="mfoot"><div class="btn gold" onclick="closeModal();openSheet(\''+iso+'\',0)">Actions</div><div class="btn green" onclick="closeModal()">Close</div></div>';
   fmodal(mdl(h,'min(560px,calc(100% - 16px))'))}
 window.openForeign3=foreign;
 function hookSheet(){if(typeof renderSheet==='function'&&!renderSheet.d3){var _r=renderSheet;renderSheet=function(){var r=_r.apply(this,arguments);try{
