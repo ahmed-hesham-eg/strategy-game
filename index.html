@@ -23,10 +23,12 @@ svg.ic{width:1em;height:1em;display:inline-block;vertical-align:middle;flex:none
 #top .sep{width:2px;height:22px;background:#5b5163}
 #pop{display:flex;align-items:center;gap:4px;color:#fff;font-size:13px;font-weight:bold;white-space:nowrap;cursor:pointer;margin-left:8px}
 #pop small{font-size:11px;color:#68e04a}
-#xchg{width:28px;height:24px;border-radius:5px;background:linear-gradient(#f0b84a,#c9842a);border:2px solid #7a521a;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;margin-left:8px}
+#xchg{width:34px;height:24px;border-radius:6px;background:linear-gradient(#f0b84a,#c9842a);border:2px solid #7a521a;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;margin-left:clamp(8px,4.45vw,57px)}
 #armv{position:absolute;right:66px;top:34px;height:20px;background:#2b2531cc;border-radius:0 0 10px 10px;padding:0 10px 0 8px;display:flex;align-items:center;gap:4px;color:#fff;font-size:12px;font-weight:bold;cursor:pointer;z-index:19}
 #avatarw,#flagbtn{position:absolute;top:3px;width:52px;height:52px;border-radius:50%;border:3px solid #b8912f;box-shadow:0 0 0 1px #3a2a0a,0 3px 6px #000a;overflow:hidden;z-index:30;cursor:pointer;background:#5b6a8a}
-#avatarw{left:13px;top:4px;width:74px;height:74px;overflow:visible}#flagbtn{right:6px;background:#fff}
+#avatarw{left:13px;top:4px;width:74px;height:74px;overflow:visible}#flagbtn{right:16px;top:7px;width:77px;height:77px;background:#fff}
+#flagw{border-radius:50%;overflow:hidden}
+#flagbtn .avb{position:absolute;left:auto;right:0;bottom:clamp(6px,1.17vw,15px);width:20px;height:20px;border-radius:50%;background:radial-gradient(#d8ae52,#9a6f22);border:1px solid #5c3f10;display:flex;align-items:center;justify-content:center;color:#3a2410;pointer-events:none;box-shadow:0 1px 2px #0008;font:bold 13px Georgia}
 #avatarw .avc{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden}
 #avatarw .avb{position:absolute;left:-6px;bottom:-4px;width:21px;height:21px;border-radius:50%;background:radial-gradient(#d8ae52,#9a6f22);border:1px solid #5c3f10;display:flex;align-items:center;justify-content:center;color:#3a2410;pointer-events:none;box-shadow:0 1px 2px #0008}
 #flagbtn svg,#avatarw svg{width:100%;height:100%;display:block}
@@ -746,7 +748,7 @@ input{user-select:text;-webkit-user-select:text}
 <div id="top"><div id="topin"></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
 <div id="bot"><div id="bl"></div><div id="nav"></div><div id="br"></div></div>
-<div id="avatarw" onclick="openMenu()"></div><div id="flagbtn" onclick="popRules()"><div id="flagw" style="width:100%;height:100%"></div></div>
+<div id="avatarw" onclick="openMenu()"></div><div id="flagbtn" onclick="popRules()"><div id="flagw" style="width:100%;height:100%"></div><div class="avb">i</div></div>
 <div id="fl" class="flr full"></div><div id="f2" class="flr"></div>
 <div id="toast"></div>
 <div id="start"><div class="stc"><div class="stban"><div class="sttl">World Strategy</div></div><div class="stsub">Trade, research, build an army and take the world.</div><div class="btn gold stgo" id="stbtn">Start Game</div><div class="stn"><div class="stsub">Your name</div><input id="nm" maxlength="20" placeholder="Commander" autocomplete="off"><div class="btn gold stgo" id="nmgo">Continue</div></div></div></div>
@@ -1576,8 +1578,12 @@ function setNav(g,tab){let h='';
 function AVW(){return '<span class="avc">'+avatarSVG()+'</span><i class="avb">'+ic('head',13)+'</i>'}
 function updHUD(){
   const cnt=(i,v,x,fn)=>'<div class="cnt" '+(fn?'onclick="'+fn+'"':'')+'>'+i+v+(x||'')+'</div>',sep='<i class="sep"></i>';
-  const h=[cnt(ic('gem',20),fc(S.gems)),cnt(tri('iron')+ic('iron',20),fmt(S.res.iron),'','openRes(0)'),cnt(tri('wood')+ic('wood',20),fmt(S.res.wood),'','openRes(0)'),cnt(ic('head',20),fmt(S.pop),'<small>'+sgn(S.popDelta)+'</small>','popRules()'),cnt(ic('coin',20),fmt(S.coins),'<small>'+sgn(perDay().coins)+'</small>')].join(sep);
-  $('#topin').innerHTML=h+'<div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
+  /* ref04: three goods chips on the bar, then the trade button, then a two-row right cluster -
+     population inside the bar, coins on the strip that hangs under it. All five figures stay visible. */
+  const L=[cnt(ic('gem',20),fmt(S.gems)),cnt(tri('iron')+ic('iron',20),fmt(S.res.iron),'','openRes(0)'),cnt(tri('wood')+ic('wood',20),fmt(S.res.wood),'','openRes(0)')].join(sep);
+  const P=cnt(ic('head',20),fmt(S.pop),'<small>'+sgn(S.popDelta)+'</small>','popRules()');
+  const C=cnt(ic('coin',20),fmt(S.coins),'<small>'+sgn(perDay().coins)+'</small>');
+  $('#topin').innerHTML='<div class="tbl">'+L+'</div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="tbr">'+P+'<div class="tbc">'+C+'</div></div>';
   try{const av=document.getElementById('armv');if(av)av.innerHTML=ic('arm',13)+'<span>'+fmt(armyPower())+'</span>'}catch(e){}
   try{const vp=document.getElementById('vip26');if(vp){const xp=S.xp||0,lv=(typeof lvl16==='function')?lvl16():1,maxlv=(window.CFG14&&CFG14.maxLevel)||10,per=(window.CFG14&&CFG14.xpPerLevel)||15;vp.querySelector('.vl').textContent='LV '+lv;vp.querySelector('.vb i').style.width=(lv>=maxlv?100:Math.round((xp%per)/per*100))+'%'}}catch(e){}
   $('#date').textContent=dstr();
@@ -9904,7 +9910,7 @@ var st=document.createElement('style');st.id='m9hud1';st.textContent=[
 '@media (max-width:420px){html body #top{padding:4px 56px!important}}',
 'html body #br .qb{width:clamp(36px,3.9vw,50px)!important;height:clamp(32px,7.8vh,45px)!important}',
 'html body #date{font-size:clamp(11px,1.3vw,17px)!important}',
-'html body #avatarw{width:clamp(46px,5.78vw,74px)!important;height:clamp(46px,5.78vw,74px)!important}html body #flagbtn{width:clamp(46px,5vw,64px)!important;height:clamp(46px,5vw,64px)!important}'
+'html body #avatarw{width:clamp(46px,5.78vw,74px)!important;height:clamp(46px,5.78vw,74px)!important}html body #flagbtn{width:clamp(46px,6.02vw,77px)!important;height:clamp(46px,6.02vw,77px)!important}'
 ].join('');document.head.appendChild(st);
 }catch(e){console.log('m9hud1',e)}})();
 </script>
