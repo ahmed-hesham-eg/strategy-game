@@ -172,13 +172,41 @@ def main():
                'warhead' in (fired or '').lower() or 'openActLocked' in (fired or ''),
                'fired=%s' % (fired or '')[:150])
 
-            # p3war stays hidden because it duplicates a visible control. d3btn is asserted the other way
-            # round from this commit on: 36f01f1 took it out of the hide list because it is the only entry
-            # point to the dossier, and tests/sheet_hidden_reach.py presses it at both widths.
+            # #p3war was deleted (372191ae): the sheet's page door is the five-pentagon strip, not a
+            # leftover row. An absence assertion on its own proves nothing - three gates tonight passed on
+            # a page where the feature never ran - so the door is proved by pressing it: SH.pg must move.
+            # d3btn stays asserted the other way round: 36f01f1 took it out of the hide list because it is
+            # the only entry point to the dossier, and tests/sheet_hidden_reach.py presses it at both widths.
             nm = st['named']
-            ok('%s the other named removals stay hidden' % W,
-               nm.get('p3war') == 'none' and nm.get('d3btn') == 'flex',
-               'p3war=%s d3btn=%s' % (nm.get('p3war'), nm.get('d3btn')))
+            ok('%s the deleted #p3war row is gone' % W, nm.get('p3war') == 'absent', 'p3war=%s' % nm.get('p3war'))
+            ok('%s the dossier button stays visible' % W, nm.get('d3btn') == 'flex', 'd3btn=%s' % nm.get('d3btn'))
+            PAGER = ("(function(){var best=null;"
+                     "document.querySelectorAll('div').forEach(function(e){"
+                     "var ch=[].slice.call(e.children).filter(function(c){var r=c.getBoundingClientRect();"
+                     "return r.width>20&&r.height>20});"
+                     "if(ch.length!==5)return;var rs=ch.map(function(c){return c.getBoundingClientRect()});"
+                     "var yc=rs.map(function(r){return r.top+r.height/2});"
+                     "if(Math.max.apply(null,yc)-Math.min.apply(null,yc)>14)return;"
+                     "var w=rs.map(function(r){return r.width});"
+                     "if(Math.max.apply(null,w)-Math.min.apply(null,w)>Math.max.apply(null,w)*0.35)return;"
+                     "best={c:rs.map(function(r){return [Math.round(r.left+r.width/2),Math.round(r.top+r.height/2)]}),n:ch.length};});"
+                     "return JSON.stringify(best)})()")
+            pen = json.loads(b.ev(PAGER) or 'null')
+            pg0 = b.ev("(function(){return typeof SH!=='undefined'?SH.pg:-1})()")
+            ok('%s the five-pentagon page door is on screen' % W, bool(pen) and pen.get('n') == 5,
+               'pager=%s' % json.dumps(pen))
+            if pen:
+                idx = 2 if pg0 != 2 else 3
+                px, py = pen['c'][idx]
+                b.cmd('Input.dispatchMouseEvent', type='mouseMoved', x=px, y=py, button='none')
+                b.cmd('Input.dispatchMouseEvent', type='mousePressed', x=px, y=py, button='left', clickCount=1)
+                b.cmd('Input.dispatchMouseEvent', type='mouseReleased', x=px, y=py, button='left', clickCount=1)
+                time.sleep(0.7)
+                pg1 = b.ev("(function(){return SH.pg})()")
+                ok('%s pressing the door moves the sheet to the next page' % W, pg1 != pg0,
+                   'SH.pg %s -> %s pressing pentagon %d at %s' % (pg0, pg1, idx, pen['c'][idx]))
+            else:
+                ok('%s pressing the door moves the sheet to the next page' % W, False, 'no pager found')
 
             ok('%s no stray div among the war page cards' % W, not st['stray'] and not st['zero'],
                'stray=%s zeroRect=%s' % (json.dumps(st['stray'])[:160], json.dumps(st['zero'])[:160]))
