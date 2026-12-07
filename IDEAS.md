@@ -119,3 +119,11 @@ The red "No deposit" tag and dimmed card for buildings whose resource the countr
 - **Unique:** our loss rules are stricter than the reference's, so a player can lose to something the card never warns about. The Interior Minister's inbox warnings at 15 and 25 days, and at 45 and 75 days, are the only in-game notice of the two conditions.
 - **Serves:** the additions decision Ahmed has to make after parity - either the card grows a line for each condition, or the engine is brought down to the reference's single rule.
 - **Cost:** one line of card text, or a rules change that is not ours to make under the parity brief.
+
+## A Countries entry that jumps the camera
+
+- **What it is:** a menu entry that opens the existing `pickCountry()` panel - search box, Neighbours/Rivals/Allies tabs, flag, name, relation and army figure, 60 rows - with a callback that closes the panel and calls `centerOn(iso, k)` instead of opening the country sheet. Today the panel only appears from inside another flow (embassy, trade partner, attack, spy, sabotage, sanctions, propaganda, foreign aid, declare war), and no caller moves the camera.
+- **Why it is wanted:** it is how a player finds a country without zooming out to the world view. It is also what would make a minimum-zoom floor safe, since it carries the "find a country" job that the world view currently does.
+- **Why it is not shipped:** it is an own addition, and own additions wait until the replica is reached. The panel itself needs no work; the change is one menu entry and one callback.
+- **Serves:** the floor decision above - if a floor is ever wanted, this is the prerequisite.
+- **Cost:** one menu entry, one callback, no new UI.
