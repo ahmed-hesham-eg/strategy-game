@@ -3997,9 +3997,101 @@ function chart12(){const f=S.fin12||[];if(f.length<1)return'<p class="pt" style=
  f.forEach((x,i)=>{const cx=20+i*((W-30)/Math.max(f.length,1)),hi=Math.max(0,(x.tax+x.oth)/mx*H),he=Math.max(0,(x.min+x.int)/mx*H);s+='<rect x="'+cx+'" y="'+(H-hi)+'" width="'+bw+'" height="'+hi+'" fill="#3f8a46" stroke="#1d3a1c" stroke-width=".6"/><rect x="'+(cx+bw+1)+'" y="'+(H-he)+'" width="'+bw+'" height="'+he+'" fill="#b84030" stroke="#4a1a14" stroke-width=".6"/>'+((i%Math.ceil(f.length/6)===0)?'<text x="'+cx+'" y="'+(H+14)+'" font-size="11" font-family="sans-serif" fill="#2a2418">'+(function(q){return q.getUTCDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][q.getUTCMonth()]})(new Date(Date.UTC(2025,10,24+(x.d||0))))+'</text>':'')});
  return s+'</svg><div style="font-size:11px;display:flex;gap:12px"><span><i style="display:inline-block;width:10px;height:10px;background:#3f8a46"></i> Income</span><span><i style="display:inline-block;width:10px;height:10px;background:#b84030"></i> Spending</span></div>'}
 const _on12=openNation;openNation=function(tab){_on12.apply(this,arguments);tab=tab||S.ntab||'bud';if(tab!=='bud')return;try{const body=document.querySelector('.sbody');if(!body)return;sync12();const rows=[...body.children];const tr=rows.find(e=>/Tax rate/.test(e.textContent));
- let h='<div class="sub">Taxes</div>';TAXES10.forEach(x=>{h+='<div style="padding:3px 6px;border-bottom:1px solid rgba(120,90,30,.25)"><div style="display:flex;justify-content:space-between;font-size:12px"><b>'+x.n+'</b><span id="tp12_'+x.k+'" style="font-size:12px"></span></div><input type="range" min="8" max="45" step="1" value="'+S.tx10[x.k]+'" style="width:100%;height:24px" oninput="setTax12(\''+x.k+'\',this.value)"><div style="font-size:11px;opacity:.75">'+x.why+'</div></div>'});
+ let h='<div class="sub">Taxes</div>'+taxSprite12();TAXES10.forEach(x=>{h+=taxRow12(x)});
  h+='<p id="tpt12" class="pt" style="font-size:12px"></p><div class="sub">Monthly report</div><div style="padding:2px 6px">'+report12()+'</div>';
  const div=document.createElement('div');div.innerHTML=h;if(tr){tr.replaceWith(div)}else body.appendChild(div);TAXES10.forEach(x=>taxPrev12(x.k))}catch(e){console.log('nat12',e)}};
+/* lane tax-rows: ref38's row internals inside the Budget tax block. Each row is an icon, the tax name, a rate box,
+   a face driven by the row's rate (not by the approval delta), the row's income right-aligned, and a restyled slider. The approval
+   figure the row used to print in text now lives in the explain popup for that row (long press it, or "?" then tap).
+   The four row icons are one inline sprite, so the panel gains no image requests. */
+(function(){try{
+ var CSS='.trow{display:grid;grid-template-columns:69px minmax(0,1fr);column-gap:10px;align-items:center;min-height:99px;padding:8px 6px;border-bottom:1px solid rgba(120,90,30,.25);box-sizing:border-box}'
+ +'.trow .tic{width:69px;height:54px;display:block}'
+ +'.trow .tic svg{width:69px;height:54px;display:block}'
+ +'.trow .tr{min-width:0}'
+ +'.trow .th{display:flex;align-items:center;gap:8px;height:26px}'
+ +'.trow .tnm{flex:0 1 auto;min-width:0;margin-right:22px;font:700 16px/1.15 Georgia,serif;color:#2b2418;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+ +'.trow .tpc{flex:none;display:inline-flex;align-items:center;justify-content:center;width:54px;height:23px;border:1px solid #b9a884;border-radius:4px;background:linear-gradient(#fdfaf0,#efe7d2);box-shadow:0 1px 1px #0002}'
+ +'.trow .tpc input{width:27px;border:0;background:transparent;text-align:right;font:600 13px/1 system-ui,sans-serif;color:#3a2f1c;padding:0;-moz-appearance:textfield;outline:0}'
+ +'.trow .tpc input::-webkit-outer-spin-button,.trow .tpc input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}'
+ +'.trow .tpc i{font:600 12px/1 system-ui,sans-serif;color:#5a4a2a;font-style:normal;margin-left:0}'
+ +'.trow .tf{flex:none;width:24px;height:24px;display:block}'
+ +'.trow .tf svg{width:24px;height:24px;display:block}'
+ +'.trow .ti{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:3px;min-width:74px;justify-content:flex-end;font:700 13px/1 system-ui,sans-serif;color:#2e7d32}'
+ +'.trow .ti svg{width:16px;height:16px;display:block}'
+ +'.trow .tsl{-webkit-appearance:none;appearance:none;display:block;width:100%;height:11px;margin:12px 0 0;padding:0;border:2px solid #1f4f46;border-radius:6px;background:linear-gradient(90deg,#3ec24a 0 var(--p,0%),#2a5f3a var(--p,0%) 100%);box-shadow:inset 0 1px 0 #ffffff66;outline:0;cursor:pointer;box-sizing:border-box}'
+ +'.trow .tsl::-webkit-slider-runnable-track{height:11px;border:0;border-radius:4px;background:transparent;box-shadow:none}'
+ +'.trow .tsl::-moz-range-track{height:11px;border:0;border-radius:4px;background:transparent;box-shadow:none}'
+ +'.trow .tsl::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:11px;border:0;border-radius:3px;background:#2f7a3a;box-shadow:inset 0 1px 0 #ffffff55;cursor:pointer}'
+ +'.trow .tsl::-moz-range-thumb{width:14px;height:11px;border:0;border-radius:3px;background:#2f7a3a;cursor:pointer}'
+ +'.trow .tp12h,.trow .why{display:none}';
+ function css12(){try{if(document.getElementById('tx12css'))return;var s=document.createElement('style');s.id='tx12css';s.textContent=CSS;document.head.appendChild(s)}catch(e){}}
+ /* the three faces are one family, drawn to ref38's two anchors: 13% is the mild frown, 30% and 35% carry the same
+    red angry face. One band sits between them, angrier than the frown. Nothing below 13% is happier than the frown,
+    and nothing above 30% is calmer than the angry face. */
+ var DEFS='<defs><radialGradient id="txfg-mild" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="#ffe29a"/><stop offset="1" stop-color="#e2a72f"/></radialGradient>'
+  +'<radialGradient id="txfg-mid" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="#ffb877"/><stop offset="1" stop-color="#cd6a1f"/></radialGradient>'
+  +'<radialGradient id="txfg-angry" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="#ef7a68"/><stop offset="1" stop-color="#a51f18"/></radialGradient></defs>';
+ var MILD='<circle cx="16" cy="16" r="13.6" fill="url(#txfg-mild)" stroke="#8a6410" stroke-width="1.3"/>'
+  +'<circle cx="11.2" cy="13.8" r="1.9" fill="#4a3410"/><circle cx="20.8" cy="13.8" r="1.9" fill="#4a3410"/>'
+  +'<path d="M7.8 10.9q3.6-1.1 6.8-.3" fill="none" stroke="#4a3410" stroke-width="1.5" stroke-linecap="round"/>'
+  +'<path d="M24.2 10.9q-3.6-1.1-6.8-.3" fill="none" stroke="#4a3410" stroke-width="1.5" stroke-linecap="round"/>'
+  +'<path d="M11.6 23.3q4.4-3.1 8.8 0" fill="none" stroke="#4a3410" stroke-width="1.9" stroke-linecap="round"/>';
+ var MID='<circle cx="16" cy="16" r="13.6" fill="url(#txfg-mid)" stroke="#8a3a10" stroke-width="1.3"/>'
+  +'<circle cx="11.2" cy="14.4" r="1.9" fill="#4a2010"/><circle cx="20.8" cy="14.4" r="1.9" fill="#4a2010"/>'
+  +'<path d="M7.8 9.9l6.6 2.4" fill="none" stroke="#4a2010" stroke-width="1.8" stroke-linecap="round"/>'
+  +'<path d="M24.2 9.9l-6.6 2.4" fill="none" stroke="#4a2010" stroke-width="1.8" stroke-linecap="round"/>'
+  +'<path d="M11.2 24.1q4.8-4 9.6 0" fill="none" stroke="#4a2010" stroke-width="2" stroke-linecap="round"/>';
+ var ANGRY='<circle cx="16" cy="16" r="13.6" fill="url(#txfg-angry)" stroke="#5a0f0c" stroke-width="1.3"/>'
+  +'<circle cx="11" cy="14.8" r="1.8" fill="#2a0806"/><circle cx="21" cy="14.8" r="1.8" fill="#2a0806"/>'
+  +'<path d="M7.4 9.4l7 3.2" fill="none" stroke="#2a0806" stroke-width="2.2" stroke-linecap="round"/>'
+  +'<path d="M24.6 9.4l-7 3.2" fill="none" stroke="#2a0806" stroke-width="2.2" stroke-linecap="round"/>'
+  +'<rect x="10.2" y="20.4" width="11.6" height="5.8" rx="1.6" fill="#f7f0e2" stroke="#2a0806" stroke-width="1.1"/>'
+  +'<path d="M13.1 20.6v5.4M16 20.6v5.4M18.9 20.6v5.4" stroke="#2a0806" stroke-width=".8"/>';
+ var G=' stroke="#3a2a0a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
+ var COINS='<circle cx="66" cy="45" r="12" fill="#f3c23a"'+G+'/><circle cx="66" cy="45" r="6.5" fill="none" stroke="#b97d16" stroke-width="2"/><circle cx="76" cy="57" r="8" fill="#f3c23a"'+G+'/><circle cx="76" cy="57" r="3.5" fill="none" stroke="#b97d16" stroke-width="2"/>';
+ var IC={
+  vat:'<g'+G+'><rect x="6" y="4" width="48" height="56" rx="6" fill="#5a6472"/><rect x="12" y="10" width="36" height="14" rx="2" fill="#cfe3c8" stroke="#2a2c30" stroke-width="1.5"/><path d="M17 17h9M31 17h11" stroke="#2a3a2a" stroke-width="2"/><rect x="12" y="30" width="9" height="8" rx="1.5" fill="#e8e2cf" stroke="#2a2c30" stroke-width="1.2"/><rect x="25" y="30" width="9" height="8" rx="1.5" fill="#e8e2cf" stroke="#2a2c30" stroke-width="1.2"/><rect x="38" y="30" width="10" height="8" rx="1.5" fill="#c8654a" stroke="#2a2c30" stroke-width="1.2"/><rect x="12" y="42" width="9" height="8" rx="1.5" fill="#e8e2cf" stroke="#2a2c30" stroke-width="1.2"/><rect x="25" y="42" width="9" height="8" rx="1.5" fill="#e8e2cf" stroke="#2a2c30" stroke-width="1.2"/><rect x="38" y="42" width="10" height="8" rx="1.5" fill="#e8e2cf" stroke="#2a2c30" stroke-width="1.2"/></g>'+COINS,
+  corp:'<rect x="8" y="8" width="30" height="14" rx="2" fill="#e8dfc2"'+G+'/><rect x="4" y="18" width="54" height="38" rx="6" fill="#8a5a2a"'+G+'/><path d="M4 27h54" stroke="#5c3a18" stroke-width="2"/><path d="M42 33h12a4 4 0 0 1 0 8H42a4 4 0 0 1 0-8z" fill="#c8654a" stroke="#4a2414" stroke-width="2"/><circle cx="48" cy="37" r="2.2" fill="#f3c23a" stroke="#8a5a10" stroke-width="1"/>'+COINS,
+  inc:'<path d="M18 8l12 6 12-6 14 8 6 42H4l6-42z" fill="#1d3f93"'+G+'/><path d="M30 14l-9 7 9 27 9-27-9-7z" fill="#f4efe0" stroke="#3a2a0a" stroke-width="1.6" stroke-linejoin="round"/><path d="M30 17l-3 5 3 4 3-4-3-5z" fill="#b84030" stroke="#4a1a14" stroke-width="1.2" stroke-linejoin="round"/><path d="M27 27h6l2 15-5 5-5-5z" fill="#b84030" stroke="#4a1a14" stroke-width="1.2" stroke-linejoin="round"/>'+COINS,
+  cus:'<path d="M26 5h10v11c0 4 8 6 8 16v28a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V32c0-10 8-12 8-16z" fill="#2f6b3a" stroke="#163a1e" stroke-width="2" stroke-linejoin="round"/><rect x="26" y="4" width="10" height="7" rx="2" fill="#8a5a2a" stroke="#3a2a0a" stroke-width="1.6"/><rect x="22" y="34" width="26" height="16" rx="2" fill="#e8dfc2" stroke="#3a2a0a" stroke-width="1.4"/><path d="M27 40h16M27 45h11" stroke="#8a5a2a" stroke-width="1.6" stroke-linecap="round"/>'+COINS
+ };
+ window.taxSprite12=function(){css12();return '<svg id="tx12_sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">'
+  +'<symbol id="txi-vat" viewBox="0 0 86 67">'+IC.vat+'</symbol><symbol id="txi-corp" viewBox="0 0 86 67">'+IC.corp+'</symbol><symbol id="txi-inc" viewBox="0 0 86 67">'+IC.inc+'</symbol><symbol id="txi-cus" viewBox="0 0 86 67">'+IC.cus+'</symbol>'
+  +'<symbol id="txc" viewBox="0 0 32 32">'+(ICONS.coin||'')+'</symbol>'
+  +DEFS+'<symbol id="txf-mild" viewBox="0 0 32 32">'+MILD+'</symbol><symbol id="txf-mid" viewBox="0 0 32 32">'+MID+'</symbol><symbol id="txf-angry" viewBox="0 0 32 32">'+ANGRY+'</symbol></svg>'};
+ /* the face follows the rate, not dm: ref38 gives VAT 30 and Corporate 30 the same red angry face although their
+    weights differ, and its 13% row is a mild frown. Below 20 the frown, 20 to 29 the band between the anchors,
+    30 and above the angry face. */
+ function face12(v){return v>=30?'angry':v>=20?'mid':'mild'}
+ window.taxFace12=face12;
+ window.taxRow12=function(x){var v=sync12()[x.k]||20;return '<div class="trow" data-tax="'+x.k+'">'
+  +'<span class="tic" aria-hidden="true"><svg viewBox="0 0 86 67"><use href="#txi-'+x.k+'"/></svg></span>'
+  +'<div class="tr"><div class="th"><b class="tnm">'+x.n+'</b>'
+  +'<span class="tpc"><input id="tx12_'+x.k+'" type="number" inputmode="numeric" min="8" max="45" step="1" value="'+v+'" aria-label="'+x.n+' rate in percent" oninput="taxType12(this,\''+x.k+'\')" onchange="setTax12(\''+x.k+'\',this.value)" onblur="taxPaint12()"><i>%</i></span>'
+  +'<span class="tf" id="tf12_'+x.k+'"></span><span class="ti" id="ti12_'+x.k+'"></span></div>'
+  +'<input class="tsl" id="ts12_'+x.k+'" type="range" min="8" max="45" step="1" value="'+v+'" aria-label="'+x.n+' rate" oninput="setTax12(\''+x.k+'\',this.value)">'
+  +'<span id="tp12_'+x.k+'" class="tp12h"></span><div class="why" style="font-size:11px;opacity:.75">'+x.why+'</div>'
+  +'</div></div>'};
+ window.taxType12=function(el,k){try{var v=+el.value;if(isFinite(v)&&v>=8&&v<=45&&String(Math.round(v))===String(el.value).trim())setTax12(k,v)}catch(e){}};
+ function paint12(k){try{var t=sync12(),x=TAXES10.filter(function(q){return q.k===k})[0];if(!x)return;
+  var v=t[k],g=S.taxes*(S.appr>70?1.05:1),inc=g*x.w*v/20;
+  var pc=document.getElementById('tx12_'+k);if(pc&&document.activeElement!==pc)pc.value=v;
+  var sl=document.getElementById('ts12_'+k);if(sl){if(+sl.value!==v)sl.value=v;sl.style.setProperty('--p',(Math.max(0,Math.min(1,(v-8)/37))*100).toFixed(1)+'%')}
+  var fi=document.getElementById('tf12_'+k);if(fi){var f=face12(v);if(fi.getAttribute('data-f')!==f){fi.setAttribute('data-f',f);fi.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><use href="#txf-'+f+'"/></svg>'}}
+  var ii=document.getElementById('ti12_'+k);if(ii)ii.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><use href="#txc"/></svg><span>'+fmt(Math.round(inc))+'</span>';
+ }catch(e){console.log('paint12',e)}}
+ window.taxPaint12=function(){css12();TAXES10.forEach(function(x){paint12(x.k)})};
+ var _tp=taxPrev12;taxPrev12=function(){var r=_tp.apply(this,arguments);try{window.taxPaint12()}catch(e){}return r};
+ var _st=setTax12;setTax12=function(){var r=_st.apply(this,arguments);try{window.taxPaint12()}catch(e){}return r};
+ function reg(){try{var X=window.P3X;if(!X||!X.rules||X._tax12)return;X._tax12=1;
+  var mine={key:'taxrow',re:/value-added tax|corporate tax|personal income tax|excise tax/i,title:'A tax row',how:'Each row is one tax. The box is the rate you set, the coin number is what that row brings in each day, and the face shows what its rate does to approval.',lines:function(c,el){try{var row=el&&el.closest&&el.closest('.trow');var k=row?row.getAttribute('data-tax'):null;var x=TAXES10.filter(function(q){return q.k===k})[0];if(!x)return['Taxes are set in State affairs, Budget.'];var t=sync12(),v=t[x.k],g=S.taxes*(S.appr>70?1.05:1),inc=g*x.w*v/20,dm=-(v-20)*.8*x.w*x.mood*2.5;return[x.n+': '+v+'% of the 8 to 45% you can set','Brings about '+fmt(Math.round(inc))+' coins a day (its weight is '+Math.round(x.w*100)+'% of the tax base)','Approval: '+(dm>=0?'+':'')+dm.toFixed(1)+' from this row alone (weight '+Math.round(x.w*100)+'%, sensitivity '+x.mood+')','All four taxes average '+S.taxr+'%. '+x.why]}catch(e){return['Taxes are set in State affairs, Budget.']}},go:"openNation('bud')",btn:'Budget'};
+  X.rules.unshift(mine);
+  var _be=X.byEl;X.byEl=function(el){try{var row=el&&el.closest&&el.closest('.trow');if(row&&row.getAttribute('data-tax')){var x=TAXES10.filter(function(q){return q.k===row.getAttribute('data-tax')})[0];X.tapLabel=x?x.n:'Tax';return mine}}catch(e){}return _be.apply(this,arguments)};
+ }catch(e){}}
+ reg();var iv=setInterval(function(){reg();if(window.P3X&&window.P3X._tax12)clearInterval(iv)},1200);
+}catch(e){console.log('taxrows12',e)}})();
+
 /* ---- power facts and deposits in catalog ---- */
 const _ib12=infoBld;infoBld=function(id){_ib12(id);const b=BYID[id],P=POWER10[id];const tail=document.querySelector('.mbody .pt');if(!tail)return;let x='';
  if(P)x+='<div style="margin-top:8px;font-size:12px;line-height:1.5"><b>Facts</b><br>Output: '+b.elec+' electricity each<br>Cost: '+Object.keys(b.cost).map(r=>fmt(b.cost[r])+' '+(RNAME[r]||r)).join(', ')+'<br>Fuel: '+P.fuel+'<br>Pollution: '+P.pollution+'<br>Risk: '+P.risk+'</div>';
