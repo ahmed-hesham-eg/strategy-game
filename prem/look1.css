@@ -611,3 +611,66 @@ html body #top #topin#topin>.tbr>.cnt{height:auto!important;padding:0!important;
 html body #topin#topin .tbc>.cnt{height:auto!important;padding:0!important}
 html body #xchg#xchg{margin-left:8px!important}
 }
+
+/* ---- ref18/ref26: the Resources panel ----
+   Reference numbers at 1280 (ref18) with their rects: the cream runs x360..x732 with no gold frame (ours had a 4px
+   gold border, which is what the gate measured as a 356px panel against the reference's 371); the teal header band is
+   y29..67 and stops at the scroll track, x360..716; the row icon starts x370, the label ink x403, the value's right
+   edge x710; the track carries an up head at the top and a down head at the bottom, inside the groove.
+   ref26 at 1600 shows two section bands, Equipment and Food, each a teal band with an icon and a word, and the row
+   order Uranium, Armor, Barrel, Engine, Ship Parts, Food band, Water, Salt, Sugar, Bread. */
+html body .dlg.m3res:not(#z):not(#z){border:0!important;box-shadow:0 0 0 1px #b9a887!important;border-radius:4px!important;background:#e9d8ba!important}
+html body .dlg.m3res:not(#z):not(#z)>.bn{height:39px!important;line-height:39px!important;margin:0 16px 0 0!important;border-radius:4px 0 0 0!important;background:linear-gradient(#427c82,#3f747a)!important;font:700 17px/39px Roboto,Arial,sans-serif!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;color:#fff!important}
+html body .dlg.m3res:not(#z):not(#z) .sub{height:39px!important;line-height:39px!important;margin:0 16px 0 0!important;background:linear-gradient(#427c82,#3f747a)!important;color:#fff!important;font:700 17px/39px Roboto,Arial,sans-serif!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important}
+html body .dlg.m3res:not(#z):not(#z) .sub .bni{display:block!important;flex:none!important}
+html body .dlg.m3res:not(#z):not(#z) .rfl{padding:0 22px 0 0!important;gap:0!important}
+/* ref18 puts a value's right edge at x710 on a row with no chip and at x676 on a row with one, with the chip at
+   x681..710: the slot is taken only when a chip is there. Reserving it on every row would pull every plain row's
+   number 34px left of the reference (Wood's 66,548 ends x710 in ref18). :has() is already used in this file. */
+html body .dlg.m3res:not(#z):not(#z) .rfl:has(>.rfc){padding:0 56px 0 0!important}
+html body .dlg.m3res:not(#z):not(#z) .rfl .rfc{right:21px!important;width:30px!important;height:30px!important}
+/* ref18 mutes the figure on a row you produce none of, the same state the chip marks: the darkest glyph pixel on a
+   badge row reads (133,116,90) against (55,46,31) on a produced row, and the 10th-percentile core reads (145,128,101)
+   against (76,67,52). #85745a is that colour; ours was #3a3126 on both. Contrast of #85745a on the row cream #e9d8ba
+   is 3.2:1 - it clears the 3:1 bar and does not reach 4.5:1, which is the reference's own figure, not a regression
+   from it. **Rejected:** #6d5c42, about 4.6:1, which departs from the reference by 24/20/24 per channel. */
+html body .dlg.m3res:not(#z):not(#z) .rfl:has(>.rfc) .rlv{color:#85745a!important}
+/* icon ink x373 -> x370 (ref18's Wood icon ink starts x369, the row's other icons 368..371); the label box stays
+   at x403 by giving back the 3px to .rll, since the gate's label ink at x404 against 403 passes. */
+html body .dlg.m3res:not(#z):not(#z) .rfl .rli{margin-left:7px!important;width:31px!important}
+html body .dlg.m3res:not(#z):not(#z) .rfl .rll{margin-left:5px!important}
+/* The groove in ref18 is x721..727 with 4px of cream continuing to the panel edge at 732, not flush at x722..732;
+   its up head is a 7px triangle at y32..41 (ours sat at y60..69, one groove-width low) and its down head at
+   y535..545, which ours already matches. The thumb is 5px inside the 7px groove. */
+html body .dlg.m3res:not(#z):not(#z) .sbt{top:0!important;height:519px!important;width:7px!important;right:4px!important;background:linear-gradient(#efe2c4,#e6d5b2)!important;border-radius:0 4px 4px 0!important}
+html body .dlg.m3res:not(#z):not(#z) .sbt .sbu,html body .dlg.m3res:not(#z):not(#z) .sbt .sbd{position:absolute!important;left:0!important;width:7px!important;height:9px!important;background:#9a8a70!important;display:block!important}
+html body .dlg.m3res:not(#z):not(#z) .sbt .sbu{top:4px!important;clip-path:polygon(50% 0,100% 100%,0 100%)!important}
+html body .dlg.m3res:not(#z):not(#z) .sbt .sbd{bottom:3px!important;clip-path:polygon(0 0,100% 0,50% 100%)!important}
+html body .dlg.m3res:not(#z):not(#z) .sbt i{left:1px!important;width:5px!important;background:#cdbc9c!important}
+/* The close control is shared: index.html's `html body .dlg .xb` rule floats the disc at top:-13px right:-3px, half
+   outside the cream, which is the reference's own style on a dialog that has one (ref18's Panama dialog, disc
+   x979..1020 y79..122 against a corner at 1021,88). This panel is the exception because ref18 has no close control on
+   it at all, so there is no reference position to copy and every position inside the cream costs the reference
+   something: in the band it ate the band's right end, and the band, the groove and the up head all live between
+   x716 and x732. The disc therefore stands outside the cream, over the map, centred on the band: 32x32 at
+   right:-38px (x738..770, 6px clear of the cream edge at 732) and top:3px (y31..63). Nothing in the panel is under
+   it: the band ends x716, the groove starts x721. Under 900px the panel fills the width with 8px margins and there
+   is no room outside it, so the disc sits inside the band's right end there (right:22px, x328..360 against a band
+   ending x366 and a groove starting x371). */
+html body .dlg.m3res:not(#z):not(#z)>.xb:not(#z):not(#zz){width:32px!important;height:32px!important;top:3px!important;right:-38px!important;box-shadow:0 1px 3px rgba(0,0,0,.5),inset 0 1px 1px rgba(255,255,255,.10)!important}
+html body .dlg.m3res:not(#z):not(#z)>.xb:not(#z):not(#zz)>svg{width:18px!important;height:18px!important;font-size:18px!important}
+/* The reference's badge is a red ring with a diagonal slash over a dark icon, not a filled disc: ref18 x681..710
+   y170..198 on Oil, Iron, Rare Earth Metals, Rubber, Uranium, Armor, Barrel and Engine. Ours is the same state
+   (a resource you produce none of, the .rfc chip that openRes already emits) drawn as a solid disc with a white
+   factory. Same state, reference shape. */
+html body .dlg.m3res:not(#z):not(#z) .rfl .rfc{background:linear-gradient(45deg,#0000 43%,#c02a22 43%,#c02a22 57%,#0000 57%)!important;border:3px solid #c02a22!important;border-radius:50%!important}
+html body .dlg.m3res:not(#z):not(#z) .rfl .rfc svg{filter:grayscale(1) brightness(.55)!important;opacity:.95!important}
+/* The panel is absolutely placed at left:360px width:372px, which is right at 1280 and off-screen on a phone: at 390
+   the dialog sat x360..x732 with only 30px of it visible. Under 900px it centres with 8px margins and lets the list
+   take the height it has. Nothing here touches the 1280 geometry the reference proves. */
+@media (max-width:900px){
+  html body .dlg.m3res:not(#z):not(#z){left:8px!important;right:8px!important;width:auto!important;max-width:none!important;top:8px!important;height:auto!important;max-height:calc(100% - 16px)!important}
+  html body .dlg.m3res:not(#z):not(#z) .sbody{height:auto!important;max-height:calc(100vh - 150px)!important}
+  html body .dlg.m3res:not(#z):not(#z) .sbt{height:100%!important}
+  html body .dlg.m3res:not(#z):not(#z)>.xb:not(#z):not(#zz){top:3px!important;right:22px!important}
+}
