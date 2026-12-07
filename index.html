@@ -1233,7 +1233,7 @@ function finish(it){
   else if(it.t==='nuke'){S.nukes++;toast('A warhead is ready')}
   else if(it.t==='quest'){const q=S.qs[it.id];if(q)q.ready=true}
 }
-function finishRes(){const r=S.rcur;S.rs[r.b][r.r][r.c]++;S.rdone++;toast(RTREE[r.b].rows[r.r][r.c]+' level '+S.rs[r.b][r.r][r.c]);S.rcur=null}
+function finishRes(){const r=S.rcur;if(r.b==='space'&&!(window.spaceReady&&window.spaceReady())){S.rcur=null;toast('Space opens after 5 levels in each of Economy, Warfare and Diplomacy. Now: Economy '+branchLv('eco')+'/5, Warfare '+branchLv('war')+'/5, Diplomacy '+branchLv('dip')+'/5');return}S.rs[r.b][r.r][r.c]++;S.rdone++;toast(RTREE[r.b].rows[r.r][r.c]+' level '+S.rs[r.b][r.r][r.c]);S.rcur=null}
 /* ================= ACTIONS ================= */
 function dist(iso){const a=CD[MY].m,b=CD[iso].m;return Math.hypot(a.cx-b.cx,a.cy-b.cy)}
 function actDays(a,c){const d=a.days+(a.k==='troops'?Math.round(dist(c.iso)/150):0);return Math.max(1,Math.round(d*(1-Math.min(.5,rbonus('dip')))))}
