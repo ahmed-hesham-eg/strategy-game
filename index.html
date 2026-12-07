@@ -10533,4 +10533,21 @@ html body .dlg.res.m3pick:not(#z):not(#zz){
   background-blend-mode:normal,normal!important;
 }
 </style>
+<style id="look201">
+/* look201: the population card's frame rim, which the reference lights from the upper right. Profiles inside
+   out at y250: gold to x1015, then 4px warm rgb(190,160,148), then 3px near-white rgb(250,247,244), then map.
+   Top at x600: 5px cream rgb(238,195,120) above the gold. Left at y250: no rim at all, map straight to gold.
+   Bottom at x600: parchment to 481, dark gold to 488, a very dark line at 489, a 10px dark band to 497.
+   So the rim is directional, not a uniform shadow: 7px on the right, 5px on top, none on the left, deeper dark
+   below. The disc moves 6px right with it, so its right edge sits 2px inside the rim as the reference's does. */
+html body .dlg.m3pop:not(#z):not(#zz){
+  box-shadow:4px 0 0 0 rgb(190,160,148),7px 0 0 0 rgb(250,247,244),0 -5px 0 0 rgb(238,195,120),
+             0 10px 0 0 rgb(96,72,40),4px 12px 14px -4px rgba(0,0,0,.40)!important;
+}
+html body .dlg.m3pop>.xb:not(#z):not(#zz){right:-9px!important}
+/* The reference shows no close disc on the picker; ours closes on an outside tap (verified by a real click),
+   so it is hidden rather than deleted - add class pickx to the dialog to bring it back. */
+html body .dlg.res.m3pick>.xb:not(#z):not(#zz){display:none!important}
+html body .dlg.res.m3pick.pickx>.xb:not(#z):not(#zz){display:flex!important}
+</style>
 </body></html>
