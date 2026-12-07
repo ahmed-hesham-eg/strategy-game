@@ -14,6 +14,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0d0f14;font-family:Ge
 #root{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #app{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;background:#143e63}
 #map{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+/* perf: while a pan or pinch is in progress the map layer carries a CSS matrix and the world-anchored
+   HTML overlays are hidden, so nothing drifts with the gesture and nothing pops back on release. */
+body.gestmap #g25h,body.gestmap .wm47{visibility:hidden!important}
 svg.ic{width:1em;height:1em;display:inline-block;vertical-align:middle;flex:none}
 .abs{position:absolute}
 #top{position:relative;flex:none;height:34px;display:flex;align-items:center;padding:0 62px;background:linear-gradient(#4a424e,#2b2531);border-bottom:2px solid #1b1620;box-shadow:0 2px 6px #0006;z-index:20}
@@ -1405,7 +1408,21 @@ function clampV(){const w=7200*V.k;V.x=Math.min(100,Math.max(MW-w-100,V.x));cons
 /* no letter of a sea name may touch land. A name that cannot be placed on water is not drawn at that zoom;
    a missing name is not a defect, a name printed across a country is. */
 const SEA_LAND_MAX=0;
-let drawQ=0;function drawMap(){if(drawQ)return;drawQ=requestAnimationFrame(()=>{drawQ=0;paintMap()})}
+let drawQ=0;function drawMap(){if(GS){gApply();return}if(drawQ)return;drawQ=requestAnimationFrame(()=>{drawQ=0;paintMap()})}
+/* PERF (gesture layer): a pan or a pinch used to call paintMap() at every intermediate scale, which
+   re-rasterises the whole vector map each time. Instead the map <svg> carries a CSS matrix for the
+   length of the gesture and the map is drawn once, at the final scale, on release. The matrix is
+   derived from V as it was when the gesture started, so the V maths below is untouched and the state
+   at release is what the old per-frame path produced. The matrix must sit on the <svg> element: on the
+   #world group it is still an SVG transform and the browser re-rasterises the vector content anyway. */
+let GS=null,GT=0;
+function gStart(){const s=document.getElementById("map");if(!s||GS)return;const b=s.getBoundingClientRect();GS={k:V.k,x:V.x,y:V.y,r:{l:b.left,t:b.top}};document.body.classList.add("gestmap");s.style.transformOrigin="0 0";s.style.willChange="transform"}
+function gApply(){if(!GS)return;const s=document.getElementById("map");if(!s)return;const r=V.k/GS.k;s.style.transform="matrix("+r+",0,0,"+r+","+(V.x-r*GS.x)+","+(V.y-r*GS.y)+")"}
+function gEnd(){clearTimeout(GT);if(!GS)return;const s=document.getElementById("map");GS=null;window.__gb=null;if(s){s.style.transform="";s.style.willChange=""}document.body.classList.remove("gestmap");paintMap()}
+function gHold(){clearTimeout(GT);GT=setTimeout(gEnd,420)}
+/* the rect a gesture started with: other modules that map a pointer to the map must use this one while
+   a gesture is open, because the live rect moves with the gesture matrix. */
+window.gestRect=function(el){if(GS)return{left:GS.r.l,top:GS.r.t};return el.getBoundingClientRect()};
 function paintMap(){if(window.__lk!==undefined&&window.__lk!==V.k){clearTimeout(window.__rt);window.__rt=setTimeout(function(){var im=document.querySelector('#landlay image');if(im){im.style.opacity='0.999';requestAnimationFrame(function(){im.style.opacity=''})}},150)}window.__lk=V.k;try{var _st=document.querySelector('#start');if(window.loadLand&&(!_st||_st.classList.contains('gone')||getComputedStyle(_st).display==='none'))window.loadLand();}catch(e){}try{var _hi=document.getElementById('landhi'),_lo=document.getElementById('landlo');if(_hi&&_lo){if(!window.__lt0&&(!_st||_st.classList.contains('gone')||getComputedStyle(_st).display==='none')){window.__lt0=1}/* perf: the sixteen tiles were preloaded as Image() objects and then fetched a second time as SVG hrefs - 32 requests for 16 URLs, no cache hit. Create them once and count their own load events. */if(window.__lt0&&!_hi.childNodes.length){for(var _j=0;_j<4;_j++)for(var _i=0;_i<4;_i++){var _t=document.createElementNS('http://www.w3.org/2000/svg','image');var _yb=[0,1158,2316,3475,4633],_xb=[0,1800,3600,5400,7200];_t.onload=function(){window.__lt=(window.__lt||0)+1;if(window.__lt>=16){try{paintMap()}catch(e){}}};_t.onerror=function(){window.__lt=(window.__lt||0)+1};_t.setAttribute('href','assets/map/lt_'+_i+'_'+_j+'.jpg');_t.setAttribute('x',_xb[_i]);_t.setAttribute('y',(-501.94+_yb[_j]).toFixed(2));_t.setAttribute('width',_xb[_i+1]-_xb[_i]);_t.setAttribute('height',_yb[_j+1]-_yb[_j]);_t.setAttribute('preserveAspectRatio','none');_hi.appendChild(_t)}}var _all=(window.__lt||0)>=16;var _w=_all&&V.k>=0.5;if(_w!==(_hi.style.display!=='none')){_hi.style.display=_w?'':'none'}var _lh=_w&&_all;if(_lh!==(_lo.style.display==='none')){_lo.style.display=_lh?'none':''}}var _s1=document.getElementById('seaov'),_s2=document.getElementById('seaov2');if(_s1&&_s2){var _u=Math.max(0,Math.min(1,(V.k-1)/2));if(_u>0&&!_s2.getAttribute('href')&&!window.__s2){window.__s2=1;var _im2=new Image();_im2.onload=function(){_s2.setAttribute('href','assets/map/seaov2.png')};_im2.src='assets/map/seaov2.png'}_s1.setAttribute('opacity',((1-_u)*.85).toFixed(3));_s2.setAttribute('opacity',(_u*.55).toFixed(3))}var _sf=document.getElementById('landsoft');if(_sf){var _o=Math.max(0,Math.min(1,(V.k-1.8)/1.2))*.75;if(_o>.01){if(_sf.style.display==='none')_sf.style.display='';_sf.setAttribute('opacity',_o.toFixed(3))}else if(_sf.style.display!=='none')_sf.style.display='none'}}catch(e){}
   const k=V.k;$('#world').setAttribute('transform','translate('+V.x+' '+V.y+') scale('+k+')');
   let o='';
@@ -1528,12 +1545,22 @@ window.__SB=SB;
     p.setAttribute('stroke',me?'#d9b45a':S.cap[i]?'#ffd24a':S.pick&&S.sel===i?'#ffd24a':'#efe2c0');p.setAttribute('stroke-opacity',me||S.cap[i]||(S.pick&&S.sel===i)?.92:.6);p.setAttribute('fill',me?'#d9b45a':S.cap[i]?'#ffd24a':S.pick&&S.sel===i?'#ffd24a':'#000');p.setAttribute('fill-opacity',me?'.15':S.cap[i]?'.22':S.pick&&S.sel===i?'.35':'.001');p.setAttribute('stroke-width',me||S.cap[i]||(S.pick&&S.sel===i)?2.6:1.0);})
 }
 (function(){const m=$('#map');const P={};let drag=false,start=null,pinch=0;
-  function pt(e){const r=m.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+  /* perf: the map layer carries a CSS matrix during a gesture, so its own rect moves with it. Pin the
+     rect for the length of the gesture: the pointer maths then runs in the frame the gesture started
+     in, which is the frame the old per-frame renders used. */
+  function pt(e){let r=GS?GS.r:window.__gb;if(!r){const b=m.getBoundingClientRect();r=window.__gb={l:b.left,t:b.top}}return[e.clientX-r.l,e.clientY-r.t]}
   m.addEventListener('pointerdown',e=>{if(window.fsAsk)fsAsk();P[e.pointerId]=pt(e);drag=false;start=pt(e);pinch=0;if(Object.keys(P).length===2){const a=Object.values(P);pinch=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}});
   m.addEventListener('pointermove',e=>{if(!P[e.pointerId])return;const n=pt(e),o=P[e.pointerId];const ids=Object.keys(P);
     if(ids.length===2&&pinch){P[e.pointerId]=n;const a=Object.values(P);const d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);zoomAt((a[0][0]+a[1][0])/2,(a[0][1]+a[1][1])/2,d/pinch);pinch=d;drag=true;return}
     if(!drag&&Math.hypot(n[0]-start[0],n[1]-start[1])<8)return;drag=true;V.x+=n[0]-o[0];V.y+=n[1]-o[1];P[e.pointerId]=n;clampV();drawMap()});
-  const up=e=>{delete P[e.pointerId];pinch=0};m.addEventListener('pointerup',up);m.addEventListener('pointercancel',up);m.addEventListener('pointerleave',up);
+  const up=e=>{delete P[e.pointerId];pinch=0};
+  /* gesture layer: capture phase, so the gesture opens before the game's own pointerdown runs and
+     closes before its pointerup. The wheel burst is closed by an idle timer instead. */
+  m.addEventListener('pointerdown',e=>{window.__gb=null;gStart()},true);
+  const gup=e=>{gEnd()};
+  m.addEventListener('pointerup',gup,true);m.addEventListener('pointercancel',gup,true);m.addEventListener('pointerleave',gup,true);
+  m.addEventListener('wheel',e=>{gStart();gHold()},true);
+  m.addEventListener('pointerup',up);m.addEventListener('pointercancel',up);m.addEventListener('pointerleave',up);
   m.addEventListener('click',e=>{if(drag){drag=false;return}const rt=e.target.closest('[data-rt]');if(rt){routeInfo(+rt.dataset.rt);return}const t=e.target.closest('[data-i]');if(t)onCountry(t.dataset.i)});
   m.addEventListener('wheel',e=>{e.preventDefault();const p=pt(e);zoomAt(p[0],p[1],e.deltaY<0?1.15:1/1.15)},{passive:false});
 })();

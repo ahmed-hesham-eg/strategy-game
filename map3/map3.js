@@ -142,7 +142,7 @@ function hook(){
   if(typeof paintMap==='function'&&!paintMap.m3){var _p=paintMap;paintMap=function(){var r=_p.apply(this,arguments);if(red())draw(performance.now());return r};paintMap.m3=1}}
 function easeWheel(){
   var m=document.getElementById('map');if(!m||m.m3)return;m.m3=1;var tk=null,px=0,py=0,run=0;
-  m.addEventListener('wheel',function(e){e.preventDefault();e.stopImmediatePropagation();var r=m.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;
+  m.addEventListener('wheel',function(e){e.preventDefault();e.stopImmediatePropagation();/* perf: while a pan/pinch gesture is open the map layer carries a CSS matrix, so its live rect is not the frame the pointer maths wants. */var r=window.gestRect?window.gestRect(m):m.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;
     tk=Math.max(.13,Math.min(3.2,(tk||V.k)*(e.deltaY<0?1.15:1/1.15)));
     if(red()){zoomAt(px,py,tk/V.k);tk=null;return}
     if(!run){run=1;(function step(){if(tk==null){run=0;return}var d=tk/V.k;if(Math.abs(d-1)<.004){zoomAt(px,py,d);tk=null;run=0;return}zoomAt(px,py,Math.pow(d,.22));requestAnimationFrame(step)})()}},{passive:false,capture:true})}
