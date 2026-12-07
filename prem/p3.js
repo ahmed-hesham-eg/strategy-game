@@ -23,7 +23,7 @@ P3.isAr=function(){try{return PREF22&&PREF22.lang==='ar'}catch(e){return false}}
 P3.HAR={};
 P3.sumAr=function(t){return t};
 P3.openHub=function(){const A=P3.isAr();
-  let h='<div style="font-size:11px;opacity:.8;margin-bottom:4px">'+'Every system below reads your economy, mood, army and relations, and feeds your goals and endings.'+'</div>';
+  let h='<div style="font-size:11px;opacity:.8;margin-bottom:4px">'+'Every system below reads your economy, approval, army and relations, and feeds your goals and endings.'+'</div>';
   P3.sys.forEach(function(s){let sm='';try{sm=s.sum?s.sum():''}catch(e){}
     const ti=s.title,ds=s.desc;
     h+=P3.row('<b>'+ti+'</b><br><span style="opacity:.8">'+ds+'</span>'+(sm?'<br><span style="color:#7a4a00">'+sm+'</span>':''),'',P3.btn('Open',"P3.go('"+s.id+"')"))});
@@ -260,18 +260,18 @@ const R=[];
 function rule(key,re,title,how,lines,go,btn,label){R.push({key,re,title,how,lines,go,btn,label:label||null})}
 rule('money',/coin|treasury|income|upkeep|expense|net per day|budget|salary|debt|interest|cost per day|spend|repay|loan|rating|\bAAA\b|\bBB?B?\b \(/i,'Money',
  'Money comes from taxes and trade. It goes to army upkeep, loan interest and what you build or buy. Net per day is income minus costs.',
- function(){const d=pd(),t=S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1);return['Treasury now: '+n(S.coins),'Net per day: '+sg(d.coins||0),'Taxes bring about '+n(t)+' a day at a tax rate of '+(S.taxr||20)+'%'+(S.appr>70?' (+5% because mood is above 70%)':''),'Army upkeep: -'+n(upkeep18())+' a day']},'incomeTip22()','Where money goes');
-rule('mood',/mood|happi|approval|unrest|protest|stability|loyal/i,'Mood of the people',
- 'Mood moves toward a target each day. Food, power, jobs and low taxes raise it. War, shortages and high taxes lower it. Under 40% expect protests, under 10% for 30 days ends in revolt.',
- function(){return['Mood now: '+Math.round(S.appr)+'%','Tax rate: '+(S.taxr||20)+'% (higher taxes lower mood)','Food: '+(foodSurplus()>=0?'enough':'SHORT'),'Power: '+(elecGen()>=elecUse()?'enough':'SHORT')+', workers ready '+Math.round(laborF()*100)+'%','War exhaustion: '+Math.round(w47().exh)+'%']},'popRules()','Taxes and rules');
-rule('tax',/tax/i,'Taxes','Taxes are a lever: more money now, less mood and fewer births.',function(){return['Tax rate: '+(S.taxr||20)+'%','Income from taxes: about '+n(S.taxes*(S.taxr||20)/20)+' a day','Mood now: '+Math.round(S.appr)+'%']},'popRules()','Taxes and rules');
-rule('food',/food|farm|hunger|bread|grain|wheat/i,'Food','Farms make food, people eat it. A shortage makes people leave and lowers mood.',function(){const d=pd();return['Food in store: '+n(S.res.food||0),'Net food per day: '+sg(d.food||0),'Population: '+n(S.pop)]},'openBuild()','Open Build');
+ function(){const d=pd(),t=S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1);return['Treasury now: '+n(S.coins),'Net per day: '+sg(d.coins||0),'Taxes bring about '+n(t)+' a day at a tax rate of '+(S.taxr||20)+'%'+(S.appr>70?' (+5% because approval is above 70%)':''),'Army upkeep: -'+n(upkeep18())+' a day']},'incomeTip22()','Where money goes');
+rule('mood',/mood|happi|approval|unrest|protest|stability|loyal/i,'Approval of the people',
+ 'Approval moves toward a target each day. Food, power, jobs and low taxes raise it. War, shortages and high taxes lower it. Under 40% expect protests, under 10% for 30 days ends in revolt.',
+ function(){return['Approval now: '+Math.round(S.appr)+'%','Tax rate: '+(S.taxr||20)+'% (higher taxes lower approval)','Food: '+(foodSurplus()>=0?'enough':'SHORT'),'Power: '+(elecGen()>=elecUse()?'enough':'SHORT')+', workers ready '+Math.round(laborF()*100)+'%','War exhaustion: '+Math.round(w47().exh)+'%']},'popRules()','Taxes and rules');
+rule('tax',/tax/i,'Taxes','Taxes are a lever: more money now, less approval and fewer births.',function(){return['Tax rate: '+(S.taxr||20)+'%','Income from taxes: about '+n(S.taxes*(S.taxr||20)/20)+' a day','Approval now: '+Math.round(S.appr)+'%']},'popRules()','Taxes and rules');
+rule('food',/food|farm|hunger|bread|grain|wheat/i,'Food','Farms make food, people eat it. A shortage makes people leave and lowers approval.',function(){const d=pd();return['Food in store: '+n(S.res.food||0),'Net food per day: '+sg(d.food||0),'Population: '+n(S.pop)]},'openBuild()','Open Build');
 rule('power',/power plant|electric|power grid|grid|thermal|energy|power (made|used)|^power/i,'Electricity','Power plants make it, every factory and mine uses it. If use is above supply, production slows.',function(){return['Made: '+n(elecGen()),'Used: '+n(elecUse()),elecGen()>=elecUse()?'You have enough.':'SHORT: build power plants.']},'openBuild()','Open Build');
 rule('labor',/worker|job|employ|labou?r|unemploy/i,'Workers and jobs','Each building needs workers. If not enough people are ready, buildings produce less.',function(){return['Workers ready: '+Math.round(laborF()*100)+'%','Population: '+n(S.pop),'Health spending and population growth raise it.']},'popRules()','Population screen');
-rule('pop',/popul|people|birth|citizen|growth|death|health|babies|funding/i,'Population','Population grows with food, low taxes, health funding and a clean environment. Hunger and war shrink it.',function(){return['Population: '+n(S.pop),'Change per day: '+sg(S.popDelta||0),'Food: '+(foodSurplus()>=0?'enough':'SHORT'),'Mood: '+Math.round(S.appr)+'%']},'popRules()','Population screen');
+rule('pop',/popul|people|birth|citizen|growth|death|health|babies|funding/i,'Population','Population grows with food, low taxes, health funding and a clean environment. Hunger and war shrink it.',function(){return['Population: '+n(S.pop),'Change per day: '+sg(S.popDelta||0),'Food: '+(foodSurplus()>=0?'enough':'SHORT'),'Approval: '+Math.round(S.appr)+'%']},'popRules()','Population screen');
 rule('odds',/win chance|odds|forecast|chance of|expected loss/i,'Battle forecast','The forecast runs the real battle formula many times with random luck, using your attack power, doctrine bonus and the defender army with its allies.',function(){const f=window.P3&&P3.forecast&&window.AT&&AT.iso?P3.forecast(AT.iso,AT.u):null;return f&&!f.none?['Win chance: '+Math.round(f.win*100)+'%','Your attack power: '+n(f.ap),'Their defence: '+n(f.def)+' (army x 1.25, x1.3 if allied)','Doctrine and tier bonus: +'+Math.round(rbonus('war')*100)+'%']:['Pick units first.']},'P3W.doctrine()','Army doctrine');
 rule('army',/army|troop|infantry|soldier|tank|bomber|heli|warship|submarine|carrier|\bunits?\b|strength|military|power of|armed|cannon|apc|tier|doctrine/i,'Army power','Army power adds each unit times its strength. Readiness and morale scale it. Doctrine, research and your tier add a bonus. Upkeep is paid every day.',function(){const b=rbonus('war');return['Raw power: '+n(armyPower()),'Bonus: +'+Math.round(b*100)+'% (doctrine, research, tier'+(window.P3W?' '+P3.tierName():'')+')','Readiness x morale factor: '+Math.round((mod18?mod18():1)*100)+'%','Upkeep: -'+n(upkeep18())+' a day']},'openWar18()','War room');
-rule('war',/exhaust|front|occup|war room|morale|readiness|reputation|casus|ceasefire|peace/i,'War state','Wars wear the country down. Exhaustion lowers mood and strength. Reputation falls if you attack without a reason.',function(){const w=w47(),b=w18();return['War exhaustion: '+Math.round(w.exh)+'%','Reputation: '+Math.round(w.rep),'Army loyalty: '+Math.round(w.loy)+'%','Readiness '+Math.round(b.ready)+'%, morale '+Math.round(b.morale)+'%','Wars now: '+w.wars.length]},'openWar47()','War room');
+rule('war',/exhaust|front|occup|war room|morale|readiness|reputation|casus|ceasefire|peace/i,'War state','Wars wear the country down. Exhaustion lowers approval and strength. Reputation falls if you attack without a reason.',function(){const w=w47(),b=w18();return['War exhaustion: '+Math.round(w.exh)+'%','Reputation: '+Math.round(w.rep),'Army loyalty: '+Math.round(w.loy)+'%','Readiness '+Math.round(b.ready)+'%, morale '+Math.round(b.morale)+'%','Wars now: '+w.wars.length]},'openWar47()','War room');
 rule('rel',/relation|friend|hostile|trust|stance|attitude|embassy|alliance|ally|allies|pact|sanction|treaty|world view|seen by|\bneutral\b|\btense\b|tension|hostility|friendship|\bwarm\b|\bcold\b/i,'Relations','Relations move up with embassies, trade, pacts and alliances, and when you share religion and ideology. They fall with sanctions, attacks and broken treaties.',function(c,el){const i=ctxIso(c);if(!i||!CD[i])return['Relations are scored 0 to 100 per country.','Open a country to see its score.'];const f=fl(i),o=CD[i],m=CD[MY];return[o.name+': '+Math.round(S.rel[i]||0)+' of 100','Ideology: '+(o.ide===m.ide?'same (+)':'different (-)')+', religion: '+(o.rel===m.rel?'same (+)':'different (-)'),'Embassy '+(f.embassy?'yes (+)':'no')+', trade '+(f.trade?'yes (+)':'no')+', pact '+(f.pact?'yes (+)':'no')+', alliance '+(f.alliance?'yes (+)':'no'),f.sanction?'Sanctions in force (-)':'No sanctions']},'openEmbassy()','Diplomacy');
 rule('raid',/raid|pirate|convoy|escort|loot/i,'Raid risk','Convoys at sea or through hostile land can be looted. Risk rises with distance and hostile neighbours and falls with a strong army and an escort.',function(){let r=0;try{r=raidProb(window.TR&&TR.iso||iso())}catch(e){}return['Risk now: '+Math.round(r*100)+'%','Your army power: '+n(armyPower()),'An escort removes the risk for that shipment.']},'openArmy()','Army');
 rule('price',/price|buy|sell|contract|trade|deal|import|export|market|per ton|spread|seller|buyer|quantity/i,'Trade price','Price starts from the world price per ton, then changes with relations (friendly countries sell cheaper), a trade deal (-15%) and a buy/sell spread.',function(){let p=0;try{p=trPrice()}catch(e){}return['This deal: '+n(p)+' coins','Relations with the partner: '+(window.TR&&TR.iso&&S.rel[TR.iso]!==undefined?Math.round(S.rel[TR.iso]):'?'),'Delivery: '+(window.TR&&TR.iso?trDays()+' days':'?'),'Trade deal in force: '+(window.TR&&TR.iso&&fl(TR.iso).trade?'yes (-15%)':'no')]},'openTrade()','Trade');
@@ -280,8 +280,8 @@ rule('prestige',/prestige|respect|fame|gems/i,'Gems','Gems are earned by goals, 
 rule('rank',/rank|economy|top \d|place|leaderboard|score|survive|years|goal|earned/i,'World rank','Rank compares you with every country on economy, army and gems.',function(){try{const r=RANK29.ranks();return['Economy: #'+r.eco.rank,'Army: #'+r.army.rank,'Gems: #'+r.pre.rank]}catch(e){return['Open World ranking.']}},'openRank29()','World ranking');
 rule('days',/day|arrive|march|ready in|left|duration|eta|build time|travel/i,'Time and days','Times count game days. Distance adds days. Logistics doctrine and research cut them. A day lasts a few real seconds at normal speed.',function(){return['Today: day '+S.day,'Speed: '+(S.speed?'x'+S.speed:'paused'),'Queue items: '+(S.q?S.q.length:0)]},'',''); 
 rule('stock',/iron|wood|oil|steel|stone|cement|gold|uranium|rubber|rare|salt|water|resource|stock|material|goods|ton|made|used|\/ ?mo|concrete|armor|barrel|fuel|ammo|weapon|coal|gas|lumber|food ?proc|plastic|glass|copper|electronic|chemical|vehicle|machinery|sugar|bread|ship parts/i,'Materials','Mines and factories make materials every day. Nothing caps a store. Buildings and army use them.',function(c,el){const d=pd();const lc=(c||'').toLowerCase();const name=function(k){if(X.rowName&&k===X.rowKey)return X.rowName;const v=(window.RNAME&&RNAME[k])||k;return String(v).charAt(0).toUpperCase()+String(v).slice(1)};const k=(X.rowKey&&S.res[X.rowKey]!==undefined?X.rowKey:null)||Object.keys(S.res).find(function(k){return lc.indexOf(String(name(k)).toLowerCase())>=0});const row=function(r){const st=S.res[r]||0;return name(r)+': '+n(st)+' in store, '+sg(d[r]||0)+' a day'};const L=k?[row(k)]:[];const rest=['iron','wood','oil'].filter(function(r){return r!==k}).map(row);return L.concat(X.rowText?['This row: '+X.rowText]:[]).concat(rest).concat(['Made = produced by your buildings, Used = eaten by buildings, army and people. Nothing caps a store: everything you make stays.'])},'openRes(0)','Resources');
-rule('civic',/environment|crime|culture|sport|religion|ideolog|area|capital/i,'National indicators','These indicators feed mood and birth rate. Funding and buildings change them.',function(){return['Open the country panel (tap your flag) to see each indicator with its cause.']},'openNation()','Country panel');
-rule('gov',/level|coup|opposition|seat|minister|cabinet|leader|skill|loyalty|per level|law|faction|speech|ministr/i,'Government','Ministers raise a part of the economy per level. The opposition and coup risk grow when mood is low and the army is unhappy.',function(){const m=S.min||{};return['Mood: '+Math.round(S.appr)+'%','Opposition seats: '+Math.round(S.opp||0)+'%','Ministry levels: economy '+(m.eco||0)+', defence '+(m.def||0)+', foreign '+(m.for||0)+', health '+(m.hea||0)+', security '+(m.sec||0),'Low mood and long wars raise coup risk.']},'openGov()','Government');
+rule('civic',/environment|crime|culture|sport|religion|ideolog|area|capital/i,'National indicators','These indicators feed approval and birth rate. Funding and buildings change them.',function(){return['Open the country panel (tap your flag) to see each indicator with its cause.']},'openNation()','Country panel');
+rule('gov',/level|coup|opposition|seat|minister|cabinet|leader|skill|loyalty|per level|law|faction|speech|ministr/i,'Government','Ministers raise a part of the economy per level. The opposition and coup risk grow when approval is low and the army is unhappy.',function(){const m=S.min||{};return['Approval: '+Math.round(S.appr)+'%','Opposition seats: '+Math.round(S.opp||0)+'%','Ministry levels: economy '+(m.eco||0)+', defence '+(m.def||0)+', foreign '+(m.for||0)+', health '+(m.hea||0)+', security '+(m.sec||0),'Low approval and long wars raise coup risk.']},'openGov()','Government');
 rule('corrupt',/corrupt/i,'Corruption','Corruption is a 0 to 100 score in Politics (4.10). It moves money in the daily balance, and protest events raise or cut it.',function(){var c=0;try{c=p410().cor}catch(e){}var m=0;try{m=corCoins()}catch(e){}return ['Corruption: '+Math.round(c)+'%','Its effect on the daily balance: '+sg(m),'Holding talks with protesters cuts it by 10; sending police adds 3.','Too much propaganda also feeds it.']},'openPol410()','Politics');
 rule('stars',/star/i,'Stars','Stars are your score for finished goals and captured territory.',function(){return['Stars: '+n(S.stars||0),'You get stars for goals, achievements and captured countries.']},'openRank29()','World ranking');
 rule('build',/alternative|plant|mine\b|factory|farm|bakery|port\b|bank|barracks|building|build|lab\b|embassy|house|refinery|shipyard|school|hospital/i,'Buildings','Each building costs coins and materials and takes days to finish. Then it makes materials, jobs or power every day and uses workers and power.',function(){return['Coins in store: '+n(S.coins),'Buildings in the queue: '+(S.q?S.q.filter(function(q){return q.t==='build'}).length:0),'Power: '+(elecGen()>=elecUse()?'enough':'SHORT')+', workers ready '+Math.round(laborF()*100)+'%']},'openBuild()','Open Build');
@@ -292,7 +292,7 @@ rule('build',/alternative|plant|mine\b|factory|farm|bakery|port\b|bank|barracks|
 rule('mission',/mission|experience|\bxp\b/i,'Missions and experience','A mission pays coins, gems and experience when its target is met. Missions count what you have built or done since the game began.',function(){const L=(S.missions||[]);const cur=L[S.mi]||null;return['Missions open: '+L.length+', claimed: '+(S.mi||0),'Experience: '+n(S.xp||0),cur?('Now: '+cur.t):'No mission chosen',cur&&cur.rw?('Its reward: '+n(cur.rw.coins||0)+' coins, '+(cur.rw.gems||0)+' gems, '+(cur.rw.xp||0)+' experience'):'']},'openQuests()','Missions');
 rule('warhead',/warhead|nuke|nuclear|missile/i,'Warheads','A warhead is built at the nuclear plant and fired from the war room. Only real nuclear states start with any, and firing one costs reputation with every country.',function(){return['Warheads in store: '+n(S.nukes||0),'Nuclear states start with 3; every other country builds them at the nuclear plant.','Firing one costs reputation and invites sanctions.']},'openNuke46()','War room','Warheads');
 rule('character',/national character|industrial|agrarian|scientific|diplomatic\b/i,'National character','What you build, trade and sign decides your national character. Each axis pays a small bonus and a small cost every day, and the axis with the most points is what the country is called.',function(c){return['This row: '+String(c||'').replace(/\d+/g,'').replace(/\s+/g,' ').trim(),'Points come from what you build and sign; the leading axis names the country.','Every axis trades a bonus for a cost, shown under its name in the National character panel.']},'openChar43()','National character');
-rule('coup',/coup|plot|resignation/i,'Coup risk','Coup risk rises with low mood, an unhappy army and a weak security ministry. At 60% or more a coup can happen and the game ends.',function(){let r=null;try{r=coup16()}catch(e){}let loy='?';try{loy=Math.round(w47().loy)+'%'}catch(e){}return['Coup risk: '+(r==null?'see Politics':Math.round(r)+'%'),'Mood: '+Math.round(S.appr)+'%','Army loyalty: '+loy,'Security ministry level: '+((S.min&&S.min.sec)||0)]},'openPol410()','Politics','Coup risk');
+rule('coup',/coup|plot|resignation/i,'Coup risk','Coup risk rises with low approval, an unhappy army and a weak security ministry. At 60% or more a coup can happen and the game ends.',function(){let r=null;try{r=coup16()}catch(e){}let loy='?';try{loy=Math.round(w47().loy)+'%'}catch(e){}return['Coup risk: '+(r==null?'see Politics':Math.round(r)+'%'),'Approval: '+Math.round(S.appr)+'%','Army loyalty: '+loy,'Security ministry level: '+((S.min&&S.min.sec)||0)]},'openPol410()','Politics','Coup risk');
 rule('volume',/volume|sound effects|haptics|vibration|music/i,'Sound and vibration','The volume slider sets how loud every sound effect and the music are. Haptics adds a short vibration on button presses on a phone.',function(){let v='?';try{const sl=document.querySelector('#setsc input[type=range]');if(sl)v=sl.value+'%'}catch(e){}return['Volume: '+v,'Sound effects and music each have their own on and off switch.','These settings are stored on this device only.']},'openSet22()','Settings','Volume');
 /* pk131: equipment in the Arsenal is a row of its own - Armor, Barrel and Engine each explain themselves */
 rule('equip',/^(Armor|Barrel|Engine)\b[\s\d.,kKmMbB]*$/i,'Equipment','Armor, Barrel and Engine are unit equipment. Each has its own factory in the weapons tab of Buildings, and training a unit uses a fixed number of each.',function(c){const id=X.eqKey||(/barrel/i.test(String(c||''))?'barrel':/engine/i.test(String(c||''))?'engine':'armor');let f=null;try{f=BYID[id]}catch(e){}let uses=[];try{uses=UNITS.filter(function(u){return u.eq&&u.eq[id]}).map(function(u){return u.n+' '+u.eq[id]})}catch(e){}
@@ -369,11 +369,11 @@ X.match=function(c){for(let i=0;i<R.length;i++)if(R[i].re.test(c))return R[i];re
 X.stockRow=function(el){try{const row=el&&el.closest&&el.closest('.rfl');if(!row||!row.closest('.dlg'))return null;const all=[].concat(typeof RES!=='undefined'?RES:[],typeof EQP!=='undefined'?EQP:[]);let hit=null;[].slice.call(row.querySelectorAll('b,span')).forEach(function(e){if(hit||e.children.length)return;const t=(e.textContent||'').trim();const q=all.filter(function(r){return r[1]===t})[0];if(q)hit={id:q[0],name:q[1]}});if(!hit)return null;const sub=row.querySelector('span[style*="opacity:.75"]'),big=row.querySelector('.c b');hit.text=sub?(sub.textContent||'').replace(/\s+/g,' ').trim():'';hit.stock=big?(big.textContent||'').trim():'';return hit}catch(e){return null}};
 X.explain=function(el){
  X.tapLabel=null;X.tapNum=null;X.eqKey=null;
- let hlE=null;try{const cn=el.closest&&el.closest('#topin .cnt[data-tip]'),sc=!cn&&el.closest&&el.closest('#stat .sc');const E=['Gems','Iron','Wood','Population','Treasury'],E2=['Power','Workers','Mood','Army'];if(cn){const i=+cn.getAttribute('data-tip');hlE=E[i]}else if(sc){const i=[].indexOf.call(sc.parentNode.children,sc);hlE=E2[i]}}catch(e){}
+ let hlE=null;try{const cn=el.closest&&el.closest('#topin .cnt[data-tip]'),sc=!cn&&el.closest&&el.closest('#stat .sc');const E=['Gems','Iron','Wood','Population','Treasury'],E2=['Power','Workers','Approval','Army'];if(cn){const i=+cn.getAttribute('data-tip');hlE=E[i]}else if(sc){const i=[].indexOf.call(sc.parentNode.children,sc);hlE=E2[i]}}catch(e){}
  const rr=hlE?null:X.stockRow(el);X.rowKey=rr?rr.id:null;X.rowName=rr?rr.name:null;X.rowText=rr?rr.text:null;const c=hlE||(rr?rr.name+' '+ctxText(el):ctxText(el)),own=(el.textContent||'').trim().slice(0,40);let stk=null;try{if(rr)stk=R.filter(function(q){return q.key==='stock'})[0];else if(el&&el.closest&&el.closest('.stk .sr'))stk=X.match('materials '+((el.closest('.stk .sr').textContent||'')))}catch(e){}const r=stk||(hlE?null:(X.byEl(el)||X.named(c,el)))||X.match(c);
  const num=((X.tapNum?[X.tapNum]:null)||own.match(/[-+]?\d[\d.,]*\s?[kKmMbB%]?/)||(rr&&rr.stock?[rr.stock]:null)||c.match(/[-+]?\d[\d.,]*\s?[kKmMbB%]?/)||[''])[0];
  let lines;if(r){try{lines=Array.isArray(r.lines)?r.lines:r.lines(c,el)}catch(e){lines=['(values unavailable)']}}
- else lines=['This number is part of the screen "'+((document.querySelector('.dlg .bn span')||{}).textContent||'game')+'". It is computed from your current game state each day.','Tap a related label (money, mood, army, relations, price, research) for its full breakdown.'];
+ else lines=['This number is part of the screen "'+((document.querySelector('.dlg .bn span')||{}).textContent||'game')+'". It is computed from your current game state each day.','Tap a related label (money, approval, army, relations, price, research) for its full breakdown.'];
  const ar40=false;let rT=r&&r.title,rH=r&&r.how,rB=r&&r.btn;
  let h='<div style="font-size:12px;margin-bottom:4px">'+'You tapped: '+'<b>'+(hlE?hlE:(rr?rr.name:(X.tapLabel||(r&&r.label)||X.clean(c)||X.clean(own)||'This number'))).replace(/</g,'&lt;')+'</b>'+(num?' (<b>\u2066'+num.trim()+'\u2069</b>)':'')+'</div>'+(r?'<div style="font-size:12px;margin-bottom:4px">'+rH+'</div>':'')+'<div style="font-size:12px;font-weight:700">'+'Right now'+'</div>'+lines.map(function(x){return'<div style="font-size:12px;margin:1px 0">&bull; '+x+'</div>'}).join('');
  X.last={key:r?r.key:'fallback',lines:lines};
@@ -399,12 +399,12 @@ X.rules=R;
 /* ---- test ---- */
 if(/^#p3t40/.test(location.hash)){setTimeout(async function(){const out={err:[],cov:{}};window.addEventListener('error',function(e){out.err.push(String(e.message))});
  try{P3.testGame('EGY');P3.st().tut={i:0,done:1};S.hoff=1;
-  const labels=['Raid risk 12%','Income per day +45','Mood 62%','Tax rate 20%','Food 3.1k','Electricity consumption 1,848','Workers 100%','Population 100.8M','Army 2.5M','Win chance 72%','Relations with France 55','Price 1,200 coins','Research Sawmill 3 days','Gems 440','Rank #11','Iron 13.5k','War exhaustion 12%','Contract price 840','Embassy 4 days','Production per day 5'];
+  const labels=['Raid risk 12%','Income per day +45','Approval 62%','Tax rate 20%','Food 3.1k','Electricity consumption 1,848','Workers 100%','Population 100.8M','Army 2.5M','Win chance 72%','Relations with France 55','Price 1,200 coins','Research Sawmill 3 days','Gems 440','Rank #11','Iron 13.5k','War exhaustion 12%','Contract price 840','Embassy 4 days','Production per day 5'];
   const miss=[];labels.forEach(function(l){const d=document.createElement('div');d.className='row';d.innerHTML='<span>'+l+'</span>';document.body.appendChild(d);const r=X.match(l);if(!r)miss.push(l);d.remove()});
   out.labels=labels.length;out.miss=miss;if(miss.length)out.err.push('unmatched: '+miss.join('; '));
   /* explain popup content */
-  const d=document.createElement('div');d.className='row';d.innerHTML='<span>Mood</span><span>62%</span>';document.body.appendChild(d);const res=X.explain(d.children[1]);d.remove();
-  out.key=res.key;if(res.key!=='mood')out.err.push('wrong rule '+res.key);if(!/Mood now/.test(document.body.innerText))out.err.push('popup missing live values');closeModal();
+  const d=document.createElement('div');d.className='row';d.innerHTML='<span>Approval</span><span>62%</span>';document.body.appendChild(d);const res=X.explain(d.children[1]);d.remove();
+  out.key=res.key;if(res.key!=='mood')out.err.push('wrong rule '+res.key);if(!/Approval now/.test(document.body.innerText))out.err.push('popup missing live values');closeModal();
   /* real screens: share of numbers that get a specific rule */
   const scr={treasury:function(){openTreasury()},resources:function(){openRes(0)},build:function(){openBuild()},army:function(){openArmy()},gov:function(){openGov()},nation:function(){openNation()},war:function(){openWar47()},pop:function(){popRules()},embassy:function(){openEmbassy()},research:function(){openResearch()},rank:function(){openRank29()},trade:function(){openTrade()},missions:function(){openQuests()},arsenal:function(){openArsenal()},char:function(){openChar43()},set:function(){openSet22()},cabinet:function(){openCabinet16()},pol:function(){openPol410()},war18:function(){openWar18()},tradehist:function(){openTradeReport15()}};
   /* pk131: the clearing of #fl/#f1/#f2 between screens is defensive only. closeMain() already empties them on the base tree
@@ -782,7 +782,7 @@ ST.open=function(){ST.reg();const q=Q();const cx=ST.cx();const a=ST.actOf(q.act)
   +'<b style="font-size:13px">Act '+a.roman+': '+a.name+'</b><div style="font-size:11px;opacity:.85;margin-top:2px">'+a.goal+'</div></div>';
  /* live state the act reads */
  h+=P3.row('<span style="opacity:.8">What the story reads right now</span>',
-  '<span style="font-size:11px">Mood '+Math.round(cx.appr)+'% &middot; '+(isFinite(cx.days)?'treasury '+Math.round(cx.days)+' days':'treasury growing')+' &middot; army vs '+P3.name(cx.rival?cx.rival.iso:'')+' '+cx.ra.toFixed(2)+'x'
+  '<span style="font-size:11px">Approval '+Math.round(cx.appr)+'% &middot; '+(isFinite(cx.days)?'treasury '+Math.round(cx.days)+' days':'treasury growing')+' &middot; army vs '+P3.name(cx.rival?cx.rival.iso:'')+' '+cx.ra.toFixed(2)+'x'
   +(cx.weak?' &middot; '+cx.weak.name+' relations '+Math.round(cx.rel(cx.weak.iso)):'')+'</span>');
  /* chapters */
  h+='<div style="margin-top:5px"></div>';
@@ -839,18 +839,18 @@ ST.a({n:1,roman:'I',name:'The first fifty days',
 ST.b({id:'a1_oath',m:'The tone of your first speech sets how the army, the street and your neighbours read you for the whole term.',cat:'politics',from:'Your office',gap:6,hard:8,lapse:12,
  title:'The oath',
  text:'The hall is full and the square outside is fuller. Three drafts of the first speech are on the desk and the country is listening for one sentence: what this government is for.',
- cause:function(c){return 'Day '+c.day+'. Mood stands at '+Math.round(c.appr)+'% and '+(isFinite(c.days)?'the treasury covers about '+Math.round(c.days)+' days of spending':'the treasury does not run out at today\'s income')+'.'},
+ cause:function(c){return 'Day '+c.day+'. Approval stands at '+Math.round(c.appr)+'% and '+(isFinite(c.days)?'the treasury covers about '+Math.round(c.days)+' days of spending':'the treasury does not run out at today\'s income')+'.'},
  adv:{fin:'Every promise in that speech becomes a line in the budget.',ppl:'People remember the first thing you said.',for:'Foreign desks read the speech as a signal.'},
  opts:[{t:'Speak of law and unity',fx:{appr:+3,min:{for:+1},flag:'tone_law'},log:'You opened with law and unity.'},
        {t:'Promise work and bread',fx:{appr:+2,coins:-0.03,flag:'tone_bread'},log:'You promised work and bread.'},
        {t:'Promise order and strength',fx:{appr:-1,army:+0.02,flag:'tone_iron'},log:'You promised order and strength.'}]});
 
-ST.b({id:'a1_books',m:'The treasury decides what you can promise for months. An audit finds money and enemies, a loan buys time and a debt, a payroll cut saves coins and costs mood.',cat:'economy',from:'Treasury',gap:6,hard:15,lapse:14,
+ST.b({id:'a1_books',m:'The treasury decides what you can promise for months. An audit finds money and enemies, a loan buys time and a debt, a payroll cut saves coins and costs approval.',cat:'economy',from:'Treasury',gap:6,hard:15,lapse:14,
  title:'The books you inherited',
  text:'The outgoing finance minister left three folders and no explanation. Revenue is short, the payroll is due in eleven days, and two ministries have stopped answering the phone.',
  cause:function(c){return ST.treHold(c)+' The tax rate is '+c.tax+'%.'},
  need:function(c){return c.days<95||c.day>9},
- adv:{fin:'An audit finds money. It also finds enemies.',ppl:'Wages a week late and the mood turns.',for:'{patron} would lend, with conditions.'},
+ adv:{fin:'An audit finds money. It also finds enemies.',ppl:'Wages a week late and approval drops.',for:'{patron} would lend, with conditions.'},
  opts:[{t:'Order a full audit',fx:{coins:+0.05,appr:-2,flag:'audit'},log:'You ordered a full audit of the ministries.'},
        {t:'Borrow from {patron}',fx:{coins:+0.2,rel:{patron:-2},flag:'debt'},next:{id:'a1_books_due',days:35},log:'You borrowed from {patron} to meet the payroll.'},
        {t:'Cut the payroll now',fx:{coins:+0.06,appr:-4,flag:'cut_payroll'},log:'You cut the public payroll to close the gap.'}]});
@@ -875,7 +875,7 @@ ST.b({id:'a1_neighbour',m:'Your answer on the border market sets the tone with {
 ST.b({id:'a1_cabinet',m:'Keeping the old ministers is cheap and looks like the last government. Replacing them costs money and buys you a machine that answers the phone.',cat:'politics',from:'Your office',gap:5,hard:20,lapse:12,
  title:'The cabinet you inherit',
  text:'Six of your ministers were appointed by the government you beat. Two of them have already offered to stay, which is either loyalty or a way of keeping the cars.',
- cause:function(c){return 'Day '+c.day+'. Mood '+Math.round(c.appr)+'% and '+(isFinite(c.days)?'the treasury covers '+Math.round(c.days)+' days':'the treasury does not run out at today\'s income')+'. The opposition holds '+Math.round(c.opp)+'% of the seats.'},
+ cause:function(c){return 'Day '+c.day+'. Approval '+Math.round(c.appr)+'% and '+(isFinite(c.days)?'the treasury covers '+Math.round(c.days)+' days':'the treasury does not run out at today\'s income')+'. The opposition holds '+Math.round(c.opp)+'% of the seats.'},
  need:function(c){return c.day>=14},
  adv:{fin:'Every new minister arrives with a team and a budget line.',ppl:'The first appointments are read as the real programme.',spy:'Two of the six still report to the party that appointed them.'},
  opts:[{t:'Keep all six in their chairs',fx:{coins:+0.03,min:{eco:-1},appr:-2,flag:'kept_cabinet'},log:'You kept the inherited ministers in their chairs.'},
@@ -910,7 +910,7 @@ ST.b({id:'a1_generals_plot',m:'Quiet talk in the barracks becomes a coup only if
 ST.b({id:'a1_street',m:'Demands met cost coins; demands refused cost calm. The list comes back larger if it is ignored.',cat:'politics',from:'Interior ministry',gap:7,hard:42,lapse:14,
  title:'A list of demands',
  text:'Unions, students and shopkeepers send one page with four demands: wages, the price of {res}, housing, and a date for elections. They are polite. The page has been copied thousands of times.',
- cause:function(c){return 'Mood is at '+Math.round(c.appr)+'% and the opposition holds '+Math.round(c.opp)+'% of the seats.'+(c.short.length?(' Stocks of '+c.short.join(', ')+' are below a third of their peak.'):'')},
+ cause:function(c){return 'Approval is at '+Math.round(c.appr)+'% and the opposition holds '+Math.round(c.opp)+'% of the seats.'+(c.short.length?(' Stocks of '+c.short.join(', ')+' are below a third of their peak.'):'')},
  need:function(c){return c.appr<60||c.short.length>0},
  adv:{ppl:'They asked politely. That is the warning.',fin:'Wages cost money today. A general strike costs more.',spy:'Someone printed those pages with money.'},
  opts:[{t:'Meet the wage demand',cost:{coins:.05},fx:{appr:+5,opp:-2},log:'You met the wage demand of the unions.'},
@@ -924,7 +924,7 @@ ST.b({id:'a1_street_anger',m:'A crowd that keeps coming back is a signal. Talk, 
  opts:[{t:'Settle now, at a higher price',cost:{coins:.07},fx:{appr:+4,opp:-2},log:'You settled with the street at a higher price.'},
        {t:'Clear the square',fx:{appr:-6,opp:+4,flag:'crackdown'},log:'You cleared the square.'}]});
 
-ST.b({id:'a1_subsidy',m:'Bread is the one price everyone can quote from memory. Ending the subsidy saves real money today and costs mood that is hard to win back.',cat:'economy',from:'Treasury',gap:4,hard:44,lapse:12,
+ST.b({id:'a1_subsidy',m:'Bread is the one price everyone can quote from memory. Ending the subsidy saves real money today and costs approval that is hard to win back.',cat:'economy',from:'Treasury',gap:4,hard:44,lapse:12,
  title:'The bread subsidy',
  text:'The subsidy on bread costs more this year than the whole ministry of health. The dealers have already priced in a cut and the queues have not.',
  cause:function(c){return 'The tax rate is '+c.tax+'% and '+(isFinite(c.days)?'the treasury covers '+Math.round(c.days)+' days':'the treasury does not run out at today\'s income')+'. The subsidy is the largest single line in the budget.'},
@@ -937,7 +937,7 @@ ST.b({id:'a1_subsidy',m:'Bread is the one price everyone can quote from memory. 
 ST.b({id:'a1_test',m:'This is the first proof of how you govern under pressure. The country remembers what you did on day one of it.',cat:'crisis',from:'Your office',gap:7,hard:50,lapse:12,
  title:'The first crisis: {crisis}',
  text:'It arrived on a Tuesday and it was not the crisis in the plan. {crisisline} The country is watching how fast you answer.',
- cause:function(c){return 'Mood '+Math.round(c.appr)+'%, '+(isFinite(c.days)?'treasury '+Math.round(c.days)+' days':'treasury growing')+', power balance '+(c.pw>=0?'+':'')+Math.round(c.pw)+' units.'},
+ cause:function(c){return 'Approval '+Math.round(c.appr)+'%, '+(isFinite(c.days)?'treasury '+Math.round(c.days)+' days':'treasury growing')+', power balance '+(c.pw>=0?'+':'')+Math.round(c.pw)+' units.'},
  vars:function(c){
   if(c.pw<0)return{crisis:'the power grid',crisisline:'Demand passed supply, and the first districts went dark on schedule, hour by hour, all evening.'};
   if(c.short.indexOf('food')>=0)return{crisis:'the bread lines',crisisline:'Flour is short in three cities and the queues now start before dawn.'};
@@ -957,7 +957,7 @@ ST.b({id:'a1_test_after',m:'Waiting made it worse, and every extra day costs mor
 ST.b({id:'a1_review',m:'The first review sets your first reputation. It decides which promises people hold you to.',cat:'politics',from:'Your office',gap:5,hard:64,lapse:14,
  title:'The first review',
  text:'Fifty days in. The offices answer the phone again and the country has formed its first opinion of you. The cabinet wants to know what to tell the press.',
- cause:function(c){return 'Day '+c.day+'. Mood '+Math.round(c.appr)+'%, '+(isFinite(c.days)?'treasury '+Math.round(c.days)+' days':'treasury growing')+', army loyalty '+Math.round(c.loy)+(c.weak?(', '+c.weak.name+' relations '+Math.round(c.rel(c.weak.iso))):'')+'.'},
+ cause:function(c){return 'Day '+c.day+'. Approval '+Math.round(c.appr)+'%, '+(isFinite(c.days)?'treasury '+Math.round(c.days)+' days':'treasury growing')+', army loyalty '+Math.round(c.loy)+(c.weak?(', '+c.weak.name+' relations '+Math.round(c.rel(c.weak.iso))):'')+'.'},
  need:function(c){return c.day>=46},
  adv:{ppl:'Say what is true and they forgive the rest.',fin:'A reshuffle costs money and buys time.',for:'The second act starts with what you say here.'},
  opts:[{t:'Claim the turnaround',fx:{appr:+2,flag:'boast'},log:'You claimed the turnaround in public.'},
@@ -981,7 +981,7 @@ ST.a({n:2,roman:'II',name:'The test',
 ST.b({id:'a2_press',m:'The press decides which of your numbers the country hears first. Answering plainly costs you nothing but a promise you will have to keep.',cat:'media',from:'Your office',gap:6,hard:58,lapse:12,
  title:'The press corps',
  text:'The first press conference of the second year is in a room too small for the number of cameras. Three of the questions are about the same file and none of them are about the economy.',
- cause:function(c){return 'Mood '+Math.round(c.appr)+'%, opposition '+Math.round(c.opp)+'% of the seats, '+(isFinite(c.days)?'treasury '+Math.round(c.days)+' days':'treasury growing')+'.'},
+ cause:function(c){return 'Approval '+Math.round(c.appr)+'%, opposition '+Math.round(c.opp)+'% of the seats, '+(isFinite(c.days)?'treasury '+Math.round(c.days)+' days':'treasury growing')+'.'},
  need:function(c){return c.day>=54},
  adv:{ppl:'They will print the first sentence you say and nothing after it.',spy:'Two of the reporters are on somebody else payroll.',for:'Foreign desks read the transcript, not the article.'},
  opts:[{t:'Take every question and answer plainly',fx:{appr:+3,opp:-1,min:{for:+1},flag:'open_press'},log:'You took every question at the press conference and answered plainly.'},
@@ -1011,7 +1011,7 @@ ST.b({id:'a2_price',m:'The price of {res} reaches factories and households alike
 ST.b({id:'a2_square',m:'How you meet the opposition now sets how big the next rally is. Force, talk or delay each have a price.',cat:'politics',from:'Interior ministry',gap:7,hard:88,lapse:12,
  title:'The opposition fills the square',
  text:'{past} The opposition has called a rally and it is larger than the one in the spring. Their speakers now use your own first speech against you.',
- cause:function(c){return 'Mood '+Math.round(c.appr)+'% and the opposition holds '+Math.round(c.opp)+'% of the seats. Their last rally filled the square.'},
+ cause:function(c){return 'Approval '+Math.round(c.appr)+'% and the opposition holds '+Math.round(c.opp)+'% of the seats. Their last rally filled the square.'},
  need:function(c){return c.opp>44||c.appr<52},
  vars:function(c){return{past:F('crackdown')?'The square you cleared in the spring is full again, and this time the cameras are there first.':(F('tone_law')?'You promised them law and unity in your first speech. They have brought both, in writing.':'The crowd is younger than the one in the spring and better organised.')}},
  adv:{ppl:'A rally answered badly becomes a movement.',spy:'Their money comes from three families you know.',for:'Foreign desks are counting the crowd.'},
@@ -1066,7 +1066,7 @@ ST.b({id:'a2_draft_after',m:'A short intake is a discipline problem or a corrupt
 ST.b({id:'a2_storm',m:'This crisis is yours and nobody will blame the past. The way you handle it is the way you will be remembered.',cat:'crisis',from:'Your office',gap:8,hard:112,lapse:12,
  title:'The second crisis: {crisis}',
  text:'{crisisline} This time nobody can say it was inherited, because it happened on your watch and the country knows the difference.',
- cause:function(c){return 'Mood '+Math.round(c.appr)+'%, '+(isFinite(c.days)?'treasury '+Math.round(c.days)+' days':'treasury growing')+', army loyalty '+Math.round(c.loy)+', power balance '+(c.pw>=0?'+':'')+Math.round(c.pw)+'.'},
+ cause:function(c){return 'Approval '+Math.round(c.appr)+'%, '+(isFinite(c.days)?'treasury '+Math.round(c.days)+' days':'treasury growing')+', army loyalty '+Math.round(c.loy)+', power balance '+(c.pw>=0?'+':'')+Math.round(c.pw)+'.'},
  need:function(c){return true},
  vars:function(c){
   if(c.appr<45)return{crisis:'the general strike',crisisline:'Three unions walked out together and the ports stopped loading this morning.'};
@@ -1080,7 +1080,7 @@ ST.b({id:'a2_storm',m:'This crisis is yours and nobody will blame the past. The 
 ST.b({id:'a2_verdict',m:'The verdict closes the second act and sets which road the third act takes. Choose the story you can defend.',cat:'politics',from:'Your office',gap:5,hard:126,lapse:14,
  title:'The verdict of the second act',
  text:'{past} The pressure has not broken the government and it has not passed either. Your office prepares one page for the record, and the next act will be written from it.',
- cause:function(c){return 'Day '+c.day+'. Mood '+Math.round(c.appr)+'%, opposition '+Math.round(c.opp)+'%, army loyalty '+Math.round(c.loy)+(c.rival?(', '+c.rival.name+' relations '+Math.round(c.rel(c.rival.iso))):'')+'.'},
+ cause:function(c){return 'Day '+c.day+'. Approval '+Math.round(c.appr)+'%, opposition '+Math.round(c.opp)+'%, army loyalty '+Math.round(c.loy)+(c.rival?(', '+c.rival.name+' relations '+Math.round(c.rel(c.rival.iso))):'')+'.'},
  need:function(c){return c.day>=100},
  vars:function(c){return{past:F('ban')||F('crackdown')?'You have used the police more than once this year and the record shows it.':(F('honest')?'You told the country the truth at the first review, and it bought you room now.':'You have governed by reaction since the spring, and the file says so.')}},
  adv:{ppl:'Write it honestly. The next act will quote it.',fin:'A stable year is worth more than a good month.',for:'Your partners want to know if you survive.'},
@@ -1141,7 +1141,7 @@ ST.a({n:3,roman:'III',name:'The long game',
 ST.b({id:'a3_plan',m:'The plan commits the coins and the years ahead. A bold plan can fail visibly; a safe plan leaves the country where it is.',cat:'politics',from:'Your office',gap:7,hard:134,lapse:14,
  title:'The plan',
  text:'{past} Your office has drawn up a five year plan and it fits on one page, which is the problem: it can only lead with one thing.',
- cause:function(c){return 'Day '+c.day+'. Mood '+Math.round(c.appr)+'%, '+(isFinite(c.days)?'treasury '+Math.round(c.days)+' days':'treasury growing')+', army loyalty '+Math.round(c.loy)+'.'},
+ cause:function(c){return 'Day '+c.day+'. Approval '+Math.round(c.appr)+'%, '+(isFinite(c.days)?'treasury '+Math.round(c.days)+' days':'treasury growing')+', army loyalty '+Math.round(c.loy)+'.'},
  need:function(c){return c.day>=128},
  vars:function(c){return{past:F('held')?'You wrote that the country held, and people have started to believe it.':(F('rebuild')?'You wrote that the state needs rebuilding, and the ministries are waiting to see if you meant it.':'You wrote nothing at the end of the second act, and the vacuum has been filled by other people\'s plans.')}},
  adv:{fin:'Whatever leads gets the budget. Whatever follows gets the leftovers.',war:'A plan with no army behind it is a leaflet.',ppl:'They want to see the first result in a year, not in five.'},
@@ -1184,7 +1184,7 @@ ST.b({id:'a3_tax',m:'A wider base collects from everyone and is unpopular. A low
 ST.b({id:'a3_vote',m:'The date of the election is also the date of your judgment. Early, on time or late each carries a political price.',cat:'politics',from:'Interior ministry',gap:7,hard:172,lapse:14,
  title:'The election date',
  text:'{past} The constitution says the vote is due this year and the opposition has begun to say the date out loud.',
- cause:function(c){return 'Mood '+Math.round(c.appr)+'% and the opposition holds '+Math.round(c.opp)+'% of the seats.'},
+ cause:function(c){return 'Approval '+Math.round(c.appr)+'% and the opposition holds '+Math.round(c.opp)+'% of the seats.'},
  need:function(c){return c.day>=150},
  vars:function(c){return{past:F('ban')||F('crackdown')?'You banned their rally once, so every word you say about fairness is now compared with that.':(F('cover_up')?'The minister you protected is still in the papers.':'You have not given them a reason to doubt a fair count.')}},
  adv:{ppl:'A fair count you lose is better than a count nobody believes.',spy:'Their organisation is thin outside the cities.',fin:'A campaign costs money from both sides.'},
@@ -1206,7 +1206,7 @@ ST.b({id:'a3_graft',m:'This time the file came from your own side. Protecting yo
 ST.b({id:'a3_emigration',m:'Paying them to stay costs the treasury. Letting them go costs the plan. Binding them costs you the young.',cat:'politics',from:'Your office',gap:6,hard:168,lapse:14,
  title:'The ones who leave',
  text:'Three foreign companies and a hospital in the Gulf are recruiting the engineers your plan is built on. The passport office has a queue and the universities have started counting who did not come back.',
- cause:function(c){return 'Mood '+Math.round(c.appr)+'%, opposition '+Math.round(c.opp)+'% of the seats, '+(isFinite(c.days)?'treasury '+Math.round(c.days)+' days':'treasury growing')+'. The plan needs the engineers the country is exporting.'},
+ cause:function(c){return 'Approval '+Math.round(c.appr)+'%, opposition '+Math.round(c.opp)+'% of the seats, '+(isFinite(c.days)?'treasury '+Math.round(c.days)+' days':'treasury growing')+'. The plan needs the engineers the country is exporting.'},
  need:function(c){return c.day>=160},
  adv:{ppl:'They are not leaving because they are poor. They are leaving because nothing here is finished.',fin:'A graduate who leaves takes the cost of his education with him.',for:'Every one of them is a reference for somebody else country.'},
  opts:[{t:'Match what they are offered abroad',cost:{coins:.06},fx:{appr:+3,min:{eco:+1},flag:'keep_talent'},log:'You matched the foreign offers and kept the engineers.'},
@@ -1216,7 +1216,7 @@ ST.b({id:'a3_emigration',m:'Paying them to stay costs the treasury. Letting them
 ST.b({id:'a3_winter',m:'The cold tests whether the plan was real. Spending now protects people and the treasury; saving leaves them cold.',cat:'crisis',from:'Your office',gap:7,hard:200,lapse:14,
  title:'The hard winter',
  text:'The cold came three weeks early. {winterline} It is the kind of crisis that checks whether the plan was real.',
- cause:function(c){return (isFinite(c.days)?'Treasury '+Math.round(c.days)+' days':'Treasury growing')+', mood '+Math.round(c.appr)+'%, power balance '+(c.pw>=0?'+':'')+Math.round(c.pw)+(c.short.length?', and '+c.short.join(' and ')+' stocks are low.':'.')},
+ cause:function(c){return (isFinite(c.days)?'Treasury '+Math.round(c.days)+' days':'Treasury growing')+', approval '+Math.round(c.appr)+'%, power balance '+(c.pw>=0?'+':'')+Math.round(c.pw)+(c.short.length?', and '+c.short.join(' and ')+' stocks are low.':'.')},
  need:function(c){return c.day>=186},
  vars:function(c){return{winterline:F('path_industry')?'The new plant needs power and the grid is short, so the factory and the households are competing for the same fuel.':(F('path_army')?'The army has fuel in its depots and the cities do not, and the whole country can see it.':'Your treaties promised supplies, and now they are being asked for.')}},
  adv:{fin:'Cheap now, impossible in January.',ppl:'They will remember who was cold.',war:'The depots can be opened for a week and refilled.'},
@@ -1227,7 +1227,7 @@ ST.b({id:'a3_winter',m:'The cold tests whether the plan was real. Spending now p
 ST.b({id:'a3_verdict',m:'The verdict sets the last act. What you chose in the plan, the border and the vote shapes what comes next.',cat:'politics',from:'Your office',gap:5,hard:226,lapse:14,
  title:'The verdict of the third act',
  text:'{past} The plan has had its year. Your office prepares one page for the record, and the final act will be written from it.',
- cause:function(c){return 'Day '+c.day+'. Mood '+Math.round(c.appr)+'%, opposition '+Math.round(c.opp)+'%, army loyalty '+Math.round(c.loy)+', '+(isFinite(c.days)?'treasury '+Math.round(c.days)+' days':'treasury growing')+'.'},
+ cause:function(c){return 'Day '+c.day+'. Approval '+Math.round(c.appr)+'%, opposition '+Math.round(c.opp)+'%, army loyalty '+Math.round(c.loy)+', '+(isFinite(c.days)?'treasury '+Math.round(c.days)+' days':'treasury growing')+'.'},
  need:function(c){return c.day>=210},
  vars:function(c){return{past:F('path_industry')?'The industry plan has smoke on the horizon and bills on the desk.':(F('path_army')?'The army plan has a stronger line and a thinner budget.':'The trade plan has more friends and fewer things made at home.')}},
  adv:{ppl:'Write what happened, not what you promised.',fin:'The last act inherits whatever this page admits.',for:'Partners read this to decide whether to wait you out.'},
@@ -1268,7 +1268,7 @@ ST.a({n:4,roman:'IV',name:'What you leave',
 ST.b({id:'a4_budget',m:'The last budget is the one that outlives you. Every line you protect is a line somebody else loses.',cat:'economy',from:'Treasury',gap:7,hard:218,lapse:14,
  title:'The last budget',
  text:'The last budget of this government is being drafted in a room with too many people in it. Every ministry has a queue and a case, and the number at the bottom of the page is the only one that matters.',
- cause:function(c){return (isFinite(c.days)?'The treasury covers '+Math.round(c.days)+' days of spending':'The treasury does not run out at today\'s income')+', mood is '+Math.round(c.appr)+'%, and army loyalty is '+Math.round(c.loy)+' of 100.'},
+ cause:function(c){return (isFinite(c.days)?'The treasury covers '+Math.round(c.days)+' days of spending':'The treasury does not run out at today\'s income')+', approval is '+Math.round(c.appr)+'%, and army loyalty is '+Math.round(c.loy)+' of 100.'},
  need:function(c){return c.day>=214},
  adv:{fin:'A solvent country is the only gift that is never returned.',ppl:'They will remember what you protected in the last year.',war:'The army reads the last budget as a promise about the next government.'},
  opts:[{t:'Balance the books and cut the ministries',fx:{coins:+0.09,appr:-4,min:{eco:-1},loy:-2,flag:'budget_cut'},log:'You balanced the last budget and cut the ministries.'},
@@ -1278,7 +1278,7 @@ ST.b({id:'a4_budget',m:'The last budget is the one that outlives you. Every line
 ST.b({id:'a4_heir',m:'Naming a successor secures the country after you and weakens you today. Silence keeps power and leaves a gap.',cat:'politics',from:'Your office',gap:7,hard:244,lapse:14,
  title:'The question of who comes next',
  text:'{past} For the first time someone has said the word succession in a room you were not in.',
- cause:function(c){return 'Day '+c.day+'. Mood '+Math.round(c.appr)+'%, opposition '+Math.round(c.opp)+'%, army loyalty '+Math.round(c.loy)+'.'},
+ cause:function(c){return 'Day '+c.day+'. Approval '+Math.round(c.appr)+'%, opposition '+Math.round(c.opp)+'%, army loyalty '+Math.round(c.loy)+'.'},
  need:function(c){return c.day>=236},
  vars:function(c){return{past:F('postponed')||F('managed_vote')?'You never let the vote decide anything you could not manage, so the ones who counted on that are already organising.':'The way you ran the last vote gave the country a habit, and habits are hard to retire.'}},
  adv:{ppl:'They want a name and a date.',spy:'Two of your ministers are telling people they are ready.',war:'The army will back whoever pays the officers.'},
@@ -1322,7 +1322,7 @@ ST.b({id:'a4_archive',m:'Opening the files rewrites your record and costs allies
 ST.b({id:'a4_congress',m:'The machine that won you two elections is the same machine that will choose your successor. Feeding it costs money. Opening it costs the machine.',cat:'politics',from:'Party headquarters',gap:6,hard:258,lapse:14,
  title:'The party congress',
  text:'The party meets next month and the machine has three requests: money for the district offices, the candidate lists left alone, and a promise that the next government remembers who built this one.',
- cause:function(c){return 'Mood '+Math.round(c.appr)+'%, opposition '+Math.round(c.opp)+'% of the seats, '+(isFinite(c.days)?'treasury '+Math.round(c.days)+' days':'treasury growing')+'. The party holds the offices that count the votes.'},
+ cause:function(c){return 'Approval '+Math.round(c.appr)+'%, opposition '+Math.round(c.opp)+'% of the seats, '+(isFinite(c.days)?'treasury '+Math.round(c.days)+' days':'treasury growing')+'. The party holds the offices that count the votes.'},
  need:function(c){return c.day>=254},
  adv:{fin:'The districts cost more every year and deliver less every year.',spy:'Two district chairs are counting delegates for a candidate you have not met.',ppl:'Nobody outside this building can name the people asking.'},
  opts:[{t:'Fund the machine and leave the lists alone',cost:{coins:.05},fx:{appr:+2,opp:+2,flag:'party_funded'},log:'You funded the party machine and left the lists alone.'},
@@ -1332,7 +1332,7 @@ ST.b({id:'a4_congress',m:'The machine that won you two elections is the same mac
 ST.b({id:'a4_last',m:'The last crisis lands in the quiet month, and the country is looking at you. It is the last test and the one people will retell.',cat:'crisis',from:'Your office',gap:7,hard:300,lapse:14,
  title:'The last crisis: {crisis}',
  text:'{crisisline} It lands in the one month you hoped would be quiet, and the country is looking at who is in the chair.',
- cause:function(c){return 'Mood '+Math.round(c.appr)+'%, '+(isFinite(c.days)?'treasury '+Math.round(c.days)+' days':'treasury growing')+', army loyalty '+Math.round(c.loy)+', opposition '+Math.round(c.opp)+'%.'},
+ cause:function(c){return 'Approval '+Math.round(c.appr)+'%, '+(isFinite(c.days)?'treasury '+Math.round(c.days)+' days':'treasury growing')+', army loyalty '+Math.round(c.loy)+', opposition '+Math.round(c.opp)+'%.'},
  need:function(c){return c.day>=290},
  vars:function(c){
   if(c.loy<45)return{crisis:'the barracks standoff',crisisline:'A garrison refused an order at dawn and two units have not reported in.'};
@@ -1346,7 +1346,7 @@ ST.b({id:'a4_last',m:'The last crisis lands in the quiet month, and the country 
 ST.b({id:'a4_final',m:'The last page is the first line anyone will read about this government. Choose what you want written.',cat:'politics',from:'Your office',gap:5,hard:330,lapse:20,
  title:'What you leave',
  text:'{past} The last page is yours. It will be the first line anyone reads about this government.',
- cause:function(c){return 'Day '+c.day+'. Mood '+Math.round(c.appr)+'%, opposition '+Math.round(c.opp)+'%, army loyalty '+Math.round(c.loy)+', '+(isFinite(c.days)?'treasury '+Math.round(c.days)+' days':'treasury growing')+'.'},
+ cause:function(c){return 'Day '+c.day+'. Approval '+Math.round(c.appr)+'%, opposition '+Math.round(c.opp)+'%, army loyalty '+Math.round(c.loy)+', '+(isFinite(c.days)?'treasury '+Math.round(c.days)+' days':'treasury growing')+'.'},
  need:function(c){return c.day>=318},
  vars:function(c){return{past:F('heir_open')?'You set a date for an open contest, so the country knows when it will choose.':(F('heir_party')?'You named your successor, so the country knows who it is being asked to accept.':'You never answered the question of who comes next, so the last page has to.')}},
  adv:{ppl:'They want to know it was for something.',fin:'A solvent country is the only gift that is never returned.',war:'The army will take your word to the grave if it can.'},
@@ -1478,7 +1478,7 @@ ST.open=function(){ST.reg();const q=ST.q();const cx=ST.cx();const a=ST.actOf(q.a
  let h='<div style="background:rgba(255,255,255,.5);border:1px solid rgba(120,90,30,.35);border-radius:8px;padding:6px 8px;margin-bottom:6px"><b style="font-size:13px">'+U('Act')+' '+ST.actW(a)+': '+ST.actT(a,'name')+'</b><div style="'+sm+';opacity:.85;margin-top:2px">'+ST.actT(a,'goal')+'</div></div>';
  const rv=cx.rival?P3.name(cx.rival.iso):'';
  h+='<div style="'+sm+';background:rgba(255,255,255,.4);border-radius:6px;padding:5px 7px;margin-bottom:4px"><b>'+U('What the story reads right now')+'</b><div style="margin-top:2px;line-height:1.5">'
-  +('Mood '+Math.round(cx.appr)+'% &middot; '+(isFinite(cx.days)?'treasury '+Math.round(cx.days)+' days':'treasury growing')+' &middot; army vs '+rv+' '+cx.ra.toFixed(2)+'x'+(cx.weak?' &middot; '+cx.weak.name+' relations '+Math.round(cx.rel(cx.weak.iso)):''))+'</div></div>';h+='<!--NX-->';
+  +('Approval '+Math.round(cx.appr)+'% &middot; '+(isFinite(cx.days)?'treasury '+Math.round(cx.days)+' days':'treasury growing')+' &middot; army vs '+rv+' '+cx.ra.toFixed(2)+'x'+(cx.weak?' &middot; '+cx.weak.name+' relations '+Math.round(cx.rel(cx.weak.iso)):''))+'</div></div>';h+='<!--NX-->';
  a.chapters.forEach(function(id,i){const b=ST.byId(id);if(!b)return;const d=q.done[id];const tk=ST.tk(b,cx);
   let ev=null;try{ev=EVENTS.find(function(e){return e.id===id})}catch(e){}
   const title=tok10((ev&&ev.title)||b.title,tk);
@@ -1617,7 +1617,7 @@ ST.ending=function(){const d=ST.endingData();if(!d)return false;
  const cols=(window.innerWidth||900)>=560?5:3;
  h+='<div style="display:grid;grid-template-columns:repeat('+cols+',minmax(0,1fr));gap:5px;margin-bottom:6px">'
   +stat('Day',N(d.day))
-  +stat('Mood',N(Math.round(cx.appr)+'%'))
+  +stat('Approval',N(Math.round(cx.appr)+'%'))
   +stat('Opposition',N(Math.round(cx.opp)+'%'))
   +stat('Army loyalty',N(Math.round(cx.loy)))
   +stat('Treasury',isFinite(cx.days)?N(Math.round(cx.days))+' days':'growing')+'</div>';
@@ -1893,10 +1893,10 @@ LB.cx=function(c){const x=ST.cx();const k=c||(function(){try{return ctx10()||{}}
 const ratio=function(x){return (Math.round(x.ra*10)/10).toFixed(1)};
 
 /* ================= the 20 events ================= */
-LB.e({id:'lb_bread',m:'Dear bread angers the poor first and the capital soon after. Subsidies cost coins now; waiting costs mood and trust.',cat:'economy',w:2,cd:70,
+LB.e({id:'lb_bread',m:'Dear bread angers the poor first and the capital soon after. Subsidies cost coins now; waiting costs approval and trust.',cat:'economy',w:2,cd:70,
  when:function(x){return x.fpct<60&&x.appr<72},
- c:function(x){return 'Your food stock is at '+x.fpct+'% of its peak and mood is '+r0(x.appr)+'%.'},
- t:'Bread prices jump',x:'Bakeries in the big cities have raised the price of bread twice this month. Queues form before dawn and the mood in the poor districts is turning.',
+ c:function(x){return 'Your food stock is at '+x.fpct+'% of its peak and approval is '+r0(x.appr)+'%.'},
+ t:'Bread prices jump',x:'Bakeries in the big cities have raised the price of bread twice this month. Queues form before dawn and approval in the poor districts is slipping.',
  opts:[{t:'Subsidize bread',cost:{coins:.04},fx:{appr:+3},log:'You subsidized bread.'},
        {t:'Import grain',cost:{coins:.06},fx:{res:{food:+0.2},appr:+1},log:'You imported grain to calm the bakeries.'},
        {t:'Wait it out',fx:{appr:-3},log:'You left the bread price alone.'}]});
@@ -1909,7 +1909,7 @@ LB.e({id:'lb_invest',m:'The money arrives at once, but a seat on your port board
        {t:'Offer a smaller stake',fx:{coins:+0.05,rel:{patron:+1}},log:'You sold a small stake in the ports.'},
        {t:'Decline',fx:{prestige:+1,appr:+1},log:'You kept the ports in national hands.'}]});
 
-LB.e({id:'lb_windfall',m:'Extra money is spent once. A reserve cushions the next crisis, lower taxes lift mood, and a ministry you refuse will remember.',cat:'economy',w:1.5,cd:80,
+LB.e({id:'lb_windfall',m:'Extra money is spent once. A reserve cushions the next crisis, lower taxes lift approval, and a ministry you refuse will remember.',cat:'economy',w:1.5,cd:80,
  when:function(x){return x.days>110},
  c:function(x){return (isFinite(x.days)?'The treasury covers '+r0(x.days)+' days of spending':'The treasury does not run out at today\'s income')+', well above a safe cushion.'},
  t:'A surplus after a strong quarter',x:'The finance ministry reports more money than the budget needs. Every ministry already has a plan for it.',
@@ -1927,7 +1927,7 @@ LB.e({id:'lb_taxcheat',m:'Closing the gap raises revenue and angers big firms. L
 
 LB.e({id:'lb_youth',m:'Jobless graduates with a loud letter give the opposition its best argument. A real answer now is cheaper than a movement later.',cat:'politics',w:2,cd:70,
  when:function(x){return x.appr<62&&x.opp>40},
- c:function(x){return 'Mood is '+r0(x.appr)+'% and the opposition holds '+r0(x.opp)+' points.'},
+ c:function(x){return 'Approval is '+r0(x.appr)+'% and the opposition holds '+r0(x.opp)+' points.'},
  t:'Graduates write an open letter',x:'Thousands of graduates have no work. Their letter is read in every café, and the opposition has offered to carry it to parliament.',
  opts:[{t:'Launch a jobs programme',cost:{coins:.05},fx:{appr:+4},log:'You launched a jobs programme for graduates.'},
        {t:'Open army recruitment',cost:{coins:.03},fx:{army:+0.02,appr:+1},log:'You opened army recruitment to graduates.'},
@@ -1975,7 +1975,7 @@ LB.e({id:'lb_transit',m:'Letting the trucks pass earns goodwill with the sender 
 
 LB.e({id:'lb_refugees',m:'Opening the border costs food and housing and wins standing abroad. Closing it saves money and leaves the camps as the story of your border.',cat:'diplomacy',w:2,cd:80,
  when:function(x){return x.warNear&&x.nb},
- c:function(x){return 'There is a war near your borders and mood stands at '+r0(x.appr)+'%.'},
+ c:function(x){return 'There is a war near your borders and approval stands at '+r0(x.appr)+'%.'},
  t:'Families flee the fighting near {nb}',x:'Families from the war zone are gathering at your border crossings. Local towns are divided on what to do.',
  opts:[{t:'Open the border',cost:{coins:.03},fx:{pop:+0.01,appr:-2,prestige:+2},log:'You opened the border to families fleeing the war.'},
        {t:'Camps near the border only',cost:{coins:.02},fx:{prestige:+1},log:'You set up camps near the border.'},
@@ -1991,7 +1991,7 @@ LB.e({id:'lb_donor',m:'Matching the gift builds something that lasts for decades
 
 LB.e({id:'lb_fever',m:'Early action in the old districts is cheap and stops the spread. Late action is expensive and costs workers and trust.',cat:'health',w:1.5,cd:70,
  when:function(x){return x.appr<70&&x.day>30&&x.hea<=2},
- c:function(x){return 'The health ministry stands at level '+r0(x.hea)+' and mood is '+r0(x.appr)+'%.'},
+ c:function(x){return 'The health ministry stands at level '+r0(x.hea)+' and approval is '+r0(x.appr)+'%.'},
  t:'A fever spreads in the crowded districts',x:'Clinics in the old districts are full by noon. Doctors say it will reach the rest of the city within weeks.',
  opts:[{t:'Open field hospitals',cost:{coins:.06},fx:{min:{hea:+1},appr:+2},log:'You opened field hospitals.'},
        {t:'Quarantine the districts',fx:{min:{hea:+1},appr:-2},log:'You put the affected districts under quarantine.'},
@@ -1999,7 +1999,7 @@ LB.e({id:'lb_fever',m:'Early action in the old districts is cheap and stops the 
 
 LB.e({id:'lb_inquiry',m:'Hiding the figures makes the story bigger. An open review costs a few careers and keeps the rest of the state believable.',cat:'media',w:2,cd:70,
  when:function(x){return x.opp>50&&x.appr<62},
- c:function(x){return 'The opposition holds '+r0(x.opp)+' points and mood is '+r0(x.appr)+'%.'},
+ c:function(x){return 'The opposition holds '+r0(x.opp)+' points and approval is '+r0(x.appr)+'%.'},
  t:'A paper prints the contract figures',x:'A newspaper prints how state contracts were awarded. It names no one, but the whole capital is asking questions.',
  opts:[{t:'Open an inquiry',fx:{appr:+2,prestige:+1,opp:-1},log:'You opened an inquiry into state contracts.'},
        {t:'Press the editor',fx:{appr:-3,opp:-2},log:'You pressed the editor to stop.'},
@@ -2093,7 +2093,7 @@ tok10=function(t,tk){if(tk&&tk.whyE!==undefined&&typeof t==='string'&&t.indexOf(
 /* resolved strings (names filled in) are kept in both languages, so news, toast, chronicle and journal lines made in one language read right after a switch */
 LB.bind=function(d,tk){};
 window.causeGuess10=function(ev,tk){try{const w=(ev&&ev.when)||{};tk=tk||{};const parts=[];
- if(w.appr){const a=Math.round(S.appr);parts.push('Mood stands at '+a+'%'+(w.appr.lt?' (below '+w.appr.lt+'%)':w.appr.gt?' (above '+w.appr.gt+'%)':''))}
+ if(w.appr){const a=Math.round(S.appr);parts.push('Approval stands at '+a+'%'+(w.appr.lt?' (below '+w.appr.lt+'%)':w.appr.gt?' (above '+w.appr.gt+'%)':''))}
  if(w.coinsDays){const pd=perDay();if(pd.coins<0)parts.push('the treasury covers about '+Math.round(S.coins/Math.max(1,-pd.coins))+' days of spending');else parts.push('the treasury does not run out at today\'s income')}
  if(w.short){const cx0=ctx10();const sh=(cx0&&cx0.short)||[];if(sh.length)parts.push('stocks are short of '+sh.map(r=>RESN9[r]||r).join(', '))}
  if(w.elec){parts.push('power made '+Math.round(elecGen())+' against '+Math.round(elecUse())+' used')}
@@ -2481,7 +2481,7 @@ if(/^#p3t87/.test(location.hash)){setTimeout(async function(){const out={err:[]}
     const all=txt.join('\n');
     if(AR.test(all))bad.push('en '+id+': arabic '+(all.match(/.{0,20}[\u0600-\u06FF]+.{0,12}/)||[''])[0])}}
   /* the Treasurer monthly report (a stored English body, not a decision) with the short-power and short-of lines, which only appear in some games */
-  setL('en');S.inbox10=[];S.chron=[];inbox10({cat:'economy',title:'Treasurer: monthly report',from:'Treasurer',body:'<p class="pt" style="font-size:12px">Treasury: <b>5.0k</b>. Income per day: <b>120</b>.</p><p class="pt" style="font-size:12px">Power: 90 made, 95 used (<b style="color:#b02020">short</b>). Mood: 55%. Tax rate: 20.</p><p class="pt" style="font-size:12px;color:#b02020">Short of: iron, wood.</p>'});
+  setL('en');S.inbox10=[];S.chron=[];inbox10({cat:'economy',title:'Treasurer: monthly report',from:'Treasurer',body:'<p class="pt" style="font-size:12px">Treasury: <b>5.0k</b>. Income per day: <b>120</b>.</p><p class="pt" style="font-size:12px">Power: 90 made, 95 used (<b style="color:#b02020">short</b>). Approval: 55%. Tax rate: 20.</p><p class="pt" style="font-size:12px;color:#b02020">Short of: iron, wood.</p>'});
   S.msel11=0;openMail(0);{const d=[].slice.call(document.querySelectorAll('.dlg')).pop();const t=tx(d);out.treasurer=t.slice(0,120);if(AR.test(t))bad.push('treasurer mail: arabic')}closeModal();
   out.decisions=ids.length;out.walks=n;out.mails=mails;out.expiredMails=seenExp;out.leaks=bad.length;const cat={};bad.forEach(function(b){const k=b.replace(/^A\w+>(en|ar) [^:]+: /,'').slice(0,100);cat[k]=(cat[k]||0)+1});out.cats=Object.keys(cat).sort(function(a,b){return cat[b]-cat[a]}).slice(0,14).map(function(k){return cat[k]+'x '+k});out.sample=bad.slice(0,3);
   if(bad.length)out.err.push(bad.length+' leaks, first: '+bad[0]);
@@ -2671,7 +2671,7 @@ const ROLES=[
   bonus:'quiet: no leaks while loyal',miss:'Reports arrive late and thin.'},
  {k:'party',t:'Party chairman',cat:'politics',voice:'Party headquarters',
   wants:'the party kept in power and rewarded',
-  bonus:'+0.02 mood a day',miss:'The party machine works for itself.'},
+  bonus:'+0.02 approval a day',miss:'The party machine works for itself.'},
  {k:'for',t:'Foreign minister',cat:'diplomacy',voice:'Foreign ministry',
   wants:'treaties kept and your word good abroad',
   bonus:'quiet: no resignations while loyal',miss:'Foreign desks ask who speaks for you.'},
@@ -3341,7 +3341,7 @@ const DEMAND={
  party:{cat:'politics',ask:'Fund the districts',
   want:function(){return 'Send the districts the money they were promised before the last vote.'},
   cost:function(){return {coins:Math.max(2000,Math.round((S.coins||0)*.03))}},
-  eff:function(){return 'Public mood rises one point and the branches are back on the doors; the opposition gains two points and calls it buying the next election.'},
+  eff:function(){return 'Public approval rises one point and the branches are back on the doors; the opposition gains two points and calls it buying the next election.'},
   grant:function(){S.appr=Math.min(100,(S.appr||50)+1);S.opp=Math.min(75,(S.opp||45)+2)},
   gain:16,lose:15,loseWhat:'the branches stop answering the ministry',
  refuse:function(){try{p410().cor=Math.min(100,p410().cor+1)}catch(e){}},
@@ -3415,7 +3415,7 @@ const FRAME={
    +'<p class="pt" style="font-size:12px">Grant it and I will say in public that you listened. Refuse and '+D.loseWhat+'.</p>'}}};
 function letterBody(f,D,g){
  const k=f.k,st=stance(k),cost=D.cost();
- const costTxt=cost.coins?money(cost.coins)+' coins':'one point of public mood';
+ const costTxt=cost.coins?money(cost.coins)+' coins':'one point of public approval';
  const mem=g?'<p class="pt" style="font-size:12px"><b>'+(FRAME[k]?FRAME[k].memLab:'What ~he~ remembers')+':</b> '+(g.d>0?'day '+g.d+', '+low(tidy(g.t)):'the day you took office, '+low(tidy(g.t)))+'</p>':'';
  const head='<div style="display:flex;gap:8px;align-items:flex-start">'+portrait(k,54)
   +'<div style="min-width:0"><div style="font-size:13px;font-weight:700">'+f.n+'</div>'
@@ -3433,7 +3433,7 @@ function fireDemand(f){
  const id='p97d'+f.k+'_'+(S.day||0);
  f.dem={id:id,day:S.day||0,open:1,mem:g.t};
  const before=STANCE[stance(f.k)];
- const cost=D.cost(),costTxt=cost.coins?money(cost.coins)+' coins':'one point of public mood';
+ const cost=D.cost(),costTxt=cost.coins?money(cost.coins)+' coins':'one point of public approval';
  const body=letterBody(f,D,g);
  try{inbox10({cat:D.cat,title:f.n+' asks: '+D.ask,from:ROLES[f.k],chd:id,chk:f.k,body:body})}catch(e){}
  try{wnews(f.n+' has asked the president for '+D.ask.toLowerCase()+'.')}catch(e){}
@@ -3446,7 +3446,7 @@ function openLetter(k){
  const f=fig(k),D=DEMAND[k];if(!f||!D)return;
  if(!f.dem||!f.dem.open){try{toast('That letter has been answered')}catch(e){}return}
  const g=grievance(f),cost=D.cost();
- const costTxt=cost.coins?money(cost.coins)+' coins':'one point of public mood';
+ const costTxt=cost.coins?money(cost.coins)+' coins':'one point of public approval';
  const mem=g?'<p class="pt" style="font-size:12px"><b>'+(FRAME[k]?FRAME[k].memLab:'What ~he~ remembers')+':</b> '+(g.d>0?'day '+g.d+', '+low(tidy(g.t)):'the day you took office, '+low(tidy(g.t)))+'</p>':'';
  let h='<div style="display:flex;gap:9px;align-items:flex-start">'+portrait(k,56)
   +'<div style="min-width:0"><div style="font-size:13px;font-weight:700">'+f.n+'</div>'
@@ -3508,7 +3508,7 @@ function showRefuse(f,what,next){
   +'<div style="font-size:12px;margin-top:3px"><i>'+stanceLine(f.k)+'</i></div></div></div>';
  h+='<p class="pt" style="font-size:12px;margin-top:6px"><b>What you asked:</b> '+what+'. <b>What '+V(f.k,'~he~')+' says:</b> not while things stand as they do.</p>';
  if(g)h+='<p class="pt" style="font-size:12px"><b>What '+V(f.k,'~he~')+' remembers:</b> day '+g.d+', '+tidy(g.t)+'</p>';
- h+='<p class="pt" style="font-size:12px"><b>Your choices:</b> overrule '+V(f.k,'~him~')+' and '+V(f.k,'~he~')+' signs, at a cost of 10 loyalty and 1 point of public mood; or leave it and nothing happens. Granting '+V(f.k,'~his~')+' letter, or replacing '+V(f.k,'~him~')+', is the way back.</p>';
+ h+='<p class="pt" style="font-size:12px"><b>Your choices:</b> overrule '+V(f.k,'~him~')+' and '+V(f.k,'~he~')+' signs, at a cost of 10 loyalty and 1 point of public approval; or leave it and nothing happens. Granting '+V(f.k,'~his~')+' letter, or replacing '+V(f.k,'~him~')+', is the way back.</p>';
  h+='<div style="display:flex;gap:6px;margin-top:6px"><div class="btn gold" style="flex:1;font-size:12px;min-height:36px" onclick="P3CH2.overrule(\''+f.k+'\')">Overrule '+V(f.k,'~him~')+'</div><div class="btn green" style="flex:1;font-size:12px" onclick="closeModal()">Leave it</div></div></div>';
  f.pendingNext=next;
  try{fmodal(mdl(h,'min(520px,calc(100% - 16px))'))}catch(e){}
@@ -3549,7 +3549,7 @@ function signAttack(){
      what the player needs to see the refusal coming - and the loyalty figure, the threshold and the cost of an
      overrule are in the tooltip rather than on the screen. */
   d.style.cssText='display:flex;gap:6px;align-items:center;padding:2px 8px;margin:0;height:20px;box-sizing:border-box;border-bottom:1px solid rgba(120,90,30,.3)';
-  d.title='Loyalty '+Math.round(f.loy)+'. A signer below the confidence threshold refuses the order; overruling costs 10 loyalty and 1 public mood.';
+  d.title='Loyalty '+Math.round(f.loy)+'. A signer below the confidence threshold refuses the order; overruling costs 10 loyalty and 1 point of public approval.';
   d.innerHTML=portrait('gen',16)+'<div style="min-width:0;font-size:11px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b>Signed: '+f.n+'</b> &middot; <span style="color:'+STANCE_COL[st]+';font-weight:700">'+STANCE[st]+'</span></div>';
   const hd=box.querySelector('.ahd');
   if(hd&&hd.parentNode)hd.parentNode.insertBefore(d,hd.nextSibling);else box.insertBefore(d,box.firstChild);
@@ -3664,7 +3664,7 @@ function openTalk(k){
  h+='<p class="pt" style="font-size:12px;margin:5px 0 2px"><i>'+stanceLine(k)+'</i></p>';
  h+=P3.bar(f.loy/100,f.loy<TURN?'#b3261e':f.loy>=WITH?'#2a8a3a':'#b8912f');
  if(k==='spy'||k==='opp')h+='<div style="font-size:10.5px;opacity:.82;margin:2px 0 4px">'+V(k,'~He~')+' signs nothing you press: no order, no loan, no law. What '+V(k,'~he~')+' does is write, brief the press, and speak in public.</div>';
- h+='<div style="font-size:11px;margin:2px 0 4px">'+(f.loy>=WITH?'With you: '+(f.k==='gen'?'+2% battle strength':f.k==='fin'?'+2% income':f.k==='party'?'+0.02 mood a day':f.k==='opp'?'opposition seats fall slowly':'a quiet ministry'):f.loy<TURN?'About to turn.':'Steady. No bonus until loyalty passes 70.')+'</div>';
+ h+='<div style="font-size:11px;margin:2px 0 4px">'+(f.loy>=WITH?'With you: '+(f.k==='gen'?'+2% battle strength':f.k==='fin'?'+2% income':f.k==='party'?'+0.02 approval a day':f.k==='opp'?'opposition seats fall slowly':'a quiet ministry'):f.loy<TURN?'About to turn.':'Steady. No bonus until loyalty passes 70.')+'</div>';
  if(f.dem&&f.dem.open){h+='<div style="font-size:11px;padding:4px 6px;border:1px solid #b8912f;border-radius:5px;margin-bottom:4px"><b>'+V(k,'~His~')+' letter is open:</b> '+(DEMAND[k]?DEMAND[k].ask:'')+'.</div>';
  h+='<div style="display:flex;gap:8px;margin:2px 0 5px"><div class="btn green" style="flex:1;font-size:12px;min-height:38px;display:flex;align-items:center;justify-content:center" onclick="P3CH2.answer(\''+k+'\',1)">Grant it</div><div class="btn red" style="flex:1;font-size:12px;min-height:38px;display:flex;align-items:center;justify-content:center" onclick="P3CH2.answer(\''+k+'\',0)">Refuse</div></div>';
  h+='<div style="font-size:10.5px;opacity:.8;margin-bottom:4px">The whole letter, with what '+V(k,'~he~')+' remembers and what it costs, is in the mail. <span style="text-decoration:underline;cursor:pointer;font-weight:700" onclick="P3CH2.letter(\''+k+'\')">Read it</span>.</div>';}

@@ -59,7 +59,7 @@ function dash(){snap();var pd=perDay(),h='';
   function card(t,v,sub,col){return'<div style="flex:1;min-width:0;background:rgba(255,255,255,.55);border:1px solid #b8912f;border-radius:8px;padding:4px 6px"><div style="font-size:10px;opacity:.75">'+t+'</div><div style="font:800 15px system-ui;color:'+(col||'#2a1c05')+'">'+v+'</div><div style="font-size:10px;opacity:.75">'+sub+'</div></div>'}
   var inc=pd.coins||0,mood=Math.round(S.appr||0);
   h+='<div style="display:flex;gap:4px;margin-bottom:4px">'+card('Treasury',fmt(S.coins),(inc>=0?'+':'-')+fmt(Math.abs(Math.round(inc)))+' per day',inc>=0?'#2a8a3a':'#b3261e')
-    +card('People',fmt(Math.round(S.pop)),'rank '+rank('pop'))+card('Army',fmt(Math.round(CD[MY].army||0)),'rank '+rank('army'))+card('Mood',mood+'%',mood>=70?'calm':mood>=45?'uneasy':'unrest',mood>=45?'#2a8a3a':'#b3261e')+'</div>';
+    +card('People',fmt(Math.round(S.pop)),'rank '+rank('pop'))+card('Army',fmt(Math.round(CD[MY].army||0)),'rank '+rank('army'))+card('Approval',mood+'%',mood>=70?'calm':mood>=45?'uneasy':'unrest',mood>=45?'#2a8a3a':'#b3261e')+'</div>';
   h+=head('Resources (bar: days of cover when falling, stock vs 30 days of output when growing)');
   RES.forEach(function(rr){var id=rr[0],net=pd[id]||0,st=(S.res&&S.res[id])||0,w=0,col='#8a8a8a',tag='';
     if(st<=0){tag='empty'}
