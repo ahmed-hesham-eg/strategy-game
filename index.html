@@ -724,7 +724,7 @@ input{user-select:text;-webkit-user-select:text}
 
 <!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261207190000"><script src="prem/early60.js?v=20261207190000"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
-<div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+<div id="top"><div id="topin"></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
 <div id="bot"><div id="bl"></div><div id="nav"></div><div id="br"></div></div>
 <div id="avatarw" onclick="openMenu()"></div><div id="flagbtn" onclick="popRules()"><div id="flagw" style="width:100%;height:100%"></div></div>
@@ -1040,7 +1040,9 @@ actThumb=function(k,i){const f=ACT_ART[k]||ACT_ART.embassy;return '<svg viewBox=
 poster=function(k,i){const id='p'+i+k;return '<svg viewBox="0 0 210 370" preserveAspectRatio="xMidYMid slice">'+bg(k,id,210,370)+'<g transform="translate(15 100) scale(1.8)">'+(GL[k]||GL.attack)+'</g></svg>'};
 researchPhoto=function(k,i){const id='r'+i+k;return '<svg viewBox="0 0 210 200" preserveAspectRatio="xMidYMid slice">'+bg(k,id,210,200)+'<g transform="translate(55 35) scale(1.1)">'+(GL[k]||GL.eco)+'</g></svg>'};
 const shield='<path d="M50 6l36 12v28c0 22-16 36-36 46C30 82 14 68 14 46V18z" '+s('#2a3a6a')+'/>';
-avatarSVG=function(){return '<svg viewBox="0 0 100 100" style="width:100%;height:100%;display:block"><rect width="100" height="100" fill="#3a4a72"/><g transform="translate(14 12) scale(.72)">'+shield+'<path d="M50 24l6 14 15 1-12 10 4 15-13-8-13 8 4-15-12-10 15-1z" fill="'+Y+'"/></g></svg>'};
+/* pk138 (map36): the corner disc is the leader's drawn bust in the gold ring, the ref36 idiom, instead of
+   the national emblem. Same face() the rival leaders use, hashed off the country code so it is stable. */
+avatarSVG=function(){try{if(window.LEAD26&&LEAD26.face){const c=MY||'USA';const hh=((c.charCodeAt(0)||65)*7919+(c.charCodeAt(1)||66)*104729+(c.charCodeAt(2)||67)*1299709+17)>>>0;const f=LEAD26.face({h:hh,g:'m'},64);if(f)return f}}catch(e){}return '<svg viewBox="0 0 100 100" style="width:100%;height:100%;display:block"><rect width="100" height="100" fill="#3a4a72"/><g transform="translate(14 12) scale(.72)">'+shield+'<path d="M50 24l6 14 15 1-12 10 4 15-13-8-13 8 4-15-12-10 15-1z" fill="'+Y+'"/></g></svg>'};
 charSVG=function(kind){const doc=kind==='doc';return '<svg viewBox="0 0 200 300" style="width:100%;height:100%;display:block"><defs><linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+(doc?'#2a6a7a':'#52627f')+'"/><stop offset="1" stop-color="#1e2636"/></linearGradient></defs><rect width="200" height="300" fill="url(#cb)"/><g transform="translate(20 70) scale(1.6)">'+(doc?GL.research:shield+'<path d="M50 24l6 14 15 1-12 10 4 15-13-8-13 8 4-15-12-10 15-1z" fill="'+Y+'"/>')+'</g></svg>'};
 })();
 
@@ -1434,6 +1436,18 @@ let RB='war';
 function doRes(r,c,inst){const cs=rcost(RB,r,c),gm=Math.max(1,Math.ceil(cs*.5));if(S.rcur){toast('The lab is busy');return}
   if(inst){if(S.gems<gm){toast('Not enough prestige');return}S.gems-=gm;S.rs[RB][r][c]++;S.rdone++;toast('Researched '+RTREE[RB].rows[r][c])}
   else{const dur=Math.max(1,Math.round(cs*(1-.0*rbonus(RB))));S.rcur={b:RB,r,c,left:dur,total:dur};void 0}closeModal();updHUD();renderBranch()}
+/* build23: the bulb opens the Ministry - the eight buildings that belong to no rail category
+   (port, shipyard, railhub, spaceport, lab, bank, barracks, airbase), with Chains one tap away.
+   Embassy is not in here: the reference builds it from the foreign country's own sheet (GAPS G33). */
+function openMinistry(){const ids=BLD.filter(function(x){return x.cat==='x'&&x.id!=='embassy'});
+  let b='<div class="bn"><span>Ministry</span></div><div class="bwrap"><div class="sbody"><div class="bgrid">';
+  ids.forEach(function(x){const n=S.bcnt[x.id]||0,q=S.bq[x.id]||0,r=Object.keys(x.cost)[0];
+    b+='<div class="bcard" onclick="openBuildModal(\''+x.id+'\')"><div class="pcard2"><div class="tip" onclick="event.stopPropagation();infoBld(\''+x.id+'\')">i</div><div class="bcnt">'+fmt(n)+(q?' <span class="grn">+'+q+'</span>':'')+'</div><div class="bart">'+bArt(x.id,100,70)+'</div><div class="bchip">'+ic(r==='coins'?'coin':r,16)+' '+fmt(x.cost[r])+'</div></div><div class="bname">'+x.n+'</div></div>'});
+  b+='</div><div style="text-align:center;font:600 13px Georgia,serif;color:#5a4a28;margin:10px 0 2px">Foreign</div><div class="bgrid">';
+  ['embassy'].forEach(function(id){const x=BYID[id];if(!x)return;const n=S.bcnt[id]||0,q=S.bq[id]||0,r=Object.keys(x.cost)[0];
+    b+='<div class="bcard" onclick="openBuildModal(\''+id+'\')"><div class="pcard2"><div class="tip" onclick="event.stopPropagation();infoBld(\''+id+'\')">i</div><div class="bcnt">'+fmt(n)+(q?' <span class="grn">+'+q+'</span>':'')+'</div><div class="bart">'+bArt(id,100,70)+'</div><div class="bchip">'+ic(r==='coins'?'coin':r,16)+' '+fmt(x.cost[r])+'</div></div><div class="bname">'+x.n+'</div></div>'});
+  b+='</div></div></div><div class="bonus" onclick="openChain()">'+ic('bulb',14)+' Chains</div>';
+  fshow('ministry',dlg(b,{cls:'bdlg',w:'min(70vw,920px)'}),{re:openMinistry})}
 function openChain(){RB='eco';renderBranch()}
 /* ================= ARMY ================= */
 function openArmy(){renderArmy()}
@@ -1536,7 +1550,9 @@ function setNav(g,tab){let h='';
 function updHUD(){
   const cnt=(i,v,x,fn)=>'<div class="cnt" '+(fn?'onclick="'+fn+'"':'')+'>'+i+v+(x||'')+'</div>',sep='<i class="sep"></i>';
   const h=[cnt(ic('gem',20),fc(S.gems)),cnt(tri('iron')+ic('iron',20),fmt(S.res.iron),'','openRes(0)'),cnt(tri('wood')+ic('wood',20),fmt(S.res.wood),'','openRes(0)'),cnt(ic('head',20),fmt(S.pop),'<small>'+sgn(S.popDelta)+'</small>','popRules()'),cnt(ic('coin',20),fmt(S.coins),'<small>'+sgn(perDay().coins)+'</small>')].join(sep);
-  $('#topin').innerHTML=h;
+  $('#topin').innerHTML=h+'<div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
+  try{const av=document.getElementById('armv');if(av)av.innerHTML=ic('arm',13)+'<span>'+fmt(armyPower())+'</span>'}catch(e){}
+  try{const vp=document.getElementById('vip26');if(vp){const xp=S.xp||0,lv=(typeof lvl16==='function')?lvl16():1,maxlv=(window.CFG14&&CFG14.maxLevel)||10,per=(window.CFG14&&CFG14.xpPerLevel)||15;vp.querySelector('.vl').textContent='LV '+lv;vp.querySelector('.vb i').style.width=(lv>=maxlv?100:Math.round((xp%per)/per*100))+'%'}}catch(e){}
   $('#date').textContent=dstr();
   $('#ringlab i').style.width=(S.rcur?Math.round(100*(1-S.rcur.left/S.rcur.total)):0)+'%';
   $('#ringrock i').style.width=Math.round(spaceProg()*100)+'%';
@@ -1652,11 +1668,11 @@ function openRes(full,sel){
 function setNavMain(i){setNav(null);const h=$('#nav').children[i];if(h){h.classList.add('on')}}
 function renderBuild(){
   let b='<div class="bn"><span>'+(BC==='p'?(surplus()<0?'<span style="color:#b01818">Electricity deficit: '+(-surplus())+'</span>':'Electricity surplus: '+surplus())+' '+ic('bolts',16):'Production per day: '+prodLine(BC))+'</span></div><div class="bwrap"><div class="btabs">';
-  CATS.forEach(c=>{b+='<div class="btab'+(BC===c[0]?' on':'')+'" onclick="BC=\''+c[0]+'\';renderBuild()">'+ic(c[1],22)+'</div>'});
-  b+='<div class="btab" onclick="openChain()">'+ic('bulb',22)+'</div></div><div class="sbody"><div class="bgrid">';
+  CATS.filter(function(c){return c[0]!=='x'}).forEach(c=>{b+='<div class="btab'+(BC===c[0]?' on':'')+'" onclick="BC=\''+c[0]+'\';renderBuild()">'+ic(c[1],22)+'</div>'});
+  b+='<div class="btab" onclick="openMinistry()">'+ic('bulb',22)+'</div></div><div class="sbody"><div class="bgrid">';
   BLD.filter(x=>x.cat===BC).forEach(x=>{const n=S.bcnt[x.id];const q=S.bq[x.id]||0;
     const chipT=(function(){const r=Object.keys(x.cost)[0];return ic(r==='coins'?'coin':r,16)+' '+fmt(x.cost[r])})();
-    b+='<div class="bcard" onclick="openBuildModal(\''+x.id+'\')"><div class="pcard2"><div class="tip" onclick="event.stopPropagation();infoBld(\''+x.id+'\')">i</div><div class="bcnt">'+fmt(n)+(q?' <span class="grn">+'+q+'</span>':'')+'</div><div class="bart">'+bArt(x.id,100,70)+'</div><div class="bchip">'+chipT+'</div></div><div class="bname">'+x.n+(x.cat==='p'?'<div style="font-size:.7em;opacity:.85">'+ic('bolt',11)+' +'+x.elec+' each</div>':'')+'</div></div>'});
+    b+='<div class="bcard" onclick="openBuildModal(\''+x.id+'\')"><div class="pcard2"><div class="tip" onclick="event.stopPropagation();infoBld(\''+x.id+'\')">i</div><div class="bcnt">'+fmt(n)+(q?' <span class="grn">+'+q+'</span>':'')+'</div><div class="bart">'+bArt(x.id,100,70)+'</div><div class="bchip">'+chipT+'</div></div><div class="bname">'+x.n+'</div></div>'});
   b+='</div></div></div><div class="bonus" onclick="openBonus()">'+ic('tria',14)+ic('info',16)+'Bonuses</div>';
   fshow('build',dlg(b,{cls:'bdlg',w:'min(70vw,920px)'}),{re:renderBuild});setNavMain(3)}
 function infoBld(id){const b=BYID[id];fmodal(mdl('<div class="bn"><span>'+b.n+'</span></div><div class="mbody"><div class="mth bart">'+bArt(id,160,120)+'</div><div class="pt">'+b.info+'<br><br>'+(b.elec?'Gives '+b.elec+' electricity each.':'Uses '+b.use+' electricity each.')+'<br>Builds in '+b.days+' days.</div></div><div class="mfoot"><div class="btn green" onclick="closeModal()">Close</div></div>','min(520px,calc(100% - 16px))'))}
@@ -2061,10 +2077,19 @@ function lshape0(m){let r=window.LSH[m.id];if(r)return r;r={ang:0,a:0};window.LS
   const ux=Math.cos(th),uy=Math.sin(th),nx=-uy,ny=ux;let su4=0,sun=0;const us=pts.map(q=>[(q[0]-mx)*ux+(q[1]-my)*uy,(q[0]-mx)*nx+(q[1]-my)*ny]);const um=Math.sqrt(l1)*1.7;
   us.forEach(q=>{const u=q[0]/um;su4+=u*u*u*u;sun+=u*u*q[1]});const a=su4>0?sun/su4/(um*um):0;
   r.ang=th;r.a=Math.max(-.004,Math.min(.004,a))}catch(e){}return r}
-function labels6(k){const rects=[];const hit=r=>rects.some(q=>r[0]<q[0]+q[2]&&r[0]+r[2]>q[0]&&r[1]<q[1]+q[3]&&r[1]+r[3]>q[1]);
+function labels6(k){const rects=[];
+ /* pk138 (map36, G31): names are an overview layer, the way the reference uses them. ref04 is a world view
+    and carries BURKINA FASO, NIGER, CAMEROON, CAR across the land; ref36 is zoomed to one region and carries
+    no name anywhere in the frame. The test is the zoom against the scale at which the whole world fits this
+    viewport (kfit = min(MW/7200, MH/3400); the map is 7200x3400 units): names while k <= 3.2*kfit. That is
+    ratio 1.0 in ref04 and about 6 in ref36, so the line sits in the gap between the two frames. 3.2 is not
+    arbitrary: a 390-wide phone at its furthest zoom-out (k .13) is ratio 2.4, so a phone still gets names at
+    its own overview instead of none. Flags and pins stay at every zoom - our own aid, and the way a country
+    is still found on a close view. */
+ const kfit=Math.min(MW/7200,MH/3400),overview=(kfit>0&&k<=kfit*3.2);const hit=r=>rects.some(q=>r[0]<q[0]+q[2]&&r[0]+r[2]>q[0]&&r[1]<q[1]+q[3]&&r[1]+r[3]>q[1]);
  const vis=MAP.filter(m=>m.c&&CD[m.id]).map(m=>({m,x:V.x+m.cx*k,y:V.y+m.cy*k})).filter(p=>p.x>-30&&p.x<MW+30&&p.y>-10&&p.y<MH+10);
  vis.sort((p,q)=>(q.m.id===MY)-(p.m.id===MY)||(q.m.id===S.sel)-(p.m.id===S.sel)||q.m.a-p.m.a);
- try{const mr=document.getElementById('map').getBoundingClientRect();document.querySelectorAll('#hudl>*,#hudr>*,#stat>*,#stat,#bl,#br,#bot,#top,#nav,#bl>*,#br>*,#bot>*,#top>*,#nav>*,#newsbar,#avatarw,#flagbtn,#rlegend,#alert10,#hint.on,#xchg').forEach(e=>{const r=e.getBoundingClientRect();if(r.width>0&&r.height>0)rects.push([r.left-mr.left-3,r.top-mr.top-3,r.width+6,r.height+6])})}catch(e){}
+ try{const mr=document.getElementById('map').getBoundingClientRect();document.querySelectorAll('#hudl>*,#rk138,#hudr>*,#stat>*,#stat,#bl,#br,#bot,#top,#nav,#bl>*,#br>*,#bot>*,#top>*,#nav>*,#newsbar,#avatarw,#flagbtn,#rlegend,#alert10,#hint.on,#xchg').forEach(e=>{const r=e.getBoundingClientRect();if(r.width>0&&r.height>0)rects.push([r.left-mr.left-3,r.top-mr.top-3,r.width+6,r.height+6])})}catch(e){}
  if(!window.P2D)window.P2D={};const cvx=window.CVX||(window.CVX=document.createElement('canvas').getContext('2d'));
  if(!window.__BC||window.__BC.k!==k)window.__BC={k:k,m:new Map()};
  const inside=(m,sx,sy)=>{const lx=(sx-V.x)/k,ly=(sy-V.y)/k,key=m.id+','+Math.round(lx*10)+','+Math.round(ly*10),C=window.__BC;const c=C.m.get(key);if(c!==undefined)return c;
@@ -2073,6 +2098,7 @@ function labels6(k){const rects=[];const hit=r=>rects.some(q=>r[0]<q[0]+q[2]&&r[
  const ok=r=>!(r[0]<2||r[1]<36||r[0]+r[2]>MW-2||r[1]+r[3]>MH-2)&&!hit(r);
  const out=[];const flgs=vis.map(q=>{const fw2=q.m.id===MY?20:13,fh2=Math.round(fw2*.64);const r2=[q.x-fw2/2-1,q.y-fh2/2-1,fw2+2,fh2+2+6];r2.id=q.m.id;return r2});
  vis.forEach(p=>{const id=p.m.id,mine=id===MY,sel=id===S.sel,m=p.m,nm=(SHORTN[id]||CD[id].name).toUpperCase();const pw=m.w*k,ph=m.h*k;
+  if(!overview){const fw0=mine?20:13,fh0=Math.round(fw0*.64);const r0=[p.x-fw0/2-1,p.y-fh0/2-1,fw0+2,fh0+2];if(ok(r0)){rects.push(r0);out.push({id,cx:p.x,cy:p.y,fw:fw0,fh:fh0,tw:0,name:nm,mine,full:0})}return}
   const fw=mine?20:13,fh=Math.round(fw*.64);
   const fsT=Math.min(mine?30:28,Math.max(10,pw*1.3/(nm.length*1.0)));const vert=(ph>pw*1.3&&nm.length<=9);
   const tryFit=(fs,sp,tw,curved,strict)=>{if(vert?(fh+fs+6>pw||tw>ph):(tw>pw||fh+fs+6>ph))return false;const r=vert?[p.x-fh-3,p.y-tw/2,fh+fs+6,tw]:[p.x-tw/2,p.y-fh-3,tw,fh+fs+6];
@@ -7187,7 +7213,7 @@ function notes(){try{
   +'The research bar under the left grid\'s flask now matches the reference: nearly the full tile width, its gold rim and dark trough, and a green fill that moves with research. The USA starts on 380 rubber, as the reference shows.<br>'
   +'Tapping a number in the top bar now opens that counter\'s own screen: the population counter opens the population panel, and the coins counter shows where the money comes from and goes.<br>'
   +'A "?" button on the right explains any number; on a phone it is hidden and a long press does the same.<br>'
-  +'GAPS: 9 open.<br>'
+  +'GAPS: 8 open.<br>'
   +'Next: what a won war gives you: loot or the land.</span>';
  var x=document.createElement('button');x.textContent='Got it';x.style.cssText='display:block;font:bold 13px Georgia,serif;padding:6px 14px;border-radius:7px;border:1px solid #6a4a10;background:#f2c24a;color:#2a1a00;min-height:32px;margin-top:8px';x.onclick=function(e){if(e)e.stopPropagation();d.remove()};d.appendChild(x);
  var host=st0.querySelector('#menu60 .col')||st0.querySelector('.stc')||st0;
@@ -9077,7 +9103,7 @@ if(location.hash==='#sc9a'){setTimeout(()=>{const out={err:[]};try{
 </script>
 <script>/* M1 HUD collapse (MA3 parity): 14 controls on the map. Everything else lives in Menu or its own hub. */
 (function(){try{
-var st=document.createElement('style');st.id='m1css';st.textContent='#xchg,#p3xbtn,#rmbtn,#cmbtn,#tlbtn,#dep34,#hudl .fb:not(:first-child),#hudr .fb:not([onclick="claimGift()"]):not([onclick="openNews()"]),#bl .qb:not([onclick="openMenu()"]):not([onclick="openResearch()"]){display:none!important}#avatarw{pointer-events:none!important}.mdl:has(.trsel) .tr50{display:none!important}.mdl:has(.trsel) .row.clk{padding-top:2px!important;padding-bottom:2px!important;min-height:0!important;margin:2px 0!important}.mdl:has(.trsel) .qrow{margin:2px 0!important;height:auto!important;min-height:44px;overflow:visible!important}.mdl:has(.trsel) .mrows{height:auto!important;max-height:none!important;overflow:visible!important}.mdl:has(.trsel) .upbtn{height:36px!important}.mdl:has(.trsel) .pwarn{padding:2px 8px!important;margin:2px 0!important;font-size:11px}.mdl:has(.trsel) .trsel{margin-bottom:0}.sbody:has(>.rgrid)::after,.sbody:has(>.ugrid)::after,.sbody:has(.govgrid22)::after{display:none!important}@media (max-width:760px){#bot #nav{left:100px!important;gap:3px!important}#bot #nav .rb22{width:40px!important;height:40px!important}}@media (max-height:400px){.govdlg .govgrid22[style*="repeat(2"] .gart{height:48px!important}.govdlg .govgrid22[style*="repeat(2"] .gcard22 small{display:none}body .rgrid .rimg{height:44px!important}body .rgrid .rimg svg{height:84px!important;margin-top:-20px}body .rgrid .rstrip{height:30px!important}.ui70-more::after{height:8px!important;margin-top:-8px!important;background:linear-gradient(180deg,#0000,#0003)!important}}#rad4{position:fixed;inset:0;z-index:300;background:#0005}#rad4 .rc{position:absolute;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;border:4px solid #d9b24a;background:radial-gradient(#f6ecd0,#cdb27a);box-shadow:0 0 0 3px #4a3410,0 4px 10px #000a;display:flex;align-items:center;justify-content:center;overflow:hidden}#rad4 .rb{position:absolute;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;border:3px solid #d9b24a;background:linear-gradient(#2f8a74,#1c5a4a);box-shadow:0 0 0 2px #14352c,0 3px 6px #000a;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;cursor:pointer;font:700 8px system-ui,sans-serif}#rad4 .rb svg{width:22px;height:22px}#rad4 .rn{position:absolute;transform:translateX(-50%);font:700 12px Georgia,serif;color:#fff;text-shadow:0 1px 3px #000;white-space:nowrap}.dlg.sheet .acard>div:not(.th):not(.cap),.dlg.sheet .p3war,.dlg.sheet .pg50,.dlg.sheet .d3btn,.dlg.sheet div:has(>.war50),.dlg.sheet .p3embtag{display:none!important}.dlg.sheet .bn{position:relative;padding:0 62px!important;min-height:34px}.dlg.sheet .bn>svg{display:none}.dlg.sheet .bn .m3fl{position:absolute;top:-6px;width:56px;height:38px;filter:drop-shadow(0 2px 2px #0008)}.dlg.sheet .bn .m3fl svg{width:100%;height:100%}.dlg.sheet .bn .m3l{left:-4px}.dlg.sheet .bn .m3r{right:32px}.dlg.sheet .sbody .row{padding-top:2px!important;padding-bottom:2px!important;min-height:0!important;margin:3px 0!important}.dlg.sheet .agrid{gap:6px 8px;padding-top:2px}.dlg.sheet .agrid .th{aspect-ratio:auto!important;height:54px!important}.dlg.sheet .agrid .cap{min-height:20px!important;font-size:11px}.dlg.sheet .stats{justify-content:center}.sbody:has(>.rgrid){padding-bottom:4px!important;margin-bottom:6px!important}.rgrid .rimg{height:60px!important;overflow:hidden}.rgrid .rimg svg{height:84px!important;margin-top:-12px}.sbody:has(>.ugrid){padding-bottom:4px!important;margin-bottom:6px!important}.sbody>.ugrid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px!important;margin-top:4px!important}.sbody>.ugrid .uart>div{width:100%!important;max-width:84px}.sbody>.ugrid .bname{font-size:11px!important}.govdlg .govgrid22[style*="repeat(2"]{grid-template-columns:repeat(4,1fr)!important}.govdlg .govgrid22[style*="repeat(2"] .gart{height:64px!important}.govdlg .govgrid22[style*="repeat(2"] .gcard22 small{font-size:10px}';document.head.appendChild(st);
+var st=document.createElement('style');st.id='m1css';st.textContent='#p3xbtn,#rmbtn,#cmbtn,#tlbtn,#dep34,#hudl .fb:not(:first-child):not([onclick="openRocket()"]),#hudr .fb:not([onclick="claimGift()"]):not([onclick="openNews()"]),#bl .qb:not([onclick="openMenu()"]):not([onclick="openResearch()"]){display:none!important}#avatarw{pointer-events:none!important}.mdl:has(.trsel) .tr50{display:none!important}.mdl:has(.trsel) .row.clk{padding-top:2px!important;padding-bottom:2px!important;min-height:0!important;margin:2px 0!important}.mdl:has(.trsel) .qrow{margin:2px 0!important;height:auto!important;min-height:44px;overflow:visible!important}.mdl:has(.trsel) .mrows{height:auto!important;max-height:none!important;overflow:visible!important}.mdl:has(.trsel) .upbtn{height:36px!important}.mdl:has(.trsel) .pwarn{padding:2px 8px!important;margin:2px 0!important;font-size:11px}.mdl:has(.trsel) .trsel{margin-bottom:0}.sbody:has(>.rgrid)::after,.sbody:has(>.ugrid)::after,.sbody:has(.govgrid22)::after{display:none!important}@media (max-width:760px){#bot #nav{left:100px!important;gap:3px!important}#bot #nav .rb22{width:40px!important;height:40px!important}}@media (max-height:400px){.govdlg .govgrid22[style*="repeat(2"] .gart{height:48px!important}.govdlg .govgrid22[style*="repeat(2"] .gcard22 small{display:none}body .rgrid .rimg{height:44px!important}body .rgrid .rimg svg{height:84px!important;margin-top:-20px}body .rgrid .rstrip{height:30px!important}.ui70-more::after{height:8px!important;margin-top:-8px!important;background:linear-gradient(180deg,#0000,#0003)!important}}#rad4{position:fixed;inset:0;z-index:300;background:#0005}#rad4 .rc{position:absolute;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;border:4px solid #d9b24a;background:radial-gradient(#f6ecd0,#cdb27a);box-shadow:0 0 0 3px #4a3410,0 4px 10px #000a;display:flex;align-items:center;justify-content:center;overflow:hidden}#rad4 .rb{position:absolute;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;border:3px solid #d9b24a;background:linear-gradient(#2f8a74,#1c5a4a);box-shadow:0 0 0 2px #14352c,0 3px 6px #000a;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;cursor:pointer;font:700 8px system-ui,sans-serif}#rad4 .rb svg{width:22px;height:22px}#rad4 .rn{position:absolute;transform:translateX(-50%);font:700 12px Georgia,serif;color:#fff;text-shadow:0 1px 3px #000;white-space:nowrap}.dlg.sheet .acard>div:not(.th):not(.cap),.dlg.sheet .p3war,.dlg.sheet .pg50,.dlg.sheet .d3btn,.dlg.sheet div:has(>.war50),.dlg.sheet .p3embtag{display:none!important}.dlg.sheet .bn{position:relative;padding:0 62px!important;min-height:34px}.dlg.sheet .bn>svg{display:none}.dlg.sheet .bn .m3fl{position:absolute;top:-6px;width:56px;height:38px;filter:drop-shadow(0 2px 2px #0008)}.dlg.sheet .bn .m3fl svg{width:100%;height:100%}.dlg.sheet .bn .m3l{left:-4px}.dlg.sheet .bn .m3r{right:32px}.dlg.sheet .sbody .row{padding-top:2px!important;padding-bottom:2px!important;min-height:0!important;margin:3px 0!important}.dlg.sheet .agrid{gap:6px 8px;padding-top:2px}.dlg.sheet .agrid .th{aspect-ratio:auto!important;height:54px!important}.dlg.sheet .agrid .cap{min-height:20px!important;font-size:11px}.dlg.sheet .stats{justify-content:center}.sbody:has(>.rgrid){padding-bottom:4px!important;margin-bottom:6px!important}.rgrid .rimg{height:60px!important;overflow:hidden}.rgrid .rimg svg{height:84px!important;margin-top:-12px}.sbody:has(>.ugrid){padding-bottom:4px!important;margin-bottom:6px!important}.sbody>.ugrid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px!important;margin-top:4px!important}.sbody>.ugrid .uart>div{width:100%!important;max-width:84px}.sbody>.ugrid .bname{font-size:11px!important}.govdlg .govgrid22[style*="repeat(2"]{grid-template-columns:repeat(4,1fr)!important}.govdlg .govgrid22[style*="repeat(2"] .gart{height:64px!important}.govdlg .govgrid22[style*="repeat(2"] .gcard22 small{font-size:10px}';document.head.appendChild(st);
 function layers(){infoModal('Map layers','<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="btn green" onclick="closeModal();toggleRel()">Relations colors</div><div class="btn green" onclick="closeModal();toggleCm()">War map</div><div class="btn green" onclick="closeModal();toggleTl()">Trade routes</div><div class="btn green" onclick="closeModal();S.dep34=!S.dep34;dep34()">My deposits</div><div class="btn green" onclick="closeModal();P3X.toggle()">Explain a number</div></div>','doc')}
 window.openLayers1=layers;window.tradeInstant4=function(){try{var gm=Math.max(2,Math.round(trPrice()/250));if(S.gems<gm){toast('Not enough prestige: Instantly needs '+gm+', you have '+Math.floor(S.gems));return}if(S.coins<trPrice()){toast('Not enough coins');return}var n0=S.q.length,c0=S.coins;doTrade(0);if(S.q.length>n0&&S.coins<c0){var it=S.q.pop();S.gems-=gm;S.res[it.res]+=it.qty;toast(fc(it.qty)+' '+RNAME[it.res]+' arrived');updHUD();refreshOpen()}}catch(e){console.error(e)}};var _rt1=renderTrade;renderTrade=function(){var r=_rt1.apply(this,arguments);try{var f=document.querySelector('.mdl:has(.trsel) .mfoot');if(f&&!f.querySelector('.m5i')){var gm=Math.max(2,Math.round(trPrice()/250));f.insertAdjacentHTML('afterbegin','<div class="btn gold two m5i" onclick="tradeInstant4()">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div>')}}catch(e){}return r};window.radial4=function(id,ev){try{var u=UBYID[id];var r=(ev&&ev.currentTarget||ev.target).getBoundingClientRect();var cx=Math.max(70,Math.min(innerWidth-70,r.left+r.width/2)),cy=Math.max(90,Math.min(innerHeight-70,r.top+r.height/2));var d=document.getElementById('rad4');if(d)d.remove();d=document.createElement('div');d.id='rad4';d.onclick=function(e){if(e.target===d)d.remove()};var h='<div class="rc" style="left:'+cx+'px;top:'+cy+'px">'+unitArt(u.art,96,96)+'</div><div class="rn" style="left:'+cx+'px;top:'+(cy+58)+'px">'+u.n+'  '+fc(S.units[id])+'</div>';var B=[['info','Info','document.getElementById(\'rad4\').remove();infoUnit(\''+id+'\')',-140],['hammer','Train','document.getElementById(\'rad4\').remove();openTrain(\''+id+'\')',-40],['x','Close','document.getElementById(\'rad4\').remove()',60]];B.forEach(function(b){var a=b[3]*Math.PI/180;h+='<div class="rb" style="left:'+(cx+Math.cos(a)*74)+'px;top:'+(cy+Math.sin(a)*74)+'px" onclick="'+b[2]+'">'+ic(b[0],22)+'</div>'});d.innerHTML=h;document.body.appendChild(d)}catch(e){console.error(e);openTrain(id)}};var _ra1=renderArmy;renderArmy=function(){var r=_ra1.apply(this,arguments);try{document.querySelectorAll('.ucard').forEach(function(c){var o=c.getAttribute('onclick')||'';var m=o.match(/openTrain\('(\w+)'\)/);if(m)c.setAttribute('onclick','radial4(\''+m[1]+'\',event)')})}catch(e){}return r};var _rs1=renderSheet;renderSheet=function(){var r=_rs1.apply(this,arguments);try{var bn=document.querySelector('.dlg.sheet .bn');if(bn&&!bn.querySelector('.m3fl')){var f=bn.querySelector('svg');if(f&&SH){var h=function(c){return '<span class="m3fl '+c+'">'+flag(SH.iso,56,38)+'</span>'};bn.insertAdjacentHTML('afterbegin',h('m3l'));bn.insertAdjacentHTML('beforeend',h('m3r'))}}}catch(e){}return r};/* pk135: the dedupe1 pass that used to wrap updHUD is gone. It walked '#topin [onclick],#stat [onclick]' and removed the onclick attribute from any element whose handler string it had already seen, so it deleted real actions instead of duplicates: the wood counter lost openRes(0) because the iron counter declares it first, and two of the three left stat circles lost econModal(). Two elements declaring the same handler is not a double fire - only the tapped element's handler runs - so there was nothing to dedupe. */
 var _om=openMenu;openMenu=function(){var r=_om.apply(this,arguments);try{var g=document.querySelector('.dlg [style*="grid-template-columns"]');if(g)g.querySelectorAll('.btn').forEach(function(b){var o=b.getAttribute('onclick')||'';if(o==='popRules()'||o==='openRes(0)')b.remove()});if(g&&!g.querySelector('.m1x')){[['Space program','openRocket()'],['Advisors','openChat()'],['Map layers','openLayers1()']].forEach(function(p){var b=document.createElement('div');b.className='btn green m1x';b.textContent=p[0];b.setAttribute('onclick',p[1]);g.appendChild(b)})}}catch(e){}return r};
@@ -9697,7 +9723,7 @@ var st=document.createElement('style');st.id='m9res1';st.textContent=[
 (function(){try{
 var st=document.createElement('style');st.id='m9bld13';st.textContent=[
 '@media (min-height:500px){html body .ov .dlg.bdlg.in60{height:440px!important;max-height:440px!important;margin-top:-82px!important}}',
-'html body .ov .dlg.bdlg:not(.in60){width:min(794px,calc(100% - 16px))!important}'
+'html body .ov .dlg.bdlg:not(.in60){width:min(872px,calc(100% - 60px))!important;position:relative;left:21px;top:-5px}'
 ].join('');document.head.appendChild(st);
 }catch(e){console.log('m9bld13',e)}})();
 </script>
@@ -10159,4 +10185,54 @@ html body .dlg.bdlg,html body .dlg.armydlg,html body .dlg.res,html body .dlg.mil
    HUD row has room for one more 34px control; below 900 it stays collapsed, where the row is tight
    and long press still works. */
 @media (min-width:900px){#hudr #p3xbtn{display:flex!important}}
-</style></body></html>
+</style>
+<style id="map36a">/* pk138 (map36): the top bar's left corner and the left column, from ref36. The gold ring now holds the
+   leader's drawn bust; beside it a gold label and a thin level bar (the ref's "VIP - 0" plate - see the
+   report: we have no VIP system, so the label carries the game's own level, S.xp at 100 per level); the
+   gold exchange button sits after the counters; the army-power figure hangs under the top bar at the right
+   end; the rocket tile is shown again between the envelope and the left grid, at the ref's height. */
+#vip26{position:absolute;left:74px;top:4px;z-index:31;display:flex;flex-direction:column;gap:3px;pointer-events:none}
+#vip26 .vr{display:flex;align-items:center;gap:6px;font:700 13px Georgia,'Times New Roman',serif;color:#f5d071;text-shadow:0 1px 2px #000c;letter-spacing:.5px;line-height:1}
+#vip26 .dot{width:9px;height:9px;border-radius:50%;background:#54d85a;box-shadow:0 0 0 1px #12360f,0 0 4px #54d85a88}
+#vip26 .vb{width:148px;height:7px;border-radius:4px;background:#221c26;border:1px solid #6d5a2c;overflow:hidden;box-shadow:0 1px 2px #000a}
+#vip26 .vb i{display:block;height:100%;width:0;background:linear-gradient(#8cf07a,#3aa03a)}
+#armv{gap:4px}#armv svg{width:13px;height:13px}
+#rk138{position:absolute;left:6px;top:66%;z-index:5}
+@media (max-width:900px){#vip26{display:none}}
+/* pk139 (build23): the build panel had no fixed height - it grew to fit its cards and covered the screen
+   (the Food tab at 1280x576 was 391 tall from y=107 with a body that could not scroll, scrollHeight equal to
+   clientHeight). ref23's panel is a fixed box whose second row is cut by the Bonuses bar with a scrollbar
+   down its right edge. Height is now 100vh-140, which puts the panel's top edge at 70 of 576 against the
+   ref's 80 and leaves the Bonuses bar inside the box; the card body is the part that scrolls. */
+.dlg.bdlg{max-height:calc(100vh - 140px)}
+.dlg.bdlg .bwrap{display:flex;flex:1;min-height:0;align-items:stretch}
+.dlg.bdlg .bwrap .sbody{min-height:0;overflow-y:auto}
+</style>
+<script>
+/* pk138 (map36) - the two elements the top bar and the left column were missing, and their placement.
+   #armv (army power) had CSS and no node; #vip26 (label + level bar) is new. The rocket sits at 66% of the
+   map height, measured off ref36 (its rocket tile is at y460/720 with the bar 34 and 42 tall), and the plate
+   starts clear of the ring whatever the ring's clamped size is. Recomputed on resize like place125. */
+(function(){
+ function mk(){
+  var mw=document.getElementById('mapw');if(!mw)return;
+  if(!document.getElementById('armv')){var a=document.createElement('div');a.id='armv';a.setAttribute('onclick','openArmy()');a.title='Army power';mw.appendChild(a)}
+  var t=document.getElementById('top');
+  if(t&&!document.getElementById('vip26')){var v=document.createElement('div');v.id='vip26';v.innerHTML='<div class="vr"><span class="vl">LV 1</span><i class="dot"></i></div><div class="vb"><i></i></div>';t.appendChild(v)}
+  var rk0=document.querySelector('#hudl .fb[onclick="openRocket()"]');
+  if(rk0&&!document.getElementById('rk138')){rk0.id='rk138';mw.appendChild(rk0)}   /* 66% of the map height, ref36's y460/720 */
+  var aw=document.getElementById('avatarw');
+  if(aw)try{aw.innerHTML=avatarSVG()}catch(e){}   /* LEAD26 is defined after initUI runs, so the bust is drawn here */
+  place();try{updHUD()}catch(e){}
+ }
+ function place(){
+  var mw=document.getElementById('mapw'),aw=document.getElementById('avatarw'),v=document.getElementById('vip26'),rk=document.querySelector('#hudl .fb[onclick="openRocket()"]');
+  if(!mw)return;var h=mw.getBoundingClientRect().height;if(!h)return;
+  if(v&&aw){var r=aw.getBoundingClientRect();v.style.left=Math.round(r.width+16)+'px'}
+ }
+ window.place138=place;window.addEventListener('resize',place);
+ [0,200,600,1500,3000].forEach(function(t){setTimeout(function(){mk();place()},t)});
+ if(document.readyState!=='loading')mk();else document.addEventListener('DOMContentLoaded',mk);
+})();
+</script>
+</body></html>

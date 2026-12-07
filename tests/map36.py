@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""map36.py - the top bar and the map layer, from ref36.
+
+pk138. Six items the sheet read off ref36 (1600x720). Five are built, one is not by decision:
+  A  the leader's bust in the gold ring, where the emblem disc was
+  B  the gold plate beside it: level from the game's own lvl16() and a thin bar of progress in it
+  C  the gold exchange button, after the counters
+  D  the army-power figure at the right end of the top bar, under the flag
+  E  the rocket tile in the left column, at the ref's height (0.66 of the map)
+  F  country names are an overview layer: none at a region zoom, present at a world zoom, flags always
+  G  the percentage tag with its countdown is NOT built (GAPS G18, Ahmed 2026-12-07) - asserted absent
+  H  the old save still loads
+  I  nothing new overflows the top bar or leaves the map at any of the three sizes
+
+Usage: python3 tests/map36.py [--w W] [--h H] [--tag T] [--shots]
+"""
+import sys, os, time, json, functools, http.server, threading, argparse
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from cdp import B
+ap = argparse.ArgumentParser()
+ap.add_argument('--root', default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ap.add_argument('--port', type=int, default=9561)
+ap.add_argument('--w', type=int, default=1600)
+ap.add_argument('--h', type=int, default=720)
+ap.add_argument('--tag', default='1600')
+ap.add_argument('--shots', action='store_true')
+a = ap.parse_args()
+os.environ['PORT'] = str(a.port)
+srv = http.server.ThreadingHTTPServer(('127.0.0.1', a.port + 700), functools.partial(http.server.SimpleHTTPRequestHandler, directory=a.root))
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+b = B(a.w, a.h, 1)
+fails = []
+def ck(name, cond, detail=''):
+    if not cond: fails.append(name + (' :: ' + str(detail) if detail else ''))
+    print(('PASS ' if cond else 'FAIL ') + name + ((' :: ' + str(detail)) if detail else ''))
+try:
+    b.go('http://127.0.0.1:%d/index.html' % (a.port + 700), 5.0); time.sleep(2.0)
+    boot = b.ev("""(function(){try{S.name='T';S.pick=false;beginGame('USA');closeModal();S.hoff=1;S.speed=0;var s=document.getElementById('start');if(s)s.style.display='none';try{P3TUT.skip()}catch(e){};tickDay();S.xp=47;updHUD();return JSON.stringify({ok:1})}catch(e){return 'ERR '+e}})()""")
+    ck('boot', '"ok":1' in str(boot), boot)
+    st = json.loads(b.ev("""(function(){function R(id){var e=document.getElementById(id);if(!e)return null;var r=e.getBoundingClientRect();return {d:getComputedStyle(e).display,l:r.left,t:r.top,w:r.width,h:r.height,txt:e.textContent.replace(/\\s+/g,' ').trim()}}
+      var aw=document.getElementById('avatarw'),mw=document.getElementById('mapw').getBoundingClientRect(),rk=document.getElementById('rk138')||document.querySelector('#hudl .fb[onclick="openRocket()"]');
+      var want='';try{var c=MY||'USA';var hh=((c.charCodeAt(0)||65)*7919+(c.charCodeAt(1)||66)*104729+(c.charCodeAt(2)||67)*1299709+17)>>>0;want=LEAD26.face({h:hh,g:'m'},64)}catch(e){}
+      return JSON.stringify({avatar:aw?aw.innerHTML:'',want:want,vip:R('vip26'),vl:(document.querySelector('#vip26 .vl')||{}).textContent||'',bar:((document.querySelector('#vip26 .vb i')||{}).style||{}).width||'',xchg:R('xchg'),armv:R('armv'),rocket:rk?{d:getComputedStyle(rk).display,t:rk.getBoundingClientRect().top,w:rk.getBoundingClientRect().width}:null,
+        mapT:mw.top,mapH:mw.height,mapR:mw.right,flag:R('flagbtn'),lvl:(typeof lvl16==='function')?lvl16():-1,xp:S.xp,army:fmt(armyPower()),
+        topinLast:(function(){var e=document.querySelector('#topin>*:last-child');return e?e.id||e.className:''})(),
+        xchgRight:(document.getElementById('xchg')||{getBoundingClientRect:function(){return{right:0}}}).getBoundingClientRect().right})})()"""))
+    import re as _re
+    V = r'(?:rect|path|circle|ellipse|line|polyline|polygon)'
+    norm = lambda x: _re.sub(r'(<'+V+r'\b[^>]*?)></'+V+r'>', r'\1/>', x or '')
+    ck('A avatar is the leader bust', norm(st['avatar']) == norm(st['want']) and len(st['avatar']) > 200, st['avatar'][:80])
+    ck('A not the emblem disc', 'M50 24l6 14' not in st['avatar'])
+    wide = a.w >= 901
+    if wide:
+        ck('B plate visible', st['vip'] and st['vip']['d'] != 'none', st['vip'])
+        ck('B level from lvl16', st['vl'] == 'LV %d' % st['lvl'], st['vl'])
+        per = 15
+        exp = 100 if st['lvl'] >= 10 else round((st['xp'] % per) / per * 100)
+        ck('B bar width matches xp in level', st['bar'] == str(exp) + '%', st['bar'] + ' want ' + str(exp) + '%')
+        ck('B plate clear of the ring', st['vip']['l'] >= 70, st['vip']['l'])
+    else:
+        ck('B plate hidden on a phone', st['vip'] is None or st['vip']['d'] == 'none', st['vip'])
+    ck('C exchange shown', st['xchg'] and st['xchg']['d'] != 'none', st['xchg'])
+    ck('C exchange is the last counter chip', st['topinLast'] == 'xchg', st['topinLast'])
+    tr = b.ev("(function(){try{document.getElementById('xchg').click();var m=document.querySelector('.mdl');var t=m?m.innerText.replace(/\\n+/g,' ').slice(0,40):'none';closeModal();return t}catch(e){return 'ERR '+e}})()")
+    ck('C exchange opens Trade', 'Trade' in str(tr), tr)
+    ck('D army pill shown', st['armv'] and st['armv']['d'] != 'none', st['armv'])
+    ck('D army pill reads fmt(armyPower())', st['armv'] and st['armv']['txt'].endswith(st['army']), (st['armv'] or {}).get('txt'))
+    ck('D army pill inside the map', st['armv'] and st['armv']['l'] + st['armv']['w'] <= st['mapR'] + 1, st['armv'])
+    ck('E rocket shown', st['rocket'] and st['rocket']['d'] != 'none', st['rocket'])
+    want_top = st['mapT'] + round(st['mapH'] * 0.66)
+    ck('E rocket at 0.66 of the map height', st['rocket'] and abs(st['rocket']['t'] - want_top) <= 8, '%s want %s' % ((st['rocket'] or {}).get('t'), want_top))
+    rk = b.ev("(function(){try{(document.getElementById('rk138')||document.querySelector('#hudl .fb[onclick=\"openRocket()\"]')).click();var m=document.querySelector('.mdl');var t=m?m.innerText.replace(/\\n+/g,' ').slice(0,40):'none';closeModal();return t}catch(e){return 'ERR '+e}})()")
+    ck('E rocket opens the space program', any(w in str(rk) for w in ('Space','space','Moon','Venus','Jupiter')), rk)
+    nm = b.ev("""(function(){var t=[].slice.call(document.querySelectorAll('#map text')).map(function(e){return e.textContent.trim()});var cd=Object.keys(CD).map(function(k){return CD[k].name.toUpperCase()});return JSON.stringify({hit:t.filter(function(x){return cd.indexOf(x)>=0}),flags:document.querySelectorAll('#map g[data-i]').length,flagids:[].slice.call(document.querySelectorAll('#map g[data-i]')).map(function(g){return g.getAttribute('data-i')}),k:Math.round(V.k*1000)/1000})})()""")
+    nm = json.loads(nm)
+    ck('F no country name at a region zoom', len(nm['hit']) == 0, nm['hit'])
+    ck('F flags still on the map', nm['flags'] >= 1 and 'USA' in nm['flagids'], nm['flagids'])
+    if a.shots: b.shot('map36-%s-start' % a.tag)
+    b.ev("(function(){var n=0;while(V.k>0.14&&n<80){zoomAt(MW/2,MH/2,0.85);n++}try{paintMap()}catch(e){}return 1})()"); time.sleep(0.5)
+    wv = json.loads(b.ev("""(function(){var t=[].slice.call(document.querySelectorAll('#map text')).map(function(e){return e.textContent.trim()});var cd=Object.keys(CD).map(function(k){return CD[k].name.toUpperCase()});return JSON.stringify({hit:t.filter(function(x){return cd.indexOf(x)>=0}),mine:t.indexOf(CD[MY].name.toUpperCase())>=0})})()"""))
+    # a phone at its own overview has room for about one name: the fitting rules drop the rest, so the bar is
+    # one name at 390 and three at the wider sizes, not the same number everywhere
+    ck('F country names back at a world zoom', len(wv['hit']) >= (1 if a.w < 700 else 3), wv['hit'])
+    if a.shots: b.shot('map36-%s-world' % a.tag)
+    clk = json.loads(b.ev("(function(){var t=document.body.innerText;var m=t.match(/\\b\\d{1,3}:\\d{2}\\b/g);var vis=[].slice.call(document.querySelectorAll('#hudr>*')).filter(function(e){return getComputedStyle(e).display!=='none'&&e.getBoundingClientRect().width>0});return JSON.stringify({times:m||[],vis:vis.length,gift:!!document.querySelector('#hudr [onclick=\"claimGift()\"]'),news:!!document.querySelector('#hudr [onclick=\"openNews()\"]')})})()"))
+    ck('G no countdown pill anywhere', len(clk['times']) == 0, clk['times'])
+    ck('G right column keeps gift and newspaper, adds nothing', clk['vis'] >= 2 and clk['gift'] and clk['news'], clk)
+    ck('I exchange button inside the screen', st['xchgRight'] <= a.w - 2, st['xchgRight'])
+    ov = json.loads(b.ev("(function(){var x=document.getElementById('xchg').getBoundingClientRect(),f=document.getElementById('flagbtn').getBoundingClientRect();return JSON.stringify({xr:x.right,fl:f.left})})()"))
+    ck('I exchange does not run under the flag', ov['xr'] <= ov['fl'] + 1, ov)
+    old = json.loads(b.ev("""(function(){try{var d=JSON.parse(JSON.stringify(svSnap()));delete d.S.res.sugar;delete d.S.res.bread;delete d.S.res.shipparts;delete d.S.savedBy50;delete d.S.rs50;svRestore(d);var r={sugar:S.res.sugar,bread:S.res.bread,shipparts:S.res.shipparts,day:S.day,err:window.ERRMIG||''};for(var i=0;i<5;i++)tickDay();r.sugar5=S.res.sugar;r.nan=isNaN(S.res.sugar)||isNaN(S.res.bread)||isNaN(S.res.shipparts)||isNaN(S.res.food);openStock();r.rows=document.querySelectorAll('.stk .sr').length;closeModal();return JSON.stringify(r)}catch(e){return 'ERR '+e}})()"""))
+    ck('H old save restores the three goods at 0', old['sugar'] == 0 and old['bread'] == 0 and old['shipparts'] == 0, old)
+    ck('H no migration error', old['err'] == '', old['err'])
+    ck('H five days later: no NaN', not old['nan'], old)
+    ck('H stock still lists 16 rows', old['rows'] == 16, old['rows'])
+finally:
+    b.close(); srv.shutdown()
+print('\nMAP36 %s %dx%d: %d failed' % (a.tag, a.w, a.h, len(fails)))
+if fails:
+    print('FAILED:'); [print(' -', f) for f in fails]
+    sys.exit(1)
