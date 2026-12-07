@@ -729,7 +729,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
-<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261207220000"><script src="prem/early60.js?v=20261207220000"></script><!--/early60-->
+<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261207230000"><script src="prem/early60.js?v=20261207230000"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
@@ -1400,7 +1400,7 @@ function sheetPage(p){SH.pg=p;renderSheet()}
 function actClick(k){const a=ACTS.find(x=>x.k===k),c=CD[SH.iso];if(a.special==='attack'){openAttack(SH.iso);return}
   const dead=a.flag&&fl(SH.iso)[a.flag];const err=dead?null:a.need(c);if(err){toast(err);return}openActModal(a,c,!!dead)}
 function runAct(k,off,inst){const a=ACTS.find(x=>x.k===k),c=CD[SH.iso];const cost=off?{}:actCost(a,c);const fr=(k==='embassy'&&!off&&window.EMBFRAME&&window.EMBFRAME[c.iso])||null;const dd=fr?fr.days:actDays(a,c),gm=fr?fr.gem:Math.max(1,Math.ceil(dd*.7));
-  if(!canPay(cost)){toast('Not enough coins');return}if(inst&&S.gems<gm){toast('Not enough prestige');return}
+  if(!canPay(cost)){toast('Not enough coins');return}if(inst&&S.gems<gm){toast('Not enough gems');return}
   pay(cost);const it={t:'act',k,iso:SH.iso,off:!!off,left:dd};closeModal();
   if(inst){S.gems-=gm;finish(it)}else{S.q.push(it);toast(a.n+' under way: '+dd+' days')}updHUD();renderSheet()}
 /* ================= PICKERS ================= */
@@ -1426,7 +1426,7 @@ function trDays(){return Math.max(2,Math.round(dist(TR.iso)/45))}
 function trUpd(){renderTrade();const e=$('#trq');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}}
 function trMax(){TR.q=Math.max(1,Math.floor(S.coins/(trPrice()/TR.q)));renderTrade()}
 function pickTrade(){pickCountry('Trade partner',i=>{TR.iso=i;renderTrade()},c=>fl(c.iso).embassy||true)}
-function doTrade(inst){const p=trPrice(),dd=trDays(),gm=Math.max(2,Math.round(p/250));if(S.coins<p){toast('Not enough coins');return}if(inst&&S.gems<gm){toast('Not enough prestige');return}S.coins-=p;
+function doTrade(inst){const p=trPrice(),dd=trDays(),gm=Math.max(2,Math.round(p/250));if(S.coins<p){toast('Not enough coins');return}if(inst&&S.gems<gm){toast('Not enough gems');return}S.coins-=p;
   S.q.push({t:'trade',res:TR.res,qty:TR.q,left:dd,iso:TR.iso});toast('Contract signed: delivery in '+dd+' days');closeModal();updHUD();refreshOpen()}
 /* ================= INFO MODAL ================= */
 function popRules(){infoModal('Population','<p class="pt">If the population declines by more than ten times, the game ends with a revolt.</p><p class="pt">To increase the birth rate: keep taxes low, keep a food surplus, and raise funding for healthcare, law enforcement and environmental safety.</p><p class="pt">Annexing territory is the fastest way to grow your population.</p><p class="pt">Now: '+fc(S.pop)+' people, '+(S.popDelta>=0?'+':'')+fc(S.popDelta)+' a day. '+(foodSurplus()>=0?'Food surplus: ':'Food deficit: ')+fc(Math.abs(foodSurplus()))+' a day.</p>','man',['Resources','openRes(0)'])}
@@ -1441,7 +1441,7 @@ function nlocked(b,r,c){return c>0&&nlv(b,r,c-1)<1}
 function openBranch(k){RB=k;renderBranch()}
 let RB='war';
 function doRes(r,c,inst){const cs=rcost(RB,r,c),gm=Math.max(1,Math.ceil(cs*.5));if(S.rcur){toast('The lab is busy');return}
-  if(inst){if(S.gems<gm){toast('Not enough prestige');return}S.gems-=gm;S.rs[RB][r][c]++;S.rdone++;toast('Researched '+RTREE[RB].rows[r][c])}
+  if(inst){if(S.gems<gm){toast('Not enough gems');return}S.gems-=gm;S.rs[RB][r][c]++;S.rdone++;toast('Researched '+RTREE[RB].rows[r][c])}
   else{const dur=Math.max(1,Math.round(cs*(1-.0*rbonus(RB))));S.rcur={b:RB,r,c,left:dur,total:dur};void 0}closeModal();updHUD();renderBranch()}
 /* build23: the bulb opens the Ministry - the eight buildings that belong to no rail category
    (port, shipyard, railhub, spaceport, lab, bank, barracks, airbase), with Chains one tap away.
@@ -1638,7 +1638,7 @@ function renderBranch(){const t=RTREE[RB];
 function nodeClick(r,c){const nm=RTREE[RB].rows[r][c],lv=nlv(RB,r,c);if(nlocked(RB,r,c)){toast('Research the previous card in the row first');return}
   const cs=rcost(RB,r,c),gm=Math.max(1,Math.ceil(cs*.5));const bonus=Math.round(rbonus(RB)*100);
   const h='<div class="bn"><span>'+nm+'</span></div><div class="mbody"><div class="mic">'+ic(nodeIcon(RB,nm),56)+'</div><div class="pt">Tier '+ROM[c]+'. Level '+lv+'/5.<br>Each level adds 1% to the '+RTREE[RB].n+' branch bonus ('+RTREE[RB].eff+'). Branch bonus now: +'+bonus+'%.<br>'+(S.rcur?'<span class="red">The lab is busy with another card.</span>':'')+'</div></div>'
-   +(lv>=5?'<div class="mfoot grn">Fully researched</div>':'<div class="mfoot"><div class="btn gold two" onclick="doRes('+r+','+c+',1,\''+RB+'\')">Instantly<span class="sub">'+PST(15)+gm+' prestige</span></div><div class="btn green two" onclick="doRes('+r+','+c+',0,\''+RB+'\')">Research<span class="sub">'+ic('clock',14)+cs+' d.</span></div></div>');
+   +(lv>=5?'<div class="mfoot grn">Fully researched</div>':'<div class="mfoot"><div class="btn gold two" onclick="doRes('+r+','+c+',1,\''+RB+'\')">Instantly<span class="sub">'+PST(15)+gm+' gems</span></div><div class="btn green two" onclick="doRes('+r+','+c+',0,\''+RB+'\')">Research<span class="sub">'+ic('clock',14)+cs+' d.</span></div></div>');
   fmodal(mdl(h,'min(420px,calc(100% - 16px))'))}
 
 /* ================= MODAL KIT ================= */
@@ -1647,7 +1647,7 @@ function showModal(html){fmodal(html)}
 function bar2(a,b,qid,onin,mx,plus,plusfn){return '<div class="qrow"><span>Quantity:</span><input class="numin" id="'+qid+'" type="number" min="1" value="'+b+'" oninput="'+onin+'"><div class="upbtn" onclick="'+mx+'">'+ic('up',16)+'</div><div class="upbtn" onclick="'+plusfn+'">'+plus+'</div></div>'}
 function twoBtn(a,b){return '<div class="mfoot">'+a+b+'</div>'}
 function costRows(cost){let h='';for(const r in cost){const have=r==='coins'?S.coins:r==='gems'?S.gems:S.res[r];const ok=have>=cost[r];h+='<div class="crow"><span class="ci">'+ic(r==='coins'?'coin':r==='gems'?'gem':r,20)+'</span><span class="cv">'+(ok?'':'<span class="red">')+fmt(have)+(ok?'':'</span>')+'<span class="red">-'+fmt(cost[r])+'</span></span><span class="plus" onclick="openTrade(\''+r+'\')">+</span></div>'}return h}
-function PST(s){return '<svg class="ic" viewBox="0 0 32 32" style="font-size:'+(s||14)+'px"><path d="M16 2l4.2 8.8 9.8 1.2-7.2 6.7 1.9 9.7L16 23.6 7.3 28.4l1.9-9.7L2 12l9.8-1.2z" fill="#ffd84a" stroke="#7a4a08" stroke-width="2" stroke-linejoin="round"/></svg>'}
+function PST(s){return '<svg class="ic" viewBox="0 0 32 32" style="font-size:'+(s||14)+'px"><path d="M8 5h16l5 7-13 16L3 12z" fill="#e0243a" stroke="#6a0a18" stroke-width="2"/><path d="M3 12h26M12 5l-3 7 7 16 7-16-3-7" fill="none" stroke="#ff9aa8" stroke-width="1.5"/></svg>'}
 function infoModal(title,body,kind,btn){fmodal(mdl('<div class="bn"><span>'+title+'</span></div><div class="ibody"><div class="char">'+charSVG(kind)+'</div><div class="itext">'+body+'</div></div><div class="mfoot"><div class="btn green" onclick="closeModal()">Close</div>'+(btn?'<div class="btn gold" onclick="closeModal();'+btn[1]+'">'+btn[0]+'</div>':'')+'</div>','min(560px,calc(100% - 16px))'))}
 function actTruth22(a,c){
   if(a.k==='giftarmy'){const n=Math.round(S.units.inf*.02);const rb=rbonus('dip'),mf=.1*((S.min&&S.min.for)||0);let xr=0;try{xr=window.sum?sum((e,l)=>e.t==='dip'?e.pct*l/100:0):0}catch(e){}
@@ -1661,7 +1661,7 @@ function actTruth22(a,c){
   return ''}
 function openActModal(a,c,off){const cost=off?{}:actCost(a,c),dd=actDays(a,c),gm=Math.max(1,Math.ceil(dd*.7));const truth22=actTruth22(a,c);
   const h='<div class="bn"><span>'+(off?a.off:a.n)+' · '+c.name+'</span></div><div class="mbody"><div class="mth">'+actThumb(a.art,'m'+a.k)+'</div><div class="mcol">'+costRows(cost)+(Object.keys(cost).length?'':(truth22||'<div class="pt">Costs nothing.</div>'))+'</div></div><div class="pt mpad">'+a.info+'</div>'
-  +twoBtn('<div class="btn gold two" onclick="runAct(\''+a.k+'\','+(off?1:0)+',1)">Instantly<span class="sub">'+PST(15)+gm+' prestige</span></div>','<div class="btn green two" onclick="runAct(\''+a.k+'\','+(off?1:0)+',0)">Start<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
+  +twoBtn('<div class="btn gold two" onclick="runAct(\''+a.k+'\','+(off?1:0)+',1)">Instantly<span class="sub">'+PST(15)+gm+' gems</span></div>','<div class="btn green two" onclick="runAct(\''+a.k+'\','+(off?1:0)+',0)">Start<span class="sub">'+ic('clock',14)+dd+' d.</span></div>');
   fmodal(mdl(h))}
 function pickCountry(title,cb,filter){window._pk=cb;const list=Object.values(CD).filter(c=>c.iso!==MY&&!S.cap[c.iso]&&(!filter||filter(c))).sort((a,b)=>b.pop-a.pop).slice(0,60);
   let h='<div class="bn"><span>'+title+'</span></div><div class="sbody">';
@@ -2002,8 +2002,8 @@ function buildMissions(){const c=CD[MY],s=S.s||1,n=x=>Math.max(2,Math.min(6,Math
 function startMission(){const m=S.missions[S.mi];if(!m)return;m.base=mbase(m);S.mReady=false}
 function checkMission(){const m=S.missions&&S.missions[S.mi];if(!m||S.mReady)return;if(mprog(m)>=m.n){S.mReady=true;toast('Mission complete: '+m.t+'. Claim your reward.');updStat()}}
 function claimMission(){const m=S.missions[S.mi];if(!m||!S.mReady)return;give(m.rw);S.mReady=false;m.done=true;S.mi++;if(S.mi<S.missions.length){startMission();note('New mission: '+S.missions[S.mi].t)}else note('All missions complete. Keep ruling.');updHUD();openQuests()}
-function openQuests(){checkMission();const M=S.missions||[],m=M[S.mi];let h='<div class="bn"><span>Missions '+Math.min(S.mi+1,M.length)+' of '+M.length+' &middot; Experience '+S.xp+'</span></div><div class="sbody">';
-  const rw=o=>{let r='';for(const x in o)r+='<span class="rwi">'+(x==='xp'?'<b style="color:#d8681a" title="Experience">XP&nbsp;</b>':ic(x==='coins'?'coin':x,16))+fmt(o[x])+'</span>';return r};
+function openQuests(){checkMission();const M=S.missions||[],m=M[S.mi];let h='<div class="bn"><span>Missions '+Math.min(S.mi+1,M.length)+' of '+M.length+' &middot; Ex '+S.xp+'</span></div><div class="sbody">';
+  const rw=o=>{let r='';for(const x in o)r+='<span class="rwi">'+(x==='xp'?'<b style="color:#d8681a" title="Ex">Ex&nbsp;</b>':ic(x==='coins'?'coin':x,16))+fmt(o[x])+'</span>';return r};
   if(m){const p=Math.min(mprog(m),m.n),pc=m.k==='rel'||m.k==='appr'||m.k==='gov'||m.k==='agree'||m.k==='cap'?Math.min(100,Math.round(100*p/m.n)):Math.min(100,Math.round(100*p/m.n));
     h+='<div class="qcard cur"><div class="qic">'+ic(m.ic,40)+'</div><div class="qmid"><div class="qt" style="background:linear-gradient(#4a8f8d,#2f6f6f)">'+m.t+'</div><div class="qpb"><i style="width:'+pc+'%"></i><span>'+fmt(p)+' / '+fmt(m.n)+'</span></div><div class="qrw">Reward: '+rw(m.rw)+'</div></div>'+(S.mReady?'<div class="btn gold sm" onclick="claimMission()">Claim</div>':(S.day<(m.day||0)?'<div class="qip">Day '+m.day+'</div>':'<div class="qip">In progress</div>'))+'</div>';
     if(S.mi+1<M.length)h+='<div class="qcard lock"><div class="qic">'+ic('clock',34)+'</div><div class="qmid"><div class="qt" style="background:linear-gradient(#8a8a8a,#5a5a5a)">Next mission</div><div class="qrw">Unlocks when this mission is finished.</div></div></div>'}
@@ -2596,7 +2596,7 @@ const TIERS=[['Priority: Low','#2e7d32'],['Priority: Medium','#c98a12'],['Priori
 /* ref35 title bars: teal for tier 1, purple above it. Sampled flat across the bar: centre #4b8b94 / #906b96, ends #40777e / #433745. */
 const QBG={1:['#40777e','#4b8b94','#40777e'],2:['#5e4c61','#906b96','#433745'],3:['#5e4c61','#906b96','#433745'],4:['#5e4c61','#906b96','#433745']};
 function qbg(t){const c=QBG[t]||QBG[2];return 'linear-gradient(90deg,'+c[0]+','+c[1]+' 55%,'+c[2]+')'}
-function mrwLine(o){let r='';for(const x in o)r+='<span class="rwi">'+(x==='xp'?'':ic(x==='coins'?'coin':x,16))+fmt(o[x])+(x==='xp'?' XP':x==='coins'?' coins':x==='gems'?' prestige':'')+'</span>';return r}
+function mrwLine(o){let r='';for(const x in o)r+='<span class="rwi">'+(x==='xp'?'':ic(x==='coins'?'coin':x,16))+fmt(o[x])+(x==='xp'?' Ex':x==='coins'?' coins':x==='gems'?' gems':'')+'</span>';return r}
 function mrw(t){const s=S.s||1,b=Math.round((3000+8000*s)*[1,2.2,4.5,9][t-1]);const r={coins:b,gems:[3,6,12,25][t-1],xp:[1,2,4,8][t-1]*3};if(t===3)r.rare=15;if(t===4){r.rare=40;r.uranium=15;r.gold=60}return r}
 function MCAT(){const k=S.s>.5?4:2,inf=Math.max(500,Math.round(CD[MY].army*.03)),emb=Object.keys(S.fl).filter(i=>S.fl[i].embassy&&!S.cap[i]).length,tr=Object.keys(S.fl).filter(i=>S.fl[i].trade&&!S.cap[i]).length,al=Object.keys(S.fl).filter(i=>S.fl[i].alliance&&!S.cap[i]).length;
  const gv=Object.values(S.min).reduce((x,y)=>x+y,0),L=[];const A=(id,t,ic,tier,m,why,when)=>L.push(Object.assign({id,t,ic,tier,why,when:when||(()=>true)},m));
@@ -3328,7 +3328,7 @@ function amt10(f){return Math.max(CFG10.minCost,Math.round(Math.abs(f)*S.coins/1
 function pv10(o,tk){const P=[],g=(t,c)=>P.push('<span style="color:'+c+';display:inline-block;unicode-bidi:isolate">'+(/^[+-][0-9]/.test(t)?'<bdi dir="ltr">'+t+'</bdi>':t)+'</span>'),G='#17701f',R='#a81818',A='#7a4e00';
  if(o.cost&&o.cost.coins)g('Cost '+fmt(amt10(o.cost.coins)),R);const f=o.fx||{};
  if(f.coins)g((f.coins>0?'+':'-')+fmt(amt10(f.coins)),f.coins>0?G:R);
- if(f.prestige)g('Prestige '+(f.prestige>0?'+':'')+f.prestige,f.prestige>0?G:R);
+ if(f.prestige)g('Gems '+(f.prestige>0?'+':'')+f.prestige,f.prestige>0?G:R);
  if(f.appr)g('Mood '+(f.appr>0?'+':'')+f.appr,f.appr>0?G:R);
  if(f.army)g('Army '+(f.army>0?'+':'')+(Math.round(f.army*1000)/10)+'%',f.army>0?G:R);
  if(f.taxr)g('Tax rate '+(f.taxr>0?'+':'')+f.taxr,A);
@@ -3404,7 +3404,7 @@ const _td10=tickDay;tickDay=function(){snap10();_td10();if(S.over||!MY)return;tr
 function snap10(){S.snap10x={coins:S.coins,pop:S.pop,iron:S.res.iron,wood:S.res.wood,gems:S.gems,appr:S.appr,pw:elecGen()-elecUse()}}
 function arrows10(){const a=S.snap10x;if(!a)return;S.chg10={coins:Math.sign(Math.round(S.coins-a.coins)),pop:Math.sign(Math.round(S.pop-a.pop)),iron:Math.sign(Math.round(S.res.iron-a.iron)),wood:Math.sign(Math.round(S.res.wood-a.wood)),gems:Math.sign(Math.round(S.gems-a.gems)),appr:Math.sign(Math.round(S.appr-a.appr)),pw:Math.sign(Math.round((elecGen()-elecUse())-a.pw))};decor10()}
 const TIPS10=()=>{const pd=perDay(),I=ident9()||{};return[
- ['gem','Prestige','Standing of your government. Earned by playing: missions, good choices, a calm country and power. Speeds up building and research. Cannot be bought.'],
+ ['gem','Gems','Standing of your government. Earned by playing: missions, good choices, a calm country and power. Speeds up building and research. Cannot be bought.'],
  ['iron','Iron','Raw metal for factories and arms. Mines make +'+fmt(Math.round(pd.iron||0))+' a day from '+(S.bcnt.iron||0)+' mine'+(S.bcnt.iron===1?'':'s')+', and industry and the army use it. Stock now '+fmt(S.res.iron)+'.'],
  ['wood','Wood','Used in building. Lumber camps make +'+fmt(Math.round(pd.wood||0))+' a day from '+(S.bcnt.sawmill||0)+' camp'+(S.bcnt.sawmill===1?'':'s')+'. Stock now '+fmt(S.res.wood)+'.'],
  ['head','Population','People of your country: '+fmt(S.pop)+' ('+fc(S.pop)+'). Grows with food, health and good mood. Supplies workers and soldiers.'],
@@ -3436,8 +3436,8 @@ function openNews(){const L=S.log.slice(0,18);let h='<div class="bn"><span>News<
 (function(){const nb=document.getElementById('newsbar');if(nb){nb.style.pointerEvents='auto';nb.style.cursor='pointer';nb.addEventListener('click',()=>{if(S.pick||S.over)return;S.scene9?openScene9():openChron9()})}})();
 /* systems/relations.js + ui/mapmodes.js + inbox v2 + alert banner + prestige */
 /* ---------- prestige replaces gems: earned by playing ---------- */
-RNAME.gems='Prestige';
-ICONS.gem='<g transform="translate(16 16)"><circle r="12" fill="#e8c24a" stroke="#6a4a10" stroke-width="2"/><path d="M0-8l2.4 5 5.4.7-4 3.8 1 5.4L0 4.2-4.8 6.9l1-5.4-4-3.8 5.4-.7z" fill="#fff4c0" stroke="#6a4a10" stroke-width="1" stroke-linejoin="round"/></g>';
+RNAME.gems='Gems';
+ICONS.gem='<path d="M8 5h16l5 7-13 16L3 12z" fill="#e0243a" stroke="#6a0a18" stroke-width="2"/><path d="M3 12h26M12 5l-3 7 7 16 7-16-3-7" fill="none" stroke="#ff9aa8" stroke-width="1.5"/>';
 /* own-country panel chips, ref03/ref12/ref21. The gold diamond and the pale stone bust are the art at index.html:736 recoloured - no new shapes. The two mood faces are new: the refs show friendship green with a flat mouth and neutrality orange with furrowed brows and a down-turned mouth, and the build had no face like either. */
 ICONS.gem34='<path fill-rule="evenodd" d="M16 3.2L28.8 16 16 28.8 3.2 16zM16 9.4L9.4 16l6.6 6.6L22.6 16z" fill="#e8bc60" stroke="#8a6a20" stroke-width="1.4"/>';
 ICONS.head34='<circle cx="16" cy="10.5" r="7.2" fill="#e9ddca" stroke="#4a3a34" stroke-width="1.8"/><circle cx="13.2" cy="9.6" r=".95" fill="#4a3a34"/><circle cx="18.8" cy="9.6" r=".95" fill="#4a3a34"/><path d="M13.6 14c1.5 1.1 3.3 1.1 4.8 0" stroke="#4a3a34" stroke-width="1.2" fill="none"/><path d="M4 30c1.2-6.5 6-9.5 12-9.5s10.8 3 12 9.5z" fill="#d6c8b4" stroke="#4a3a34" stroke-width="1.8"/>';
@@ -3447,8 +3447,8 @@ ICONS.gold='<path d="M4.6 21.2l4.2-11.4 8.4-4.2 9.2 4.2 2.2 9.6-7.4 7.4-11.6 1z"
 ICONS.star34='<circle cx="16" cy="16" r="12.2" fill="#b9bdc6" stroke="#5c6068" stroke-width="2"/><path d="M16 6.6l2.7 5.9 6.3.7-4.7 4.3 1.3 6.2L16 20.6l-5.6 3.1 1.3-6.2-4.7-4.3 6.3-.7z" fill="#c0392b" stroke="#6d1a10" stroke-width="1"/>';
 ICONS.book='<rect x="5.5" y="6" width="21" height="20" rx="2.5" fill="#6b3a8e" stroke="#39184f" stroke-width="2"/><path d="M16 6v20" stroke="#39184f" stroke-width="1.6"/><path d="M20.5 11.2a4.4 4.4 0 100 9.6 3.4 3.4 0 010-9.6z" fill="#f2e3a6"/>';
 ICONS.face34a='<circle cx="16" cy="16" r="13" fill="#e8a63a" stroke="#7a4a10" stroke-width="2"/><path d="M7 9l7 4M25 9l-7 4" stroke="#3a2a0a" stroke-width="2.2" stroke-linecap="round"/><path d="M10 24c2-3 4-4 6-4s4 1 6 4" fill="none" stroke="#3a2a0a" stroke-width="2.2" stroke-linecap="round"/>';
-exGem=function(){toast('Prestige is earned by playing, not bought')};
-(function(){const _g=claimGift;claimGift=function(){if(S.gift<1){toast('The daily gift is not ready yet');return}S.gift--;S.gems+=5;toast('+5 prestige from the gift');updHUD()}})();
+exGem=function(){toast('Gems are earned by playing, not bought')};
+(function(){const _g=claimGift;claimGift=function(){if(S.gift<1){toast('The daily gift is not ready yet');return}S.gift--;S.gems+=5;toast('+5 gems from the gift');updHUD()}})();
 /* ---------- relations: itemized from real state ---------- */
 const LVL11=[[20,'Hostility','#8a1a14'],[40,'Tension','#e8892f'],[60,'Neutral','#cfc86a'],[80,'Friendship','#7ccf6a'],[101,'Alliance','#117a2e']];
 function lvl11(v){return LVL11.find(x=>v<x[0]+(x[0]===20?1:x[0]===40?1:x[0]===60?1:x[0]===80?1:0)-0)||LVL11[4]}
@@ -3568,7 +3568,7 @@ const TREATY11={alliance:['Defensive alliance signed','Allies send troops if you
  if(b.rd>a.rd){inbox10({cat:'economy',tab:'res',title:'Research complete',from:'Ministry of Science',body:'<p class="pt" style="font-size:12px">A research level has been completed. New options may be open in the Research screen.</p>'});alert11('Research complete','flask',3)}
  if(b.bc>a.bc){alert11('Construction complete','hammer',3)}
  S.s11=b;
- if(S.day%30===0&&S.day>0){const pd=perDay();let g=0;const why=[];if(S.appr>=60){g++;why.push('mood above 60%')}if(elecGen()>=elecUse()){g++;why.push('power covers demand')}if(S.coins>pd.coins*30){g++;why.push('a healthy treasury')}if(g){S.gems+=g;inbox10({cat:'politics',tab:'home',title:'Prestige +'+g,from:'Your office',body:'<p class="pt" style="font-size:12px">Your government earned '+g+' prestige this month for '+why.join(', ')+'.</p>'})}}
+ if(S.day%30===0&&S.day>0){const pd=perDay();let g=0;const why=[];if(S.appr>=60){g++;why.push('mood above 60%')}if(elecGen()>=elecUse()){g++;why.push('power covers demand')}if(S.coins>pd.coins*30){g++;why.push('a healthy treasury')}if(g){S.gems+=g;inbox10({cat:'politics',tab:'home',title:'Gems +'+g,from:'Your office',body:'<p class="pt" style="font-size:12px">Your government earned '+g+' gems this month for '+why.join(', ')+'.</p>'})}}
  }catch(e){console.log('ev11',e)}}})();
 /* ---------- top alert banner ---------- */
 function alert11(t,icn,days){S.al11={t,ic:icn,until:S.day+days}}
@@ -3885,9 +3885,9 @@ const ACH=[
 /* Phase 8: achievements, history timeline, win and lose conditions summary. */
 function h20(){return S.h20||(S.h20={ach:{},tl:[]})}
 (function(){const _n=note;note=function(t){try{const h=h20();h.tl.unshift({d:S.day,t});if(h.tl.length>150)h.tl.pop()}catch(e){}return _n.apply(this,arguments)}})();
-(function(){const _t=tickDay;tickDay=function(){_t();if(S.over||!MY)return;try{const h=h20();ACH.forEach(a=>{if(h.ach[a.id])return;let ok=false;try{ok=!!a.f()}catch(e){}if(ok){h.ach[a.id]=S.day;S.gems+=a.p;note('Achievement: '+a.n+' (+'+a.p+' Prestige).')}})}catch(e){console.log('h20',e)}}})();
+(function(){const _t=tickDay;tickDay=function(){_t();if(S.over||!MY)return;try{const h=h20();ACH.forEach(a=>{if(h.ach[a.id])return;let ok=false;try{ok=!!a.f()}catch(e){}if(ok){h.ach[a.id]=S.day;S.gems+=a.p;note('Achievement: '+a.n+' (+'+a.p+' Gems).')}})}catch(e){console.log('h20',e)}}})();
 function openHistory20(){const h=h20(),n=Object.keys(h.ach).length;let s='<div class="bn"><span>Achievements and history</span></div><div class="sbody" style="max-height:calc(100% - 90px);overflow:auto"><div class="sub">Achievements '+n+' / '+ACH.length+'</div>'
- +ACH.map(a=>{const d=h.ach[a.id];return '<div class="rfl" style="opacity:'+(d!==undefined?1:.6)+'"><span style="flex:1"><b>'+a.n+'</b><br><span style="font-size:11px;opacity:.8">'+a.t+'</span></span><b style="font-size:12px;color:'+(d!==undefined?'#17701f':'#555')+'">'+(d!==undefined?dd10(d):'+'+a.p+' Prestige')+'</b></div>'}).join('')
+ +ACH.map(a=>{const d=h.ach[a.id];return '<div class="rfl" style="opacity:'+(d!==undefined?1:.6)+'"><span style="flex:1"><b>'+a.n+'</b><br><span style="font-size:11px;opacity:.8">'+a.t+'</span></span><b style="font-size:12px;color:'+(d!==undefined?'#17701f':'#555')+'">'+(d!==undefined?dd10(d):'+'+a.p+' Gems')+'</b></div>'}).join('')
  +'<div class="sub">Win and lose conditions</div><p class="pt" style="font-size:12px;margin:2px 8px">Win: capture or lead 180 countries, or have 181 states follow your religion or ideology (the ones that already share it count), or finish the space program. Lose: population falls below one tenth of its start, ending in revolt.</p>'
  +'<div class="sub">History</div>'+(h.tl.slice(0,40).map(x=>'<div class="rfl"><span style="flex:none;font-size:11px;opacity:.7;width:74px">'+dd10(x.d)+'</span><span style="flex:1;font-size:12px">'+x.t+'</span></div>').join('')||'<p class="pt" style="font-size:12px;margin:2px 8px">Nothing recorded yet.</p>')+'</div>';
  F2.innerHTML='<div class="ov dim" style="align-items:flex-start;padding-top:30px" onclick="if(event.target===this)closeModal()">'+mdl(s,'min(500px,calc(100% - 16px))')+'</div>';F2.style.display='block';document.body.classList.add('mopen')}
@@ -3996,7 +3996,8 @@ var MAP=[
  [/Sabotage/i,'bomb'],
  [/Advisor|Council/i,'shake'],
  [/Food|Hunger|Famine/i,'food'],
- [/Bonuses|Bonus|Prestige|Stars/i,'star'],
+ [/Bonuses|Bonus|Stars/i,'star'],
+ [/Prestige|Gems/i,'gem'],
  [/Achievement|Trophy|Honour|History/i,'trophy'],
  [/Government|Cabinet|Parliament|Faction|Law/i,'dome'],
  [/Build|Construction|Works/i,'hammer'],
@@ -4821,19 +4822,19 @@ function goals29(){
   return[
    {k:'e',t:'Economy: reach the top 30',v:R.eco.rank<=30?1:Math.min(.9,30/R.eco.rank),s:'Rank '+R.eco.rank+' of '+R.eco.of,ok:R.eco.rank<=30},
    {k:'a',t:'Army: reach the top 30',v:R.army.rank<=30?1:Math.min(.9,30/R.army.rank),s:'Rank '+R.army.rank+' of '+R.army.of,ok:R.army.rank<=30},
-   {k:'p',t:'Prestige: reach 500',v:Math.min(1,(S.gems||0)/500),s:(S.gems||0)+' of 500',ok:(S.gems||0)>=500},
+   {k:'p',t:'Gems: reach 500',v:Math.min(1,(S.gems||0)/500),s:(S.gems||0)+' of 500',ok:(S.gems||0)>=500},
    {k:'f',t:'Friends: have 5 allies',v:Math.min(1,al/5),s:al+' of 5',ok:al>=5},
    {k:'y',t:'Survive 5 years',v:Math.min(1,(S.day||0)/1825),s:'Day '+(S.day||0)+' of 1825',ok:(S.day||0)>=1825}]}
-function check29(){try{const G=S.g29||(S.g29={});goals29().forEach(function(g){if(g.ok&&!G[g.k]){G[g.k]=S.day;S.gems=(S.gems||0)+10;inbox10({cat:'politics',title:'Goal reached: '+g.t.split(':')[0],from:'Your office',body:'<p class="pt" style="font-size:12px">'+g.t+'. Well done. Prestige +10.</p>'});wnews('Goal reached: '+g.t+'. Prestige +10.')}})}catch(e){}}
+function check29(){try{const G=S.g29||(S.g29={});goals29().forEach(function(g){if(g.ok&&!G[g.k]){G[g.k]=S.day;S.gems=(S.gems||0)+10;inbox10({cat:'politics',title:'Goal reached: '+g.t.split(':')[0],from:'Your office',body:'<p class="pt" style="font-size:12px">'+g.t+'. Well done. Gems +10.</p>'});wnews('Goal reached: '+g.t+'. Gems +10.')}})}catch(e){}}
 function bar29(v){return'<div style="height:8px;border-radius:4px;background:rgba(0,0,0,.18);overflow:hidden"><div style="height:100%;width:'+Math.round(v*100)+'%;background:#2a8a3a"></div></div>'}
 function openRank29(){
   try{
     const R=ranks29(),G=goals29(),S2=S.g29||{};
     const card=function(t,k){const r=R[k];const nx=r.next?'<div style="font-size:11px;opacity:.8">Next: '+CD[r.next[0]].name+'</div>':'<div style="font-size:11px;color:#2a8a3a;font-weight:700">You are first!</div>';
       return'<div style="flex:1;min-width:0;background:rgba(255,255,255,.55);border:1px solid #b8912f;border-radius:8px;padding:5px 7px"><div style="font-size:11px;font-weight:700">'+t+'</div><div style="font-size:20px;font-weight:800;line-height:1.1">'+(('#'+r.rank+'<span style=\"font-size:11px;font-weight:600\"> of '+r.of+'</span></div>'))+'<div style="font-size:11px">Top: '+r.top.map(function(i){return CD[i].name}).join(', ')+'</div>'+nx+'</div>'};
-    let h='<div class="bn"><span>World ranking</span></div><div style="padding:6px 10px;max-height:290px;overflow:auto"><div style="display:flex;gap:6px">'+card('Economy','eco')+card('Army','army')+card('Prestige','pre')+'</div><div style="font-size:12px;font-weight:700;margin:7px 0 3px">Long-term goals</div>';
+    let h='<div class="bn"><span>World ranking</span></div><div style="padding:6px 10px;max-height:290px;overflow:auto"><div style="display:flex;gap:6px">'+card('Economy','eco')+card('Army','army')+card('Gems','pre')+'</div><div style="font-size:12px;font-weight:700;margin:7px 0 3px">Long-term goals</div>';
     G.forEach(function(g){h+='<div style="margin:0 0 5px"><div style="display:flex;justify-content:space-between;font-size:12px"><span>'+(g.ok?'&#10003; ':'')+g.t+'</span><span style="opacity:.8">'+g.s+'</span></div>'+bar29(g.v)+'</div>'});
-    h+='<div style="font-size:11px;opacity:.7">Rival prestige is an estimate. Each goal gives +10 prestige once.</div></div><div class="mfoot"><div class="btn green" onclick="closeModal()">Close</div></div>';
+    h+='<div style="font-size:11px;opacity:.7">Rival gems are an estimate. Each goal gives +10 gems once.</div></div><div class="mfoot"><div class="btn green" onclick="closeModal()">Close</div></div>';
     fmodal(mdl(h,'min(560px,calc(100% - 16px))'))}catch(e){console.log('rank29',e)}}
 window.openRank29=openRank29;
 const _om=openMenu;
@@ -4898,8 +4899,8 @@ const ADV={
   fx:function(){return['Population now: '+fmt(S.pop)+', change '+sgn(S.popDelta)+' per day','Food: '+(foodSurplus()>=0?'enough ('+fmt(foodSurplus())+' extra)':'SHORT by '+fmt(Math.abs(foodSurplus())))+'. Hunger makes people leave.','Mood '+Math.round(S.appr)+'%. Happy people have more children.','Taxes '+(S.taxr||20)+'%. Low taxes help growth.']}},
  coins:{role:'Treasurer',name:'Leila Corvane',tip:'Your money. It pays for buildings, army and trade.',go:'incomeTip22()',btn:'Where money goes',
   fx:function(){const pd=perDay().coins;return['Treasury: '+fmt(S.coins),'Net per day: '+(pd>=0?'+':'-')+fmt(Math.abs(Math.round(pd))),'Army upkeep: -'+fmt(Math.round(upkeep18()))+' per day','Taxes '+(S.taxr||20)+'%. Higher taxes give more money but lower mood.']}},
- gems:{role:'Chief of Protocol',name:'Tomas Verin',tip:'Prestige shows how respected your country is. It pays for Instantly actions.',go:'openRank29()',btn:'World ranking',
-  fx:function(){return['Prestige now: '+fmt(S.gems||0),'Gained from goals, achievements and wise decisions.','It is not for sale. You earn it by playing well.']}},
+ gems:{role:'Chief of Protocol',name:'Tomas Verin',tip:'Gems show how respected your country is. They pay for Instantly actions.',go:'openRank29()',btn:'World ranking',
+  fx:function(){return['Gems now: '+fmt(S.gems||0),'Gained from goals, achievements and wise decisions.','It is not for sale. You earn it by playing well.']}},
  iron:{role:'Industry Minister',name:'Marek Ostrand',tip:'Iron and other raw materials. Buildings and army need them.',go:'openRes(0)',btn:'Resources',
   fx:function(){return['Iron: '+fmt(S.res.iron||0)+', wood: '+fmt(S.res.wood||0),'Mines and factories make more. Power cuts slow them.','You can also trade for what you lack.']}},
  power:{role:'Energy Minister',name:'Nadia Pellor',tip:'Power made against power used. Short power slows mines and factories.',go:'openBuild()',btn:'Open Build',
@@ -5047,8 +5048,8 @@ openActModal=function(a,c,off){
      +'<div class="mbody"><div class="mcol" style="flex:1">'+costRows(cost)+(Object.keys(cost).length?'':'<div class="pt">Costs nothing.</div>')+'</div></div>'
      +'<div class="pt mpad" style="font-size:12px">'+(off?'Closing the embassy ends these treaties: '+(lost.length?lost.join(', '):'none yet')+'. Relations with '+c.name+' fall.':(fr?'Construction takes <b>'+dd+' days</b>. ':'Distance about '+fmt(dk)+' km, so it takes <b>'+dd+' days</b> to build. ')+'An embassy raises relations every day and is needed for trade, research contracts, pacts and alliances.')+'</div>'
      +(off
-       ?'<div class="mfoot"><div class="btn gold two" onclick="runAct(\'embassy\',1,1)">Instantly<span class="sub">'+PST(15)+gm+' prestige</span></div><div class="btn red two" onclick="runAct(\'embassy\',1,0)">Destroy<span class="sub">'+ic('clock',14)+dd+' d.</span></div><div class="btn green two" onclick="closeModal()">Keep it</div></div>'
-       :twoBtn('<div class="btn gold two" onclick="runAct(\'embassy\',0,1)">Instantly<span class="sub">'+PST(15)+gm+' prestige</span></div>','<div class="btn green two" onclick="runAct(\'embassy\',0,0)">Start<span class="sub">'+ic('clock',14)+dd+' d.</span></div>'));
+       ?'<div class="mfoot"><div class="btn gold two" onclick="runAct(\'embassy\',1,1)">Instantly<span class="sub">'+PST(15)+gm+' gems</span></div><div class="btn red two" onclick="runAct(\'embassy\',1,0)">Destroy<span class="sub">'+ic('clock',14)+dd+' d.</span></div><div class="btn green two" onclick="closeModal()">Keep it</div></div>'
+       :twoBtn('<div class="btn gold two" onclick="runAct(\'embassy\',0,1)">Instantly<span class="sub">'+PST(15)+gm+' gems</span></div>','<div class="btn green two" onclick="runAct(\'embassy\',0,0)">Start<span class="sub">'+ic('clock',14)+dd+' d.</span></div>'));
     fmodal(mdl(h))}catch(e){console.log('emb33',e);return _oa.apply(this,arguments)}};
 const _fi=finish;
 finish=function(it){const was=it&&it.t==='act'&&it.k==='embassy'&&it.off;const r=_fi.apply(this,arguments);
@@ -5134,7 +5135,7 @@ function pane(k){
   else if(k==='eco'){const pd=perDay().coins,A34=(function(){try{return window.PREF22&&PREF22.lang==='ar'}catch(e){return false}})(),SG=function(v){try{return sg(v)}catch(e){return v}};
    h+=row('Treasury',SG(fmt(S.coins)))+row('Net per day',SG((pd>=0?'+':'-')+fmt(Math.abs(Math.round(pd)))))+row('Taxes',SG((S.taxr||20)+'%'))+row('Army upkeep per day',SG('-'+fmt(Math.round(upkeep18()))))+row('Culture and sports funding per day',SG('-'+fmt(cost34())))+btn('State affairs','openNation()')+btn('Where money goes','incomeTip22()')}
   else if(k==='cul'){const f=S.cf34,A34=(function(){try{return window.PREF22&&PREF22.lang==='ar'}catch(e){return false}})(),SG=function(v){try{return sg(v)}catch(e){return v}},lv=function(n,key){return'<div style="margin:3px 0"><div style="display:flex;justify-content:space-between;align-items:center;font-size:12px"><span><b>'+n[0]+'</b> '+'level '+SG(f[key]+'/5')+'</span><span><span class="btn teal" style="display:inline-block;padding:0 12px" onclick="cf34(\''+key+'\',-1)">-</span> <span class="btn green" style="display:inline-block;padding:0 12px" onclick="cf34(\''+key+'\',1)">+</span></span></div>'+bar(f[key]*20,1)+'</div>'};
-   h+=lv(['Culture'],'cul')+lv(['Sports'],'spo')+row('Cost per day',SG('-'+fmt(cost34())))+'<div class="pt" style="font-size:12px">'+'Culture gives prestige over time and lifts mood. Sports lift mood and health. Both cost coins every day and stop if the treasury is empty.'+'</div>'}
+   h+=lv(['Culture'],'cul')+lv(['Sports'],'spo')+row('Cost per day',SG('-'+fmt(cost34())))+'<div class="pt" style="font-size:12px">'+'Culture gives gems over time and lifts mood. Sports lift mood and health. Both cost coins every day and stop if the treasury is empty.'+'</div>'}
   else if(k==='env'){const e=S.env31,A34=(function(){try{return window.PREF22&&PREF22.lang==='ar'}catch(e){return false}})(),SG=function(v){try{return sg(v)}catch(e){return v}};
    h+=row('Environment index',SG(Math.round(e)+' / 100'))+bar(e,e>=50)+row('Pollution load',(load34().toFixed(2)+' per million people'))+row('Goal now',SG(Math.round(envTarget())+' / 100'))+'<div class="pt" style="font-size:12px">'+'Below 60 the birth rate falls. Below 40 people also get unhappy every day. Thermal plants pollute most. Hydro and sun and wind do not. Health funding helps clean up.'+'</div>'+btn('Build power','openBuild()')+btn('Health funding','openNation()')}
   else if(k==='law'){const c=S.crm34,A34=(function(){try{return window.PREF22&&PREF22.lang==='ar'}catch(e){return false}})(),SG=function(v){try{return sg(v)}catch(e){return v}};
@@ -5218,7 +5219,7 @@ const _td=tickDay;
 tickDay=function(){const r=_td.apply(this,arguments);
   try{if(!MY||S.over||!S.day||S.pick)return r;const s=sp();
     if(s.cur){s.cur.left--;if(s.cur.left<=0){const m=MIS.find(function(x){return x.k===s.cur.k});s.done[m.k]=S.day;s.cur=null;S.gems=(S.gems||0)+25;
-      inbox10({cat:'politics',title:'Your flag reaches '+m.n,from:'Space agency',body:'<p class="pt" style="font-size:12px">The mission to '+m.n+' succeeded. Prestige +25.'+(nextMis()?' Next target: '+nextMis().n+'.':' The whole program is complete!')+'</p>'});wnews('Success! Your country reached '+m.n+'.')}}
+      inbox10({cat:'politics',title:'Your flag reaches '+m.n,from:'Space agency',body:'<p class="pt" style="font-size:12px">The mission to '+m.n+' succeeded. Gems +25.'+(nextMis()?' Next target: '+nextMis().n+'.':' The whole program is complete!')+'</p>'});wnews('Success! Your country reached '+m.n+'.')}}
   }catch(e){console.log('vic35',e)}
   return r};
 function bar(v){return'<div style="height:9px;border-radius:5px;background:rgba(0,0,0,.18);overflow:hidden;margin:3px 0"><div style="height:100%;width:'+Math.round(Math.max(0,Math.min(1,v))*100)+'%;background:#2a8a3a"></div></div>'}
@@ -5398,7 +5399,7 @@ doRes=function(r,c,inst,br){const b=br||RB,cs=rcost(b,r,c),gm=Math.max(1,Math.ce
  if(nlv(b,r,c)>=5){toast('Already fully researched');return}
  const w0=nlockWhy(b,r,c);if(w0){toast(w0);return}
  if(!inst&&S.rcur&&(!open2()||S.rcur2)){toast(open2()?'Both labs are busy':'The lab is busy');return}
- if(inst){if(S.gems<gm){toast('Not enough prestige: Instantly needs '+gm+', you have '+Math.floor(S.gems));return}S.gems-=gm;S.rs[b][r][c]++;S.rdone++;toast('Researched '+RTREE[b].rows[r][c])}
+ if(inst){if(S.gems<gm){toast('Not enough gems: Instantly needs '+gm+', you have '+Math.floor(S.gems));return}S.gems-=gm;S.rs[b][r][c]++;S.rdone++;toast('Researched '+RTREE[b].rows[r][c])}
  else{const dur=Math.max(1,Math.round(cs*(1-cut())));const o={b,r,c,left:dur,total:dur};if(!S.rcur)S.rcur=o;else S.rcur2=o;toast('Research started: '+RTREE[b].rows[r][c]+' ('+dur+' days)')}
  closeModal();updHUD();renderBranch()};
 function busyAt(b,r,c){return[S.rcur,S.rcur2].some(x=>x&&x.b===b&&x.r===r&&x.c===c)}
@@ -5409,7 +5410,7 @@ nodeClick=function(r,c){const b=RB,t=RTREE[b],nm=t.rows[r][c],lv=nlv(b,r,c),e=ef
  const nx=[];if(c<4)nx.push(t.rows[r][c+1]);if(c>=1&&r<NR-1)nx.push(t.rows[r+1][c+1]||'');const nxt=nx.filter(Boolean).join(', ')||'nothing, last tier';
  const busy=S.rcur&&(!open2()||S.rcur2);
  const h='<div class="bn"><span>'+nm+'</span></div><div class="mbody"><div class="mic">'+ic(nodeIcon(b,nm),56)+'</div><div class="pt"><b>Tier '+ROM[c]+'. Level '+lv+'/5.</b><br><b>Effect:</b> '+e.txt+'. Now: +'+e.pct*lv+'%.<br><b>Needs:</b> '+pr+'.<br><b>Opens:</b> '+nxt+'.<br>'+(lv>=5?'<b>Completed.</b>':'<b>Time:</b> '+dur+' days')+(lv>=5?'':cut()?' ('+Math.round(cut()*100)+'% shorter from '+contracts()+' research contracts)':'. Research contracts with other countries make it shorter')+'.<br>'+(busy?'<span class="red">Labs are busy.</span>':'')+'</div></div>'
-  +(lv>=5?'<div class="mfoot grn">Fully researched</div>':'<div class="mfoot"><div class="btn gold two" onclick="doRes('+r+','+c+',1,\''+b+'\')">Instantly<span class="sub">'+PST(15)+gm+' prestige</span></div><div class="btn green two" onclick="doRes('+r+','+c+',0,\''+b+'\')">Research<span class="sub">'+ic('clock',14)+dur+' d.</span></div></div>');
+  +(lv>=5?'<div class="mfoot grn">Fully researched</div>':'<div class="mfoot"><div class="btn gold two" onclick="doRes('+r+','+c+',1,\''+b+'\')">Instantly<span class="sub">'+PST(15)+gm+' gems</span></div><div class="btn green two" onclick="doRes('+r+','+c+',0,\''+b+'\')">Research<span class="sub">'+ic('clock',14)+dur+' d.</span></div></div>');
  fmodal(mdl(h,'min(460px,calc(100% - 16px))'))};
 function lines(){const g=document.querySelector('.ngrid');if(!g)return;let sv=g.querySelector('svg.pl22');if(sv)sv.remove();const gr=g.getBoundingClientRect(),w=g.scrollWidth,h=g.scrollHeight;let d='';
  const P=(r,c)=>{const e=g.querySelector('[data-n="'+r+'-'+c+'"]');if(!e)return null;const q=e.getBoundingClientRect();return{l:q.left-gr.left+g.scrollLeft,r:q.right-gr.left+g.scrollLeft,y:q.top-gr.top+g.scrollTop+q.height/2}};
@@ -5644,7 +5645,7 @@ const U={
   'Benefits for Embassy':'Embassies cost 5% less per level (up to 25%).',
   'Negotiator':'Pacts, alliances and trade deals cost 5% less per level.',
   'International Relations':'Relations with countries where you have an embassy grow by +0.01 a day per level.',
-  'Cultural Influence':'+1 prestige every 60 days per level.',
+  'Cultural Influence':'+1 gems every 60 days per level.',
   'Trust-Based Relations':'Relations with your allies grow by +0.02 a day per level.',
   'Rule of Law':'Crime target falls by 3 points per level (see Law and crime).'},
  space:{
@@ -5796,7 +5797,7 @@ const NUC41=['USA','RUS','CHN','GBR','FRA','IND','PAK','PRK','ISR'];
  startMission();
  updHUD()}catch(e){console.log('st41',e)}return r}})();
 (function(){const _t=tickDay;tickDay=function(){_t();try{if(!S.start41||S.start41.done||S.day<30)return;S.start41.done=1;const ok=S.mi>=5;if(ok){S.gems+=20;S.xp+=5}
- inbox10({cat:'home',title:ok?'First 30 days done: well started':'First 30 days are over',from:'Prime minister',body:'<p class="pt" style="font-size:12px">'+(ok?'You finished the starter plan. Bonus: +20 prestige.':'The starter plan is over. Keep following your missions at your own pace.')+'</p>'})}catch(e){}}})();
+ inbox10({cat:'home',title:ok?'First 30 days done: well started':'First 30 days are over',from:'Prime minister',body:'<p class="pt" style="font-size:12px">'+(ok?'You finished the starter plan. Bonus: +20 gems.':'The starter plan is over. Keep following your missions at your own pace.')+'</p>'})}catch(e){}}})();
 if(location.hash==='#start41')setTimeout(()=>{const out={err:[]},o={};try{['EGY','USA','MLT','CHN','ISR','DEU'].forEach(i=>{S.name='T';S.pick=false;beginGame(i);closeModal();const bad=BLD.filter(b=>b.id!=='port'&&b.id!=='spaceport'&&!UL22.unlOK('bld',b.id)&&S.bcnt[b.id]>0).map(b=>b.id);const rd=rcards22();o[i]={nukes:S.nukes,lab:S.bcnt.lab,bad:bad.join(),rd,gen:elecGen(),use:Math.round(elecUse()),food:Math.round(S.res.food),m0:S.missions[0].t};if(bad.length)out.err.push(i+' adv '+bad);if(S.bcnt.lab!==1)out.err.push('lab');if(rd)out.err.push('research');if((NUC41.indexOf(i)>=0)!==(S.nukes>0))out.err.push('nukes '+i);if(!(S.res.food>0)||!(S.coins>0))out.err.push('nostart '+i);if(elecGen()<elecUse())out.err.push('power '+i)});
  S.day=29;tickDay();tickDay();if(!S.start41.done)out.err.push('no30')}catch(e){out.err.push(String(e))}
  const p=document.createElement('pre');p.textContent='AUDIT '+JSON.stringify({err:out.err})+'\nSTART41 '+JSON.stringify(o);document.body.appendChild(p)},1500);
@@ -6818,7 +6819,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261207220000';
+window.BUILD50='20261207230000';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -7350,7 +7351,7 @@ window.addEventListener('load',function(){var t0=Date.now(),go=false;
 
 
 
-<!--map3--><script src="map3/map3.js?v=20261207220000"></script><script src="map3/dossier3.js?v=20261207220000"></script><script src="map3/fix3.js?v=20261207220000"></script><!--/map3-->
+<!--map3--><script src="map3/map3.js?v=20261207230000"></script><script src="map3/dossier3.js?v=20261207230000"></script><script src="map3/fix3.js?v=20261207230000"></script><!--/map3-->
 
 
 
@@ -8309,18 +8310,18 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END--><script src="prem/p3.js?v=20261207220000"></script>
-<script src="prem/nuc65.js?v=20261207220000"></script>
-<script src="prem/res71.js?v=20261207220000"></script>
-<script src="prem/battle73.js?v=20261207220000"></script>
-<script src="prem/setup73.js?v=20261207220000"></script>
-<script src="prem/occ74.js?v=20261207220000"></script>
+</script><!--L4-END--><script src="prem/p3.js?v=20261207230000"></script>
+<script src="prem/nuc65.js?v=20261207230000"></script>
+<script src="prem/res71.js?v=20261207230000"></script>
+<script src="prem/battle73.js?v=20261207230000"></script>
+<script src="prem/setup73.js?v=20261207230000"></script>
+<script src="prem/occ74.js?v=20261207230000"></script>
 
 
 
 
 
-<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261207220000"><script src="prem/ui70.js?v=20261207220000"></script><!--/UI70-->
+<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261207230000"><script src="prem/ui70.js?v=20261207230000"></script><!--/UI70-->
 
 
 
@@ -9131,7 +9132,7 @@ if(location.hash==='#sc9a'){setTimeout(()=>{const out={err:[]};try{
 (function(){try{
 var st=document.createElement('style');st.id='m1css';st.textContent='#p3xbtn,#rmbtn,#cmbtn,#tlbtn,#dep34,#hudl .fb:not(:first-child):not([onclick="openRocket()"]),#hudr .fb:not([onclick="claimGift()"]):not([onclick="openNews()"]),#bl .qb:not([onclick="openMenu()"]):not([onclick="openResearch()"]){display:none!important}#avatarw{pointer-events:none!important}.mdl:has(.trsel) .tr50{display:none!important}.mdl:has(.trsel) .row.clk{padding-top:2px!important;padding-bottom:2px!important;min-height:0!important;margin:2px 0!important}.mdl:has(.trsel) .qrow{margin:2px 0!important;height:auto!important;min-height:44px;overflow:visible!important}.mdl:has(.trsel) .mrows{height:auto!important;max-height:none!important;overflow:visible!important}.mdl:has(.trsel) .upbtn{height:36px!important}.mdl:has(.trsel) .pwarn{padding:2px 8px!important;margin:2px 0!important;font-size:11px}.mdl:has(.trsel) .trsel{margin-bottom:0}.sbody:has(>.rgrid)::after,.sbody:has(>.ugrid)::after,.sbody:has(.govgrid22)::after{display:none!important}@media (max-width:760px){#bot #nav{left:100px!important;gap:3px!important}#bot #nav .rb22{width:40px!important;height:40px!important}}@media (max-height:400px){.govdlg .govgrid22[style*="repeat(2"] .gart{height:48px!important}.govdlg .govgrid22[style*="repeat(2"] .gcard22 small{display:none}body .rgrid .rimg{height:44px!important}body .rgrid .rimg svg{height:84px!important;margin-top:-20px}body .rgrid .rstrip{height:30px!important}.ui70-more::after{height:8px!important;margin-top:-8px!important;background:linear-gradient(180deg,#0000,#0003)!important}}#rad4{position:fixed;inset:0;z-index:300;background:#0005}#rad4 .rc{position:absolute;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;border:4px solid #d9b24a;background:radial-gradient(#f6ecd0,#cdb27a);box-shadow:0 0 0 3px #4a3410,0 4px 10px #000a;display:flex;align-items:center;justify-content:center;overflow:hidden}#rad4 .rb{position:absolute;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;border:3px solid #d9b24a;background:linear-gradient(#2f8a74,#1c5a4a);box-shadow:0 0 0 2px #14352c,0 3px 6px #000a;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;cursor:pointer;font:700 8px system-ui,sans-serif}#rad4 .rb svg{width:22px;height:22px}#rad4 .rn{position:absolute;transform:translateX(-50%);font:700 12px Georgia,serif;color:#fff;text-shadow:0 1px 3px #000;white-space:nowrap}.dlg.sheet .acard>div:not(.th):not(.cap),.dlg.sheet .p3war,.dlg.sheet .pg50,.dlg.sheet .d3btn,.dlg.sheet div:has(>.war50),.dlg.sheet .p3embtag{display:none!important}.dlg.sheet .bn{position:relative;padding:0 62px!important;min-height:34px}.dlg.sheet .bn>svg{display:none}.dlg.sheet .bn .m3fl{position:absolute;top:-6px;width:56px;height:38px;filter:drop-shadow(0 2px 2px #0008)}.dlg.sheet .bn .m3fl svg{width:100%;height:100%}.dlg.sheet .bn .m3l{left:-4px}.dlg.sheet .bn .m3r{right:32px}.dlg.sheet .sbody .row{padding-top:2px!important;padding-bottom:2px!important;min-height:0!important;margin:3px 0!important}.dlg.sheet .agrid{gap:6px 8px;padding-top:2px}.dlg.sheet .agrid .th{aspect-ratio:auto!important;height:54px!important}.dlg.sheet .agrid .cap{min-height:20px!important;font-size:11px}.dlg.sheet .stats{justify-content:center}.sbody:has(>.rgrid){padding-bottom:4px!important;margin-bottom:6px!important}.rgrid .rimg{height:60px!important;overflow:hidden}.rgrid .rimg svg{height:84px!important;margin-top:-12px}.sbody:has(>.ugrid){padding-bottom:4px!important;margin-bottom:6px!important}.sbody>.ugrid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px!important;margin-top:4px!important}.sbody>.ugrid .uart>div{width:100%!important;max-width:84px}.sbody>.ugrid .bname{font-size:11px!important}.govdlg .govgrid22[style*="repeat(2"]{grid-template-columns:repeat(4,1fr)!important}.govdlg .govgrid22[style*="repeat(2"] .gart{height:64px!important}.govdlg .govgrid22[style*="repeat(2"] .gcard22 small{font-size:10px}';document.head.appendChild(st);
 function layers(){infoModal('Map layers','<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="btn green" onclick="closeModal();toggleRel()">Relations colors</div><div class="btn green" onclick="closeModal();toggleCm()">War map</div><div class="btn green" onclick="closeModal();toggleTl()">Trade routes</div><div class="btn green" onclick="closeModal();S.dep34=!S.dep34;dep34()">My deposits</div><div class="btn green" onclick="closeModal();P3X.toggle()">Explain a number</div></div>','doc')}
-window.openLayers1=layers;window.tradeInstant4=function(){try{var gm=Math.max(2,Math.round(trPrice()/250));if(S.gems<gm){toast('Not enough prestige: Instantly needs '+gm+', you have '+Math.floor(S.gems));return}if(S.coins<trPrice()){toast('Not enough coins');return}var n0=S.q.length,c0=S.coins;doTrade(0);if(S.q.length>n0&&S.coins<c0){var it=S.q.pop();S.gems-=gm;S.res[it.res]+=it.qty;toast(fc(it.qty)+' '+RNAME[it.res]+' arrived');updHUD();refreshOpen()}}catch(e){console.error(e)}};var _rt1=renderTrade;renderTrade=function(){var r=_rt1.apply(this,arguments);try{var f=document.querySelector('.mdl:has(.trsel) .mfoot');if(f&&!f.querySelector('.m5i')){var gm=Math.max(2,Math.round(trPrice()/250));f.insertAdjacentHTML('afterbegin','<div class="btn gold two m5i" onclick="tradeInstant4()">Instantly<span class="sub">'+ic('gem',14)+gm+' prestige</span></div>')}}catch(e){}return r};window.radial4=function(id,ev){try{var u=UBYID[id];var r=(ev&&ev.currentTarget||ev.target).getBoundingClientRect();var cx=Math.max(70,Math.min(innerWidth-70,r.left+r.width/2)),cy=Math.max(90,Math.min(innerHeight-70,r.top+r.height/2));var d=document.getElementById('rad4');if(d)d.remove();d=document.createElement('div');d.id='rad4';d.onclick=function(e){if(e.target===d)d.remove()};var h='<div class="rc" style="left:'+cx+'px;top:'+cy+'px">'+unitArt(u.art,96,96)+'</div><div class="rn" style="left:'+cx+'px;top:'+(cy+58)+'px">'+u.n+'  '+fc(S.units[id])+'</div>';var B=[['info','Info','document.getElementById(\'rad4\').remove();infoUnit(\''+id+'\')',-140],['hammer','Train','document.getElementById(\'rad4\').remove();openTrain(\''+id+'\')',-40],['x','Close','document.getElementById(\'rad4\').remove()',60]];B.forEach(function(b){var a=b[3]*Math.PI/180;h+='<div class="rb" style="left:'+(cx+Math.cos(a)*74)+'px;top:'+(cy+Math.sin(a)*74)+'px" onclick="'+b[2]+'">'+ic(b[0],22)+'</div>'});d.innerHTML=h;document.body.appendChild(d)}catch(e){console.error(e);openTrain(id)}};var _ra1=renderArmy;renderArmy=function(){var r=_ra1.apply(this,arguments);try{document.querySelectorAll('.ucard').forEach(function(c){var o=c.getAttribute('onclick')||'';var m=o.match(/openTrain\('(\w+)'\)/);if(m)c.setAttribute('onclick','radial4(\''+m[1]+'\',event)')})}catch(e){}return r};var _rs1=renderSheet;renderSheet=function(){var r=_rs1.apply(this,arguments);try{var bn=document.querySelector('.dlg.sheet .bn');if(bn&&!bn.querySelector('.m3fl')){var f=bn.querySelector('svg');if(f&&SH){var h=function(c){return '<span class="m3fl '+c+'">'+flag(SH.iso,56,38)+'</span>'};bn.insertAdjacentHTML('afterbegin',h('m3l'));bn.insertAdjacentHTML('beforeend',h('m3r'))}}}catch(e){}return r};/* pk135: the dedupe1 pass that used to wrap updHUD is gone. It walked '#topin [onclick],#stat [onclick]' and removed the onclick attribute from any element whose handler string it had already seen, so it deleted real actions instead of duplicates: the wood counter lost openRes(0) because the iron counter declares it first, and two of the three left stat circles lost econModal(). Two elements declaring the same handler is not a double fire - only the tapped element's handler runs - so there was nothing to dedupe. */
+window.openLayers1=layers;window.tradeInstant4=function(){try{var gm=Math.max(2,Math.round(trPrice()/250));if(S.gems<gm){toast('Not enough gems: Instantly needs '+gm+', you have '+Math.floor(S.gems));return}if(S.coins<trPrice()){toast('Not enough coins');return}var n0=S.q.length,c0=S.coins;doTrade(0);if(S.q.length>n0&&S.coins<c0){var it=S.q.pop();S.gems-=gm;S.res[it.res]+=it.qty;toast(fc(it.qty)+' '+RNAME[it.res]+' arrived');updHUD();refreshOpen()}}catch(e){console.error(e)}};var _rt1=renderTrade;renderTrade=function(){var r=_rt1.apply(this,arguments);try{var f=document.querySelector('.mdl:has(.trsel) .mfoot');if(f&&!f.querySelector('.m5i')){var gm=Math.max(2,Math.round(trPrice()/250));f.insertAdjacentHTML('afterbegin','<div class="btn gold two m5i" onclick="tradeInstant4()">Instantly<span class="sub">'+ic('gem',14)+gm+' gems</span></div>')}}catch(e){}return r};window.radial4=function(id,ev){try{var u=UBYID[id];var r=(ev&&ev.currentTarget||ev.target).getBoundingClientRect();var cx=Math.max(70,Math.min(innerWidth-70,r.left+r.width/2)),cy=Math.max(90,Math.min(innerHeight-70,r.top+r.height/2));var d=document.getElementById('rad4');if(d)d.remove();d=document.createElement('div');d.id='rad4';d.onclick=function(e){if(e.target===d)d.remove()};var h='<div class="rc" style="left:'+cx+'px;top:'+cy+'px">'+unitArt(u.art,96,96)+'</div><div class="rn" style="left:'+cx+'px;top:'+(cy+58)+'px">'+u.n+'  '+fc(S.units[id])+'</div>';var B=[['info','Info','document.getElementById(\'rad4\').remove();infoUnit(\''+id+'\')',-140],['hammer','Train','document.getElementById(\'rad4\').remove();openTrain(\''+id+'\')',-40],['x','Close','document.getElementById(\'rad4\').remove()',60]];B.forEach(function(b){var a=b[3]*Math.PI/180;h+='<div class="rb" style="left:'+(cx+Math.cos(a)*74)+'px;top:'+(cy+Math.sin(a)*74)+'px" onclick="'+b[2]+'">'+ic(b[0],22)+'</div>'});d.innerHTML=h;document.body.appendChild(d)}catch(e){console.error(e);openTrain(id)}};var _ra1=renderArmy;renderArmy=function(){var r=_ra1.apply(this,arguments);try{document.querySelectorAll('.ucard').forEach(function(c){var o=c.getAttribute('onclick')||'';var m=o.match(/openTrain\('(\w+)'\)/);if(m)c.setAttribute('onclick','radial4(\''+m[1]+'\',event)')})}catch(e){}return r};var _rs1=renderSheet;renderSheet=function(){var r=_rs1.apply(this,arguments);try{var bn=document.querySelector('.dlg.sheet .bn');if(bn&&!bn.querySelector('.m3fl')){var f=bn.querySelector('svg');if(f&&SH){var h=function(c){return '<span class="m3fl '+c+'">'+flag(SH.iso,56,38)+'</span>'};bn.insertAdjacentHTML('afterbegin',h('m3l'));bn.insertAdjacentHTML('beforeend',h('m3r'))}}}catch(e){}return r};/* pk135: the dedupe1 pass that used to wrap updHUD is gone. It walked '#topin [onclick],#stat [onclick]' and removed the onclick attribute from any element whose handler string it had already seen, so it deleted real actions instead of duplicates: the wood counter lost openRes(0) because the iron counter declares it first, and two of the three left stat circles lost econModal(). Two elements declaring the same handler is not a double fire - only the tapped element's handler runs - so there was nothing to dedupe. */
 var _om=openMenu;openMenu=function(){var r=_om.apply(this,arguments);try{var g=document.querySelector('.dlg [style*="grid-template-columns"]');if(g)g.querySelectorAll('.btn').forEach(function(b){var o=b.getAttribute('onclick')||'';if(o==='popRules()'||o==='openRes(0)')b.remove()});if(g&&!g.querySelector('.m1x')){[['Space program','openRocket()'],['Advisors','openChat()'],['Map layers','openLayers1()']].forEach(function(p){var b=document.createElement('div');b.className='btn green m1x';b.textContent=p[0];b.setAttribute('onclick',p[1]);g.appendChild(b)})}}catch(e){}return r};
 }catch(e){console.error('m1',e)}})();
 </script>
@@ -10121,7 +10122,7 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207220000"><link rel="stylesheet" href="prem/kit60.css?v=20261207220000"><link rel="stylesheet" href="prem/look1.css?v=20261207220000"><script src="prem/strings_en.js?v=20261207220000"></script><script src="prem/prem_data.js?v=20261207220000"></script><script src="prem/prem60.js?v=20261207220000"></script><script src="prem/kit60.js?v=20261207220000"></script><script src="prem/end60.js?v=20261207220000"></script><script src="prem/sum13.js?v=20261207220000"></script><script src="prem/ma3b.js?v=20261207220000"></script><script src="prem/un80.js?v=20261207220000"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207230000"><link rel="stylesheet" href="prem/kit60.css?v=20261207230000"><link rel="stylesheet" href="prem/look1.css?v=20261207230000"><script src="prem/strings_en.js?v=20261207230000"></script><script src="prem/prem_data.js?v=20261207230000"></script><script src="prem/prem60.js?v=20261207230000"></script><script src="prem/kit60.js?v=20261207230000"></script><script src="prem/end60.js?v=20261207230000"></script><script src="prem/sum13.js?v=20261207230000"></script><script src="prem/ma3b.js?v=20261207230000"></script><script src="prem/un80.js?v=20261207230000"></script><!--/prem60-->
 <style id="xb83">/* pk83: the X sits inside the dialog box instead of hanging off the corner, where an ancestor clipped it and the top bar took the press. Last rule in the page, so it wins over the corner offsets set earlier. */
 html body .dlg .xb,html body .dlg.sheet>.xb{top:6px!important;right:6px!important}
 @media (max-width:600px){

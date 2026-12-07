@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('un80.js@20261207220000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('un80.js@20261207230000');/*bld*/
 /* prem/un80.js (pk94): MA 3's United Nations cluster, the organisations grid with its admission
    dialog, and the festivals shop. Built from MA3_BUILD_BRIEFS sections 7, 8 and 9 and the decisions
    in section 6.7, 6.8 and 6.9 (all DECIDED 2026-12-05).
@@ -244,7 +244,7 @@ U80.apply=function(id){var o=orgById(id);if(!o||!o.gold)return;
 U80.skip=function(id){var o=orgById(id);if(!o||!o.gold)return;
   if(isMember(id)){toast('Already a member');return}
   if(!inReview(id)){toast('Apply first');return}
-  if(S.gems<o.gems){toast('Not enough prestige: need '+fc(o.gems)+', have '+fc(Math.floor(S.gems)));return}
+  if(S.gems<o.gems){toast('Not enough gems: need '+fc(o.gems)+', have '+fc(Math.floor(S.gems)));return}
   S.gems-=o.gems;delete st().rev[id];st().mem[id]={on:1,day:S.day};updHUD();
   toast('Membership active');U80.openOrg(id)};
 
