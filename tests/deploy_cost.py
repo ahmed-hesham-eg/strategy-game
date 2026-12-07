@@ -75,8 +75,14 @@ BADGE = """(function(){var el=document.getElementById('alert10'),od=document.que
 
 PRICE_CHECK = r"""(function(){try{SET73.info();var p=document.getElementById('p11prices');
   var t=p?p.textContent:'';var out=[];
+  var need=['inf','can','apc','heli','bomb'];
   UNITS.forEach(function(u){var nm=u.n.replace(/[^A-Za-z ]/g,'');var re=new RegExp(nm+'\\s+([0-9.]+)');
-    var m=re.exec(t);if(!m)out.push(u.n+': not named');else if(Math.abs(parseFloat(m[1])-u.pw)>1e-9)out.push(u.n+': says '+m[1]+', engine '+u.pw)});
+    var m=re.exec(t);
+    if(m&&Math.abs(parseFloat(m[1])-u.pw0)>1e-9)out.push(u.n+': says '+m[1]+', base '+u.pw0);
+    if(!m&&need.indexOf(u.id)>=0)out.push(u.n+': not named')});
+  var rows=[].slice.call(document.querySelectorAll('.dlg .row')).map(function(r){return r.textContent||''}).join('|');
+  var inf=UNITS.filter(function(u){return u.id==='inf'})[0];
+  if(inf&&rows.indexOf(String(inf.pw))<0)out.push('no row shows the value in force '+inf.pw);
   return JSON.stringify(out)}catch(e){return 'ERR '+e}})()"""
 
 MEASURE_PILL = r"""(function(){try{var el=document.getElementById('alert10'),od=document.querySelector('.atk .odds');
@@ -197,7 +203,7 @@ def main():
         b.ev("S.units.inf=Math.max(S.units.inf||0,1000);atSet('inf',100)"); time.sleep(.3)
         bad = b.ev(PRICE_CHECK)
         bad = json.loads(bad) if bad and bad.startswith('[') else bad
-        check('the explanation lists every type at the price the engine uses', bad == [], bad)
+        check('the explanation states each type at its base value, and the rows show the value in force', bad == [], bad)
         b.ev("(function(){try{closeModal()}catch(e){}var o=document.querySelector('.dlg');if(o&&o.parentElement)o.parentElement.style.display='none'})()")
         time.sleep(.3)
         # the info modal can take the sheet down with it, so reopen the screen the way the map does

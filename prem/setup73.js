@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('setup73.js@20261208060000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('setup73.js@20261207233607');/*bld*/
 /* MA 3 parity: the ATTACK SETUP screen, reshaped to Ahmed's own recording (catalogue
    MA3_AHMED_RECORDING_ATTACK_01, frames a_071 and a_075). Decision 78 in DECISIONS.md.
    SEEN in the footage and built to it: the two-sided header with both flags and names, a comparison bar
@@ -213,10 +213,12 @@ function info(){
      +'<div class="row" style="height:28px"><b>Sum</b><b>'+fmt(s)+'</b></div>'
      :'<p class="pt" style="font-size:12px">No units chosen yet.</p>')
   +(function(){var cs=atCost()||{},rows='';Object.keys(cs).forEach(function(k){rows+='<div class="row" style="height:28px"><span>'+k.charAt(0).toUpperCase()+k.slice(1)+'</span><span>'+fc(cs[k])+'</span></div>'});return rows})()
-  /* Read from UNITS itself rather than typed in: the list here and the price the engine multiplies by are then the
-     same numbers, and the two cannot drift apart again. They had: this sentence said Infantry 2 and Cannons 23
-     while the engine multiplied by 2.4 and 23.92, so the explanation and the cost line disagreed on the same screen. */
-  +'<p class="pt" id="p11prices" style="font-size:11px">The price of a type is its combat value, read from the same list the engine multiplies by: '+UNITS.map(function(u){return u.n+' '+u.pw}).join(', ')+'. These prices are ours. MA 3 shows no per-type price on its attack screen, and its second currency is not readable. This build charges gold only: the iron, food and oil it used to deduct are gone, so there is no second currency to name.</p>'
+  /* The BASE value of a type is the number MA 3 prints on its own unit card. Unit research raises it at runtime:
+     tech22() in research22.js multiplies pw by 1 + the research per cent, so u.pw0 is the base and u.pw is the value
+     in force. This paragraph states the base values and says so, because a list typed from u.pw would freeze whatever
+     the researching player happened to hold and read wrong in every other save - which is exactly how the typed
+     version came to say 2 and 23 while the row above it showed 2.4 and 23.92. */
+  +'<p class="pt" id="p11prices" style="font-size:11px">The price of a type is its combat value. The base values are the numbers MA 3 prints on its own unit cards: Infantry 2, Cannons 23, APC 53, Helicopters 144, Bombers 257. Tanks is 91 here and the one frame we have reads 100 with its leading digit hidden, so we claim neither. Unit research raises a value above its base, and the rows on the left show the value in force. The formula is ours - the sum of the units sent times their values, with 1% of that sum charged in gold - because the footage we hold does not show how MA 3 computes its cost: there the cost rose while the troops sent fell. MA 3 also prints a second figure beside its gold; we cannot identify it with confidence, so this build charges gold only.</p>'
   +'</div><div class="mfoot"><div class="btn green" style="height:44px;min-width:90px" onclick="closeModal()">Close</div></div>';
  fmodal(mdl(h,'min(480px,calc(100% - 16px))'));
 }
