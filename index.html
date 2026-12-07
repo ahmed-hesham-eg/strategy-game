@@ -3894,13 +3894,26 @@ function upkeep18(){const raw=armyPower()*CFG15.upkeep,cap=Math.max(20,(S.taxes|
 (function(){const _r=resolveAttack;resolveAttack=function(it){const w=w18(),m=mod18();it.call=(it.call||0)+(m-1);const c0=S.coins;_r.call(this,it);try{const L=S.war.last;L.mod=Math.round(m*100);L.d=S.day;if(L.win){w.morale=Math.min(100,w.morale+8);w.exh+=CFG15.exhPerBattle*.6}else{w.morale=Math.max(0,w.morale-14);w.exh+=CFG15.exhPerBattle;const loss=Math.round(S.coins*CFG15.defeatCoinLoss);S.coins-=loss;L.dmg=loss;S.warw=(S.warw||0)+4}w.ready=Math.max(20,w.ready-12);w.hist.unshift({d:S.day,win:L.win,iso:it.iso});if(w.hist.length>8)w.hist.pop()}catch(e){console.log('ra18',e)}}})();
 (function(){const _s=showBattle;showBattle=function(r){_s.apply(this,arguments);try{const img=r.win?'war/battle_ground':'war/casualties_report';const p=[...document.querySelectorAll('.pt')].find(e=>/Losses/.test(e.textContent)||/army/i.test(e.textContent));if(p)p.insertAdjacentHTML('beforebegin','<img src="assets/'+img+'.webp" onerror="this.remove()" style="width:100%;max-height:120px;object-fit:cover;border-radius:6px;border:2px solid #6b4a1a;margin-bottom:6px">'+(r.mod?'<p class="pt" style="font-size:12px">Readiness and morale set your strength at '+r.mod+'%.'+(r.dmg?' Economic damage: '+fmt(r.dmg)+' coins.':'')+'</p>':''))}catch(e){}}})();
 (function(){const _a=renderAttack;renderAttack=function(){_a.apply(this,arguments);try{document.querySelectorAll('.atk .side span').forEach((s,i)=>{if(i===0&&/United States/.test(s.textContent))s.textContent=CD[MY].name});const o=document.querySelector('.atk .cost');if(o)o.insertAdjacentHTML('beforeend','<div style="font-size:11px;opacity:.85">Strength '+Math.round(mod18()*100)+'% (readiness '+Math.round(w18().ready)+'%, morale '+Math.round(w18().morale)+'%). Upkeep '+fmt(upkeep18())+' / day.</div>')}catch(e){}}})();
-function openWar18(){const w=w18(),L=S.war&&S.war.last,fl_=S.q.filter(x=>x.t==='attack');const bar=(v,c)=>'<div style="height:7px;background:#0003;border-radius:4px;overflow:hidden"><div style="width:'+Math.round(v)+'%;height:100%;background:'+c+'"></div></div>';const rw=(a,b,c)=>'<div class="rfl"><span style="flex:1">'+a+'</span><b style="color:'+(c||'#2a2418')+'">'+b+'</b></div>';
- let h='<div class="bn"><span>War room</span></div><div class="sbody" style="max-height:calc(100% - 90px);overflow:auto"><img src="assets/war/'+(fl_.length?'war_declaration':'ceasefire')+'.webp" onerror="this.remove()" style="width:100%;max-height:110px;object-fit:cover;border-radius:6px;border:2px solid #6b4a1a">'
- +'<div style="padding:4px 8px">Readiness '+Math.round(w.ready)+'%'+bar(w.ready,'#3f8a46')+'Morale '+Math.round(w.morale)+'%'+bar(w.morale,'#c98a12')+'War exhaustion '+Math.round(w.exh)+'%'+bar(w.exh,'#b84030')+'</div>'
- +rw('Army power',fmt(Math.round(armyPower())))+rw('Strength factor',Math.round(mod18()*100)+'%')+rw('Upkeep per day',fmt(upkeep18()),'#a81818')+rw('Oil in store',fmt(Math.round(S.res.oil||0)),S.res.oil<CFG15.readyOil?'#a81818':'#17701f')+rw('Armies marching',String(fl_.length))
- +'<div class="sub">Last battle</div>'+(L?rw((L.win?'Victory at ':'Defeat at ')+CD[L.iso].name,fmt(L.att)+' vs '+fmt(L.def),L.win?'#17701f':'#a81818'):'<p class="pt" style="font-size:12px;margin:2px 8px">No battles yet.</p>')
- +'<p class="pt" style="font-size:11px;margin:5px 8px">Low oil lowers readiness. Defeats lower morale and cost coins. Exhaustion fades with time.</p></div>';
- F2.innerHTML='<div class="ov dim" style="align-items:flex-start;padding-top:30px" onclick="if(event.target===this)closeModal()">'+mdl(h,'min(480px,calc(100% - 16px))')+'</div>';F2.style.display='block';document.body.classList.add('mopen')}
+/* ref02/ref11: the War room is MA3's Army screen - six parchment cards in a 3x2 grid, each with an info button, a
+   count, the unit's art, a coin cost and a heart upkeep, then a deployment-point bar with a Change button and a hammer
+   square. Figures are our own state (S.units, u.coin, u.pw, S.dep), never ref02's running save. The cards are
+   UNITS.filter(u=>u.start>0) - the same six ref02 shows, taken from the table rather than hand-picked. The body is
+   .wbody, not .sbody, so the two wrappers that append an Allies band and a Last war band into .sbody return early:
+   on this screen the cards are the content. */
+function openWar18(){
+  var h='<div class="wbody"><div class="ugrid">';
+  UNITS.filter(function(u){return u.start>0}).forEach(function(u){
+    h+='<div class="ucard" onclick="openTrain(\''+u.id+'\')"><div class="pcard2">'
+      +'<div class="tip" onclick="event.stopPropagation();infoUnit(\''+u.id+'\')">i</div>'
+      +'<div class="bcnt">'+fc(S.units[u.id])+(S.bq['u'+u.id]?' <span class="grn">+'+fmt(S.bq['u'+u.id])+'</span>':'')+'</div>'
+      +'<div class="uart">'+unitArt(u.art,100,60)+'</div>'
+      +'<div class="ufoot"><span>'+ic('coin',12)+fmt(u.coin)+'</span><span style="color:#c05a1a">'+ic('arm',12)+u.pw+'</span></div>'
+      +'</div><div class="bname">'+u.n+'</div></div>';
+  });
+  h+='</div></div><div class="dep"><span>Troop deployment point: <b>'+S.dep+'</b></span><div class="btn teal sm" onclick="chDep()">Change</div><div class="btn teal sm" onclick="openTrain(\'tank\')">'+ic('hammer',16)+'</div></div>';
+  F2.innerHTML='<div class="ov dim" style="align-items:flex-start;padding-top:30px" onclick="if(event.target===this)closeModal()">'+mdl(h,'min(660px,calc(100% - 16px))')+'</div>';
+  F2.style.display='block';document.body.classList.add('mopen');
+  var _d=F2.querySelector('.dlg');if(_d)_d.classList.add('wroom')}
 (function(){const _g=openGov;openGov=function(){_g.apply(this,arguments);try{const b=document.querySelector('.sbody');if(b)b.insertAdjacentHTML('afterbegin','<div class="rfl"><span style="flex:1"><b>War room</b><br><small>Readiness, morale, upkeep, last battle.</small></span><span class="rv"><div class="btn sm gold" onclick="openWar18()">Open</div></span></div>')}catch(e){}}})();
 /* Phase 7 allies and calls to arms. Numbers in CFG16. */
 function a19(){return S.a19||(S.a19={cd:{},req:null,next:S.day+CFG16.askEvery,trust:50})}

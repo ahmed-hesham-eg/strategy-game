@@ -698,3 +698,37 @@ html body .dlg.govdlg{max-height:calc((100vh - 66px) / max(1,100vw / 1280px))!im
 html body .dlg.sheet .acard.off>.th{filter:grayscale(.85) brightness(.82)!important}
 html body .dlg.sheet .acard.off>.cap{opacity:.7!important}
 html body .dlg.sheet .acard.off>.why{font-size:10px!important;line-height:1.15!important;text-align:center!important;opacity:.85!important;padding:0 3px 3px!important}
+
+/* ---- ref02/ref11: the War room is the Army screen ----
+   Six parchment cards in a 3x2 grid, each with an info button at its top-left, the count in numerals, the unit's art,
+   a coin cost on the left of the footer and a heart upkeep on the right, then a full-width deployment bar with the
+   serif line, a green Change button and a hammer square. ref02's body has no title bar and no paragraph text; ours
+   keeps the panel's header band because that is where the shared close control lives, and that is the one departure.
+   The cards are UNITS.filter(u=>u.start>0), the same six ref02 shows. */
+/* ref02's own rects at 1280: panel x218..1094 (876 wide) y80..494; three cards 189 wide at x240, x528, x815 with
+   95px between them and 41px between the rows; the cards 156 tall; the deployment bar x237..1073 y446..486 (836x40).
+   ref02 has no title band and no stats strip, so both are gone here: .bn is not rendered by openWar18 any more and
+   .m9chips, which mdl() injects into every dialog, is hidden for this room only - the same template still shows its
+   chips elsewhere. The close control is the shared .xb, which sits at the panel's top-right corner as on the country
+   sheet. */
+html body .dlg.wroom:not(#z):not(#z){width:876px!important;max-width:calc(100% - 16px)!important}
+html body .dlg.wroom:not(#z):not(#z) .bn{display:none!important}
+html body .dlg.wroom:not(#z):not(#z) .m9chips{display:none!important}
+html body .dlg.wroom:not(#z):not(#z) .wbody{padding:10px 21px 0!important}
+html body .dlg.wroom:not(#z):not(#z) .ugrid{grid-template-columns:repeat(3,189px)!important;column-gap:95px!important;row-gap:25px!important;justify-content:start!important}
+html body .dlg.wroom:not(#z):not(#z) .pcard2{height:156px!important;box-sizing:border-box!important}
+html body .dlg.wroom:not(#z):not(#z) .dep{margin:8px 21px 8px 19px!important;height:40px!important}
+
+/* ref02's card internals, measured off the reference at 1280 in the card at x240..429 y95..250:
+   the count's ink is 16px tall (cap) and 91px wide for "1,359,450", so about 22px; the unit art's ink is 70x69,
+   centred, sitting y142..211; the coin and heart icons are 15-18px at y218..239; the name is serif, cap 17px, so
+   about 24px, and it sits outside the card, 6px under its bottom edge. The card fill is (245,225,188) over a panel
+   of (231,209,172), with a lighter inner edge. Ours had a 13px count, a 12px name, a 100x60 art box whose ink was
+   about 60x35, and a flat pale fill. */
+html body .dlg.wroom:not(#z):not(#z) .pcard2{background:linear-gradient(#f9efd8,#f3e1bd)!important;border:1px solid #c9a875!important;box-shadow:inset 0 0 0 1px #fff9,0 1px 2px #0003!important}
+html body .dlg.wroom:not(#z):not(#z) .bcnt{font:400 22px/1.15 Roboto,Arial,sans-serif!important;color:#4a3a22!important;margin-top:4px!important}
+html body .dlg.wroom:not(#z):not(#z) .uart svg{width:118px!important;height:69px!important}
+html body .dlg.wroom:not(#z):not(#z) .ufoot{font:400 15px/1 Roboto,Arial,sans-serif!important;color:#4a3a22!important;padding:0 8px 2px!important}
+html body .dlg.wroom:not(#z):not(#z) .ufoot svg{width:16px!important;height:16px!important}
+html body .dlg.wroom:not(#z):not(#z) .bname{margin-top:6px!important;font:400 24px/1 Georgia,'Times New Roman',serif!important;color:#5a4630!important;min-height:0!important}
+html body .dlg.wroom:not(#z):not(#z) .dep{margin:8px 18px 8px 16px!important}
