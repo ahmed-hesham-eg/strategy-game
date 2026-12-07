@@ -1846,7 +1846,7 @@ function renderAttack(){const c=CD[AT.iso];
    +'<div class="afoot"><div class="cost">Cost: <span id="atc1"></span><span id="atc2"></span></div><div class="btn teal" onclick="openMil()">Cancel</div><div class="btn gold two" id="atgo" onclick="atGo()">Attack<span class="sub">'+ic('clock',14)+atkDays(AT.iso)+' d.</span></div></div></div>';
   fshow('attack',h,{full:1});setNav(null);atUpd()}
 function atUpd(){const c=CD[AT.iso],p=atPower()*(1+rbonus('war')+S.callBonus),d=c.army*1.25;const cs=atCost();
-  $('#atc1').innerHTML=ic('coin',18)+fc(cs.coins);$('#atc2').innerHTML='';
+  $('#atc1').innerHTML=ic('coin',18)+fc(cs.coins);
   $('#atbar').style.width=Math.round(p/(p+d||1)*100)+'%';$('#atodds').textContent=p?'Your power '+fmt(p)+' vs '+fmt(d):'Pick units to send';
   $('#atgo').className='btn two gold'}
 /* ================= INIT ================= */
