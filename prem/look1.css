@@ -484,10 +484,11 @@ html body .dlg.sheet .stats>span:nth-child(3)::before{margin-top:6.953px!importa
      value with the whole expression kept, so the behaviour at 1280 is unchanged and only the scale is corrected.
      Measured at 1280 before writing: #dos60 340px, #menu60 .l2 47.232px, .col left 64px width 360px, .ver left 64px,
      #next23 max-width 560px, #menu60 .ver font 10px. dh is the design height. */
-  html body .dlg.mdl:not(.own34),html body .dlg.bdlg:not(.own34){max-width:min(620px,921.6px)!important}
+  html body .dlg.mdl:not(.own34),html body .dlg.bdlg:not(.own34){max-width:none!important}
+  html body .dlg.bdlg:not(.own34){max-height:calc(calc(100vh / (100vw / 1280px)) - 140px)!important}
   html body .dlg.mdl:not(.own34){max-height:min(calc(calc(100vh / (100vw / 1280px)) * 0.86),700px)!important}
-  html body .dlg.mdl:has(.tr17){width:min(800px,1228.8px)!important;max-width:min(800px,1228.8px)!important}
-  html body #f2 .dlg.mdl{max-height:min(calc(calc(100vh / (100vw / 1280px)) - 140px),640px)!important}
+  html body .dlg.mdl:has(.tr17){max-width:none!important}
+  html body #f2 .dlg.mdl{max-height:calc(calc(100vh / (100vw / 1280px)) - 10px)!important}
   html body #menu60 .l2{font-size:clamp(30px, calc(calc(100vh / (100vw / 1280px)) * 0.082), 50px)!important}
   html body #menu60 .col{left:max(24px,64px);width:min(360px,640px)}
   html body #menu60 .ver{left:max(24px,64px)}
@@ -496,10 +497,10 @@ html body .dlg.sheet .stats>span:nth-child(3)::before{margin-top:6.953px!importa
   html body #end60 .pn{padding:max(14px, calc(calc(100vh / (100vw / 1280px)) * 0.035)) max(20px,64px)}
   html body #end60 .ti{font-size:clamp(24px, calc(calc(100vh / (100vw / 1280px)) * 0.07), 40px)}
   html body #dos60{width:min(340px,614.4px)!important}
-  html body .btabs{max-height:calc(calc(100vh / (100vw / 1280px)) - 138px)!important}
-  html body .ibody .itext{max-height:min(calc(calc(100vh / (100vw / 1280px)) * 0.62),460px)!important}
+  html body .btabs{max-height:100%!important}
+  html body .ibody .itext{max-height:240px!important}
   html body .ibody:has(>#setsc){max-height:min(620px,calc(calc(100vh / (100vw / 1280px)) - 215px))!important}
-  html body #pz33{max-width:calc(1280px - 122px)!important}
+  html body #pz33{max-width:none!important}
   html body #next23{max-width:min(768px,560px)!important}
   /* Top bar and ribbon: every clamp whose middle term is a viewport unit, restated at its design value. The base
      rules keep the clamps, so below 1281 the rendering is unchanged; above it these pin the design-width size. */
