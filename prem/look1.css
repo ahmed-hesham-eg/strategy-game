@@ -852,3 +852,15 @@ html body .dlg.sheet.pg1:not(#z):not(#z){height:auto!important;min-height:33.36v
    (absolute, top 4, 35 tall) ends 39px below the panel's top edge - a 6px overlap, the same fault the other pages had. A
    max() keeps 1280 exactly where pk161 measured it (49px) and lifts 800 to 40px, which is banner-bottom plus one. */
 html body .dlg.sheet.pg1:not(#z):not(#z){padding-top:max(40px,3.8281vw)!important}
+
+/* The country sheet's close now sits where ref15 puts it: a 41px disc at 1039-1080 x 29-69 against a panel at
+   271-1051 x 58-486, so its top edge is 29px above the panel's top edge and its right edge 29px past the panel's right
+   edge. Ours hung 40px above the panel, which is why fitSheetX pushed the whole panel down 55.45px at 1280 to keep the
+   disc on screen - that push was the entire gap between our panel top and the frame's. With the disc on the frame's
+   geometry the push has nothing to rescue: at 1280 war the panel is 58-485 and the disc 29-71. */
+html body .ov>.dlg.sheet:not(#z)>.xb:not(#z):not(#z){top:-29px!important;right:-29px!important}
+
+/* The round shortcut row is not drawn over an open sheet. Six sheet-open frames - ref03, ref09, ref12, ref15, ref21,
+   ref22, every one in the set - show the five pentagons and nothing above them; the round row appears only on the map
+   frames (ref36 and the other 2027 saves), so the rule is "no round row while a sheet is open", not "no round row". */
+html body:has(.dlg.sheet) #med125{display:none!important}

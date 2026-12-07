@@ -1663,8 +1663,16 @@ function fitSheet34(el,pg){try{
   if(!isFinite(barT)||barT>=1e8)return;
   var limit=Math.round(barT-8);
   var r=el.getBoundingClientRect(),h=Math.round(r.height),top=Math.round(r.top);
-  if(top+h>limit){
-    var want=Math.max(44,Math.min(top,limit-h));
+  /* Every page now shares one top edge: 58px, which is ref15's measured panel top and where the war page lands on its
+     own. It is raised only when our own top bar is taller than the frame's - the close disc hangs 29px above the panel,
+     so the panel's top must be at least bar bottom + 29 or the disc's top edge sits inside the bar. At 1280 the bar ends
+     at 28 and 58 wins by 1px; at 800 the bar ends at 31, so the edge becomes 60 rather than letting 2px of the disc fall
+     inside it. Pages too tall for the room still take limit-h, as before. */
+  var hud=document.getElementById('topin')||document.getElementById('top');
+  var hudB=hud?Math.round(hud.getBoundingClientRect().bottom):0;
+  var topEdge=Math.max(58,hudB+29);
+  var want=Math.max(44,Math.min(topEdge,limit-h));
+  if(Math.abs(want-top)>0){
     el.style.setProperty('--f34mt',(want-top)+'px');
     r=el.getBoundingClientRect();h=Math.round(r.height);top=Math.round(r.top);
     if(top+h>limit)el.style.setProperty('--f34max',Math.max(120,limit-top)+'px');
@@ -9762,18 +9770,13 @@ var st=document.createElement('style');st.id='m9dlg7';st.textContent=[
    and the drop is capped at the room below the sheet so it cannot be pushed off the bottom. */
 (function(){try{
 function fitSheetX(){
-  try{var s=document.querySelector('.dlg.sheet');if(!s)return;
-    s.style.removeProperty('transform');
-    var x=s.querySelector('.xb');if(!x)return;
-    var hud=document.getElementById('topin')||document.getElementById('top');
-    var hb=hud?hud.getBoundingClientRect().bottom:0;
-    var need=hb+4-x.getBoundingClientRect().top;
-    if(need<=0)return;
-    var sr=s.getBoundingClientRect(),room=innerHeight-4-sr.bottom;
-    var dy=Math.min(need,Math.max(0,room));if(dy<=0)return;
-    var sc=innerWidth>=1281?innerWidth/1280:1;
-    s.style.setProperty('transform','translateY('+(dy/sc)+'px)','important');
-  }catch(e){}}
+  /* The panel is no longer pushed down to rescue the close button. The close now sits where ref15 draws it, straddling
+     the panel's top-right corner (top -29, right -29), so it cannot hang above the panel far enough to disappear under
+     the top bar: at 1280 war the panel lands 58-485 against ref15's 58-486 and the disc 29-71 against the frame's 29-69.
+     The push existed only because the disc hung 40px above the panel and had to be brought back on screen, which moved
+     every page down by the same amount - 55.45px at 1280 war. Nothing else needed it. The hook stays because the two
+     wrappers below call it, and it still clears a stale transform from an older render. */
+  try{var s=document.querySelector('.dlg.sheet');if(s)s.style.removeProperty('transform')}catch(e){}}
 var rs=window.renderSheet;if(typeof rs==='function')window.renderSheet=renderSheet=function(){var r=rs.apply(this,arguments);fitSheetX();return r};
 var op=window.openSheet;if(typeof op==='function')window.openSheet=openSheet=function(){var r=op.apply(this,arguments);fitSheetX();return r};
 window.fitSheetX=fitSheetX;
