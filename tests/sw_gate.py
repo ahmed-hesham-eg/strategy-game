@@ -136,6 +136,25 @@ def main():
                 bad_stamp.append('%s carries stamp %s' % (f, val)); break
     errs.extend(sorted(set(bad_stamp)))
 
+    # static: every ?v= on the page is a real build stamp. A blank or half-built token is a cache key
+    # that never changes, and a count of tokens passes while one of them is empty - which is how
+    # prem/mig59.js?v= shipped with nothing after it. The only construction allowed is the on-demand
+    # loader's bld59(), which reads the stamp off a tag the page has already stamped.
+    if 'function bld59(' not in html:
+        errs.append('index.html has no bld59() for its on-demand mig59 loader')
+    for m in re.finditer(r"\?v=(.{0,18})", html):
+        nxt = m.group(1)
+        if nxt.startswith('"]'):
+            # the on-demand loader's selector string, not a tag: script[src*="?v="]
+            continue
+        if re.match(r"\d{14}", nxt):
+            if page_build and nxt[:14] != page_build:
+                errs.append('index.html tags a script ?v=%s' % nxt[:14])
+        elif nxt.startswith("'+bld59()"):
+            continue
+        else:
+            errs.append('index.html carries a ?v= token that is not a build stamp: %r' % nxt[:18])
+
     httpd = serve(root, a.port)
     os.environ['PORT'] = str(a.port + 1000)
     b = B(1280, 576, 1)
