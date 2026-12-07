@@ -9295,7 +9295,7 @@ function sg(v){return (v>=0?'+':'')+fmt(Math.round(v))}
 var X={
 coins:function(){var pd=perDay().coins;return{t:'Coins',ic:'coin',v:fc(S.coins),d:sg(pd)+' per day',what:'Coins pay for buildings, army upkeep, trade and research. The number next to it is your income minus costs each day.',how:['Keep taxes fair and approval above 55%.','Build mines, factories and trade deals that earn coins.','Sell extra resources in Trade.'],bad:'At zero coins you cannot build or pay your army, and approval falls.',go:[['Open Treasury','openTreasury()'],['Open Trade','openTrade()']]}},
 pop:function(){return{t:'Population',ic:'head',v:fmt(S.pop),d:sgn(S.popDelta)+' per day',what:'People work your jobs, pay taxes and fill your army.',how:['Keep a food surplus (build farms or buy food).','Keep taxes low and approval high.','Raise health and housing funding in Government.'],bad:'If the population falls more than ten times, the game ends with a revolt.',go:[['Open Government','openGov()']]}},
-gems:function(){return{t:'Gold',ic:'gem',v:fc(S.gems),d:'',what:'Gold is the premium currency. It makes research, building and diplomacy finish Instantly.',how:['Collect the daily gift.','Finish missions and reach victory goals.'],bad:'Nothing is lost when gold is low. You only wait for timers.',go:[['Open Research','openResearch()']]}},
+gems:function(){return{t:'Gems',ic:'gem',v:fc(S.gems),d:'',what:'Gems are the premium currency. It makes research, building and diplomacy finish Instantly.',how:['Collect the daily gift.','Finish missions and reach victory goals.'],bad:'Nothing is lost when gems are low. You only wait for timers.',go:[['Open Research','openResearch()']]}},
 iron:function(){return{t:'Iron',ic:'iron',v:fmt(S.res.iron),d:'',what:'Iron is used for buildings and for army units.',how:['Build and upgrade iron mines.','Buy iron in Trade.','Research Economy techs that raise output.'],bad:'With no iron you cannot build or train units that need it.',go:[['Open Build','BC=\'m\';openBuild()'],['Open Trade','openTrade()']]}},
 wood:function(){return{t:'Wood',ic:'wood',v:fmt(S.res.wood),d:'',what:'Wood is used for buildings and early units.',how:['Build and upgrade sawmills.','Buy wood in Trade.'],bad:'With no wood many buildings stay locked.',go:[['Open Build','BC=\'m\';openBuild()'],['Open Trade','openTrade()']]}},
 power:function(){var g=Math.round(elecGen()),u=Math.round(elecUse()),pf=powerF();return{t:'Power',ic:'bolt',v:g+' / '+u,d:Math.round(pf*100)+'% supplied',what:'Power made against power used. Every mine and factory needs it.',how:['Build thermal or other power plants.','Upgrade power plants you have.','Do not build more factories than your grid can feed.'],bad:'When power is short, all output drops and people get angry.',go:[['Open Build','BC=\'p\';openBuild()']]}},
@@ -10307,9 +10307,13 @@ html body .dlg.bdlg,html body .dlg.armydlg,html body .dlg.res,html body .dlg.mil
 <script>
 /* pk137 control wiring: the right column is placed at ref36's fractions of the MAP box height (place125), so
    when that box is taller than the window its last control - the explain "?" - sits below the fold and cannot
-   be pressed. The column keeps its home and is compressed to fit instead: the filler gap between the gift and
-   the newspaper gives way first, and the column's top moves up only as far as it still must. Nothing else moves. */
+   be pressed. The column keeps its home and is compressed to fit: the filler gap between the gift and the
+   newspaper gives way first, the column's top moves up only as far as it still must, and the date plate in the
+   same corner is the floor. The HUD is built after the start screen, so this cannot be triggered by a parse-time
+   timer alone: it hangs off every HUD repaint (which is where place125 places the column), off a save loaded
+   through Continue, and off resize. */
 (function(){
+ var pend=false;
  function fit(){
   try{
    var hr=document.getElementById('hudr'),mw=document.getElementById('mapw');
@@ -10317,11 +10321,11 @@ html body .dlg.bdlg,html body .dlg.armydlg,html body .dlg.res,html body .dlg.mil
    var mr=mw.getBoundingClientRect();if(!mr.height)return;
    var scale=mr.height/(mw.offsetHeight||mr.height)||1;
    var news=hr.querySelector('[onclick="openNews()"]')||hr.children[1];
+   var lim=window.innerHeight-6;/* the date plate sits in the same corner: the column has to clear it too */
+   var plate=document.getElementById('date');
+   if(plate){var pr=plate.getBoundingClientRect();if(pr.height>0&&pr.top>0&&pr.top-6<lim)lim=pr.top-6}
    for(var pass=0;pass<2;pass++){
     var last=hr.lastElementChild;if(!last)return;
-    var lim=window.innerHeight-6;/* the date plate sits in the same corner: the column has to clear it too */
-    var plate=document.getElementById('date');
-    if(plate){var pr=plate.getBoundingClientRect();if(pr.height>0&&pr.top>0&&pr.top-6<lim)lim=pr.top-6}
     var over=(last.getBoundingClientRect().bottom-lim)/scale;
     if(over<=0.5)return;
     var took=0;
@@ -10331,9 +10335,15 @@ html body .dlg.bdlg,html body .dlg.armydlg,html body .dlg.res,html body .dlg.mil
    }
   }catch(e){}
  }
+ function soon(){if(pend)return;pend=true;var go=function(){pend=false;fit()};if(window.requestAnimationFrame)requestAnimationFrame(go);else setTimeout(go,16)}
  window.fitCol137=fit;
+ var _u=window.updHUD;
+ if(typeof _u==='function')window.updHUD=function(){var r=_u.apply(this,arguments);soon();return r};
+ ['svContinue','svRestore','beginGame','applyProfile'].forEach(function(n){
+   var f=window[n];if(typeof f!=='function')return;
+   window[n]=function(){var r=f.apply(this,arguments);setTimeout(fit,60);setTimeout(fit,400);setTimeout(fit,1200);return r}});
  window.addEventListener('resize',fit);
- [250,650,1550,3050,4500].forEach(function(t){setTimeout(fit,t)});
+ [1200,3000].forEach(function(t){setTimeout(fit,t)});
  try{new MutationObserver(fit).observe(document.getElementById('hudr'),{childList:true})}catch(e){}
 })();
 </script>
