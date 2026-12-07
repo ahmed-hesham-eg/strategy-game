@@ -539,12 +539,21 @@ body:has(#hint.on) #dep34{margin-top:14px}
    a tab onto a second row. Label size is unchanged at 10px, so no text shrinks.
    Phones keep the wrap: at 390 the panel is 247px wide and the strip is 239px, so fourteen tabs in
    one row would hide eleven of them behind a scroll. Five wrapped rows keep every tab reachable. */
-html body .dlg.natdlg .ntabs{flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto!important;overflow-y:hidden!important;gap:2px!important;padding:4px 4px!important;scrollbar-width:none}
-html body .dlg.natdlg .ntabs::-webkit-scrollbar{display:none}
-html body .dlg.natdlg .ntabs .nt{min-width:56px!important}
-@media (max-width:700px){
-html body .dlg.natdlg .ntabs{flex-wrap:wrap!important;justify-content:center!important;overflow-x:visible!important;overflow-y:visible!important;gap:2px 3px!important;padding:4px 6px!important}
-html body .dlg.natdlg .ntabs .nt{min-width:58px!important}
+/* fix30b: fix30's one-line desktop strip is replaced by a two-row grid. fix30 kept the fourteen tabs
+   on one line above 700px and let the strip scroll sideways when they did not fit, with its scrollbar
+   hidden. Measured on build 20261208020000 at 800x720 the strip is 498px wide and fourteen 56px tabs
+   need 817px: Deputy, Cabinet, Laws, Sea, Aid and Book laid out at x654-944 against a window at
+   x147-653, clipped by .dlg{overflow-x:hidden} (fix26) and outside the strip's own box, so a hit test
+   at their centres found the overlay or nothing. The same row overflows at 1280x720, where the strip
+   is 802px and Book ends at 1060 against a window ending at 1045. Seven columns hold all fourteen
+   tabs on two even rows inside the box at every desktop width; four columns below 520px keep the
+   labels legible on a phone. Tracks are uniform, so no tab is orphaned alone on a row and no label
+   changes size. */
+html body .dlg.natdlg .ntabs{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;flex-wrap:nowrap!important;justify-content:stretch!important;overflow-x:visible!important;overflow-y:visible!important;gap:2px 3px!important;padding:4px 6px!important}
+html body .dlg.natdlg .ntabs .nt{min-width:0!important;flex:1 1 auto!important}
+html body .dlg.natdlg .ntabs .nt span{max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important}
+@media (max-width:520px){
+html body .dlg.natdlg .ntabs{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 }
 
 /* fix31 (pk111): the build panel's category rail sits outside the parchment as its own column over
