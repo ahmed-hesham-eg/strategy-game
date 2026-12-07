@@ -24,7 +24,9 @@ BTN = r"""(function(){var d=document.querySelector('.dlg.armydlg');if(!d)return 
  return JSON.stringify({x:Math.round(r.left+r.width/2),y:Math.round(r.top+r.height/2),w:Math.round(r.width),h:Math.round(r.height),
   cls:String(b.className),title:b.getAttribute('title'),aria:b.getAttribute('aria-label'),oc:(b.getAttribute('onclick')||''),
   paths:[].slice.call(svg?svg.querySelectorAll('path'):[]).map(function(p){return (p.getAttribute('d')||'').slice(0,14)}),
-  right:Math.round(r.right),depRight:Math.round(d.querySelector('.dep').getBoundingClientRect().right)})})()"""
+  right:Math.round(r.right),depRight:Math.round(d.querySelector('.dep').getBoundingClientRect().right),
+  svgW:svg?Math.round(svg.getBoundingClientRect().width):0,svgH:svg?Math.round(svg.getBoundingClientRect().height):0,
+  colors:(svg?svg.innerHTML:'').toLowerCase()})})()"""
 
 PANEL = r"""(function(){var m=document.querySelector('#f2 .dlg.mdl');if(!m)return JSON.stringify({open:false});
  var rows=[].slice.call(m.querySelectorAll('.deprow')).map(function(e){return {c:e.getAttribute('data-c'),t:(e.innerText||'').replace(/\s+/g,' ').trim()}});
@@ -53,10 +55,12 @@ for (W, H) in [(1280, 720), (800, 720)]:
         btn = json.loads(b.ev(BTN) or 'null')
         if not btn:
             ck(tag + ': the footer has a tool button', False, 'not found'); b.close(); continue
-        total += 6
+        total += 8
         ck(tag + ': the footer tool button is labelled', btn['title'] == 'Deployment point' and btn['aria'] == 'Deployment point', [btn['title'], btn['aria']])
         ck(tag + ': the button sits at the right end of the footer', abs(btn['right'] - btn['depRight']) <= 14, [btn['right'], btn['depRight']])
-        ck(tag + ': the glyph is the hammer, not the spade', any(p.startswith('M4.4 6.4') for p in btn['paths']) and not any(p.startswith('M6 28l12') for p in btn['paths']), btn['paths'])
+        ck(tag + ': the button matches the frame\'s 40x34 face', abs(btn['w'] - 40) <= 3 and abs(btn['h'] - 34) <= 3, [btn['w'], btn['h']])
+        ck(tag + ': the hammer fills the button (about three quarters)', btn['svgW'] >= 26 and btn['svgW'] <= 32, [btn['svgW'], btn['svgH']])
+        ck(tag + ': the glyph is the frame\'s hammer on brick, not the spade', all(c in btn['colors'] for c in ['#d8d8d8', '#d9a95f', '#b5603f']) and not any(p.startswith('M6 28l12') for p in btn['paths']), btn['colors'][:120])
         ck(tag + ': the button no longer opens training', 'openTrain' not in (btn['oc'] or ''), btn['oc'])
         # one point: the chooser shows that one row and the footer's own reason, and it is not Tanks training
         keys0 = b.ev("(function(){return Object.keys(S).length})()")
