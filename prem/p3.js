@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('p3.js@20261207690000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('p3.js@20261207820000');/*bld*/
 
 /* p3_10_core.js (builder 2, phase 3, ideas 21-32): shared helpers, state S.p3 and the "Grand strategy" hub (Menu > Grand strategy).
    Every phase-3 system registers a screen here with P3.reg(). All state lives in S.p3 so it is saved and loaded with the game. */
@@ -4492,8 +4492,60 @@ R25.setQty=function(v,blur){
   const l=limitNow(),want=Math.floor(+digits||1),n=Math.max(1,Math.min(l,want));TR.q=n;
   if(inp&&inp.value!==fc(n))inp.value=fc(n);
   paint()};
-R25.addQty=function(n){TR.q=Math.max(1,Math.min(limitNow(),Math.floor(TR.q||1)+n));renderTrade()};
-R25.maxQty=function(){const l=limitNow(),u=per1000(world()?anchor(TR.res):TR.iso,TR.res,world())/1000;const n=u>0?Math.floor(S.coins/u):l;TR.q=Math.max(1,Math.min(l,n));renderTrade()};
+/* The supplier's stock is the ceiling, and the ceiling speaks. A press that cannot raise the quantity
+   because the supplier has no more says which ceiling stopped it, instead of leaving the field where it
+   was with nothing on screen to explain it. */
+R25.ceilToast=function(){
+  const o=offer(),who=world()?'The world market':((CD[TR.iso]&&CD[TR.iso].name)||TR.iso);
+  toast(who+' has '+fc(Math.max(0,o.limit))+' '+RNAME[TR.res]+' in all: that is the whole stock, so the quantity stops there')};
+R25.addQty=function(n){
+  const l=limitNow(),before=Math.max(1,Math.floor(TR.q||1)),want=before+n,after=Math.max(1,Math.min(l,want));
+  TR.q=after;renderTrade();
+  if(after<want)R25.ceilToast()};
+R25.maxQty=function(){
+  const l=limitNow(),u=per1000(world()?anchor(TR.res):TR.iso,TR.res,world())/1000,want=u>0?Math.floor(S.coins/u):l;
+  const after=Math.max(1,Math.min(l,Math.max(1,want)));
+  TR.q=after;renderTrade();
+  if(after<Math.max(1,want))R25.ceilToast()};
+/* the ceiling, printed on the stepper: the limit line under the field and the two step buttons dimmed when
+   the quantity is already at it */
+function syncCeil(d){
+  try{
+    if(!d)return;
+    const o=offer(),lim=Math.max(0,o.limit),q=Math.max(1,Math.floor(TR.q||1)),atTop=lim>0&&q>=lim;
+    let cn=d.querySelector('.r25ceil');
+    if(!cn){
+      const row=d.querySelector('.qrow');
+      if(row&&row.parentNode){cn=document.createElement('div');cn.className='r25ceil';
+        cn.style.cssText='font-size:11px;padding:1px 12px 4px;text-align:right;opacity:.85;font-weight:700';
+        row.parentNode.insertBefore(cn,row.nextSibling)}
+    }
+    if(cn){
+      const who=world()?'the whole world market':('all '+(((CD[TR.iso]&&CD[TR.iso].name)||TR.iso))+' has');
+      cn.textContent='Limit: '+fc(lim)+' '+RNAME[TR.res]+' ('+who+')'+(atTop?' - you are at the limit':'');
+    }
+    [].slice.call(d.querySelectorAll('.qrow .upbtn')).forEach(function(b){
+      if(atTop){b.style.opacity='.45';b.setAttribute('aria-disabled','true')}
+      else{b.style.opacity='';b.removeAttribute('aria-disabled')}});
+  }catch(e){}
+}
+R25.syncCeil=syncCeil;
+/* The "Not enough coins" line under the buttons is written once by gate50 and never rewritten, so typing a
+   smaller quantity left the old figure on screen beside the new price. Repaint it with the price the field
+   now carries: the line and the greyed Buy follow the number the player is looking at. */
+function syncAfford(d){
+  try{
+    if(!d)return;
+    const o=offer(),un=d.querySelector('.un50');
+    if(un)un.remove();
+    [].slice.call(d.querySelectorAll('.btn.two')).forEach(function(b){
+      const oc=b.getAttribute('onclick')||'';
+      if(!/^doTrade\(/.test(oc))return;
+      b.style.filter='';b.style.opacity='';b.removeAttribute('aria-disabled');b._miss50=null});
+    if(S.coins<o.price&&typeof window.gate50==='function')window.gate50({coins:o.price});
+  }catch(e){}
+}
+R25.syncAfford=syncAfford;
 
 /* repaint the numbers in place, so the price follows the quantity as it is typed */
 function paint(){
@@ -4549,6 +4601,8 @@ function paint(){
         el.textContent='Quantity: '+fc(TR.q);
       }else if(el)el.remove()
 }
+    syncCeil(d);
+    syncAfford(d);
   }catch(e){}
 }
 R25.paint=paint;
