@@ -718,3 +718,17 @@ html body .dlg.wroom:not(#z):not(#z) .wbody{padding:10px 21px 0!important}
 html body .dlg.wroom:not(#z):not(#z) .ugrid{grid-template-columns:repeat(3,189px)!important;column-gap:95px!important;row-gap:25px!important;justify-content:start!important}
 html body .dlg.wroom:not(#z):not(#z) .pcard2{height:156px!important;box-sizing:border-box!important}
 html body .dlg.wroom:not(#z):not(#z) .dep{margin:8px 21px 8px 19px!important;height:40px!important}
+
+/* ref02's card internals, measured off the reference at 1280 in the card at x240..429 y95..250:
+   the count's ink is 16px tall (cap) and 91px wide for "1,359,450", so about 22px; the unit art's ink is 70x69,
+   centred, sitting y142..211; the coin and heart icons are 15-18px at y218..239; the name is serif, cap 17px, so
+   about 24px, and it sits outside the card, 6px under its bottom edge. The card fill is (245,225,188) over a panel
+   of (231,209,172), with a lighter inner edge. Ours had a 13px count, a 12px name, a 100x60 art box whose ink was
+   about 60x35, and a flat pale fill. */
+html body .dlg.wroom:not(#z):not(#z) .pcard2{background:linear-gradient(#f9efd8,#f3e1bd)!important;border:1px solid #c9a875!important;box-shadow:inset 0 0 0 1px #fff9,0 1px 2px #0003!important}
+html body .dlg.wroom:not(#z):not(#z) .bcnt{font:400 22px/1.15 Roboto,Arial,sans-serif!important;color:#4a3a22!important;margin-top:4px!important}
+html body .dlg.wroom:not(#z):not(#z) .uart svg{width:118px!important;height:69px!important}
+html body .dlg.wroom:not(#z):not(#z) .ufoot{font:400 15px/1 Roboto,Arial,sans-serif!important;color:#4a3a22!important;padding:0 8px 2px!important}
+html body .dlg.wroom:not(#z):not(#z) .ufoot svg{width:16px!important;height:16px!important}
+html body .dlg.wroom:not(#z):not(#z) .bname{margin-top:6px!important;font:400 24px/1 Georgia,'Times New Roman',serif!important;color:#5a4630!important;min-height:0!important}
+html body .dlg.wroom:not(#z):not(#z) .dep{margin:8px 18px 8px 16px!important}
