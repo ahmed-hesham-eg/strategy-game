@@ -5358,6 +5358,9 @@ function ens(s){s=s||S;if(!s||!s.rs)return;for(const b in RTREE){if(!s.rs[b])s.r
 const _ns=newState;newState=function(){const s=_ns.apply(this,arguments);ens(s);return s};
 nlv=function(b,r,c){ens();return(S.rs[b][r]||[])[c]||0};
 const _rc=rcost;rcost=function(b,r,c){return r<5?_rc(b,r,c):(c===0?60:Math.round(RCOST[c]*1.4))};
+/* ref04: MA3's tier-one cost is per node, not flat - the Economy card reads 25 d. where the other three read 44 d.
+   RCOST1 was [44,44,44,44,44], which made all four cards read 44. Overridden for the one node the reference shows. */
+(function(){const _r1=rcost;rcost=function(b,r,c){const v=_r1(b,r,c);return (r===0&&c===0)?25:v}})();
 function pre(b,r,c){if(c===0)return[];const p=[[r,c-1]];if(c>=2&&r>0)p.push([r-1,c-1]);return p}
 /* G11 space gate (pk137): the Space branch is the last one and must not be open to a player who has invested nowhere.
    A Space card opens only after SPACE_GATE levels in each of Economy, Warfare and Diplomacy, and the card says so.
@@ -5444,9 +5447,21 @@ renderBranch=function(){ens();const t=RTREE[RB];
   h+='</div>'}
  h+='</div></div>';
  h+='<div class="b31side"><div class="b31back" onclick="openResearch()">'+ic('back',22)+'</div><div class="b31info" onclick="branchInfo31()">i</div></div>';fshow('branch','<div class="branch2">'+h+'</div>',{full:1,re:renderBranch});setNav(null)};
+/* ref04: display labels for the branch cards, taken off the reference at 2x. RTREE rows keep their own strings,
+   because eff22 resolves a node's effect by matching the name against RESK and UNK and finishRes toasts it -
+   a display-only map is the only rename that cannot change what those read. */
+const RLBL={'eco|0|0':'Concrete Plant','war|0|0':'Use of 152-mm Cannons','dip|0|0':'Negotiator'};
 openResearch=function(){ens();let h='<div class="bn"><span>Research</span></div><div class="sbody">@@ST@@<div class="rgrid">';
- Object.keys(RTREE).forEach(k=>{const t=RTREE[k];let done=0,nxt='',cost='';for(let r=0;r<NR;r++)for(let c=0;c<5;c++){if(nlv(k,r,c)>=1)done++;if(!nxt&&nlv(k,r,c)<5&&!nlocked(k,r,c)){nxt=t.rows[r][c];cost=realDays50(k,r,c)}}
-  h+='<div class="rcard'+(k==='space'&&branchLv(k)===0?' gray':'')+'" onclick="openBranch(\''+k+'\')"><div class="rimg">'+researchPhoto(t.art,k)+'</div><div class="rstrip">'+nxt+'<b>'+(cost>=120?daysTxt42(cost).replace(' years','y').replace(' months',' mo').replace(' weeks',' wk'):cost+' d.')+'</b></div><div class="rname">'+t.n+'</div><div class="rcost">'+done+'/'+NR*5+'</div><div class="pbar"><i style="width:'+Math.round(done/(NR*5)*100)+'%"></i></div></div>'});
+ Object.keys(RTREE).forEach(k=>{const t=RTREE[k];let done=0,nxt='',cost='';for(let r=0;r<NR;r++)for(let c=0;c<5;c++){if(nlv(k,r,c)>=1)done++;if(!nxt&&nlv(k,r,c)<5&&!nlocked(k,r,c)){nxt=RLBL[k+'|'+r+'|'+c]||t.rows[r][c];cost=realDays50(k,r,c)}}
+  /* ref04 bar: box 508..633 x 436..441 (126x6, 1px #423c2a border, 4px #3d4750 track), a 2px gold band above
+     (rows 434-435: #d9c483 / #baaa6e) and below (rows 442-443: #827a49 / #b6a368). The green fill is a FIXED 54px
+     from the left inner edge: the reference set has exactly one picker capture (ref04) and every card in it reads
+     1/25 = 4%, while the green measures 42.9% of the bar. A proportional fill is not visible in any reference, so
+     it is not shipped; the open question is recorded in DECISIONS 186. */
+  /* ref04: the locked Space card carries no title and no day figure at all - measured at 2x off ref04, where
+     card four shows only the astronaut art, "Space Exploration" and 0/25. A gated branch therefore stays
+     unnamed rather than falling back to its first node, and the day figure is omitted when nothing is unlocked. */
+  h+='<div class="rcard'+(k==='space'&&branchLv(k)===0?' gray':'')+'" onclick="openBranch(\''+k+'\')"><div class="rimg">'+researchPhoto(t.art,k)+'</div><div class="rstrip">'+nxt+(cost===''||cost==null?'':'<b>'+(cost>=120?daysTxt42(cost).replace(' years','y').replace(' months',' mo').replace(' weeks',' wk'):cost+' d.')+'</b>')+'</div><div class="rname">'+t.n+'</div><div class="rcost">'+done+'/'+NR*5+'</div><div class="pbar"><i style="width:'+(done>0?54:0)+'px"></i></div></div>'});
  const run=x=>RTREE[x.b].rows[x.r][x.c]+' ('+realLeft50(x)+' d.)';
  const stt='<div class="rstat" style="font-size:11px;line-height:1.25;white-space:normal;padding:2px 6px 6px">'+(S.rcur?'Lab 1: '+run(S.rcur):'Lab 1 idle')+(open2()?(S.rcur2?' | Lab 2: '+run(S.rcur2):' | Lab 2 idle'):' | Lab 2 opens after 8 different cards ('+Math.min(8,rcards())+'/8)')+(contracts()?' | Contracts: '+contracts()+' (-'+Math.round(cut()*100)+'% time)':'')+'</div>';h=h.replace('@@ST@@',stt)+'</div></div>';
  fshow('research',dlg(h,{cls:'res',w:'min(640px,calc(100% - 16px))'}),{re:openResearch});setNav(null)};
@@ -10391,6 +10406,7 @@ html body .dlg.m3vic .mfoot{flex:0 0 auto!important;height:60px!important;margin
 html body .dlg.m3vic .mfoot .vclose{width:183px!important;height:42px!important;background:linear-gradient(#3f8f88,#2a6a63)!important;border:1px solid #1f4d49!important;border-radius:6px!important;color:#fff!important;font:400 22px/40px Roboto,Arial,system-ui,sans-serif!important;text-align:center!important;box-shadow:inset 0 1px 0 rgba(190,230,225,.5),0 2px 4px #0006!important;text-shadow:0 1px 2px #0007!important;margin:0!important}
 }
 </style>
+
 <style id="look161b">
 html body .dlg.m3vic .rkbar{position:relative!important;padding-left:120px!important}
 html body .dlg.m3vic .rkbar svg.up161{position:absolute!important;left:2px!important;top:50%!important;transform:translateY(-50%)!important}
@@ -10401,13 +10417,13 @@ html body .dlg.m3res .bn .bni{display:block!important;flex:none!important}
 html body .dlg.m3res .bn span{font:inherit!important;color:#fff!important}
 html body .dlg.m3res .bn svg{display:none!important}
 html body .dlg.m3res .sbody{padding:0!important;margin:0!important;max-height:439px!important;height:439px!important;overflow-y:auto!important;overflow-x:hidden!important}
-html body .dlg.m3res .rfl{display:flex!important;align-items:center!important;height:45.5px!important;box-sizing:border-box!important;padding:0!important;margin:0!important;border-bottom:1px solid #ddccae!important;background:#e9d8ba!important;min-height:0!important}
+html body .dlg.m3res .rfl{display:flex!important;align-items:center!important;height:45.5px!important;box-sizing:border-box!important;padding:0 56px 0 0!important;margin:0!important;border-bottom:1px solid #ddccae!important;background:#e9d8ba!important;min-height:0!important;position:relative!important}
 html body .dlg.m3res .rfl .rli{flex:none!important;width:34px!important;display:flex!important;align-items:center!important;justify-content:center!important;margin-left:9px!important}
 html body .dlg.m3res .rfl .ri{display:block!important;flex:none!important}
-html body .dlg.m3res .rfl .rll{flex:1 1 auto!important;font:400 18px/1 Roboto,Arial,sans-serif!important;color:#3a3126!important;font-style:normal!important;margin-left:9px!important;white-space:nowrap!important}
-html body .dlg.m3res .rfl .rlv{flex:0 0 auto!important;font:400 18px/1 Roboto,Arial,sans-serif!important;color:#3a3126!important;text-align:right!important;min-width:0!important}
+html body .dlg.m3res .rfl .rll{flex:1 1 auto!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;font:400 18px/1 Roboto,Arial,sans-serif!important;color:#3a3126!important;font-style:normal!important;margin-left:9px!important;white-space:nowrap!important}
+html body .dlg.m3res .rfl .rlv{flex:0 0 auto!important;font:400 18px/1 Roboto,Arial,sans-serif!important;color:#3a3126!important;text-align:right!important;min-width:0!important;white-space:nowrap!important}
 html body .dlg.m3res .rfl .rlv b{font:inherit!important;color:inherit!important}
-html body .dlg.m3res .rfl .rfc{flex:none!important;width:30px!important;height:30px!important;margin-left:8px!important;margin-right:21px!important;border-radius:50%!important;background:#c8281e!important;border:1.5px solid #fff!important;display:flex!important;align-items:center!important;justify-content:center!important}
+html body .dlg.m3res .rfl .rfc{position:absolute!important;right:20px!important;top:50%!important;transform:translateY(-50%)!important;width:30px!important;height:30px!important;border-radius:50%!important;background:#c8281e!important;border:1.5px solid #fff!important;display:flex!important;align-items:center!important;justify-content:center!important}
 html body .dlg.m3res .sbody{scrollbar-width:none!important;-ms-overflow-style:none!important}
 html body .dlg.m3res .sbody::-webkit-scrollbar{width:0!important;height:0!important}
 html body .dlg.m3res .sbt{position:absolute!important;right:0!important;top:36px!important;height:478px!important;width:7px!important;background:#fff8e3!important;z-index:3!important;pointer-events:none!important}
@@ -10418,4 +10434,29 @@ html body .dlg.m3res .mfoot{position:absolute!important;left:0!important;right:0
 html body .dlg.m3res .mfoot .btn{height:28px!important;line-height:28px!important;margin-top:4px!important;font-size:14px!important}
 </style><script>/* tag the resources dialog so ref18 styling can target it, whichever openRes definition wins */
 (function(){var o=window.openRes;window.openRes=function(){var r=o.apply(this,arguments);try{var d=document.querySelector("#f2 .dlg");if(d){d.classList.add("m3res");var sc=d.querySelector(".sbody");if(sc)window.m3sb(sc)}}catch(e){}return r};})();
-</script></body></html>
+</script><script>/* ref04: tag the four-card picker dialog so the look161c rules apply. Wrapped at the end of the document so it
+wraps whatever openResearch is after every other patch has had its turn. */
+(function(){var o=window.openResearch;if(typeof o!=='function')return;window.openResearch=function(){var r=o.apply(this,arguments);try{var d=document.querySelector('#f2 .dlg')||document.querySelector('.dlg');if(d&&d.querySelector('.rgrid'))d.classList.add('m3pick')}catch(e){}return r};})();
+</script>
+<style id="look161c">
+/* ref04 four-card branch picker, measured off the reference at 2x: frame 303,90 716x378 parchment #e2cca7,
+   1px #8c7241 border, radius 6, soft shadow; four cards 159 wide, 20px gaps, 10px margins; art 217 tall with a
+   5px white border and rounded top; label strip holding the branch name at 19px, the count box 128x36 fill
+   #f7ebd5 inset 15, and the bar 128x8 with #7fcc79 on a #41505f track. */
+html body .dlg.res.m3pick{position:absolute!important;left:301px!important;top:59px!important;margin:0!important;right:auto!important;bottom:auto!important;transform:none!important;width:720px!important;height:404px!important;max-height:404px!important;padding:0!important;border-radius:6px!important;background:#e2cca7!important;background-image:linear-gradient(#e6d0ab 0%,#e2c9a1 17%,#dcc79e 42%,#d6c29d 60%,#d1bd9a 74%,#cdb996 100%)!important;border:1px solid #8c7241!important;border-bottom:5px solid #74582c!important;box-shadow:0 6px 18px #0007!important;overflow:hidden!important;display:block!important}
+html body .dlg.res.m3pick .bn{display:none!important}
+html body .dlg.res.m3pick .sbody{padding:0!important;margin:0!important;max-height:none!important;height:auto!important;overflow:visible!important}
+html body .dlg.res.m3pick .rgrid{display:flex!important;gap:20px!important;padding:24px 9px 10px 11px!important;margin:0!important}
+html body .dlg.res.m3pick .rcard{flex:0 0 159px!important;width:159px!important;height:349px!important;display:flex!important;flex-direction:column!important;position:relative!important;background:#f2deb9!important;border:0!important;box-shadow:0 2px 4px #0003!important;border-radius:8px!important;overflow:hidden!important;padding:0!important}
+html body .dlg.res.m3pick .rcard .rimg{position:absolute!important;left:0!important;top:0!important;width:159px!important;height:217px!important;border-radius:8px 8px 0 0!important;overflow:hidden!important;border:0!important;border-top:13px solid #fff!important;box-sizing:border-box!important}
+html body .dlg.res.m3pick .rcard .rimg svg,html body .dlg.res.m3pick .rcard .rimg img{width:100%!important;height:100%!important;object-fit:cover!important}
+html body .dlg.res.m3pick .rcard .rstrip{position:absolute!important;left:0!important;top:150px!important;width:159px!important;height:67px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;gap:2px!important;color:#fff!important;font:400 15px/17px Roboto,Arial,sans-serif!important;text-align:center!important;text-shadow:0 1px 3px #000a!important;padding:0 6px!important;box-sizing:border-box!important;pointer-events:none!important}
+html body .dlg.res.m3pick .rcard .rstrip b{font:700 19px/22px Roboto,Arial,sans-serif!important;color:#fff!important;display:block!important}
+html body .dlg.res.m3pick .rcard .rname{position:absolute!important;left:0!important;top:219px!important;width:159px!important;height:44px!important;display:flex!important;align-items:center!important;justify-content:center!important;background:none!important;border:0!important;font:400 19px/22px Roboto,Arial,sans-serif!important;color:#2f2a20!important;text-align:center!important}
+html body .dlg.res.m3pick .rcard .rcost{position:absolute!important;left:15px!important;top:275px!important;margin:0!important;width:126px!important;height:34px!important;display:flex!important;align-items:center!important;justify-content:center!important;background:#f7ebd5!important;border:0!important;border-radius:3px!important;font:400 19px/22px Roboto,Arial,sans-serif!important;color:#2f2a20!important}
+html body .dlg.res.m3pick .rcard .pbar{position:absolute!important;left:16px!important;top:323px!important;margin:0!important;width:126px!important;height:6px!important;background:#3d4750!important;border-radius:0!important;overflow:hidden!important;border:1px solid #423c2a!important;box-sizing:border-box!important;box-shadow:0 -1px 0 #baaa6e,0 -2px 0 #d9c483,0 1px 0 #827a49,0 2px 0 #b6a368!important}
+html body .dlg.res.m3pick .rcard .pbar i{display:block!important;height:100%!important;background:#7fcc79!important}
+html body .dlg.res.m3pick .rcard.gray{background:#e2e2e2!important}
+html body .dlg.res.m3pick .rcard.gray .pbar{display:none!important}
+</style>
+</body></html>
