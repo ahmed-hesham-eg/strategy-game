@@ -10919,4 +10919,18 @@ all();setInterval(all,1200);
 new MutationObserver(all).observe(document.body,{childList:true,subtree:true});
 }catch(e){console.log('ctip',e)}})();
 </script>
+<style id="platefix">
+/* platefix: below 900px the level plate was switched off outright - @media (max-width:900px){#vip26{display:none}} -
+   so a player in an 800-wide window could not see his level or his XP bar at all. Measured on the base: at 800x720
+   #vip26 and its .vr child are 0x0 with the text present and unpainted; at 1280x576 the plate is 108x17 at (95,6)
+   with a 108x6 bar at (95,31). It is compacted instead of hidden: same plate, 12px label, 6px dot, 46px bar, in the
+   gap between the portrait and the gems counter (800x720: portrait ends x59, the counter starts x127; at 900: x65
+   and x220). Nothing above 900px changes. */
+@media (max-width:900px){
+  #vip26{display:flex!important;left:70px!important;top:4px!important;gap:4px!important;padding-bottom:0!important}
+  #vip26 .vr{font-size:12px!important;padding-left:0!important;gap:3px!important;letter-spacing:0!important}
+  #vip26 .dot{width:6px!important;height:6px!important}
+  #vip26 .vb{width:46px!important;height:4px!important}
+}
+</style>
 </body></html>
