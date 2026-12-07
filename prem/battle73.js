@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('battle73.js@20261207660400');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('battle73.js@20261207660500');/*bld*/
 /* MA 3 parity: the BATTLE screen, the 2.5 seconds between an army arriving and the result.
    Lane ma3-battle, base a1b59e7 (the setup package head). Decision 79 in DECISIONS.md.
 

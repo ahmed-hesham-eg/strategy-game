@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('dossier3.js@20261207660400');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('dossier3.js@20261207660500');/*bld*/
 /* lane 3: dossier3.js. Extends the Country dossier (openCountry34, st34.js) without touching it.
    Adds: richer Country tab (world ranks, neighbours, relations, wars), a Charts tab (history of the
    last days recorded this session, kept in memory only so the save format is untouched) and a Production
