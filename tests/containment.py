@@ -25,6 +25,7 @@ from cdp import B
 CASES = [
     ('pop', '.dlg.m3pop', 'window.popRules()', 'population card (ref25)'),
     ('vic', '.dlg.m3vic', 'window.openVictory()', 'space-victory panel (ref13)'),
+    ('res', '.dlg.m3res', 'window.openRes()', 'resources card (ref18)'),
 ]
 
 PROBE = r"""(function(sel){
@@ -34,7 +35,7 @@ PROBE = r"""(function(sel){
       bt=parseFloat(cs.borderTopWidth)||0, bb=parseFloat(cs.borderBottomWidth)||0;
   var inner={l:q.left+bl, t:q.top+bt, r:q.right-br, b:q.bottom-bb};
   var tw=document.createTreeWalker(d, NodeFilter.SHOW_TEXT, null);
-  var n, bbox=null, worst={left:0,top:0,right:0,bottom:0}, spills=[], nodes=0;
+  var n, bbox=null, worst={left:0,top:0,right:0,bottom:0}, spills=[], nodes=0, clipped=0, clipbox=null;
   while(n=tw.nextNode()){
     if(!n.nodeValue || !n.nodeValue.trim()) continue;
     var rg=document.createRange(); rg.selectNodeContents(n);
@@ -45,6 +46,26 @@ PROBE = r"""(function(sel){
       if(!bbox) bbox={l:r.left,t:r.top,r:r.right,b:r.bottom};
       bbox.l=Math.min(bbox.l,r.left); bbox.t=Math.min(bbox.t,r.top);
       bbox.r=Math.max(bbox.r,r.right); bbox.b=Math.max(bbox.b,r.bottom);
+      // A text node inside a real scroll container (overflow auto|scroll AND scrollHeight>clientHeight,
+      // box inside the card) is clipped by that container, not spilled out of the card. overflow:hidden
+      // alone is not a scroll clip - it can be a decorative band - so it does not qualify.
+      var clip=null, a=n.parentNode;
+      while(a && a!==d){var acs=getComputedStyle(a);
+        if(/auto|scroll/.test(acs.overflowY)||/auto|scroll/.test(acs.overflowX)){
+          var aq=a.getBoundingClientRect();
+          var inside=(aq.left>=inner.l-0.5 && aq.top>=inner.t-0.5 && aq.right<=inner.r+0.5 && aq.bottom<=inner.b+0.5);
+          if(inside && (a.scrollHeight>a.clientHeight+1 || a.scrollWidth>a.clientWidth+1)){clip=a;break}}
+        a=a.parentNode}
+      var cbox=null;
+      if(clip){var cq=clip.getBoundingClientRect(); cbox=R({l:cq.left,t:cq.top,r:cq.right,b:cq.bottom});
+        if(!clipbox) clipbox=cbox;
+        var co=Math.max(0,cq.bottom-inner.b), cu=Math.max(0,inner.t-cq.top), cl=Math.max(0,inner.l-cq.left), cr=Math.max(0,cq.right-inner.r);
+        worst.bottom=Math.max(worst.bottom,co); worst.top=Math.max(worst.top,cu);
+        worst.left=Math.max(worst.left,cl); worst.right=Math.max(worst.right,cr);
+        clipped=(clipped||0)+1;
+        if(co>0.5||cu>0.5||cl>0.5||cr>0.5) spills.push({text:n.nodeValue.trim().slice(0,40),via:'clip-container',
+          down:+co.toFixed(1),up:+cu.toFixed(1),left:+cl.toFixed(1),right:+cr.toFixed(1),box:cbox});
+        continue}
       var ov=Math.max(0,r.bottom-inner.b), ou=Math.max(0,inner.t-r.top),
           ol=Math.max(0,inner.l-r.left), orr=Math.max(0,r.right-inner.r);
       if(ov>0.5||ou>0.5||ol>0.5||orr>0.5) spills.push({text:n.nodeValue.trim().slice(0,48),
@@ -54,7 +75,7 @@ PROBE = r"""(function(sel){
     }
   }
   function R(o){return o?[+o.l.toFixed(1),+o.t.toFixed(1),+o.r.toFixed(1),+o.b.toFixed(1)]:null}
-  return {found:true, nodes:nodes,
+  return {found:true, nodes:nodes, clipped_by_inner_scroller:clipped, clip_box:clipbox,
     box:R({l:q.left,t:q.top,r:q.right,b:q.bottom}),
     inner:R(inner), text:R(bbox),
     clearance:{left:+(bbox?bbox.l-inner.l:0).toFixed(1), top:+(bbox?bbox.t-inner.t:0).toFixed(1),
@@ -82,12 +103,12 @@ ap.add_argument('--h', type=int, default=576)
 ap.add_argument('--tolerance', type=float, default=0.5)
 ap.add_argument('--json', action='store_true')
 args = ap.parse_args()
-if 'PORT' not in os.environ:
-    os.environ['PORT'] = '9531'
+BASE_PORT = int(os.environ.get('PORT', '9531'))
 url = 'file://' + os.path.abspath(args.game)
 
 out, fails = [], 0
-for name, sel, opener, what in CASES:
+for idx, (name, sel, opener, what) in enumerate(CASES):
+    os.environ['PORT'] = str(BASE_PORT + idx)   # one browser per case, one port each
     b = B(args.w, args.h, 1)
     try:
         b.go(url, wait=6)
@@ -110,6 +131,9 @@ for name, sel, opener, what in CASES:
                   % (name, what, res['box'], res['text'], o['left'], o['top'], o['right'], o['bottom'],
                      res['clearance']['left'], res['clearance']['top'], res['clearance']['right'],
                      res['clearance']['bottom'], 'SPILL' if bad else 'contained'))
+            if res.get('clipped_by_inner_scroller'):
+                print('       %d text node(s) clipped by an inner scroller at %s (inside the card: %s)'
+                      % (res['clipped_by_inner_scroller'], res['clip_box'], 'yes' if not bad else 'no'))
             for s in res['spills'][:6]:
                 print('       spill: %r down=%s up=%s left=%s right=%s' % (s['text'], s['down'], s['up'], s['left'], s['right']))
         out.append(res)
