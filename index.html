@@ -3856,10 +3856,27 @@ const TREATY11={alliance:['Defensive alliance signed','Allies send troops if you
 function alert11(t,icn,days){S.al11={t,ic:icn,until:S.day+days}}
 (function(){const el=document.createElement('div');el.id='alert10';el.style.cssText='position:fixed;z-index:12;top:37px;left:50%;transform:translateX(-50%);display:none;align-items:center;gap:6px;max-width:60%;padding:3px 12px;border-radius:12px;font:700 12px Georgia,serif;color:#fff;cursor:pointer;box-shadow:0 2px 6px #0008;border:1.5px solid #1d2a1c;white-space:nowrap;overflow:hidden';document.body.appendChild(el);
  el.onclick=()=>{if(el.dataset.k==='short')openRes(0);else{el.style.display='none';S.al11=null}}})();
-function alertUpd11(){const el=document.getElementById('alert10');if(!el||!MY||S.pick){return}if(document.querySelector('.dlg')){el.style.display='none';return}let t='',icn='',col='';
+function alertUpd11(){const el=document.getElementById('alert10');if(!el)return;
+ /* A pill that says the player has a power deficit was on screen at nation selection, before any
+    game existed: the guard below used to return without hiding, so whatever the last update left on
+    screen stayed there. Hide on the title and picking screens and whenever there is no live game, and
+    hide rather than return so a pill from a previous state cannot survive into them. */
+ const _st11=document.getElementById('start');
+ if(!MY||S.pick||typeof S==='undefined'||!S||S.day==null||document.body.classList.contains('picking')||(_st11&&getComputedStyle(_st11).display!=='none')){el.style.display='none';return}
+ if(document.querySelector('.dlg')){el.style.display='none';return}let t='',icn='',col='';
  if(S.al11&&S.al11.until>=S.day){t=S.al11.t;icn=S.al11.ic;col='#2e7d4a';el.dataset.k='msg'}
  else{const c=ctx10();const lst=[];if(c&&c.short.length)lst.push('Shortage: '+c.short.map(r=>RNAME[r]||r).join(', '));if(elecUse()>elecGen())lst.push('Power deficit');if(lst.length){t=lst.join('. ');icn='bolt';col='#b0341f';el.dataset.k='short'}}
  if(!t){el.style.display='none';return}el.style.background=col;el.innerHTML='<svg viewBox="0 0 32 32" width="16" height="16" style="flex:none">'+(ICONS[icn]||ICONS.info)+'</svg><span style="overflow:hidden;text-overflow:ellipsis">'+t+'</span>';el.style.display='flex'}
+/* The pill used to be recomputed only by updHUD, so an update that landed while a dialog was open parked
+   it hidden until something else happened to call updHUD - a real shortage stayed invisible for minutes.
+   Derive it from current state whenever the things it depends on change: a dialog appearing or going
+   away, and the body class that marks the title/picking screens. */
+(function(){try{
+ var last=!!document.querySelector('.dlg');
+ new MutationObserver(function(){var now=!!document.querySelector('.dlg');
+  if(now!==last){last=now;try{alertUpd11()}catch(e){}}}).observe(document.body,{childList:true,subtree:true});
+ new MutationObserver(function(){try{alertUpd11()}catch(e){}}).observe(document.body,{attributes:true,attributeFilter:['class']});
+}catch(e){}})()
 (function(){const _u=updHUD;updHUD=function(){_u();try{alertUpd11()}catch(e){}}})();
 /* ---- test: every library decision mail renders a body and options; a displaced decision mail never renders empty ---- */
 if(location.hash==='#mail59')setTimeout(()=>{const out={err:[]};try{
