@@ -488,6 +488,14 @@ html body .dlg.sheet .stats>span:nth-child(3)::before{margin-top:6.953px!importa
   html body .dlg.own34 .ow34row:not(#z){margin:0 0 7.94px!important;padding:0 7.55px!important}
   html body .ov>.dlg.own34:not(#z){max-height:calc(100vh / (100vw / 1280px) - 100px)!important}
   html body .dlg>.bn .m3fl:not(#z){--ph:min(199.68px, calc(100vh / (100vw / 1280px) * 0.10))}
+  /* index.html's dialog width rule is min(63.3vw,840px): at 1280 the vw term is the binding one (810.24) and the 840px
+     cap never binds, but under the transform 63.3vw resolves against the viewport, so at 1600 it is 1012.8 and the cap
+     becomes binding at 840 design px - which is the 30px every dialog was wide at 1600. Restated in design px, and
+     scoped to the scaled state by this media query, which is the only marker there is: the block is pure CSS and puts
+     no class on the document. Below 1281 the block is inert and index.html's min(63.3vw,840px) keeps doing its own
+     responsive work - measured identical before and after this rule at 1024 (648.2) and 800 (506.4) for both the menu
+     dialog and the country popup. */
+  html body .dlg:not(.bdlg):not(#z){width:min(810.24px,840px)!important}
   /* kit60.css and prem60.css carry viewport units on the surfaces a player meets before any sheet: the menu, intro,
      load and end screens, and every dialog's own max-width and max-height. Each is restated at its effective 1280
      value with the whole expression kept, so the behaviour at 1280 is unchanged and only the scale is corrected.
