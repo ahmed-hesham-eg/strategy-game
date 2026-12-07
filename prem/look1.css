@@ -769,3 +769,11 @@ html body .dlg.wroom:not(#z):not(#z) .dep>span b{color:#2f2210!important;font-we
 html body .dlg.wroom:not(#z):not(#z) .dep>.btn:nth-of-type(1){min-width:150px!important;height:34px!important;min-height:34px!important;line-height:34px!important;font-size:21px!important;border-radius:17px!important;padding:0 14px!important}
 html body .dlg.wroom:not(#z):not(#z) .dep>.btn:nth-of-type(2){position:absolute!important;right:8px!important;top:-2px!important;width:50px!important;height:44px!important;min-width:0!important;padding:0!important;border-radius:9px!important}
 html body .dlg.wroom:not(#z):not(#z) .dep>.btn:nth-of-type(2) svg{width:30px!important;height:30px!important}
+
+/* The toast is the page's, not the room's: #toast is absolutely positioned in #app, left 50% of the stage and
+   top 4px plus margin-top min(150px, calc(100vh - 250px)), so with this room open it renders at y154..193 and lands
+   on the second card - and on a 390-wide phone it can be wider than the room it is sitting on. One rule, this room
+   only: the toast moves to the foot of the stage, below the room's own box, which leaves a free strip at both sizes
+   (room ends at y488; the stage is 576 tall at 1280 and 844 at 390). The attack dialog's rule and body.dlgopen28's
+   keep their own positions; nothing here reaches another screen. */
+html body:has(.dlg.wroom) #toast{top:auto!important;bottom:8px!important;margin-top:0!important;max-width:calc(100% - 24px)!important}
