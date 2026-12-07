@@ -629,6 +629,12 @@ html body .dlg.m3res:not(#z):not(#z) .rfl{padding:0 22px 0 0!important;gap:0!imp
    number 34px left of the reference (Wood's 66,548 ends x710 in ref18). :has() is already used in this file. */
 html body .dlg.m3res:not(#z):not(#z) .rfl:has(>.rfc){padding:0 56px 0 0!important}
 html body .dlg.m3res:not(#z):not(#z) .rfl .rfc{right:21px!important;width:30px!important;height:30px!important}
+/* ref18 mutes the figure on a row you produce none of, the same state the chip marks: the darkest glyph pixel on a
+   badge row reads (133,116,90) against (55,46,31) on a produced row, and the 10th-percentile core reads (145,128,101)
+   against (76,67,52). #85745a is that colour; ours was #3a3126 on both. Contrast of #85745a on the row cream #e9d8ba
+   is 3.2:1 - it clears the 3:1 bar and does not reach 4.5:1, which is the reference's own figure, not a regression
+   from it. **Rejected:** #6d5c42, about 4.6:1, which departs from the reference by 24/20/24 per channel. */
+html body .dlg.m3res:not(#z):not(#z) .rfl:has(>.rfc) .rlv{color:#85745a!important}
 /* icon ink x373 -> x370 (ref18's Wood icon ink starts x369, the row's other icons 368..371); the label box stays
    at x403 by giving back the 3px to .rll, since the gate's label ink at x404 against 403 passes. */
 html body .dlg.m3res:not(#z):not(#z) .rfl .rli{margin-left:7px!important;width:31px!important}
