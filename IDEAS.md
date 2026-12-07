@@ -112,3 +112,10 @@ The red "No deposit" tag and dimmed card for buildings whose resource the countr
 - **What is ours, not theirs:** the single "Food" row is our own. No ref has a row by that name: MA 3 splits food into Bread and Sugar. Our row is the bucket every farm, fishery, bakery, food plant and meat plant fills and that eating draws on, so it stays and is labelled as ours (DECISIONS #123).
 - **What is theirs, not modelled:** Sugar, Bread and Ship Parts are MA 3 stock items we do not carry at all. Adding them as real goods is an economy change (G14 in GAPS.md), not a display change.
 - **Source:** ref26 of the 25-ref archive `MA3_refs_original` (zip sha256 c26decbc41881c9c7afeeda7ab54bd26be0369a1e2301a46ecca0f59718de573) and ref18 of the same set. Nothing in the game was changed by this note.
+
+## 19. The population card no longer names two of the three conditions a player can lose to (parked, by decision)
+- **What:** ref25's Loss sentence says the game ends when the population declines by more than 10 times. Our engine also ends the game when mood stays under 10% for 30 days, and when the population falls for 90 days while under half its starting size. Neither of those two is on the card any more (DECISIONS 196).
+- **Why it is not shipped:** it is not a change to make, it is a gap the parity pass created on purpose. The card is surface parity and the reference's own wording wins; naming our two extra conditions would put text on the card that the reference does not have.
+- **Unique:** our loss rules are stricter than the reference's, so a player can lose to something the card never warns about. The Interior Minister's inbox warnings at 15 and 25 days, and at 45 and 75 days, are the only in-game notice of the two conditions.
+- **Serves:** the additions decision Ahmed has to make after parity - either the card grows a line for each condition, or the engine is brought down to the reference's single rule.
+- **Cost:** one line of card text, or a rules change that is not ours to make under the parity brief.

@@ -5014,7 +5014,11 @@ function popRules(){
      +'<b style="font:700 15px/1 Roboto,Arial,system-ui,sans-serif;color:'+(d>=0?'#2e7d32':'#b3261e')+'">'+(d>=0?'+':'-')+Math.abs(Math.round(d)).toLocaleString('en-US')+'</b></div>';
     const P='font-family:Roboto,Arial,system-ui,sans-serif;font-size:14px;line-height:1.55;margin:0 0 14px';
     let b='<div class="mpad m3pad" style="padding:2px 24px 28px;min-height:0">'
-     +'<div class="m3p">Loss: if mood stays under 10% for 30 days in a row, or the population keeps falling for 90 days while under half of its starting size, a revolt will occur and the game will end. A population under a tenth of its starting size ends the game at once.</div>'
+     /* pk163: the reference's own Loss sentence, word for word off ref25. It is looser than what this engine
+        enforces - mood under 10% for 30 days and 90 days of decline under half the start are the conditions a
+        player can actually lose to, and the card no longer names them. Surface parity wins here by decision
+        (DECISIONS 196); the engine is untouched. */
+     +'<div class="m3p">Loss: If the population declines by more than 10 times, a revolt will occur and the game will end.</div>'
      +'<div class="m3p">How to increase birth rate:<br>1. Implement low taxes.<br>2. Ensure a food surplus (production must exceed consumption).<br>3. Support higher funding for these ministries: healthcare, law enforcement, and environmental safety.</div>'
      +'<div class="m3p">Note: Annexing other territories is the fastest way to significantly increase population.</div>'
      
@@ -10453,5 +10457,20 @@ html body .dlg.res.m3pick .rcard .pbar{position:absolute!important;left:16px!imp
 html body .dlg.res.m3pick .rcard .pbar i{display:block!important;height:100%!important;background:#7fcc79!important}
 html body .dlg.res.m3pick .rcard.gray{background:#e2e2e2!important}
 html body .dlg.res.m3pick .rcard.gray .pbar{display:none!important}
+</style>
+<style id="look163">
+/* pk163: the population card's body type, measured off ref25's ink and not set by eye, plus self-hosted Roboto.
+   Roboto ships in assets/fonts so the letterforms never depend on what the machine has installed: this render
+   box has no Roboto, so every Roboto stack in the document was falling through to Liberation Sans.
+   Body type: ref25's "How to increase birth rate:" inks 257x16 at x329..585, y262..277 against our 206x13 at
+   x338..543 - 22px type where ours was 18px. Line pitch off the digit tops 288 -> 314 -> 341 is 26.4, and the
+   paragraph gap is the same 26.4 (Loss line 2 at 209 to How at 262 is exactly two pitches), so line-height and
+   paragraph margin are both 1.2em. The inset is set to land the ink on the reference's own x329 (15px padding
+   plus the 2px left side bearing), not to a round number. */
+@font-face{font-family:'Roboto';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/roboto-400.woff2') format('woff2')}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/roboto-700.woff2') format('woff2')}
+html body .dlg.m3pop .m3pad .m3p{font-family:Roboto,Arial,system-ui,sans-serif!important;font-size:22px!important;line-height:26.4px!important;margin:0 0 26.4px!important}
+html body .dlg.m3pop .m3pad .m3p:last-child{margin-bottom:0!important}
+html body .dlg.m3pop .m3pad{padding:16px 27px 19px 15px!important}
 </style>
 </body></html>
