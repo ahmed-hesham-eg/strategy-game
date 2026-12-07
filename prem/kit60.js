@@ -172,6 +172,17 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
     if(ch)ch.addEventListener('click',function(e){var f=e.target&&e.target.getAttribute&&e.target.getAttribute('data-f60');if(!f)return;st.f=st.f===f?'':f;redraw()})
   }catch(e){window.ERRPK60=''+e;return _pc.apply(this,arguments)}}
 }catch(e){window.ERRPK60=''+e}})();
+/* fix28b: the pick-a-country box ("Declare war on which country?", "Attack which country?") keeps one
+   position and one height across its filter states. Its list #pkl60 carries height:min(400px,100vh-230px)
+   inline so the dialog is a fixed box with a scrolling list; ui70's rule for a dialog body that carries
+   an inline height (.dlg.mdl>.sbody[style*="height"]{height:auto!important;flex:1 1 auto!important})
+   turned that into an auto height, so the list grew and shrank with the filtered rows and the centred
+   dialog moved under the cursor - measured on 20261208020000 at 800x720: y5 with 60 rows, y182 with the
+   seven neighbours, y74 with the thirteen rivals, y236 with the four allies, 231px between states. The
+   list keeps its own fixed height again, so the box and the chips stay where the player aimed. */
+(function(){try{var st=document.createElement('style');st.id='pkfix60';
+ st.textContent='html body .dlg.mdl>.sbody#pkl60{height:min(400px,calc(100vh - 230px))!important;flex:0 0 auto!important;min-height:0!important}';
+ document.head.appendChild(st)}catch(e){window.ERRPK60F=''+e}})();
 /* fix13: cost rows read as "Cost: 5k" with the balance smaller beside it, red only when short */
 (function(){try{
   function hv(r){return r==='coins'?S.coins:r==='gems'?S.gems:(S.res[r]||0)}
