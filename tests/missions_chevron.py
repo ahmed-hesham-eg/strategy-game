@@ -1,6 +1,6 @@
 """Gate: the running mission row carries a right-pointing chevron and nothing else changes.
 
-Lane missions, DECISIONS 141. The running row (index.html openQuests, the act.forEach branch) is the
+Lane missions, DECISIONS 156. The running row (index.html openQuests, the act.forEach branch) is the
 only row a player can tap, and it carries no button until the mission is complete, so the chevron is
 the row's only signal that it opens something. This gate pins the four states and the geometry.
 
