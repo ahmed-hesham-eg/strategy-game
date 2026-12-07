@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('p3.js@20261207930000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('p3.js@20261207940000');/*bld*/
 
 /* p3_10_core.js (builder 2, phase 3, ideas 21-32): shared helpers, state S.p3 and the "Grand strategy" hub (Menu > Grand strategy).
    Every phase-3 system registers a screen here with P3.reg(). All state lives in S.p3 so it is saved and loaded with the game. */
@@ -528,8 +528,8 @@ if(/^#p3t55/.test(location.hash)){setTimeout(function(){const out={err:[]};windo
  renderSheet=function(){_r();try{
   const sb=document.querySelector('.dlg .stats');if(!sb)return;
   const A=P3.isAr();
-  const wl=['More: spy, coup','More: gifts, aid','More: facts','Back to diplomacy'];
-  const hh='<span class="btn p3wb" style="background:linear-gradient(#d84a3a,#8a1a1a);color:#fff" onclick="openAttack(SH.iso)">'+ic('swords',14)+' '+'War'+'</span><span class="btn p3wb p3wm" onclick="sheetPage((SH.pg+1)%4)">'+wl[SH.pg]+'</span>';
+  const wl=['More: spy, coup','More: gifts, aid','More: facts','More: relations','Back to diplomacy'];
+  const hh='<span class="btn p3wb" style="background:linear-gradient(#d84a3a,#8a1a1a);color:#fff" onclick="openAttack(SH.iso)">'+ic('swords',14)+' '+'War'+'</span><span class="btn p3wb p3wm" onclick="sheetPage((SH.pg+1)%5)">'+wl[SH.pg]+'</span>';
   let d=document.getElementById('p3war');if(d){if(d.innerHTML!==hh)d.innerHTML=hh;return}
   d=document.createElement('div');d.id='p3war';d.className='p3war';d.innerHTML=hh;
   sb.parentNode.insertBefore(d,sb.nextSibling)}catch(e){}};

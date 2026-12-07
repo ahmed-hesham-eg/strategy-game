@@ -745,7 +745,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
-<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261207930000"><script src="prem/early60.js?v=20261207930000"></script><!--/early60-->
+<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261207940000"><script src="prem/early60.js?v=20261207940000"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
@@ -1221,7 +1221,7 @@ function relFace(v){const w=relBand(v)[1];return v>=60?['smile',w]:v>=25?['angry
    from here and cannot drift apart. ref09 shows "neutrality (47)" and ref21 "friendship (73)", lowercase word, score in
    parentheses: friendship from 60 and neutrality from 42 are the two bands the frames prove. Bands below 42 are unshown by
    any frame; they keep our own ladder's words, lowercased, and are logged as unproven in DECISIONS 88 and 234. */
-function moodWord(v){v=Math.round(v);if(v>=60)return['face34f','friendship','#b3af6e'];if(v>=42)return['face34a','neutrality','#bd8e33'];return['face34a',relBand(v)[1].toLowerCase(),'#bd8e33']}
+function moodWord(v){v=Math.round(v);const K='#46351b';if(v>=60)return['face34f','friendship',K];if(v>=42)return['face34a','neutrality',K];return['face34a',relBand(v)[1].toLowerCase(),K]}
 /* ================= ECONOMY ================= */
 S.baseLoad=0;S.baseLoad=elecGen()-19-BLD.filter(b=>b.cat!=='p').reduce((a,b)=>a+b.start*b.use,0);
 function foodSurplus(){return Math.round(perDay().food)}
@@ -1634,10 +1634,35 @@ function initUI(){
 }
 /* ================= COUNTRY SHEET ================= */
 const AIC={embassy:'embassy',pact:'book',alliance:'shake',trade:'tradeship',research:'flask',troops:'helmet',call:'helmet',sanction:'nosanc',attack:'swords',spy:'eye',sabotage:'bomb',nuke:'atom',coup:'skull',annex:'pin',askatk:'swords',insult:'tongue',giftarmy:'helmet',gift:'gift',improve:'smile',sov:'sstar',aid:'coin',donate:'pin',ideo:'book',mission:'cross'};
+/* The country sheet sizes to its content. pk161's fixed box (33.36vw, 427 at 1280) is the WAR page's reference box, but
+   it was written on :has(.acard), which the peace, hostile and gift tile grids satisfy too - so at 800x720 the sheet was
+   267 tall against 380 of content (the second tile row and its captions sliced) and at 1280x576 it was 427 tall and
+   swallowed the four medallion shortcuts. Every page except the war page now takes its height from content, capped at the
+   room above the bar: the bar's own top is measured here, never guessed, so the medallions and the five pentagons keep
+   their strip at every size. Page 1 keeps pk161 untouched. */
+function fitSheet34(el,pg){try{
+  if(!el||pg===1)return;
+  el.style.removeProperty('--f34mt');el.style.removeProperty('--f34max');
+  var barT=1e9,mk=function(e){if(!e)return;var r=e.getBoundingClientRect();if(r.height>4&&r.top>8&&r.top<barT)barT=r.top};
+  mk(document.getElementById('nav'));
+  var med=document.getElementById('med125');if(med)Array.prototype.forEach.call(med.children,mk);
+  if(!isFinite(barT)||barT>=1e8)return;
+  var limit=Math.round(barT-8);
+  var r=el.getBoundingClientRect(),h=Math.round(r.height),top=Math.round(r.top);
+  if(top+h>limit){
+    var want=Math.max(44,Math.min(top,limit-h));
+    el.style.setProperty('--f34mt',(want-top)+'px');
+    r=el.getBoundingClientRect();h=Math.round(r.height);top=Math.round(r.top);
+    if(top+h>limit)el.style.setProperty('--f34max',Math.max(120,limit-top)+'px');
+    r=el.getBoundingClientRect();
+  }
+  window.__fit34={top:Math.round(r.top),bottom:Math.round(r.bottom),limit:limit,barT:Math.round(barT),scroll:el.scrollHeight,client:el.clientHeight};
+}catch(e){console.log('fit34',e)}}
 function renderSheet(){
+
   const c=CD[SH.iso],r=Math.round(S.rel[SH.iso]),f=relFace(r),mw=moodWord(r),fg=fl(SH.iso);let b='';
   b+='<div class="bn">'+flag(SH.iso,22,15)+'<span>'+c.name+' · '+c.cap+'</span></div>';
-  b+='<div class="stats">'+chip('coin',fmt(c.coins))+chip('food',fmt(c.iso===MY?Math.round(S.res.food):c.food))+chip('head',fmt(c.pop))+'<span class="rl">'+ic(mw[0],18)+'<b style="color:'+mw[2]+'">'+mw[1]+'</b> ('+r+')</span></div>';
+  b+='<div class="stats">'+chip('coin',fmt(c.coins))+chip('arm',fmt(c.army))+chip('head',fmt(c.pop))+'<span class="rl" style="color:'+mw[2]+'!important">'+ic(mw[0],18)+'<b style="color:'+mw[2]+'!important">'+mw[1]+'</b> <span style="color:'+mw[2]+'!important">('+r+')</span></span></div>';
   b+='<div class="sbody">';
   if(SH.pg<=2){b+='<div class="agrid">';ACTS.filter(a=>a.pg===SH.pg).forEach(a=>{
     /* A treaty you already hold shows the way back in the same slot, as the reference does: Embassy becomes
@@ -1660,12 +1685,12 @@ function renderSheet(){
     let rows=[['Resource Deposits:','<span style="display:flex;gap:6px">'+c.dep.map(d=>ic(d==='gold'?'coin':d,20)).join('')+'</span>'],['Number of votes in the UN:',ic('thumb',18)+' '+c.votes],['Religion:',ic(c.rel==='Islam'?'islam':'cross',18)+' '+c.rel],['Ideology:',ic('sstar',18)+' '+c.ide]];
     rows.forEach(x=>{b+='<div class="row"><span>'+x[0]+'</span><span class="rv">'+x[1]+'</span></div>'});
     const me=armyPower(),pc=Math.round(100*me/(me+c.army));
-    b+='<div class="row"><span>Balance of Forces:</span><span class="rv">'+flag(MY,24,16)+'<span class="bar" style="background:linear-gradient(90deg,#3fb04a '+pc+'%,#d04a4a '+pc+'%)"><i></i></span>'+flag(SH.iso,24,16)+'</span></div>';
-    b+='<div class="row"><span>Attractions:</span><span class="btn teal sm">'+ic('coin',16)+' +'+c.attr+'</span></div>'}
+    b+='<div class="row"><span>Balance of Forces:</span><span class="rv">'+flag(MY,24,16)+'<span class="bar" style="position:relative;background:linear-gradient(90deg,#3fb04a '+pc+'%,#d04a4a '+pc+'%)"><i></i><u style="position:absolute;left:50%;top:-3px;width:4px;height:calc(100% + 6px);margin-left:-2px;background:#b8912f;border-radius:2px;box-shadow:0 0 0 1px #6b5526"></u></span>'+flag(SH.iso,24,16)+'</span></div>';
+    b+='<div class="row"><span>Attractions:</span><span style="display:inline-flex;align-items:center;gap:5px;background:#1f5f5a;border:1px solid #0e3a37;border-radius:6px;padding:2px 9px;color:#fff;font:700 13px Georgia,serif">'+ic('coin',16)+'+'+c.attr+'</span></div>'}
   else{const ds=c.ide!==CD[MY].ide,dr=c.rel!==CD[MY].rel;let rows=[];
     if(ds&&dr)rows.push(['Different ideological and religious views',-.0068]);else if(ds)rows.push(['Different ideological views',-.0034]);else if(dr)rows.push(['Different religious views',-.0034]);else rows.push(['Shared ideology and religion',.0068]);
     if(fg.embassy)rows.push(['Embassy',.02]);if(fg.pact)rows.push(['Non-Aggression Pact',.01]);if(fg.alliance)rows.push(['Defensive Alliance',.03]);if(fg.trade)rows.push(['Trade Agreement',.015]);if(fg.sanction)rows.push(['Sanctions',-.05]);
-    b+='<div class="sub">Permanent changes in relations</div>';
+    b+='<div style="background:linear-gradient(#3f7f7a,#2a5f5a);color:#fff;font:700 15px Georgia,serif;text-align:center;padding:6px 8px;border-radius:6px;margin:0 0 6px;border:1px solid #1b4a46">Permanent changes in relations</div>';
     rows.forEach(x=>{b+='<div class="row"><span>'+x[0]+'</span><span class="'+(x[1]<0?'red':'grn')+'">'+(x[1]>0?'+':'')+x[1]+'</span></div>'})}
   b+='</div>';
   /* ref09 and ref21 carry no secondary navigation on the sheet: the bottom bar a player already has stays put and the
@@ -1679,7 +1704,7 @@ function renderSheet(){
      flat and dark. Both action tabs are always present and the sheet opens on the one the country's state calls for
      (sheetHome), because a tab that appears and disappears is worse than one that is always there - a decision, not a
      frame fact (DECISIONS 235). */
-  fshow('sheet',dlg(b,{cls:'sheet',w:'min(620px,calc(100% - 16px))'}),{group:'dip',tab:SH.pg,mode:'coin',re:renderSheet})
+  fshow('sheet',dlg(b,{cls:'sheet pg'+SH.pg,w:'min(620px,calc(100% - 16px))'}),{group:'dip',tab:SH.pg,mode:'coin',re:renderSheet});try{const _ss=document.querySelectorAll('.dlg.sheet'),_el=_ss[_ss.length-1];fitSheet34(_el,SH.pg);setTimeout(function(){fitSheet34(_el,SH.pg)},0);setTimeout(function(){fitSheet34(_el,SH.pg)},140)}catch(e){console.log('fit34 call',e)}
 }
 /* ================= ATTACK ================= */
 function renderAttack(){const c=CD[AT.iso];
@@ -3927,8 +3952,8 @@ const HELP17=[
 {t:'Espionage',b:'Agents report on a country. A higher spy level lowers the chance of exposure. Exposed operations cost relations and may bring sanctions.'}];
 /* Phase 5: unavailable actions with reasons, acceptance chance, stance, UN lobbying, help encyclopedia. */
 function stance17(iso){const c=CD[iso],me=CD[MY],r=S.rel[iso]||50,rt=(c.army||1)/Math.max(1,armyPower());if(rt>1.4&&r<45)return['Hawkish','Strong army and cool relations. It may test you.'];if(c.ide===me.ide&&r>=55)return['Friendly partner','Shared ideology and good relations. Open to deals.'];if(r<30)return['Hostile','It sees you as a rival and may support your enemies.'];if(c.votes>=6)return['Pragmatic power','Weighs every deal by its own interest and its rivals.'];return['Cautious','Looks for safe agreements and avoids quarrels.']}
-(function(){const _r=renderSheet;renderSheet=function(){_r.apply(this,arguments);try{if(SH.pg<=2){const cards=document.querySelectorAll('.acard');const L=ACTS.filter(a=>a.pg===SH.pg);cards.forEach((el,i)=>{const a=L[i];if(!a)return;const dead=a.flag&&fl(SH.iso)[a.flag];if(dead||a.special==='attack')return;let why=null;try{why=a.need(CD[SH.iso])}catch(e){}if(why){const cap=el.querySelector('.cap');if(cap){cap.style.color='#6a6556';cap.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 16 16" width="11" height="11" style="vertical-align:-1px;margin-right:3px"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#7a7466"/><path d="M5 7V5a3 3 0 016 0v2" fill="none" stroke="#7a7466" stroke-width="1.6"/></svg>');const emb=why==='Open an embassy first';cap.insertAdjacentHTML('afterend','<div'+(emb?' onclick="event.stopPropagation();actClick(\'embassy\')" style="font:700 11px Georgia,serif;color:#8a2a1a;text-align:center;line-height:1.15;text-decoration:underline;cursor:pointer;padding:3px 0"':' style="font:11px Georgia,serif;color:#8a2a1a;text-align:center;line-height:1.15"')+'>'+why+(emb?' &rsaquo;':'')+'</div>')}el.style.opacity='.72'}})}
- else if(SH.pg===3){const b=document.querySelector('.sbody');if(!b)return;const s=stance17(SH.iso),U=UNIT();b.insertAdjacentHTML('beforeend','<div class="row"><span>Stance:</span><span class="rv"><b>'+s[0]+'</b></span></div><p class="pt" style="font-size:11px;margin:2px 6px">'+s[1]+'</p><div class="row"><span>Lobby this country for UN votes ('+fmt(U)+')</span><span class="rv"><div class="btn sm teal" onclick="lobby17(\''+SH.iso+'\')">Lobby</div></span></div>')}}catch(e){console.log('rs17',e)}}})();
+(function(){const _r=renderSheet;renderSheet=function(){_r.apply(this,arguments);try{if(SH.pg<=2){const cards=document.querySelectorAll('.acard');const L=ACTS.filter(a=>a.pg===SH.pg);cards.forEach((el,i)=>{const a=L[i];if(!a)return;const dead=a.flag&&fl(SH.iso)[a.flag];if(dead||a.special==='attack')return;let why=null;try{why=a.need(CD[SH.iso])}catch(e){}if(why){const cap=el.querySelector('.cap');if(cap){cap.style.color='#6a6556';cap.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 16 16" width="11" height="11" style="vertical-align:-1px;margin-right:3px"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#7a7466"/><path d="M5 7V5a3 3 0 016 0v2" fill="none" stroke="#7a7466" stroke-width="1.6"/></svg>');const emb=why==='Open an embassy first';cap.insertAdjacentHTML('afterend','<div'+(emb?' onclick="event.stopPropagation();actClick(\'embassy\')" style="font:700 11px Georgia,serif;color:#8a2a1a;text-align:center;line-height:1.15;text-decoration:underline;cursor:pointer;padding:3px 0"':' style="font:11px Georgia,serif;color:#8a2a1a;text-align:center;line-height:1.15"')+'>'+why+(emb?' &rsaquo;':'')+'</div>')}el.style.opacity=''}})}
+ else if(SH.pg===3){if(!(window.FLAGS98&&window.FLAGS98.sheetExtra))return;const b=document.querySelector('.sbody');if(!b)return;const s=stance17(SH.iso),U=UNIT();b.insertAdjacentHTML('beforeend','<div class="row"><span>Stance:</span><span class="rv"><b>'+s[0]+'</b></span></div><p class="pt" style="font-size:11px;margin:2px 6px">'+s[1]+'</p><div class="row"><span>Lobby this country for UN votes ('+fmt(U)+')</span><span class="rv"><div class="btn sm teal" onclick="lobby17(\''+SH.iso+'\')">Lobby</div></span></div>')}}catch(e){console.log('rs17',e)}}})();
 function lobby17(iso){const U=UNIT();if(!nspend(U))return;rel(iso,5);note('Your envoys lobbied '+CD[iso].name+'. Relations improved.');updHUD();renderSheet()}
 (function(){const _m=openActModal;openActModal=function(a,c,off){_m.apply(this,arguments);try{if(1||off||!['embassy','pact','alliance','trade','research'].includes(a.k))return;const p=Math.round(acceptChance(a.k,c.iso)*100),why=a.need(c);const nodes=[...document.querySelectorAll('.dlg div,.dlg p,.mbody div,.mbody p')].filter(e=>e.children.length===0&&e.textContent===a.info);const t=nodes[0];if(t)t.insertAdjacentHTML('afterend','<div style="font:700 12px Georgia,serif;margin:4px 0;color:'+(p>=60?'#17701f':p>=35?'#7a4e00':'#a81818')+'">Chance of acceptance: '+p+'%'+(why?' &middot; '+why:'')+'</div>')}catch(e){console.log('am17',e)}}})();
 function openHelp17(){let h='<div class="bn"><span>Encyclopedia</span></div><div class="sbody" style="max-height:calc(100% - 90px);overflow:auto">'+HELP17.map(x=>'<div class="sub">'+x.t+'</div><p class="pt" style="font-size:12px;margin:2px 8px">'+x.b+'</p>').join('')+'</div>';F2.innerHTML='<div class="ov dim" style="align-items:flex-start;padding-top:30px" onclick="if(event.target===this)closeModal()">'+mdl(h,'min(500px,calc(100% - 16px))')+'</div>';F2.style.display='block';document.body.classList.add('mopen')}
@@ -5281,7 +5306,7 @@ function openCountry34(tab){
    const f34=moodWord(S.appr);
    const rw=function(l,v){return'<div class="ow34row"><span>'+l+'</span><span class="ow34v">'+v+'</span></div>'};
    let h='<div class="bn"><span>'+me.name+' · '+(me.cap||'')+'</span></div><div class="sbody ow34">'
-        +'<div class="ow34stats">'+st('gem34',fmt(S.gems))+st('arm34',fmt(pw))+st('head34',fmt(Math.round(S.pop)))+'<div class="ow34st">'+ic(f34[0],26)+'<b style="color:'+f34[2]+'">'+f34[1]+'</b><b style="color:#74643c"> ('+Math.round(S.appr)+')</b></div></div>'
+        +'<div class="ow34stats">'+st('gem34',fmt(S.gems))+st('arm34',fmt(pw))+st('head34',fmt(Math.round(S.pop)))+'<div class="ow34st">'+ic(f34[0],26)+'<b style="color:'+f34[2]+'!important">'+f34[1]+'</b><b style="color:'+f34[2]+'!important"> ('+Math.round(S.appr)+')</b></div></div>'
     +rw('Resource Deposits:',(me.dep&&me.dep.length?me.dep.map(function(r){return ic(r,18)}).join(' '):'None'))+rw('Number of votes in the UN:',ic('thumb',18)+' '+(me.votes||1))
         +rw('Religion:',ic('book',18)+' '+me.rel)
     +rw('Ideology:',ic('star34',18)+' '+me.ide)
@@ -6997,7 +7022,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261207930000';
+window.BUILD50='20261207940000';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -7397,7 +7422,7 @@ function regGo(){
  }).catch(function(){})}
 function notes(){try{
  if(/^#/.test(location.hash))return;
- var NB=(typeof BUILD50!=='undefined')?String(BUILD50):'20261207930000';
+ var NB=(typeof BUILD50!=='undefined')?String(BUILD50):'20261207940000';
  var seen=null;try{seen=localStorage.getItem('wsSeenBuild')}catch(e){}
  if(seen===NB)return;
  if(!seen){try{localStorage.setItem('wsSeenBuild',NB)}catch(e){}return}
@@ -7529,7 +7554,7 @@ window.addEventListener('load',function(){var t0=Date.now(),go=false;
 
 
 
-<!--map3--><script src="map3/map3.js?v=20261207930000"></script><script src="map3/dossier3.js?v=20261207930000"></script><script src="map3/fix3.js?v=20261207930000"></script><!--/map3-->
+<!--map3--><script src="map3/map3.js?v=20261207940000"></script><script src="map3/dossier3.js?v=20261207940000"></script><script src="map3/fix3.js?v=20261207940000"></script><!--/map3-->
 
 
 
@@ -8488,18 +8513,18 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END--><script src="prem/p3.js?v=20261207930000"></script>
-<script src="prem/nuc65.js?v=20261207930000"></script>
-<script src="prem/res71.js?v=20261207930000"></script>
-<script src="prem/battle73.js?v=20261207930000"></script>
-<script src="prem/setup73.js?v=20261207930000"></script>
-<script src="prem/occ74.js?v=20261207930000"></script>
+</script><!--L4-END--><script src="prem/p3.js?v=20261207940000"></script>
+<script src="prem/nuc65.js?v=20261207940000"></script>
+<script src="prem/res71.js?v=20261207940000"></script>
+<script src="prem/battle73.js?v=20261207940000"></script>
+<script src="prem/setup73.js?v=20261207940000"></script>
+<script src="prem/occ74.js?v=20261207940000"></script>
 
 
 
 
 
-<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261207930000"><script src="prem/ui70.js?v=20261207930000"></script><!--/UI70-->
+<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261207940000"><script src="prem/ui70.js?v=20261207940000"></script><!--/UI70-->
 
 
 
@@ -10382,7 +10407,7 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207930000"><link rel="stylesheet" href="prem/kit60.css?v=20261207930000"><link rel="stylesheet" href="prem/look1.css?v=20261207930000"><script src="prem/strings_en.js?v=20261207930000"></script><script src="prem/prem_data.js?v=20261207930000"></script><script src="prem/prem60.js?v=20261207930000"></script><script src="prem/kit60.js?v=20261207930000"></script><script src="prem/end60.js?v=20261207930000"></script><script src="prem/sum13.js?v=20261207930000"></script><script src="prem/ma3b.js?v=20261207930000"></script><script src="prem/un80.js?v=20261207930000"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207940000"><link rel="stylesheet" href="prem/kit60.css?v=20261207940000"><link rel="stylesheet" href="prem/look1.css?v=20261207940000"><script src="prem/strings_en.js?v=20261207940000"></script><script src="prem/prem_data.js?v=20261207940000"></script><script src="prem/prem60.js?v=20261207940000"></script><script src="prem/kit60.js?v=20261207940000"></script><script src="prem/end60.js?v=20261207940000"></script><script src="prem/sum13.js?v=20261207940000"></script><script src="prem/ma3b.js?v=20261207940000"></script><script src="prem/un80.js?v=20261207940000"></script><!--/prem60-->
 <style id="xb83">/* pk83: the X sits inside the dialog box instead of hanging off the corner, where an ancestor clipped it and the top bar took the press. Last rule in the page, so it wins over the corner offsets set earlier. */
 html body .dlg .xb,html body .dlg.sheet>.xb{top:6px!important;right:6px!important}
 @media (max-width:600px){

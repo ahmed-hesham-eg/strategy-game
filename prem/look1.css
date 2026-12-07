@@ -420,8 +420,34 @@ html body .dlg.sheet:has(.acard):not(#z):not(#z){
   padding-top:3.8281vw!important;
 }
 html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z){top:0.47vw!important}
+/* pk161's box above is scoped by :has(.acard), which the peace, hostile and gift grids satisfy as well. The renderer now
+   stamps the page on the sheet (.pg0 to .pg4), and every page except the war page takes its height from content with the
+   banner back in flow. The banner was position:absolute and only a padding-top held the stat row clear of it, so at 800
+   the stat row began at 264 while the banner ended at 270 - a 6px overlap - and at 1280 the same padding left 12px. In
+   flow the clearance is the banner's own height at every size, with no per-breakpoint number to drift. */
+html body .dlg.sheet.pg0:not(#z):not(#z),html body .dlg.sheet.pg2:not(#z):not(#z),
+html body .dlg.sheet.pg3:not(#z):not(#z),html body .dlg.sheet.pg4:not(#z):not(#z){
+  height:auto!important;min-height:0!important;
+  align-self:flex-start!important;
+  margin-top:var(--f34mt,0px)!important;max-height:var(--f34max,none)!important;
+}
+/* the banner stays exactly where the other lane put it (absolute, top .47vw, the flag poles anchored to it); the stat row
+   is lifted clear of it by padding instead, 3.8281vw + 10px, which is banner-top 4 plus its 35px height at both sizes. */
+html body .dlg.sheet.pg0:not(#z):not(#z),html body .dlg.sheet.pg2:not(#z):not(#z),
+html body .dlg.sheet.pg3:not(#z):not(#z),html body .dlg.sheet.pg4:not(#z):not(#z){
+  padding-top:calc(3.8281vw + 10px)!important;
+}
+/* the sheet's body carried a 15.6%-of-width bottom pad - 121.6px at 1280, 76px at 800 - which was there to lift the last
+   row clear of the bar before the box was sized to content. With the box capped above the bar that pad is empty space
+   inside the panel, so the body ends 8px under its last row. */
+html body .dlg.sheet.pg0:not(#z)>.sbody:not(#z):not(#z),html body .dlg.sheet.pg2:not(#z)>.sbody:not(#z):not(#z),
+html body .dlg.sheet.pg3:not(#z)>.sbody:not(#z):not(#z),html body .dlg.sheet.pg4:not(#z)>.sbody:not(#z):not(#z),
+html body .dlg.sheet.pg1:not(#z)>.sbody:not(#z):not(#z){
+  padding-bottom:8px!important;
+}
 @media (max-width:700px){
   html body .dlg.sheet:has(.acard):not(#z):not(#z){height:auto!important;margin-top:-2.8844vw!important;padding-top:0!important}
+
   html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z){top:2vh!important}
 }
 
@@ -437,8 +463,8 @@ html body .dlg.sheet .stats>span:nth-child(1)::before{width:28px;height:24px;bac
 html body .dlg.sheet .stats>span:nth-child(2)::before{width:28px;height:25px;background-image:url('../assets/chip/chip2.png');background-size:36px 33px}
 html body .dlg.sheet .stats>span:nth-child(3)::before{width:24px;height:26px;background-image:url('../assets/chip/chip3.png');background-size:32px 34px}
 html body .dlg.sheet .stats .rl::before{width:34px;height:25px;background-image:url('../assets/chip/chip4.png');background-size:42px 33px}
-html body .dlg.sheet .stats .rl{color:#E6C381!important}
-html body .dlg.sheet .stats .rl b,html body .dlg.sheet .stats .rl span{color:#E6C381!important}
+html body .dlg.sheet .stats .rl{color:#46351b!important}
+html body .dlg.sheet .stats .rl b,html body .dlg.sheet .stats .rl span{color:#46351b!important}
 /* The chips sit on the reference's own icon columns: ref15 puts the four glyphs at x413, x507, x624 and x752, so
    the row is laid out from the panel's left edge (271 + 142 = 413) with each chip holding the reference's own slot
    width minus the row's own 18px gap - 76, 99, 110 - rather than a gap of its own. Our figures are wider or narrower than the frame's from day to day, and
@@ -556,7 +582,8 @@ html body .dlg.sheet .stats>span:nth-child(3)::before{margin-top:6.953px!importa
 html body .dlg.sheet:not(#z):not(#z) .agrid .acard .cap:not(#z):not(#z):not(#z){
   font-family:var(--l1f)!important;font-size:17px!important;line-height:21px!important;font-weight:500!important;
   color:#46351b!important;margin-top:5px!important;margin-bottom:0!important;padding:2px 0 0!important;
-  width:124%!important;max-width:none!important;margin-left:-12%!important;margin-right:-12%!important}
+  width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;
+  white-space:normal!important;overflow-wrap:break-word!important;word-break:normal!important;text-align:center!important}
 html body .dlg.sheet:not(#z):not(#z) .agrid .acard>.th:not(#z){aspect-ratio:1.89!important;height:auto!important}
 /* the caption is wider than the tile in ref21 (its card 2 line runs 155 over a 146 tile), so the card must not clip it;
    the tile clips its own image, and ui70's content-visibility:auto on .acard would otherwise paint-contain it */
@@ -695,7 +722,7 @@ html body .dlg.govdlg{max-height:calc((100vh - 66px) / max(1,100vw / 1280px))!im
 
 /* An action the country's state refuses reads as unavailable before the press: the tile greys back and the
    reason sits under its caption, where the reference puts the action's own line. */
-html body .dlg.sheet .acard.off>.th{filter:grayscale(.85) brightness(.82)!important}
+html body .dlg.sheet .acard.off>.th{filter:none!important}
 html body .dlg.sheet .acard.off>.cap{opacity:.7!important}
 html body .dlg.sheet .acard.off>.why{font-size:10px!important;line-height:1.15!important;text-align:center!important;opacity:.85!important;padding:0 3px 3px!important}
 
@@ -794,3 +821,29 @@ html body .dlg.wroom:not(#z):not(#z) .dep>.btn:nth-of-type(2) svg{width:30px!imp
    Two ids in the selector on purpose: index.html:9447 carries html body #app #toast{margin-top:min(150px,...)}, which
    is (2 ids, 0 class) and would otherwise beat a one-id rule and push the toast straight back down onto the cards. */
 html body #app:has(.dlg.wroom) #toast{top:2px!important;bottom:auto!important;margin-top:0!important;max-width:calc(100% - 24px)!important;font-size:12px!important;line-height:1.15!important;padding:3px 10px!important}
+
+/* Page 1 (the war sheet) is held out of this bundle's caption change: its panel is pk161's measured 427 box, and a caption
+   that wraps adds a line per row, which made that page's existing clip worse (48px at 1280 against 22). Page 1 keeps its
+   caption box exactly as it was and gets its own cut once its box is re-measured against ref15. */
+@media (min-width:421px){
+/* Page 1 needs no caption exception after all: its clip was never the captions. The sheet body carried a 15.6%-of-width
+   bottom pad (121.6px at 1280), and on a fixed 427 box that phantom space was the 22px overflow - with it gone the war
+   page's content is ~330 against pk161's 427 box, so it takes the same tile-width caption rule as every other page and
+   still measures 427 client against 427 content. The box itself is untouched. */
+}
+
+/* ref09 and ref21's stat row is coin, arm, head, relation chip - four items - and the second one is the country's army
+   power, not its food. Our second slot printed food, and the glyph it wore (chip2.png) was a food glyph, so the slot said
+   food twice. The slot now prints the viewed country's own army figure (CD[iso].army, the same number the country picker
+   and the pre-game card print) and wears the arm glyph; the four chip PNGs stay as they are for the other three slots.
+   The food figure is ours (DECISIONS 233) and now appears nowhere in this row. */
+html body .dlg.sheet .stats>span:nth-child(2)::before{display:none!important}
+html body .dlg.sheet .stats>span:nth-child(2)>svg:not(#z){display:inline-block!important;width:26px;height:26px}
+
+/* pk161's 33.36vw was a height, so the war page clipped at any width but the one it was written for: 22px at 1280 before
+   the phantom body pad came out, and 45px at 800 after it did (content 312 device against a 267 box). The same number as a
+   MINIMUM keeps the frame's 427 panel at 1280 - where content is ~330 and the box must stay 427 - and lets the box grow at
+   800, where there is no frame and a clipped row is worse than a taller panel. Margins, padding and the banner offset are
+   untouched, so the war lane's measured geometry at 1280 is byte-identical: 427 tall at y113, ribbon, chips and both tile
+   rows where pk161 put them. */
+html body .dlg.sheet.pg1:not(#z):not(#z){height:auto!important;min-height:33.36vw!important;max-height:none!important}
