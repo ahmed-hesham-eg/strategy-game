@@ -3538,11 +3538,14 @@ window.EVENTS2=E;
 })();
 /* data/economy.js : EDIT HERE to change taxes, power plant facts and deposit rules. No engine code needed. */
 /* Taxes: weight = share of tax income this tax brings (weights add up to 1). mood = how strongly it hurts approval. */
+/* ref38 (tax screen, 1600x720): the four rows are named Value-Added Tax, Corporate Tax, Personal Income Tax and
+   Excise Tax, in that order top to bottom. The names and the order are the frame's; the weights and the mood
+   factors are ours and are unchanged. */
 const TAXES10=[
- {k:'inc', n:'Income tax',    w:.40, mood:1.0, why:'Paid by workers. Raising it cuts approval the most.'},
- {k:'corp',n:'Corporate tax', w:.25, mood:.6,  why:'Paid by firms. Mild effect on approval.'},
- {k:'vat', n:'VAT',           w:.25, mood:.8,  why:'Paid on every purchase. Everyone feels it.'},
- {k:'cus', n:'Customs',       w:.10, mood:.3,  why:'Paid on imports. Small income, small effect.'}];
+ {k:'vat', n:'Value-Added Tax',    w:.25, mood:.8,  why:'Paid on every purchase. Everyone feels it.'},
+ {k:'corp',n:'Corporate Tax',      w:.25, mood:.6,  why:'Paid by firms. Mild effect on approval.'},
+ {k:'inc', n:'Personal Income Tax',w:.40, mood:1.0, why:'Paid by workers. Raising it cuts approval the most.'},
+ {k:'cus', n:'Excise Tax',         w:.10, mood:.3,  why:'Paid on goods like drink and fuel. Small income, small effect.'}];
 /* Power plants: facts shown on the info card. fuel / pollution / risk are descriptions. */
 const POWER10={
  thermal:{fuel:'Oil and coal',pollution:'High',risk:'Medium: breakdowns and fires'},
