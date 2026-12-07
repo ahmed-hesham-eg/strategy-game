@@ -1379,10 +1379,13 @@ function paintMap(){if(window.__lk!==undefined&&window.__lk!==V.k){clearTimeout(
 })();
 function zoomAt(px,py,f){const nk=Math.max(.13,Math.min(3.2,V.k*f));f=nk/V.k;V.x=px-(px-V.x)*f;V.y=py-(py-V.y)*f;V.k=nk;clampV();drawMap()}
 function centerOn(iso,k){const m=CD[iso].m;V.k=k||V.k;V.x=MW/2-m.cx*V.k;V.y=MH/2-m.cy*V.k;clampV();drawMap()}
-function onCountry(i){if(S.pick){selectStart(i);return}if(i===MY){toast('Your country: '+CD[MY].name+', '+CD[MY].cap);return}S.sel=i;if(S.cap[i]){toast(CD[i].name+' is a captured territory');return}openSheet(i,0)}
+/* SHEET_HOME is the page a country opens on: MA3 opens the sheet on the Give Army page (ref22), not on
+   the treaty page, so a map tap lands where the reference lands. */
+const SHEET_HOME=2;
+function onCountry(i){if(S.pick){selectStart(i);return}if(i===MY){toast('Your country: '+CD[MY].name+', '+CD[MY].cap);return}S.sel=i;if(S.cap[i]){toast(CD[i].name+' is a captured territory');return}openSheet(i,SHEET_HOME)}
 /* ================= COUNTRY SHEET ================= */
 let SH={iso:'EGY',pg:0};
-function openEmbassy(){if(S.sel&&!S.cap[S.sel])openSheet(S.sel,0);else pickCountry('Choose a country',i=>openSheet(i,0))}
+function openEmbassy(){if(S.sel&&!S.cap[S.sel])openSheet(S.sel,SHEET_HOME);else pickCountry('Choose a country',i=>openSheet(i,SHEET_HOME))}
 function openSheet(iso,pg){SH={iso,pg:pg||0};S.sel=iso;renderSheet()}
 function sheetPage(p){SH.pg=p;renderSheet()}
 function actClick(k){const a=ACTS.find(x=>x.k===k),c=CD[SH.iso];if(a.special==='attack'){openAttack(SH.iso);return}
@@ -1553,8 +1556,7 @@ const AIC={embassy:'embassy',pact:'book',alliance:'shake',trade:'tradeship',rese
 function renderSheet(){
   const c=CD[SH.iso],r=Math.round(S.rel[SH.iso]),f=relFace(r),fg=fl(SH.iso);let b='';
   b+='<div class="bn">'+flag(SH.iso,22,15)+'<span>'+c.name+' · '+c.cap+'</span></div>';
-  b+='<div class="stats">'+chip('coin',fmt(c.coins))+chip('arm',knows(c.iso)?fmt(c.iso===MY?armyPower():c.army):'Unknown')+chip('head',fmt(c.pop))+'<span class="rl">'+ic(f[0],18)+f[1]+' ('+r+')</span></div>';
-  b+='<div style="padding:6px 10px 0"><div class="btn gold" style="text-align:center" onclick="tradeWith50(SH.iso)">Trade with '+c.name+'</div></div>';
+  b+='<div class="stats">'+chip('coin',fmt(c.coins))+chip('arm',fmt(c.iso===MY?armyPower():c.army))+chip('head',fmt(c.pop))+'<span class="rl">'+ic(f[0],18)+f[1]+' ('+r+')</span></div>';
   b+='<div class="sbody">';
   if(SH.pg<=2){b+='<div class="agrid">';ACTS.filter(a=>a.pg===SH.pg).forEach(a=>{const dead=a.flag&&fg[a.flag];
     b+='<div class="acard'+(dead?' dead':'')+'" onclick="actClick(\''+a.k+'\')"><div class="th">'+actThumb(a.art,a.k)+'<i class="abadge">'+ic(AIC[a.k]||'info',15)+'</i></div><div class="cap">'+a.n+'</div></div>'});b+='</div>'}
@@ -4584,7 +4586,7 @@ function openLeader26(iso){
      +'<div><b>'+c.name+'</b> &middot; '+L.p.n+'</div><div>'+L.p.d+'</div><div>'+likes+'</div>'
      +'<div style="margin:5px 0"><b>Attitude:</b> <span style="color:'+m.c+';font-weight:700">'+m.t+' ('+m.r+')</span></div>'
      +'<div style="background:#e8dcb8;border-radius:5px;padding:5px 7px"><i>"'+msg+'"</i></div></div></div>'
-     +'<div class="mfoot"><div class="btn green" onclick="closeModal();openSheet(\''+iso+'\',0)">Open country</div></div>';
+     +'<div class="mfoot"><div class="btn green" onclick="closeModal();openSheet(\''+iso+'\',SHEET_HOME)">Open country</div></div>';
     fmodal(mdl(h,'min(520px,calc(100% - 16px))'));
   }catch(e){console.log('lead26',e)}
 }
@@ -6431,7 +6433,7 @@ try{setInterval(function(){r43live();r43dlg()},700)}catch(e){}
 const _td43=tickDay;tickDay=function(){const r=_td43.apply(this,arguments);try{r43live();r43dlg()}catch(e){}return r};
 })();
 (function(){const _t=tickDay;tickDay=function(){const d0=S.rdone;const r=_t.apply(this,arguments);try{if(S.rdone!==d0){if(document.querySelector('.branch')&&typeof renderBranch==='function')renderBranch();else if(document.querySelector('.rcard')&&typeof openResearch==='function'&&!document.querySelector('.dlg'))openResearch()}else if(document.querySelector('.rcard')&&!document.querySelector('.branch,.mdl')&&typeof openResearch==='function'){const q=document.querySelector('.rstat'),sc=q&&q.scrollTop;openResearch()}}catch(e){}return r}})();
-(function(){const _om=openMail;openMail=function(){const r=_om.apply(this,arguments);const go=function(){try{const m=(S.inbox10||[])[S.msel11];if(!m||!m.body)return;let iso=null;const t=m.title||'';for(const k in CD)if(t.indexOf(CD[k].name)>=0&&(!iso||CD[k].name.length>CD[iso].name.length))iso=k;if(!iso||iso===MY||!/Open their country/.test(m.body))return;const hit=[...document.querySelectorAll('p,div')].filter(e=>!e.children.length&&/Open their country/.test(e.textContent)).pop()||[...document.querySelectorAll('p')].filter(e=>/Open their country/.test(e.innerHTML)).pop();if(!hit||hit.querySelector('.oc50'))return;if(!document.querySelector('.oc50'))hit.insertAdjacentHTML('afterend','<div style="margin:10px 0 4px;display:flex"><div class="btn green oc50" style="display:flex;min-width:150px" onclick="closeModal();openSheet(\''+iso+'\',0)">Open country</div></div>')}catch(e){}};go();setTimeout(go,150);setTimeout(go,500);return r}})();
+(function(){const _om=openMail;openMail=function(){const r=_om.apply(this,arguments);const go=function(){try{const m=(S.inbox10||[])[S.msel11];if(!m||!m.body)return;let iso=null;const t=m.title||'';for(const k in CD)if(t.indexOf(CD[k].name)>=0&&(!iso||CD[k].name.length>CD[iso].name.length))iso=k;if(!iso||iso===MY||!/Open their country/.test(m.body))return;const hit=[...document.querySelectorAll('p,div')].filter(e=>!e.children.length&&/Open their country/.test(e.textContent)).pop()||[...document.querySelectorAll('p')].filter(e=>/Open their country/.test(e.innerHTML)).pop();if(!hit||hit.querySelector('.oc50'))return;if(!document.querySelector('.oc50'))hit.insertAdjacentHTML('afterend','<div style="margin:10px 0 4px;display:flex"><div class="btn green oc50" style="display:flex;min-width:150px" onclick="closeModal();openSheet(\''+iso+'\',SHEET_HOME)">Open country</div></div>')}catch(e){}};go();setTimeout(go,150);setTimeout(go,500);return r}})();
 (function(){if(typeof mAccept!=='function')return;const _ma=mAccept;mAccept=function(id){const n0=(S.mAct||[]).length;const r=_ma.apply(this,arguments);try{const m=(S.mAct||[])[n0];if(m&&m.k==='build'&&m.base>0&&!/ more /.test(m.t))m.t=m.t.replace(/^Build (\d+) /,'Build $1 more ');if(m&&m.k==='build'&&m.base>0&&document.querySelector('.mdl,.dlg'))openQuests()}catch(e){}return r}})();
 function autoSum50(){const a=[];try{autoKeysAll50().forEach(k=>{const m=metaK50(k);if(m)a.push(m)})}catch(e){}return a.length?'Autosaves: '+a.length+' (latest day '+Math.max.apply(null,a.map(m=>m.day||0))+')':'No autosave yet'}
 setTimeout(()=>{try{svInit()}catch(e){}},900);setTimeout(()=>{try{svInit()}catch(e){}},2500);
@@ -10050,7 +10052,7 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207170000"><link rel="stylesheet" href="prem/kit60.css?v=20261207170000"><link rel="stylesheet" href="prem/look1.css?v=20261207170000"><script src="prem/strings_en.js?v=20261207170000"></script><script src="prem/prem_data.js?v=20261207170000"></script><script src="prem/prem60.js?v=20261207170000"></script><script src="prem/kit60.js?v=20261207170000"></script><script src="prem/end60.js?v=20261207170000"></script><script src="prem/sum13.js?v=20261207170000"></script><script src="prem/ma3b.js?v=20261207170000"></script><script src="prem/un80.js?v=20261207170000"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207667000"><link rel="stylesheet" href="prem/kit60.css?v=20261207667000"><link rel="stylesheet" href="prem/look1.css?v=20261207667000"><script src="prem/strings_en.js?v=20261207667000"></script><script src="prem/prem_data.js?v=20261207667000"></script><script src="prem/prem60.js?v=20261207667000"></script><script src="prem/kit60.js?v=20261207667000"></script><script src="prem/end60.js?v=20261207667000"></script><script src="prem/sum13.js?v=20261207667000"></script><script src="prem/ma3b.js?v=20261207667000"></script><script src="prem/un80.js?v=20261207667000"></script><!--/prem60-->
 <style id="xb83">/* pk83: the X sits inside the dialog box instead of hanging off the corner, where an ancestor clipped it and the top bar took the press. Last rule in the page, so it wins over the corner offsets set earlier. */
 html body .dlg .xb,html body .dlg.sheet>.xb{top:6px!important;right:6px!important}
 @media (max-width:600px){
