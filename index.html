@@ -1078,6 +1078,7 @@ window.FLAGS98=window.FLAGS98||{depositTag:false};/* additions parked behind fla
 const ISTEST=/^#(p3t|eco22|tiles22|arcov22|bld22|start22|res22|pins22|flow|sim|multi|audit|selftest|demo|starttest|day|t[0-9]|s[0-9]|st_|z_|ico22|pf12|trd5|f7probe|ref4|unl22|menu22|bar22|next23|dec24|grow25|lead26|tens27|away27|rank29|snd30|adv31|pop32|emb33|st34|vic35|res36|rel37|bc38|start41|dev42|char43|ai44|war47|nuc46|stab49|pol410|reg411|sim412|rush50|play1y|icons|bsheet|dbg|svt|sc9|dip40|dip41|dip42|dip43|leak9|dip44)/.test(location.hash);
 /* ================= DATA ================= */
 const $=s=>document.querySelector(s);
+function nameGate(){const kf=Math.min(MW/7200,MH/3400),kd=Math.max(.22,MW/1560);return Math.max(kf*7.0,kd*1.8)}
 const SEA=[['MEDITERRANEAN',17,34.2],['ATLANTIC OCEAN',-38,30],['PACIFIC OCEAN',-150,25],['INDIAN OCEAN',78,-12],['ARABIAN SEA',65,16],['CARIBBEAN SEA',-76,15],['GULF OF MEXICO',-90,25],['NORTH SEA',3,56],['BLACK SEA',34,43],['RED SEA',38,21],['SOUTH CHINA SEA',113,13],['BAY OF BENGAL',89,14],['ARCTIC OCEAN',-30,78],['SEA OF JAPAN',134,40],['SOUTHERN OCEAN',20,-52],['TASMAN SEA',160,-38],['NORWEGIAN SEA',2,68],['HUDSON BAY',-85,60]];
 function mproj(lon,lat){lat=Math.max(-58,Math.min(83,lat));const y=Math.log(Math.tan(Math.PI/4+lat*Math.PI/360))*180/Math.PI;return[(lon+180)*20,(135-y)*20]}
 function minv(x,y){const lon=x/20-180;const yy=135-y/20;const lat=(2*Math.atan(Math.exp(yy*Math.PI/180))-Math.PI/2)*180/Math.PI;return[lon,lat]}
@@ -1377,7 +1378,7 @@ function buildMap(){
   const G={des:['#e2c488','#c8a062'],tem:['#9ab55e','#6f9440'],trop:['#6aa653','#3f8434'],tun:['#d9dfc8','#aab59a'],ste:['#cdbb7e','#a99a58']};
   for(const k in G)d+='<linearGradient id="g_'+k+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+G[k][0]+'"/><stop offset="1" stop-color="'+G[k][1]+'"/></linearGradient>';
   d+='<radialGradient id="sea" cx=".4" cy=".5" r=".9"><stop offset="0" stop-color="#2a76a8"/><stop offset="1" stop-color="#174a76"/></radialGradient><pattern id="wv" width="40" height="22" patternUnits="userSpaceOnUse"><path d="M0 11q10-8 20 0t20 0" fill="none" stroke="#ffffff22" stroke-width="1.5"/></pattern><pattern id="tx" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1" fill="#00000014"/><circle cx="10" cy="10" r="1.2" fill="#ffffff22"/></pattern></defs>';
-  d+='<rect x="-3000" y="-3000" width="13200" height="12000" fill="#356082"/><defs><filter id="lshadow" x="-25%" y="-60%" width="150%" height="220%"><feDropShadow dx="0" dy="1.6" stdDeviation="2.6" flood-color="#000000" flood-opacity="0.62"/></filter></defs><clipPath id="landclip">'+MAP.map(function(m){return '<path d="'+m.d+'"/>'}).join('')+'</clipPath>'+'<g id="world" style="will-change:transform"><rect x="-3000" y="-3000" width="13200" height="12000" fill="#356082"/><image id="seatx" href="assets/map/seatx.jpg" x="0" y="-501.94" width="7200" height="4633.37" preserveAspectRatio="none" style="pointer-events:none"/><image id="seaov" href="assets/map/seaov_lo.webp" x="0" y="-501.94" width="7200" height="4633.37" preserveAspectRatio="none" style="pointer-events:none"/><image id="seaov2" href="" x="0" y="-501.94" width="7200" height="4633.37" preserveAspectRatio="none" style="pointer-events:none" opacity="0"/><g id="shelf">'+MAP.map(function(m){return '<path d="'+m.d+'" fill="none" stroke="#7cc0e2" stroke-opacity=".34" stroke-width="8" stroke-linejoin="round"/>'}).join('')+'</g><g clip-path="url(#landclip)" id="landlay"><image id="landlo" href="assets/map/landlow.jpg" x="0" y="-501.94" width="7200" height="4633.37" preserveAspectRatio="none"/><g id="landhi" style="display:none"></g><image id="landsoft" href="assets/map/landbake.jpg" x="0" y="-501.94" width="7200" height="4633.37" preserveAspectRatio="none" style="display:none" opacity="0"/></g>'+'<g clip-path="url(#landclip)" id="coastedge">'+MAP.map(function(m){return '<path d="'+m.d+'" fill="none" stroke="#dff0fb" stroke-opacity=".55" stroke-width="1.7" stroke-linejoin="round"/>'}).join('')+'</g>';
+  d+='<rect x="-3000" y="-3000" width="13200" height="12000" fill="#356082"/><defs><filter id="lshadow" x="-25%" y="-60%" width="150%" height="220%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.8" flood-color="#000000" flood-opacity="0.40"/></filter></defs><defs><filter id="lshadow" x="-25%" y="-60%" width="150%" height="220%"><feDropShadow dx="0" dy="1.6" stdDeviation="2.2" flood-color="#000000" flood-opacity="0.72"/></filter></defs><clipPath id="landclip">'+MAP.map(function(m){return '<path d="'+m.d+'"/>'}).join('')+'</clipPath>'+'<g id="world" style="will-change:transform"><rect x="-3000" y="-3000" width="13200" height="12000" fill="#356082"/><image id="seatx" href="assets/map/seatx.jpg" x="0" y="-501.94" width="7200" height="4633.37" preserveAspectRatio="none" style="pointer-events:none"/><image id="seaov" href="assets/map/seaov_lo.webp" x="0" y="-501.94" width="7200" height="4633.37" preserveAspectRatio="none" style="pointer-events:none"/><image id="seaov2" href="" x="0" y="-501.94" width="7200" height="4633.37" preserveAspectRatio="none" style="pointer-events:none" opacity="0"/><g id="shelf">'+MAP.map(function(m){return '<path d="'+m.d+'" fill="none" stroke="#7cc0e2" stroke-opacity=".34" stroke-width="8" stroke-linejoin="round"/>'}).join('')+'</g><g clip-path="url(#landclip)" id="landlay"><image id="landlo" href="assets/map/landlow.jpg" x="0" y="-501.94" width="7200" height="4633.37" preserveAspectRatio="none"/><g id="landhi" style="display:none"></g><image id="landsoft" href="assets/map/landbake.jpg" x="0" y="-501.94" width="7200" height="4633.37" preserveAspectRatio="none" style="display:none" opacity="0"/></g>'+'<g clip-path="url(#landclip)" id="coastedge">'+MAP.map(function(m){return '<path d="'+m.d+'" fill="none" stroke="#dff0fb" stroke-opacity=".55" stroke-width="1.7" stroke-linejoin="round"/>'}).join('')+'</g>';
   MAP.forEach(m=>{d+='<path class="cp" data-i="'+m.id+'" d="'+m.d+'" fill="#000" fill-opacity=".001" stroke="#ffffff" stroke-opacity="1" stroke-width=".75" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'});
   d+='</g><g id="ov"></g>';svg.innerHTML=d;
   V.k=Math.max(.22,MW/1560);const [mx,my]=mproj(-42,34);V.x=MW/2-mx*V.k;V.y=MH/2-my*V.k;clampV();drawMap()}
@@ -1388,7 +1389,7 @@ function paintMap(){if(window.__lk!==undefined&&window.__lk!==V.k){clearTimeout(
   let o='';
   // own / captured outlines
   const w=$('#world');
-  if(k<.9)SEA.forEach(s=>{const [x,y]=mproj(s[1],s[2]);const sx=V.x+x*k,sy=V.y+y*k;if(sx<-200||sx>MW+200||sy<0||sy>MH+20)return;const fs=Math.round(Math.max(11,Math.min(16,12*k*2.0)));o+='<text x="'+sx+'" y="'+sy+'" font-size="'+fs+'" fill="#dce9f5" stroke="#14100c" stroke-opacity=".55" stroke-width="'+(fs*.09).toFixed(2)+'" paint-order="stroke" stroke-linejoin="round" fill-opacity=".92" filter="url(#lshadow)" text-anchor="middle" letter-spacing="'+(fs*.22)+'" font-family="system-ui,sans-serif" pointer-events="none">'+s[0]+'</text>'});
+  if(k<=nameGate())SEA.forEach(s=>{const [x,y]=mproj(s[1],s[2]);const sx=V.x+x*k,sy=V.y+y*k;if(sx<0||sx>MW||sy<0||sy>MH)return;const fs=Math.max(12,Math.round(38*k)),tk=fs*.22;const wid=t=>t.length*(fs*.66+tk);const words=String(s[0]).split(' ');let lines=[String(s[0])];if(words.length>1&&(sx-wid(words[0])/2<8||sx+wid(String(s[0]))/2>MW-8))lines=words;const wmax=Math.max.apply(null,lines.map(wid)),ax=Math.max(8+wmax/2,Math.min(MW-8-wmax/2,sx));lines.forEach((t,li)=>{const ly=sy+(li-(lines.length-1)/2)*fs*1.12;o+='<text x="'+ax+'" y="'+ly+'" font-size="'+fs+'" fill="#ffffff" stroke="#0d0904" stroke-opacity=".95" stroke-width="'+(Math.max(2.2,fs*.09)).toFixed(2)+'" paint-order="stroke" stroke-linejoin="round" fill-opacity=".98" filter="url(#lshadow)" text-anchor="middle" letter-spacing="'+tk.toFixed(1)+'" font-family="system-ui,sans-serif" pointer-events="none">'+t+'</text>'})});
   const LY=labelLayout();
   if(!(CUR&&CUR.o.full))o+=labels6(k);
   o=routesSvg(k)+o;$('#ov').innerHTML=o;routesBind();
@@ -2140,10 +2141,10 @@ function labels6(k){const rects=[];
     when the player zooms past 1.108. Both terms are computed from the live MW/MH, so the margin holds at any
     viewport: at 1600x720 the same rule gives 1.384 against a 1.0256 opening zoom, also 35%. Flags and pins
     stay at every zoom - our own aid, and the way a country is still found on a close view. */
- const kfit=Math.min(MW/7200,MH/3400),kdef=Math.max(.22,MW/1560),overview=(kfit>0&&k<=Math.max(kfit*5.2,kdef*1.35));const hit=r=>rects.some(q=>r[0]<q[0]+q[2]&&r[0]+r[2]>q[0]&&r[1]<q[1]+q[3]&&r[1]+r[3]>q[1]);
+ const kfit=Math.min(MW/7200,MH/3400),kdef=Math.max(.22,MW/1560),overview=(kfit>0&&k<=nameGate());const hit=r=>rects.some(q=>r[0]<q[0]+q[2]&&r[0]+r[2]>q[0]&&r[1]<q[1]+q[3]&&r[1]+r[3]>q[1]);
  const vis=MAP.filter(m=>m.c&&CD[m.id]).map(m=>({m,x:V.x+m.cx*k,y:V.y+m.cy*k})).filter(p=>p.x>-30&&p.x<MW+30&&p.y>-10&&p.y<MH+10);
  vis.sort((p,q)=>(q.m.id===MY)-(p.m.id===MY)||(q.m.id===S.sel)-(p.m.id===S.sel)||q.m.a-p.m.a);
- try{const mr=document.getElementById('map').getBoundingClientRect();document.querySelectorAll('#hudl>*,#rk138,#hudr>*,#stat>*,#stat,#bl,#br,#bot,#top,#nav,#bl>*,#br>*,#bot>*,#top>*,#nav>*,#newsbar,#avatarw,#flagbtn,#rlegend,#alert10,#hint.on,#xchg').forEach(e=>{const r=e.getBoundingClientRect();if(r.width>0&&r.height>0)rects.push([r.left-mr.left-3,r.top-mr.top-3,r.width+6,r.height+6])})}catch(e){}
+ try{const mr=document.getElementById('map').getBoundingClientRect();document.querySelectorAll('#hudl>*,#rk138,#hudr>*,#stat>*,#stat,#bl,#br,#bot,#top,#nav,#bl>*,#br>*,#bot>*,#top>*,#nav>*,#newsbar,#avatarw,#flagbtn,#rlegend,#alert10,#hint.on,#xchg').forEach(e=>{const r=e.getBoundingClientRect();if(r.width>0&&r.height>0){const q=[r.left-mr.left-3,r.top-mr.top-3,r.width+6,r.height+6];q.hud=1;rects.push(q)}})}catch(e){}
  if(!window.P2D)window.P2D={};const cvx=window.CVX||(window.CVX=document.createElement('canvas').getContext('2d'));
  if(!window.__BC||window.__BC.k!==k)window.__BC={k:k,m:new Map()};
  const inside=(m,sx,sy)=>{const lx=(sx-V.x)/k,ly=(sy-V.y)/k,key=m.id+','+Math.round(lx*10)+','+Math.round(ly*10),C=window.__BC;const c=C.m.get(key);if(c!==undefined)return c;
@@ -2151,12 +2152,16 @@ function labels6(k){const rects=[];
  const boxIn=(m,r)=>{for(let i=0;i<=4;i++)for(let j=0;j<=2;j++)if(!inside(m,r[0]+r[2]*i/4,r[1]+r[3]*j/2))return false;return true};
  const ok=r=>!(r[0]<2||r[1]<36||r[0]+r[2]>MW-2||r[1]+r[3]>MH-2)&&!hit(r);
  const out=[];const flgs=vis.map(q=>{const fw2=q.m.id===MY?20:13,fh2=Math.round(fw2*.64);const r2=[q.x-fw2/2-1,q.y-fh2/2-1,fw2+2,fh2+2+6];r2.id=q.m.id;return r2});
- vis.forEach(p=>{const id=p.m.id,mine=id===MY,sel=id===S.sel,m=p.m,nm=(SHORTN[id]||CD[id].name).toUpperCase();const pw=m.w*k,ph=m.h*k;
+ vis.forEach((p,vix)=>{const id=p.m.id,mine=id===MY,sel=id===S.sel,m=p.m,nm=(SHORTN[id]||CD[id].name).toUpperCase();const pw=m.w*k,ph=m.h*k;
   if(!overview){const fw0=mine?20:13,fh0=Math.round(fw0*.64);const r0=[p.x-fw0/2-1,p.y-fh0/2-1,fw0+2,fh0+2];if(ok(r0)){rects.push(r0);out.push({id,cx:p.x,cy:p.y,fw:fw0,fh:fh0,tw:0,name:nm,mine,full:0})}return}
   const fw=mine?20:13,fh=Math.round(fw*.64);
-  const fsT=Math.min(mine?54:52,Math.max(19,pw*2.1/(nm.length*1.0)));const vert=(ph>pw*1.3&&nm.length<=9);
-  const tryFit=(fs,sp,tw,curved,strict)=>{if(vert?(fh+fs+6>pw*1.6||tw>ph*1.6):(tw>pw*1.6||fh+fs+6>ph*1.6))return false;const r=vert?[p.x-fh-3,p.y-tw/2,fh+fs+6,tw]:[p.x-tw/2,p.y-fh-3,tw,fh+fs+6];
-   for(let qi=0;qi<rects.length;qi++){const q=rects[qi];if(r[0]<q[0]+q[2]+10&&r[0]+r[2]>q[0]-10&&r[1]<q[1]+q[3]&&r[1]+r[3]>q[1])return false}
+  /* pk97: one cap height for every country at a given zoom (25px at k 0.795, 1280 wide) instead of
+     fitting each name to its own country. The old model ran 16-40px on the same camera where the
+     reference holds every label within a tenth of 25px. */
+  const fsC=Math.min(64,Math.max(13,39.35*k)),spC=fsC*.16,twC=nm.length*(fsC*.66+spC);const vert=(ph>pw*1.3&&nm.length<=9);
+  const big=Math.min(m.w,m.h)>=40;
+  const tryFit=(fs,sp,tw,curved,strict)=>{const r=vert?[p.x-fh-3,p.y-tw/2,fh+fs+6,tw]:[p.x-tw/2,p.y-fh-3,tw,fh+fs+6];
+   for(let qi=0;qi<rects.length;qi++){const q=rects[qi];if(q.hud)continue;if(r[0]<q[0]+q[2]+4&&r[0]+r[2]>q[0]-4&&r[1]<q[1]+q[3]&&r[1]+r[3]>q[1])return false}
    const sh=(vert||!curved)?{ang:0,a:0}:lshape(m);const dv=Math.min(fs*1.4,tw/2*Math.abs(Math.sin(sh.ang))+Math.abs(sh.a)*(tw/2)*(tw/2)/k);const re=dv>1?[r[0],r[1]-dv-fs*.25,r[2],r[3]+2*dv+fs*.25]:r;
    if(curved&&!vert&&(Math.abs(sh.ang)>.02||Math.abs(sh.a/k)>1e-4)){const h2=tw/2,bd=sh.a/k,e2=Math.max(-fs*1.2,Math.min(fs*1.2,bd*h2*h2)),ux2=Math.cos(sh.ang),uy2=Math.sin(sh.ang),nx2=-uy2,ny2=ux2,bx2=p.x+sp/2,ex2=Math.abs(Math.sin(sh.ang))*tw*.12,by2=p.y+fh/2+1+fs*.9+ex2;
     const xa=bx2-ux2*h2+nx2*e2,ya=by2-uy2*h2+ny2*e2,xb=bx2+ux2*h2+nx2*e2,yb=by2+uy2*h2+ny2*e2,xc=bx2-nx2*e2,yc=by2-ny2*e2;
@@ -2166,17 +2171,16 @@ function labels6(k){const rects=[];
     const pad=3,_x0=band[0]-pad,_x1=band[0]+band[2]+pad,_y0=band[1]-pad,_y1=band[1]+band[3]+pad;
     let _near=false;for(let fi=0;fi<flgs.length;fi++){const q=flgs[fi];if(q[0]<_x1&&q[0]+q[2]>_x0&&q[1]<_y1&&q[1]+q[3]>_y0){_near=true;break}}
     if(_near)for(let t=0;t<=24;t++){const u=t/24,v=1-u,xx=v*v*xa+2*v*u*xc+u*u*xb,yy=v*v*ya+2*v*u*yc+u*u*yb- fs*.35;for(let fi=0;fi<flgs.length;fi++){const q=flgs[fi];if(xx>q[0]-pad&&xx<q[0]+q[2]+pad&&yy>q[1]-pad&&yy<q[1]+q[3]+pad)return false}}}
-   {const oth=q=>q.id!==id&&re[0]<q[0]+q[2]&&re[0]+re[2]>q[0]&&re[1]<q[1]+q[3]&&re[1]+re[3]>q[1];if(strict&&vert&&flgs.some(oth))return false;const g=[re[0]-10,re[1],re[2]+20,re[3]];if(rects.some(q=>g[0]<q[0]+q[2]&&g[0]+g[2]>q[0]&&g[1]<q[1]+q[3]&&g[1]+g[3]>q[1]))return false}
-   if(ok(re)&&boxIn(m,r)){rects.push(re);out.push({id,cx:p.x,cy:p.y,fw,fh,tw,name:nm,fs,sp,mine,vert,full:1,ang:sh.ang,bend:sh.a/k,ex:(curved&&!vert)?Math.abs(Math.sin(sh.ang))*tw*.12:0,angO:(ANGOV[id]!==undefined)?ANGOV[id]:0});return true}return false};
+   {const oth=q=>q.id!==id&&re[0]<q[0]+q[2]&&re[0]+re[2]>q[0]&&re[1]<q[1]+q[3]&&re[1]+re[3]>q[1];if(strict&&vert&&flgs.some(oth))return false;const g=[re[0]-4,re[1],re[2]+8,re[3]];if(rects.some(q=>!q.hud&&g[0]<q[0]+q[2]&&g[0]+g[2]>q[0]&&g[1]<q[1]+q[3]&&g[1]+g[3]>q[1]))return false}
+   if(ok(re)&&inside(m,p.x,p.y)){rects.push(re);out.push({id,cx:p.x,cy:p.y,fw,fh,tw,name:nm,fs,sp,mine,vert,full:1,ang:sh.ang,bend:sh.a/k,ex:(curved&&!vert)?Math.abs(Math.sin(sh.ang))*tw*.12:0,angO:(ANGOV[id]!==undefined)?ANGOV[id]:0});return true}return false};
   /* pass A: wide tracking, curved then straight; pass B: pk53 tracking and size so no name pk53 showed is ever dropped */
-  let done=false;
-  for(let fs=Math.floor(fsT);fs>=Math.max(11,Math.floor(fsT*.5))&&!done;fs--){const sp=fs*.08,tw=nm.length*(fs*.66+sp);done=tryFit(fs,sp,tw,true,true)}
-  for(let fs=Math.floor(fsT);fs>=11&&!done;fs--){const sp=fs*.08,tw=nm.length*(fs*.66+sp);done=tryFit(fs,sp,tw,true,true)||tryFit(fs,sp,tw,false,true)}
-  if(!vert)for(let fs=Math.floor(fsT);fs>=11&&!done;fs--){const sp=fs*.08,tw=nm.length*(fs*.66+sp);done=tryFit(fs,sp,tw,false)}
-  else for(let fs=Math.floor(fsT);fs>=11&&!done;fs--){const sp=fs*.08,tw=nm.length*(fs*.66+sp);done=tryFit(fs,sp,tw,true)||tryFit(fs,sp,tw,false)}
-  if(done)return;
-  const fsO=Math.min(mine?40:36,Math.max(9,pw*1.3/(nm.length*0.95)));
-  for(let fs=Math.floor(fsO);fs>=11&&!done;fs--){const sp=fs*.08,tw=nm.length*(fs*.7+sp);done=tryFit(fs,sp,tw,false)}
+  let done=big&&tryFit(fsC,spC,twC,true,true);
+  if(!done)done=tryFit(fsC,spC,twC,false,true);
+  if(!done&&vert)done=tryFit(fsC,spC,twC,true);
+  if(!done&&big&&vix<vis.length*0.55){const ox=p.x,oy=p.y,OFF=[[0,0],[0,-.22],[-.3,0],[.3,0],[0,.22],[-.3,-.22],[.3,-.22],[-.3,.22],[.3,.22]];const _sp=lshape(m),_ux=Math.cos(_sp.ang),_uy=Math.sin(_sp.ang);for(const _d of [.35,.5]){OFF.push([-_d*_ux,-_d*_uy],[_d*_ux,_d*_uy])}
+    for(const fr of [0.85,0.70]){const f2=fsC*fr,s2=f2*.16,t2=nm.length*(f2*.66+s2);
+      for(let oi=0;oi<OFF.length&&!done;oi++){p.x=ox+OFF[oi][0]*pw;p.y=oy+OFF[oi][1]*ph;done=tryFit(f2,s2,t2,true,true)||tryFit(f2,s2,t2,false,true)||(vert&&tryFit(f2,s2,t2,true))}}
+    if(!done){p.x=ox;p.y=oy}}
   if(done)return;
   const fr=[p.x-fw/2-1,p.y-fh/2-1,fw+2,fh+2];
   if((mine||sel||S.pick||Math.max(pw,ph)>=7)&&ok(fr)&&(mine||sel||S.pick||boxIn(m,fr))){rects.push(fr);out.push({id,cx:p.x,cy:p.y,fw,fh,tw:0,name:nm,mine,full:0})}
@@ -2189,9 +2193,9 @@ function labels6(k){const rects=[];
    const P0=[bx-ux*h+nx*e,by-uy*h+ny*e],P1=[bx+ux*h+nx*e,by+uy*h+ny*e],C=[bx-nx*e,by-ny*e],pid='lp_'+l.id;
    const tp='<textPath href="#'+pid+'" startOffset="50%" text-anchor="middle">'+l.name.toUpperCase()+'</textPath>';
    o+='<path id="'+pid+'" d="M'+P0[0].toFixed(1)+' '+P0[1].toFixed(1)+'Q'+C[0].toFixed(1)+' '+C[1].toFixed(1)+' '+P1[0].toFixed(1)+' '+P1[1].toFixed(1)+'" fill="none" stroke="none"/>';
-   o+='<text font-size="'+(l.fs*1.08).toFixed(1)+'" fill="#ffffff" stroke="#14100c" stroke-opacity=".55" stroke-width="'+(Math.max(1.0,l.fs*.028)).toFixed(2)+'" paint-order="stroke" stroke-linejoin="round" filter="url(#lshadow)" font-family="system-ui,sans-serif" font-weight="400" letter-spacing="'+l.sp.toFixed(1)+'" pointer-events="none">'+tp+'</text>'}
+   o+='<text font-size="'+(l.fs*1.08).toFixed(1)+'" fill="#ffffff" fill-opacity=".92" stroke="#120c06" stroke-opacity=".74" stroke-width="'+(Math.max(1.5,l.fs*.05)).toFixed(2)+'" paint-order="stroke" stroke-linejoin="round" filter="url(#lshadow)" font-family="system-ui,sans-serif" font-weight="400" letter-spacing="'+l.sp.toFixed(1)+'" pointer-events="none">'+tp+'</text>'}
   else if(l.full){const tx=(l.vert?l.cx:l.cx+l.sp/2).toFixed(1),ty=(l.vert?vpy+l.fs*.35:l.cy+l.fs*.35).toFixed(1),rot=(l.vert?'transform="rotate(-90 '+l.cx.toFixed(1)+' '+vpy.toFixed(1)+')" ':(l.angO?'transform="rotate('+l.angO+' '+l.cx.toFixed(1)+' '+l.cy.toFixed(1)+')" ':'')),anc=l.vert?'end':'middle';
-   o+='<text '+rot+'x="'+tx+'" y="'+ty+'" text-anchor="'+anc+'" font-size="'+(l.fs*1.08).toFixed(1)+'" fill="#ffffff" stroke="#14100c" stroke-opacity=".55" stroke-width="'+(Math.max(1.0,l.fs*.028)).toFixed(2)+'" paint-order="stroke" stroke-linejoin="round" filter="url(#lshadow)" font-family="system-ui,sans-serif" font-weight="400" letter-spacing="'+l.sp.toFixed(1)+'" pointer-events="none">'+l.name.toUpperCase()+'</text>'}
+   o+='<text '+rot+'x="'+tx+'" y="'+ty+'" text-anchor="'+anc+'" font-size="'+(l.fs*1.08).toFixed(1)+'" fill="#ffffff" fill-opacity=".92" stroke="#120c06" stroke-opacity=".74" stroke-width="'+(Math.max(1.5,l.fs*.05)).toFixed(2)+'" paint-order="stroke" stroke-linejoin="round" filter="url(#lshadow)" font-family="system-ui,sans-serif" font-weight="400" letter-spacing="'+l.sp.toFixed(1)+'" pointer-events="none">'+l.name.toUpperCase()+'</text>'}
   o+='</g>';if(S.cmode&&k>=.46&&l.full)o+=cmIcons({iso:l.id},l.cx,l.cy+l.fs+6)});
  return o}
 /* ================= EXTRAS: budget, central bank, elections, spies, refugees, UN, disasters, black market ================= */
