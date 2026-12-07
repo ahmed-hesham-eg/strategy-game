@@ -52,6 +52,22 @@ The confidence column is the important one. **read** means the frame was opened 
 | ref38 | 1600x720 | tax screen, four sliders | thumb |
 | ref39 | 1600x720 | spy dialog, objective collapsed | read |
 
+## Check the hash, not the size
+
+A dimensions check cannot catch a swapped or truncated frame. A file that decodes to 1600x720 can still be a different picture, a re-encode, or a frame with its last scan lines missing, and every one of those passes a size test. The checksum is the only check that says the file is the file.
+
+So before measuring anything against a frame: `sha256sum -c SHA256SUMS.txt` in the MA3_refs directory, and expect 39 OK. A mismatch is not a slightly wrong frame, it is a different frame, and nothing measured against it counts.
+
+The dimensions line above was established five ways - `file(1)`, the JPEG start-of-frame marker, PIL, ImageMagick, ffprobe - and every one of those agrees on 1600x720. None of them would have noticed a frame swapped for another of the same size, which is why the checksum is the check that gets quoted and the five-way agreement is only the answer to "what size is it".
+
+## Where the full set lives, and how not to lose a frame again
+
+The complete set is 39 files in one directory with a manifest and checksums: `MANIFEST.txt` names each frame's origin and screen, `SHA256SUMS.txt` carries a hash for every file. Verified 39 of 39 against their hashes. The directory is `MA3_refs`, and it exists in more than one place - `/tmp/refs/MA3_refs` on the integrator's side, `/downloads/refs/MA3_refs` in the sheets lane. Both hold the same 39 files.
+
+`/downloads` on its own is a working copy, not the set: it holds only the frames that have been attached to a message, which is a different and smaller list every hour. **Never report a frame as missing on the strength of one directory.** Check the `MA3_refs` directory and its checksums first; if a frame is genuinely absent there, say which directory you searched and what its `SHA256SUMS.txt` said.
+
+Frames that have been passed around and are not in the working copy at the time of writing: ref01, ref05, ref07, ref08, ref09, ref10, ref11, ref12, ref14, ref20, ref21, ref22, ref23, ref24, ref27, ref28, ref30, ref31, ref32, ref36, ref37, ref38, ref39. All 23 are present and checksum-clean in the `MA3_refs` directory; they are simply not attached to anything yet.
+
 ## The frames that carry the lists
 
 If the complaint is about lists, these are the frames: ref19 and ref35 (missions), ref26 (stock), ref29 (laws), ref33 (ranking), ref34 (trade history), ref06 (research tree), ref16 (production buildings), ref31 (espionage). Every one of those is read at full size, so a lane can measure against any of them without opening it first.
