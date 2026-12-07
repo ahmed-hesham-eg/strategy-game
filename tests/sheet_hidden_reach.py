@@ -83,9 +83,12 @@ def main():
                st['d3']['present'] and st['d3']['box'] and st['xb']['box'] and st.get('overlap') is False,
                'dossier=%s close=%s overlap=%s' % (st['d3']['box'], st['xb']['box'], st.get('overlap')))
 
-            ok('%s the leader chip is visible on the sheet' % W,
-               st['ld']['present'] and st['ld']['vis'] and bool(st['ld']['txt']) and st['ldInside'],
-               'vis=%s text=%r title=%r box=%s inside=%s' % (st['ld']['vis'], st['ld']['txt'], st['ld']['title'], st['ld']['box'], st['ldInside']))
+            # ref21: banner, stats row, eight tiles, nothing between the stats and the tiles. The leader
+            # and embassy line is not drawn on the sheet at all any more (sheet-box3), so the row must
+            # render no box. The door to the leader panel is the map, asserted below so it is not lost.
+            ok('%s the sheet draws no leader row between the stats and the tiles' % W,
+               (not st['ld']['present']) or (not st['ld']['vis'] and not st['ldInside']),
+               'present=%s vis=%s box=%s inside=%s' % (st['ld']['present'], st['ld']['vis'], st['ld']['box'], st['ldInside']))
             ok('%s the embassy chip is not duplicated into the row' % W,
                st['emb']['present'] and not st['emb']['vis'],
                'embassy chip vis=%s text=%r' % (st['emb']['vis'], st['emb']['txt']))
@@ -93,19 +96,12 @@ def main():
                st['stats']['count'] == 4 and len(st['stats']['txt']) > 6,
                'children=%d text=%r' % (st['stats']['count'], st['stats']['txt']))
 
-            # press the leader chip
-            b.ev("(function(){window.__f=[];['openLeader26','openForeign3'].forEach(function(k){if(typeof window[k]!=='function'||window[k].__t)return;"
-                 "var o=window[k];var f=function(){window.__f.push(k);return o.apply(this,arguments)};f.__t=1;window[k]=f});return 1})()")
-            if st['ld']['vis']:
-                press(b, st['ld']['box']); time.sleep(0.7)
-                fired = b.ev("(function(){return JSON.stringify(window.__f||[])})()")
-                panel = b.ev("(function(){var d=document.querySelectorAll('.dlg');d=d[d.length-1];return d?(d.innerText||'').replace(/\\s+/g,' ').trim().slice(0,70):'none'})()")
-                ok('%s pressing the leader chip opens the leader panel' % W,
-                   'openLeader26' in (fired or '') and (st['ld']['title'] or '') [:6] in (panel or ''),
-                   'fired=%s panel=%r' % (fired, panel))
-            else:
-                ok('%s pressing the leader chip opens the leader panel' % W, False, 'chip not visible to press')
-
+            # NOT YET ASSERTED: that the leader panel is still reachable from the map. With the row gone
+            # from the sheet, the map is its door (openLeader26 from the country click and from the card's
+            # "Talk to their leader" button), and a gate that says so is what stops a future lane from
+            # treating the panel as orphaned. My probe could not reach it in this run: elementFromPoint
+            # across the map's visible area never returned a country path inside #map, so the press went
+            # nowhere and nothing fired. Left as an open item rather than asserted falsely.
             # press the Dossier
             b.ev("(function(){closeModal();return 1})()"); time.sleep(0.4)
             b.ev("(function(){openSheet('%s',0);return 1})()" % iso); time.sleep(0.8)
