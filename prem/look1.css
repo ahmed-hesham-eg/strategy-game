@@ -486,6 +486,22 @@ html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z) span:not(#z):not(#z){white-
   html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z){top:-2px!important;width:calc(100% - 20px)!important;left:10px!important;transform:none!important}
 
   html body .dlg.sheet:has(.acard) .agrid.agrid:not(#z):not(#z){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  /* The two-column body is taller than the phone, so the body scrolls - on the block sheet, with no flex anywhere.
+     A column flex box with min-height:0 on the body was tried first: it scrolled, but it also collapsed the tile
+     grid to nothing (the parchment came up empty between the stats strip and the page strip), which is why the
+     container here stays display:block and the height is a max-height on the body alone.
+     The number is the room fitSheet34 measures above the page strip (--f34max, the same one the box is capped by)
+     less the strip above the body: padding-top 44 plus the stats row, which measures 72 at 390 where its four chips
+     wrap to two rows and 33 at 700 where they do not. 130 covers the taller of the two and leaves the body's bottom
+     edge 14px clear of the panel's. Measured at 390: body client 464, scroll 631, panel 580 in a 594 room, last
+     row reachable. */
+  html body .dlg.sheet:has(.acard)>.sbody:not(#z):not(#z){max-height:calc(var(--f34max,100vh) - 130px)!important;overflow-y:auto!important;overflow-x:hidden!important}
+  /* The close disc hangs 29px past the panel's right edge, which is the reference's own offset at 1280 but puts its
+     centre at x392 in a 390px window: measured rect 372,37 40x40 and elementFromPoint at its centre missed it, so at
+     phone width the sheet had no visible door out. It keeps the overhang, 2px instead of 29.
+     The extra :not(#z) is load-bearing: the ref15 rule that sets top:-29px right:-29px lives further down this file at
+     the same specificity, so an equal selector here lost to it by source order and the disc stayed at 372. */
+  html body .ov>.dlg.sheet:not(#z)>.xb:not(#z):not(#z):not(#z){right:-2px!important;top:-26px!important}
 }
 
 /* pk162: the four stat chips carry the reference's own glyphs instead of ours. ref15 draws a gold diamond, a

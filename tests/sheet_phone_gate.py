@@ -58,10 +58,15 @@ MEASURE = r"""
      chipInCard:!chr||chr.height<=1||!!(cr&&chr.left>=cr.left-0.5&&chr.right<=cr.right+0.5&&chr.bottom<=cr.bottom+1),
      chipTxt:ch?(ch.textContent||'').trim().slice(0,40):''});
  });
+ var xb=d.querySelector('.xb');
+ function hit(e){if(!e)return false;var q=e.getBoundingClientRect();
+   var t=document.elementFromPoint(Math.round(q.left+q.width/2),Math.round(q.top+q.height/2));return !!(t&&(t===e||e.contains(t)))}
+ out.xb=xb?[Math.round(R(xb).left),Math.round(R(xb).top),Math.round(R(xb).width),Math.round(R(xb).height)]:null;
+ out.xbHit=hit(xb);
  var sb=d.querySelector('.sbody');
  if(sb){sb.scrollTop=sb.scrollHeight;}
  var last=cards[cards.length-1],lr=R(last),lch=last?R(last.querySelector('.cap+div')):null;
- out.afterScroll={lastTop:lr?Math.round(lr.top):null,lastBottom:lr?Math.round(lr.bottom):null,
+ out.afterScroll={xbHit:hit(xb),xb:xb?[Math.round(R(xb).left),Math.round(R(xb).top)]:null,lastTop:lr?Math.round(lr.top):null,lastBottom:lr?Math.round(lr.bottom):null,
    chipBottom:lch&&lch.height>1?Math.round(lch.bottom):null,bodyScroll:sb?[sb.clientHeight,sb.scrollHeight]:null};
  return JSON.stringify(out)}catch(e){return JSON.stringify({err:String(e)})}})()
 """
@@ -101,7 +106,11 @@ def run(W, H, iso, tag):
         bad = [c['i'] for c in d['cards'] if not (c['chipUnder'] and c['chipInCard'])]
         ck('%s: every reason chip sits under its caption inside its card' % tag, not bad,
            [(c['i'], c['chip'], c['chipTxt']) for c in d['cards'] if c['i'] in bad])
+        ck('%s: the close disc is on screen and pressable' % tag,
+           bool(d['xb']) and d['xb'][0] >= 0 and d['xb'][0] + d['xb'][2] <= W and d['xb'][1] >= 0 and d['xbHit'],
+           [d['xb'], d['xbHit']])
         a = d['afterScroll']
+        ck('%s: the close disc stays put and pressable while the body scrolls' % tag, a.get('xbHit') is True, a)
         ck('%s: with the body scrolled to the end the last tile is inside the panel' % tag,
            a['lastBottom'] is not None and a['lastBottom'] <= d['bottom'] + 1 and (a['chipBottom'] is None or a['chipBottom'] <= d['bottom'] + 1),
            [a, d['bottom']])
