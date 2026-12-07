@@ -1507,3 +1507,18 @@ Invariants on a024ea7, both full runs: err [], bad [], stuck 14, live 196 of 240
 
 **Why:** the verifier read the note as internal text shown to a player. The rule that the two lines match was already in place; what was wrong was the words in them.
 
+
+## pk125 (G17, G18, G19, G26) - 2026-12-07
+1. **Bars match the ref by count, not by eye (G19).** ref36 draws a bar under exactly two round tiles, coins+gear and the hammer; ours draws two, on the same two tiles. Read at 4x: `r36_bars4x.png`, crop (520,660)-(1200,720), about 64x9px on a 47px tile. **The earlier "five green bars" claim was FALSE** as a description of ref36; that reading came from a downscaled crop.
+2. **The globe tile carries trade progress, not diplomacy (G19).** pk125a mapped that tile to kind 'e' because no tile asked for 'e' before and `bar22('d')` returns 0. The field is `S.q` t='trade', left over total.
+3. **Trough geometry 56x10, overhanging 5px each side (G19).** It rendered 28x7 until pk125c because `#nav .rb22 .rpb22`, an id rule, beat the class rule. Colours measured, not guessed: round row trough rgb(30,21,4), `#ringlab` rgb(36,26,6), flask fill rgb(240,200,113).
+4. **G19 closed on named fields.** Construction `S.q` t='build', trade `S.q` t='trade', missions `S.missions[S.mi]` with `S.mReady`, research `S.rcur.left` over `S.rcur.total`. Bare is matched, not missing: the capitol, the tank and the handshake carry no bar in ref36 either.
+5. **The four medallions open only panels that exist in the tree (G17).** Diamond over the star to `openTreasury()` (S.gems 319, "State affairs"), smiley over the gap between coins+gear and the capitol to `openGov()` ("Government of Egypt"), pin over the hammer to `openLayers1()` ("Map layers"), skull over the tank to `openWar47()` ("War room"). Each verified by clicking the disc in a live page and reading the dialog title back.
+6. **The TV tile is not wired (G17).** Parent's ruling, option (a): `claimGift()` is the gift tile's mechanic, so wiring the TV to it gives two tiles one function, and there is no ad system behind a rewarded-ad control. Parked with the percentage tile; a mechanic is Ahmed's call.
+7. **The medallions live on `#bot`, not `#nav` (G17).** `setNav` replaces `#nav`'s innerHTML, so discs injected there were destroyed on the first HUD refresh.
+8. **The pin calls `window.openLayers1()`, not the bare `layers` identifier (G17).** With `layers()` the click produced no dialog; `openLayers1` is the same function the HUD menu's own "Map layers" button calls, and with it the panel opens. Same function, path the HUD already uses.
+9. **Medallion positions are a measured cluster, not the row's spacing (G17).** Pitch = size*1.30 (ref: 50px disc, 65px pitch), lifted 1.38x tile above the tiles. Gold discs 49px at 1280 and 42px at 390 against the ref's ~50px; diamond and skull engraved dark brown on gold.
+10. **The right column is placed by fraction of map height (G18).** ref36 puts the gift at y250/720 = 34.7% and the newspaper at y450/720 = 62.5%; both were stacked at the top. Now placed by those fractions and recomputed on resize.
+11. **The percentage tile and the TV are drawn and parked unshown (G18).** They live in `window.PARK125` and are never inserted: no offer state exists for a timed discount and no ad system exists for the TV. GAPS G18 names both missing screens.
+12. **The ref does have a medal.** The earlier claim that ref36 has no medal is **FALSE**: the round row's left end carries a gold star, which is our medal's counterpart.
+13. **GAPS count and Next: line.** "GAPS: 13 open." after G17 closed; "Next: the right-edge column and the round tile set, then a proper storage model for resources." Both copies, character for character.
