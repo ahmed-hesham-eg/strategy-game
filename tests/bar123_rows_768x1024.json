@@ -1,7 +1,7 @@
 {
  "size": "768x1024",
  "tree": "/home/sandbox/sg",
- "commit": "91b8b0b",
+ "commit": "d5e2b8a",
  "data": {
   "vw": 768,
   "vh": 1024,
@@ -44,16 +44,16 @@
    "radius": "9px",
    "pad": "3px 11px",
    "box": [
-    682.5,
+    688.5,
     960,
     79.5,
     20
    ]
   },
   "btnRow": [
-   659.2,
+   643.6,
    988,
-   762,
+   746.4,
    1018
   ],
   "tileBg": "linear-gradient(rgb(243, 207, 146), rgb(220, 169, 94))",

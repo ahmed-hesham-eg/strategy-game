@@ -110,8 +110,11 @@ try:
         say(above, 'I. the date plate is on its own line above the playback buttons (plate bottom %.1f, buttons top %.1f, gap %.1f)'
             % (db[1] + db[3], bb[1], gap))
         say(above and 2 <= gap <= 16, 'I2. the gap between the plate and the buttons is 2-16px (%.1f)' % gap)
-        say(above and -1 <= over <= 9, 'I3. the plate is right-anchored: its right edge %.1fpx past the buttons right edge (ref36: 45px of a 1600px frame)'
-            % over)
+        # ref36: the plate's right edge IS the frame's right edge and the buttons sit 45px in from it on a
+        # 1600px frame, so the plate overhangs the buttons by 2.8125% of the viewport width
+        want = 0.028125 * d['vw']
+        say(above and abs(over - want) <= 2.0, 'I3. the plate is right-anchored: its right edge %.1fpx past the buttons right edge (ref36 2.8125%% of %d = %.1fpx)'
+            % (over, d['vw'], want))
     say('gradient' in d['tileBg'] and 'rgba(14, 20, 32' not in d['tileBg'],
         'G. the left tiles are gold, not the dark #49 fill (%s)' % d['tileBg'][:44])
     say('#2f7bd6' in d['sixSvg'], 'H. the sixth left tile is the boot with the blue arrow (%s)'
