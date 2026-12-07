@@ -1840,7 +1840,7 @@ function renderSheet(){
        exactly like a live tile: the reason lived in a hidden child, so the press did nothing visible. Mark it
        and carry the reason on the card, so the player reads it before pressing. */
     const why=(!dead&&typeof a.need==='function')?a.need(c):null;
-    b+='<div class="acard'+(dead?' dead':'')+(why?' off':'')+'"'+(why?' title="'+why+'"':'')+' onclick="actClick(\''+a.k+'\')"><div class="th">'+actThumb(a.art,a.k)+'<i class="abadge">'+ic(AIC[a.k]||'info',15)+'</i>'+(inv?'<i class="xmk"></i>':'')+'</div><div class="cap">'+(inv?a.off:a.n)+'</div>'+(why?'<div class="why">'+why+'</div>':'')+'</div>'});b+='</div>'}
+    b+='<div class="acard'+(dead?' dead':'')+(why?' off':'')+'"'+(why?' title="'+why+'"':'')+' onclick="actClick(\''+a.k+'\')"><div class="th">'+actThumb(a.art,a.k)+'<i class="abadge">'+ic(AIC[a.k]||'info',15)+'</i>'+((inv||why)?'<i class="xmk"></i>':'')+'</div><div class="cap">'+(inv?a.off:a.n)+'</div>'+(why?'<div class="why">'+why+'</div>':'')+'</div>'});b+='</div>'}
   else if(SH.pg===3){
     let rows=[['Resource Deposits:','<span style="display:flex;gap:6px">'+c.dep.map(d=>ic(d==='gold'?'coin':d,20)).join('')+'</span>'],['Number of votes in the UN:',ic('thumb',18)+' '+c.votes],['Religion:',ic(c.rel==='Islam'?'islam':'cross',18)+' '+c.rel],['Ideology:',ic('sstar',18)+' '+c.ide]];
     rows.forEach(x=>{b+='<div class="row"><span>'+x[0]+'</span><span class="rv">'+x[1]+'</span></div>'});
