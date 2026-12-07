@@ -1401,35 +1401,86 @@ function buildMap(){
   d+='</g><g id="ov"></g>';svg.innerHTML=d;
   V.k=Math.max(.22,MW/1560);const [mx,my]=mproj(-42,34);V.x=MW/2-mx*V.k;V.y=MH/2-my*V.k;clampV();drawMap()}
 function clampV(){const w=7200*V.k;V.x=Math.min(100,Math.max(MW-w-100,V.x));const top=mproj(0,83)[1]*V.k;V.y=Math.min(-top+60,Math.max(MH-mproj(0,-58)[1]*V.k-4,V.y))}
+/* a sea name is drawn only where its letters are at most half on land: past that it is a name printed on a
+   country, which is the gross-misplacement defect, not the ordinary overrun of a label wider than its sea. */
+const SEA_LAND_MAX=20;
 let drawQ=0;function drawMap(){if(drawQ)return;drawQ=requestAnimationFrame(()=>{drawQ=0;paintMap()})}
 function paintMap(){if(window.__lk!==undefined&&window.__lk!==V.k){clearTimeout(window.__rt);window.__rt=setTimeout(function(){var im=document.querySelector('#landlay image');if(im){im.style.opacity='0.999';requestAnimationFrame(function(){im.style.opacity=''})}},150)}window.__lk=V.k;try{var _st=document.querySelector('#start');if(window.loadLand&&(!_st||_st.classList.contains('gone')||getComputedStyle(_st).display==='none'))window.loadLand();}catch(e){}try{var _hi=document.getElementById('landhi'),_lo=document.getElementById('landlo');if(_hi&&_lo){if(!window.__lt0&&(!_st||_st.classList.contains('gone')||getComputedStyle(_st).display==='none')){window.__lt0=1}/* perf: the sixteen tiles were preloaded as Image() objects and then fetched a second time as SVG hrefs - 32 requests for 16 URLs, no cache hit. Create them once and count their own load events. */if(window.__lt0&&!_hi.childNodes.length){for(var _j=0;_j<4;_j++)for(var _i=0;_i<4;_i++){var _t=document.createElementNS('http://www.w3.org/2000/svg','image');var _yb=[0,1158,2316,3475,4633],_xb=[0,1800,3600,5400,7200];_t.onload=function(){window.__lt=(window.__lt||0)+1;if(window.__lt>=16){try{paintMap()}catch(e){}}};_t.onerror=function(){window.__lt=(window.__lt||0)+1};_t.setAttribute('href','assets/map/lt_'+_i+'_'+_j+'.jpg');_t.setAttribute('x',_xb[_i]);_t.setAttribute('y',(-501.94+_yb[_j]).toFixed(2));_t.setAttribute('width',_xb[_i+1]-_xb[_i]);_t.setAttribute('height',_yb[_j+1]-_yb[_j]);_t.setAttribute('preserveAspectRatio','none');_hi.appendChild(_t)}}var _all=(window.__lt||0)>=16;var _w=_all&&V.k>=0.5;if(_w!==(_hi.style.display!=='none')){_hi.style.display=_w?'':'none'}var _lh=_w&&_all;if(_lh!==(_lo.style.display==='none')){_lo.style.display=_lh?'none':''}}var _s1=document.getElementById('seaov'),_s2=document.getElementById('seaov2');if(_s1&&_s2){var _u=Math.max(0,Math.min(1,(V.k-1)/2));if(_u>0&&!_s2.getAttribute('href')&&!window.__s2){window.__s2=1;var _im2=new Image();_im2.onload=function(){_s2.setAttribute('href','assets/map/seaov2.png')};_im2.src='assets/map/seaov2.png'}_s1.setAttribute('opacity',((1-_u)*.85).toFixed(3));_s2.setAttribute('opacity',(_u*.55).toFixed(3))}var _sf=document.getElementById('landsoft');if(_sf){var _o=Math.max(0,Math.min(1,(V.k-1.8)/1.2))*.75;if(_o>.01){if(_sf.style.display==='none')_sf.style.display='';_sf.setAttribute('opacity',_o.toFixed(3))}else if(_sf.style.display!=='none')_sf.style.display='none'}}catch(e){}
   const k=V.k;$('#world').setAttribute('transform','translate('+V.x+' '+V.y+') scale('+k+')');
   let o='';
   // own / captured outlines
   const w=$('#world');
-  const SB=[],SP=[];if(k<=nameGate())SEA.forEach(s=>{const [x,y]=mproj(s[1],s[2]);const sx=V.x+x*k,sy=V.y+y*k;if(sx<0||sx>MW||sy<0||sy>MH)return;const fs=Math.max(12,Math.round(38*k)),tk=fs*.22;const wid=t=>t.length*(fs*.66+tk);const words=String(s[0]).split(' ');let lines=[String(s[0])];if(words.length>1&&(sx-wid(words[0])/2<8||sx+wid(String(s[0]))/2>MW-8))lines=words;const wmax=Math.max.apply(null,lines.map(wid)),ax=Math.max(8+wmax/2,Math.min(MW-8-wmax/2,sx));/* the right-hand chrome column (map-layers icon, help, date badge) is drawn over the map at the bottom
-   right. A sea name whose block would run into it is lifted clear of the column instead of printing
-   over the controls; only names that actually intersect that column move. */
-let sdy=0;const sbot=sy+((lines.length-1)/2)*fs*1.12+fs*.38,schromeTop=MH-236,schromeLeft=MW-210;if(ax+wmax/2>schromeLeft&&sbot>schromeTop)sdy=sbot-schromeTop;/* the bottom strip is chrome too: a name whose block runs under the nav row is lifted clear of it,
-   the same way the right-hand column is, instead of printing behind the toolbar. */
+  const SB=[],SP=[];if(k<=nameGate())SEA.forEach(s=>{const [x,y]=mproj(s[1],s[2]);const sx=V.x+x*k,sy=V.y+y*k;if(sx<0||sx>MW||sy<0||sy>MH)return;
+const fs=Math.max(12,Math.round(38*k)),tk=fs*.22,capH=fs*.72;const wid=t=>t.length*(fs*.66+tk);
+const words=String(s[0]).split(' ');let lines=[String(s[0])];
 let sNavTop=MH-77;try{const _nv=document.querySelector('#nav');if(_nv){const _mr=document.getElementById('map').getBoundingClientRect(),_r=_nv.getBoundingClientRect();if(_r.height>0)sNavTop=_r.top-_mr.top}}catch(e){}
-if(sbot-sdy>sNavTop)sdy=sbot-sNavTop;/* sea names know nothing about each other: at the widest zoom three of them set end to end and read as
-   one word. A name that would merge with one already placed steps off its anchor until it clears, the
-   same offset-first order the country labels use. It keeps its anchor when the anchor is clean. */
-const boxAt=(dx,dy)=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;lines.forEach((t,li)=>{const axx=ax+dx,ly=sy-sdy+dy+(li-(lines.length-1)/2)*fs*1.12;x0=Math.min(x0,axx-wmax/2);x1=Math.max(x1,axx+wmax/2);y0=Math.min(y0,ly-fs*.95);y1=Math.max(y1,ly+fs*.25)});return [x0,y0,x1,y1]};const seaClear=b=>{if(b[0]<4||b[2]>MW-4||b[1]<0||b[3]>MH)return false;for(let i=0;i<SP.length;i++){const q=SP[i];const dx=Math.max(b[0]-q[2],q[0]-b[2]),dy=Math.max(b[1]-q[3],q[1]-b[3]);if((dx<8&&dy<4)||(dx<0&&dy<0))return false}return true};let sdx=0,sdyy=0,sb=boxAt(0,0);if(!seaClear(sb)){const OFF=[[0,fs*1.3],[0,-fs*1.3],[0,fs*2.4],[0,-fs*2.4],[fs*2.2,0],[-fs*2.2,0],[fs*2.2,fs*1.3],[-fs*2.2,fs*1.3],[fs*2.2,-fs*1.3],[-fs*2.2,-fs*1.3]];for(let oi=0;oi<OFF.length;oi++){const b2=boxAt(OFF[oi][0],OFF[oi][1]);if(seaClear(b2)){sdx=OFF[oi][0];sdyy=OFF[oi][1];sb=b2;break}}}/* below 3.3x kfit there is no reference frame, so the only criterion is legibility: a sea name whose block
-   is mostly land cannot be read, and the map is ours to make readable there. Above 3.3x kfit nothing
+/* the right-hand chrome column (map-layers icon, help, date badge) and the bottom strip are chrome too:
+   a name whose block would run into either is lifted clear of it instead of printing over the controls. */
+const mk=ls=>{const wm=Math.max.apply(null,ls.map(wid));const axx=Math.max(8+wm/2,Math.min(MW-8-wm/2,sx));
+ let sy2=0;const sbot=sy+((ls.length-1)/2)*fs*1.12+fs*.38;
+ if(axx+wm/2>MW-210&&sbot>MH-236)sy2=sbot-(MH-236);
+ if(sbot-sy2>sNavTop)sy2=sbot-sNavTop;
+ return {ls:ls,wm:wm,ax:axx,sdy:sy2}};
+let cfg=mk(lines),sdx=0,sdyy=0;
+ const boxAtC=(c,dx,dy)=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const n=c.ls.length;
+  c.ls.forEach((t,li)=>{const axx=c.ax+dx,ly=sy-c.sdy+dy+(li-(n-1)/2)*fs*1.12;x0=Math.min(x0,axx-c.wm/2);x1=Math.max(x1,axx+c.wm/2);y0=Math.min(y0,ly-fs*.95);y1=Math.max(y1,ly+fs*.25)});
+  return [x0,y0,x1,y1]};
+const boxAt=(dx,dy)=>boxAtC(cfg,dx,dy);
+const seaClear=b=>{if(b[0]<4||b[2]>MW-4||b[1]<0||b[3]>MH)return false;for(let i=0;i<SP.length;i++){const q=SP[i];const dx=Math.max(b[0]-q[2],q[0]-b[2]),dy=Math.max(b[1]-q[3],q[1]-b[3]);if((dx<8&&dy<4)||(dx<0&&dy<0))return false}return true};
+/* below 3.3x kfit there is no reference frame, so the only criterion is legibility: a sea name whose
+   letters are on land cannot be read, and the map is ours to make readable there. Above 3.3x kfit nothing
    changes - that zone is the frame's, and the frame places its seas deliberately. */
 const lowz=k<Math.min(MW/7200,MH/3400)*3.3;
-/* the land test must see every country, not just the ones the app happened to hit-test before the first
-   low-zoom paint: window.P2D is also filled lazily by inside(), so a truthiness guard on it left the sea
-   test reading a 41-of-240 subset and calling water under NORTH SEA and BLACK SEA. Full set, once. */
-if(lowz&&!window.__P2DF){window.P2D=window.P2D||{};MAP.forEach(m=>{if(m.d)window.P2D[m.id]=new Path2D(m.d)});window.__P2DF=1}
-const lctx=lowz?(window.__LCTX||(window.__LCTX=document.createElement('canvas').getContext('2d'))):null;
-const seaLandPct=b=>{const ids=Object.keys(window.P2D);let n=0,l=0;for(let i=0;i<=6;i++)for(let j=0;j<=3;j++){const px=b[0]+(b[2]-b[0])*i/6,py=b[1]+(b[3]-b[1])*j/3;n++;const lx=(px-V.x)/k,ly=(py-V.y)/k;for(let q=0;q<ids.length;q++){if(lctx.isPointInPath(window.P2D[ids[q]],lx,ly,'evenodd')){l++;break}}}return 100*l/n};
-/* seaLandPct is the measured land share of a label's block. Nothing is dropped on it: dropping on the block
-   was withdrawn - the block is bigger than the letters, so it answers "is the label's box near land", not
-   "do the letters sit on land". It stays here because the placement pass needs the same predicate. */
-SP.push(sb);lines.forEach((t,li)=>{const axx=ax+sdx,ly=sy-sdy+sdyy+(li-(lines.length-1)/2)*fs*1.12;SB.push([axx-wmax/2-4,ly-fs*1.16,wmax+8,fs*1.3]);o+='<text x="'+axx+'" y="'+ly+'" font-size="'+fs+'" fill="#ffffff" stroke="#0d0904" stroke-opacity=".95" stroke-width="'+(Math.max(2.2,fs*.09)).toFixed(2)+'" paint-order="stroke" stroke-linejoin="round" fill-opacity=".98" filter="url(#lshadow)" text-anchor="middle" letter-spacing="'+tk.toFixed(1)+'" font-family="system-ui,sans-serif" pointer-events="none">'+t+'</text>'})});window.__SB=SB;
+if(lowz){
+ /* the land test must see every country, not just the ones the app happened to hit-test before the first
+    low-zoom paint: window.P2D is also filled lazily by inside(), so a truthiness guard on it left the sea
+    test reading a 41-of-240 subset. Full set, once, plus a bbox index so a point test is cheap. */
+ if(!window.__P2DF){window.P2D=window.P2D||{};window.__BX=[];MAP.forEach(m=>{if(!m.d)return;window.P2D[m.id]=new Path2D(m.d);window.__BX.push([m.id,m.cx-m.w*1.5,m.cy-m.h*1.5,m.cx+m.w*1.5,m.cy+m.h*1.5])});window.__P2DF=1}
+ const lctx=window.__LCTX||(window.__LCTX=document.createElement('canvas').getContext('2d'));
+ const landAt=(wx,wy)=>{const BX=window.__BX;for(let i=0;i<BX.length;i++){const b=BX[i];if(wx<b[1]||wx>b[3]||wy<b[2]||wy>b[4])continue;if(lctx.isPointInPath(window.P2D[b[0]],wx,wy,'evenodd'))return true}return false};
+ const seaLandPct=b=>{let n=0,l=0;for(let i=0;i<=6;i++)for(let j=0;j<=3;j++){const px=b[0]+(b[2]-b[0])*i/6,py=b[1]+(b[3]-b[1])*j/3;n++;if(landAt((px-V.x)/k,(py-V.y)/k))l++}return 100*l/n};
+ /* how much open water the anchor itself has: its distance to the nearest coast, measured once per sea.
+    A label may not travel further from its anchor than the smaller of that and a quarter of its own width -
+    the quarter stops it wandering out of its feature, the clearance stops it crossing a coast, and where the
+    water is narrow the clearance is what decides that the name cannot be placed at all at this zoom. */
+ if(!window.__SEACL){window.__SEACL={};SEA.forEach(q=>{const p=mproj(q[1],q[2]);let b=1e9;
+  for(let d=0;d<16;d++){const th=d*Math.PI/8,cx=Math.cos(th),cy=Math.sin(th);
+   for(let r=2;r<900;r+=2){if(landAt(p[0]+cx*r,p[1]+cy*r)){if(r<b)b=r;break}}}
+  window.__SEACL[String(q[0])]=b})}
+ /* the letters sit on the water they name. Positions are searched nearest-first within that bound; a
+    position that would collide with a name already placed is not a candidate. */
+ /* the served placement first - the merge ladder, unchanged - so no name that has a clear slot loses it.
+    Then the letters are nudged onto water: nearest position first, no further from that slot than the smaller
+    of a quarter of the label's own width and the anchor's measured clearance to the nearest coast, and never
+    on top of a name already placed. */
+ const ladder=ls=>{const c=mk(ls);let dx=0,dy=0;
+  if(!seaClear(boxAtC(c,0,0))){const OFF=[[0,fs*1.3],[0,-fs*1.3],[0,fs*2.4],[0,-fs*2.4],[fs*2.2,0],[-fs*2.2,0],[fs*2.2,fs*1.3],[-fs*2.2,fs*1.3],[fs*2.2,-fs*1.3],[-fs*2.2,-fs*1.3]];
+   for(let oi=0;oi<OFF.length;oi++){if(seaClear(boxAtC(c,OFF[oi][0],OFF[oi][1]))){dx=OFF[oi][0];dy=OFF[oi][1];break}}}
+  return {dx:dx,dy:dy,c:c}};
+ const bandP=(c,dx,dy)=>{const n=c.ls.length;
+  return seaLandPct([c.ax+dx-c.wm/2,sy-c.sdy+dy-(n-1)/2*fs*1.12-capH,c.ax+dx+c.wm/2,sy-c.sdy+dy+(n-1)/2*fs*1.12])};
+ const improve=L=>{const c=L.c,n=c.ls.length;
+  const RX=Math.round(Math.min(c.wm*.25,(window.__SEACL[String(s[0])]||1e9)*k)),RY=Math.round(fs*1.12);
+  let best=null;
+  for(let ddx=-RX;ddx<=RX;ddx+=2)for(let ddy=-RY;ddy<=RY;ddy+=2){
+   const dx=L.dx+ddx,dy=L.dy+ddy;
+   const x0=c.ax+dx-c.wm/2,x1=c.ax+dx+c.wm/2,y0=sy-c.sdy+dy-(n-1)/2*fs*1.12-capH,y1=sy-c.sdy+dy+(n-1)/2*fs*1.12;
+   if(x0<4||x1>MW-4||y0<0||y1>MH)continue;
+   if(!seaClear([x0-4,y0-fs*.2,x1+4,y1+fs*.35]))continue;
+   const p=seaLandPct([x0,y0,x1,y1]);
+   if(!best||p<best.p-0.001||(Math.abs(p-best.p)<0.001&&Math.abs(ddx)+Math.abs(ddy)<Math.abs(best.dx-L.dx)+Math.abs(best.dy-L.dy)))best={dx:dx,dy:dy,p:p,c:c};}
+  return best||{dx:L.dx,dy:L.dy,p:bandP(c,L.dx,L.dy),c:c}};
+ let L=ladder(lines),R=improve(L);
+ if(R.p>SEA_LAND_MAX&&words.length===2&&lines.length===1){const L2=ladder(words),R2=improve(L2);if(R2.p<R.p){L=L2;R=R2}}
+ if(R.p>SEA_LAND_MAX)return;
+ cfg=R.c;lines=cfg.ls;sdx=R.dx;sdyy=R.dy;
+}else{
+ /* above the low-zoom band the frame places its seas deliberately: the merge ladder alone, as before. */
+ if(!seaClear(boxAt(0,0))){const OFF=[[0,fs*1.3],[0,-fs*1.3],[0,fs*2.4],[0,-fs*2.4],[fs*2.2,0],[-fs*2.2,0],[fs*2.2,fs*1.3],[-fs*2.2,fs*1.3],[fs*2.2,-fs*1.3],[-fs*2.2,-fs*1.3]];for(let oi=0;oi<OFF.length;oi++){const b2=boxAt(OFF[oi][0],OFF[oi][1]);if(seaClear(b2)){sdx=OFF[oi][0];sdyy=OFF[oi][1];break}}}
+}
+const wmax=cfg.wm,ax=cfg.ax,sdy=cfg.sdy,sb=boxAt(sdx,sdyy);
+SP.push(sb);lines.forEach((t,li)=>{const axx=ax+sdx,ly=sy-sdy+sdyy+(li-(lines.length-1)/2)*fs*1.12;SB.push([axx-wmax/2-4,ly-fs*1.16,wmax+8,fs*1.3]);o+='<text x="'+axx+'" y="'+ly+'" font-size="'+fs+'" fill="#ffffff" stroke="#0d0904" stroke-opacity=".95" stroke-width="'+(Math.max(2.2,fs*.09)).toFixed(2)+'" paint-order="stroke" stroke-linejoin="round" fill-opacity=".98" filter="url(#lshadow)" text-anchor="middle" letter-spacing="'+tk.toFixed(1)+'" font-family="system-ui,sans-serif" pointer-events="none">'+t+'</text>'})});
+window.__SB=SB;
   const LY=labelLayout();
   if(!(CUR&&CUR.o.full))o+=labels6(k);
   o=routesSvg(k)+o;$('#ov').innerHTML=o;routesBind();
