@@ -131,13 +131,11 @@ function decorate(){
   rush.className='btn gold';rush.id='atrush73';rush.title='Send the army at once';
   rush.style.cssText='height:44px;min-width:64px;font-size:12px;display:flex;align-items:center;justify-content:center;gap:4px';
   rush.onclick=function(){SET73.rush()};
-  var inf=document.createElement('div');
-  inf.className='btn teal';inf.title='How this cost is worked out';
-  inf.style.cssText='height:44px;width:44px;min-width:44px;font-size:13px;display:flex;align-items:center;justify-content:center';
-  inf.textContent='i';inf.onclick=function(){SET73.info()};
+  /* The (i) moved to the band, where ref01 draws it: renderAttack() now prints it inside the third panel and it
+     calls SET73.info() from there, so this file no longer builds a second one in the footer. Two controls for one
+     explanation is the defect that put the deployment point on this screen twice. */
   var cancel=[].slice.call(f.querySelectorAll('.btn')).filter(function(x){return /Cancel/.test(x.textContent)})[0];
-  if(cancel&&cancel.parentNode){cancel.parentNode.insertBefore(rush,cancel);cancel.parentNode.insertBefore(inf,cancel)}
-  else{f.appendChild(rush);f.appendChild(inf)}
+  if(cancel&&cancel.parentNode)cancel.parentNode.insertBefore(rush,cancel);else f.appendChild(rush)
  }
  var b=f.querySelector('#atgo');
  /* The Attack button asks before it pays: a real tap on it opens the confirmation. atGo() itself is left
@@ -213,7 +211,7 @@ function info(){
  var parts=UNITS.filter(function(u){return (AT.u[u.id]||0)>0});
  var s=sumOf();
  var h='<div class="bn"><span>Attack cost</span></div><div class="mbody" id="p11body" style="max-height:56vh;overflow:auto"><div id="p11grid">'
-  +'<p class="pt" style="font-size:11px">Gold is the only charge: 1% of the units you send times their values. No iron, food or oil comes off the stock.</p>'
+  +'<p class="pt" style="font-size:11px">Two charges, both taken when the army marches: gold at 1% of the units you send times their values, and oil at 0.2% of that same sum. No iron and no food comes off the stock.</p>'
   +'<div class="p11rows">'
   +(parts.length?parts.map(function(u){return '<div class="row" style="height:22px;font-size:11px;white-space:nowrap"><span>'+u.n+' '+fmt(AT.u[u.id])+' \u00d7 '+u.pw+' = '+fmt(AT.u[u.id]*u.pw)+'</span></div>'}).join('')
      +'<div class="row" style="height:22px;font-size:11px;white-space:nowrap"><b>Sum '+fmt(s)+'</b></div>'

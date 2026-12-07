@@ -2,23 +2,23 @@
 """A deployment costs gold, and only gold here.
 
 The screen used to print four figures and charge four resources: coins at 1% of the power sent, plus
-iron, food and oil deducted after the order was queued. This gate holds the build to the one currency
-that is charged and proves the other three are untouched by a real deployment.
+iron, food and oil deducted after the order was queued. Since DECISIONS 242 the deployment charges TWO
+resources, gold and oil, because ref01's cost strip carries a gold coin and an amber droplet side by side and
+ref18's labelled Resources panel names that droplet Oil. This gate holds the build to those two figures and to
+nothing else: iron and food stay untouched by a real deployment.
 
-The gold-only charge is a recorded deviation from the reference, not a claim that MA 3 charges gold
-alone. ref01's cost pill carries a gold figure and an oil figure side by side, and ref18's labelled
-Resources panel identifies the second icon as Oil (DECISIONS 236, GAPS G48, 2026-12-07). We charge gold
-only because no frame shows what the oil figure is at a committed deployment, so this gate holds the
-build to one figure until such a frame exists, and its title must not be read as the reference's model.
+The OIL RATE IS A RECONSTRUCTION and this gate is where that is stated in code. No frame in the set shows a
+committed deployment - every unit row in ref01 reads 0 - so the rate cannot be measured. The rate used is the one
+this build itself carried before f84730d: 0.2% of the power sent. One constant in atCost() changes it.
 
 What it checks:
   1. the cost line carries exactly one figure, and that figure is the gold the engine charges;
   2. the line names no supply, and nothing in the build reads a supply off the need object;
-  3. the Attack button dims for gold and only gold - a build that still walked iron, food and oil
-     would mark an attack unaffordable for supplies it no longer takes;
-  4. a real deployment, pressed through the real confirmation, leaves iron, food and oil exactly as
-     they were and debits gold equal to ceil(0.01 x power), with the power added up here from the
-     unit counts and the price list rather than read back from atCost();
+  3. the Attack button dims for gold and for oil, and for nothing else - a build that still walked iron
+     and food would mark an attack unaffordable for supplies it no longer takes;
+  4. a real deployment, pressed through the real confirmation, leaves iron and food exactly as they were
+     and debits gold equal to ceil(0.01 x power) and oil equal to ceil(0.002 x power), with the power added
+     up here from the unit counts and the price list rather than read back from atCost();
   5. the queued order carries no fuel demand, and no native dialog is involved;
   6. the cost pill wears the reference's treatment - a content-hugging dark pill with white bold text
      and a 20px coin - and the figure stays legible on it when the player is short of gold.
@@ -161,10 +161,10 @@ def main():
     check('need50w() is defined', bool(need), bool(need))
     if need:
         body = need.group(0)
-        check('need50w() returns power and gold only',
-              'coins:cs.coins' in body and not re.search(r'\biron\b|\bfood\b|\boil\b', body), body[:160])
-    check('no code reads a supply off the need object', not re.search(r'\bn\.(iron|food|oil)\b', src),
-          re.findall(r'\bn\.(?:iron|food|oil)\b', src)[:3])
+        check('need50w() returns power, gold and oil, and no other supply',
+              'coins:cs.coins' in body and 'oil:cs.oil' in body and not re.search(r'\biron\b|\bfood\b', body), body[:200])
+    check('no code reads iron or food off the need object', not re.search(r'\bn\.(iron|food)\b', src),
+          re.findall(r'\bn\.(?:iron|food)\b', src)[:3])
 
     srv = http.server.ThreadingHTTPServer(('127.0.0.1', a.port), functools.partial(H, directory=root))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -191,13 +191,17 @@ def main():
 
         # 1. one figure on the line, and it is the charge
         nums = re.findall(r'\d+', d.get('c1', ''))
-        check('the cost line prints exactly one figure', len(nums) == 1, d.get('c1'))
+        check('the gold slot prints exactly one figure', len(nums) == 1, d.get('c1'))
         check('that figure is the gold the engine charges', bool(nums) and int(nums[0]) == exp, (d.get('c1'), exp))
-        check('the second cost slot is empty', d.get('c2') == '', d.get('c2'))
+        exp_oil = int(math.ceil(power * 0.002)) if power else 0
+        nums2 = re.findall(r'\d+', d.get('c2', ''))
+        check('the second slot prints the oil the engine charges (0.2% of the power, the reconstruction)',
+              bool(nums2) and int(nums2[0]) == exp_oil, (d.get('c2'), exp_oil))
 
-        # 2. no supply on the line
+        # 2. the line names the two resources it takes and no others
         low = (d.get('line') or '').lower()
-        check('the line names no supply', not any(w in low for w in ('iron', 'food', 'oil')), d.get('line'))
+        check('the line names no iron and no food',
+              'iron' not in low and 'food' not in low, d.get('line'))
 
         # 3. the dim is built from gold alone, both ways
         b.ev("window.__c=S.coins;S.coins=0;atUpd();"); time.sleep(.3)
@@ -225,7 +229,10 @@ def main():
                 check('gold is debited by the charge',
                       before.get('coins', 0) - after.get('coins', 0) == exp,
                       (before.get('coins'), after.get('coins'), exp))
-                for k in ('iron', 'food', 'oil'):
+                check('oil is debited by the second charge',
+                      before.get('oil', 0) - after.get('oil', 0) == exp_oil,
+                      (before.get('oil'), after.get('oil'), exp_oil))
+                for k in ('iron', 'food'):
                     check('%s is untouched by the deployment' % k, before.get(k) == after.get(k),
                           (before.get(k), after.get(k)))
                 sup = b.ev("(function(){var it=S.q[S.q.length-1];return it&&it.t==='attack'?it.sup:'x'})()")
@@ -309,12 +316,16 @@ def main():
             check('the cost text is white at %dx%d' % (w, h), (g4.get('txtLum') or 0) > 0.85, g4.get('color'))
             check('the cost text is bold at %dx%d' % (w, h),
                   str(g4.get('weight') or '').isdigit() and int(g4['weight']) >= 700, g4.get('weight'))
-            check('the coin is 20px at %dx%d' % (w, h),
-                  bool(g4.get('svg')) and abs(g4['svg']['w'] - 20) <= 1 and abs(g4['svg']['h'] - 20) <= 1,
+            # ref01's coin measures 22px across in a 1280-wide frame; the phone keeps it at 18 so the strip fits
+            want_coin = 22 if w >= 700 else 18
+            check('the coin is %dpx at %dx%d' % (want_coin, w, h),
+                  bool(g4.get('svg')) and abs(g4['svg']['w'] - want_coin) <= 1 and abs(g4['svg']['h'] - want_coin) <= 1,
                   g4.get('svg'))
             if w == 1280:
-                check('the pill hugs its content instead of filling the footer',
-                      bool(g4.get('foot')) and g4['pill']['w'] < g4['foot']['w'] * 0.5,
+                # ref01's strip is a wide plate (598 of 1280), not a pill that hugs its content: the measurement
+                # recorded in DECISIONS 236 called it content-hugging and the frame does not bear that out.
+                check('the strip is a wide plate, the frame 47.5% of the footer',
+                      bool(g4.get('foot')) and 0.44 <= g4['pill']['w'] / g4['foot']['w'] <= 0.52,
                       (g4.get('pill'), g4.get('foot')))
                 check('the pill has rounded corners',
                       float(str(g4.get('radius') or '0px').replace('px', '')) >= 6, g4.get('radius'))

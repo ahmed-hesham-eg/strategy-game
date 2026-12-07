@@ -1,0 +1,99 @@
+/* deploy75 - the deployment band and its cost strip, taken from ref01 at its own pixels.
+
+   MEASURED (ref01, 1280x576, read at full size; every number below was read off the frame's pixels, not off a note):
+     band        three translucent dark rounded panels, y 13..92 (79 tall)
+     panel 1     x 42..320   (278 wide)  flag + "United States"
+     VS          x 327..372, gold italic
+     panel 2     x 378..650  (272 wide)  flag + "Canada"
+     panel 3     x 655..1273 (618 wide)  the comparison bar, and a circular (i) 26px wide at the bar's right end
+     bar         x 833..1103 (270 wide, 43.7% of the panel), y 47..58 (11 tall), dark interior with a light rim and a
+                 single gold marker at 50%
+     cost strip  x 55..653 (598 wide), y 515..557 (43 tall), interior rgb(82,72,84), white bold type, cap height 17px
+                 ("Cost:" bbox y 529..545), a gold coin then an amber droplet
+   The 81px band this screen already had is kept (DECISIONS 242): the frame's 79 and ours are within 2px, and the
+   phone growth under it is a shipped behaviour with its own gate. The panels therefore take the band's own height.
+
+   NOT from the frame, and recorded as ours: the two text lines inside panel 3 (the force sentence and the losses
+   line). ref01 has no numbers in the band at all, but it is the empty state - no frame in the set shows a committed
+   deployment - so the lines stay where they are until one does (DECISIONS 236, GAPS G48). They are why the bar sits
+   high in the panel instead of centred, and why the (i) is at the panel's top-right rather than directly over the
+   bar's end: the frame has room for one of those, and this screen has to hold all three. */
+
+/* ---------- the band ---------- */
+/* height:auto with an 81px floor, not a fixed 81: the band holds two text lines the frame does not have, and at
+   800 wide the third panel wraps them and needs 5px more than 81. A fixed height pushed the losses line onto the
+   signer line under it (tests/deploy_cost.py, 800x600). At 1280 the content is 77 and the floor gives the 81. */
+html body .atk .ahd{display:grid;grid-template-columns:22.6% 58px 22.1% 1fr;align-items:stretch;gap:0;
+  padding:4px 8px;height:auto;min-height:81px;box-sizing:border-box}
+html body .atk .ahd .side{display:flex;align-items:center;gap:10px;height:auto;min-width:0;padding:0 18px;
+  background:linear-gradient(rgba(18,24,29,.74),rgba(10,14,17,.74));
+  border:1px solid rgba(214,232,236,.26);border-radius:9px;
+  box-shadow:0 2px 7px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.13);
+  color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:20px;font-weight:400;
+  letter-spacing:.1px;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+html body .atk .ahd .side svg.fl{flex:none}
+html body .atk .ahd .side span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .atk .ahd .vs{color:#e2a53c;font-style:italic;font-weight:700;font-size:26px;line-height:1;
+  text-align:center;text-shadow:0 2px 3px rgba(0,0,0,.85),0 0 1px #5a3a08}
+html body .atk .ahd .odds{position:relative;margin-left:5px;height:auto;min-width:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;padding:5px 10px 3px;
+  background:linear-gradient(rgba(18,24,29,.74),rgba(10,14,17,.74));
+  border:1px solid rgba(214,232,236,.26);border-radius:9px;
+  box-shadow:0 2px 7px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.13);
+  text-align:center;font-size:11px;box-sizing:border-box}
+html body .atk .ahd .obarw{position:static;width:43.7%;max-width:300px;margin:24px 0 1px;flex:none}
+html body .atk .ahd .obar{position:relative;height:11px;border-radius:6px;overflow:hidden;
+  background:linear-gradient(#0d272c,#143b40);border:1px solid rgba(158,214,220,.55);
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
+html body .atk .ahd .obar i{display:block;height:100%;width:0;background:linear-gradient(#6fdd8c,#38a75c)}
+html body .atk .ahd .obar u{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;
+  background:#e8c063;box-shadow:0 0 3px rgba(0,0,0,.7)}
+/* the (i): ref01 draws it 26px across with a gold ring, inside the band. It was in the footer here; the frame is
+   where it lives, and it opens the same cost explanation it opened there. */
+/* The (i) rides over the bar's right end, which is where ref01 draws it: the bar is centred at 43.7% of the panel,
+   so its right edge sits at 28.15% from the panel's right and the button is pinned to that edge, not to the corner. */
+html body .atk .ahd .ati{position:absolute;top:3px;right:calc(28.15% + 4px);width:26px;height:26px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  background:radial-gradient(circle at 38% 32%,#2b4b52,#0f272c 70%);
+  border:2px solid #c9a24a;box-shadow:0 1px 3px rgba(0,0,0,.65),inset 0 0 4px rgba(0,0,0,.6);
+  color:#f3f6f5;font:italic 700 15px Georgia,serif;text-shadow:0 1px 1px rgba(0,0,0,.8);line-height:1}
+/* the force sentence wraps instead of truncating: at 636px of panel it is about 700px of 11px type, and an ellipsis
+   would eat the win chance - the one number on the screen a player decides with. The frame has no such line, so its
+   own layout gives no reason to clip it. */
+html body .atk .ahd #atodds{color:#eef4f5;font-size:11px;line-height:1.2;text-shadow:0 1px 1px rgba(0,0,0,.7);
+  max-width:100%;white-space:normal;overflow:visible;text-align:center}
+html body .atk .ahd #p3fc{color:#dbe6e8;font-size:10px;line-height:1.15;text-shadow:0 1px 1px rgba(0,0,0,.7)}
+
+/* ---------- the cost strip ---------- */
+/* !important on the box and the type because prem/kit60.css pins this strip to 32px / 14px with !important from a
+   phone-fit lane; the frame's strip is 43px tall with a 17px cap height, and this file loads after kit60 so the
+   reference's number is the one that wins. */
+html body .atk .afoot .cost{height:43px!important;min-height:0!important;min-width:47%!important;padding:0 12px!important;gap:12px!important;border-radius:8px;
+  background:#524755;border:1px solid #3a3240;box-sizing:border-box;flex:0 0 auto!important;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:700;font-size:22px!important;color:#fff}
+html body .atk .afoot .cost svg.ic{width:22px!important;height:22px!important}
+html body .atk .afoot .cost span{gap:8px}
+
+/* ---------- middle widths: the band grows instead of clipping ----------
+   Between 700 and 1100 the third panel is too narrow for the force sentence on one line. The band then has to grow:
+   with a fixed 81 the wrapped line pushed the losses line out of the panel and onto the signer line under it, which
+   tests/deploy_cost.py caught at 800x600. The frame's own band is the empty state and has no such line, so there is
+   no frame number to clip to here. */
+@media (min-width:701px) and (max-width:1100px){
+  /* the bar sits higher in its panel here: the third panel wraps the force sentence at this width, and the 24px of
+     air the frame's own (numberless) panel has above the bar is what pushed the losses line out of the panel and
+     onto the signer line at 800x600. */
+  html body .atk .ahd .obarw{margin-top:10px}
+}
+
+/* ---------- phone: the band stacks, the panels keep their treatment ---------- */
+@media (max-width:700px){
+  html body .atk .ahd{grid-template-columns:1fr 42px 1fr;height:auto;row-gap:5px;padding:4px 8px 5px}
+  html body .atk .ahd .odds{grid-column:1/-1;margin-left:0;padding:4px 8px 4px}
+  html body .atk .ahd .obarw{width:70%;max-width:none;margin:10px 0 1px}
+  html body .atk .ahd .side{min-height:34px}
+  html body .atk .ahd .side svg.fl{width:30px!important;height:18px!important}
+  html body .atk .ahd .ati{width:22px;height:22px;top:2px;right:4px;font-size:13px}
+  html body .atk .afoot .cost{height:auto!important;min-height:34px!important;min-width:0!important;font-size:16px!important;flex:1 1 100%!important}
+  html body .atk .afoot .cost svg.ic{width:18px!important;height:18px!important}
+}

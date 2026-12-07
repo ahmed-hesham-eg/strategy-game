@@ -772,6 +772,9 @@ concrete:'<path d="M3 12l13-7 13 7-13 7z" fill="#c9d4d8" stroke="#46585e" stroke
 iron:'<path d="M4 24l3-10 7-4 6 3 8 5-3 7z" fill="#4a4d55" stroke="#15161a" stroke-width="2"/><path d="M9 15l5-3 4 3-5 4z" fill="#8b8f99"/><path d="M16 22l8-2" stroke="#8b8f99" stroke-width="2"/>',
 wood:'<rect x="3" y="6" width="26" height="8" rx="4" fill="#b97a3a" stroke="#4a2a0a" stroke-width="2"/><rect x="3" y="16" width="26" height="8" rx="4" fill="#a8672a" stroke="#4a2a0a" stroke-width="2"/><circle cx="25" cy="10" r="2.5" fill="#e8c28a"/><circle cx="25" cy="20" r="2.5" fill="#e8c28a"/>',
 oil:'<path d="M16 3C11 11 7 15 7 20a9 9 0 0018 0c0-5-4-9-9-17z" fill="#8a4a14" stroke="#3a1a04" stroke-width="2"/><path d="M12 20a4 4 0 004 4" fill="none" stroke="#f0b060" stroke-width="2"/>',
+/* the cost line's second figure carries ref01's own droplet: an amber body with a near-black rim, sampled from the
+   pill's icon, where the generic oil token is a darker brown and disappeared on the strip's rgb(82,72,84) */
+oil75:'<path d="M16 3C11 11 7 15 7 20a9 9 0 0018 0c0-5-4-9-9-17z" fill="#b4651f" stroke="#221a10" stroke-width="2"/><path d="M11 19a5 5 0 005 5" fill="none" stroke="#f2b463" stroke-width="2.4"/>',
 rare:'<rect x="3" y="9" width="22" height="14" rx="7" fill="#c8ccd2" stroke="#3a3d44" stroke-width="2"/><ellipse cx="25" cy="16" rx="4" ry="7" fill="#6a6e76" stroke="#3a3d44" stroke-width="2"/><path d="M8 12h12" stroke="#fff" stroke-width="2"/>',
 rubber:'<circle cx="16" cy="16" r="13" fill="#4a4a4a" stroke="#161616" stroke-width="2"/><circle cx="16" cy="16" r="6" fill="#9a9aa0" stroke="#161616" stroke-width="2"/><path d="M16 3v5M16 24v5M3 16h5M24 16h5" stroke="#161616" stroke-width="3"/>',
 uranium:'<path d="M5 22l6-14 8 3 8 9-6 8z" fill="#5ee66a" stroke="#1a6a24" stroke-width="2"/><path d="M11 8l2 12 6-9M13 20l6 8" fill="none" stroke="#c8ffcf" stroke-width="1.6"/>',
@@ -1757,15 +1760,20 @@ function atkDays(iso){return Math.max(2,Math.min(12,Math.round(dist(iso)/110)))}
 function openAttack(iso){AT={iso,u:{}};renderAttack()}
 function atSet(id,v,fromInput){const cap=Math.max(0,S.units[id]||0),want=Math.floor(+v||0);v=Math.max(0,Math.min(cap,want));AT.u[id]=v;const s=$('#as_'+id);if(s)s.value=v;const n=$('#an_'+id);if(n&&!fromInput)n.value=v;atUpd();/* the clamp is the units you own, and it says so instead of silently rewriting a typed number */if(fromInput&&want>cap)toast('You have '+fc(cap)+' '+((UBYID[id]&&UBYID[id].n)||id)+': that is the most you can send')}
 function atPower(){let p=0;UNITS.forEach(u=>p+=(AT.u[u.id]||0)*u.pw);return p}
-/* The deployment charges GOLD and takes the men. It used to charge oil here and iron, food and a second oil share
-   after the order was queued - ours, not the replica's, whose line carries gold and a second currency we do not yet
-   have evidence for (see DECISIONS: the helmet figure is not the troop count). Those charges are gone from the
-   charge and not merely from the line, because a line that shows one figure while five are taken is worse than a
-   line that shows all five. */
-function atCost(){return{coins:Math.ceil(atPower()*.01)}}
-function atGo(){const p=atPower();if(!p){toast('Send at least one unit');return}const cs=atCost();if(!canPay({coins:cs.coins})){toast('Not enough coins for this attack');return}
+/* The deployment charges GOLD and OIL, and takes the men. ref01's cost strip carries two figures side by side, a
+   gold coin and an amber teardrop, and ref18's labelled Resources panel names that teardrop Oil (both frames read at
+   full size: DECISIONS 242). MA 3 therefore charges two resources here, and the line prints the two it takes.
+
+   The gold rate is the one this screen already had: 1% of the power sent. THE OIL RATE IS A RECONSTRUCTION, not a
+   frame fact. Every unit row in ref01 reads 0, so the only deployment frame shows the empty state, and no frame in
+   the set shows a committed deployment. The rate used is the one this build itself carried before f84730d, 0.2% of
+   the power sent, so the figure has a visible cause in-game and is one constant to replace the day a frame settles
+   it. The distance term that used to ride on top (p x 0.002 x days/900) is NOT restored: at twelve days it is 1.3%
+   of the figure and the frame cannot say whether it exists. Iron and food are not charged. */
+function atCost(){const p=atPower();return{coins:Math.ceil(p*.01),oil:Math.ceil(p*.002)}}
+function atGo(){const p=atPower();if(!p){toast('Send at least one unit');return}const cs=atCost();if(!canPay(cs)){toast('Not enough '+(S.coins<cs.coins?'gold':'oil')+' for this attack');return}
   const f=fl(AT.iso);if(f.alliance||f.pact){if(!confirmBreak()){return}}
-  pay({coins:cs.coins});const u={};UNITS.forEach(x=>{u[x.id]=AT.u[x.id]||0;S.units[x.id]-=u[x.id]});const d=atkDays(AT.iso);S.q.push({t:'attack',iso:AT.iso,u,left:d,call:S.callBonus});toast('Army marching on '+CD[AT.iso].name+': arrives in '+d+' days');closeMain();updHUD();try{drawMap()}catch(e){}}
+  pay(cs);const u={};UNITS.forEach(x=>{u[x.id]=AT.u[x.id]||0;S.units[x.id]-=u[x.id]});const d=atkDays(AT.iso);S.q.push({t:'attack',iso:AT.iso,u,left:d,call:S.callBonus});toast('Army marching on '+CD[AT.iso].name+': arrives in '+d+' days');closeMain();updHUD();try{drawMap()}catch(e){}}
 function confirmBreak(){const f=fl(AT.iso);f.pact=false;f.alliance=false;window._relWhy='You broke your treaties to attack '+CD[AT.iso].name;try{rel(AT.iso,-30)}finally{window._relWhy=''}toast('You broke your treaties to attack');return true}
 function showBattle(r){const c=CD[r.iso];let rows='';UNITS.forEach(u=>{if(r.lost[u.id])rows+='<div class="row" style="height:40px;margin-bottom:5px;font-size:21px"><span>'+u.n+'</span><span class="red">-'+fc(r.lost[u.id])+'</span></div>'});
   infoModal(r.win?'Victory! '+c.name+' is yours':'Defeat at '+c.name,'<p class="pt">'+(r.win?'Your army broke their defence ('+fmt(r.att)+' against '+fmt(r.def)+'). The country joins yours: its people and treasury are now yours.':'Your army was not strong enough ('+fmt(r.att)+' against '+fmt(r.def)+'). The survivors came home.')+'</p><div class="pt">Losses</div>'+(rows||'<p class="pt">None.</p>'),r.win?'doc':'man')}
@@ -1977,7 +1985,10 @@ function renderSheet(){
 function renderAttack(){const c=CD[AT.iso];
   const L=['inf','apc','heli','sub','carr'],R=['can','tank','bomb','ship'];
   const row=id=>{const u=UBYID[id];return '<div class="urow"><div class="ua">'+unitArt(u.art,88,52)+'</div><div class="un">'+u.n+':</div><input class="numin" id="an_'+id+'" type="number" min="0" max="'+S.units[id]+'" value="0" oninput="atSet(\''+id+'\',this.value,1)"><div class="upbtn" onclick="atSet(\''+id+'\','+S.units[id]+')">'+ic('up',16)+'</div><input type="range" id="as_'+id+'" min="0" max="'+S.units[id]+'" step="1" value="0" oninput="atSet(\''+id+'\',this.value)"></div>'};
-  let h='<div class="atk"><div class="ahd"><div class="side">'+flag(MY,26,17)+'<span>United States</span></div><b class="vs">VS</b><div class="side">'+flag(AT.iso,26,17)+'<span>'+c.name+'</span></div><div class="odds"><div class="obar"><i id="atbar"></i><u></u></div><div id="atodds"></div></div></div>'
+  /* ref01 measured: the band is three translucent dark rounded panels - the two flags with their names, the gold VS
+     between them, and a third carrying the comparison bar with a circular (i) at the bar's right end. The rects, the
+     fill and the bar are the frame's, scaled to the 81px band this screen keeps (DECISIONS 242). */
+  let h='<div class="atk"><div class="ahd"><div class="side">'+flag(MY,44,26)+'<span>United States</span></div><b class="vs">VS</b><div class="side">'+flag(AT.iso,44,26)+'<span>'+c.name+'</span></div><div class="odds"><div class="obarw"><div class="obar"><i id="atbar"></i><u></u></div><div class="ati" id="ati73" title="How this cost is worked out" onclick="if(window.SET73&&SET73.info)SET73.info()">i</div></div><div id="atodds"></div></div></div>'
    +'<div class="ucols"><div class="ucol">'+L.map(row).join('')+'</div><div class="ucol">'+R.map(row).join('')+'</div></div>'
    +'<div class="afoot"><div class="cost">Cost: <span id="atc1"></span><span id="atc2"></span></div><div class="btn teal" onclick="openMil()">Cancel</div><div class="btn gold two" id="atgo" onclick="atGo()">Attack<span class="sub">'+ic('clock',14)+atkDays(AT.iso)+' d.</span></div></div></div>';
   fshow('attack',h,{full:1});setNav(null);atUpd()}
@@ -7252,16 +7263,19 @@ m.addEventListener('pointerup',function(e){try{if(!S||!S.pick||!d0||Math.hypot(e
 (function(){try{
 /* One currency, because one is what this screen charges. The iron, food and oil this used to return were the
    figures the four-currency line printed and the supplies the old refusal demanded; both are gone. */
-function need50w(){const p=atPower(),cs=atCost();return{p:p,coins:cs.coins}}
+function need50w(){const p=atPower(),cs=atCost();return{p:p,coins:cs.coins,oil:cs.oil}}
 const _au=atUpd;atUpd=function(){_au.apply(this,arguments);try{const n=need50w(),have={coins:S.coins},short=[];
  /* the short list is what dims the Attack button, so it must be built from the one currency that is charged:
     gold. It used to be built by walking coins, iron, food and oil, and with those charges gone that walk would
     have marked an attack unaffordable for supplies the screen no longer takes. */
+ /* Both charges are on the line and both are in the short list, because both are taken: a figure the strip prints
+    and the refusal does not read would be the old defect in the other direction. ref01's strip is where the second
+    figure comes from (DECISIONS 242); its rate is a reconstruction, see atCost(). */
  if(n.p&&n.coins>have.coins)short.push('gold');
+ if(n.p&&n.oil>(S.res.oil||0))short.push('oil');
  const c1=$('#atc1'),c2=$('#atc2');
- if(c1)c1.innerHTML='<span style="'+(short.length?'color:#ff9a9a;font-weight:700':'')+'">'+ic('coin',18)+fc(n.coins)+(short.length?' (have '+fc(have.coins)+')':'')+'</span>';
- if(c2)c2.innerHTML='';
- const sp=(c1&&c1.parentNode)?c1.parentNode:null;if(sp){sp.style.fontSize='12px'}
+ if(c1)c1.innerHTML='<span style="'+(n.p&&n.coins>have.coins?'color:#ff9a9a;font-weight:700':'')+'">'+ic('coin',18)+fc(n.coins)+'</span>';
+ if(c2)c2.innerHTML='<span style="'+(n.p&&n.oil>(S.res.oil||0)?'color:#ff9a9a;font-weight:700':'')+'">'+ic('oil75',18)+fc(n.oil)+'</span>';
  const od=$('#atodds');if(od)od.textContent=n.p?'Sent force '+fmt(n.p*(1+rbonus('war')+S.callBonus))+' vs their whole army '+fmt(CD[AT.iso].army*1.25):'Pick units to send';
  const go=$('#atgo');if(go){const off=!n.p||short.length;go.style.opacity=off?'.5':'';go.title=!n.p?'Pick at least one unit':short.length?'Short of '+short.join(', '):''}
  }catch(e){}};
@@ -10918,7 +10932,7 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261208190000"><link rel="stylesheet" href="prem/kit60.css?v=20261208190000"><link rel="stylesheet" href="prem/look1.css?v=20261208190000"><script src="prem/strings_en.js?v=20261208190000"></script><script src="prem/prem_data.js?v=20261208190000"></script><script src="prem/prem60.js?v=20261208190000"></script><script src="prem/kit60.js?v=20261208190000"></script><script src="prem/end60.js?v=20261208190000"></script><script src="prem/sum13.js?v=20261208190000"></script><script src="prem/ma3b.js?v=20261208190000"></script><script src="prem/un80.js?v=20261208190000"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261208190000"><link rel="stylesheet" href="prem/kit60.css?v=20261208190000"><link rel="stylesheet" href="prem/look1.css?v=20261208190000"><link rel="stylesheet" href="prem/deploy75.css?v=20261208190000"><script src="prem/strings_en.js?v=20261208190000"></script><script src="prem/prem_data.js?v=20261208190000"></script><script src="prem/prem60.js?v=20261208190000"></script><script src="prem/kit60.js?v=20261208190000"></script><script src="prem/end60.js?v=20261208190000"></script><script src="prem/sum13.js?v=20261208190000"></script><script src="prem/ma3b.js?v=20261208190000"></script><script src="prem/un80.js?v=20261208190000"></script><!--/prem60-->
 <style id="xb83">/* pk83: the X sits inside the dialog box instead of hanging off the corner, where an ancestor clipped it and the top bar took the press. Last rule in the page, so it wins over the corner offsets set earlier. */
 html body .dlg .xb,html body .dlg.sheet>.xb{top:6px!important;right:6px!important}
 @media (max-width:600px){

@@ -6,7 +6,7 @@ const CORE=["index.html","manifest.webmanifest","icon-192.png","icon-512.png",
  "prem/early60.js","map3/map3.js","map3/dossier3.js","map3/fix3.js","prem/p3.js","prem/nuc65.js","prem/res71.js",
  "prem/battle73.js","prem/setup73.js","prem/occ74.js","prem/ui70.js","prem/strings_en.js","prem/prem_data.js","prem/prem60.js",
  "prem/kit60.js","prem/end60.js","prem/sum13.js","prem/ma3b.js","prem/un80.js","prem/early60.css","prem/ui70.css",
- "prem/prem60.css","prem/kit60.css","prem/look1.css","prem/mig59.js"
+ "prem/prem60.css","prem/kit60.css","prem/look1.css","prem/deploy75.css","prem/mig59.js"
 ];
 /* scripts and stylesheets are requested by the page with ?v=<build>, so a stale copy cannot be served: the URL only exists in this build's cache */
 const STAMPED=CORE.filter(f=>/\.(js|css)$/.test(f)).map(f=>f+V);
