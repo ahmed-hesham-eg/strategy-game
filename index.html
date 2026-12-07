@@ -2281,6 +2281,11 @@ function labels6(k){const rects=[];
   o+='</g>';if(S.cmode&&k>=.46&&l.full)o+=cmIcons({iso:l.id},l.cx,l.cy+l.fs+6)});
  return o}
 /* ================= EXTRAS: budget, central bank, elections, spies, refugees, UN, disasters, black market ================= */
+function runElection(day){const X=ex();X.elecs++;X.nextElec=day+120;const sc=S.appr+X.camp;X.camp=0;if(sc>=50){X.wins++;S.appr=Math.min(100,S.appr+4);S.opp=Math.max(5,100-Math.round(sc));popup('Election won','<p class="pt">You won with a score of '+Math.round(sc)+'. Opposition: '+Math.max(5,100-Math.round(sc))+'% of seats.</p>')}else{Object.keys(S.min).forEach(k=>S.min[k]=Math.max(0,S.min[k]-1));S.appr=45;popup('Election lost','<p class="pt">Your coalition fell. Every ministry loses one level and approval resets to 45. Rebuild trust.</p>')}}
+/* settleElec: a save whose due date has already passed settles exactly ONE election on load, and the next
+   due date is set forward from the day the save was loaded - never counted backwards from an old date, and
+   never a run of elections for the days that were missed. */
+function settleElec(){const X=ex();if(!(X.nextElec<=S.day))return false;runElection(S.day);return true}
 function ex(){if(!S.x)S.x={debt:0,infl:2.4,rate:3,pidx:1,nextElec:S.day+120,camp:0,spy:0,ref:0,rpol:'open',un:null,unNext:S.day+90,sanc:0,dis:null,pan:null,disNext:S.day+80,bm:0,prop:0,elecs:0,wins:0,hist:[]};return S.x}
 function UNIT(){const p=perDay().coins;return Math.max(2000,Math.round(Math.abs(p)*30/500)*500)}
 Object.assign(ICONS,{
@@ -2306,7 +2311,7 @@ function openNation(tab){tab=tab||S.ntab||'bud';S.ntab=tab;const X=ex(),U=UNIT()
   if(tab==='bank'){h+=nrow('Inflation',X.infl.toFixed(1)+'%',X.infl>6?'#c0392b':'#2e7d32')+nrow('Price level (trade costs)','x'+X.pidx.toFixed(2))+nrow('Policy interest rate',X.rate.toFixed(1)+'%<span> '+nbtn('-','setRate(-.5)')+' '+nbtn('+','setRate(.5)')+'</span>')
     +nrow('Print money (+'+fmt(U*4)+' coins now, the amount grows with your economy; inflation +1.5)',nbtn('Print','printMoney('+U*4+')','gold'))
     +'<p class="pt">A high rate cools inflation but makes debt dearer and cuts production a little. Low rates and printing push prices up. Above 6% inflation people get angry.</p>'}
-  if(tab==='elec'){const left=X.nextElec-S.day;h+=nrow('Next election in',left+' days')+nrow('Approval now',Math.round(S.appr)+'%')+nrow('Opposition',S.opp+'% of seats')+nrow('Campaign boost (+'+Math.round(X.camp)+')',nbtn('Run ads '+fmt(U),'campaign('+U+')','gold'))+nrow('Elections won / held',X.wins+' / '+X.elecs)
+  if(tab==='elec'){const left=X.nextElec-S.day;const when=left<=0?'today':left===1?'in 1 day':'in '+left+' days';h+=nrow('Next election',when)+nrow('Approval now',Math.round(S.appr)+'%')+nrow('Opposition',S.opp+'% of seats')+nrow('Campaign boost (+'+Math.round(X.camp)+')',nbtn('Run ads '+fmt(U),'campaign('+U+')','gold'))+nrow('Elections won / held',X.wins+' / '+X.elecs)
     +'<p class="pt">You win if approval plus campaign boost is at least 50. Losing a vote cuts every ministry by one level and drops approval to 45. Keep people fed, powered and employed.</p>'}
   if(tab==='spy'){h+=nrow('Spy network level',X.spy+' / 5')+nrow('Counter-intelligence','Foreign sabotage chance x'+Math.pow(.85,X.spy).toFixed(2))+nrow('Sabotage success bonus','+'+(X.spy*6)+'%')+nrow('Upgrade network '+fmt(U*(X.spy+1)),X.spy<5?nbtn('Upgrade','spyUp('+U*(X.spy+1)+')','gold'):'Max')
     +nrow('Place an agent in a country',nbtn('Choose','spyAgent()','teal'))+'<p class="pt">Agents report army, relations and alliances. A strong network stops foreign saboteurs and helps your own.</p>'}
@@ -2370,7 +2375,7 @@ function extraTick(){const X=ex(),d=S.day;if(S.over)return;
   if(!X.un&&d>=X.unNext){const hs=Object.values(CD).filter(c=>c.iso!==MY&&!S.cap[c.iso]&&c.army>1e6&&S.rel[c.iso]<35);const t=hs.length?hs[Math.floor(Math.random()*hs.length)]:null;if(t){X.un={iso:t.iso,t:'Sanctions on '+t.name+' for aggression'};popup('UN Security Council','<p class="pt">A vote is open: <b>'+X.un.t+'</b>. Decide in State affairs.</p>')}X.unNext=d+90}
   if(S.cap&&Object.keys(S.cap).length>(X.caps||0)){X.caps=Object.keys(S.cap).length;if(Math.random()<.6){X.sanc=40;popup('UN sanctions','<p class="pt">The world condemns your conquest. Trade costs rise 25% and income falls 15% for 40 days.</p>')}}
   // elections
-  if(d>=X.nextElec){X.elecs++;X.nextElec=d+120;const sc=S.appr+X.camp;X.camp=0;if(sc>=50){X.wins++;S.appr=Math.min(100,S.appr+4);S.opp=Math.max(5,100-Math.round(sc));popup('Election won','<p class="pt">You won with a score of '+Math.round(sc)+'. Opposition: '+Math.max(5,100-Math.round(sc))+'% of seats.</p>')}else{Object.keys(S.min).forEach(k=>S.min[k]=Math.max(0,S.min[k]-1));S.appr=45;popup('Election lost','<p class="pt">Your coalition fell. Every ministry loses one level and approval resets to 45. Rebuild trust.</p>')}}
+  if(d>=X.nextElec)runElection(d);
   }
 /* ---- econ modal extras and HUD button ---- */
 const _em0=econModal;econModal=function(){_em0();const X=ex();const el=document.querySelector('#f2 .sbody');if(el){const add='<div class="sub">Macro</div>'+nrow('Inflation',X.infl.toFixed(1)+'%')+nrow('Debt',fmt(X.debt))+nrow('Refugees',fmt(X.ref*1000))+(X.pan&&X.pan.left>0?nrow('Pandemic','labor -'+Math.round(X.pan.sev*100)+'%','#c0392b'):'')+(X.dis&&X.dis.left>0?nrow('Disaster',X.dis.n,'#c0392b'):'')+(X.sanc>0?nrow('UN sanctions',X.sanc+' d.','#c0392b'):'');el.insertAdjacentHTML('beforeend',add)}};
@@ -2966,6 +2971,7 @@ function svRestore(d){if(!d||d.v!==SV.ver||!CD[d.my]||!d.S||typeof d.S.day!=='nu
 async function svLoad(){try{const t=await WSAVE.get();if(!t)return null;const d=JSON.parse(await svDec(t));if(!d||d.v!==SV.ver||!CD[d.my])return null;return d}catch(e){SV.err='load: '+(e&&e.message||e);return null}}
 function svContinue(){const d=SV.pending;if(!d)return;
   try{svRestore(d)}catch(e){SV.err='restore: '+e.message;toast('The saved game could not be opened. Starting fresh.');return startGame()}
+  try{settleElec()}catch(e){}
   const s=$('#start');s.classList.add('gone');setTimeout(()=>{s.style.display='none'},400);toast('Game loaded. Press play to continue.')}
 async function svInit(){if(ISTEST&&!/svt/.test(location.hash))return;
   try{pruneAutos50()}catch(e){}
