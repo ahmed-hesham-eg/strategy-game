@@ -97,11 +97,22 @@ def main():
         check('the cost of an overrule is in its tooltip', 'overruling' in (sg.get('title') or '').lower(), sg.get('title'))
         sl = d.get('slider') or {}
         check('the slider draws a 16px bar', sl.get('h') == 16, sl)
-        check('Aircraft Carriers is fully visible above the footer',
-              d.get('carrBottom') is not None and d.get('footTop') is not None and d['carrBottom'] <= d['footTop'],
-              {'carrBottom': d.get('carrBottom'), 'footTop': d.get('footTop')})
+        # ref01's own fifth card is clipped by its footer plate, so a fully visible row is now the WRONG answer:
+        # the frame's card tops are 101/181/261/341/421 and its plate starts at 490, so the fifth card is cut by
+        # about 6px. This check fails both ways - over-clipped and not clipped at all, which would mean a band.
+        first = (d.get('tops') or [None])[0]
+        check('the roster starts where the frame\'s does, first card top at 101 (+/-2)',
+              first is not None and abs(first - 101) <= 2, first)
+        clip = None
+        if d.get('carrBottom') is not None and d.get('footTop') is not None:
+            clip = d['carrBottom'] - d['footTop']
+        check('Aircraft Carriers is clipped by 3 to 8px, as the frame clips its own fifth card',
+              clip is not None and 3 <= clip <= 8, {'carrBottom': d.get('carrBottom'), 'footTop': d.get('footTop'), 'clip': clip})
         sc = d.get('scroll') or {}
-        check('the roster does not scroll: every row fits', (sc.get('sh') or 0) <= (sc.get('ch') or 0), sc)
+        # The roster is allowed to overflow by the same 3-8px the footer clips, because the frame clips its own
+        # fifth card. A tighter check would fail the frame; a looser one would pass a screen with a scrollbar.
+        over = (sc.get('sh') or 0) - (sc.get('ch') or 0)
+        check('the roster overflows by 3 to 8px, the frame\'s own clip, not a scrollbar', 3 <= over <= 8, sc)
         check('the readiness/upkeep line is off by default', d.get('mil') is False, d.get('mil'))
         check('the gem rush and the cost explanation stayed on the screen', d.get('rush') is True and d.get('go') is True, {'rush': d.get('rush'), 'go': d.get('go')})
         # the flag: on, the line returns; off, it goes again

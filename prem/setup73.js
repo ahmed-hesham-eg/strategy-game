@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('setup73.js@20261207231359');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('setup73.js@20261207231506');/*bld*/
 /* MA 3 parity: the ATTACK SETUP screen, reshaped to Ahmed's own recording (catalogue
    MA3_AHMED_RECORDING_ATTACK_01, frames a_071 and a_075). Decision 78 in DECISIONS.md.
    SEEN in the footage and built to it: the two-sided header with both flags and names, a comparison bar
@@ -26,7 +26,12 @@ try{var st=document.createElement('style');st.id='s73css';st.textContent=[
     the odds box, so at a wide viewport it painted below the header's bottom border and over the first
     unit row. Both boxes now take the height their own content needs; nothing is clipped and nothing is
     painted outside the border at any width. */
- 'html body .atk .ahd{height:auto!important;min-height:44px}',
+ /* ref01's header is one photo banner: 93px of picture plus 8px of shadow, with the VS strip, the progress bar and
+    an info button drawn on top. Our header is flat, and the frame's picture is an art call that is not being made
+    here - what is matched is the GEOMETRY, so the roster starts where the frame's does. 81 here plus the 20px
+    signer line under it puts the first card top at 101, which is exactly the frame's first card top, and the
+    frame's own fifth card then clips against the footer plate by about 6px - parity, not a regression. */
+ 'html body .atk .ahd{height:81px!important;min-height:81px!important;align-items:center}',
  'html body .atk .odds{height:auto!important;min-height:32px;padding-top:2px;padding-bottom:4px;overflow:visible}',
  /* ref01 measured: a unit card is 75 tall with a 5px gap under it, so nine rows sit in a 396px roster and the
     ninth is fully visible. Ours was a 68 card plus a 23 gap - the gap was the per-row Limit caption this file
