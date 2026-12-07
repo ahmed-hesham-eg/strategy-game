@@ -10235,4 +10235,33 @@ html body .dlg.bdlg,html body .dlg.armydlg,html body .dlg.res,html body .dlg.mil
  if(document.readyState!=='loading')mk();else document.addEventListener('DOMContentLoaded',mk);
 })();
 </script>
+<script>
+/* geo148: the country sheet's geometry, measured off ref21 and ref22 at 1280x576 (DECISIONS 142-146).
+   Panel 779x377 (60.9vw), title strip floating above the panel's top edge with the flags hanging off the
+   panel's corners, a plain 30px stats row, 145x75 tiles with the caption UNDER them, and the frame's 105px
+   of empty panel at the bottom kept as padding rather than filled. */
+(function(){try{
+var st=document.createElement('style');st.id='geo148';st.textContent=[
+'html body .dlg.sheet{width:min(60.9vw,1170px)!important;overflow:visible!important}',
+'@media (max-width:700px){html body .dlg.sheet{width:calc(100% - 14px)!important}}',
+'html body .dlg.sheet>.bn{position:absolute!important;left:50%!important;top:calc(0px - clamp(30px,3.9vw,75px))!important;transform:translateX(-50%)!important;width:72%!important;height:clamp(26px,3.13vw,60px)!important;min-height:0!important;margin:0!important;padding:0 18px!important;flex:none!important;z-index:2}',
+'html body .dlg.sheet>.m3fl{position:absolute!important;top:calc(0px - clamp(36px,4.7vw,90px))!important;width:clamp(46px,6.9vw,132px)!important;height:auto!important;aspect-ratio:1.17!important;z-index:3;filter:drop-shadow(0 2px 3px #000a);line-height:0}',
+'html body .dlg.sheet>.m3fl svg{width:100%!important;height:100%!important}',
+'html body .dlg.sheet>.m3l{left:calc(0px - clamp(4px,0.7vw,14px))!important;transform:rotate(-8deg)}',
+'html body .dlg.sheet>.m3r{right:clamp(1px,0.26vw,5px)!important;transform:rotate(8deg)}',
+'html body .dlg.sheet .stats{height:auto!important;min-height:clamp(20px,2.34vw,45px)!important;margin:clamp(1px,0.26vw,5px) 0 0!important;padding:0!important;font-size:clamp(11px,1.55vw,20px)!important;gap:clamp(8px,1.4vw,26px)!important;background:none!important;border:0!important}',
+'html body .dlg.sheet .sbody{padding:0 3% 13.5%!important;overflow:visible!important}',
+'html body .dlg.sheet .agrid{column-gap:6.85%!important;row-gap:clamp(8px,1.8vw,34px)!important;margin-top:clamp(8px,1.8vw,34px)!important;padding-top:0!important}',
+'html body .dlg.sheet .agrid .th{aspect-ratio:1.933!important;height:auto!important}',
+'html body .dlg.sheet .agrid .cap{margin-top:clamp(3px,0.39vw,8px)!important;min-height:0!important;height:auto!important;font:600 clamp(10px,1.02vw,19px)/1.15 Georgia,serif!important;color:#5b4a2c}',
+'@media (max-width:700px){html body .dlg.sheet>.bn{width:84%!important;height:26px!important;top:-30px!important;padding:0 10px!important}html body .dlg.sheet>.m3fl{width:46px!important;top:-34px!important}html body .dlg.sheet .stats{font-size:11px!important;gap:8px!important;min-height:22px!important}html body .dlg.sheet .sbody{padding:0 8px 12%!important}html body .dlg.sheet .agrid{column-gap:6px!important;row-gap:10px!important;margin-top:10px!important}html body .dlg.sheet .agrid .cap{font-size:10px!important}}'
+].join('');document.head.appendChild(st);
+/* the flags are built into .bn by the m9sheet16 wrapper; an absolutely positioned child cannot be anchored to
+   the panel while its parent is absolutely positioned too, so move them up to the panel after every render. */
+var _rs148=renderSheet;renderSheet=function(){var r=_rs148.apply(this,arguments);try{
+  var d=document.querySelector('.dlg.sheet');
+  if(d){d.querySelectorAll('.bn .m3fl').forEach(function(f){d.appendChild(f)})}
+}catch(e){console.log('geo148',e)}return r};
+}catch(e){console.log('geo148',e)}})();
+</script>
 </body></html>
