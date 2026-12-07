@@ -37,6 +37,25 @@ A screen's parity verdict is a pixel diff against the reference: the differing p
 
 When a screen's figure reaches zero, or a small number that is understood, that screen's own figure becomes an absolute threshold for that screen, and only for that screen.
 
+**The panel is the comparison; the frame is context.** The frame repeats to 977 pixels of noise across two fresh loads of the same build, so a frame-level baseline would carry that floor and every regression argument built on it would be ambiguous. The panel repeats to zero. A whole-frame figure can be quoted as context and cannot be the number a gate acts on.
+
+**The first parity figure this project reproduced (lane 6, 2026-12-07: ref15.jpg against the 20261207290000 capture of the war page, both 1280x576, threshold 16).** Five rows of the parity lane's table were re-run on `tests/diff.py` and landed on the lane's own counts to the pixel:
+
+| row | rect x,y,w,h | count | share |
+|---|---|---|---|
+| whole frame | 0,0,1280,576 | 570,596 of 737,280 | 77.3920% |
+| sheet panel, photographs included | 271,107,780,371 | 176,769 of 289,380 | 61.0854% |
+| sheet panel minus the eight photographs | 271,107,780,371 | 100,512 of 209,292 | 48.0248% |
+| tiles grid minus the eight photographs | 294,166,733,202 | 48,678 of 67,978 | 71.6085% |
+| the eight photographs alone | 8 rects of 141x71 | 76,257 of 80,088 | 95.2165% |
+
+The two excluded rows were computed on the pre-gap-fix photograph set, and the lane is restating them on the aligned set, which gives 98,975 of 208,164 = 47.5466% for the panel and 47,141 of 66,850 = 70.5176% for the grid. The panel figure is unaffected: it includes the photographs.
+
+**Two traps the reproduction exposed, both found by re-running the numbers rather than by reading them.**
+
+- **An excluded row must name the rect set it was computed on.** The same panel rect gives 176,769 with no exclusion, 100,512 with the pre-gap-fix photograph rects and 98,975 with the rects aligned to the reference's cards. Three different numbers for one region, and only the rect set says which is which. The pre-gap-fix rects leave the foot of every row-2 photograph inside the compared area, which is why they read higher.
+- **A rects file that holds two rectangles for the same region must say which row used which.** The tiles grid appears as 294,166,733,202 (historical) and 294,166,733,216 (corrected). The 71.61 row is the historical one; the corrected rect reads 68.09 on the same photographs. A later reader who picks the other one gets a different number and no warning.
+
 Behaviour gates are not retro-fitted to this: the two war gates and the missions chevron gate test what a control does, not what it looks like, and they stay as they are.
 
 ## The sheet's skin is prem/look1.css, and it wins with :not(#z)
