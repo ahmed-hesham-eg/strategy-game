@@ -13,10 +13,12 @@ Points come from tests/pick17_points.json, the integrator's own seeded run (mulb
 
 DEFAULT RUN - cheap, well under a minute per viewport. The four cases the integrator vouched for
 plus the control in the other direction:
-  390 #3   (237,222) nearest Sweden 2px, live build selected Finland  -> must select SWE
-  390 #9   (193,289) nearest Denmark 2px, live build selected Germany -> must select DNK
-  1280 #7  (599,326) nearest France 2px, live build selected Italy    -> must select FRA
-  1280 #5  (553,490) nearest Ghana 2px, live build selected Ghana     -> must keep selecting GHA
+  390 #3   (234,223) nearest Sweden 1px, live build selected Finland  -> must select SWE   (margin 6.41px)
+  390 #9   (196,285) inside Denmark, nearest other country 6.41px     -> must select DNK   (margin 6.41px)
+  1280 #7  (593,322) nearest France 1px, live build selected Italy    -> must select FRA   (margin 7.00px)
+  1280 #5  (556,489) inside Ghana, nearest other country 7.00px       -> must keep selecting GHA (margin 7.00px)
+These four are the integrator's seeded points moved the smallest distance that gives them a margin of at
+least 6px (SEED below says where each came from and why). Every row prints its margin.
 Every other trial in the JSON for that size is also tapped and printed, but does not decide PASS or
 FAIL: the integrator's nearest column is its own approximation and can differ by a pixel or two.
 Rows are written to --out (a JSON next to the points file) after every tap, so a killed run leaves
@@ -77,6 +79,19 @@ os.environ.setdefault('PORT', '9996')
 PTS = json.load(open(os.path.join(HERE, 'pick17_points.json')))
 GROUP = [s for s in PTS if s['size'] == SIZE]
 ASSERT = {('390x844', 3): 'SWE', ('390x844', 9): 'DNK', ('1280x800', 7): 'FRA', ('1280x800', 5): 'GHA'}
+# pk123 seed quality (G17): an assertion is only an assertion if the tap is far enough from every other
+# country that a 1px difference in how the map rasterises cannot flip the answer. margin_px is the distance
+# from the tap to the nearest pixel of any country other than the one the row must select; every asserted
+# row now needs at least 6px of it. The points in pick17_points.json are the integrator's own seeded run and
+# are left untouched; these four are the same cases moved the smallest distance that gives them a margin.
+#   390 #3   (237,222) margin 3.83 -> (234,223) margin 6.41   still open water, Sweden 1px away
+#   390 #9   (193,289) margin 2.00 -> (196,285) margin 6.41   still inside Denmark; the old point sat 1px
+#            inside Denmark with Sweden 2px off and flipped DNK/SWE on the published head
+#   1280 #5  (553,490) margin 4.41 -> (556,489) margin 7.00   still inside Ghana
+#   1280 #7  (599,326) margin 2.83 -> (593,322) margin 7.00   still open water, France 1px away
+SEED = {('390x844', 3): (234, 223), ('390x844', 9): (196, 285),
+        ('1280x800', 5): (556, 489), ('1280x800', 7): (593, 322)}
+MINMARGIN = 6.0
 
 HELP = r"""
 window.P17=(function(){
@@ -103,7 +118,21 @@ window.P17=(function(){
  function opensea(){ var M=maprect();
   for(var y=M[1]+20;y<M[3]-20;y+=17){ for(var x=M[0]+20;x<M[2]-20;x+=17){
    if(under(x,y).length) continue; var nn=nearest(x,y); if(!nn.iso) return {x:x,y:y,d:'>44'}; } } return null; }
- return {nearest:nearest,under:under,border:walk,edge:edge,opensea:opensea,inside:inside,rectof:rectof,maprect:maprect};
+ function iso1(x,y){ var u=under(x,y); return u.length?u[0]:null; }
+ /* pk123 seed quality: how far the tap is from any country other than the one it must select, in px.
+    Built from a (2*cap+1)^2 grid of elementsFromPoint around the tap and an 8-connected distance transform
+    seeded on every cell that belongs to a different country. A gap cell is not an obstacle: the point may sit
+    in open water and still be a stable case, as long as the nearest OTHER country is at least the margin. */
+ function margin(x,y,want,cap){ cap=cap||10; var h=2*cap+1,g=[],d=[],q=[],i,j,v;
+  for(j=0;j<h;j++){ var row=[]; for(i=0;i<h;i++){ row.push(iso1(x-cap+i,y-cap+j)); } g.push(row); }
+  for(j=0;j<h;j++){ var dr=[]; for(i=0;i<h;i++){ dr.push(-1); } d.push(dr); }
+  for(j=0;j<h;j++){ for(i=0;i<h;i++){ v=g[j][i]; if(v&&v!==want){ d[j][i]=0; q.push([i,j]); } } }
+  var D=[[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.4142],[1,-1,1.4142],[-1,1,1.4142],[-1,-1,1.4142]],head=0;
+  while(head<q.length){ var c=q[head++],cd=d[c[1]][c[0]];
+   for(var k=0;k<8;k++){ var nx=c[0]+D[k][0],ny=c[1]+D[k][1]; if(nx<0||ny<0||nx>=h||ny>=h)continue;
+    var nd=cd+D[k][2]; if(d[ny][nx]<0||nd<d[ny][nx]){ d[ny][nx]=nd; q.push([nx,ny]); } } }
+  var m=d[cap][cap]; return m<0?null:+m.toFixed(2); }
+ return {nearest:nearest,under:under,border:walk,edge:edge,opensea:opensea,inside:inside,rectof:rectof,maprect:maprect,iso1:iso1,margin:margin};
 })(); 1
 """
 
@@ -158,10 +187,11 @@ def settle(b, tries=30):
 def one(b, x, y, expect, label, note=''):
     b.ev(RESET); time.sleep(0.1); st = settle(b)
     info = json.loads(b.ev("JSON.stringify({under:P17.under(%d,%d),nearest:P17.nearest(%d,%d)})" % (x, y, x, y)))
+    mg = json.loads(b.ev("JSON.stringify(P17.margin(%d,%d,%s))" % (x, y, json.dumps(expect))) or "null")
     tap(b, x, y); time.sleep(0.55)
     got = json.loads(b.ev(SEL))
     rows.append({'label': label, 'x': x, 'y': y, 'want': expect, 'got': got['sel'], 'k': st['k'],
-                 'pkset': st['set'],
+                 'pkset': st['set'], 'margin_px': mg,
                  'under': info['under'], 'gate_nearest': info['nearest']['iso'],
                  'gate_nearest_px': info['nearest']['d'],
                  'note': note + ('; observed on this tree: %s' % got['sel'] if note else '')})
@@ -170,8 +200,8 @@ def one(b, x, y, expect, label, note=''):
         ok = got['sel'] is None
     else:
         ok = got['sel'] == expect
-    say(ok, '%s (%d,%d): wanted %s, got %s  [under %s, gate nearest %s at %s px]'
-        % (label, x, y, expect, got['sel'], info['under'], info['nearest']['iso'], info['nearest']['d']))
+    say(ok, '%s (%d,%d) margin %spx: wanted %s, got %s  [under %s, gate nearest %s at %s px]'
+        % (label, x, y, '>10' if mg is None else mg, expect, got['sel'], info['under'], info['nearest']['iso'], info['nearest']['d']))
     return ok
 
 b = None
@@ -199,25 +229,36 @@ try:
         for i, t in enumerate(GROUP[0]['trials'], 1):
             exp = ASSERT.get((SIZE, i))
             if exp:
-                one(b, t['x'], t['y'], exp, 'A #%d' % i,
+                sx, sy = SEED.get((SIZE, i), (t['x'], t['y']))
+                one(b, sx, sy, exp, 'A #%d' % i,
                     'integrator table: selected %s (ring %s %spx, nearest %s %spx)'
                     % (t['selected'], t['ring_pick'], t['ring_r'], t['nearest'], t['nearest_d']))
             else:
                 b.ev(RESET); time.sleep(0.1); stx = settle(b)
+                mg = json.loads(b.ev("JSON.stringify(P17.margin(%d,%d,%s))" % (t['x'], t['y'], json.dumps(t['nearest']))) or "null")
                 tap(b, t['x'], t['y']); time.sleep(0.5)
                 got = json.loads(b.ev(SEL))
                 rows.append({'label': 'A #%d (informational)' % i, 'x': t['x'], 'y': t['y'],
-                             'want': None, 'got': got['sel'], 'pkset': stx['set'],
+                             'want': None, 'got': got['sel'], 'pkset': stx['set'], 'margin_px': mg,
                              'live_selected': t['selected'],
                              'ring': t['ring_pick'], 'nearest': t['nearest'], 'nearest_px': t['nearest_d']})
                 flush()
-                lines.append('     #%d (%d,%d) ring %s nearest %s %spx -> %s%s'
-                             % (i, t['x'], t['y'], t['ring_pick'], t['nearest'], t['nearest_d'], got['sel'],
+                lines.append('     #%d (%d,%d) margin %spx ring %s nearest %s %spx -> %s%s'
+                             % (i, t['x'], t['y'], '>10' if mg is None else mg, t['ring_pick'], t['nearest'], t['nearest_d'], got['sel'],
                                 '' if got['sel'] == t['selected'] else ' (differs from the live run)'))
+
+    # A2m: the seed-quality check. A case whose tap is a pixel from another country is not an assertion:
+    # it can flip on a different rasterisation of the same map. Every asserted row must carry 6px or more.
+    mg_bad = [(r['label'], r['margin_px']) for r in rows
+              if r.get('want') and r.get('margin_px') is not None and r['margin_px'] < MINMARGIN]
+    say(not mg_bad, 'A2m. every asserted seed has at least %gpx of margin from any other country (%s)'
+        % (MINMARGIN, 'all clear' if not mg_bad else
+           ', '.join('%s %spx' % (l, m) for l, m in mg_bad)))
 
     # A1b/A1c: the gate itself. A camera move is started and a tap lands inside it - it must select
     # nothing - then the picker is re-framed, settled, and the same pixel must select the right country.
-    px, py, piso = {'390x844': (237, 222, 'SWE'), '1280x800': (599, 326, 'FRA')}[SIZE]
+    # the same tap as A #3 / A #7, so it carries that case's reseeded point (SEED above)
+    px, py, piso = {'390x844': (234, 223, 'SWE'), '1280x800': (593, 322, 'FRA')}[SIZE]
     b.ev(RESET); time.sleep(0.1); settle(b)
     b.ev(UNSETTLE); time.sleep(0.02)
     fm = json.loads(b.ev(STAB))
