@@ -522,18 +522,15 @@ if(/^#p3t55/.test(location.hash)){setTimeout(function(){const out={err:[]};windo
   P3.report('P3T60',out)},4000)}
 })();
 
-/* p3_65_warbtn: the attack screen already exists on page 2 of the country card; add a visible red "Go to war" button on page 1 */
+/* p3_65_warbtn is DELETED, on the parent's instruction after measurement: it injected a #p3war row under the stat row -
+   a red "War" button and a "More: ..." button that stepped the sheet to the next page. The row sat inside a div that the
+   M1 HUD-collapse selector list hides (index.html:9315), so it measured 0x0 with display:none and no route to it: a
+   leftover of an earlier design, not a control. The sheet's page doors are the five pentagons in the bottom bar
+   (sheetPage), which is the reference's own control - pentagon rows 494-570 on ref03/ref15/ref22, 494-575 on ref21 -
+   and they switch the page under a real mouse press. The one rule from this block that still matters is kept: the
+   narrow-width wrap for .dlg .stats. */
 (function(){
- const _r=renderSheet;
- renderSheet=function(){_r();try{
-  const sb=document.querySelector('.dlg .stats');if(!sb)return;
-  const A=P3.isAr();
-  const wl=['More: spy, coup','More: gifts, aid','More: facts','More: relations','Back to diplomacy'];
-  const hh='<span class="btn p3wb" style="background:linear-gradient(#d84a3a,#8a1a1a);color:#fff" onclick="openAttack(SH.iso)">'+ic('swords',14)+' '+'War'+'</span><span class="btn p3wb p3wm" onclick="sheetPage((SH.pg+1)%5)">'+wl[SH.pg]+'</span>';
-  let d=document.getElementById('p3war');if(d){if(d.innerHTML!==hh)d.innerHTML=hh;return}
-  d=document.createElement('div');d.id='p3war';d.className='p3war';d.innerHTML=hh;
-  sb.parentNode.insertBefore(d,sb.nextSibling)}catch(e){}};
- const st=document.createElement('style');st.textContent='.p3war{display:flex;justify-content:center;gap:6px;margin:3px 0 2px}@media(max-width:600px){.dlg .stats{flex-wrap:wrap!important;white-space:normal!important;overflow:visible!important}}.p3wm{background:linear-gradient(#3a7a8a,#1f4a5a);color:#fff;margin-left:4px}.p3wb{display:inline-flex;gap:4px;align-items:center;padding:0 10px;min-height:24px;height:24px;font-size:12px}.p3wt{font-size:11px;color:#2a4a6a;text-decoration:underline}';document.head.appendChild(st);
+ const st=document.createElement('style');st.textContent='@media(max-width:600px){.dlg .stats{flex-wrap:wrap!important;white-space:normal!important;overflow:visible!important}}';document.head.appendChild(st);
  if(/^#p3t65/.test(location.hash)){setTimeout(function(){const out={err:[]};
   try{S.name='T';S.pick=false;beginGame('EGY');closeModal();S.speed=0;openSheet('ISR',0);const b=document.querySelector('#p3war .p3wb');const mb=document.querySelector('#p3war .p3wm');if(mb){mb.click();out.pg1=SH.pg+':'+document.querySelectorAll('.acard').length+' '+[].map.call(document.querySelectorAll('.acard .cap'),function(e){return e.innerText}).join('|');if(!document.getElementById('p3war'))out.err.push('no button on page 2');document.querySelector('#p3war .p3wm').click();out.pg2=SH.pg+':'+document.querySelectorAll('.acard').length;sheetPage(0)}out.btn=b?b.innerText:'none';if(!b)out.err.push('no war button');
    const r=b&&b.getBoundingClientRect();out.vis=r?Math.round(r.bottom)+'/'+innerHeight:0;if(r&&r.bottom>innerHeight)out.err.push('button below screen');
@@ -2270,10 +2267,7 @@ if(/^#p3t83/.test(location.hash)){setTimeout(async function(){const out={err:[]}
   openSheet('IND',0);await sl(200);
   const tg=document.querySelector('.p3embtag');out.start=tg?tg.textContent:'none';
   if(!tg)out.err.push('no start-here badge');else if(lat(out.start).length)out.err.push('start badge latin: '+out.start);
-  const wb=document.querySelector('#p3war .p3wb'),wm=document.querySelector('#p3war .p3wm');
-  out.war=wb?wb.innerText.replace(/\n/g,' '):'none';out.more=wm?wm.innerText:'none';
-  if(!wb)out.err.push('no war button');else if(lat(out.war).length)out.err.push('war button latin: '+out.war);
-  if(!wm)out.err.push('no more label');else if(lat(out.more).length)out.err.push('more label latin: '+out.more);
+  /* the #p3war war/more buttons are gone (deleted as a dead control), so this gate no longer asserts on them */
   closeModal();await sl(150);
   const xb=document.getElementById('p3xbtn');out.xtitle=xb?xb.title:'none';
   if(!xb)out.err.push('no explain button');else if(lat(out.xtitle).length)out.err.push('explain title latin: '+out.xtitle);
