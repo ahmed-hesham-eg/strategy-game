@@ -7,7 +7,7 @@ G5 was re-read on 2026-12-06 against main **7805d9b** (pk108, build 202612064000
 
 ## Open
 
-Next: the medallion row, the right-edge column, the progress bars and the round tile set, then a proper storage model for resources.
+Next: the medallion row, the right-edge column and the round tile set, then a proper storage model for resources.
 - **G1 (economy, storage):** storage is still the patch-based design with no proper model. Not re-audited on fee53f9; status carried from 2026-12-01 and marked unverified.
 - **G4 (war):** the campaign is multi-turn and the front percentage is the war score, but occupation is not modelled and there are no provinces.
 - **G6 (start, tap-to-explain):** audited number by number on 2026-12-06 (pk113). The M7 layer explains the 8 HUD numbers; the lane5 layer is live in `prem/p3.js` (inlined from `src/p3/p3_40_explain.js` when the p3 systems left index.html) with 22 rule groups, long press and the Map layers entry, and it was never dead - what was missing was the measurement. Its own audit (`#p3t40`, twelve screens) reported 77% on 703ff72 and now matches 96% of the numbers on screen with no errors; the seven it still misses are a bare population number (2), one rank blob (3 numbers in one element) and the audit's own leftovers. `tests/explain16.py` passes 13 of 13 at 1920 and 390 and fails 2 of 13 on 703ff72 (coverage 77%). The "?" button is built but the M1 HUD collapse hides it, so the control is Menu -> Map layers -> Explain a number, or long press.
