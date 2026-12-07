@@ -33,7 +33,7 @@ A screen's parity verdict is a pixel diff against the reference: the differing p
 
 - The baseline is stored with its rect, its viewport, its threshold and its reference image, and the gate compares like with like only. A change to any of the four re-baselines explicitly, with the reason recorded, and never counts as a regression.
 - The gate fails on an increase larger than a tolerance stated in the gate itself, and its failure text carries the count, the rect and the threshold, so a red can be acted on without re-running anything.
-- The baseline is trusted only after a same-build, same-state double capture reads the same count. That repeatability has not been measured yet; until it is, a one-pixel increase is not yet evidence of a regression.
+- The baseline is trusted only after a same-build, same-state double capture reads the same count. That repeatability is now measured on the panel: three captures of one build and state at 1280x576, one pair from a single page load four seconds apart and two pairs across fresh loads, read 0 differing at threshold 16 on the panel rect, the largest sub-threshold delta being 5. The whole frame does not repeat: 977 of 737,280 differ across fresh loads (0.1325%, max delta 140), so a frame-level baseline has to carry that floor and the panel stays the stable comparison. Measured on a local build, not the served one.
 
 When a screen's figure reaches zero, or a small number that is understood, that screen's own figure becomes an absolute threshold for that screen, and only for that screen.
 
