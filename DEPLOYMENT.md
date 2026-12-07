@@ -40,6 +40,12 @@ existing heading when the number is taken, and after writing reads the file back
 heading is actually there. It never returns 0 without the heading in the file. Same rule for any report:
 when a guard says it wrote something, read it back and show the heading.
 
+## A war gate asserts outcomes and ranges, never casualties
+
+Measured on 2026-12-07 (lane 6, four replays of one fixture with the same ten taps): Ex sat at 20 every time while Egypt's losses swung 8,375 / 17,063 / 19,140 / 10,341, and the attack strength itself came out 262.5k / 320.6k / 290.3k. The variance is not a roll in the resolution - it is the army available at the instant of ordering, which depends on how many ticks landed between the taps while the defender grew with the days. A gate that taps an arrow and reads the casualty figure is therefore measuring its own timing, not the game.
+
+So: pin the units sent rather than tapping the arrow and hoping the tick lands the same way, and assert outcomes and ranges - win or lose, the front percentage, the control states - never exact casualties and never exact attack strength. Ex does not track casualties at all, so it is not a proxy for them either.
+
 ## The walk from the oath to the front (measured on the served 20261207270000)
 
 Four gates stand between a player and a resolved battle, and each is its own screen. Measured at 1920x993 with a real mouse tap at every step:
