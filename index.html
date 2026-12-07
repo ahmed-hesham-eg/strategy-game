@@ -1436,6 +1436,18 @@ let RB='war';
 function doRes(r,c,inst){const cs=rcost(RB,r,c),gm=Math.max(1,Math.ceil(cs*.5));if(S.rcur){toast('The lab is busy');return}
   if(inst){if(S.gems<gm){toast('Not enough prestige');return}S.gems-=gm;S.rs[RB][r][c]++;S.rdone++;toast('Researched '+RTREE[RB].rows[r][c])}
   else{const dur=Math.max(1,Math.round(cs*(1-.0*rbonus(RB))));S.rcur={b:RB,r,c,left:dur,total:dur};void 0}closeModal();updHUD();renderBranch()}
+/* build23: the bulb opens the Ministry - the eight buildings that belong to no rail category
+   (port, shipyard, railhub, spaceport, lab, bank, barracks, airbase), with Chains one tap away.
+   Embassy is not in here: the reference builds it from the foreign country's own sheet (GAPS G33). */
+function openMinistry(){const ids=BLD.filter(function(x){return x.cat==='x'&&x.id!=='embassy'});
+  let b='<div class="bn"><span>Ministry</span></div><div class="bwrap"><div class="sbody"><div class="bgrid">';
+  ids.forEach(function(x){const n=S.bcnt[x.id]||0,q=S.bq[x.id]||0,r=Object.keys(x.cost)[0];
+    b+='<div class="bcard" onclick="openBuildModal(\''+x.id+'\')"><div class="pcard2"><div class="tip" onclick="event.stopPropagation();infoBld(\''+x.id+'\')">i</div><div class="bcnt">'+fmt(n)+(q?' <span class="grn">+'+q+'</span>':'')+'</div><div class="bart">'+bArt(x.id,100,70)+'</div><div class="bchip">'+ic(r==='coins'?'coin':r,16)+' '+fmt(x.cost[r])+'</div></div><div class="bname">'+x.n+'</div></div>'});
+  b+='</div><div style="text-align:center;font:600 13px Georgia,serif;color:#5a4a28;margin:10px 0 2px">Foreign</div><div class="bgrid">';
+  ['embassy'].forEach(function(id){const x=BYID[id];if(!x)return;const n=S.bcnt[id]||0,q=S.bq[id]||0,r=Object.keys(x.cost)[0];
+    b+='<div class="bcard" onclick="openBuildModal(\''+id+'\')"><div class="pcard2"><div class="tip" onclick="event.stopPropagation();infoBld(\''+id+'\')">i</div><div class="bcnt">'+fmt(n)+(q?' <span class="grn">+'+q+'</span>':'')+'</div><div class="bart">'+bArt(id,100,70)+'</div><div class="bchip">'+ic(r==='coins'?'coin':r,16)+' '+fmt(x.cost[r])+'</div></div><div class="bname">'+x.n+'</div></div>'});
+  b+='</div></div></div><div class="bonus" onclick="openChain()">'+ic('bulb',14)+' Chains</div>';
+  fshow('ministry',dlg(b,{cls:'bdlg',w:'min(70vw,920px)'}),{re:openMinistry})}
 function openChain(){RB='eco';renderBranch()}
 /* ================= ARMY ================= */
 function openArmy(){renderArmy()}
@@ -1656,8 +1668,8 @@ function openRes(full,sel){
 function setNavMain(i){setNav(null);const h=$('#nav').children[i];if(h){h.classList.add('on')}}
 function renderBuild(){
   let b='<div class="bn"><span>'+(BC==='p'?(surplus()<0?'<span style="color:#b01818">Electricity deficit: '+(-surplus())+'</span>':'Electricity surplus: '+surplus())+' '+ic('bolts',16):'Production per day: '+prodLine(BC))+'</span></div><div class="bwrap"><div class="btabs">';
-  CATS.forEach(c=>{b+='<div class="btab'+(BC===c[0]?' on':'')+'" onclick="BC=\''+c[0]+'\';renderBuild()">'+ic(c[1],22)+'</div>'});
-  b+='<div class="btab" onclick="openChain()">'+ic('bulb',22)+'</div></div><div class="sbody"><div class="bgrid">';
+  CATS.filter(function(c){return c[0]!=='x'}).forEach(c=>{b+='<div class="btab'+(BC===c[0]?' on':'')+'" onclick="BC=\''+c[0]+'\';renderBuild()">'+ic(c[1],22)+'</div>'});
+  b+='<div class="btab" onclick="openMinistry()">'+ic('bulb',22)+'</div></div><div class="sbody"><div class="bgrid">';
   BLD.filter(x=>x.cat===BC).forEach(x=>{const n=S.bcnt[x.id];const q=S.bq[x.id]||0;
     const chipT=(function(){const r=Object.keys(x.cost)[0];return ic(r==='coins'?'coin':r,16)+' '+fmt(x.cost[r])})();
     b+='<div class="bcard" onclick="openBuildModal(\''+x.id+'\')"><div class="pcard2"><div class="tip" onclick="event.stopPropagation();infoBld(\''+x.id+'\')">i</div><div class="bcnt">'+fmt(n)+(q?' <span class="grn">+'+q+'</span>':'')+'</div><div class="bart">'+bArt(x.id,100,70)+'</div><div class="bchip">'+chipT+'</div></div><div class="bname">'+x.n+'</div></div>'});
