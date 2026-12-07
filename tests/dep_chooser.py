@@ -7,7 +7,7 @@
 # Run: python3 tests/dep_chooser.py [--game PATH]
 import sys, os, time, json, argparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cdp import B
+from cdp import B, playable
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--game', default=os.environ.get('GAME', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'index.html')))
@@ -49,7 +49,9 @@ total = 0
 for (W, H) in [(1280, 720), (800, 720)]:
     b = B(W, H, 1)
     try:
-        b.go('file://%s' % GAME, 8); time.sleep(1.2); b.ev(BOOT); time.sleep(1.0)
+        b.go('file://%s' % GAME, 8); time.sleep(1.2)
+        playable(b)   # liveness first: a page whose script died cannot pass on absence
+        b.ev(BOOT); time.sleep(1.0)
         b.ev("(function(){S.cap={};S.dep='Cairo';openArmy();return 1})()"); time.sleep(1.0)
         tag = '%dx%d' % (W, H)
         btn = json.loads(b.ev(BTN) or 'null')

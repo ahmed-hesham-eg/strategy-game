@@ -14,7 +14,7 @@ Run: python3 tests/sheet_hidden_reach.py
 """
 import os, sys, json, time, functools, http.server, threading
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cdp import B
+from cdp import B, playable
 
 ROOT = os.environ.get('ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRV = int(os.environ.get('SRVPORT', '10601'))
@@ -69,6 +69,7 @@ def main():
         b = B(w, hh, 1)
         try:
             b.go('http://127.0.0.1:%d/index.html' % SRV, 8); time.sleep(1.2)
+            playable(b)   # liveness first: a page whose script died cannot pass on absence
             b.ev(BOOT); time.sleep(1.0)
             iso = b.ev("(function(){return Object.keys(CD).filter(function(k){return k!==MY})[0]})()")
             name = b.ev("(function(){return CD['%s'].name})()" % iso)
