@@ -117,3 +117,11 @@ Both outcomes were walked, with a fixture each. The resolution screen is `dlg` a
 So there is no rules fault here: Plunder and Annex are greyed with their condition in the label, and a tap on either does nothing. A defeat reads "DEFEAT Egypt VS Libya, Ex: 20 - total 20, losses per side, Front 0% - Occupied 0% - War exhaustion 17%", the inbox line is "Battle lost at Libya. See the report in your inbox.", and `S.war.last` holds {win:false, iso:"LBY", lost:{inf:159126}, att:262545, def:461888, mod:86, d:10, dmg:2796}. The victory reads "VICTORY Egypt VS Libya, Ex: 74 - total 74", Egypt losses 269,452 against Libya's 25,392.
 
 Two fixtures, both named as fixtures and neither a playthrough: `/downloads/pk141_fixture_resourced.json` (the iron-150,000 save with oil 639.64 -> 50,000 and food 450,627 -> 500,000, which loses) and `/downloads/pk141_fixture_victory.json` (the same save with infantry 167,501 -> 400,000, oil 50,000 -> 500,000, food 500,000 -> 1,000,000, iron 150,000 -> 500,000, which wins). Their army and resource figures are not a normal save.
+
+## Evidence rule for colour, tone and pixel claims
+
+A sample is only evidence if both sides are proven to be the same element. A single point, a rect taken from a previous report, or a mean over a region that was not verified to contain the same feature in both frames - none of those are evidence, however many decimal places they carry.
+
+Two failures this cost us on 2026-12-07: a "5-7 unit" face-tone difference that a block-matched detector then measured as 0.0 (1,204 common parchment blocks, median 0.0, mean -0.2, 85.3% within 8 units, mean colour 234,212,175 against 233,212,176), and wood and concrete icon crops that a re-check "confirmed" because it compared against the same wrong rect. When a re-check reproduces an earlier result exactly, that is a reason to doubt the rect, not to believe the result.
+
+Corollary, for measurements of browser behaviour: a rule that produces exactly zero change is not evidence that the rule is wrong, and not evidence that it is right. Check the numbers that would have moved - clientWidth against offsetWidth showed overlay scrollbars, which is why every ::-webkit-scrollbar rule in the resources pass was silently ignored.
