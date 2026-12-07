@@ -5080,6 +5080,7 @@ function snap27(){try{return{at:Date.now(),day:S.day,coins:S.coins,pop:CD[MY].po
 function waits27(){
   const w=[];
   try{
+    if(S.res71&&!S.res71.done&&window.RES71&&RES71.resume)w.push({t:'Battle decision waiting: '+CD[MY].name+' vs '+((CD[S.res71.iso]||{}).name||S.res71.iso),s:(S.res71.win?'you won that battle':'you lost that battle')+(S.res71.day!=null?', day '+S.res71.day:''),go:'RES71.resume()'});
     if(S.scene9){const c=card10(S.scene9);if(c)w.push({t:'Decision waiting: '+c.title,s:(window.decHold9&&decHold9())?'waits for you, no deadline':Math.max(0,scene9Lapse22()-(S.day-S.scene9.d0))+' days left',go:'openScene9()'})}
     const t=window.TENS27&&TENS27.ten();if(t)w.push({t:'Border crisis: '+CD[t.iso].name,s:t.l+' days left',go:'openLeader26(\''+t.iso+'\')'});
     if(!S.rcur&&!S.rcur2)w.push({t:'Your lab is idle',s:'Start a research',go:'openResearch()'});

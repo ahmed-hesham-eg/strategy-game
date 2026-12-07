@@ -136,7 +136,7 @@ function cardHTML(side,id,n,stand,lost){
    card grid has to be built out of flex items with a half-width basis. */
 function colHTML(side,name,rows){
  var h='<div class="r71col" data-side="'+side+'" style="flex:1 1 0;min-width:0">'
-  +'<div class="r71ch" style="font:700 10.5px/1.2 system-ui,-apple-system,sans-serif;text-align:center;margin-bottom:3px;color:#5a4520">'+name+' - Losses</div>'
+  +'<div class="r71ch" style="font:700 10.5px/1.2 system-ui,-apple-system,sans-serif;text-align:center;margin-bottom:3px;color:#5a4520">'+name+' - Survivors / lost</div>'
   +'<div class="r71grid" style="display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start">';
  if(!rows.length)h+='<div class="r71none" style="width:100%;font-size:10.5px;opacity:.7;text-align:center;padding:8px 0">No units</div>';
  rows.forEach(function(x){h+=cardHTML(side,x.id,x.n,x.stand,x.lost)});
@@ -224,10 +224,14 @@ function show(){
 }
 
 /* ---------------- the three buttons ---------------- */
+/* S.res71 means "a decision the game is holding and the player has not answered". The moment a choice is
+   applied the record goes, so it cannot outlive its own war - Retreat ends the war, and a record left behind
+   would be a pending decision with no war to fight it in - and a stale one is never offered again. */
+function answered(R,k){R.done=k;try{if(S.res71===R)S.res71=null}catch(e){}}
 function finish(k){
  var R=S.res71;if(!R)return;
  var iso=R.iso,c=CD[iso];
- if(!c){R.done='gone';closeModal();return}
+ if(!c){answered(R,'gone');closeModal();return}
  if(k==='plunder'&&!R.win){
   toast('You lost this battle. There is nothing to carry off; pull out with Retreat.');
   return;
@@ -235,7 +239,7 @@ function finish(k){
  if(k==='annex'){
   var live=war47of(iso),front=live?(live.front||0):0;
   if(front<100){toast('Annex needs their defence to collapse: the front is at '+front+'% of 100%.');return}
-  R.done='annex';
+  answered(R,'annex');
   if(typeof peace47==='function'){peace47(iso,'land')}
   updHUD();return;
  }
@@ -243,7 +247,7 @@ function finish(k){
   /* nothing but the exit: no end47, no capture, no stores. The war record keeps its front, which is the whole
      point of the control - the next battle continues this war instead of starting at 0. */
   var w0=war47of(iso);
-  R.done='fight';
+  answered(R,'fight');
   closeModal();updHUD();
   toast('Fighting on: the war with '+c.name+' continues at front '+(w0?(w0.front||0):0)+'%.');
   return;
@@ -261,7 +265,7 @@ function finish(k){
   P3.inbox('military','Plundered '+c.name,'Your army carried off '+fmt(take)+' coins'+(got.length?' and '+got.join(', '):'')+' from '+c.name+'. The war is over and no land changed hands.',iso,'General staff');
   toast('Plundered '+fmt(take)+' coins'+(got.length?' and '+got.length+' kinds of stores':'')+' from '+c.name+'.');
  }
- R.done=k;closeModal();updHUD();
+ answered(R,k);closeModal();updHUD();
 }
 
 /* ---------------- build the result from a battle ---------------- */
@@ -332,6 +336,40 @@ function build(it,before){
  return S.res71;
 }
 
+/* ---------------- coming back to a decision the game is still holding ----------------
+   A battle resolves, the result screen is a choice, and the player reloads before answering. The record is in
+   the save, but nothing on the load path looked at it: the choice was gone for good while the state kept it.
+   Two doors lead back now. resume() re-opens the screen from the record, and the "While you were away" panel
+   offers it as a button (index.html, waits27). watchResume() is the second door for the case where that panel
+   does not appear: a bounded watch after a continue, which opens the screen itself as soon as nothing else has
+   the floor - it waits rather than opening over the briefing, because a dialog opened over this one used to be
+   exactly how the decision got lost in the first place. */
+function resume(){
+ var R=(typeof S!=='undefined')?S.res71:null;
+ if(!R||R.done)return false;
+ if(document.getElementById('r71'))return true;
+ try{return !!show()}catch(e){console.log('res71 resume',e);return false}
+}
+var resumeTimer=null,resumeTries=0;
+function watchResume(){
+ try{if(resumeTimer)clearInterval(resumeTimer)}catch(e){}
+ resumeTries=0;
+ resumeTimer=setInterval(function(){
+  var R=(typeof S!=='undefined')?S.res71:null;
+  if(!R||R.done||document.getElementById('r71')||++resumeTries>70){clearInterval(resumeTimer);resumeTimer=null;return}
+  var f2=document.getElementById('f2');
+  if(f2&&f2.children.length)return;   /* the away briefing has the floor: wait for the player to close it */
+  resume();
+ },700);
+}
+(function(){
+ try{
+  if(typeof window.svContinue!=='function')return;
+  var _sc=window.svContinue;
+  window.svContinue=function(){var r=_sc.apply(this,arguments);try{watchResume()}catch(e){}return r};
+ }catch(e){}
+})();
+
 /* the wrapper: after every other resolveAttack wrapper has run, replace the war47 report with this screen.
    It stays out of the way when a test has stubbed showBattle out (the 1000-run probability gates). */
 var _ra=resolveAttack;
@@ -389,7 +427,7 @@ function resolveQueued(iso){
  return {ok:true,iso:it.iso,units:it.u||{},screen:!!document.getElementById('r71'),win:!!(S.res71&&S.res71.win)};
 }
 
-window.RES71={flush:flush,mix:mix,build:build,show:show,finish:finish,defUnits:defUnits,defUnitsExact:defUnitsExact,resolveQueued:resolveQueued,state:function(){return S.res71},demo:function(w){shot71(w?1:0)}};
+window.RES71={flush:flush,mix:mix,build:build,show:show,finish:finish,resume:resume,defUnits:defUnits,defUnitsExact:defUnitsExact,resolveQueued:resolveQueued,state:function(){return S.res71},demo:function(w){shot71(w?1:0)}};
 
 /* ---------------- screenshot hooks (no assertions) ---------------- */
 function shot71(win){
