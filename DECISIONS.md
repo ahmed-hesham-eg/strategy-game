@@ -1777,3 +1777,26 @@ Invariants on a024ea7, both full runs: err [], bad [], stuck 14, live 196 of 240
 - **The gate's own comment had the reference's ratio wrong.** It recorded ref04 as "ratio 1.0", i.e. a world view with the whole world in frame. Measured, ref04 spans about 85 degrees of longitude across 1280px, which at 20 map units per degree is k about 0.75, ratio 4.4 - and it carries ALGERIA, IRAN, NIGER and the rest at that zoom. So 3.2 was below the reference's own ratio as well as below our default; the line was in the wrong place on both sides.
 - **Fix.** 3.2 -> 5.2, k 0.881 at 1280, which is above ref04's 4.4 and below the zoomed frame ref36's ~6. Measured after: at the default zoom 17 text nodes, 6 of them curved names - ALGERIA, LIBYA, EGYPT, NIGER, SUDAN, SAUDI ARABIA - plus IRAQ, SYRIA, IRAN, OMAN and YEMEN on the flat-text path; at k 0.95 the count is 0, so the gate still closes when the map is zoomed in.
 - **Not done, and next.** Ours are bolder than the reference's: weight 500 with a full 1px dark casing reads heavier than the reference's thin letters with a soft edge. That is a type pass on the label code, not part of closing the gate.
+
+## 205. The re-encode at q72 keeps the bake's gain and holds the payload (2026-12-07)
+- **Why.** The four-band bake shipped at 11.0 MB of static art, against 6.33 MB (6,640,481 bytes) for the tree it replaced. That is a payload decision on a phone PWA, not a look decision, so the same baked world was re-encoded at q72 and re-measured.
+- **Method unchanged.** Land patch 0,60,300x284 on ref04 against 0,136,300x284 on ours, land only (sea excluded by `b>r+15 && b>g+8`, luma window 70..240). Reference target: rgb(217.9,188.3,144.1), L 191.42, sd 33.56, macro 20.83, micro 22.28, grad 9.16, biome spread 47.5.
+- **The five statistics, four encodes of the same bake.**
+
+  | build | L | sd | macro | micro | grad | spread | assets/map |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | before the bake | 184.79 | 34.94 | 31.20 | 11.67 | 3.78 | 47.5 | 6.33 MiB |
+  | q90 | 187.84 | 33.45 | 27.94 | 15.62 | 8.84 | 48.1 | 11.0 MiB |
+  | q78 | 187.50 | 33.51 | 27.87 | 16.09 | 9.27 | 45.5 | 7.61 MiB |
+  | q72 (shipped, 2fdc53d) | 187.53 | 33.54 | 27.92 | 16.07 | 9.26 | 45.5 | 6.82 MiB |
+
+- **The gain survives, and the compression costs almost nothing.** Gradient climbs 3.78 -> 9.26 against the reference's 9.16, so the relief that was missing is present at q72. q72 against q90 moves micro by -0.45, macro by -0.02, L by +0.31 and grad by +0.42: no statistic moves more than half a level, which is inside this patch's own noise. The 4.2 MiB came out of the file, not out of the picture.
+- **What is still short.** Micro 16.07 against 22.28 and macro 27.92 against 20.83: the land still reads 6 levels smoother and 7 levels coarser than the reference at the same patch. That is the bake's band structure, not the encoder, and it is the number to attack next if the terrain is revisited.
+- **Payload.** 6.82 MiB is +7% over the 6.33 MiB tree we started from, and the bundle grows by the same. The bake's first cut cost +74%.
+
+## 206. The reference's country names are 23px at 1280, not 30, and they sit across the country's middle (2026-12-07)
+- **The size premise did not hold, and that is the finding.** Read off a 6x grid crop of ref04, ALGERIA's capitals are 23px (vertical extent 24-26px on letters rotated 20-25 degrees along the path), and the word spans about 200px. Ours was 22px caps before this pass, so the reference and ours were already the same size; the first cut of the pass at fs 40 measured 29px caps and a 204px word, 25% over the reference. A 30px letter at 1600 wide is 24px at 1280 (30 x 1280/1600), which is the number that matches here, and it is the likely source of the 30.
+- **Fix.** `labels6(k)`: the size cap in `fsT` 28 -> 32 (23px caps), tracking .42 -> .23 of the size, weight 500 -> 400, casing 1px at .85 opacity -> .85px at .8, all inside the curved `textPath` treatment the reference uses. The fallback pass's cap went 36 -> 32 to stay consistent with it.
+- **Placement.** The baseline moved from below the flag (`cy + fh/2 + 4 + fs*.9`) to the country's middle (`cy + fs*.35`), on both the curved and the flat path. That is where ref04's ALGERIA sits: across the country, not under the pin.
+- **Measured after.** ALGERIA 185.7 x 122.8 at fs 32, SAUDI ARABIA fs 18, IRAN fs 32, LIBYA fs 30, SUDAN fs 17, NIGER fs 30. At the default zoom 17 text nodes and 6 curved names - the same complement as before the pass, so no name was lost to the bigger box - 2 at k .50, 0 at k .95.
+- **Residual.** Our letters still read about half a pixel heavier than the reference's at 3x, and our own flag pin sits inside the word where ref04's does not (ours is the player's country; the reference frame's is not).
