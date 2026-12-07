@@ -2357,10 +2357,21 @@ function labels6(k){const rects=[];
   /* pk97: one cap height for every country at a given zoom (25px at k 0.795, 1280 wide) instead of
      fitting each name to its own country. The old model ran 16-40px on the same camera where the
      reference holds every label within a tenth of 25px. */
-  const fsC=Math.min(64,Math.max(13,39.35*k)),spC=fsC*.16,twC=nm.length*(fsC*.66+spC);const vert=(ph>pw*1.3&&nm.length<=9);
+  /* the collision box used to be an estimate, name.length*(fs*0.66+tracking), and system-ui renders
+     uppercase 6-37px wider than that at these sizes, so two names could clear the test by a few px and
+     still print end to end as one word ("NAMIBIABOTSWA"). The box is now the measured advance at the
+     size the glyphs are actually drawn at, fs*1.08, plus the trailing tracking, and the pad between
+     boxes is 8px, the gap below which two names read as one string. */
+  const advW=(txt,fs,sp)=>{const C=window.__MWC||(window.__MWC=new Map()),key=txt+'|'+fs.toFixed(2)+'|'+sp.toFixed(2);
+   let v=C.get(key);if(v!==undefined)return v;
+   const mx=window.__MCX||(window.__MCX=document.createElement('canvas').getContext('2d'));
+   mx.font='400 '+(fs*1.08).toFixed(2)+'px system-ui,sans-serif';
+   v=Math.ceil(mx.measureText(txt).width+sp*txt.length)+2;if(C.size>6000)C.clear();C.set(key,v);return v};
+  const fsC=Math.min(64,Math.max(13,39.35*k)),spC=fsC*.16,twC=advW(nm,fsC,spC);const vert=(ph>pw*1.3&&nm.length<=9);
   const big=Math.min(m.w,m.h)>=40;
   const tryFit=(fs,sp,tw,curved,strict)=>{const r=vert?[p.x-fh-3,p.y-tw/2,fh+fs+6,tw]:[p.x-tw/2,p.y-fh-3,tw,fh+fs+6];
-   for(let qi=0;qi<rects.length;qi++){const q=rects[qi];if(q.hud)continue;if(r[0]<q[0]+q[2]+4&&r[0]+r[2]>q[0]-4&&r[1]<q[1]+q[3]&&r[1]+r[3]>q[1])return false}
+
+   for(let qi=0;qi<rects.length;qi++){const q=rects[qi];if(q.hud)continue;if(r[0]<q[0]+q[2]+8&&r[0]+r[2]>q[0]-8&&r[1]<q[1]+q[3]&&r[1]+r[3]>q[1])return false}
    const sh=(vert||!curved)?{ang:0,a:0}:lshape(m);const dv=Math.min(fs*1.4,tw/2*Math.abs(Math.sin(sh.ang))+Math.abs(sh.a)*(tw/2)*(tw/2)/k);const re=dv>1?[r[0],r[1]-dv-fs*.25,r[2],r[3]+2*dv+fs*.25]:r;
    if(curved&&!vert&&(Math.abs(sh.ang)>.02||Math.abs(sh.a/k)>1e-4)){const h2=tw/2,bd=sh.a/k,e2=Math.max(-fs*1.2,Math.min(fs*1.2,bd*h2*h2)),ux2=Math.cos(sh.ang),uy2=Math.sin(sh.ang),nx2=-uy2,ny2=ux2,bx2=p.x+sp/2,ex2=Math.abs(Math.sin(sh.ang))*tw*.12,by2=p.y+fh/2+1+fs*.9+ex2;
     const xa=bx2-ux2*h2+nx2*e2,ya=by2-uy2*h2+ny2*e2,xb=bx2+ux2*h2+nx2*e2,yb=by2+uy2*h2+ny2*e2,xc=bx2-nx2*e2,yc=by2-ny2*e2;
@@ -2370,14 +2381,14 @@ function labels6(k){const rects=[];
     const pad=3,_x0=band[0]-pad,_x1=band[0]+band[2]+pad,_y0=band[1]-pad,_y1=band[1]+band[3]+pad;
     let _near=false;for(let fi=0;fi<flgs.length;fi++){const q=flgs[fi];if(q[0]<_x1&&q[0]+q[2]>_x0&&q[1]<_y1&&q[1]+q[3]>_y0){_near=true;break}}
     if(_near)for(let t=0;t<=24;t++){const u=t/24,v=1-u,xx=v*v*xa+2*v*u*xc+u*u*xb,yy=v*v*ya+2*v*u*yc+u*u*yb- fs*.35;for(let fi=0;fi<flgs.length;fi++){const q=flgs[fi];if(xx>q[0]-pad&&xx<q[0]+q[2]+pad&&yy>q[1]-pad&&yy<q[1]+q[3]+pad)return false}}}
-   {const oth=q=>q.id!==id&&re[0]<q[0]+q[2]&&re[0]+re[2]>q[0]&&re[1]<q[1]+q[3]&&re[1]+re[3]>q[1];if(strict&&vert&&flgs.some(oth))return false;const g=[re[0]-4,re[1],re[2]+8,re[3]];if(rects.some(q=>!q.hud&&g[0]<q[0]+q[2]&&g[0]+g[2]>q[0]&&g[1]<q[1]+q[3]&&g[1]+g[3]>q[1]))return false}
+   {const oth=q=>q.id!==id&&re[0]<q[0]+q[2]&&re[0]+re[2]>q[0]&&re[1]<q[1]+q[3]&&re[1]+re[3]>q[1];if(strict&&vert&&flgs.some(oth))return false;const g=[re[0]-8,re[1],re[2]+16,re[3]];if(rects.some(q=>!q.hud&&g[0]<q[0]+q[2]&&g[0]+g[2]>q[0]&&g[1]<q[1]+q[3]&&g[1]+g[3]>q[1]))return false}
    if(ok(re)&&inside(m,p.x,p.y)){rects.push(re);out.push({id,cx:p.x,cy:p.y,fw,fh,tw,name:nm,fs,sp,mine,vert,full:1,ang:sh.ang,bend:sh.a/k,ex:(curved&&!vert)?Math.abs(Math.sin(sh.ang))*tw*.12:0,angO:(ANGOV[id]!==undefined)?ANGOV[id]:0});return true}return false};
   /* pass A: wide tracking, curved then straight; pass B: pk53 tracking and size so no name pk53 showed is ever dropped */
   let done=big&&tryFit(fsC,spC,twC,true,true);
   if(!done)done=tryFit(fsC,spC,twC,false,true);
   if(!done&&vert)done=tryFit(fsC,spC,twC,true);
   if(!done&&big&&vix<vis.length*0.55){const ox=p.x,oy=p.y,OFF=[[0,0],[0,-.22],[-.3,0],[.3,0],[0,.22],[-.3,-.22],[.3,-.22],[-.3,.22],[.3,.22]];const _sp=lshape(m),_ux=Math.cos(_sp.ang),_uy=Math.sin(_sp.ang);for(const _d of [.35,.5]){OFF.push([-_d*_ux,-_d*_uy],[_d*_ux,_d*_uy])}
-    for(const fr of [0.85,0.70]){const f2=fsC*fr,s2=f2*.16,t2=nm.length*(f2*.66+s2);
+    for(const fr of [0.85,0.70]){const f2=fsC*fr,s2=f2*.16,t2=advW(nm,f2,s2);
       for(let oi=0;oi<OFF.length&&!done;oi++){p.x=ox+OFF[oi][0]*pw;p.y=oy+OFF[oi][1]*ph;done=tryFit(f2,s2,t2,true,true)||tryFit(f2,s2,t2,false,true)||(vert&&tryFit(f2,s2,t2,true))}}
     if(!done){p.x=ox;p.y=oy}}
   if(done)return;
