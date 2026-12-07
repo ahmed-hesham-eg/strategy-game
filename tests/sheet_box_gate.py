@@ -7,9 +7,20 @@ captions and the rows under them were drawn outside the parchment, over the map.
 
 What this gate holds, at 1280x720, 1920x993, 800x720 and 390x844:
   - the panel's rect is fully inside the viewport;
-  - every tile caption that renders has its rect inside the panel's rect;
-  - every reason label that renders has its rect inside the panel's rect (a height check alone passes on
-    content drawn over the map, this one does not);
+  - every tile caption that renders is inside the container that shows it: the panel's rect when the body does
+    not scroll, the body's scroll content when it does;
+  - every reason label that renders is inside that same container (a height check alone passes on content
+    drawn over the map, this one does not).
+
+The two content checks used to compare every caption and label against the panel's rect at all four widths.
+That was the right property while the body could not scroll, and it stopped being the property when the phone
+width gave the body its own scroll container (the sheet-phone change: at 390 the panel is 581 tall and the
+body's content 631, so the last row of tiles is below the fold by design). Measured against the panel, those
+two checks were red at 390 on every tree and stayed red, which teaches a reader to ignore them - a red check
+that is always red is worse than no check. So the container is chosen by the body: when scrollHeight exceeds
+clientHeight the content is measured against the body's scroll area (horizontally inside the body's box,
+vertically inside 0..scrollHeight of its content, which is what 'the player can reach it' means), and when it
+does not scroll the measurement is the panel's rect, exactly as before. At 1280, 800 and 1920 nothing changed.
 and at 1280x720, the reference's own numbers (ref21): panel 443 +/-3, body 348 +/-4, no scroll, eight tiles.
 At 1280x720 on a foreign country, the .sub16 status row renders no box at all: it is not in MA 3.
 
@@ -37,7 +48,14 @@ MEASURE = r"""
  var r=d.getBoundingClientRect(),cs=getComputedStyle(d),sc=Math.max(1,innerWidth/1280);
  function shown(e){if(!e)return false;var c=getComputedStyle(e);if(c.display==='none'||c.visibility==='hidden')return false;
    var q=e.getBoundingClientRect();return q.width>0&&q.height>0}
+ var sb=d.querySelector('.sbody');
+ var scrolls=!!(sb&&sb.scrollHeight>sb.clientHeight+1);
+ /* the container that actually shows the content: the body's scroll area when the body scrolls (390), the panel
+    otherwise. See the header: comparing a below-the-fold caption to the panel is not the property at phone width. */
  function outside(e){var q=e.getBoundingClientRect();
+   if(scrolls){var b=sb.getBoundingClientRect();
+     var topInContent=(q.top-b.top)+sb.scrollTop,botInContent=(q.bottom-b.top)+sb.scrollTop;
+     return !(q.left>=b.left-0.5&&q.right<=b.right+0.5&&topInContent>=-0.5&&botInContent<=sb.scrollHeight+0.5)}
    return !(q.left>=r.left-0.5&&q.right<=r.right+0.5&&q.top>=r.top-0.5&&q.bottom<=r.bottom+0.5)}
  var caps=[].slice.call(d.querySelectorAll('.cap')).filter(shown);
  /* the reason label under a caption is the div the renderer puts directly after it (.why is hidden on this sheet by
@@ -46,14 +64,14 @@ MEASURE = r"""
  var whys=[].slice.call(d.querySelectorAll('.acard>.cap+div,.why')).filter(shown);
  var capBad=caps.filter(outside).map(function(e){var q=e.getBoundingClientRect();return [Math.round(q.left),Math.round(q.top),Math.round(q.width),Math.round(q.height)]});
  var whyBad=whys.filter(outside).map(function(e){var q=e.getBoundingClientRect();return [Math.round(q.left),Math.round(q.top),Math.round(q.width),Math.round(q.height)]});
- var sb=d.querySelector('.sbody'),sub=d.querySelector('.sub16');
+ var sub=d.querySelector('.sub16');
  var subBox=null;if(sub&&shown(sub)){var sq=sub.getBoundingClientRect();subBox=[Math.round(sq.width),Math.round(sq.height)]}
  return JSON.stringify({w:innerWidth,h:innerHeight,sc:sc,
   rect:[Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)],bottom:Math.round(r.bottom),
   height:Math.round(r.height/sc),mt:cs.marginTop,maxH:cs.maxHeight,
   tiles:d.querySelectorAll('.acard').length,
   caps:caps.length,capBad:capBad,whys:whys.length,whyBad:whyBad,
-  body:sb?[sb.clientHeight,sb.scrollHeight]:null,
+  body:sb?[sb.clientHeight,sb.scrollHeight]:null,scrolls:scrolls,
   sub:sub?{present:true,box:subBox}:{present:false,box:null}})})()
 """
 
@@ -84,9 +102,10 @@ def run(W, H, iso, tag):
         ck('%s: the panel is inside the window' % tag,
            T >= 0 and d['bottom'] <= H and L >= 0 and L + Wd <= W,
            'panel %s bottom %s viewport %dx%d' % (d['rect'], d['bottom'], W, H))
-        ck('%s: every tile caption is inside the panel' % tag, not d['capBad'],
+        where = "the body's scroll content" if d.get('scrolls') else "the panel"
+        ck('%s: every tile caption is inside %s' % (tag, where), not d['capBad'],
            '%d of %d outside: %s' % (len(d['capBad']), d['caps'], d['capBad'][:4]))
-        ck('%s: every reason label is inside the panel' % tag, not d['whyBad'],
+        ck('%s: every reason label is inside %s' % (tag, where), not d['whyBad'],
            '%d of %d outside: %s' % (len(d['whyBad']), d['whys'], d['whyBad'][:4]))
         return d
     finally:
