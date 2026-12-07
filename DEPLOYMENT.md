@@ -14,6 +14,15 @@
 - Screenshots come from `tests/cdp.py`, whose Chrome launch passes `--hide-scrollbars`. That flag hides every scrollbar in every render, so a missing scrollbar on a screenshot proves nothing about the page: check the scrollbar in the DOM or re-render with `--hide-scrollbars` removed from that launch line before reporting one missing.
 - A screenshot or a measurement waits for the page to settle, because two things land late: the sheet's photo map arrives asynchronously, and a modal fades in over 60ms (`.ov.dim.in60`). A frame shot the instant after a tap catches a half-transparent modal - the attack confirmation was read as see-through at 390 until the same shot was retaken a second later - and a count taken then catches placeholder cards. So: wait about a second after the tap, and require every `.th img` (sheet) or `.atk img` (attack screen) to report `naturalWidth>0` before treating a frame as the shippable state. The same holds for a measurement of a handler, not only of a picture: a reading taken before the layer that wraps a function has run reports the wrong function entirely. On 2026-12-07 the attack confirmation called a snapshot of `window.atGo` taken when its script loaded, so a probe that instrumented `window.atGo` read zero calls while the order really queued - the fault was in the instrument, not the game. Instrument the live function, or read the state the action changed (`S.q`, the treasury), never only a counter attached to a name.
 
+## The verdict on a screen is a pixel diff, and two rules keep it honest (Ahmed, 2026-12-07 16:08)
+
+A screen's parity verdict is a pixel diff against the reference: the differing pixel count, the share of the compared area that differs, and a heatmap. A written triage is no longer a verdict, and a bundle whose proof is three screenshots and a paragraph no longer clears a parity claim. A screen is done when the count is zero on the regions the game state cannot touch.
+
+- **Compare the panel, not the whole frame.** The map, the top bar and the save state differ by design, so a whole-frame diff measures the state rather than the screen.
+- **Where game state touches a figure, pin it or exclude it.** Either reproduce the reference's visible values with a fixture, or exclude that region from the comparison and say which region and why, in the same breath as the number.
+
+Behaviour gates are not retro-fitted to this: the two war gates and the missions chevron gate test what a control does, not what it looks like, and they stay as they are.
+
 ## The sheet's skin is prem/look1.css, and it wins with :not(#z)
 
 The country sheet is not skinned by the rules in index.html. `prem/look1.css` skins `.dlg` with selectors like
