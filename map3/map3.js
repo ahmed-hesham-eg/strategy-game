@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('map3.js@20261207940000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('map3.js@20261207950000');/*bld*/
 /* lane 3 (living map): map3.js
    One canvas layer (#anim3) over the SVG map, pointer-events none. Draws: drifting clouds, day-night tint,
    lit city lights on the night side, war smoke, glowing borders (yours gold, enemies red), event pulses
@@ -105,6 +105,10 @@ function draw(now){
     var ex=V.x+ev.x*k,ey=V.y+ev.y*k;if(ex<-40||ex>W+40||ey<-40||ey>H+40)continue;
     for(var ring=0;ring<3;ring++){var u2=((age*.55+ring/3)%1);cx.strokeStyle=ev.c;cx.globalAlpha=(1-u2)*Math.min(1,(6-age))*.9;cx.lineWidth=2;cx.beginPath();cx.arc(ex,ey,6+u2*26,0,7);cx.stroke()}
     cx.globalAlpha=Math.min(1,6-age);cx.fillStyle=ev.c;cx.beginPath();cx.arc(ex,ey,4,0,7);cx.fill();cx.strokeStyle='#fff';cx.lineWidth=1.2;cx.stroke();
+    /* the ring marks the country's trade partner and stays at every width. The chip is the redundant
+       half: below 900 it collides with its neighbours and with the country names, so the text goes and
+       the ring stays. */
+    if(W<900){cx.globalAlpha=1;continue}
     cx.font='700 11px system-ui,sans-serif';cx.textAlign='center';var lw=cx.measureText(ev.l).width,ly=ey-14,sdir=(ey-14<76)?1:-1,lx=Math.max(lw/2+50,Math.min(W-lw/2-50,ex));for(var tr=0;tr<6;tr++){var hit=0;for(var pl=0;pl<placed.length;pl++){var o=placed[pl];if(Math.abs(o.x-lx)<(o.w+lw)/2+4&&Math.abs(o.y-ly)<18){hit=1;break}}if(!hit)break;ly+=sdir*18}placed.push({x:lx,y:ly,w:lw});if(ly<44)ly=44;if(ly>H-8)ly=H-8;ly=avoid3(lx,ly,lw,cv);ly=names3(lx,ly,lw,cv,now,placed);placed[placed.length-1].y=ly;cx.lineWidth=3;cx.strokeStyle='rgba(0,0,0,.7)';cx.strokeText(ev.l,lx,ly);cx.fillStyle='#fff';cx.fillText(ev.l,lx,ly);cx.globalAlpha=1}
 }
 var NAMES=null;

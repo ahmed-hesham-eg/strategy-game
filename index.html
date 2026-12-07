@@ -745,7 +745,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
-<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261207940000"><script src="prem/early60.js?v=20261207940000"></script><!--/early60-->
+<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261207950000"><script src="prem/early60.js?v=20261207950000"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
@@ -1081,7 +1081,7 @@ const ISTEST=/^#(p3t|eco22|tiles22|arcov22|bld22|start22|res22|pins22|flow|sim|m
 /* ================= DATA ================= */
 const $=s=>document.querySelector(s);
 function nameGate(){const kf=Math.min(MW/7200,MH/3400),kd=Math.max(.22,MW/1560);return Math.max(kf*7.0,kd*1.8)}
-const SEA=[['MEDITERRANEAN',17,34.2],['ATLANTIC OCEAN',-38,30],['PACIFIC OCEAN',-150,25],['INDIAN OCEAN',78,-12],['ARABIAN SEA',65,16],['CARIBBEAN SEA',-76,15],['GULF OF MEXICO',-90,25],['NORTH SEA',3,56],['BLACK SEA',34,43],['RED SEA',38,21],['SOUTH CHINA SEA',113,13],['BAY OF BENGAL',89,14],['ARCTIC OCEAN',-30,78],['SEA OF JAPAN',134,40],['SOUTHERN OCEAN',20,-52],['TASMAN SEA',160,-38],['NORWEGIAN SEA',2,68],['HUDSON BAY',-85,60]];
+const SEA=[['MEDITERRANEAN',17,34.2],['ATLANTIC OCEAN',-38,30],['PACIFIC OCEAN',-150,25],['INDIAN OCEAN',78,-12],['ARABIAN SEA',65,16],['CARIBBEAN SEA',-76,15],['GULF OF MEXICO',-90,25],['NORTH SEA',3,56],['BLACK SEA',34,43],['RED SEA',38,21],['SOUTH CHINA SEA',113,13],['BAY OF BENGAL',89,14],['ARCTIC OCEAN',0,78],['SEA OF JAPAN',134,40],['SOUTHERN OCEAN',20,-52],['TASMAN SEA',160,-38],['NORWEGIAN SEA',2,68],['HUDSON BAY',-85,60]];
 function mproj(lon,lat){lat=Math.max(-58,Math.min(83,lat));const y=Math.log(Math.tan(Math.PI/4+lat*Math.PI/360))*180/Math.PI;return[(lon+180)*20,(135-y)*20]}
 function minv(x,y){const lon=x/20-180;const yy=135-y/20;const lat=(2*Math.atan(Math.exp(yy*Math.PI/180))-Math.PI/2)*180/Math.PI;return[lon,lat]}
 const NAMEFIX={'United States of America':'UNITED STATES','Democratic Republic of the Congo':'D.R. CONGO','Republic of the Congo':'CONGO','United Republic of Tanzania':'TANZANIA','Central African Republic':'C.A.R.','United Arab Emirates':'UAE','Russian Federation':'RUSSIA','South Africa':'SOUTH AFRICA','Saudi Arabia':'SAUDI ARABIA','South Sudan':'SOUTH SUDAN','Burkina Faso':'BURKINA FASO','Ivory Coast':'IVORY COAST','Papua New Guinea':'PAPUA N.G.','Bosnia and Herzegovina':'BOSNIA'};
@@ -1396,10 +1396,13 @@ function paintMap(){if(window.__lk!==undefined&&window.__lk!==V.k){clearTimeout(
   let o='';
   // own / captured outlines
   const w=$('#world');
-  const SB=[];if(k<=nameGate())SEA.forEach(s=>{const [x,y]=mproj(s[1],s[2]);const sx=V.x+x*k,sy=V.y+y*k;if(sx<0||sx>MW||sy<0||sy>MH)return;const fs=Math.max(12,Math.round(38*k)),tk=fs*.22;const wid=t=>t.length*(fs*.66+tk);const words=String(s[0]).split(' ');let lines=[String(s[0])];if(words.length>1&&(sx-wid(words[0])/2<8||sx+wid(String(s[0]))/2>MW-8))lines=words;const wmax=Math.max.apply(null,lines.map(wid)),ax=Math.max(8+wmax/2,Math.min(MW-8-wmax/2,sx));/* the right-hand chrome column (map-layers icon, help, date badge) is drawn over the map at the bottom
+  const SB=[],SP=[];if(k<=nameGate())SEA.forEach(s=>{const [x,y]=mproj(s[1],s[2]);const sx=V.x+x*k,sy=V.y+y*k;if(sx<0||sx>MW||sy<0||sy>MH)return;const fs=Math.max(12,Math.round(38*k)),tk=fs*.22;const wid=t=>t.length*(fs*.66+tk);const words=String(s[0]).split(' ');let lines=[String(s[0])];if(words.length>1&&(sx-wid(words[0])/2<8||sx+wid(String(s[0]))/2>MW-8))lines=words;const wmax=Math.max.apply(null,lines.map(wid)),ax=Math.max(8+wmax/2,Math.min(MW-8-wmax/2,sx));/* the right-hand chrome column (map-layers icon, help, date badge) is drawn over the map at the bottom
    right. A sea name whose block would run into it is lifted clear of the column instead of printing
    over the controls; only names that actually intersect that column move. */
-let sdy=0;const sbot=sy+((lines.length-1)/2)*fs*1.12+fs*.38,schromeTop=MH-236,schromeLeft=MW-210;if(ax+wmax/2>schromeLeft&&sbot>schromeTop)sdy=sbot-schromeTop;lines.forEach((t,li)=>{const ly=sy-sdy+(li-(lines.length-1)/2)*fs*1.12;SB.push([ax-wmax/2-4,ly-fs*1.16,wmax+8,fs*1.3]);o+='<text x="'+ax+'" y="'+ly+'" font-size="'+fs+'" fill="#ffffff" stroke="#0d0904" stroke-opacity=".95" stroke-width="'+(Math.max(2.2,fs*.09)).toFixed(2)+'" paint-order="stroke" stroke-linejoin="round" fill-opacity=".98" filter="url(#lshadow)" text-anchor="middle" letter-spacing="'+tk.toFixed(1)+'" font-family="system-ui,sans-serif" pointer-events="none">'+t+'</text>'})});window.__SB=SB;
+let sdy=0;const sbot=sy+((lines.length-1)/2)*fs*1.12+fs*.38,schromeTop=MH-236,schromeLeft=MW-210;if(ax+wmax/2>schromeLeft&&sbot>schromeTop)sdy=sbot-schromeTop;/* sea names know nothing about each other: at the widest zoom three of them set end to end and read as
+   one word. A name that would merge with one already placed steps off its anchor until it clears, the
+   same offset-first order the country labels use. It keeps its anchor when the anchor is clean. */
+const boxAt=(dx,dy)=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;lines.forEach((t,li)=>{const axx=ax+dx,ly=sy-sdy+dy+(li-(lines.length-1)/2)*fs*1.12;x0=Math.min(x0,axx-wmax/2);x1=Math.max(x1,axx+wmax/2);y0=Math.min(y0,ly-fs*.95);y1=Math.max(y1,ly+fs*.25)});return [x0,y0,x1,y1]};const seaClear=b=>{if(b[0]<4||b[2]>MW-4||b[1]<0||b[3]>MH)return false;for(let i=0;i<SP.length;i++){const q=SP[i];const dx=Math.max(b[0]-q[2],q[0]-b[2]),dy=Math.max(b[1]-q[3],q[1]-b[3]);if((dx<8&&dy<4)||(dx<0&&dy<0))return false}return true};let sdx=0,sdyy=0,sb=boxAt(0,0);if(!seaClear(sb)){const OFF=[[0,fs*1.3],[0,-fs*1.3],[0,fs*2.4],[0,-fs*2.4],[fs*2.2,0],[-fs*2.2,0],[fs*2.2,fs*1.3],[-fs*2.2,fs*1.3],[fs*2.2,-fs*1.3],[-fs*2.2,-fs*1.3]];for(let oi=0;oi<OFF.length;oi++){const b2=boxAt(OFF[oi][0],OFF[oi][1]);if(seaClear(b2)){sdx=OFF[oi][0];sdyy=OFF[oi][1];sb=b2;break}}}SP.push(sb);lines.forEach((t,li)=>{const axx=ax+sdx,ly=sy-sdy+sdyy+(li-(lines.length-1)/2)*fs*1.12;SB.push([axx-wmax/2-4,ly-fs*1.16,wmax+8,fs*1.3]);o+='<text x="'+axx+'" y="'+ly+'" font-size="'+fs+'" fill="#ffffff" stroke="#0d0904" stroke-opacity=".95" stroke-width="'+(Math.max(2.2,fs*.09)).toFixed(2)+'" paint-order="stroke" stroke-linejoin="round" fill-opacity=".98" filter="url(#lshadow)" text-anchor="middle" letter-spacing="'+tk.toFixed(1)+'" font-family="system-ui,sans-serif" pointer-events="none">'+t+'</text>'})});window.__SB=SB;
   const LY=labelLayout();
   if(!(CUR&&CUR.o.full))o+=labels6(k);
   o=routesSvg(k)+o;$('#ov').innerHTML=o;routesBind();
@@ -7022,7 +7025,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261207940000';
+window.BUILD50='20261207950000';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -7422,7 +7425,7 @@ function regGo(){
  }).catch(function(){})}
 function notes(){try{
  if(/^#/.test(location.hash))return;
- var NB=(typeof BUILD50!=='undefined')?String(BUILD50):'20261207940000';
+ var NB=(typeof BUILD50!=='undefined')?String(BUILD50):'20261207950000';
  var seen=null;try{seen=localStorage.getItem('wsSeenBuild')}catch(e){}
  if(seen===NB)return;
  if(!seen){try{localStorage.setItem('wsSeenBuild',NB)}catch(e){}return}
@@ -7554,7 +7557,7 @@ window.addEventListener('load',function(){var t0=Date.now(),go=false;
 
 
 
-<!--map3--><script src="map3/map3.js?v=20261207940000"></script><script src="map3/dossier3.js?v=20261207940000"></script><script src="map3/fix3.js?v=20261207940000"></script><!--/map3-->
+<!--map3--><script src="map3/map3.js?v=20261207950000"></script><script src="map3/dossier3.js?v=20261207950000"></script><script src="map3/fix3.js?v=20261207950000"></script><!--/map3-->
 
 
 
@@ -8513,18 +8516,18 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END--><script src="prem/p3.js?v=20261207940000"></script>
-<script src="prem/nuc65.js?v=20261207940000"></script>
-<script src="prem/res71.js?v=20261207940000"></script>
-<script src="prem/battle73.js?v=20261207940000"></script>
-<script src="prem/setup73.js?v=20261207940000"></script>
-<script src="prem/occ74.js?v=20261207940000"></script>
+</script><!--L4-END--><script src="prem/p3.js?v=20261207950000"></script>
+<script src="prem/nuc65.js?v=20261207950000"></script>
+<script src="prem/res71.js?v=20261207950000"></script>
+<script src="prem/battle73.js?v=20261207950000"></script>
+<script src="prem/setup73.js?v=20261207950000"></script>
+<script src="prem/occ74.js?v=20261207950000"></script>
 
 
 
 
 
-<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261207940000"><script src="prem/ui70.js?v=20261207940000"></script><!--/UI70-->
+<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261207950000"><script src="prem/ui70.js?v=20261207950000"></script><!--/UI70-->
 
 
 
@@ -10407,7 +10410,7 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207940000"><link rel="stylesheet" href="prem/kit60.css?v=20261207940000"><link rel="stylesheet" href="prem/look1.css?v=20261207940000"><script src="prem/strings_en.js?v=20261207940000"></script><script src="prem/prem_data.js?v=20261207940000"></script><script src="prem/prem60.js?v=20261207940000"></script><script src="prem/kit60.js?v=20261207940000"></script><script src="prem/end60.js?v=20261207940000"></script><script src="prem/sum13.js?v=20261207940000"></script><script src="prem/ma3b.js?v=20261207940000"></script><script src="prem/un80.js?v=20261207940000"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207950000"><link rel="stylesheet" href="prem/kit60.css?v=20261207950000"><link rel="stylesheet" href="prem/look1.css?v=20261207950000"><script src="prem/strings_en.js?v=20261207950000"></script><script src="prem/prem_data.js?v=20261207950000"></script><script src="prem/prem60.js?v=20261207950000"></script><script src="prem/kit60.js?v=20261207950000"></script><script src="prem/end60.js?v=20261207950000"></script><script src="prem/sum13.js?v=20261207950000"></script><script src="prem/ma3b.js?v=20261207950000"></script><script src="prem/un80.js?v=20261207950000"></script><!--/prem60-->
 <style id="xb83">/* pk83: the X sits inside the dialog box instead of hanging off the corner, where an ancestor clipped it and the top bar took the press. Last rule in the page, so it wins over the corner offsets set earlier. */
 html body .dlg .xb,html body .dlg.sheet>.xb{top:6px!important;right:6px!important}
 @media (max-width:600px){

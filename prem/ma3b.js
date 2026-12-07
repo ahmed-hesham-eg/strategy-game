@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('ma3b.js@20261207940000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('ma3b.js@20261207950000');/*bld*/
 /* ma3b.js (lane ma3b): four MA 3 screens built as parity, own art, own module.
    1 Laws grid + select dialog, 2 Government offices + hire dialog + pip service,
    3 Rankings list (Military Power), 4 Trade history.
