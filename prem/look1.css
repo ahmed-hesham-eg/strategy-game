@@ -96,10 +96,14 @@ html body .mdl.dlg .u80b .u80t span{display:block!important;max-width:100%!impor
 /* every panel header spans its panel, so both flags sit at the ends (ref12) */
 html body .mdl.dlg>.bn:not(#z){align-self:stretch!important;width:auto!important;max-width:100%!important;box-sizing:border-box!important}
 
-/* unavailable actions read as a red X across the card, as MA 3 does (ref12); the padlock was ours, not MA 3's */
+/* The padlock was ours, not MA 3's, so it is hidden. The red X does NOT belong on an unavailable card: ref21 puts
+   it on the three actions that cancel a treaty (Destroy Embassy, Break Non-Aggression Pact, Terminate Trade), and
+   Ahmed's rule (2026-12-07 16:04) is that the mark goes on what cancels something. The unavailable cards keep their
+   reason line under the caption and stay tappable to their toast; the X on them was keyed off the padlock this file
+   was hiding, so it painted five cards nobody asked it to. The mark now lives in the renderer, on the inverse
+   actions only (DECISIONS 161), and .dead keeps this one for a held treaty with no inverse. */
 html body .acard>.cap>svg{display:none!important}
-html body .acard.dead>.th:after,
-html body .acard:has(>.cap>svg)>.th:after{
+html body .acard.dead>.th:after{
   content:""!important;position:absolute!important;inset:0!important;width:auto!important;height:auto!important;
   border-radius:0!important;box-shadow:none!important;color:transparent!important;font:0/0 sans-serif!important;
   background:linear-gradient(45deg,transparent 48.4%,#c42a2a 48.4% 51.6%,transparent 51.6%),linear-gradient(-45deg,transparent 48.4%,#c42a2a 48.4% 51.6%,transparent 51.6%)!important;
@@ -145,7 +149,7 @@ html body .dlg .agrid .acard .cap:not(#z){
   display:block!important;width:100%!important;max-width:100%!important;
   white-space:normal!important;overflow-wrap:break-word!important;word-break:normal!important;hyphens:none!important}
 /* the red X stays inside the card's image, corner to corner, and never crosses the gold frame (ref21) */
-html body .acard.dead>.th:after,html body .acard:has(>.cap>svg)>.th:after{inset:3px!important;border-radius:2px!important}
+html body .acard.dead>.th:after{inset:3px!important;border-radius:2px!important}
 /* flags keep the flag's own proportion at MA 3's size, and the title clears them (ref21) */
 html body .dlg>.bn .m3fl:not(#z){width:34px!important;height:40px!important;top:-9px!important}
 html body .dlg>.bn .m3fl:not(#z)>svg.fl{width:34px!important;height:40px!important}
@@ -532,3 +536,61 @@ html body .dlg.sheet .stats>span:nth-child(3)::before{margin-top:6.953px!importa
   html body .dlg.sheet .stats>span:nth-child(2){width:99px}
   html body .dlg.sheet .stats>span:nth-child(3){width:110px}
 }
+
+/* Card captions at MA 3's size and face (ref21): 17px sans on a 21px line, in a box wider than the tile, with the
+   tile 1.7px taller and the rows at the reference's pitch. Measured off ref21's frame edges: tile 146x77, caption ink
+   13 tall, line pitch 20-21, tile bottom to ink 9-10, row pitch 135. Ours was 145.5x75.3, 13.056px Georgia on a
+   15.01px line in a tile-wide box, row pitch 120.3.
+   Specificity: main's pk158 rule (html body .dlg.sheet:has(.acard) .agrid:not(#z):not(#z) .cap:not(#z):not(#z),
+   line-height 1.1) carries four ids to the three this rule had, so on the merged tree it won and the pitch read 18.7.
+   This rule now carries five ids and beats it; pk158's line-height stays where it is for every other caption, and only
+   this sheet's cards are restated. The <=420px path keeps its own 10px caption and is untouched. */
+@media (min-width:421px){
+html body .dlg.sheet:not(#z):not(#z) .agrid .acard .cap:not(#z):not(#z):not(#z){
+  font-family:var(--l1f)!important;font-size:17px!important;line-height:21px!important;font-weight:500!important;
+  color:#46351b!important;margin-top:5px!important;margin-bottom:0!important;padding:2px 0 0!important;
+  width:124%!important;max-width:none!important;margin-left:-12%!important;margin-right:-12%!important}
+html body .dlg.sheet:not(#z):not(#z) .agrid .acard>.th:not(#z){aspect-ratio:1.89!important;height:auto!important}
+/* the caption is wider than the tile in ref21 (its card 2 line runs 155 over a 146 tile), so the card must not clip it;
+   the tile clips its own image, and ui70's content-visibility:auto on .acard would otherwise paint-contain it */
+html body .dlg.sheet:not(#z):not(#z) .agrid .acard:not(#z){overflow:visible!important;content-visibility:visible!important}
+html body .dlg.sheet:not(#z):not(#z) .agrid.agrid:not(#z):not(#z):not(#z){row-gap:9px!important}
+}
+
+/* The photo tiles' frame is bevelled in ref21, not flat: outside in, a 1px dark outline, about 2px of gold, a 1px
+   lighter gold highlight, then a 2-3px dark brown rule before the art starts. Measured down a tile's centre column and
+   across its left edge at 1280x576 - ref (179,146,75) and (168,133,65) for the gold, (182,145,90) for the highlight,
+   (143,110,75) and (127,101,84) for the rule on the top edge, (181,149,92) then (143,112,68)/(136,112,78)/(133,116,90)
+   on the left edge. Ours went gold straight to art: (186,149,59) for 2px and then the photograph. The bevel is two
+   inset rings, the 1px highlight first so it paints on top of the 3px rule, and the outer outline and drop shadow are
+   restated unchanged. CSS only: no script, no function, so the map lane's terrain and border work in index.html does
+   not meet this. */
+/* an inset box-shadow paints under the element's children, and the art layer fills the tile, so the bevel is drawn as
+   a pseudo-element above the art instead. Scoped off .dead so the strike's own ::after keeps its red X. */
+html body .dlg.sheet:not(#z):not(#z) .agrid .acard:not(.dead)>.th:not(#z)::after{
+  content:""!important;position:absolute!important;inset:0!important;border-radius:3px!important;background:none!important;
+  box-shadow:inset 0 0 0 1px #b5935c,inset 0 0 0 3px #856a4e!important;
+  pointer-events:none!important;z-index:3!important}
+
+/* Tile corners, measured on the gold edge as the 50% crossing between the page ground and the tile fill, walking
+   down from each tile's own top edge (ref21 x=294.4 y=166; ours x=294.5 y=166). Insets in px by row:
+     ref21   4.9  2.7  1.5  0.7  0.4  0.1  0.0
+     6px     3.9  2.1  1.2  0.7  0.2  0.0  0.0
+     7px     5.5  3.5  2.5  2.0  1.0  0.5
+   The tiles shipped square: one row of curve, an effective 2px. 6px is the closest fit - 7px is already 1.5px
+   rounder by row 2 and runs a row longer, and 8px runs over six rows where the reference is straight by the
+   fourth. The bevel's own rings follow the same corner at 5px so the two edges stay concentric. */
+html body .dlg.sheet:not(#z):not(#z) .agrid .acard>.th:not(#z){border-radius:6px!important}
+html body .dlg.sheet:not(#z):not(#z) .agrid .acard:not(.dead)>.th:not(#z)::after{border-radius:5px!important}
+/* The mark is a folded ribbon in ref21, not a flat bar. Luminance across one arm of the upper-left stroke, row
+   y=190, the arm's own red run in each frame (ref x344-363, ours x345-362):
+     ref21   104.4 - 126.7   spread 22.3   mean 118.5
+     ours    104.6 - 127.9   spread 23.3   mean 116.7   after this gradient
+     ours     99.6 - 121.8   spread 22.3   mean 110.3   one ramp step darker, before it
+   Ours was flat red with the light in the middle of the bar (112, 104, 112 across it, spread 12), which reads as a
+   painted stripe rather than a ribbon. The gradient is one direction across the bar, bright face to shadowed face,
+   which is where ref21 has the fold. Along the bar the reference still brightens ~8 levels from the outer end
+   toward the crossing (row 186 mean 109.9, row 190 mean 118.5); ours is flat down the arm, and that second axis is
+   not in this rule. */
+html body .acard .th .xmk:before,html body .acard .th .xmk:after{
+  background:linear-gradient(90deg,#dc685e,#ca584e 58%,#c44e45)!important}
