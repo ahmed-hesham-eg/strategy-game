@@ -442,14 +442,21 @@ html body .dlg.sheet .stats>span:nth-child(3)::before{margin-top:6.953px!importa
   html body .dlg.sheet .stats>span:nth-child(2),html body .dlg.sheet .stats>span:nth-child(3){width:auto}
 }
 
-/* pk165: above the design width the whole app scales with the viewport, the way the reference does - ref19 at 1280
-   and ref35 at 1600 are the same layout at exactly 1.25x (panel 872 to 1090, row pitch 95 to 119, title cap height
-   20 to 25). The root rule is a zoom of viewport/1280, so at 1280 it is 1.0 and nothing measured at the design width
-   moves. Everything inside that already resolves against the viewport would then be scaled a second time, so the war
-   sheet's own numbers are restated here as design-width pixels - the value each one has at 1280 today - and the same
-   goes for the chip slots. Below 1281 none of this applies and the sheet is exactly as it was. */
+/* pk165: the reference is a fixed 1280 canvas scaled to the window, not a fluid layout - ref19 at 1280 and ref35 at
+   1600 are the same layout at exactly 1.25x. So the app root becomes that canvas: 1280 wide, its height falling out
+   of the window's aspect, and a transform of viewport/1280 with origin 0 0. A transformed ancestor is the containing
+   block for fixed descendants, so overlays scale in position as well as size, which a zoom does not do. At 1280 the
+   scale is exactly 1 and nothing moves. The block only applies above 1281, so every width at or below the design
+   width keeps the layout it has today, fluid, filling the window.
+   Everything inside that resolves against the viewport would be scaled a second time, so the war sheet's own numbers
+   are restated here as design-width pixels - the value each one has at 1280 today - and the chip slots with them. */
 @media (min-width:1281px){
-  html body #root{zoom:calc(100vw / 1280px)}
+  html body #root{
+    width:1280px!important;
+    height:calc(100vh * 1280px / 100vw)!important;
+    transform:scale(calc(100vw / 1280px));
+    transform-origin:0 0!important;
+  }
   html body .dlg.sheet:has(.acard):not(#z):not(#z){
     width:780px!important;
     height:427px!important;
