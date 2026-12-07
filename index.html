@@ -10472,5 +10472,13 @@ html body .dlg.res.m3pick .rcard.gray .pbar{display:none!important}
 html body .dlg.m3pop .m3pad .m3p{font-family:Roboto,Arial,system-ui,sans-serif!important;font-size:22px!important;line-height:26.4px!important;margin:0 0 26.4px!important}
 html body .dlg.m3pop .m3pad .m3p:last-child{margin-bottom:0!important}
 html body .dlg.m3pop .m3pad{padding:16px 27px 19px 15px!important}
+/* pk164: two gaps the ink measured on the cards next door. ref13's 'Space Victory' heading inks 136 wide at
+   x873..1008, y335..355 against our 145 wide at x869..1013, y326..344 - 24px where the reference is ~22.5,
+   and nine rows high. ref18's value column ends at x710 on the rows that carry no blocked icon and at x672 on
+   the rows that do, because the reference puts the icon in the flow; ours ended every row at 670 on a flat 56px
+   padding, so the padding is now 16px and goes back to 56 only when the row carries an .rfc icon. */
+html body .dlg.m3vic .vx h3{font-size:22.5px!important;top:0!important}
+html body .dlg.m3res .rfl{padding-right:16px!important}
+html body .dlg.m3res .rfl:has(.rfc){padding-right:56px!important}
 </style>
 </body></html>
