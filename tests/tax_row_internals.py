@@ -112,6 +112,28 @@ for (W, H) in [(1280, 720), (800, 720)]:
           el.value='2';el.dispatchEvent(new Event('change',{bubbles:true}));el.blur();var lo=sync12().vat;
           return JSON.stringify({keep:keep,mid:mid,hi:hi,lo:lo,box:document.getElementById('tx12_vat').value})})()""") or '{}')
         ck(tag + ': the 8..45 clamp holds when the box is typed out of range', oob.get('mid') == oob.get('keep') and oob.get('hi') == 45 and oob.get('lo') == 8, oob)
+        # the box shows the rate the row is using the moment the commit lands, without waiting for a repaint
+        boxc = json.loads(b.ev("""(function(){var el=document.getElementById('tx12_inc');el.focus();el.value='90';
+          el.dispatchEvent(new Event('input',{bubbles:true}));var mid=el.value;
+          el.dispatchEvent(new Event('change',{bubbles:true}));
+          return JSON.stringify({mid:mid,after:el.value,rate:sync12().inc})})()""") or '{}')
+        ck(tag + ': a committed 90 leaves 45 in the box, not 90', boxc.get('mid') == '90' and boxc.get('after') == '45' and boxc.get('rate') == 45, boxc)
+        boxl = json.loads(b.ev("""(function(){var el=document.getElementById('tx12_corp');el.focus();el.value='1';
+          el.dispatchEvent(new Event('input',{bubbles:true}));
+          el.dispatchEvent(new Event('change',{bubbles:true}));
+          return JSON.stringify({after:el.value,rate:sync12().corp})})()""") or '{}')
+        ck(tag + ': a committed 1 leaves 8 in the box, not 1', boxl.get('after') == '8' and boxl.get('rate') == 8, boxl)
+        # headless Chrome sets activeElement but delivers no blur event for el.blur(), so the gate dispatches the same
+        # event the handler listens for: the commit has to land on the blur path without a change event
+        blurc = json.loads(b.ev("""(function(){var el=document.getElementById('tx12_vat');el.focus();el.value='90';
+          el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('blur'));
+          return JSON.stringify({after:el.value,rate:sync12().vat})})()""") or '{}')
+        ck(tag + ': leaving the box with 90 in it also leaves 45 behind', blurc.get('after') == '45' and blurc.get('rate') == 45, blurc)
+        dragc = json.loads(b.ev("""(function(){var el=document.getElementById('tx12_inc');el.focus();el.value='90';
+          el.dispatchEvent(new Event('input',{bubbles:true}));
+          var bar=document.getElementById('ts12_inc');bar.value='25';bar.dispatchEvent(new Event('input',{bubbles:true}));
+          return JSON.stringify({box:el.value,rate:sync12().inc})})()""") or '{}')
+        ck(tag + ': a bar drag while the box has focus shows the dragged rate in the box', dragc.get('box') == '25' and dragc.get('rate') == 25, dragc)
         # the bar drives the row
         sl = json.loads(b.ev("""(function(){var el=document.getElementById('ts12_vat');el.value='25';
           el.dispatchEvent(new Event('input',{bubbles:true}));

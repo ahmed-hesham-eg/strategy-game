@@ -4068,15 +4068,18 @@ const _on12=openNation;openNation=function(tab){_on12.apply(this,arguments);tab=
  window.taxRow12=function(x){var v=sync12()[x.k]||20;return '<div class="trow" data-tax="'+x.k+'">'
   +'<span class="tic" aria-hidden="true"><svg viewBox="0 0 86 67"><use href="#txi-'+x.k+'"/></svg></span>'
   +'<div class="tr"><div class="th"><b class="tnm">'+x.n+'</b>'
-  +'<span class="tpc"><input id="tx12_'+x.k+'" type="number" inputmode="numeric" min="8" max="45" step="1" value="'+v+'" aria-label="'+x.n+' rate in percent" oninput="taxType12(this,\''+x.k+'\')" onchange="setTax12(\''+x.k+'\',this.value)" onblur="taxPaint12()"><i>%</i></span>'
+  +'<span class="tpc"><input id="tx12_'+x.k+'" type="number" inputmode="numeric" min="8" max="45" step="1" value="'+v+'" aria-label="'+x.n+' rate in percent" oninput="taxType12(this,\''+x.k+'\')" onchange="taxCommit12(this,\''+x.k+'\')" onblur="taxCommit12(this,\''+x.k+'\')"><i>%</i></span>'
   +'<span class="tf" id="tf12_'+x.k+'"></span><span class="ti" id="ti12_'+x.k+'"></span></div>'
   +'<input class="tsl" id="ts12_'+x.k+'" type="range" min="8" max="45" step="1" value="'+v+'" aria-label="'+x.n+' rate" oninput="setTax12(\''+x.k+'\',this.value)">'
   +'<span id="tp12_'+x.k+'" class="tp12h"></span><div class="why" style="font-size:11px;opacity:.75">'+x.why+'</div>'
   +'</div></div>'};
- window.taxType12=function(el,k){try{var v=+el.value;if(isFinite(v)&&v>=8&&v<=45&&String(Math.round(v))===String(el.value).trim())setTax12(k,v)}catch(e){}};
+ window.taxType12=function(el,k){try{var v=+el.value;if(isFinite(v)&&v>=8&&v<=45&&String(Math.round(v))===String(el.value).trim()){setTax12(k,v);var t=sync12()[k];if(String(el.value)!==String(t))el.value=t}}catch(e){}};
+ /* every commit path - Enter, a blur, a click away - writes the rate the row is actually using back into the box, so
+    the box never shows a number the row is not using. An out-of-range number is never applied, only clamped on commit. */
+ window.taxCommit12=function(el,k){try{setTax12(k,el.value);var t=sync12()[k];if(String(el.value)!==String(t))el.value=t;window.taxPaint12()}catch(e){}};
  function paint12(k){try{var t=sync12(),x=TAXES10.filter(function(q){return q.k===k})[0];if(!x)return;
   var v=t[k],g=S.taxes*(S.appr>70?1.05:1),inc=g*x.w*v/20;
-  var pc=document.getElementById('tx12_'+k);if(pc&&document.activeElement!==pc)pc.value=v;
+  var pc=document.getElementById('tx12_'+k);if(pc&&String(pc.value)!==String(v))pc.value=v;
   var sl=document.getElementById('ts12_'+k);if(sl){if(+sl.value!==v)sl.value=v;sl.style.setProperty('--p',(Math.max(0,Math.min(1,(v-8)/37))*100).toFixed(1)+'%')}
   var fi=document.getElementById('tf12_'+k);if(fi){var f=face12(v);if(fi.getAttribute('data-f')!==f){fi.setAttribute('data-f',f);fi.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><use href="#txf-'+f+'"/></svg>'}}
   var ii=document.getElementById('ti12_'+k);if(ii)ii.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><use href="#txc"/></svg><span>'+fmt(Math.round(inc))+'</span>';
