@@ -2104,12 +2104,15 @@ function labels6(k){const rects=[];
  /* pk138 (map36, G31): names are an overview layer, the way the reference uses them. ref04 is a world view
     and carries BURKINA FASO, NIGER, CAMEROON, CAR across the land; ref36 is zoomed to one region and carries
     no name anywhere in the frame. The test is the zoom against the scale at which the whole world fits this
-    viewport (kfit = min(MW/7200, MH/3400); the map is 7200x3400 units): names while k <= 3.2*kfit. That is
-    ratio 1.0 in ref04 and about 6 in ref36, so the line sits in the gap between the two frames. 3.2 is not
+    viewport (kfit = min(MW/7200, MH/3400); the map is 7200x3400 units): names while k <= 5.2*kfit. At 1280
+    kfit is 0.1694, so the line is k 0.881 and our default zoom 0.8205 sits inside it. It was 3.2 (k 0.542)
+    and that is why the default view carried no name at all while ref04, at the same zoom, carries ALGERIA,
+    IRAN and the rest: 3.2 sat below our own default. ref04 measures about 4.4 on this ratio and the zoomed
+    frame ref36 about 6, so 5.2 sits between them with margin on both sides. 3.2 is not
     arbitrary: a 390-wide phone at its furthest zoom-out (k .13) is ratio 2.4, so a phone still gets names at
     its own overview instead of none. Flags and pins stay at every zoom - our own aid, and the way a country
     is still found on a close view. */
- const kfit=Math.min(MW/7200,MH/3400),overview=(kfit>0&&k<=kfit*3.2);const hit=r=>rects.some(q=>r[0]<q[0]+q[2]&&r[0]+r[2]>q[0]&&r[1]<q[1]+q[3]&&r[1]+r[3]>q[1]);
+ const kfit=Math.min(MW/7200,MH/3400),overview=(kfit>0&&k<=kfit*5.2);const hit=r=>rects.some(q=>r[0]<q[0]+q[2]&&r[0]+r[2]>q[0]&&r[1]<q[1]+q[3]&&r[1]+r[3]>q[1]);
  const vis=MAP.filter(m=>m.c&&CD[m.id]).map(m=>({m,x:V.x+m.cx*k,y:V.y+m.cy*k})).filter(p=>p.x>-30&&p.x<MW+30&&p.y>-10&&p.y<MH+10);
  vis.sort((p,q)=>(q.m.id===MY)-(p.m.id===MY)||(q.m.id===S.sel)-(p.m.id===S.sel)||q.m.a-p.m.a);
  try{const mr=document.getElementById('map').getBoundingClientRect();document.querySelectorAll('#hudl>*,#rk138,#hudr>*,#stat>*,#stat,#bl,#br,#bot,#top,#nav,#bl>*,#br>*,#bot>*,#top>*,#nav>*,#newsbar,#avatarw,#flagbtn,#rlegend,#alert10,#hint.on,#xchg').forEach(e=>{const r=e.getBoundingClientRect();if(r.width>0&&r.height>0)rects.push([r.left-mr.left-3,r.top-mr.top-3,r.width+6,r.height+6])})}catch(e){}
@@ -2123,7 +2126,7 @@ function labels6(k){const rects=[];
  vis.forEach(p=>{const id=p.m.id,mine=id===MY,sel=id===S.sel,m=p.m,nm=(SHORTN[id]||CD[id].name).toUpperCase();const pw=m.w*k,ph=m.h*k;
   if(!overview){const fw0=mine?20:13,fh0=Math.round(fw0*.64);const r0=[p.x-fw0/2-1,p.y-fh0/2-1,fw0+2,fh0+2];if(ok(r0)){rects.push(r0);out.push({id,cx:p.x,cy:p.y,fw:fw0,fh:fh0,tw:0,name:nm,mine,full:0})}return}
   const fw=mine?20:13,fh=Math.round(fw*.64);
-  const fsT=Math.min(mine?30:28,Math.max(10,pw*1.3/(nm.length*1.0)));const vert=(ph>pw*1.3&&nm.length<=9);
+  const fsT=Math.min(mine?34:32,Math.max(10,pw*1.3/(nm.length*1.0)));const vert=(ph>pw*1.3&&nm.length<=9);
   const tryFit=(fs,sp,tw,curved,strict)=>{if(vert?(fh+fs+6>pw||tw>ph):(tw>pw||fh+fs+6>ph))return false;const r=vert?[p.x-fh-3,p.y-tw/2,fh+fs+6,tw]:[p.x-tw/2,p.y-fh-3,tw,fh+fs+6];
    for(let qi=0;qi<rects.length;qi++){const q=rects[qi];if(r[0]<q[0]+q[2]+10&&r[0]+r[2]>q[0]-10&&r[1]<q[1]+q[3]&&r[1]+r[3]>q[1])return false}
    const sh=(vert||!curved)?{ang:0,a:0}:lshape(m);const dv=Math.min(fs*1.4,tw/2*Math.abs(Math.sin(sh.ang))+Math.abs(sh.a)*(tw/2)*(tw/2)/k);const re=dv>1?[r[0],r[1]-dv-fs*.25,r[2],r[3]+2*dv+fs*.25]:r;
@@ -2139,13 +2142,13 @@ function labels6(k){const rects=[];
    if(ok(re)&&boxIn(m,r)){rects.push(re);out.push({id,cx:p.x,cy:p.y,fw,fh,tw,name:nm,fs,sp,mine,vert,full:1,ang:sh.ang,bend:sh.a/k,ex:(curved&&!vert)?Math.abs(Math.sin(sh.ang))*tw*.12:0,angO:(ANGOV[id]!==undefined)?ANGOV[id]:0});return true}return false};
   /* pass A: wide tracking, curved then straight; pass B: pk53 tracking and size so no name pk53 showed is ever dropped */
   let done=false;
-  for(let fs=Math.floor(fsT);fs>=Math.max(11,Math.floor(fsT*.5))&&!done;fs--){const sp=fs*.42,tw=nm.length*(fs*.66+sp);done=tryFit(fs,sp,tw,true,true)}
-  for(let fs=Math.floor(fsT);fs>=11&&!done;fs--){const sp=fs*.42,tw=nm.length*(fs*.66+sp);done=tryFit(fs,sp,tw,true,true)||tryFit(fs,sp,tw,false,true)}
-  if(!vert)for(let fs=Math.floor(fsT);fs>=11&&!done;fs--){const sp=fs*.42,tw=nm.length*(fs*.66+sp);done=tryFit(fs,sp,tw,false)}
-  else for(let fs=Math.floor(fsT);fs>=11&&!done;fs--){const sp=fs*.42,tw=nm.length*(fs*.66+sp);done=tryFit(fs,sp,tw,true)||tryFit(fs,sp,tw,false)}
+  for(let fs=Math.floor(fsT);fs>=Math.max(11,Math.floor(fsT*.5))&&!done;fs--){const sp=fs*.23,tw=nm.length*(fs*.66+sp);done=tryFit(fs,sp,tw,true,true)}
+  for(let fs=Math.floor(fsT);fs>=11&&!done;fs--){const sp=fs*.23,tw=nm.length*(fs*.66+sp);done=tryFit(fs,sp,tw,true,true)||tryFit(fs,sp,tw,false,true)}
+  if(!vert)for(let fs=Math.floor(fsT);fs>=11&&!done;fs--){const sp=fs*.23,tw=nm.length*(fs*.66+sp);done=tryFit(fs,sp,tw,false)}
+  else for(let fs=Math.floor(fsT);fs>=11&&!done;fs--){const sp=fs*.23,tw=nm.length*(fs*.66+sp);done=tryFit(fs,sp,tw,true)||tryFit(fs,sp,tw,false)}
   if(done)return;
-  const fsO=Math.min(mine?27:24,Math.max(9,pw*1.0/(nm.length*0.95)));
-  for(let fs=Math.floor(fsO);fs>=11&&!done;fs--){const sp=fs*.3,tw=nm.length*(fs*.7+sp);done=tryFit(fs,sp,tw,false)}
+  const fsO=Math.min(mine?40:36,Math.max(9,pw*1.3/(nm.length*0.95)));
+  for(let fs=Math.floor(fsO);fs>=11&&!done;fs--){const sp=fs*.15,tw=nm.length*(fs*.7+sp);done=tryFit(fs,sp,tw,false)}
   if(done)return;
   const fr=[p.x-fw/2-1,p.y-fh/2-1,fw+2,fh+2];
   if((mine||sel||S.pick||Math.max(pw,ph)>=7)&&ok(fr)&&(mine||sel||S.pick||boxIn(m,fr))){rects.push(fr);out.push({id,cx:p.x,cy:p.y,fw,fh,tw:0,name:nm,mine,full:0})}
@@ -2154,13 +2157,13 @@ function labels6(k){const rects=[];
   const pcx=l.cx,pcy=fy+l.fh;
   o+='<g data-i="'+l.id+'" style="cursor:pointer"><path d="M'+(pcx-4.2).toFixed(1)+' '+pcy.toFixed(1)+'L'+pcx.toFixed(1)+' '+(pcy+7).toFixed(1)+'L'+(pcx+4.2).toFixed(1)+' '+pcy.toFixed(1)+'Z" fill="'+(l.mine?'#d9b45a':'#f3ead6')+'" stroke="#3a2a12" stroke-opacity=".45" stroke-width=".7"/><svg x="'+fx.toFixed(1)+'" y="'+fy.toFixed(1)+'" width="'+l.fw+'" height="'+l.fh+'" viewBox="0 0 90 60" preserveAspectRatio="none" style="filter:drop-shadow(0 1.2px 1.6px rgba(20,12,0,.55))">'+(cap?flagInner(CD[MY].flag):flagInner(c.flag))+'</svg><rect x="'+(fx-.5).toFixed(1)+'" y="'+(fy-.5).toFixed(1)+'" width="'+(l.fw+1)+'" height="'+(l.fh+1)+'" rx="1" fill="none" stroke="'+(l.mine?'#d9b45a':'#f6eeda')+'" stroke-width="'+(l.mine?1.8:1)+'"/>';
   const LT=(txt)=>'<text font-size="'+l.fs+'" fill="#2a1a08" fill-opacity=".55" stroke="#2a1a08" stroke-opacity=".18" stroke-width="'+(l.fs*.05).toFixed(1)+'" stroke-linejoin="round" font-family="system-ui,sans-serif" font-weight="600" letter-spacing="'+l.sp.toFixed(1)+'" pointer-events="none">'+txt+'</text>';
-  if(l.full&&!l.vert&&(Math.abs(l.ang)>.02||Math.abs(l.bend)>1e-4)){const bx=l.cx+l.sp/2,by=l.cy+l.fh/2+4+l.fs*.8+l.fs*.1+(l.ex||0),h=l.tw/2,ux=Math.cos(l.ang),uy=Math.sin(l.ang),nx=-uy,ny=ux,e=Math.max(-l.fs*1.2,Math.min(l.fs*1.2,l.bend*h*h));
+  if(l.full&&!l.vert&&(Math.abs(l.ang)>.02||Math.abs(l.bend)>1e-4)){const bx=l.cx+l.sp/2,by=l.cy+l.fs*.35+(l.ex||0),h=l.tw/2,ux=Math.cos(l.ang),uy=Math.sin(l.ang),nx=-uy,ny=ux,e=Math.max(-l.fs*1.2,Math.min(l.fs*1.2,l.bend*h*h));
    const P0=[bx-ux*h+nx*e,by-uy*h+ny*e],P1=[bx+ux*h+nx*e,by+uy*h+ny*e],C=[bx-nx*e,by-ny*e],pid='lp_'+l.id;
    const tp='<textPath href="#'+pid+'" startOffset="50%" text-anchor="middle">'+l.name.toUpperCase()+'</textPath>';
    o+='<path id="'+pid+'" d="M'+P0[0].toFixed(1)+' '+P0[1].toFixed(1)+'Q'+C[0].toFixed(1)+' '+C[1].toFixed(1)+' '+P1[0].toFixed(1)+' '+P1[1].toFixed(1)+'" fill="none" stroke="none"/>';
-   o+='<text font-size="'+l.fs+'" fill="'+(l.mine?'#ffffff':'#ffffff')+'" stroke="#3c3a35" stroke-opacity=".85" stroke-width="1" paint-order="stroke" stroke-linejoin="round" font-family="system-ui,sans-serif" font-weight="500" letter-spacing="'+l.sp.toFixed(1)+'" pointer-events="none">'+tp+'</text>'}
-  else if(l.full){const tx=(l.vert?l.cx:l.cx+l.sp/2).toFixed(1),ty=(l.vert?vpy+l.fs*.35:l.cy+l.fh/2+10+l.fs*.8).toFixed(1),rot=(l.vert?'transform="rotate(-90 '+l.cx.toFixed(1)+' '+vpy.toFixed(1)+')" ':(l.angO?'transform="rotate('+l.angO+' '+l.cx.toFixed(1)+' '+l.cy.toFixed(1)+')" ':'')),anc=l.vert?'end':'middle';
-   o+='<text '+rot+'x="'+tx+'" y="'+ty+'" text-anchor="'+anc+'" font-size="'+l.fs+'" fill="'+(l.mine?'#ffffff':'#ffffff')+'" stroke="#3c3a35" stroke-opacity=".85" stroke-width="1" paint-order="stroke" stroke-linejoin="round" font-family="system-ui,sans-serif" font-weight="500" letter-spacing="'+l.sp.toFixed(1)+'" pointer-events="none">'+l.name.toUpperCase()+'</text>'}
+   o+='<text font-size="'+l.fs+'" fill="'+(l.mine?'#ffffff':'#ffffff')+'" stroke="#3c3a35" stroke-opacity=".8" stroke-width=".85" paint-order="stroke" stroke-linejoin="round" font-family="system-ui,sans-serif" font-weight="400" letter-spacing="'+l.sp.toFixed(1)+'" pointer-events="none">'+tp+'</text>'}
+  else if(l.full){const tx=(l.vert?l.cx:l.cx+l.sp/2).toFixed(1),ty=(l.vert?vpy+l.fs*.35:l.cy+l.fs*.35).toFixed(1),rot=(l.vert?'transform="rotate(-90 '+l.cx.toFixed(1)+' '+vpy.toFixed(1)+')" ':(l.angO?'transform="rotate('+l.angO+' '+l.cx.toFixed(1)+' '+l.cy.toFixed(1)+')" ':'')),anc=l.vert?'end':'middle';
+   o+='<text '+rot+'x="'+tx+'" y="'+ty+'" text-anchor="'+anc+'" font-size="'+l.fs+'" fill="'+(l.mine?'#ffffff':'#ffffff')+'" stroke="#3c3a35" stroke-opacity=".8" stroke-width=".85" paint-order="stroke" stroke-linejoin="round" font-family="system-ui,sans-serif" font-weight="400" letter-spacing="'+l.sp.toFixed(1)+'" pointer-events="none">'+l.name.toUpperCase()+'</text>'}
   o+='</g>';if(S.cmode&&k>=.46&&l.full)o+=cmIcons({iso:l.id},l.cx,l.cy+l.fs+6)});
  return o}
 /* ================= EXTRAS: budget, central bank, elections, spies, refugees, UN, disasters, black market ================= */
@@ -9390,7 +9393,7 @@ var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribut
 s.innerHTML='<filter id="m9f" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix in="SourceGraphic" type="saturate" values="2.5" result="sat"/><feComponentTransfer in="sat" result="con"><feFuncR type="linear" slope="1.34" intercept=".02"/><feFuncG type="linear" slope="1.12" intercept=".0"/><feFuncB type="linear" slope="1.0" intercept="-.12"/></feComponentTransfer><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -9 0 9 0 -0.32" result="mask"/><feFlood flood-color="#245f9f" flood-opacity=".97"/><feComposite in2="mask" operator="in" result="sea"/><feColorMatrix in="mask" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1 1" result="land"/><feTurbulence type="fractalNoise" baseFrequency=".42" numOctaves="3" seed="4" result="nz"/><feColorMatrix in="nz" type="matrix" values="0 0 0 0 .06  0 0 0 0 .10  0 0 0 0 .03  .42 0 0 0 -.24" result="nz2"/><feComposite in="nz2" in2="land" operator="in" result="tex"/><feTurbulence type="fractalNoise" baseFrequency=".006 .035" numOctaves="2" seed="11" result="wv"/><feColorMatrix in="wv" type="matrix" values="0 0 0 0 .62  0 0 0 0 .82  0 0 0 0 .95  0 .5 0 0 -.16" result="wv2"/><feComposite in="wv2" in2="mask" operator="in" result="wvc"/><feGaussianBlur in="land" stdDeviation="13" result="lb"/><feFlood flood-color="#63d8e6" flood-opacity=".82"/><feComposite in2="lb" operator="in" result="sh0"/><feComposite in="sh0" in2="mask" operator="in" result="sh"/><feTurbulence type="fractalNoise" baseFrequency=".11" numOctaves="3" seed="7" result="bump0"/><feGaussianBlur in="bump0" stdDeviation="2.8" result="bump"/><feDiffuseLighting in="bump" lighting-color="#ffffff" surfaceScale="7" result="rel"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting><feComponentTransfer in="rel" result="relx"><feFuncR type="linear" slope="1.35" intercept="-.34"/><feFuncG type="linear" slope="1.35" intercept="-.34"/><feFuncB type="linear" slope="1.35" intercept="-.34"/></feComponentTransfer><feComposite in="relx" in2="land" operator="in" result="relc"/><feComponentTransfer in="relc" result="rel2"><feFuncA type="linear" slope=".5" intercept="0"/></feComponentTransfer><feMerge><feMergeNode in="con"/><feMergeNode in="tex"/><feMergeNode in="rel2"/><feMergeNode in="sea"/><feMergeNode in="wvc"/><feMergeNode in="sh"/></feMerge></filter>';
 document.body.appendChild(s);
 var st=document.createElement('style');st.id='m9acss';
-st.textContent='#vig22{opacity:.1}#world path.cp{stroke:rgba(255,255,255,.85)!important;stroke-width:.9px!important}html body #app #toast{margin-top:min(150px,calc(100vh - 250px))!important}';
+st.textContent='#vig22{opacity:.1}#world path.cp{stroke:rgba(255,250,232,1)!important;stroke-width:1.9px!important;stroke-opacity:1!important}html body #app #toast{margin-top:min(150px,calc(100vh - 250px))!important}';
 document.head.appendChild(st);
 })();
 </script>
