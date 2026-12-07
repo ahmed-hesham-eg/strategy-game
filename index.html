@@ -1401,25 +1401,29 @@ function buildMap(){
   d+='</g><g id="ov"></g>';svg.innerHTML=d;
   V.k=Math.max(.22,MW/1560);const [mx,my]=mproj(-42,34);V.x=MW/2-mx*V.k;V.y=MH/2-my*V.k;clampV();drawMap()}
 function clampV(){const w=7200*V.k;V.x=Math.min(100,Math.max(MW-w-100,V.x));const top=mproj(0,83)[1]*V.k;V.y=Math.min(-top+60,Math.max(MH-mproj(0,-58)[1]*V.k-4,V.y))}
-/* a sea name is drawn only where its letters are at most half on land: past that it is a name printed on a
-   country, which is the gross-misplacement defect, not the ordinary overrun of a label wider than its sea. */
-const SEA_LAND_MAX=20;
+/* no letter of a sea name may touch land. A name that cannot be placed on water is not drawn at that zoom;
+   a missing name is not a defect, a name printed across a country is. */
+const SEA_LAND_MAX=0;
 let drawQ=0;function drawMap(){if(drawQ)return;drawQ=requestAnimationFrame(()=>{drawQ=0;paintMap()})}
 function paintMap(){if(window.__lk!==undefined&&window.__lk!==V.k){clearTimeout(window.__rt);window.__rt=setTimeout(function(){var im=document.querySelector('#landlay image');if(im){im.style.opacity='0.999';requestAnimationFrame(function(){im.style.opacity=''})}},150)}window.__lk=V.k;try{var _st=document.querySelector('#start');if(window.loadLand&&(!_st||_st.classList.contains('gone')||getComputedStyle(_st).display==='none'))window.loadLand();}catch(e){}try{var _hi=document.getElementById('landhi'),_lo=document.getElementById('landlo');if(_hi&&_lo){if(!window.__lt0&&(!_st||_st.classList.contains('gone')||getComputedStyle(_st).display==='none')){window.__lt0=1}/* perf: the sixteen tiles were preloaded as Image() objects and then fetched a second time as SVG hrefs - 32 requests for 16 URLs, no cache hit. Create them once and count their own load events. */if(window.__lt0&&!_hi.childNodes.length){for(var _j=0;_j<4;_j++)for(var _i=0;_i<4;_i++){var _t=document.createElementNS('http://www.w3.org/2000/svg','image');var _yb=[0,1158,2316,3475,4633],_xb=[0,1800,3600,5400,7200];_t.onload=function(){window.__lt=(window.__lt||0)+1;if(window.__lt>=16){try{paintMap()}catch(e){}}};_t.onerror=function(){window.__lt=(window.__lt||0)+1};_t.setAttribute('href','assets/map/lt_'+_i+'_'+_j+'.jpg');_t.setAttribute('x',_xb[_i]);_t.setAttribute('y',(-501.94+_yb[_j]).toFixed(2));_t.setAttribute('width',_xb[_i+1]-_xb[_i]);_t.setAttribute('height',_yb[_j+1]-_yb[_j]);_t.setAttribute('preserveAspectRatio','none');_hi.appendChild(_t)}}var _all=(window.__lt||0)>=16;var _w=_all&&V.k>=0.5;if(_w!==(_hi.style.display!=='none')){_hi.style.display=_w?'':'none'}var _lh=_w&&_all;if(_lh!==(_lo.style.display==='none')){_lo.style.display=_lh?'none':''}}var _s1=document.getElementById('seaov'),_s2=document.getElementById('seaov2');if(_s1&&_s2){var _u=Math.max(0,Math.min(1,(V.k-1)/2));if(_u>0&&!_s2.getAttribute('href')&&!window.__s2){window.__s2=1;var _im2=new Image();_im2.onload=function(){_s2.setAttribute('href','assets/map/seaov2.png')};_im2.src='assets/map/seaov2.png'}_s1.setAttribute('opacity',((1-_u)*.85).toFixed(3));_s2.setAttribute('opacity',(_u*.55).toFixed(3))}var _sf=document.getElementById('landsoft');if(_sf){var _o=Math.max(0,Math.min(1,(V.k-1.8)/1.2))*.75;if(_o>.01){if(_sf.style.display==='none')_sf.style.display='';_sf.setAttribute('opacity',_o.toFixed(3))}else if(_sf.style.display!=='none')_sf.style.display='none'}}catch(e){}
   const k=V.k;$('#world').setAttribute('transform','translate('+V.x+' '+V.y+') scale('+k+')');
   let o='';
   // own / captured outlines
   const w=$('#world');
-  const SB=[],SP=[];if(k<=nameGate())SEA.forEach(s=>{const [x,y]=mproj(s[1],s[2]);const sx=V.x+x*k,sy=V.y+y*k;if(sx<0||sx>MW||sy<0||sy>MH)return;
+  const SB=[],SP=[];let MEDB=null;try{const mr=document.getElementById('map').getBoundingClientRect();let l=1e9,t=1e9,r=-1e9,b=-1e9;
+ document.querySelectorAll('#med125 > *').forEach(e=>{const q=e.getBoundingClientRect();if(q.height>0&&q.width>0){l=Math.min(l,q.left-mr.left);r=Math.max(r,q.right-mr.left);t=Math.min(t,q.top-mr.top);b=Math.max(b,q.bottom-mr.top)}});
+ if(r>l&&b>t)MEDB=[l,t,r,b]}catch(e){}
+if(k<=nameGate())SEA.forEach(s=>{const [x,y]=mproj(s[1],s[2]);const sx=V.x+x*k,sy=V.y+y*k;if(sx<0||sx>MW||sy<0||sy>MH)return;
 const fs=Math.max(12,Math.round(38*k)),tk=fs*.22,capH=fs*.72;const wid=t=>t.length*(fs*.66+tk);
 const words=String(s[0]).split(' ');let lines=[String(s[0])];
-let sNavTop=MH-77;try{const _nv=document.querySelector('#nav');if(_nv){const _mr=document.getElementById('map').getBoundingClientRect(),_r=_nv.getBoundingClientRect();if(_r.height>0)sNavTop=_r.top-_mr.top}}catch(e){}
+let sNavTop=MH-77,NAVB=null;try{const _nv=document.querySelector('#nav');if(_nv){const _mr=document.getElementById('map').getBoundingClientRect(),_r=_nv.getBoundingClientRect();if(_r.height>0){sNavTop=_r.top-_mr.top;NAVB=[_r.left-_mr.left,_r.top-_mr.top,_r.right-_mr.left,_r.bottom-_mr.top]}}}catch(e){}
 /* the right-hand chrome column (map-layers icon, help, date badge) and the bottom strip are chrome too:
    a name whose block would run into either is lifted clear of it instead of printing over the controls. */
 const mk=ls=>{const wm=Math.max.apply(null,ls.map(wid));const axx=Math.max(8+wm/2,Math.min(MW-8-wm/2,sx));
  let sy2=0;const sbot=sy+((ls.length-1)/2)*fs*1.12+fs*.38;
  if(axx+wm/2>MW-210&&sbot>MH-236)sy2=sbot-(MH-236);
  if(sbot-sy2>sNavTop)sy2=sbot-sNavTop;
+ if(MEDB&&sbot-sy2>MEDB[1]&&axx+wm/2>MEDB[0]&&axx-wm/2<MEDB[2])sy2=sbot-MEDB[1];
  return {ls:ls,wm:wm,ax:axx,sdy:sy2}};
 let cfg=mk(lines),sdx=0,sdyy=0;
  const boxAtC=(c,dx,dy)=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const n=c.ls.length;
@@ -1435,10 +1439,22 @@ if(lowz){
  /* the land test must see every country, not just the ones the app happened to hit-test before the first
     low-zoom paint: window.P2D is also filled lazily by inside(), so a truthiness guard on it left the sea
     test reading a 41-of-240 subset. Full set, once, plus a bbox index so a point test is cheap. */
- if(!window.__P2DF){window.P2D=window.P2D||{};window.__BX=[];MAP.forEach(m=>{if(!m.d)return;window.P2D[m.id]=new Path2D(m.d);window.__BX.push([m.id,m.cx-m.w*1.5,m.cy-m.h*1.5,m.cx+m.w*1.5,m.cy+m.h*1.5])});window.__P2DF=1}
- const lctx=window.__LCTX||(window.__LCTX=document.createElement('canvas').getContext('2d'));
- const landAt=(wx,wy)=>{const BX=window.__BX;for(let i=0;i<BX.length;i++){const b=BX[i];if(wx<b[1]||wx>b[3]||wy<b[2]||wy>b[4])continue;if(lctx.isPointInPath(window.P2D[b[0]],wx,wy,'evenodd'))return true}return false};
- const seaLandPct=b=>{let n=0,l=0;for(let i=0;i<=6;i++)for(let j=0;j<=3;j++){const px=b[0]+(b[2]-b[0])*i/6,py=b[1]+(b[3]-b[1])*j/3;n++;if(landAt((px-V.x)/k,(py-V.y)/k))l++}return 100*l/n};
+ /* land is sampled from one mask of the whole map rather than by hit-testing country paths: the mask is
+    built once, costs 6 world units a texel (0.3 deg, well under a pixel at the zooms this pass runs at) and
+    turns every land test into an array read. Hit-testing 240 paths per sample cost 2.6s a paint at k 0.201,
+    which is a freeze on a pan. It also removes the 41-of-240 trap: the mask draws every country in MAP,
+    not the ones window.P2D happened to be filled with. */
+ const landMask=()=>{if(window.__LM)return window.__LM;const S=6,W=Math.ceil(7200/S),H=Math.ceil(3400/S);
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+  g.fillStyle='#000';g.fillRect(0,0,W,H);g.setTransform(1/S,0,0,1/S,0,0);g.fillStyle='#fff';
+  MAP.forEach(m=>{if(!m.d)return;try{g.fill(new Path2D(m.d),'evenodd')}catch(e){}});
+  const d=g.getImageData(0,0,W,H).data,a=new Uint8Array(W*H);
+  for(let i=0,n=W*H;i<n;i++)if(d[i*4]>127)a[i]=1;
+  window.__LM={a:a,W:W,H:H,S:S};return window.__LM};
+ const landAt=(wx,wy)=>{const L=landMask(),i=Math.round(wx/L.S),j=Math.round(wy/L.S);
+  return i>=0&&j>=0&&i<L.W&&j<L.H&&L.a[j*L.W+i]===1};
+ const seaLandPct=(b,nx,ny)=>{nx=nx||6;ny=ny||3;let n=0,l=0;for(let i=0;i<=nx;i++)for(let j=0;j<=ny;j++){const px=b[0]+(b[2]-b[0])*i/nx,py=b[1]+(b[3]-b[1])*j/ny;n++;if(landAt((px-V.x)/k,(py-V.y)/k))l++}return 100*l/n};
+ const finePct=b=>{const w=b[2]-b[0];return seaLandPct(b,Math.max(16,Math.min(80,Math.round(w/1.6))),7)};
  /* how much open water the anchor itself has: its distance to the nearest coast, measured once per sea.
     A label may not travel further from its anchor than the smaller of that and a quarter of its own width -
     the quarter stops it wandering out of its feature, the clearance stops it crossing a coast, and where the
@@ -1457,19 +1473,40 @@ if(lowz){
   if(!seaClear(boxAtC(c,0,0))){const OFF=[[0,fs*1.3],[0,-fs*1.3],[0,fs*2.4],[0,-fs*2.4],[fs*2.2,0],[-fs*2.2,0],[fs*2.2,fs*1.3],[-fs*2.2,fs*1.3],[fs*2.2,-fs*1.3],[-fs*2.2,-fs*1.3]];
    for(let oi=0;oi<OFF.length;oi++){if(seaClear(boxAtC(c,OFF[oi][0],OFF[oi][1]))){dx=OFF[oi][0];dy=OFF[oi][1];break}}}
   return {dx:dx,dy:dy,c:c}};
- const bandP=(c,dx,dy)=>{const n=c.ls.length;
-  return seaLandPct([c.ax+dx-c.wm/2,sy-c.sdy+dy-(n-1)/2*fs*1.12-capH,c.ax+dx+c.wm/2,sy-c.sdy+dy+(n-1)/2*fs*1.12])};
+ const bandP=(c,dx,dy)=>{const n=c.ls.length,sp=(n-1)/2*fs*1.12;
+  return seaLandPct([c.ax+dx-c.wm/2,sy-c.sdy+dy-sp-capH,c.ax+dx+c.wm/2,sy-c.sdy+dy+sp+fs*.25])};
+ const noGo=b=>{if(NAVB&&b[0]<NAVB[2]&&b[2]>NAVB[0]&&b[1]<NAVB[3]&&b[3]>NAVB[1])return true;
+  if(MEDB&&b[0]<MEDB[2]&&b[2]>MEDB[0]&&b[1]<MEDB[3]&&b[3]>MEDB[1])return true;
+  if(b[2]>MW-210&&b[3]>MH-236)return true;return false};
  const improve=L=>{const c=L.c,n=c.ls.length;
-  const RX=Math.round(Math.min(c.wm*.25,(window.__SEACL[String(s[0])]||1e9)*k)),RY=Math.round(fs*1.12);
-  let best=null;
-  for(let ddx=-RX;ddx<=RX;ddx+=2)for(let ddy=-RY;ddy<=RY;ddy+=2){
+  const sp=(n-1)/2*fs*1.12,cyB=sy-c.sdy,topO=sp+capH,botO=sp+fs*.25;
+  const RX=Math.max(2,Math.round(Math.min(c.wm*.25,(window.__SEACL[String(s[0])]||1e9)*k)));
+  /* a 2px land raster of the label's own neighbourhood, prefix-summed, so every offset inside the
+     bound is scored instead of sampling each candidate at a handful of points. */
+  const bx0=c.ax-c.wm/2-RX-4,bx1=c.ax+c.wm/2+RX+4,by0=cyB-topO-RX-4,by1=cyB+botO+RX+4;
+  const GW=Math.ceil((bx1-bx0)/2)+1,GH=Math.ceil((by1-by0)/2)+1;
+  const ps=new Int32Array((GW+1)*(GH+1));
+  for(let j=0;j<GH;j++){let rs=0;const wy=(by0+j*2-V.y)/k;
+   for(let i=0;i<GW;i++){if(landAt((bx0+i*2-V.x)/k,wy))rs++;ps[(j+1)*(GW+1)+i+1]=ps[j*(GW+1)+i+1]+rs}}
+  const cnt=(x0,y0,x1,y1)=>{const i0=Math.max(0,Math.ceil((x0-bx0)/2)),i1=Math.min(GW-1,Math.floor((x1-bx0)/2)),j0=Math.max(0,Math.ceil((y0-by0)/2)),j1=Math.min(GH-1,Math.floor((y1-by0)/2));
+   if(i1<i0||j1<j0)return 1;
+   const s=ps[(j1+1)*(GW+1)+i1+1]-ps[j0*(GW+1)+i1+1]-ps[(j1+1)*(GW+1)+i0]+ps[j0*(GW+1)+i0];
+   return s/((i1-i0+1)*(j1-j0+1))};
+  const cand=[];
+  for(let ddx=-RX;ddx<=RX;ddx+=2)for(let ddy=-RX;ddy<=RX;ddy+=2){
+   if(ddx*ddx+ddy*ddy>RX*RX)continue;
    const dx=L.dx+ddx,dy=L.dy+ddy;
-   const x0=c.ax+dx-c.wm/2,x1=c.ax+dx+c.wm/2,y0=sy-c.sdy+dy-(n-1)/2*fs*1.12-capH,y1=sy-c.sdy+dy+(n-1)/2*fs*1.12;
+   const x0=c.ax+dx-c.wm/2,x1=c.ax+dx+c.wm/2,y0=cyB+dy-topO,y1=cyB+dy+botO;
    if(x0<4||x1>MW-4||y0<0||y1>MH)continue;
+   if(noGo([x0,y0,x1,y1]))continue;
    if(!seaClear([x0-4,y0-fs*.2,x1+4,y1+fs*.35]))continue;
-   const p=seaLandPct([x0,y0,x1,y1]);
-   if(!best||p<best.p-0.001||(Math.abs(p-best.p)<0.001&&Math.abs(ddx)+Math.abs(ddy)<Math.abs(best.dx-L.dx)+Math.abs(best.dy-L.dy)))best={dx:dx,dy:dy,p:p,c:c};}
-  return best||{dx:L.dx,dy:L.dy,p:bandP(c,L.dx,L.dy),c:c}};
+   cand.push({dx:dx,dy:dy,b:[x0,y0,x1,y1],p:cnt(x0,y0,x1,y1)})}
+  cand.sort((a,b)=>a.p-b.p||(Math.abs(a.dx-L.dx)+Math.abs(a.dy-L.dy))-(Math.abs(b.dx-L.dx)+Math.abs(b.dy-L.dy)));
+  /* the raster finds the candidates; the fine grid decides, so "no letter touches land" is checked at
+     1.6px along the letters rather than at the raster's 2px lattice. */
+  for(let i=0;i<cand.length&&i<12;i++){const f=finePct(cand[i].b);if(f===0)return {dx:cand[i].dx,dy:cand[i].dy,p:0,c:c}}
+  if(!cand.length)return {dx:L.dx,dy:L.dy,p:bandP(c,L.dx,L.dy),c:c};
+  const b0=cand[0];return {dx:b0.dx,dy:b0.dy,p:Math.max(b0.p*100,finePct(b0.b)),c:c}};
  let L=ladder(lines),R=improve(L);
  if(R.p>SEA_LAND_MAX&&words.length===2&&lines.length===1){const L2=ladder(words),R2=improve(L2);if(R2.p<R.p){L=L2;R=R2}}
  if(R.p>SEA_LAND_MAX)return;
