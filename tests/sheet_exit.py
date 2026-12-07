@@ -21,7 +21,8 @@ def esc(w=.9):
 def info():
     return json.loads(b.ev("""(function(){var s=document.querySelector('.dlg.sheet');if(!s)return JSON.stringify({sheet:false});
 var x=s.querySelector('.xb'),r=x.getBoundingClientRect();var t=document.elementFromPoint(Math.round((r.left+r.right)/2),Math.round((r.top+r.bottom)/2));
-return JSON.stringify({sheet:true,xb:[Math.round(r.top),Math.round(r.bottom)],inline:x.style.top||'',onclick:x.getAttribute('onclick'),hit:!!(t&&(x===t||x.contains(t))),vh:innerHeight})})()"""))
+var hud=document.getElementById('topin')||document.getElementById('top');
+return JSON.stringify({sheet:true,xb:[Math.round(r.top),Math.round(r.bottom)],hud:Math.round(hud?hud.getBoundingClientRect().bottom:0),moved:s.style.transform||'',onclick:x.getAttribute('onclick'),hit:!!(t&&(x===t||x.contains(t))),vh:innerHeight})})()"""))
 fails=[]
 def chk(n,ok,x=None):
     print(('  ok   ' if ok else '  FAIL ')+n+('' if ok else '  <- '+str(x)[:200]))
@@ -38,7 +39,8 @@ try:
         chk(tag+': the close button top is at or below 4px', i['xb'][0]>=4, i)
         chk(tag+': the close button is pressable', i['hit'], i)
         chk(tag+': the close button is one-level-back, not closeMain', i['onclick']=='backOne()', i)
-        if tag in ('1920x1080','1366x768'): chk(tag+': the button did not move', i['inline']=='', i)
+        chk(tag+': the button sits below the HUD bar', i['xb'][0]>=i['hud'], i)
+        if tag=='1366x768': chk(tag+': the sheet did not move where the button already clears the HUD', i['moved']=='', i)
         press('.dlg.sheet .xb')
         chk(tag+': pressing the close button closes the sheet', not info().get('sheet'), info())
         b.ev("openSheet('FRA',0)"); time.sleep(.9)

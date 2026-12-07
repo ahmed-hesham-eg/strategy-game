@@ -9579,6 +9579,31 @@ var st=document.createElement('style');st.id='m9dlg7';st.textContent=[
 ].join('');document.head.appendChild(st);
 }catch(e){console.log('m9dlg7',e)}})();
 </script>
+<script>
+/* The sheet's close button hangs above the sheet's top edge by design, so near the top of a short window
+   half of it sits under the HUD bar and the press lands on the counter behind it. Move the sheet, not the
+   button: the button keeps its position relative to the panel and the hang looks the same at every size.
+   The HUD's bottom edge is read from the element at this size, the correction is divided by the root scale,
+   and the drop is capped at the room below the sheet so it cannot be pushed off the bottom. */
+(function(){try{
+function fitSheetX(){
+  try{var s=document.querySelector('.dlg.sheet');if(!s)return;
+    s.style.removeProperty('transform');
+    var x=s.querySelector('.xb');if(!x)return;
+    var hud=document.getElementById('topin')||document.getElementById('top');
+    var hb=hud?hud.getBoundingClientRect().bottom:0;
+    var need=hb+4-x.getBoundingClientRect().top;
+    if(need<=0)return;
+    var sr=s.getBoundingClientRect(),room=innerHeight-4-sr.bottom;
+    var dy=Math.min(need,Math.max(0,room));if(dy<=0)return;
+    var sc=innerWidth>=1281?innerWidth/1280:1;
+    s.style.setProperty('transform','translateY('+(dy/sc)+'px)','important');
+  }catch(e){}}
+var rs=window.renderSheet;if(typeof rs==='function')window.renderSheet=renderSheet=function(){var r=rs.apply(this,arguments);fitSheetX();return r};
+var op=window.openSheet;if(typeof op==='function')window.openSheet=openSheet=function(){var r=op.apply(this,arguments);fitSheetX();return r};
+window.fitSheetX=fitSheetX;
+}catch(e){console.log('sheetfit',e)}})();
+</script>
 
 
 
