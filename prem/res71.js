@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('res71.js@20261207665000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('res71.js@20261207666000');/*bld*/
 /* MA 3 parity: the battle RESULT screen.
    Lane ma3-spy-nuclear, base 01d68af (pk94 + the staged tap-target fix). Decisions 71-75 in DECISIONS.md.
    Shape from watched gameplay (briefs 10.5, evidence log 01, video szae-RwOaH4): VICTORY with a medal badge
@@ -69,6 +69,24 @@ function defUnits(iso,power){
   else if(power<=0){UNITS.forEach(function(u){d[u.id]=0})}
  }
  return d;
+}
+/* The handover split. defUnits() keeps a state's cached split while it is within 5% of the power it is asked
+   for, which is right on the battle screens (the defender's cards must not jump between two screens) and
+   wrong for an occupation, where the units handed over ARE the whole army: a cached split could put up to
+   5% more power in the player's hands than the state's card reads. This always re-scales to the power it is
+   given and closes the rounding with the cheapest unit type, so the joined army is worth the defender's own
+   number, to within one unit of infantry. */
+function defUnitsExact(iso,power){
+ var st=store(),d=st[iso]||seed71(power,iso),p=powOf(d);
+ if(power<=0){UNITS.forEach(function(u){d[u.id]=0})}
+ else if(p!==power){
+  var f=power/p;
+  UNITS.forEach(function(u){d[u.id]=Math.max(0,Math.round((d[u.id]||0)*f))});
+  var small=null;UNITS.forEach(function(u){if(!small||u.pw<small.pw)small=u});
+  var gap=power-powOf(d);
+  if(small&&gap){d[small.id]=Math.max(0,(d[small.id]||0)+Math.round(gap/(small.pw||1)))}
+ }
+ st[iso]=d;return d;
 }
 
 /* ---------------- our own art ---------------- */
@@ -187,7 +205,7 @@ function show(){
   +'<div id="r71btns" style="flex:none;display:flex;gap:6px;padding:0 9px 9px">'
   +btnHTML('retreat','Retreat',true,'Pull out. The war ends and nothing changes hands.')
   +btnHTML('plunder','Plunder',!!R.win,R.win?'Carry off 15% of their treasury and of their stores. The war ends.':'You lost this battle: there is nothing to carry off.',R.win?'':'after a defeat')
-  +btnHTML('annex','Annex',annexOn,annexOn?'Take the country: 30% of its people and its treasury join you.':'Their defence has not collapsed yet (front '+front+'% of 100%).',annexOn?('+'+fmt(Math.round((c.pop||0)*.3))+' people'):'front '+front+'% of 100%')
+  +btnHTML('annex','Annex',annexOn,annexOn?'Take the country: its whole treasury and 30% of its people join you.':'Their defence has not collapsed yet (front '+front+'% of 100%).',annexOn?('+'+fmt(Math.round((c.pop||0)*.3))+' people'):'front '+front+'% of 100%')
   +'</div></div>';
  var f=document.getElementById('f2');
  if(!f)return null;
@@ -335,7 +353,27 @@ resolveAttack=function(it){
  }catch(e){}
 })();
 
-window.RES71={flush:flush,mix:mix,build:build,show:show,finish:finish,defUnits:defUnits,state:function(){return S.res71},demo:function(w){shot71(w?1:0)}};
+/* ---------------- the test hook: a harness that reached the dialog with its own hands ----------------
+   The attack dialog's own button does not start a battle by itself. It opens the confirmation, the
+   confirmation's Attack runs the war-reason check, and a country with no casus belli asks once more before
+   the order is queued. A harness that taps the dialog button and stops has ordered nothing yet, so nothing
+   resolves and no result screen can appear. This hook does the part that is timing, not choice: it finds the
+   attack order the player already queued against iso, takes it out of the queue and runs the engine's own
+   resolveAttack on it - the call a day tick makes when the order comes due - so the battle happens and the
+   result screen follows exactly as it does for a player. It orders nothing itself and refuses when no order
+   is waiting. RES71.resolveQueued('VEN') -> {ok,iso,units,screen,win}. */
+function resolveQueued(iso){
+ iso=iso||(window.AT&&window.AT.iso);
+ var it=null,i,x;
+ for(i=S.q.length-1;i>=0;i--){x=S.q[i];if(x&&x.t==='attack'&&(!iso||x.iso===iso)){it=x;break}}
+ if(!it)return {ok:false,why:'no attack order is queued'+(iso?' against '+iso:'')};
+ S.q=S.q.filter(function(y){return y!==it});
+ it.left=0;
+ resolveAttack(it);
+ return {ok:true,iso:it.iso,units:it.u||{},screen:!!document.getElementById('r71'),win:!!(S.res71&&S.res71.win)};
+}
+
+window.RES71={flush:flush,mix:mix,build:build,show:show,finish:finish,defUnits:defUnits,defUnitsExact:defUnitsExact,resolveQueued:resolveQueued,state:function(){return S.res71},demo:function(w){shot71(w?1:0)}};
 
 /* ---------------- screenshot hooks (no assertions) ---------------- */
 function shot71(win){

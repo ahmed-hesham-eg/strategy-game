@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('occ74.js@20261207665000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('occ74.js@20261207666000');/*bld*/
 /* occ74.js - G4 stage 2: occupation.
    Ahmed's decision, 2026-12-07: "when I win a war I get options: either loot that country's resources, or
    occupy the land, and then the map turns to me, its production, its resources and its army become mine,
@@ -10,15 +10,18 @@
    front, by Demand Annexation and by a nuclear strike. Wrapping it means every path that takes a country
    takes it whole, instead of only the annex button.
 
-   THE FLAG: OCC74.off() restores the old capture exactly (30% of the people and the treasury, the map
-   mark, the army cut to a fifth); OCC74.on() is the default. The gate proves both behaviours.
+   THE FLAG: OCC74.off() restores the old capture exactly (30% of the people, the whole treasury, the map
+   mark, the army cut to a fifth); OCC74.on() is the default. The gate proves both behaviours. The treasury
+   was always taken whole - capture() does S.coins+=c.coins - so the flag changes nothing about it.
 
    THE NUMBERS, none of them in the reference (it shows no conquest screen at all):
    - stores: 100% of real22(iso,res), the game's own per-country stock - the same number stage 1 loots 15%
      of. Alternative rejected: 50%, which would leave half a country's stores unreachable forever, since
      an occupied country never comes back as a seller.
-   - army: their whole power, converted to units by RES71.defUnits - the split the battle result screen
-     already prints for the defender, so the two screens agree about what their army was.
+   - army: their whole power, converted to units by RES71.defUnitsExact - the split the battle result screen
+     already prints for the defender, re-scaled to the card's own number so the units that join are worth
+     what the card reads and not up to 5% more (defUnits keeps a cached split within 5% of the power it is
+     asked for, which is right on the battle screens and wrong for a handover).
    - production: real22(iso,res)/365 per day per resource, i.e. a country's stock is read as one year of
      its output - the reading the game's own starting stock already assumes. Alternative rejected: 1% of
      the stock a day, which is 3.6x more and would let one conquest out-produce the whole home economy.
@@ -40,7 +43,7 @@ window.capture=function(c,peace){
  RESL.forEach(function(r){var q=stock(iso,r);if(q>0){S.res[r]=(S.res[r]||0)+q;stores[r]=q}});
  /* 2. the army, as the units the result screen already showed them holding */
  try{
-  var u=(window.RES71&&RES71.defUnits)?RES71.defUnits(iso,power):null;
+  var u=(window.RES71&&RES71.defUnitsExact)?RES71.defUnitsExact(iso,power):null;
   if(u)UNITS.forEach(function(x){var n=Math.round(u[x.id]||0);if(n>0){S.units[x.id]=(S.units[x.id]||0)+n;army[x.id]=n}});
  }catch(e){console.log('occ74 army',e)}
  /* 3. the production, recorded so perDay() pays it every day from now on */
@@ -123,6 +126,9 @@ if(/^#g4b$/.test(location.hash))setTimeout(function(){
   try{S.fl[iso]={trade:1,alliance:1,pact:1}}catch(e){}
   try{W().r.push({a:MY,b:iso,kind:'trade',res:'oil',left:50})}catch(e){}
   try{S.q.push({t:'trade',iso:iso,res:'oil',qty:1,left:5})}catch(e){}
+  /* a split cached 4.9% above the card - the verifier's over-credit - must not inflate the handover */
+  try{S.du71=S.du71||{};S.du71[iso]=RES71.defUnits(iso,Math.round(army0*1.049))}catch(e){out.err.push('could not cache a split: '+e)}
+  out.cachedAbove=Math.round((function(){var p=0;UNITS.forEach(function(u){p+=(S.du71[iso][u.id]||0)*u.pw});return p})());
   window.capture(c,true);
   /* stores: 100% of real22 */
   var bad=[];
@@ -131,12 +137,15 @@ if(/^#g4b$/.test(location.hash))setTimeout(function(){
   out.storesBad=bad;out.storesN=RES.filter(function(r){var v=0;try{v=real22(iso,r)||0}catch(e){}return v>0}).length;
   if(bad.length)out.err.push('the stores did not all move: '+bad.join(', '));
   /* army: the whole power, in the units the result screen splits it into */
-  var du=RES71.defUnits(iso,army0),ub=[],addP=0;
+  var du=RES71.defUnitsExact(iso,army0),ub=[],addP=0;
   UNITS.forEach(function(u){var want=Math.round(du[u.id]||0),got=(S.units[u.id]||0)-u1[u.id];
    if(want!==got)ub.push(u.id+' +'+got+' != '+want);addP+=got*u.pw});
   out.armyBad=ub;out.armyAdded=Math.round(addP);out.armyWas=army0;
   if(ub.length)out.err.push('their army did not all join: '+ub.join(', '));
-  if(army0>0&&Math.abs(addP-army0)/army0>.02)out.err.push('the units that joined add to '+Math.round(addP)+' but their army was '+army0);
+  /* exact, not approximate: the units that join are the defender's own power, to within one infantryman.
+     The HUD reads higher than this on purpose - armyPower() carries the player's own multipliers. */
+  if(army0>0&&Math.abs(addP-army0)>1)out.err.push('the units that joined add to '+Math.round(addP)+' but their army was '+army0+' (the handover has to be exact to within one unit)');
+  out.armyExact=Math.abs(addP-army0);
   /* production: the occupied output is in perDay(), isolated by emptying the record for one call, and the
      day tick is shown to read perDay() while the record is live (index.html:1207 pays every row perDay returns) */
   var keep=S.occ;S.occ={};var pNo=perDay();S.occ=keep;var pWith=perDay(),pbad=[];
@@ -170,6 +179,10 @@ if(/^#g4b$/.test(location.hash))setTimeout(function(){
    if(mail.body.indexOf('Stores taken')<0)out.err.push('the letter does not name the stores');
   }
  }catch(e){out.err.push(String(e&&e.stack||e).slice(0,400))}
+ /* the documented hook: it resolves a queued order and refuses when nothing is queued */
+ out.hook=typeof RES71.resolveQueued;
+ try{var hb=RES71.resolveQueued('BRA');if(!hb||hb.ok)out.err.push('resolveQueued accepted a country with no queued order')}
+ catch(e){out.err.push('resolveQueued threw: '+e)}
  out.vw=innerWidth;out.vh=innerHeight;
  var pre=document.createElement('pre');pre.textContent='AUDIT '+JSON.stringify(out);document.body.appendChild(pre);
 },2000)
