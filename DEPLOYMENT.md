@@ -34,3 +34,44 @@ A quantity stepper may only be silent about one kind of limit: the player's own 
 `#p3xbtn` is created by `P3X.ensureBtn()` into `#hudr` and the m1css rule hides it at every width. pk134 added a media rule that shows it at 900px and wider; below 900px it stays hidden on purpose, because the right HUD column has no room for another 34px control at that width and the same mode is reachable by long press and by Menu > Map layers > Explain a number. Measured on 80bfb15: `display=none` at 800x720, `display=flex` at 1280x576. A report that the button is missing below 900px is not a defect, and the fix is not to unhide it there.
 
 **The map mode and the sheet's Relations page are different surfaces.** With Relations colours on, tapping a country opens the relation why-card, not the country sheet. That is the mode doing its job, and it is not a defect against the sheet's Relations tab: the map mode paints fills and explains a country on tap, the sheet page is the sheet. Read this before filing the two against each other. (Recorded with the Map layers lane, pkl138, 2026-12-07.)
+
+## Taking a bundle that a lane stamped itself
+
+A lane that runs `bump.sh` in its own worktree ships fourteen-digit build numbers in every
+`/*bld*/` marker it touched. Those numbers are not content: they collide with main's stamps and
+produce conflicts that have nothing to do with the change. This is the standing procedure for
+taking such a bundle. It is the method used for qty-feedback on 890000 and for the sheet chain on
+940000.
+
+1. Fetch the bundle into a ref and do not check it out:
+   `git fetch /downloads/<bundle>.bundle 'refs/heads/*:refs/remotes/m2/<bundle>/*'`
+2. Find its base and measure it against main: `git merge-base <head> HEAD`, then
+   `git rev-list --count <base>..HEAD`. If the base is more than one served build behind main,
+   stop: send the bundle back to its lane for a rebase on the current head and say so. Do not
+   resolve a conflict the lane did not cause.
+3. Produce the patch from the base to the head, not from main to the head:
+   `git diff <base> <head> > /tmp/fx_full.patch`
+4. Split it into hunks. For every hunk, normalise each `+` and `-` line by replacing every
+   fourteen-digit number with a single token, then compare the normalised removed set with the
+   normalised added set. If they are equal the hunk is stamp-only: drop it. Keep everything else.
+5. Apply what is left with three-way merge: `git apply -3 /tmp/fx.patch`. If it conflicts, stop
+   and report which file and which hunk. Do not hand-merge index.html, prem/*.js, src/* or any
+   test; a conflict in an append-only record (DECISIONS.md, GAPS.md, a changelog) resolves in
+   place, keeping both sides in full, ours first.
+6. After the apply, grep the whole tree for conflict markers and refuse to commit if any are
+   found. `bump.sh` does this itself, so a stray marker cannot reach a build, but check before
+   staging regardless: `git add -A` after a conflicted apply is how a marker once reached a build.
+7. Run `tests/bump.sh <next-stamp>`. It rewrites every `/*bld*/` marker in every shipped script
+   (not just index.html and sw.js), is idempotent, and refuses to finish over conflict markers.
+8. Run `tests/sw_gate.py --root . --port <port>`. It must pass before the commit leaves the
+   machine.
+9. Commit naming the lane head and the fact that only content was taken, e.g.
+   `qty-feedback: the Trade quantity field names its ceiling (lane b1313ee, content only, stamps
+   re-run)`.
+10. Push, then verify the served `index.html` and `sw.js` md5s together, polling about twelve
+    seconds apart. Pages deploys are not atomic and the CDN serves `max-age=600`.
+
+Worked example, qty-feedback on 890000: base 80bfb15, head b1313ee, one content hunk in
+index.html and a set of marker-only edits across the shipped scripts. The normalise-and-drop step
+removed every stamp-only hunk; `git apply -3` then applied the content hunk cleanly; `bump.sh`
+restamped the tree to 20261207890000 and sw_gate passed.
