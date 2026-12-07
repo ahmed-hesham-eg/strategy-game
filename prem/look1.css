@@ -611,3 +611,37 @@ html body #top #topin#topin>.tbr>.cnt{height:auto!important;padding:0!important;
 html body #topin#topin .tbc>.cnt{height:auto!important;padding:0!important}
 html body #xchg#xchg{margin-left:8px!important}
 }
+
+/* ---- ref18/ref26: the Resources panel ----
+   Reference numbers at 1280 (ref18) with their rects: the cream runs x360..x732 with no gold frame (ours had a 4px
+   gold border, which is what the gate measured as a 356px panel against the reference's 371); the teal header band is
+   y29..67 and stops at the scroll track, x360..716; the row icon starts x370, the label ink x403, the value's right
+   edge x710; the track carries an up head at the top and a down head at the bottom, inside the groove.
+   ref26 at 1600 shows two section bands, Equipment and Food, each a teal band with an icon and a word, and the row
+   order Uranium, Armor, Barrel, Engine, Ship Parts, Food band, Water, Salt, Sugar, Bread. */
+html body .dlg.m3res:not(#z):not(#z){border:0!important;box-shadow:0 0 0 1px #b9a887!important;border-radius:4px!important;background:#e9d8ba!important}
+html body .dlg.m3res:not(#z):not(#z)>.bn{height:39px!important;line-height:39px!important;margin:0 16px 0 0!important;border-radius:4px 0 0 0!important;background:linear-gradient(#427c82,#3f747a)!important;font:700 17px/39px Roboto,Arial,sans-serif!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;color:#fff!important}
+html body .dlg.m3res:not(#z):not(#z) .sub{height:39px!important;line-height:39px!important;margin:0 16px 0 0!important;background:linear-gradient(#427c82,#3f747a)!important;color:#fff!important;font:700 17px/39px Roboto,Arial,sans-serif!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important}
+html body .dlg.m3res:not(#z):not(#z) .sub .bni{display:block!important;flex:none!important}
+html body .dlg.m3res:not(#z):not(#z) .rfl{padding:0 22px 0 0!important;gap:0!important}
+html body .dlg.m3res:not(#z):not(#z) .rfl .rli{margin-left:10px!important;width:31px!important}
+html body .dlg.m3res:not(#z):not(#z) .rfl .rll{margin-left:2px!important}
+html body .dlg.m3res:not(#z):not(#z) .sbt{top:0!important;height:519px!important;width:10px!important;right:0!important;background:linear-gradient(#efe2c4,#e6d5b2)!important;border-radius:0 4px 4px 0!important}
+html body .dlg.m3res:not(#z):not(#z) .sbt .sbu,html body .dlg.m3res:not(#z):not(#z) .sbt .sbd{position:absolute!important;left:0!important;width:10px!important;height:9px!important;background:#9a8a70!important;display:block!important}
+html body .dlg.m3res:not(#z):not(#z) .sbt .sbu{top:32px!important;clip-path:polygon(50% 0,100% 100%,0 100%)!important}
+html body .dlg.m3res:not(#z):not(#z) .sbt .sbd{bottom:3px!important;clip-path:polygon(0 0,100% 0,50% 100%)!important}
+html body .dlg.m3res:not(#z):not(#z) .sbt i{width:10px!important;background:#cdbc9c!important}
+/* The reference's badge is a red ring with a diagonal slash over a dark icon, not a filled disc: ref18 x681..710
+   y170..198 on Oil, Iron, Rare Earth Metals, Rubber, Uranium, Armor, Barrel and Engine. Ours is the same state
+   (a resource you produce none of, the .rfc chip that openRes already emits) drawn as a solid disc with a white
+   factory. Same state, reference shape. */
+html body .dlg.m3res:not(#z):not(#z) .rfl .rfc{background:linear-gradient(45deg,#0000 43%,#c02a22 43%,#c02a22 57%,#0000 57%)!important;border:3px solid #c02a22!important;border-radius:50%!important}
+html body .dlg.m3res:not(#z):not(#z) .rfl .rfc svg{filter:grayscale(1) brightness(.55)!important;opacity:.95!important}
+/* The panel is absolutely placed at left:360px width:372px, which is right at 1280 and off-screen on a phone: at 390
+   the dialog sat x360..x732 with only 30px of it visible. Under 900px it centres with 8px margins and lets the list
+   take the height it has. Nothing here touches the 1280 geometry the reference proves. */
+@media (max-width:900px){
+  html body .dlg.m3res:not(#z):not(#z){left:8px!important;right:8px!important;width:auto!important;max-width:none!important;top:8px!important;height:auto!important;max-height:calc(100% - 16px)!important}
+  html body .dlg.m3res:not(#z):not(#z) .sbody{height:auto!important;max-height:calc(100vh - 150px)!important}
+  html body .dlg.m3res:not(#z):not(#z) .sbt{height:100%!important}
+}
