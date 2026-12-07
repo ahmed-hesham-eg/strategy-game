@@ -75,7 +75,9 @@ M = r"""(function(){
   c1col:c1?getComputedStyle(c1.querySelector('span')||c1).color:null,
   c2col:c2?getComputedStyle(c2.querySelector('span')||c2).color:null,
   oilFill:oilFill,go:(function(){var g=document.getElementById('atgo');return g?{op:getComputedStyle(g).opacity,title:g.title}:null})(),
-  power:pw,overlaps:ov})})()"""
+  power:pw,overlaps:ov,
+  foottxt:foot?(foot.innerText||'').replace(/\s+/g,' ').trim():null,
+  atf50:!!document.getElementById('atf50')})})()"""
 
 def lum(px): return (px[0]*299+px[1]*587+px[2]*114)/1000.0
 
@@ -284,6 +286,13 @@ def main():
               (c3.get('w') or 0) >= (b3.get('w') or 1) * 0.9 and bool(d3.get('c1')) and bool(d3.get('c2')),
               {'w': c3.get('w'), 'c1': d3.get('c1'), 'c2': d3.get('c2')})
         check('no two texts in the band overlap at 390', not (d3.get('overlaps') or []), d3.get('overlaps'))
+        # ref01's footer holds only the cost plate, Cancel and Attack. A force/defence sentence here repeats the
+        # band's readout on the same screen (the band is where the frame puts it), so the footer must not carry one.
+        for tag, dd in (('1280x720', d7), ('390x844', d3)):
+            ft = (dd.get('foottxt') or '')
+            check('at %s the footer carries no force/defence sentence (ref01: cost plate, Cancel, Attack)' % tag,
+                  not re.search(r'(?i)your force|their defence|their defense|attack force', ft)
+                  and not dd.get('atf50'), {'foottxt': ft, 'atf50': dd.get('atf50')})
         # the screen still plays after all of it
         b.ev("closeMain&&closeMain()"); time.sleep(.4)
         alive = b.ev("(function(){try{var d0=S.day;tickDay();return S.day>d0}catch(e){return 'ERR '+e}})()")
