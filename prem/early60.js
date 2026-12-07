@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('early60.js@20261208010000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('early60.js@20261208020000');/*bld*/
 /* early60.js: cold-load polish that must run before first paint.
    1. Language is English only. A saved 'ar' preference is migrated to 'en' so
       old saves and old devices never boot into Arabic again.
