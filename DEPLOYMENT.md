@@ -43,18 +43,18 @@ When a screen's figure reaches zero, or a small number that is understood, that 
 
 | row | rect x,y,w,h | count | share |
 |---|---|---|---|
-| whole frame | 0,0,1280,576 | 570,596 of 737,280 | 77.3920% |
+| whole frame (context only: repeats to 977 px across fresh loads) | 0,0,1280,576 | 570,596 of 737,280 | 77.3920% |
 | sheet panel, photographs included | 271,107,780,371 | 176,769 of 289,380 | 61.0854% |
-| sheet panel minus the eight photographs | 271,107,780,371 | 100,512 of 209,292 | 48.0248% |
-| tiles grid minus the eight photographs | 294,166,733,202 | 48,678 of 67,978 | 71.6085% |
-| the eight photographs alone | 8 rects of 141x71 | 76,257 of 80,088 | 95.2165% |
+| sheet panel minus the eight photographs | 271,107,780,371 | 98,975 of 208,164 | 47.5466% |
+| tiles grid minus the eight photographs | 294,166,733,202 | 47,141 of 66,850 | 70.5176% |
+| the eight photographs alone | 8 rects of 141x72 | 77,794 of 81,216 | 95.7865% |
 
-The two excluded rows were computed on the pre-gap-fix photograph set, and the lane is restating them on the aligned set, which gives 98,975 of 208,164 = 47.5466% for the panel and 47,141 of 66,850 = 70.5176% for the grid. The panel figure is unaffected: it includes the photographs.
+The panel figure, 176,769 of 289,380 = 61.0854%, is the number to quote: it includes the photographs and does not move with the rect sets. The three excluded rows are on the photograph rects aligned to the reference's cards, 141x72. The lane first computed them on the pre-gap-fix rects, 141x71, which read 100,512 of 209,292, 48,678 of 67,978 and 76,257 of 80,088; it restated them on the aligned set and landed on the figures above to the pixel, and the 1,537 differing pixels the restatement moves are entirely inside the grid. The cause was a rect set computed with the 270000 DOM fit and never restated after the row-gap fix.
 
 **Two traps the reproduction exposed, both found by re-running the numbers rather than by reading them.**
 
 - **An excluded row must name the rect set it was computed on.** The same panel rect gives 176,769 with no exclusion, 100,512 with the pre-gap-fix photograph rects and 98,975 with the rects aligned to the reference's cards. Three different numbers for one region, and only the rect set says which is which. The pre-gap-fix rects leave the foot of every row-2 photograph inside the compared area, which is why they read higher.
-- **A rects file that holds two rectangles for the same region must say which row used which.** The tiles grid appears as 294,166,733,202 (historical) and 294,166,733,216 (corrected). The 71.61 row is the historical one; the corrected rect reads 68.09 on the same photographs. A later reader who picks the other one gets a different number and no warning.
+- **A rects file that holds two rectangles for the same region must say which row used which.** The tiles grid appears as 294,166,733,202 (historical) and 294,166,733,216 (corrected). The 70.5176 row is the historical one. The corrected rect reads 51,738 of 77,112 = 67.0946 against the aligned photographs, and 53,275 of 78,240 = 68.0918 against the pre-gap-fix ones, which is a mixed pairing that belongs to neither set and is recorded here only so it is not mistaken for a corrected-grid figure. A later reader who picks the other rect, or pairs it with the other photograph set, gets a different number and no warning.
 
 Behaviour gates are not retro-fitted to this: the two war gates and the missions chevron gate test what a control does, not what it looks like, and they stay as they are.
 
