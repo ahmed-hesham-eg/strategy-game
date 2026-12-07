@@ -2114,3 +2114,10 @@ Same state the chip already marks, so the same rows and the same rule: `.rfl:has
 - **What was wrong was the header:** it read "<Country> - Losses" over a column whose headline number is survivors, so on a defeat Egypt's 743 survivors read as 743 losses beside a red -14,122.
 - **Chosen wording:** "<Country> - Survivors / lost". Rejected: "Losses" (wrong, the defect); "Standing / lost" (standing is not a word a player maps to troops); "Troops" (vague, and says nothing about the red number); a legend line under the header (a second line of chrome in a 10.5px header that has to fit a half-width column at 390).
 - **Numbers untouched.** The footage's reading is preserved; only the label moved.
+## 2026-12-08 - Army footer tool button: what it does, and why
+
+MA 3's glyph action is not knowable from the frames we hold: ref02 shows the army roster's footer with "Troop deployment point: Washington", a teal Change, and a teal square button with a tool glyph at the right end, and nothing shows what that button opens. It was wired to openTrain('tank'), so a deployment-point control opened Tanks training (and from there a "Needs research / Tungsten Carbide Armor" panel).
+
+The button now opens a deployment-point chooser built from depList50() - the player's capital plus every captured capital, which is the list Change already cycles and the same list the footer's disabled state is derived from. Tapping a row assigns through depSet50, the same assignment Change makes, so the footer bar and the toast follow exactly as they do from Change. The current point is marked, and with a single gathering point the panel shows that one row and the sentence the footer already carries. It uses the existing mdl chrome.
+
+The alternatives were a second control that repeats Change's cycle, or a dead button. The chooser is the same subject as its neighbour and needs no new state, so it is the one taken. The glyph is redrawn as the frame's hammer (grey head with a peen, wooden handle) at 16px in the same spot.

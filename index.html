@@ -808,6 +808,7 @@ trophy:'<path d="M9 3h14v9c0 5-3 8-7 8s-7-3-7-8z" fill="#f4c43a" stroke="#6a4a10
 hand:'<path d="M3 12l7-4 6 3 6-3 7 4-4 9-6 3-4-3-4 3-4-3z" fill="#e8c8a0" stroke="#5a3a1a" stroke-width="2"/><path d="M12 14l4 4 4-4" fill="none" stroke="#5a3a1a" stroke-width="2"/>',
 gear:'<circle cx="16" cy="16" r="8" fill="#9aa0a8" stroke="#2a2c30" stroke-width="2"/><circle cx="16" cy="16" r="3" fill="#2a2c30"/><path d="M16 2v5M16 25v5M2 16h5M25 16h5M6 6l4 4M22 22l4 4M26 6l-4 4M10 22l-4 4" stroke="#9aa0a8" stroke-width="4" stroke-linecap="round"/>',
 hammer:'<path d="M6 28l12-14" stroke="#6a4a2a" stroke-width="5" stroke-linecap="round"/><path d="M12 4h13v8H12z" fill="#8a8e96" stroke="#2a2c30" stroke-width="2"/><path d="M3 20h10v8H3z" fill="#c8654a" stroke="#4a2414" stroke-width="2"/>',
+hammerF:'<path d="M4.4 6.4h15v8.4h-15z" fill="#cfd4da" stroke="#2a2e34" stroke-width="1.8"/><path d="M19.4 8.2l8.2 2.4-8.2 2.4z" fill="#b6bcc3" stroke="#2a2e34" stroke-width="1.6"/><path d="M13.4 14.8h6v13.4h-6z" fill="#a8763c" stroke="#3f2410" stroke-width="1.6"/>',
 tankic:'<path d="M3 20h26l-3 6H6z" fill="#6a6e5a" stroke="#1a1c14" stroke-width="2"/><path d="M8 13h14l3 7H5z" fill="#8a8e72" stroke="#1a1c14" stroke-width="2"/><path d="M20 15h10" stroke="#1a1c14" stroke-width="3"/>',
 crate:'<path d="M4 9l12-5 12 5v15l-12 5-12-5z" fill="#b8bcc0" stroke="#3a3c40" stroke-width="2"/><path d="M4 9l12 5 12-5M16 14v15" fill="none" stroke="#3a3c40" stroke-width="2"/>',
 bulb:'<path d="M16 3a9 9 0 00-5 16v4h10v-4A9 9 0 0016 3z" fill="#f6e07a" stroke="#6a5a1a" stroke-width="2"/><path d="M11 26h10M13 29h6" stroke="#6a5a1a" stroke-width="2.5"/><path d="M15 8l-3 8h4l-2 5 6-8h-4l2-5z" fill="#fff"/>',
@@ -1967,7 +1968,7 @@ function openMil(){const P=[['attack','Attack Country'],['spy','Espionage'],['sa
   fshow('mil',dlg(h+'</div>',{cls:'mildlg',w:'min(700px,calc(100% - 16px))'}),{group:'mil',tab:0})}
 function renderArmy(){let h='<div class="bn"><span>Army</span></div><div class="sbody"><div class="ugrid">';
   UNITS.forEach(u=>{h+='<div class="ucard" onclick="openTrain(\''+u.id+'\')"><div class="pcard2"><div class="tip" onclick="event.stopPropagation();infoUnit(\''+u.id+'\')">i</div><div class="bcnt">'+fc(S.units[u.id])+(S.bq['u'+u.id]?' <span class="grn">+'+fmt(S.bq['u'+u.id])+'</span>':'')+'</div><div class="uart">'+unitArt(u.art,100,60)+'</div><div class="ufoot"><span>'+ic('coin',12)+fmt(u.coin)+'</span><span style="color:#c05a1a">'+ic('arm',12)+u.pw+'</span></div></div><div class="bname">'+u.n+'</div></div>'});
-  h+='</div></div>'+(window.depBar50?window.depBar50():'<div class="dep"><span>Troop deployment point: <b>'+S.dep+'</b></span><div class="btn teal sm" onclick="chDep()">Change</div><div class="btn teal sm" onclick="openTrain(\'tank\')">'+ic('hammer',16)+'</div></div>');
+  h+='</div></div>'+(window.depBar50?window.depBar50():'<div class="dep"><span>Troop deployment point: <b>'+S.dep+'</b></span><div class="btn teal sm" onclick="chDep()">Change</div><div class="btn teal sm deppick" title="Deployment point" aria-label="Deployment point" onclick="depPick50()">'+ic('hammerF',16)+'</div></div>');
   fshow('army',dlg(h,{cls:'armydlg',w:'min(660px,calc(100% - 16px))'}),{group:'mil',tab:1,re:renderArmy})}
 function renderTrain(){const u=UBYID[TU.id],cost=tuCost(),dd=tuDays();
   const h='<div class="bn"><span>'+u.n+'</span></div><div class="mbody"><div class="mth bart" style="aspect-ratio:16/10">'+unitArt(u.art,160,100)+'</div><div class="mcol">'+costRows(cost)+'</div></div>'
@@ -4202,7 +4203,7 @@ function openWar18(){
   h+='</div></div><div class="dep'+(_dn<2?' dep1':'')+'"><span>Troop deployment point: <b>'+S.dep+'</b></span>'
     +(_dn<2?'<div class="btn teal sm depdis" aria-disabled="true" title="'+_dwhy+'">Change</div>'
            :'<div class="btn teal sm" onclick="chDep()">Change</div>')
-    +'<div class="btn teal sm" onclick="openTrain(\'tank\')">'+ic('hammer',16)+'</div></div>';
+    +'<div class="btn teal sm deppick" title="Deployment point" aria-label="Deployment point" onclick="depPick50()">'+ic('hammerF',16)+'</div></div>';
   F2.innerHTML='<div class="ov dim" style="align-items:flex-start;padding-top:30px" onclick="if(event.target===this)closeModal()">'+mdl(h,'min(660px,calc(100% - 16px))')+'</div>';
   F2.style.display='block';document.body.classList.add('mopen');
   /* dlgopen28 is otherwise set by a 300ms poll in prem/kit60.js, so it can arrive up to 300ms after this room paints
@@ -6967,21 +6968,34 @@ function depBar50(){let n=1;try{n=depList50().length}catch(e){}
   +(one?'<small class="depwhy">'+why+'</small>':'')+'</span>'
   +(one?'<div class="btn teal sm depdis" aria-disabled="true" title="'+why+'">Change</div>'
         :'<div class="btn teal sm" onclick="chDep()">Change</div>')
-  +'<div class="btn teal sm" onclick="openTrain(\'tank\')">'+ic('hammer',16)+'</div></div>'}
+  +'<div class="btn teal sm deppick" title="Deployment point" aria-label="Deployment point" onclick="depPick50()">'+ic('hammerF',16)+'</div></div>'}
 window.depBar50=depBar50;window.depList50=depList50;
 (function(){try{const s=document.createElement('style');s.id='dep71css';
  s.textContent='html body .dep.dep1{height:auto!important;min-height:34px!important;align-items:center!important}'
  +'html body .dep .depwhy{display:block;font-size:11px;line-height:1.25;opacity:.78;margin-top:1px}'
  +'html body .dep .depdis{filter:grayscale(1);opacity:.55;cursor:default;pointer-events:none}';
  document.head.appendChild(s)}catch(e){}})();
-chDep=function(){const o=depList50();if(o.length<2){toast('Your capital is the only gathering point. Capture a state to add more.');return}S.dep=o[(o.indexOf(S.dep)+1)%o.length];toast('Troops now gather in '+S.dep);
- /* repaint the screen that is actually open, and only that one: the war room repaints its own bar in place, the
-    legacy army screen repaints itself if it is the one showing, and with neither open there is nothing to repaint.
-    This used to call renderArmy() unconditionally, which stacked a second army dialog under the war room and left
-    the bar reading the old city - a control that worked and then told the player it had not. */
+window.depSet50=function(c){if(!c)return;
+ if(c===S.dep){try{closeModal()}catch(e){}return}
+ S.dep=c;toast('Troops now gather in '+c);
+ try{closeModal()}catch(e){}
  const _w=document.querySelector('.dlg.wroom');
  if(_w){const _b=_w.querySelector('.dep span b');if(_b)_b.textContent=S.dep;return}
  if(document.querySelector('.dlg.armydlg'))renderArmy()};
+/* pk-dep1: the footer's tool button opens the deployment-point chooser instead of Tanks training. Same subject as
+   Change (depList50: the capital plus every captured capital), the same assignment through depSet50, no new state,
+   no invented numbers. The current point is marked; with one point the list shows that one row and the reason the
+   footer already carries, so it is never an empty panel. Existing mdl chrome, so nothing new to look at. */
+window.depPick50=function(){try{
+ const o=depList50(),why='Your capital is the only gathering point. Capture a state to add more.';
+ let h='<div class="bn"><span>Deployment point</span></div><div class="sbody">';
+ if(o.length<2)h+='<p class="pt" style="font-size:12px;margin:2px 6px 8px">'+why+'</p>';
+ o.forEach(function(c){const on=c===(S.dep||'');
+  h+='<div class="row deprow" style="cursor:pointer" onclick="depSet50(this.getAttribute(\'data-c\'))" data-c="'+String(c).replace(/"/g,'&quot;')+'"><span>'+c+'</span><span class="rv">'+(on?'<b>Current</b>':'')+'</span></div>'});
+ h+='</div>';
+ fmodal(mdl(h,'min(420px,calc(100% - 16px))'));
+}catch(e){console.log('depPick50',e)}};
+chDep=function(){const o=depList50();if(o.length<2){toast('Your capital is the only gathering point. Capture a state to add more.');return}depSet50(o[(o.indexOf(S.dep)+1)%o.length])};
 const _ra=renderArmy;renderArmy=function(){try{const o=depList50();if(o.length&&o.indexOf(S.dep)<0)S.dep=o[0]}catch(e){}const r=_ra.apply(this,arguments);return r};
 }catch(e){window.ERRDEP50=''+e}})();
 /* fix50: war unit screen: Cancel returns to the country sheet, says nothing was declared, and clears the reputation OK flag */
