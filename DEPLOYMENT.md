@@ -39,3 +39,20 @@ the replacement: it treats an entry as a line that STARTS with `N.` (or `## N.`)
 existing heading when the number is taken, and after writing reads the file back and exits 4 unless the new
 heading is actually there. It never returns 0 without the heading in the file. Same rule for any report:
 when a guard says it wrote something, read it back and show the heading.
+
+## The walk from the oath to the front (measured on the served 20261207270000)
+
+Four gates stand between a player and a resolved battle, and each is its own screen. Measured at 1920x993 with a real mouse tap at every step:
+
+1. `openSheet('LBY')` opens the country sheet on the Gifts page. Page hex 1 at (885,940,42,46) turns it to Attack Country.
+2. On a neutral state, Attack Country does not open the units dialog. It opens `dlg mdl` "Declare war on Libya?" with Cancel and "Declare war anyway" at (937,563,159,32). Only after that does the units dialog appear.
+3. The unit arrows are `atSet(...)` handlers inside `.afoot`. Ten taps on infantry reaches the whole army; the eleventh and later hold instead of resetting (G42).
+4. `#atgo` at (1780,945,132,44) opens the second confirmation, `dlg mdl` "Attack Libya? Are you sure you want to attack Libya?" with United Nations at (554,544,394,44) and Attack at (972,544,394,44) and no Cancel. Only that Attack fires the live atGo.
+
+The cost refusal is the likeliest first outcome, and it does not read as a broken button. With the whole army selected and 639 oil in hand, the confirmation's Attack fired the live handler and the toast read "Need oil", the body read "Supply short: needs 202 iron, 404 food and 808 oil for this distance", and `S.q` stayed empty. Nothing queued, nothing wrong.
+
+Time does not advance on its own after the order. Two things pause it and both must be cleared before the march lands: the guided-start card ("Skip guide"), and Act I's "The oath: waits for you" card at (62,80,166,21), which is a decision with three answers (the first, "Speak of law and unity", is Mood +3 and Foreign ministry +1). With the oath answered and #bff pressed, a 7-day march resolved in about ten seconds of fast time.
+
+The resolution screen is `dlg` at (680,194,560,605): "DEFEAT Egypt VS Libya", Ex: 20 - total 20, losses per side, "Front 0% - Occupied 0% - War exhaustion 17%", and four controls: Retreat, Plunder after a defeat, Annex (front 0% of 100%) and "Fight on - the war goes on at front 0%". The inbox line reads "Battle lost at Libya. See the report in your inbox." `S.war.last` carries {win:false, iso:"LBY", lost:{inf:159126}, att:262545, def:461888, mod:86, d:10, dmg:2796}. A walk that wants a victory needs a force larger than the defender's, not a different route.
+
+The save used was `/downloads/pk141_fixture_resourced.json`: the iron-150,000 fixture with oil 639.64 -> 50,000 and food 450,627 -> 500,000 so the strike is affordable. It is a fixture and named as one; its resource figures are not a normal save.
