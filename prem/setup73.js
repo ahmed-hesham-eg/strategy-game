@@ -208,17 +208,17 @@ function info(){
  var parts=UNITS.filter(function(u){return (AT.u[u.id]||0)>0});
  var s=sumOf();
  var h='<div class="bn"><span>Attack cost</span></div><div class="mbody" style="max-height:56vh;overflow:auto">'
-  +'<p class="pt" style="font-size:12px">The cost is the sum of every type you send multiplied by that type\'s price. Coins are 1% of that one sum, and coins are the only thing a deployment charges: no iron, food or oil comes off the stock for it.</p>'
-  +(parts.length?parts.map(function(u){return '<div class="row" style="height:28px"><span>'+u.n+' '+fmt(AT.u[u.id])+' \u00d7 '+u.pw+'</span><span>'+fmt(AT.u[u.id]*u.pw)+'</span></div>'}).join('')
-     +'<div class="row" style="height:28px"><b>Sum</b><b>'+fmt(s)+'</b></div>'
+  +'<p class="pt" style="font-size:11px">Gold is the only charge: 1% of the units you send times their values. No iron, food or oil comes off the stock.</p>'
+  +(parts.length?parts.map(function(u){return '<div class="row" style="height:22px;font-size:11px;white-space:nowrap"><span>'+u.n+' '+fmt(AT.u[u.id])+' \u00d7 '+u.pw+' = '+fmt(AT.u[u.id]*u.pw)+'</span></div>'}).join('')
+     +'<div class="row" style="height:22px;font-size:11px;white-space:nowrap"><b>Sum '+fmt(s)+'</b></div>'
      :'<p class="pt" style="font-size:12px">No units chosen yet.</p>')
-  +(function(){var cs=atCost()||{},rows='';Object.keys(cs).forEach(function(k){rows+='<div class="row" style="height:28px"><span>'+k.charAt(0).toUpperCase()+k.slice(1)+'</span><span>'+fc(cs[k])+'</span></div>'});return rows})()
+  +(function(){var cs=atCost()||{},rows='';Object.keys(cs).forEach(function(k){rows+='<div class="row" style="height:22px;font-size:11px;white-space:nowrap"><span>'+k.charAt(0).toUpperCase()+k.slice(1)+' '+fc(cs[k])+'</span></div>'});return rows})()
   /* The BASE value of a type is the number MA 3 prints on its own unit card. Unit research raises it at runtime:
      tech22() in research22.js multiplies pw by 1 + the research per cent, so u.pw0 is the base and u.pw is the value
      in force. This paragraph states the base values and says so, because a list typed from u.pw would freeze whatever
      the researching player happened to hold and read wrong in every other save - which is exactly how the typed
      version came to say 2 and 23 while the row above it showed 2.4 and 23.92. */
-  +'<p class="pt" id="p11prices" style="font-size:11px">The price of a type is its combat value. The base values are the numbers MA 3 prints on its own unit cards: Infantry 2, Cannons 23, APC 53, Helicopters 144, Bombers 257. Tanks is 91 here and the one frame we have reads 100 with its leading digit hidden, so we claim neither. Unit research raises a value above its base, and the rows on the left show the value in force. The formula is ours - the sum of the units sent times their values, with 1% of that sum charged in gold - because the footage we hold does not show how MA 3 computes its cost: there the cost rose while the troops sent fell. MA 3 also prints a second figure beside its gold; we cannot identify it with confidence, so this build charges gold only.</p>'
+  +'<p class="pt" id="p11prices" style="font-size:11px">The values are the ones MA 3 prints on its unit cards - Infantry 2, Cannons 23, APC 53, Helicopters 144, Bombers 257 - raised by unit research, so the rows show the value in force. Tanks is 91 here and the one frame we have reads 100 with a digit hidden, so we claim neither. The formula is ours: the footage does not show how MA 3 computes its cost, and there the cost rose while the troops fell. MA 3 also prints a second figure beside its gold; we cannot identify it, so this build charges gold only.</p>'
   +'</div><div class="mfoot"><div class="btn green" style="height:44px;min-width:90px" onclick="closeModal()">Close</div></div>';
  fmodal(mdl(h,'min(480px,calc(100% - 16px))'));
 }
