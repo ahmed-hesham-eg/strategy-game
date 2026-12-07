@@ -12,3 +12,19 @@
 - After every conflict resolution, grep the served output for one string the merged side adds, before committing. A whole-file `--ours` resolution drops the other side's added lines silently: on the war merge it removed the new `occ74` script tag and the annex string from `index.html`, and only a grep for `occ74` caught it.
 
 - Screenshots come from `tests/cdp.py`, whose Chrome launch passes `--hide-scrollbars`. That flag hides every scrollbar in every render, so a missing scrollbar on a screenshot proves nothing about the page: check the scrollbar in the DOM or re-render with `--hide-scrollbars` removed from that launch line before reporting one missing.
+
+## The sheet's skin is prem/look1.css, and it wins with :not(#z)
+
+The country sheet is not skinned by the rules in index.html. `prem/look1.css` skins `.dlg` with selectors like
+`html body .dlg.sheet .agrid.agrid:not(#z){gap:4px 2px!important}` and
+`html body #top, ..., html body .dlg *{font-family:var(--l1f)!important}`, i.e. one class plus a `:not(#z)` id
+in every selector, with `!important`. A later block that only says `html body .dlg.sheet .agrid` loses to it
+whatever its position in the document, because the id beats it on specificity. Two consequences, both measured
+on 2026-12-07 while building the panel geometry:
+
+- Any geometry override for the sheet needs the same `:not(#z)` shape (`.dlg.sheet:not(#z)`, `.agrid.agrid:not(#z)`,
+  `.acard .cap:not(#z)`) and has to be appended after look1.css. The `geo148` block at the end of index.html does
+  both; without the `:not(#z)` its gap, caption font and panel height were all silently ignored.
+- The teal title plaque is `html body .dlg:has(.bn .m3fl)>.bn`. Move the flag spans out of `.bn` (which geo148 does,
+  to anchor them to the panel) and that selector stops matching, so the plaque loses its background and the title
+  goes dark-on-map. The background has to be restated on `.bn` itself in the same block.
