@@ -10481,4 +10481,53 @@ html body .dlg.m3vic .vx h3{font-size:22.5px!important;line-height:28.8px!import
 html body .dlg.m3res .rfl{padding-right:16px!important}
 html body .dlg.m3res .rfl:has(.rfc){padding-right:56px!important}
 </style>
+<style id="look199">
+/* look199: the shared close control, rebuilt from ref25's own disc.
+   Geometry: disc 42x44, right edge 1px inside the dialog's right edge, top edge 9px above the dialog's top
+   edge (ref25: disc x979..1020, y79..122 against a card corner at 1021,88).
+   Radial profiles through the reference disc (horizontal y=100, vertical x=999) read: body rgb(56,130,117)
+   at the top shoulder, rgb(55,105,100) at the sides, rgb(51,92,84) at the bottom rim; a soft dark edge about
+   1px at rgb(50,90,80) rather than a hard 2px ring; and the white X carrying its own dark halo about 2px at
+   rgb(10,45,40) - the "ring" in the earlier measurement was this halo plus edge blur, so the disc's own edge
+   is drawn soft and the X is outlined instead. X core rgb(212,243,238), 20px across with 9px arms.
+   The two :not() ids lift this above prem/look1.css's .dlg>.xb:not(#z) rules, which carry an id. */
+html body .dlg>.xb:not(#z):not(#zz),html body .dlg .xb:not(#z):not(#zz){
+  width:42px!important;height:44px!important;min-width:0!important;min-height:0!important;
+  box-sizing:border-box!important;aspect-ratio:auto!important;border-radius:50%!important;margin:0!important;
+  background:radial-gradient(ellipse at 50% 22%,#388275 0%,#35655c 56%,#2f544c 100%)!important;
+  border:1px solid #33655a!important;
+  box-shadow:0 2px 4px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.45),inset 0 1px 1px rgba(255,255,255,.07)!important;
+  top:-13px!important;right:-3px!important;z-index:60!important;
+}
+html body .dlg>.xb:not(#z):not(#zz)>svg,html body .dlg .xb:not(#z):not(#zz)>svg{
+  width:20px!important;height:20px!important;font-size:20px!important;
+  filter:drop-shadow(0 0 1px #0b2e28) drop-shadow(0 0 1px #0b2e28)!important;
+}
+html body .dlg>.xb:not(#z):not(#zz)>svg path,html body .dlg .xb:not(#z):not(#zz)>svg path{
+  stroke:#d4f3ee!important;stroke-width:14.4px!important;
+}
+/* m3pick carries a 1px frame border where the mdl dialogs carry 4px, so its offsets are 3px and 2px smaller */
+html body .dlg.res.m3pick>.xb:not(#z):not(#zz){top:-10px!important;right:0!important}
+</style>
+<style id="look200">
+/* look200: the parchment mottle the reference cards carry and ours did not. ref25's card interior runs luma
+   std 2.10..2.49 raw (2.10 after a 3px blur) and ref04's picker frame 2.49..2.85; ours was 0.00 because
+   .dlg.m3pop sets background-image:none. assets/panel/parch_tex.png is the parch15 mottle as a neutral grey
+   (mean 128, std 17.3) at alpha 38/255, so it composites linearly over whatever colour the card already has
+   instead of laying a second, darker parchment on it: rendered std = alpha x texture std = 2.6 on both cards.
+   Each card's own colour is pre-lightened by a x128/0.85 so the composite mean is exactly what it was before
+   the texture landed - the mottle goes in, the tone does not move. The picker's frame is a 14px strip where
+   the same tile reads at half amplitude, so it carries parch_tex_pick.png at 1.9x. */
+html body .dlg.m3pop:not(#z):not(#zz){
+  background-color:#ecd2a7!important;
+  background-image:url(assets/panel/parch_tex.png)!important;
+  background-repeat:repeat!important;background-size:240px 80px!important;
+  background-blend-mode:normal!important;
+}
+html body .dlg.res.m3pick:not(#z):not(#zz){
+  background-image:url(assets/panel/parch_tex_pick.png),linear-gradient(#f1d7ac 0%,#ecc7a0 17%,#e5cc9c 42%,#e6cda4 60%,#e3c9a1 74%,#dcc59b 100%)!important;
+  background-repeat:repeat,no-repeat!important;background-size:240px 80px,100% 100%!important;
+  background-blend-mode:normal,normal!important;
+}
+</style>
 </body></html>
