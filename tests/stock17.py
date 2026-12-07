@@ -7,7 +7,9 @@ figures (81,225, not 81k); no title bar and no bottom Close button, the X is the
 Asserted (game state: beginGame USA, 30 days in, so the figures are real, not testGame):
   A. exactly three .sh headings, in order Resources, Equipment, Food
   B. rows per group: Resources 7 (Wood Concrete Oil Iron Rare Earth Metals Rubber Uranium),
-     Equipment 3 (Armor Barrel Engine), Food 3 (Water Salt Food); no row appears twice
+     Equipment 4 (Armor Barrel Engine Ship Parts), Food 5 (Water Salt Sugar Bread Food);
+     no row appears twice. G14 added the last row of Equipment and Sugar and Bread in Food,
+     in ref26's order: Ship Parts is the last Equipment row, Sugar comes before Bread.
   C. every figure is the full number, equal to Math.round(S.res[k]).toLocaleString('en-US'), no k/M suffix
   D. the Food row carries S.res.food unchanged
   E. the badge is on exactly the rows with no producer built (same rule as before)
@@ -65,7 +67,7 @@ try:
         say(False, 'the stock dialog opened (%s)' % o['err'])
     else:
         say(o['heads'] == ['Resources', 'Equipment', 'Food'], 'A. headings %r' % o['heads'])
-        say(o['counts'] == [7, 3, 3] and o['names'][0] == ['Wood', 'Concrete', 'Oil', 'Iron', 'Rare Earth Metals', 'Rubber', 'Uranium'] and o['names'][1] == ['Armor', 'Barrel', 'Engine'] and o['names'][2] == ['Water', 'Salt', 'Food'], 'B. rows per group %r %r' % (o['counts'], o['names']))
+        say(o['counts'] == [7, 4, 5] and o['names'][0] == ['Wood', 'Concrete', 'Oil', 'Iron', 'Rare Earth Metals', 'Rubber', 'Uranium'] and o['names'][1] == ['Armor', 'Barrel', 'Engine', 'Ship Parts'] and o['names'][2] == ['Water', 'Salt', 'Sugar', 'Bread', 'Food'], 'B. rows per group %r %r' % (o['counts'], o['names']))
         badf = [r for r in o['rows'] if r['v'] != r['want']]
         say(not badf, 'C. %d figures are full numbers, wrong: %s' % (len(o['rows']), json.dumps(badf)[:300]))
         fr = [r for r in o['rows'] if r['n'] == 'Food']
@@ -82,9 +84,20 @@ try:
         say(sc['bar']=='thin' and sc['col'] not in (None,'auto'), 'I2. the list asks for a thin visible scrollbar (scrollbar-width %r, color %r)' % (sc['bar'],sc['col']))
         wide = a.w>=900
         if wide:
-            say(not sc['canScroll'], 'K. at %d wide the whole list fits without scrolling (scrollHeight %d, clientHeight %d)' % (a.w, sc['sh'], sc['ch']))
-            say(lr and lr['bottom']<=lr['dlgBottom']+1 and lr['bottom']<=lr['vh'], 'K2. the last row (%s) is on screen and inside the dialog (row bottom %s, dialog bottom %s, viewport %s)' % (lr and lr['n'], lr and lr['bottom'], lr and lr['dlgBottom'], lr and lr['vh']))
-            say(fd and fd['off'], 'K3. with nothing to scroll the fade is off (off %s)' % (fd and fd['off']))
+            # G14: 16 rows now. ref26 shows the same list scrolling under its own scrollbar, so the rule
+            # at a wide size is: either it fits (last row on screen, fade off) or it scrolls (fade on, and
+            # the last row reachable by scrolling). A row clipped with no way to reach it is the failure.
+            if sc['canScroll']:
+                say(fd and fd['h']>0 and fd['w']>0 and float(fd['op'])>0.5 and not fd['off'], 'K. at %d wide the list scrolls and the fade says so (scrollHeight %d, clientHeight %d, fade opacity %s, off %s)' % (a.w, sc['sh'], sc['ch'], fd and fd['op'], fd and fd['off']))
+                b.ev("var s=document.querySelector('.stk');s.scrollTop=s.scrollHeight;1"); time.sleep(0.5)
+                o2=json.loads(b.ev(READ)); lr2=o2['lastRow']; fd2=o2['fade']
+                say(lr2 and lr2['bottom']<=lr2['dlgBottom']+1 and lr2['bottom']<=lr2['vh'], 'K2. scrolled to the bottom the last row (%s) is inside the dialog (row bottom %s, dialog bottom %s, viewport %s)' % (lr2 and lr2['n'], lr2 and lr2['bottom'], lr2 and lr2['dlgBottom'], lr2 and lr2['vh']))
+                say(fd2 and fd2['off'], 'K3. at the bottom the fade goes off (off %s)' % (fd2 and fd2['off']))
+                b.ev("var s=document.querySelector('.stk');s.scrollTop=0;1"); time.sleep(0.4)
+            else:
+                say(lr and lr['bottom']<=lr['dlgBottom']+1 and lr['bottom']<=lr['vh'], 'K. at %d wide the whole list fits: the last row (%s) is on screen and inside the dialog (row bottom %s, dialog bottom %s, viewport %s)' % (a.w, lr and lr['n'], lr and lr['bottom'], lr and lr['dlgBottom'], lr and lr['vh']))
+                say(fd and fd['off'], 'K2. with nothing to scroll the fade is off (off %s)' % (fd and fd['off']))
+                say(not sc['canScroll'], 'K3. scrollHeight %d <= clientHeight %d, nothing is clipped' % (sc['sh'], sc['ch']))
         else:
             say(sc['canScroll'], 'J. at %d wide the list scrolls (scrollHeight %d, clientHeight %d)' % (a.w, sc['sh'], sc['ch']))
             say(fd and fd['h']>0 and fd['w']>0 and float(fd['op'])>0.5 and not fd['off'], 'J2. the fade is visible while there is more below (h %s, w %s, opacity %s, off %s)' % (fd and fd['h'], fd and fd['w'], fd and fd['op'], fd and fd['off']))

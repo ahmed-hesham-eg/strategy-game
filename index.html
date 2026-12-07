@@ -722,7 +722,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
-<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261207140000"><script src="prem/early60.js?v=20261207140000"></script><!--/early60-->
+<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261207150000"><script src="prem/early60.js?v=20261207150000"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
@@ -848,6 +848,9 @@ telescope:'<path d="M8 20L20 8l4 4-12 12z" fill="#5a6a76" stroke="#1d2a34" strok
 moonbase:'<path d="M6 24a10 10 0 0120 0z" fill="#c8ccd2" stroke="#3a3d44" stroke-width="2"/><path d="M2 28h28" stroke="#8a8e96" stroke-width="3"/><circle cx="16" cy="19" r="2.5" fill="#3a5a8a"/><circle cx="7" cy="5" r="3" fill="#e8e4dc" stroke="#8a8e96" stroke-width="1.5"/>',
 shuttle:'<path d="M16 3c3 2 4 6 4 10l3 6h-4l-3-3-3 3H9l3-6c0-4 1-8 4-10z" fill="#e8e4dc" stroke="#3a3a42" stroke-width="2"/><rect x="13" y="19" width="6" height="7" fill="#c8a03a" stroke="#5a4a10" stroke-width="1.6"/><circle cx="16" cy="10" r="1.6" fill="#3a5a8a"/>'};
 Object.assign(ICONS,ICONS_R);
+
+/* G14: the three goods the reference has (ref26: Equipment ends with Ship Parts, Food ends with Sugar then Bread) */
+Object.assign(ICONS,{sugar:'<path d="M5.5 25c0-5.4 4.7-8.6 10.5-8.6S26.5 19.6 26.5 25z" fill="#f6f3ea" stroke="#8a8478" stroke-width="1.8" stroke-linejoin="round"/><path d="M5.5 25h21" stroke="#8a8478" stroke-width="1.8" stroke-linecap="round"/><path d="M18.5 9.5l7.5-3.2" stroke="#9aa0a8" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="17.6" cy="10.4" rx="4.2" ry="2.7" fill="#efeade" stroke="#8a8478" stroke-width="1.6"/>',bread:'<path d="M12.6 26V16.4c0-3 2-5.1 4.8-5.1s4.8 2.1 4.8 5.1V26z" fill="#d8b47a" stroke="#7a4a18" stroke-width="1.6"/><path d="M7.2 26V16.4c0-3 2-5.1 4.8-5.1s4.8 2.1 4.8 5.1V26z" fill="#e6c894" stroke="#7a4a18" stroke-width="1.6"/><path d="M3 26.6V16.6c0-3.2 2.1-5.4 5-5.4s5 2.2 5 5.4v10z" fill="#f4e2bc" stroke="#6a3e12" stroke-width="1.8"/><path d="M3 17.6c0-3.2 2.1-5.4 5-5.4s5 2.2 5 5.4" fill="#c98a3a" stroke="#6a3e12" stroke-width="1.8"/><path d="M3 26.6h10" stroke="#6a3e12" stroke-width="1.8" stroke-linecap="round"/>',shipparts:'<circle cx="16" cy="7.2" r="2.8" fill="none" stroke="#78828a" stroke-width="2"/><path d="M16 10.2v16.6" stroke="#78828a" stroke-width="2.4" stroke-linecap="round"/><path d="M10.4 14.2h11.2" stroke="#78828a" stroke-width="2.4" stroke-linecap="round"/><path d="M6.2 19.4c0 5.1 4.4 8.2 9.8 8.2s9.8-3.1 9.8-8.2" fill="none" stroke="#78828a" stroke-width="2.4" stroke-linecap="round"/><path d="M6.2 19.4l-2.2 3.1M6.2 19.4l3.2.8M25.8 19.4l2.2 3.1M25.8 19.4l-3.2.8" stroke="#78828a" stroke-width="2" stroke-linecap="round"/>'});
 function ic(n,s,st){return '<svg class="ic" viewBox="0 0 32 32"'+(s?' style="font-size:'+s+'px;'+(st||'')+'"':(st?' style="'+st+'"':''))+'>'+(ICONS[n]||'')+'</svg>'}
 
 /* ---------- FLAGS ---------- */
@@ -1079,10 +1082,10 @@ function hash(s){let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
 const REL0={CAN:73,EGY:47,GBR:80,MEX:55,RUS:18,CHN:32,PRK:5,IRN:10,FRA:70,DEU:72,ISR:78,SAU:60,JPN:82,KOR:80,AUS:82,IND:55,TUR:45,BRA:58,ITA:70,ESP:66,POL:64,UKR:75,CUB:12,VEN:20,SYR:15,IRQ:35,AFG:12,LBY:30};
 const NUKERS=['RUS','CHN','GBR','FRA','IND','PAK','PRK','ISR'];
 let MY='USA';
-const RES=[['wood','Wood'],['concrete','Concrete'],['oil','Oil'],['iron','Iron'],['rare','Rare Earth Metals'],['rubber','Rubber'],['uranium','Uranium'],['water','Water'],['salt','Salt'],['food','Food']];
-const EQP=[['armor','Armor'],['barrel','Barrel'],['engine','Engine']];
+const RES=[['wood','Wood'],['concrete','Concrete'],['oil','Oil'],['iron','Iron'],['rare','Rare Earth Metals'],['rubber','Rubber'],['uranium','Uranium'],['water','Water'],['salt','Salt'],['sugar','Sugar'],['bread','Bread'],['food','Food']];
+const EQP=[['armor','Armor'],['barrel','Barrel'],['engine','Engine'],['shipparts','Ship Parts']];
 const RNAME=Object.fromEntries(RES.concat(EQP).concat([['coins','Coins'],['gems','Gems'],['gold','Gold']]));
-const RPRICE={wood:1.08,concrete:1.9,oil:3.2,iron:2.4,rare:9.5,rubber:4.1,uranium:55,water:.6,salt:.9,food:.5,armor:40,barrel:30,engine:90};
+const RPRICE={wood:1.08,concrete:1.9,oil:3.2,iron:2.4,rare:9.5,rubber:4.1,uranium:55,water:.6,salt:.9,sugar:.9,bread:1,shipparts:60,food:.5,armor:40,barrel:30,engine:90};
 const BLD=[
  {id:'thermal',cat:'p',n:'Thermal Power Plant',cost:{concrete:3000,iron:900},days:25,elec:5,start:390,info:'Burns oil and coal to feed the grid. Cheap and quick, but takes a lot of land.'},
  {id:'hydro',cat:'p',n:'Hydroelectric Power Plant',cost:{concrete:9000,iron:2200},days:40,elec:10,start:6,info:'A dam on a river. Costly to raise, then runs for free.'},
@@ -1167,7 +1170,7 @@ const QUESTS=[
 /* ================= STATE ================= */
 let S;
 function newState(){
-  const res={wood:66548,concrete:46440,oil:11406,iron:8062,rare:760,rubber:380,uranium:15,water:7200,salt:281,food:4000000,armor:0,barrel:0,engine:0};
+  const res={wood:66548,concrete:46440,oil:11406,iron:8062,rare:760,rubber:380,uranium:15,water:7200,salt:281,sugar:0,bread:0,shipparts:0,food:4000000,armor:0,barrel:0,engine:0};
   const bc={},bcnt={};BLD.forEach(b=>{bc[b.id]=b.start;bcnt[b.id]=b.start});
   const units={};UNITS.forEach(u=>units[u.id]=u.start);
   const rs={};Object.keys(RTREE).forEach(k=>{rs[k]=RTREE[k].rows.map(r=>r.map(()=>0))});
@@ -5666,14 +5669,14 @@ Object.keys(CD).forEach(iso=>{CD[iso].dep=depCalc22(iso)});CD.EGY.dep=['concrete
 /* build22.js: more buildings (Port, Bakery, Bank and others that already had art), trade needs a port or a land border */
 (function(){
  const N=[
- {id:'bakery',cat:'f',n:'Bakery',cost:{concrete:800,wood:300},days:12,use:1,out:{food:500},start:30,info:'Fresh bread for the cities. Adds steady food.'},
+ {id:'bakery',cat:'f',n:'Bakery',cost:{concrete:800,wood:300},days:12,use:1,out:{food:500,bread:40},start:30,info:'Bakes bread for the shops and adds steady food.'},
  {id:'foodproc',cat:'f',n:'Food Processing Plant',cost:{concrete:2200,iron:600},days:22,use:2,out:{food:900},start:8,info:'Turns crops into packed food. A big food boost.'},
  {id:'meat',cat:'f',n:'Meat Plant',cost:{concrete:1800,iron:500},days:20,use:2,out:{food:600},start:6,info:'Processes meat and dairy for the market.'},
- {id:'sugar',cat:'f',n:'Sugar Mill',cost:{concrete:1200,wood:500},days:16,use:1,out:{food:350},start:3,info:'Presses cane and beet into sugar.'},
+ {id:'sugar',cat:'f',n:'Sugar Mill',cost:{concrete:1200,wood:500},days:16,use:1,out:{food:350,sugar:25},start:3,info:'Presses cane and beet into sugar. Also adds food.'},
  {id:'refinery',cat:'m',n:'Oil Refinery',cost:{concrete:4500,iron:1800},days:38,use:9,out:{coins:40},start:4,info:'Refines crude oil into fuel for sale.'},
  {id:'bank',cat:'x',n:'Bank',cost:{concrete:2000,iron:400,rare:5},days:20,use:2,out:{coins:40},start:6,info:'Credit and savings. Adds steady coin income.'},
  {id:'port',cat:'x',n:'Port',cost:{concrete:5000,iron:1500},days:30,use:3,out:{coins:25},start:0,info:'Lets you trade by sea with any country that has a coast.'},
- {id:'shipyard',cat:'x',n:'Shipyard',cost:{concrete:4500,iron:2200},days:35,use:6,out:{coins:15},start:0,info:'Builds and repairs ships. Needs a coast.'},
+ {id:'shipyard',cat:'x',n:'Shipyard',cost:{concrete:4500,iron:2200},days:35,use:6,out:{coins:15,shipparts:1},start:0,info:'Builds ships and ship parts, and earns a little. Needs a coast.'},
  {id:'railhub',cat:'x',n:'Rail Hub',cost:{concrete:3500,iron:1200},days:28,use:4,out:{coins:15},start:3,info:'Moves goods by train. Small steady income.'},
  {id:'lab',cat:'x',n:'Research Lab',cost:{concrete:3000,iron:800,rare:10},days:25,use:5,start:2,info:'Each lab makes research about 3% faster, up to 30%.'},
  {id:'barracks',cat:'x',n:'Barracks',cost:{concrete:2500,wood:400},days:20,use:2,start:10,info:'Each barracks trains 25 new soldiers a day.'},
@@ -6736,7 +6739,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261207140000';
+window.BUILD50='20261207150000';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -7157,7 +7160,7 @@ function notes(){try{
   +'The research bar under the left grid\'s flask now matches the reference: nearly the full tile width, its gold rim and dark trough, and a green fill that moves with research. The USA starts on 380 rubber, as the reference shows.<br>'
   +'Tapping a number in the top bar now opens that counter\'s own screen: the population counter opens the population panel, and the coins counter shows where the money comes from and goes.<br>'
   +'A "?" button on the right explains any number; on a phone it is hidden and a long press does the same.<br>'
-  +'GAPS: 9 open.<br>'
+  +'GAPS: 8 open.<br>'
   +'Next: what a won war gives you: loot or the land.</span>';
  var x=document.createElement('button');x.textContent='Got it';x.style.cssText='display:block;font:bold 13px Georgia,serif;padding:6px 14px;border-radius:7px;border:1px solid #6a4a10;background:#f2c24a;color:#2a1a00;min-height:32px;margin-top:8px';x.onclick=function(e){if(e)e.stopPropagation();d.remove()};d.appendChild(x);
  var host=st0.querySelector('#menu60 .col')||st0.querySelector('.stc')||st0;
@@ -7268,7 +7271,7 @@ window.addEventListener('load',function(){var t0=Date.now(),go=false;
 
 
 
-<!--map3--><script src="map3/map3.js?v=20261207140000"></script><script src="map3/dossier3.js?v=20261207140000"></script><script src="map3/fix3.js?v=20261207140000"></script><!--/map3-->
+<!--map3--><script src="map3/map3.js?v=20261207150000"></script><script src="map3/dossier3.js?v=20261207150000"></script><script src="map3/fix3.js?v=20261207150000"></script><!--/map3-->
 
 
 
@@ -8227,17 +8230,17 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END--><script src="prem/p3.js?v=20261207140000"></script>
-<script src="prem/nuc65.js?v=20261207140000"></script>
-<script src="prem/res71.js?v=20261207140000"></script>
-<script src="prem/battle73.js?v=20261207140000"></script>
-<script src="prem/setup73.js?v=20261207140000"></script>
+</script><!--L4-END--><script src="prem/p3.js?v=20261207150000"></script>
+<script src="prem/nuc65.js?v=20261207150000"></script>
+<script src="prem/res71.js?v=20261207150000"></script>
+<script src="prem/battle73.js?v=20261207150000"></script>
+<script src="prem/setup73.js?v=20261207150000"></script>
 
 
 
 
 
-<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261207140000"><script src="prem/ui70.js?v=20261207140000"></script><!--/UI70-->
+<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261207150000"><script src="prem/ui70.js?v=20261207150000"></script><!--/UI70-->
 
 
 
@@ -9223,7 +9226,7 @@ window.openRocket=function(){openSpace((VIC35.mis.find(function(m){return!sp().d
 window.openStock=function(){try{function prod(k){var b=BLD.find(function(x){return x.out&&x.out[k]});if(!b)return true;return((S.bcnt&&S.bcnt[b.id])||0)>0}
  function row(r){var q=S.res[r[0]]||0,ok=prod(r[0]);return '<div class="sr'+(ok?'':' lo')+'">'+ic(r[0],22)+'<span>'+r[1]+'</span><b>'+fc(q)+'</b>'+(ok?'':'<div class="nox" onclick="closeModal();BC=\'m\';openBuild()">'+ic('factory',14)+'</div>')+'</div>'}
  /* pk117: three groups as in ref26 (Resources, Equipment, Food), full figures, no title bar and no bottom Close; the X is the close. "Food" is our own row (DECISIONS 123). */
- var G=[['iron','Resources',['wood','concrete','oil','iron','rare','rubber','uranium']],['armor','Equipment',['armor','barrel','engine']],['food','Food',['water','salt','food']]];
+ var G=[['iron','Resources',['wood','concrete','oil','iron','rare','rubber','uranium']],['armor','Equipment',['armor','barrel','engine','shipparts']],['food','Food',['water','salt','sugar','bread','food']]];
  var all=RES.concat(EQP);
  var h='<div class="stkw"><div class="stk stk17" style="padding-top:30px">'+G.map(function(g){return '<div class="sh">'+ic(g[0],18)+g[1]+'</div>'+g[2].map(function(k){return row(all.filter(function(r){return r[0]===k})[0])}).join('')}).join('')+'</div><div class="shint off"><svg viewBox="0 0 22 14"><path d="M2 2l9 9 9-9" fill="none" stroke="#7a5a10" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>';
  fmodal(mdl(h,'min(420px,calc(100% - 16px))'));
@@ -10033,7 +10036,7 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207140000"><link rel="stylesheet" href="prem/kit60.css?v=20261207140000"><link rel="stylesheet" href="prem/look1.css?v=20261207140000"><script src="prem/strings_en.js?v=20261207140000"></script><script src="prem/prem_data.js?v=20261207140000"></script><script src="prem/prem60.js?v=20261207140000"></script><script src="prem/kit60.js?v=20261207140000"></script><script src="prem/end60.js?v=20261207140000"></script><script src="prem/sum13.js?v=20261207140000"></script><script src="prem/ma3b.js?v=20261207140000"></script><script src="prem/un80.js?v=20261207140000"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207150000"><link rel="stylesheet" href="prem/kit60.css?v=20261207150000"><link rel="stylesheet" href="prem/look1.css?v=20261207150000"><script src="prem/strings_en.js?v=20261207150000"></script><script src="prem/prem_data.js?v=20261207150000"></script><script src="prem/prem60.js?v=20261207150000"></script><script src="prem/kit60.js?v=20261207150000"></script><script src="prem/end60.js?v=20261207150000"></script><script src="prem/sum13.js?v=20261207150000"></script><script src="prem/ma3b.js?v=20261207150000"></script><script src="prem/un80.js?v=20261207150000"></script><!--/prem60-->
 <style id="xb83">/* pk83: the X sits inside the dialog box instead of hanging off the corner, where an ancestor clipped it and the top bar took the press. Last rule in the page, so it wins over the corner offsets set earlier. */
 html body .dlg .xb,html body .dlg.sheet>.xb{top:6px!important;right:6px!important}
 @media (max-width:600px){
