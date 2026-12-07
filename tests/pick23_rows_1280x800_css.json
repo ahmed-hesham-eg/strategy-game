@@ -1,0 +1,736 @@
+{
+ "size": "1280x800",
+ "tree": "/home/sandbox/sg",
+ "commit": "308b15d",
+ "reps": 12,
+ "point": [
+  208,
+  328
+ ],
+ "shift": "css",
+ "want": "USA",
+ "rows": [
+  {
+   "rep": 1,
+   "x": 208,
+   "y": 328,
+   "shift": "css",
+   "dy": 40,
+   "want": "USA",
+   "got": "USA",
+   "under_before": [
+    "USA"
+   ],
+   "under_after": [
+    "CAN"
+   ],
+   "ok": true,
+   "inconclusive": false,
+   "down": {
+    "x": 208,
+    "y": 328,
+    "k": 0.2,
+    "cps": [
+     "USA"
+    ],
+    "attr": "translate(-160 -30.286524605530417) scale(0.2)",
+    "vb": "0 0 1280 800",
+    "rect": [
+     1280,
+     800
+    ]
+   },
+   "click": {
+    "x": 208,
+    "y": 328,
+    "k": 0.44801,
+    "cps": [
+     "CAN"
+    ],
+    "attr": "translate(-160 -30.286524605530417) scale(0.2)",
+    "vb": "0 0 1280 800",
+    "rect": [
+     1280,
+     800
+    ]
+   },
+   "aim": {
+    "aimX": 208,
+    "aimY": 328,
+    "clickX": 208,
+    "clickY": 328,
+    "kDown": 0.2,
+    "kPaint": 0.2,
+    "kNow": 0.2,
+    "src": "map",
+    "mp": [
+     1840,
+     1791.43
+    ],
+    "moved": false
+   }
+  },
+  {
+   "rep": 2,
+   "x": 208,
+   "y": 328,
+   "shift": "css",
+   "dy": 40,
+   "want": "USA",
+   "got": "USA",
+   "under_before": [
+    "USA"
+   ],
+   "under_after": [
+    "CAN"
+   ],
+   "ok": true,
+   "inconclusive": false,
+   "down": {
+    "x": 208,
+    "y": 328,
+    "k": 0.2,
+    "cps": [
+     "USA"
+    ],
+    "attr": "translate(-160 -30.286524605530417) scale(0.2)",
+    "vb": "0 0 1280 800",
+    "rect": [
+     1280,
+     800
+    ]
+   },
+   "click": {
+    "x": 208,
+    "y": 328,
+    "k": 0.44801,
+    "cps": [
+     "CAN"
+    ],
+    "attr": "translate(-160 -30.286524605530417) scale(0.2)",
+    "vb": "0 0 1280 800",
+    "rect": [
+     1280,
+     800
+    ]
+   },
+   "aim": {
+    "aimX": 208,
+    "aimY": 328,
+    "clickX": 208,
+    "clickY": 328,
+    "kDown": 0.2,
+    "kPaint": 0.2,
+    "kNow": 0.2,
+    "src": "map",
+    "mp": [
+     1840,
+     1791.43
+    ],
+    "moved": false
+   }
+  },
+  {
+   "rep": 3,
+   "x": 208,
+   "y": 328,
+   "shift": "css",
+   "dy": 40,
+   "want": "USA",
+   "got": "USA",
+   "under_before": [
+    "USA"
+   ],
+   "under_after": [
+    "CAN"
+   ],
+   "ok": true,
+   "inconclusive": false,
+   "down": {
+    "x": 208,
+    "y": 328,
+    "k": 0.2,
+    "cps": [
+     "USA"
+    ],
+    "attr": "translate(-160 -30.286524605530417) scale(0.2)",
+    "vb": "0 0 1280 800",
+    "rect": [
+     1280,
+     800
+    ]
+   },
+   "click": {
+    "x": 208,
+    "y": 328,
+    "k": 0.44801,
+    "cps": [
+     "CAN"
+    ],
+    "attr": "translate(-160 -30.286524605530417) scale(0.2)",
+    "vb": "0 0 1280 800",
+    "rect": [
+     1280,
+     800
+    ]
+   },
+   "aim": {
+    "aimX": 208,
+    "aimY": 328,
+    "clickX": 208,
+    "clickY": 328,
+    "kDown": 0.2,
+    "kPaint": 0.2,
+    "kNow": 0.2,
+    "src": "map",
+    "mp": [
+     1840,
+     1791.43
+    ],
+    "moved": false
+   }
+  },
+  {
+   "rep": 4,
+   "x": 208,
+   "y": 328,
+   "shift": "css",
+   "dy": 40,
+   "want": "USA",
+   "got": "USA",
+   "under_before": [
+    "USA"
+   ],
+   "under_after": [
+    "CAN"
+   ],
+   "ok": true,
+   "inconclusive": false,
+   "down": {
+    "x": 208,
+    "y": 328,
+    "k": 0.2,
+    "cps": [
+     "USA"
+    ],
+    "attr": "translate(-160 -30.286524605530417) scale(0.2)",
+    "vb": "0 0 1280 800",
+    "rect": [
+     1280,
+     800
+    ]
+   },
+   "click": {
+    "x": 208,
+    "y": 328,
+    "k": 0.44801,
+    "cps": [
+     "CAN"
+    ],
+    "attr": "translate(-160 -30.286524605530417) scale(0.2)",
+    "vb": "0 0 1280 800",
+    "rect": [
+     1280,
+     800
+    ]
+   },
+   "aim": {
+    "aimX": 208,
+    "aimY": 328,
+    "clickX": 208,
+    "clickY": 328,
+    "kDown": 0.2,
+    "kPaint": 0.2,
+    "kNow": 0.2,
+    "src": "map",
+    "mp": [
+     1840,
+     1791.43
+    ],
+    "moved": false
+   }
+  },
+  {
+   "rep": 5,
+   "x": 208,
+   "y": 328,
+   "shift": "css",
+   "dy": 40,
+   "want": "USA",
+   "got": "USA",
+   "under_before": [
+    "USA"
+   ],
+   "under_after": [
+    "CAN"
+   ],
+   "ok": true,
+   "inconclusive": false,
+   "down": {
+    "x": 208,
+    "y": 328,
+    "k": 0.2,
+    "cps": [
+     "USA"
+    ],
+    "attr": "translate(-160 -30.286524605530417) scale(0.2)",
+    "vb": "0 0 1280 800",
+    "rect": [
+     1280,
+     800
+    ]
+   },
+   "click": {
+    "x": 208,
+    "y": 328,
+    "k": 0.44801,
+    "cps": [
+     "CAN"
+    ],
+    "attr": "translate(-160 -30.286524605530417) scale(0.2)",
+    "vb": "0 0 1280 800",
+    "rect": [
+     1280,
+     800
+    ]
+   },
+   "aim": {
+    "aimX": 208,
+    "aimY": 328,
+    "clickX": 208,
+    "clickY": 328,
+    "kDown": 0.2,
+    "kPaint": 0.2,
+    "kNow": 0.2,
+    "src": "map",
+    "mp": [
+     1840,
+     1791.43
+    ],
+    "moved": false
+   }
+  },
+  {
+   "rep": 6,
+   "x": 208,
+   "y": 328,
+   "shift": "css",
+   "dy": 40,
+   "want": "USA",
+   "got": "USA",
+   "under_before": [
+    "USA"
+   ],
+   "under_after": [
+    "CAN"
+   ],
+   "ok": true,
+   "inconclusive": false,
+   "down": {
+    "x": 208,
+    "y": 328,
+    "k": 0.2,
+    "cps": [
+     "USA"
+    ],
+    "attr": "translate(-160 -30.286524605530417) scale(0.2)",
+    "vb": "0 0 1280 800",
+    "rect": [
+     1280,
+     800
+    ]
+   },
+   "click": {
+    "x": 208,
+    "y": 328,
+    "k": 0.44801,
+    "cps": [
+     "CAN"
+    ],
+    "attr": "translate(-160 -30.286524605530417) scale(0.2)",
+    "vb": "0 0 1280 800",
+    "rect": [
+     1280,
+     800
+    ]
+   },
+   "aim": {
+    "aimX": 208,
+    "aimY": 328,
+    "clickX": 208,
+    "clickY": 328,
+    "kDown": 0.2,
+    "kPaint": 0.2,
+    "kNow": 0.2,
+    "src": "map",
+    "mp": [
+     1840,
+     1791.43
+    ],
+    "moved": false
+   }
+  },
+  {
+   "rep": 7,
+   "x": 208,
+   "y": 328,
+   "shift": "css",
+   "dy": 40,
+   "want": "USA",
+   "got": "USA",
+   "under_before": [
+    "USA"
+   ],
+   "under_after": [
+    "CAN"
+   ],
+   "ok": true,
+   "inconclusive": false,
+   "down": {
+    "x": 208,
+    "y": 328,
+    "k": 0.2,
+    "cps": [
+     "USA"
+    ],
+    "attr": "translate(-160 -30.286524605530417) scale(0.2)",
+    "vb": "0 0 1280 800",
+    "rect": [
+     1280,
+     800
+    ]
+   },
+   "click": {
+    "x": 208,
+    "y": 328,
+    "k": 0.44801,
+    "cps": [
+     "CAN"
+    ],
+    "attr": "translate(-160 -30.286524605530417) scale(0.2)",
+    "vb": "0 0 1280 800",
+    "rect": [
+     1280,
+     800
+    ]
+   },
+   "aim": {
+    "aimX": 208,
+    "aimY": 328,
+    "clickX": 208,
+    "clickY": 328,
+    "kDown": 0.2,
+    "kPaint": 0.2,
+    "kNow": 0.2,
+    "src": "map",
+    "mp": [
+     1840,
+     1791.43
+    ],
+    "moved": false
+   }
+  },
+  {
+   "rep": 8,
+   "x": 208,
+   "y": 328,
+   "shift": "css",
+   "dy": 40,
+   "want": "USA",
+   "got": "USA",
+   "under_before": [
+    "USA"
+   ],
+   "under_after": [
+    "CAN"
+   ],
+   "ok": true,
+   "inconclusive": false,
+   "down": {
+    "x": 208,
+    "y": 328,
+    "k": 0.2,
+    "cps": [
+     "USA"
+    ],
+    "attr": "translate(-160 -30.286524605530417) scale(0.2)",
+    "vb": "0 0 1280 800",
+    "rect": [
+     1280,
+     800
+    ]
+   },
+   "click": {
+    "x": 208,
+    "y": 328,
+    "k": 0.44801,
+    "cps": [
+     "CAN"
+    ],
+    "attr": "translate(-160 -30.286524605530417) scale(0.2)",
+    "vb": "0 0 1280 800",
+    "rect": [
+     1280,
+     800
+    ]
+   },
+   "aim": {
+    "aimX": 208,
+    "aimY": 328,
+    "clickX": 208,
+    "clickY": 328,
+    "kDown": 0.2,
+    "kPaint": 0.2,
+    "kNow": 0.2,
+    "src": "map",
+    "mp": [
+     1840,
+     1791.43
+    ],
+    "moved": false
+   }
+  },
+  {
+   "rep": 9,
+   "x": 208,
+   "y": 328,
+   "shift": "css",
+   "dy": 40,
+   "want": "USA",
+   "got": "USA",
+   "under_before": [
+    "USA"
+   ],
+   "under_after": [
+    "CAN"
+   ],
+   "ok": true,
+   "inconclusive": false,
+   "down": {
+    "x": 208,
+    "y": 328,
+    "k": 0.2,
+    "cps": [
+     "USA"
+    ],
+    "attr": "translate(-160 -30.286524605530417) scale(0.2)",
+    "vb": "0 0 1280 800",
+    "rect": [
+     1280,
+     800
+    ]
+   },
+   "click": {
+    "x": 208,
+    "y": 328,
+    "k": 0.44801,
+    "cps": [
+     "CAN"
+    ],
+    "attr": "translate(-160 -30.286524605530417) scale(0.2)",
+    "vb": "0 0 1280 800",
+    "rect": [
+     1280,
+     800
+    ]
+   },
+   "aim": {
+    "aimX": 208,
+    "aimY": 328,
+    "clickX": 208,
+    "clickY": 328,
+    "kDown": 0.2,
+    "kPaint": 0.2,
+    "kNow": 0.2,
+    "src": "map",
+    "mp": [
+     1840,
+     1791.43
+    ],
+    "moved": false
+   }
+  },
+  {
+   "rep": 10,
+   "x": 208,
+   "y": 328,
+   "shift": "css",
+   "dy": 40,
+   "want": "USA",
+   "got": "USA",
+   "under_before": [
+    "USA"
+   ],
+   "under_after": [
+    "CAN"
+   ],
+   "ok": true,
+   "inconclusive": false,
+   "down": {
+    "x": 208,
+    "y": 328,
+    "k": 0.2,
+    "cps": [
+     "USA"
+    ],
+    "attr": "translate(-160 -30.286524605530417) scale(0.2)",
+    "vb": "0 0 1280 800",
+    "rect": [
+     1280,
+     800
+    ]
+   },
+   "click": {
+    "x": 208,
+    "y": 328,
+    "k": 0.44801,
+    "cps": [
+     "CAN"
+    ],
+    "attr": "translate(-160 -30.286524605530417) scale(0.2)",
+    "vb": "0 0 1280 800",
+    "rect": [
+     1280,
+     800
+    ]
+   },
+   "aim": {
+    "aimX": 208,
+    "aimY": 328,
+    "clickX": 208,
+    "clickY": 328,
+    "kDown": 0.2,
+    "kPaint": 0.2,
+    "kNow": 0.2,
+    "src": "map",
+    "mp": [
+     1840,
+     1791.43
+    ],
+    "moved": false
+   }
+  },
+  {
+   "rep": 11,
+   "x": 208,
+   "y": 328,
+   "shift": "css",
+   "dy": 40,
+   "want": "USA",
+   "got": "USA",
+   "under_before": [
+    "USA"
+   ],
+   "under_after": [
+    "CAN"
+   ],
+   "ok": true,
+   "inconclusive": false,
+   "down": {
+    "x": 208,
+    "y": 328,
+    "k": 0.2,
+    "cps": [
+     "USA"
+    ],
+    "attr": "translate(-160 -30.286524605530417) scale(0.2)",
+    "vb": "0 0 1280 800",
+    "rect": [
+     1280,
+     800
+    ]
+   },
+   "click": {
+    "x": 208,
+    "y": 328,
+    "k": 0.44801,
+    "cps": [
+     "CAN"
+    ],
+    "attr": "translate(-160 -30.286524605530417) scale(0.2)",
+    "vb": "0 0 1280 800",
+    "rect": [
+     1280,
+     800
+    ]
+   },
+   "aim": {
+    "aimX": 208,
+    "aimY": 328,
+    "clickX": 208,
+    "clickY": 328,
+    "kDown": 0.2,
+    "kPaint": 0.2,
+    "kNow": 0.2,
+    "src": "map",
+    "mp": [
+     1840,
+     1791.43
+    ],
+    "moved": false
+   }
+  },
+  {
+   "rep": 12,
+   "x": 208,
+   "y": 328,
+   "shift": "css",
+   "dy": 40,
+   "want": "USA",
+   "got": "USA",
+   "under_before": [
+    "USA"
+   ],
+   "under_after": [
+    "CAN"
+   ],
+   "ok": true,
+   "inconclusive": false,
+   "down": {
+    "x": 208,
+    "y": 328,
+    "k": 0.2,
+    "cps": [
+     "USA"
+    ],
+    "attr": "translate(-160 -30.286524605530417) scale(0.2)",
+    "vb": "0 0 1280 800",
+    "rect": [
+     1280,
+     800
+    ]
+   },
+   "click": {
+    "x": 208,
+    "y": 328,
+    "k": 0.44801,
+    "cps": [
+     "CAN"
+    ],
+    "attr": "translate(-160 -30.286524605530417) scale(0.2)",
+    "vb": "0 0 1280 800",
+    "rect": [
+     1280,
+     800
+    ]
+   },
+   "aim": {
+    "aimX": 208,
+    "aimY": 328,
+    "clickX": 208,
+    "clickY": 328,
+    "kDown": 0.2,
+    "kPaint": 0.2,
+    "kNow": 0.2,
+    "src": "map",
+    "mp": [
+     1840,
+     1791.43
+    ],
+    "moved": false
+   }
+  }
+ ],
+ "fails": [],
+ "inconclusive": 0
+}

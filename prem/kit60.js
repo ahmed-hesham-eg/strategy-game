@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('kit60.js@20261206640000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('kit60.js@20261206660000');/*bld*/
 /* kit60.js: lane 2 item 3. Window animations, ghost close, number tick and flash, parallax. */
 (function(){
 'use strict';
@@ -392,6 +392,50 @@ renderBuild=function(){var r=_rb.apply(this,arguments);try{document.querySelecto
    return (isFinite(o.x)&&isFinite(o.y)&&isFinite(o.k)&&o.k>0)?o:null;
   }catch(e){return null}
  }
+ /* fix59 (G22 at 1280x800): the click-time frame is the wrong thing to read, because there is more than one
+    of it. #world's transform attribute is written by paintMap in its own rAF, while the geometry a hit test
+    sees also moves with the map's viewBox (measure() writes that synchronously on a resize) and with any CSS
+    transform above the svg. In the frame a click lands in, those can disagree: measured at 1280x800 the
+    attribute still read scale 0.2 while the geometry had already moved on, so the fix58 conversion saw
+    kDown === kPaint, concluded nothing had moved, and let the tap resolve in the new frame - CAN under a
+    finger that went down on the USA. No reading of the click-time frame can be trusted for this, so the tap
+    stops asking for one: the finger is turned into a map point once, at pointerdown, with the world's own
+    screen CTM (the same matrix the browser hit-tests with at that moment), and the country is then decided by
+    the map itself - which polygon contains that point - with no transform in the question at all. A tap in a
+    gap walks its ring in map units, so the 22px reach stays 22px of the frame the finger went down in. */
+ function worldCTM(){try{var w=document.getElementById('world');return (w&&w.getScreenCTM)?w.getScreenCTM():null}catch(e){return null}}
+ function mapPoint(x,y){
+  try{
+   var M=worldCTM();if(!M)return null;
+   var p=new DOMPoint(x,y).matrixTransform(M.inverse());
+   return (isFinite(p.x)&&isFinite(p.y))?[p.x,p.y]:null;
+  }catch(e){return null}
+ }
+ function cpList(){try{return [].slice.call(document.querySelectorAll('#world path.cp'))}catch(e){return[]}}
+ function bbOf(p){
+  if(p.__bb===undefined){try{var b=p.getBBox();p.__bb=[b.x,b.y,b.x+b.width,b.y+b.height]}catch(e){p.__bb=null}}
+  return p.__bb;
+ }
+ function isoInMap(mx,my){
+  var L=cpList();
+  for(var i=L.length-1;i>=0;i--){var p=L[i];if(!p.isPointInFill)continue;
+   try{if(p.isPointInFill(new DOMPoint(mx,my)))return p.dataset.i}catch(e){}}
+  return null;
+ }
+ function nearInMap(mx,my,k){
+  var L=cpList(),bb=L.map(bbOf);
+  function hit(x,y){
+   for(var i=L.length-1;i>=0;i--){var b=bb[i];if(!b)continue;
+    if(x<b[0]||x>b[2]||y<b[1]||y>b[3])continue;
+    try{if(L[i].isPointInFill(new DOMPoint(x,y)))return L[i].dataset.i}catch(e){}}
+   return null}
+  var kk=Math.max(.02,k||.2),step=1/kk,cap=22/kk,best=null,bd=1e9;
+  for(var r=step;r<=cap;r+=step){var got=0;
+   for(var a=0;a<32;a++){var q=a*2*Math.PI/32,iso=hit(mx+Math.cos(q)*r,my+Math.sin(q)*r);
+    if(!iso)continue;got=1;if(r<bd){bd=r;best=iso}}
+   if(got&&r>=bd+2*step)break}
+  return best;
+ }
  function aim(d,x,y){
   try{
    if(!d||!d.vk||!d.mr)return [x,y];
@@ -401,6 +445,8 @@ renderBuild=function(){var r=_rb.apply(this,arguments);try{document.querySelecto
    var cx=d.mr.l+mx*v.k+v.x, cy=d.mr.t+my*v.k+v.y;
    window.FIX58AIM={aimX:+cx.toFixed(1),aimY:+cy.toFixed(1),clickX:x,clickY:y,
                     kDown:+d.vk.k.toFixed(5),kPaint:+v.k.toFixed(5),
+                    kNow:(typeof V!=='undefined'&&V)?+V.k.toFixed(5):null,
+                    src:(d.mp?'map':'frame'),mp:d.mp?[+d.mp[0].toFixed(2),+d.mp[1].toFixed(2)]:null,
                     moved:(Math.abs(cx-x)>0.5||Math.abs(cy-y)>0.5)};
    return [cx,cy];
   }catch(e){return [x,y]}
@@ -423,7 +469,8 @@ renderBuild=function(){var r=_rb.apply(this,arguments);try{document.querySelecto
     window.FIX58AIM keeps the last conversion so a gate can see it. */
  document.addEventListener('pointerdown',function(ev){
   down={x:ev.clientX,y:ev.clientY,t:Date.now(),onMap:onMap(ev.target),
-        pick:!!(typeof S!=='undefined'&&S&&S.pick),vk:snapV(),mr:mapRect()};moved=0},true);
+        pick:!!(typeof S!=='undefined'&&S&&S.pick),vk:snapV(),mr:mapRect(),
+        mp:mapPoint(ev.clientX,ev.clientY)};moved=0},true);
  document.addEventListener('pointermove',function(ev){if(!down)return;if(Math.hypot(ev.clientX-down.x,ev.clientY-down.y)>8)moved=1},true);
  window.addEventListener('click',function(ev){
   if(typeof S==='undefined'||!S||!S.pick)return;
@@ -440,7 +487,11 @@ renderBuild=function(){var r=_rb.apply(this,arguments);try{document.querySelecto
   if(moved)return;             /* a pan, not a tap */
   if(!window.PKSET)return;     /* the map is still moving */
   var pt=aim(d,ev.clientX,ev.clientY);
-  var iso=isoAt(pt[0],pt[1])||near(pt[0],pt[1]);
+  /* the country is decided in map space, from the point the finger went down on; the client-space pair below
+     is only the fallback for a press whose map point could not be recorded */
+  var iso=null;
+  if(d.mp){try{iso=isoInMap(d.mp[0],d.mp[1])||nearInMap(d.mp[0],d.mp[1],d.vk?d.vk.k:.2)}catch(e){}}
+  if(!iso)iso=isoAt(pt[0],pt[1])||near(pt[0],pt[1]);
   if(!iso)return;
   try{onCountry(iso)}catch(e){}
  },true)}catch(e){}})();

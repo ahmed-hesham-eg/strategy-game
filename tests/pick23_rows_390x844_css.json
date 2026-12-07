@@ -1,0 +1,736 @@
+{
+ "size": "390x844",
+ "tree": "/home/sandbox/sg",
+ "commit": "308b15d",
+ "reps": 12,
+ "point": [
+  196,
+  285
+ ],
+ "shift": "css",
+ "want": "USA",
+ "rows": [
+  {
+   "rep": 1,
+   "x": 196,
+   "y": 285,
+   "shift": "css",
+   "dy": 40,
+   "want": "DNK",
+   "got": "DNK",
+   "under_before": [
+    "DNK"
+   ],
+   "under_after": [
+    "NOR"
+   ],
+   "ok": true,
+   "inconclusive": false,
+   "down": {
+    "x": 196,
+    "y": 285,
+    "k": 0.2,
+    "cps": [
+     "DNK"
+    ],
+    "attr": "translate(-565 13.713475394469583) scale(0.2)",
+    "vb": "0 0 390 844",
+    "rect": [
+     390,
+     844
+    ]
+   },
+   "click": {
+    "x": 196,
+    "y": 285,
+    "k": 1.95684,
+    "cps": [
+     "NOR"
+    ],
+    "attr": "translate(-565 13.713475394469583) scale(0.2)",
+    "vb": "0 0 390 844",
+    "rect": [
+     390,
+     844
+    ]
+   },
+   "aim": {
+    "aimX": 196,
+    "aimY": 285,
+    "clickX": 196,
+    "clickY": 285,
+    "kDown": 0.2,
+    "kPaint": 0.2,
+    "kNow": 0.2,
+    "src": "map",
+    "mp": [
+     3805,
+     1356.43
+    ],
+    "moved": false
+   }
+  },
+  {
+   "rep": 2,
+   "x": 196,
+   "y": 285,
+   "shift": "css",
+   "dy": 40,
+   "want": "DNK",
+   "got": "DNK",
+   "under_before": [
+    "DNK"
+   ],
+   "under_after": [
+    "NOR"
+   ],
+   "ok": true,
+   "inconclusive": false,
+   "down": {
+    "x": 196,
+    "y": 285,
+    "k": 0.2,
+    "cps": [
+     "DNK"
+    ],
+    "attr": "translate(-565 13.713475394469583) scale(0.2)",
+    "vb": "0 0 390 844",
+    "rect": [
+     390,
+     844
+    ]
+   },
+   "click": {
+    "x": 196,
+    "y": 285,
+    "k": 1.95684,
+    "cps": [
+     "NOR"
+    ],
+    "attr": "translate(-565 13.713475394469583) scale(0.2)",
+    "vb": "0 0 390 844",
+    "rect": [
+     390,
+     844
+    ]
+   },
+   "aim": {
+    "aimX": 196,
+    "aimY": 285,
+    "clickX": 196,
+    "clickY": 285,
+    "kDown": 0.2,
+    "kPaint": 0.2,
+    "kNow": 0.2,
+    "src": "map",
+    "mp": [
+     3805,
+     1356.43
+    ],
+    "moved": false
+   }
+  },
+  {
+   "rep": 3,
+   "x": 196,
+   "y": 285,
+   "shift": "css",
+   "dy": 40,
+   "want": "DNK",
+   "got": "DNK",
+   "under_before": [
+    "DNK"
+   ],
+   "under_after": [
+    "NOR"
+   ],
+   "ok": true,
+   "inconclusive": false,
+   "down": {
+    "x": 196,
+    "y": 285,
+    "k": 0.2,
+    "cps": [
+     "DNK"
+    ],
+    "attr": "translate(-565 13.713475394469583) scale(0.2)",
+    "vb": "0 0 390 844",
+    "rect": [
+     390,
+     844
+    ]
+   },
+   "click": {
+    "x": 196,
+    "y": 285,
+    "k": 1.95684,
+    "cps": [
+     "NOR"
+    ],
+    "attr": "translate(-565 13.713475394469583) scale(0.2)",
+    "vb": "0 0 390 844",
+    "rect": [
+     390,
+     844
+    ]
+   },
+   "aim": {
+    "aimX": 196,
+    "aimY": 285,
+    "clickX": 196,
+    "clickY": 285,
+    "kDown": 0.2,
+    "kPaint": 0.2,
+    "kNow": 0.2,
+    "src": "map",
+    "mp": [
+     3805,
+     1356.43
+    ],
+    "moved": false
+   }
+  },
+  {
+   "rep": 4,
+   "x": 196,
+   "y": 285,
+   "shift": "css",
+   "dy": 40,
+   "want": "DNK",
+   "got": "DNK",
+   "under_before": [
+    "DNK"
+   ],
+   "under_after": [
+    "NOR"
+   ],
+   "ok": true,
+   "inconclusive": false,
+   "down": {
+    "x": 196,
+    "y": 285,
+    "k": 0.2,
+    "cps": [
+     "DNK"
+    ],
+    "attr": "translate(-565 13.713475394469583) scale(0.2)",
+    "vb": "0 0 390 844",
+    "rect": [
+     390,
+     844
+    ]
+   },
+   "click": {
+    "x": 196,
+    "y": 285,
+    "k": 1.95684,
+    "cps": [
+     "NOR"
+    ],
+    "attr": "translate(-565 13.713475394469583) scale(0.2)",
+    "vb": "0 0 390 844",
+    "rect": [
+     390,
+     844
+    ]
+   },
+   "aim": {
+    "aimX": 196,
+    "aimY": 285,
+    "clickX": 196,
+    "clickY": 285,
+    "kDown": 0.2,
+    "kPaint": 0.2,
+    "kNow": 0.2,
+    "src": "map",
+    "mp": [
+     3805,
+     1356.43
+    ],
+    "moved": false
+   }
+  },
+  {
+   "rep": 5,
+   "x": 196,
+   "y": 285,
+   "shift": "css",
+   "dy": 40,
+   "want": "DNK",
+   "got": "DNK",
+   "under_before": [
+    "DNK"
+   ],
+   "under_after": [
+    "NOR"
+   ],
+   "ok": true,
+   "inconclusive": false,
+   "down": {
+    "x": 196,
+    "y": 285,
+    "k": 0.2,
+    "cps": [
+     "DNK"
+    ],
+    "attr": "translate(-565 13.713475394469583) scale(0.2)",
+    "vb": "0 0 390 844",
+    "rect": [
+     390,
+     844
+    ]
+   },
+   "click": {
+    "x": 196,
+    "y": 285,
+    "k": 1.95684,
+    "cps": [
+     "NOR"
+    ],
+    "attr": "translate(-565 13.713475394469583) scale(0.2)",
+    "vb": "0 0 390 844",
+    "rect": [
+     390,
+     844
+    ]
+   },
+   "aim": {
+    "aimX": 196,
+    "aimY": 285,
+    "clickX": 196,
+    "clickY": 285,
+    "kDown": 0.2,
+    "kPaint": 0.2,
+    "kNow": 0.2,
+    "src": "map",
+    "mp": [
+     3805,
+     1356.43
+    ],
+    "moved": false
+   }
+  },
+  {
+   "rep": 6,
+   "x": 196,
+   "y": 285,
+   "shift": "css",
+   "dy": 40,
+   "want": "DNK",
+   "got": "DNK",
+   "under_before": [
+    "DNK"
+   ],
+   "under_after": [
+    "NOR"
+   ],
+   "ok": true,
+   "inconclusive": false,
+   "down": {
+    "x": 196,
+    "y": 285,
+    "k": 0.2,
+    "cps": [
+     "DNK"
+    ],
+    "attr": "translate(-565 13.713475394469583) scale(0.2)",
+    "vb": "0 0 390 844",
+    "rect": [
+     390,
+     844
+    ]
+   },
+   "click": {
+    "x": 196,
+    "y": 285,
+    "k": 1.95684,
+    "cps": [
+     "NOR"
+    ],
+    "attr": "translate(-565 13.713475394469583) scale(0.2)",
+    "vb": "0 0 390 844",
+    "rect": [
+     390,
+     844
+    ]
+   },
+   "aim": {
+    "aimX": 196,
+    "aimY": 285,
+    "clickX": 196,
+    "clickY": 285,
+    "kDown": 0.2,
+    "kPaint": 0.2,
+    "kNow": 0.2,
+    "src": "map",
+    "mp": [
+     3805,
+     1356.43
+    ],
+    "moved": false
+   }
+  },
+  {
+   "rep": 7,
+   "x": 196,
+   "y": 285,
+   "shift": "css",
+   "dy": 40,
+   "want": "DNK",
+   "got": "DNK",
+   "under_before": [
+    "DNK"
+   ],
+   "under_after": [
+    "NOR"
+   ],
+   "ok": true,
+   "inconclusive": false,
+   "down": {
+    "x": 196,
+    "y": 285,
+    "k": 0.2,
+    "cps": [
+     "DNK"
+    ],
+    "attr": "translate(-565 13.713475394469583) scale(0.2)",
+    "vb": "0 0 390 844",
+    "rect": [
+     390,
+     844
+    ]
+   },
+   "click": {
+    "x": 196,
+    "y": 285,
+    "k": 1.95684,
+    "cps": [
+     "NOR"
+    ],
+    "attr": "translate(-565 13.713475394469583) scale(0.2)",
+    "vb": "0 0 390 844",
+    "rect": [
+     390,
+     844
+    ]
+   },
+   "aim": {
+    "aimX": 196,
+    "aimY": 285,
+    "clickX": 196,
+    "clickY": 285,
+    "kDown": 0.2,
+    "kPaint": 0.2,
+    "kNow": 0.2,
+    "src": "map",
+    "mp": [
+     3805,
+     1356.43
+    ],
+    "moved": false
+   }
+  },
+  {
+   "rep": 8,
+   "x": 196,
+   "y": 285,
+   "shift": "css",
+   "dy": 40,
+   "want": "DNK",
+   "got": "DNK",
+   "under_before": [
+    "DNK"
+   ],
+   "under_after": [
+    "NOR"
+   ],
+   "ok": true,
+   "inconclusive": false,
+   "down": {
+    "x": 196,
+    "y": 285,
+    "k": 0.2,
+    "cps": [
+     "DNK"
+    ],
+    "attr": "translate(-565 13.713475394469583) scale(0.2)",
+    "vb": "0 0 390 844",
+    "rect": [
+     390,
+     844
+    ]
+   },
+   "click": {
+    "x": 196,
+    "y": 285,
+    "k": 1.95684,
+    "cps": [
+     "NOR"
+    ],
+    "attr": "translate(-565 13.713475394469583) scale(0.2)",
+    "vb": "0 0 390 844",
+    "rect": [
+     390,
+     844
+    ]
+   },
+   "aim": {
+    "aimX": 196,
+    "aimY": 285,
+    "clickX": 196,
+    "clickY": 285,
+    "kDown": 0.2,
+    "kPaint": 0.2,
+    "kNow": 0.2,
+    "src": "map",
+    "mp": [
+     3805,
+     1356.43
+    ],
+    "moved": false
+   }
+  },
+  {
+   "rep": 9,
+   "x": 196,
+   "y": 285,
+   "shift": "css",
+   "dy": 40,
+   "want": "DNK",
+   "got": "DNK",
+   "under_before": [
+    "DNK"
+   ],
+   "under_after": [
+    "NOR"
+   ],
+   "ok": true,
+   "inconclusive": false,
+   "down": {
+    "x": 196,
+    "y": 285,
+    "k": 0.2,
+    "cps": [
+     "DNK"
+    ],
+    "attr": "translate(-565 13.713475394469583) scale(0.2)",
+    "vb": "0 0 390 844",
+    "rect": [
+     390,
+     844
+    ]
+   },
+   "click": {
+    "x": 196,
+    "y": 285,
+    "k": 1.95684,
+    "cps": [
+     "NOR"
+    ],
+    "attr": "translate(-565 13.713475394469583) scale(0.2)",
+    "vb": "0 0 390 844",
+    "rect": [
+     390,
+     844
+    ]
+   },
+   "aim": {
+    "aimX": 196,
+    "aimY": 285,
+    "clickX": 196,
+    "clickY": 285,
+    "kDown": 0.2,
+    "kPaint": 0.2,
+    "kNow": 0.2,
+    "src": "map",
+    "mp": [
+     3805,
+     1356.43
+    ],
+    "moved": false
+   }
+  },
+  {
+   "rep": 10,
+   "x": 196,
+   "y": 285,
+   "shift": "css",
+   "dy": 40,
+   "want": "DNK",
+   "got": "DNK",
+   "under_before": [
+    "DNK"
+   ],
+   "under_after": [
+    "NOR"
+   ],
+   "ok": true,
+   "inconclusive": false,
+   "down": {
+    "x": 196,
+    "y": 285,
+    "k": 0.2,
+    "cps": [
+     "DNK"
+    ],
+    "attr": "translate(-565 13.713475394469583) scale(0.2)",
+    "vb": "0 0 390 844",
+    "rect": [
+     390,
+     844
+    ]
+   },
+   "click": {
+    "x": 196,
+    "y": 285,
+    "k": 1.95684,
+    "cps": [
+     "NOR"
+    ],
+    "attr": "translate(-565 13.713475394469583) scale(0.2)",
+    "vb": "0 0 390 844",
+    "rect": [
+     390,
+     844
+    ]
+   },
+   "aim": {
+    "aimX": 196,
+    "aimY": 285,
+    "clickX": 196,
+    "clickY": 285,
+    "kDown": 0.2,
+    "kPaint": 0.2,
+    "kNow": 0.2,
+    "src": "map",
+    "mp": [
+     3805,
+     1356.43
+    ],
+    "moved": false
+   }
+  },
+  {
+   "rep": 11,
+   "x": 196,
+   "y": 285,
+   "shift": "css",
+   "dy": 40,
+   "want": "DNK",
+   "got": "DNK",
+   "under_before": [
+    "DNK"
+   ],
+   "under_after": [
+    "NOR"
+   ],
+   "ok": true,
+   "inconclusive": false,
+   "down": {
+    "x": 196,
+    "y": 285,
+    "k": 0.2,
+    "cps": [
+     "DNK"
+    ],
+    "attr": "translate(-565 13.713475394469583) scale(0.2)",
+    "vb": "0 0 390 844",
+    "rect": [
+     390,
+     844
+    ]
+   },
+   "click": {
+    "x": 196,
+    "y": 285,
+    "k": 1.95684,
+    "cps": [
+     "NOR"
+    ],
+    "attr": "translate(-565 13.713475394469583) scale(0.2)",
+    "vb": "0 0 390 844",
+    "rect": [
+     390,
+     844
+    ]
+   },
+   "aim": {
+    "aimX": 196,
+    "aimY": 285,
+    "clickX": 196,
+    "clickY": 285,
+    "kDown": 0.2,
+    "kPaint": 0.2,
+    "kNow": 0.2,
+    "src": "map",
+    "mp": [
+     3805,
+     1356.43
+    ],
+    "moved": false
+   }
+  },
+  {
+   "rep": 12,
+   "x": 196,
+   "y": 285,
+   "shift": "css",
+   "dy": 40,
+   "want": "DNK",
+   "got": "DNK",
+   "under_before": [
+    "DNK"
+   ],
+   "under_after": [
+    "NOR"
+   ],
+   "ok": true,
+   "inconclusive": false,
+   "down": {
+    "x": 196,
+    "y": 285,
+    "k": 0.2,
+    "cps": [
+     "DNK"
+    ],
+    "attr": "translate(-565 13.713475394469583) scale(0.2)",
+    "vb": "0 0 390 844",
+    "rect": [
+     390,
+     844
+    ]
+   },
+   "click": {
+    "x": 196,
+    "y": 285,
+    "k": 1.95684,
+    "cps": [
+     "NOR"
+    ],
+    "attr": "translate(-565 13.713475394469583) scale(0.2)",
+    "vb": "0 0 390 844",
+    "rect": [
+     390,
+     844
+    ]
+   },
+   "aim": {
+    "aimX": 196,
+    "aimY": 285,
+    "clickX": 196,
+    "clickY": 285,
+    "kDown": 0.2,
+    "kPaint": 0.2,
+    "kNow": 0.2,
+    "src": "map",
+    "mp": [
+     3805,
+     1356.43
+    ],
+    "moved": false
+   }
+  }
+ ],
+ "fails": [],
+ "inconclusive": 0
+}
