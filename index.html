@@ -2096,12 +2096,15 @@ function labels6(k){const rects=[];
  /* pk138 (map36, G31): names are an overview layer, the way the reference uses them. ref04 is a world view
     and carries BURKINA FASO, NIGER, CAMEROON, CAR across the land; ref36 is zoomed to one region and carries
     no name anywhere in the frame. The test is the zoom against the scale at which the whole world fits this
-    viewport (kfit = min(MW/7200, MH/3400); the map is 7200x3400 units): names while k <= 3.2*kfit. That is
-    ratio 1.0 in ref04 and about 6 in ref36, so the line sits in the gap between the two frames. 3.2 is not
+    viewport (kfit = min(MW/7200, MH/3400); the map is 7200x3400 units): names while k <= 5.2*kfit. At 1280
+    kfit is 0.1694, so the line is k 0.881 and our default zoom 0.8205 sits inside it. It was 3.2 (k 0.542)
+    and that is why the default view carried no name at all while ref04, at the same zoom, carries ALGERIA,
+    IRAN and the rest: 3.2 sat below our own default. ref04 measures about 4.4 on this ratio and the zoomed
+    frame ref36 about 6, so 5.2 sits between them with margin on both sides. 3.2 is not
     arbitrary: a 390-wide phone at its furthest zoom-out (k .13) is ratio 2.4, so a phone still gets names at
     its own overview instead of none. Flags and pins stay at every zoom - our own aid, and the way a country
     is still found on a close view. */
- const kfit=Math.min(MW/7200,MH/3400),overview=(kfit>0&&k<=kfit*3.2);const hit=r=>rects.some(q=>r[0]<q[0]+q[2]&&r[0]+r[2]>q[0]&&r[1]<q[1]+q[3]&&r[1]+r[3]>q[1]);
+ const kfit=Math.min(MW/7200,MH/3400),overview=(kfit>0&&k<=kfit*5.2);const hit=r=>rects.some(q=>r[0]<q[0]+q[2]&&r[0]+r[2]>q[0]&&r[1]<q[1]+q[3]&&r[1]+r[3]>q[1]);
  const vis=MAP.filter(m=>m.c&&CD[m.id]).map(m=>({m,x:V.x+m.cx*k,y:V.y+m.cy*k})).filter(p=>p.x>-30&&p.x<MW+30&&p.y>-10&&p.y<MH+10);
  vis.sort((p,q)=>(q.m.id===MY)-(p.m.id===MY)||(q.m.id===S.sel)-(p.m.id===S.sel)||q.m.a-p.m.a);
  try{const mr=document.getElementById('map').getBoundingClientRect();document.querySelectorAll('#hudl>*,#rk138,#hudr>*,#stat>*,#stat,#bl,#br,#bot,#top,#nav,#bl>*,#br>*,#bot>*,#top>*,#nav>*,#newsbar,#avatarw,#flagbtn,#rlegend,#alert10,#hint.on,#xchg').forEach(e=>{const r=e.getBoundingClientRect();if(r.width>0&&r.height>0)rects.push([r.left-mr.left-3,r.top-mr.top-3,r.width+6,r.height+6])})}catch(e){}
