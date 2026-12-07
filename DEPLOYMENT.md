@@ -23,6 +23,10 @@ A screen's parity verdict is a pixel diff against the reference: the differing p
 
 **The ruler is part of the number (main, 2026-12-07, settling lane 6 against the parity lane).** DOM measurement is the instrument for spill, overflow, scroll height and hit targets. Ink for anything compared to the reference is read off a screenshot at the same viewport, because the verdict itself is a pixel diff and a label's number has to come from the same place as the verdict. A Range over a text node returns the line box, which runs tall by the font's ascent and descent - it is a fine instrument for layout and the wrong one for parity. Two people measuring the same label with two rulers got 114 and 115, and the argument was about the ruler. So from here no parity figure leaves the project without its rect, its viewport, its threshold and the ruler named.
 
+**The definition of a differing pixel (main, 2026-12-07, so the definition lives in the repo and not in two message histories).** A differing pixel is counted one way and no other: the maximum over R, G and B of the absolute difference, counted when it exceeds the threshold, no scaling and no shift, both images at native size. The threshold is printed with every figure, because it decides what "differing" means: at 0 only an exact match counts, and a number taken at 16 is not comparable with one taken at 0.
+
+**A parity figure is void without its rect, its viewport, its threshold and the image pair it was taken on.** The rect is written x,y,w,h here. The parity lane's own files quote a rectangle as two corners (x1,y1,x2,y2), so a rect that arrives from a lane is converted before it is used, and the converted rect is the one stated with the number. The image pair matters as much as the three numbers: a figure re-measured on a different capture is a different figure, not a reproduction.
+
 Behaviour gates are not retro-fitted to this: the two war gates and the missions chevron gate test what a control does, not what it looks like, and they stay as they are.
 
 ## The sheet's skin is prem/look1.css, and it wins with :not(#z)
