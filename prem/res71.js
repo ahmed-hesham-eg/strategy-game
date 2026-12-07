@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('res71.js@20261207160000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('res71.js@20261207170000');/*bld*/
 /* MA 3 parity: the battle RESULT screen.
    Lane ma3-spy-nuclear, base 01d68af (pk94 + the staged tap-target fix). Decisions 71-75 in DECISIONS.md.
    Shape from watched gameplay (briefs 10.5, evidence log 01, video szae-RwOaH4): VICTORY with a medal badge
@@ -70,6 +70,24 @@ function defUnits(iso,power){
  }
  return d;
 }
+/* The handover split. defUnits() keeps a state's cached split while it is within 5% of the power it is asked
+   for, which is right on the battle screens (the defender's cards must not jump between two screens) and
+   wrong for an occupation, where the units handed over ARE the whole army: a cached split could put up to
+   5% more power in the player's hands than the state's card reads. This always re-scales to the power it is
+   given and closes the rounding with the cheapest unit type, so the joined army is worth the defender's own
+   number, to within one unit of infantry. */
+function defUnitsExact(iso,power){
+ var st=store(),d=st[iso]||seed71(power,iso),p=powOf(d);
+ if(power<=0){UNITS.forEach(function(u){d[u.id]=0})}
+ else if(p!==power){
+  var f=power/p;
+  UNITS.forEach(function(u){d[u.id]=Math.max(0,Math.round((d[u.id]||0)*f))});
+  var small=null;UNITS.forEach(function(u){if(!small||u.pw<small.pw)small=u});
+  var gap=power-powOf(d);
+  if(small&&gap){d[small.id]=Math.max(0,(d[small.id]||0)+Math.round(gap/(small.pw||1)))}
+ }
+ st[iso]=d;return d;
+}
 
 /* ---------------- our own art ---------------- */
 function medal(s){
@@ -129,10 +147,34 @@ function btnHTML(k,label,on,why,sub){
   +'<span class="lbl">'+label+'</span>'
   +(sub?'<span class="sub" style="font:700 8.5px/1.1 system-ui,-apple-system,sans-serif;margin-top:2px;white-space:nowrap">'+sub+'</span>':'')+'</div>';
 }
+/* ---------------- the loot (G4, 2026-12-07) ----------------
+   Ahmed's decision: a won war offers either looting the country's resources or occupying it. Plunder used to
+   carry off 15% of their treasury and nothing else, so the resources half of that choice did not exist and
+   "loot their resources" was not modelled anywhere. A state's stock in our units is real22(iso,res) - the
+   same number the player's own starting stock is built from - so plunder takes 15% of it, the same share as
+   the treasury. The equipment rows (armour, barrels, engines) are left out: they are military stock and a
+   separate lane owns their caps this round. DECISIONS #78. */
+var RESL=['wood','concrete','oil','iron','rare','rubber','uranium','water','salt','food'];
+function lootOf(iso,share){
+ var c=CD[iso]||{},k=share||.15,o={coins:Math.round((c.coins||0)*k),res:{},n:0};
+ RESL.forEach(function(r){
+  var st=0;try{st=real22(iso,r)||0}catch(e){}
+  var q=st>0?Math.round(st*k):0;
+  if(q>0){o.res[r]=q;o.n++}
+ });
+ return o;
+}
+function lootLine(o,top){
+ var a=Object.keys(o.res).map(function(r){return{r:r,q:o.res[r]}}).sort(function(x,y){return y.q-x.q});
+ var n=top||3,s=a.slice(0,n).map(function(x){return fmt(x.q)+' '+RNAME[x.r]}).join(' &middot; ');
+ if(a.length>n)s+=' and '+(a.length-n)+' more';
+ return s;
+}
 function show(){
  try{[].forEach.call(document.querySelectorAll('#r71'),function(e){try{e.remove()}catch(x){}})}catch(e){}
  var R=S.res71;if(!R)return null;
  var c=CD[R.iso]||{name:R.iso},me=CD[R.my]||{name:R.my};
+ var L=lootOf(R.iso,.15);
  var live=war47of(R.iso),front=live?(live.front||0):0,occ=live?(live.occ||0):0;
  var docw=window.RES71w||document.documentElement.clientWidth||window.innerWidth||500;
  var doch=window.RES71h||window.innerHeight||800;
@@ -157,11 +199,13 @@ function show(){
   +'<div id="r71cols" style="flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;gap:6px;padding:0 9px 3px;align-items:flex-start">'
   +colHTML('us',me.name,R.mine)+colHTML('them',c.name,R.theirs)+'</div>'
   +'<div id="r71note" style="flex:none;padding:1px 10px 4px;font:400 10px/1.25 system-ui,-apple-system,sans-serif;opacity:.72;text-align:center">'
+  +(front>=100?'Their defence has collapsed: plunder their stores, or annex the country and keep it.<br>':'')
   +'Front '+front+'% &middot; Occupied '+occ+'% &middot; War exhaustion '+(R.exh||0)+'%</div>'
+  +(R.win?'<div id="r71loot" style="flex:none;padding:2px 10px 3px;font:400 10px/1.3 system-ui,-apple-system,sans-serif;text-align:center;opacity:.9">Plunder carries off '+fmt(L.coins)+' coins'+(L.n?' and '+lootLine(L,3):'')+'</div>':'')
   +'<div id="r71btns" style="flex:none;display:flex;gap:6px;padding:0 9px 9px">'
   +btnHTML('retreat','Retreat',true,'Pull out. The war ends and nothing changes hands.')
-  +btnHTML('plunder','Plunder',!!R.win,R.win?'Take 15% of their treasury. The war ends.':'You lost this battle: there is nothing to carry off.',R.win?'':'after a defeat')
-  +btnHTML('annex','Annex',annexOn,annexOn?'Take the country: 30% of its people and its treasury join you.':'Their defence has not collapsed yet (front '+front+'% of 100%).',annexOn?'':'front '+front+'% of 100%')
+  +btnHTML('plunder','Plunder',!!R.win,R.win?'Carry off 15% of their treasury and of their stores. The war ends.':'You lost this battle: there is nothing to carry off.',R.win?'':'after a defeat')
+  +btnHTML('annex','Annex',annexOn,annexOn?'Take the country: its whole treasury and 30% of its people join you.':'Their defence has not collapsed yet (front '+front+'% of 100%).',annexOn?('+'+fmt(Math.round((c.pop||0)*.3))+' people'):'front '+front+'% of 100%')
   +'</div></div>';
  var f=document.getElementById('f2');
  if(!f)return null;
@@ -194,11 +238,12 @@ function finish(k){
   toast('Retreat: the war with '+c.name+' is over. Nothing changed hands.');
  }
  else if(k==='plunder'){
-  var take=Math.round((c.coins||0)*.15);
+  var L=lootOf(iso,.15),take=L.coins,got=[];
   if(take>0){c.coins=Math.max(0,(c.coins||0)-take);S.coins=(S.coins||0)+take}
+  Object.keys(L.res).forEach(function(r){S.res[r]=(S.res[r]||0)+L.res[r];got.push(fmt(L.res[r])+' '+RNAME[r])});
   if(war47of(iso)){end47(iso,'you plundered them')}
-  P3.inbox('military','Plundered '+c.name,'Your army carried off '+fmt(take)+' coins from '+c.name+'. The war is over and no land changed hands.',iso,'General staff');
-  toast('Plundered '+fmt(take)+' coins from '+c.name+'.');
+  P3.inbox('military','Plundered '+c.name,'Your army carried off '+fmt(take)+' coins'+(got.length?' and '+got.join(', '):'')+' from '+c.name+'. The war is over and no land changed hands.',iso,'General staff');
+  toast('Plundered '+fmt(take)+' coins'+(got.length?' and '+got.length+' kinds of stores':'')+' from '+c.name+'.');
  }
  R.done=k;closeModal();updHUD();
 }
@@ -251,6 +296,23 @@ function build(it,before){
     here and calls show() when it is done. It returns true only when it has taken the screen over. */
  try{if(window.BAT73&&typeof window.BAT73.hold==='function'&&window.BAT73.hold(show))return S.res71}catch(e){console.log('res71 hold',e)}
  whenClear(show);
+ /* A modal that opens over the result must not take the choice away. The "While you were away" briefing
+    fires 900ms after a save is continued and writes straight into #f2, so a battle that resolves in that
+    window used to lose its result screen with the war still running and the front at 100. While the
+    result is undecided, a missing screen is put back; it stops the moment a button is chosen. */
+ try{
+  if(S.res71&&!S.res71.done){
+   if(S.res71.wd)clearInterval(S.res71.wd);
+   var tries=0;
+   S.res71.wd=setInterval(function(){
+    var R2=S.res71;
+    if(!R2||R2.done){try{clearInterval(R2.wd)}catch(e){}return}
+    if(++tries>10){try{clearInterval(R2.wd)}catch(e){}return}
+    var e=document.getElementById('r71');
+    if(!e||/ghost/.test(e.className)){try{show()}catch(x){}}
+   },700);
+  }
+ }catch(e){}
  return S.res71;
 }
 
@@ -291,7 +353,27 @@ resolveAttack=function(it){
  }catch(e){}
 })();
 
-window.RES71={flush:flush,mix:mix,build:build,show:show,finish:finish,defUnits:defUnits,state:function(){return S.res71},demo:function(w){shot71(w?1:0)}};
+/* ---------------- the test hook: a harness that reached the dialog with its own hands ----------------
+   The attack dialog's own button does not start a battle by itself. It opens the confirmation, the
+   confirmation's Attack runs the war-reason check, and a country with no casus belli asks once more before
+   the order is queued. A harness that taps the dialog button and stops has ordered nothing yet, so nothing
+   resolves and no result screen can appear. This hook does the part that is timing, not choice: it finds the
+   attack order the player already queued against iso, takes it out of the queue and runs the engine's own
+   resolveAttack on it - the call a day tick makes when the order comes due - so the battle happens and the
+   result screen follows exactly as it does for a player. It orders nothing itself and refuses when no order
+   is waiting. RES71.resolveQueued('VEN') -> {ok,iso,units,screen,win}. */
+function resolveQueued(iso){
+ iso=iso||(window.AT&&window.AT.iso);
+ var it=null,i,x;
+ for(i=S.q.length-1;i>=0;i--){x=S.q[i];if(x&&x.t==='attack'&&(!iso||x.iso===iso)){it=x;break}}
+ if(!it)return {ok:false,why:'no attack order is queued'+(iso?' against '+iso:'')};
+ S.q=S.q.filter(function(y){return y!==it});
+ it.left=0;
+ resolveAttack(it);
+ return {ok:true,iso:it.iso,units:it.u||{},screen:!!document.getElementById('r71'),win:!!(S.res71&&S.res71.win)};
+}
+
+window.RES71={flush:flush,mix:mix,build:build,show:show,finish:finish,defUnits:defUnits,defUnitsExact:defUnitsExact,resolveQueued:resolveQueued,state:function(){return S.res71},demo:function(w){shot71(w?1:0)}};
 
 /* ---------------- screenshot hooks (no assertions) ---------------- */
 function shot71(win){
@@ -581,4 +663,132 @@ if(/^#p3t71a$/.test(location.hash)){setTimeout(function(){
  }catch(e){out.err.push(String(e&&e.stack||e).slice(0,600))}
  P3.report('P3T71A',out);
 },2000)}
+
+/* ---------------- gate G4-a: the victory choice, and loot that actually moves ----------------
+   One real attack through atGo(), then the screen is read: the loot line on a win, the collapsed-front
+   line, the Annex button's people count, a real click on Plunder with every store checked against 15% of
+   real22, and a modal opened over the result (the "While you were away" briefing does exactly this) with
+   the choice checked to come back and stay tappable. Run at 1920, 1280 and 390. */
+if(/^#g4a$/.test(location.hash))setTimeout(function(){
+ var out={err:[]};
+ function box(e){if(!e)return null;var r=e.getBoundingClientRect();return[Math.round(r.width),Math.round(r.height),Math.round(r.left),Math.round(r.top),Math.round(r.bottom),Math.round(r.right)]}
+ function hitOf(el){var r=el.getBoundingClientRect();return document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)}
+ /* a tap is what the browser would deliver at the button's centre: the topmost element there must be the
+    button itself, or something is on top of it, and then the click is dispatched at that point */
+ function tap(el,label){
+  var r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+  var hit=document.elementFromPoint(x,y);
+  var ok=!!hit&&(hit===el||el.contains(hit));
+  if(!ok)out.err.push('something is on top of '+(label||el.getAttribute('data-k'))+': '+(hit?(hit.id||hit.className||hit.tagName):'nothing'));
+  el.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,clientX:x,clientY:y,button:0}));
+  return ok;
+ }
+ function report(){
+  out.vw=innerWidth;out.vh=innerHeight;
+  var pre=document.createElement('pre');pre.textContent='AUDIT '+JSON.stringify(out);document.body.appendChild(pre);
+ }
+ function start(){P3.testGame('EGY');var s=document.getElementById('start');if(s){s.style.display='none';s.classList.add('gone')}
+  P3.st().tut={i:0,done:1};closeModal();S.hoff=1;S.speed=0;
+  S.p3.story.nextDay=99999;S.d24next=99999;S.calm50=0;S.scene9=null;S.q=[];S.cbok47=1}
+ function army(){UNITS.forEach(function(u){S.units[u.id]=u.start});S.units.inf=UBYID.inf.start}
+ try{
+  start();
+  var iso='VEN';army();CD[iso].army=1;
+  var f=fight(iso,{inf:120000,tank:9000,apc:6000,can:1200,heli:800,bomb:300});
+  if(f.err)out.err.push('attack: '+f.err);
+  var el=document.getElementById('r71');
+  if(!el)out.err.push('no result screen after a won battle');
+  else{
+   out.dlg=box(el);
+   if(el.scrollWidth>el.clientWidth+1)out.err.push('the dialog overflows sideways at '+innerWidth);
+   var loot=document.getElementById('r71loot');
+   out.lootText=loot?String(loot.textContent).replace(/\s+/g,' ').slice(0,220):'';
+   if(!loot)out.err.push('no loot line on a win');
+   var want=lootOf(iso,.15),keys=Object.keys(want.res).sort(function(a,b){return want.res[b]-want.res[a]});
+   out.want={coins:want.coins,n:keys.length,top:keys.slice(0,3).map(function(r){return r+':'+want.res[r]})};
+   if(!want.coins)out.err.push('the defeated state has no treasury, so the coins half is untested');
+   if(!keys.length)out.err.push('the defeated state has no stock, so the resources half is untested');
+   if(loot){
+    if(out.lootText.indexOf(fmt(want.coins))<0)out.err.push('the loot line does not print the coins ('+fmt(want.coins)+')');
+    keys.slice(0,3).forEach(function(r){if(out.lootText.indexOf(fmt(want.res[r]))<0)out.err.push('the loot line does not name '+r+' '+fmt(want.res[r]))});
+    if(keys.length>3&&out.lootText.indexOf('and '+(keys.length-3)+' more')<0)out.err.push('the loot line does not count the rest ('+(keys.length-3)+')');
+   }
+   var before={},co0=S.coins,their0=CD[iso].coins||0;
+   RESL.forEach(function(r){before[r]=S.res[r]||0});
+   var pb=el.querySelector('.r71btn[data-k=plunder]');
+   if(!pb)out.err.push('no Plunder button');
+   else{
+    out.pbtn=box(pb);
+    tap(pb,'plunder');
+    /* kit60 leaves a fading ghost clone of the dialog behind for the close animation; it is not the screen */
+    var after=document.getElementById('r71');
+    out.after=after?String(after.className):'gone';
+    if(after&&!/ghost/.test(after.className))out.err.push('Plunder left the screen open');
+    if(document.getElementById('f2')&&getComputedStyle(document.getElementById('f2')).display!=='none')out.err.push('Plunder left the modal layer showing');
+    var bad=[];
+    keys.forEach(function(r){var d=(S.res[r]||0)-before[r];if(d!==want.res[r])bad.push(r+' +'+d+' != '+want.res[r])});
+    out.resBad=bad;
+    if(bad.length)out.err.push('Plunder did not move the stores: '+bad.join(', '));
+    out.coinsMoved=S.coins-co0;out.coinsWant=Math.round(their0*.15);
+    if(out.coinsMoved!==out.coinsWant)out.err.push('Plunder moved '+out.coinsMoved+' coins, not '+out.coinsWant);
+    if(war47of(iso))out.err.push('Plunder left the war running');
+   }
+  }
+  /* the war won: the choice is stated, Annex is live, and it names the people it brings */
+  closeModal();army();CD[iso].army=1;
+  var f2=fight(iso,{inf:120000,tank:9000,apc:6000,can:1200,heli:800,bomb:300});
+  if(f2.err)out.err.push('second attack: '+f2.err);
+  var r=war47of(iso);if(!r)out.err.push('the second attack started no war');
+  else{
+   r.front=100;RES71.show();
+   var e2=document.getElementById('r71');
+   var note=document.getElementById('r71note');
+   out.note=note?String(note.textContent).replace(/\s+/g,' ').slice(0,200):'';
+   if(!/collapsed/.test(out.note))out.err.push('the screen does not say their defence has collapsed at front 100');
+   var ab=e2?e2.querySelector('.r71btn[data-k=annex]'):null;
+   if(!ab)out.err.push('no Annex button at front 100');
+   else{
+    out.annexSub=(ab.querySelector('.sub')||{textContent:''}).textContent;
+    var popWant=fmt(Math.round((CD[iso].pop||0)*.3));
+    if(out.annexSub.indexOf(popWant)<0)out.err.push('the Annex button does not name the people it brings ('+popWant+'), it says "'+out.annexSub+'"');
+    var p0=S.pop,c0=Object.keys(S.cap).length;
+    tap(ab,'annex');
+    out.annexCap=!!S.cap[iso];out.annexPeople=S.pop-p0;
+    if(!out.annexCap)out.err.push('Annex at front 100 did not take the country');
+    if(Object.keys(S.cap).length!==c0+1)out.err.push('Annex did not add one captured country');
+    if(war47of(iso))out.err.push('Annex left the war running');
+   }
+   if(e2&&e2.scrollWidth>e2.clientWidth+1)out.err.push('the dialog overflows sideways with the collapse line');
+  }
+  /* a modal that opens over the result must not swallow the choice */
+  closeModal();army();
+  var iso2='COL';CD[iso2].army=1;
+  var f3=fight(iso2,{inf:120000,tank:9000,apc:6000,can:1200,heli:800,bomb:300});
+  if(f3.err)out.err.push('third attack: '+f3.err);
+  var r3=war47of(iso2);if(!r3)out.err.push('the third attack started no war');
+  else{
+   r3.front=100;RES71.show();
+   out.beforeModal=!!document.getElementById('r71');
+   /* exactly what away27 does: write a briefing into the modal layer over whatever is there */
+   fmodal(mdl('<div class="bn"><span>While you were away</span></div><div class="mpad" style="padding:8px 12px"><div class="pt" style="font-size:13px">You were away for <b>3 hours</b>.</div></div><div class="mfoot"><div class="btn green" onclick="closeModal()">Continue</div></div>','min(520px,calc(100% - 16px))'));
+   out.coveredNow=!!document.getElementById('r71');
+   setTimeout(function(){
+    try{
+     var back=document.getElementById('r71');
+     out.backAfterModal=back?String(back.className):'gone';
+     if(!back||/ghost/.test(back.className))out.err.push('a modal opened over the result and the choice did not come back');
+     else{
+      var pb2=back.querySelector('.r71btn[data-k=annex]');
+      out.annexHit=pb2?(hitOf(pb2)===pb2||pb2.contains(hitOf(pb2))):false;
+      if(!out.annexHit)out.err.push('the choice came back but its Annex button is not the topmost element');
+     }
+    }catch(e){out.err.push('swallow check: '+(e&&e.message||e))}
+    report();
+   },1900);
+   return;
+  }
+ }catch(e){out.err.push(String(e&&e.stack||e).slice(0,400))}
+ report();
+},2000)
+
 })();
