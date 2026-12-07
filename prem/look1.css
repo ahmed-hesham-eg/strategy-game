@@ -692,3 +692,9 @@ html body .dlg.m3res:not(#z):not(#z) .rfl .rfc svg{filter:grayscale(1) brightnes
    and its close button off the top edge. Divide the allowance by the same scale the root applies, and leave
    it alone below 1281 where the scale is inert. */
 html body .dlg.govdlg{max-height:calc((100vh - 66px) / max(1,100vw / 1280px))!important}
+
+/* An action the country's state refuses reads as unavailable before the press: the tile greys back and the
+   reason sits under its caption, where the reference puts the action's own line. */
+html body .dlg.sheet .acard.off>.th{filter:grayscale(.85) brightness(.82)!important}
+html body .dlg.sheet .acard.off>.cap{opacity:.7!important}
+html body .dlg.sheet .acard.off>.why{font-size:10px!important;line-height:1.15!important;text-align:center!important;opacity:.85!important;padding:0 3px 3px!important}
