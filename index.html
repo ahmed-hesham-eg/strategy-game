@@ -5695,6 +5695,10 @@ const NUC41=['USA','RUS','CHN','GBR','FRA','IND','PAK','PRK','ISR'];
  try{if(!LL.has(MY))S.bcnt.port=2;else{S.bcnt.port=0;S.bcnt.shipyard=0}}catch(e){}
  for(const b in S.rs)S.rs[b]=S.rs[b].map(row=>row.map(()=>0));S.rcur=null;S.rcur2=null;S.rdone=0;try{tech22()}catch(e){}
  S.nukes=NUC41.indexOf(MY)>=0?3:0;
+ /* pk134: the starting lab is intended - fix50 sets S.bcnt.lab=1 after this wrapper - so the power
+    top-up loops below must count its 5 power use. Left at 0 they topped the grid up without it and
+    Malta ended at use 37 against gen 35. */
+ S.bcnt.lab=1;
  let use=0;BLD.filter(b=>b.cat!=='p').forEach(b=>use+=(S.bcnt[b.id]||0)*b.use);let gen=0;BLD.filter(b=>b.cat==='p').forEach(b=>gen+=(S.bcnt[b.id]||0)*b.elec);
  while(gen<use*1.1+4){S.bcnt.thermal++;gen+=5}
  S.baseLoad=0;const spare=Math.max(3,Math.round(gen*.03));S.baseLoad=gen-use-spare;S.labor0=use*1.22;
@@ -5707,7 +5711,7 @@ const NUC41=['USA','RUS','CHN','GBR','FRA','IND','PAK','PRK','ISR'];
  updHUD()}catch(e){console.log('st41',e)}return r}})();
 (function(){const _t=tickDay;tickDay=function(){_t();try{if(!S.start41||S.start41.done||S.day<30)return;S.start41.done=1;const ok=S.mi>=5;if(ok){S.gems+=20;S.xp+=5}
  inbox10({cat:'home',title:ok?'First 30 days done: well started':'First 30 days are over',from:'Prime minister',body:'<p class="pt" style="font-size:12px">'+(ok?'You finished the starter plan. Bonus: +20 prestige.':'The starter plan is over. Keep following your missions at your own pace.')+'</p>'})}catch(e){}}})();
-if(location.hash==='#start41')setTimeout(()=>{const out={err:[]},o={};try{['EGY','USA','MLT','CHN','ISR','DEU'].forEach(i=>{S.name='T';S.pick=false;beginGame(i);closeModal();const bad=BLD.filter(b=>b.id!=='port'&&b.id!=='spaceport'&&!UL22.unlOK('bld',b.id)&&S.bcnt[b.id]>0).map(b=>b.id);const rd=rcards22();o[i]={nukes:S.nukes,lab:S.bcnt.lab,bad:bad.join(),rd,gen:elecGen(),use:Math.round(elecUse()),food:Math.round(S.res.food),m0:S.missions[0].t};if(bad.length)out.err.push(i+' adv '+bad);if(S.bcnt.lab)out.err.push('lab');if(rd)out.err.push('research');if((NUC41.indexOf(i)>=0)!==(S.nukes>0))out.err.push('nukes '+i);if(!(S.res.food>0)||!(S.coins>0))out.err.push('nostart '+i);if(elecGen()<elecUse())out.err.push('power '+i)});
+if(location.hash==='#start41')setTimeout(()=>{const out={err:[]},o={};try{['EGY','USA','MLT','CHN','ISR','DEU'].forEach(i=>{S.name='T';S.pick=false;beginGame(i);closeModal();const bad=BLD.filter(b=>b.id!=='port'&&b.id!=='spaceport'&&!UL22.unlOK('bld',b.id)&&S.bcnt[b.id]>0).map(b=>b.id);const rd=rcards22();o[i]={nukes:S.nukes,lab:S.bcnt.lab,bad:bad.join(),rd,gen:elecGen(),use:Math.round(elecUse()),food:Math.round(S.res.food),m0:S.missions[0].t};if(bad.length)out.err.push(i+' adv '+bad);if(S.bcnt.lab!==1)out.err.push('lab');if(rd)out.err.push('research');if((NUC41.indexOf(i)>=0)!==(S.nukes>0))out.err.push('nukes '+i);if(!(S.res.food>0)||!(S.coins>0))out.err.push('nostart '+i);if(elecGen()<elecUse())out.err.push('power '+i)});
  S.day=29;tickDay();tickDay();if(!S.start41.done)out.err.push('no30')}catch(e){out.err.push(String(e))}
  const p=document.createElement('pre');p.textContent='AUDIT '+JSON.stringify({err:out.err})+'\nSTART41 '+JSON.stringify(o);document.body.appendChild(p)},1500);
 /* 4.2 Real development time: labs needed, speed from labs, scientists, power, funding; days/weeks/months/year; time and cost shown first */
@@ -7146,7 +7150,7 @@ function notes(){try{
     and it goes away with the start screen the moment play begins. */
  d.style.cssText='width:100%;max-width:560px;box-sizing:border-box;margin:4px auto 10px;background:#1f4f5c;color:#fff;border:2px solid #d8b24a;border-radius:10px;padding:10px 14px;font:13px/1.4 Georgia,serif;box-shadow:0 4px 14px rgba(0,0,0,.6)';
  d.innerHTML='<span style="display:block;line-height:1.35"><b>New in this build</b><br>'
-  +'The research bar under the left grid\'s flask now matches the reference: full tile width, its gold rim and dark trough, and a green fill that moves with research. The USA starts on 380 rubber, as the reference shows. This note sits above the buttons on the start screen instead of over them.<br>'
+  +'The research bar under the left grid\'s flask now matches the reference: nearly the full tile width, its gold rim and dark trough, and a green fill that moves with research. The USA starts on 380 rubber, as the reference shows. This note sits above the buttons on the start screen instead of over them.<br>'
   +'GAPS: 10 open.<br>'
   +'Next: a proper storage model for resources.</span>';
  var x=document.createElement('button');x.textContent='Got it';x.style.cssText='display:block;font:bold 13px Georgia,serif;padding:6px 14px;border-radius:7px;border:1px solid #6a4a10;background:#f2c24a;color:#2a1a00;min-height:32px;margin-top:8px';x.onclick=function(e){if(e)e.stopPropagation();d.remove()};d.appendChild(x);
@@ -10101,4 +10105,10 @@ html body .dlg.bdlg,html body .dlg.armydlg,html body .dlg.res,html body .dlg.mil
  [200,600,1500,3000].forEach(function(t){setTimeout(place,t)});
 })();
 </script>
-</body></html>
+<style id="p3xshow134">/* pk134: the explain "?" button exists in the tree but the M1 HUD collapse hides it at every width
+   (m1css, `#p3xbtn{display:none!important}`), so no player could see it - only long press and
+   Menu > Map layers > Explain a number reached the same mode. Shown at 900px and wider, where the
+   HUD row has room for one more 34px control; below 900 it stays collapsed, where the row is tight
+   and long press still works. */
+@media (min-width:900px){#hudr #p3xbtn{display:flex!important}}
+</style></body></html>
