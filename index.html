@@ -5022,7 +5022,11 @@ function popRules(){
      +'<b style="font:700 15px/1 Roboto,Arial,system-ui,sans-serif;color:'+(d>=0?'#2e7d32':'#b3261e')+'">'+(d>=0?'+':'-')+Math.abs(Math.round(d)).toLocaleString('en-US')+'</b></div>';
     const P='font-family:Roboto,Arial,system-ui,sans-serif;font-size:14px;line-height:1.55;margin:0 0 14px';
     let b='<div class="mpad m3pad" style="padding:2px 24px 28px;min-height:0">'
-     +'<div class="m3p">Loss: if mood stays under 10% for 30 days in a row, or the population keeps falling for 90 days while under half of its starting size, a revolt will occur and the game will end. A population under a tenth of its starting size ends the game at once.</div>'
+     /* pk163: the reference's own Loss sentence, word for word off ref25. It is looser than what this engine
+        enforces - mood under 10% for 30 days and 90 days of decline under half the start are the conditions a
+        player can actually lose to, and the card no longer names them. Surface parity wins here by decision
+        (DECISIONS 196); the engine is untouched. */
+     +'<div class="m3p">Loss: If the population declines by more than 10 times, a revolt will occur and the game will end.</div>'
      +'<div class="m3p">How to increase birth rate:<br>1. Implement low taxes.<br>2. Ensure a food surplus (production must exceed consumption).<br>3. Support higher funding for these ministries: healthcare, law enforcement, and environmental safety.</div>'
      +'<div class="m3p">Note: Annexing other territories is the fastest way to significantly increase population.</div>'
      
@@ -10466,5 +10470,97 @@ html body .dlg.res.m3pick .rcard .pbar{position:absolute!important;left:16px!imp
 html body .dlg.res.m3pick .rcard .pbar i{display:block!important;height:100%!important;background:#7fcc79!important}
 html body .dlg.res.m3pick .rcard.gray{background:#e2e2e2!important}
 html body .dlg.res.m3pick .rcard.gray .pbar{display:none!important}
+</style>
+<style id="look163">
+/* pk163: the population card's body type, measured off ref25's ink and not set by eye, plus self-hosted Roboto.
+   Roboto ships in assets/fonts so the letterforms never depend on what the machine has installed: this render
+   box has no Roboto, so every Roboto stack in the document was falling through to Liberation Sans.
+   Body type: ref25's "How to increase birth rate:" inks 257x16 at x329..585, y262..277 against our 206x13 at
+   x338..543 - 22px type where ours was 18px. Line pitch off the digit tops 288 -> 314 -> 341 is 26.4, and the
+   paragraph gap is the same 26.4 (Loss line 2 at 209 to How at 262 is exactly two pitches), so line-height and
+   paragraph margin are both 1.2em. The inset is set to land the ink on the reference's own x329 (15px padding
+   plus the 2px left side bearing), not to a round number. */
+@font-face{font-family:'Roboto';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/roboto-400.woff2') format('woff2')}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/roboto-700.woff2') format('woff2')}
+html body .dlg.m3pop .m3pad .m3p{font-family:Roboto,Arial,system-ui,sans-serif!important;font-size:22px!important;line-height:26.4px!important;margin:0 0 26.4px!important}
+html body .dlg.m3pop .m3pad .m3p:last-child{margin-bottom:0!important}
+html body .dlg.m3pop .m3pad{padding:16px 27px 19px 15px!important}
+/* pk164: two gaps the ink measured on the cards next door. ref13's 'Space Victory' heading inks 136 wide at
+   x873..1008, y335..355 against our 145 wide at x869..1013, y326..344 - 24px where the reference is ~22.5,
+   and nine rows high. ref18's value column ends at x710 on the rows that carry no blocked icon and at x672 on
+   the rows that do, because the reference puts the icon in the flow; ours ended every row at 670 on a flat 56px
+   padding, so the padding is now 16px and goes back to 56 only when the row carries an .rfc icon. */
+html body .dlg.m3vic .vx h3{font-size:22.5px!important;line-height:28.8px!important;top:0!important}
+html body .dlg.m3res .rfl{padding-right:16px!important}
+html body .dlg.m3res .rfl:has(.rfc){padding-right:56px!important}
+</style>
+<style id="look199">
+/* look199: the shared close control, rebuilt from ref25's own disc.
+   Geometry: disc 42x44, right edge 1px inside the dialog's right edge, top edge 9px above the dialog's top
+   edge (ref25: disc x979..1020, y79..122 against a card corner at 1021,88).
+   Radial profiles through the reference disc (horizontal y=100, vertical x=999) read: body rgb(56,130,117)
+   at the top shoulder, rgb(55,105,100) at the sides, rgb(51,92,84) at the bottom rim; a soft dark edge about
+   1px at rgb(50,90,80) rather than a hard 2px ring; and the white X carrying its own dark halo about 2px at
+   rgb(10,45,40) - the "ring" in the earlier measurement was this halo plus edge blur, so the disc's own edge
+   is drawn soft and the X is outlined instead. X core rgb(212,243,238), 20px across with 9px arms.
+   The two :not() ids lift this above prem/look1.css's .dlg>.xb:not(#z) rules, which carry an id. */
+html body .dlg>.xb:not(#z):not(#zz),html body .dlg .xb:not(#z):not(#zz){
+  width:42px!important;height:44px!important;min-width:0!important;min-height:0!important;
+  box-sizing:border-box!important;aspect-ratio:auto!important;border-radius:50%!important;margin:0!important;
+  background:radial-gradient(ellipse at 50% 22%,#388275 0%,#35655c 56%,#2f544c 100%)!important;
+  border:1px solid #33655a!important;
+  box-shadow:0 2px 4px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.45),inset 0 1px 1px rgba(255,255,255,.07)!important;
+  top:-13px!important;right:-3px!important;z-index:60!important;
+}
+html body .dlg>.xb:not(#z):not(#zz)>svg,html body .dlg .xb:not(#z):not(#zz)>svg{
+  width:20px!important;height:20px!important;font-size:20px!important;
+  filter:drop-shadow(0 0 1px #0b2e28) drop-shadow(0 0 1px #0b2e28)!important;
+}
+html body .dlg>.xb:not(#z):not(#zz)>svg path,html body .dlg .xb:not(#z):not(#zz)>svg path{
+  stroke:#d4f3ee!important;stroke-width:14.4px!important;
+}
+/* m3pick carries a 1px frame border where the mdl dialogs carry 4px, so its offsets are 3px and 2px smaller.
+   Its frame also clips (overflow:hidden on the dialog), which cut the disc to a crescent, so the frame is
+   allowed to overflow: the only child that ever reaches the frame's edge is the disc itself. */
+html body .dlg.res.m3pick>.xb:not(#z):not(#zz){top:-10px!important;right:0!important}
+html body .dlg.res.m3pick:not(#z):not(#zz){overflow:visible!important}
+</style>
+<style id="look200">
+/* look200: the parchment mottle the reference cards carry and ours did not. ref25's card interior runs luma
+   std 2.10..2.49 raw (2.10 after a 3px blur) and ref04's picker frame 2.49..2.85; ours was 0.00 because
+   .dlg.m3pop sets background-image:none. assets/panel/parch_tex.png is the parch15 mottle as a neutral grey
+   (mean 128, std 17.3) at alpha 38/255, so it composites linearly over whatever colour the card already has
+   instead of laying a second, darker parchment on it: rendered std = alpha x texture std = 2.6 on both cards.
+   Each card's own colour is pre-lightened by a x128/0.85 so the composite mean is exactly what it was before
+   the texture landed - the mottle goes in, the tone does not move. The picker's frame is a 14px strip where
+   the same tile reads at half amplitude, so it carries parch_tex_pick.png at 1.9x. */
+html body .dlg.m3pop:not(#z):not(#zz){
+  background-color:#ecd2a7!important;
+  background-image:url(assets/panel/parch_tex.png)!important;
+  background-repeat:repeat!important;background-size:240px 80px!important;
+  background-blend-mode:normal!important;
+}
+html body .dlg.res.m3pick:not(#z):not(#zz){
+  background-image:url(assets/panel/parch_tex_pick.png),linear-gradient(#f1d7ac 0%,#ecc7a0 17%,#e5cc9c 42%,#e6cda4 60%,#e3c9a1 74%,#dcc59b 100%)!important;
+  background-repeat:repeat,no-repeat!important;background-size:240px 80px,100% 100%!important;
+  background-blend-mode:normal,normal!important;
+}
+</style>
+<style id="look201">
+/* look201: the population card's frame rim, which the reference lights from the upper right. Profiles inside
+   out at y250: gold to x1015, then 4px warm rgb(190,160,148), then 3px near-white rgb(250,247,244), then map.
+   Top at x600: 5px cream rgb(238,195,120) above the gold. Left at y250: no rim at all, map straight to gold.
+   Bottom at x600: parchment to 481, dark gold to 488, a very dark line at 489, a 10px dark band to 497.
+   So the rim is directional, not a uniform shadow: 7px on the right, 5px on top, none on the left, deeper dark
+   below. The disc moves 6px right with it, so its right edge sits 2px inside the rim as the reference's does. */
+html body .dlg.m3pop:not(#z):not(#zz){
+  box-shadow:4px 0 0 0 rgb(190,160,148),7px 0 0 0 rgb(250,247,244),0 -5px 0 0 rgb(238,195,120),
+             0 10px 0 0 rgb(96,72,40),4px 12px 14px -4px rgba(0,0,0,.40)!important;
+}
+html body .dlg.m3pop>.xb:not(#z):not(#zz){right:-9px!important}
+/* The reference shows no close disc on the picker; ours closes on an outside tap (verified by a real click),
+   so it is hidden rather than deleted - add class pickx to the dialog to bring it back. */
+html body .dlg.res.m3pick>.xb:not(#z):not(#zz){display:none!important}
+html body .dlg.res.m3pick.pickx>.xb:not(#z):not(#zz){display:flex!important}
 </style>
 </body></html>
