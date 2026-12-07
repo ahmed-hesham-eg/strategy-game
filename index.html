@@ -745,7 +745,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
-<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261207960000"><script src="prem/early60.js?v=20261207960000"></script><!--/early60-->
+<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261207970000"><script src="prem/early60.js?v=20261207970000"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
@@ -3997,7 +3997,16 @@ function openWar18(){
       +'<div class="ufoot"><span>'+ic('coin',12)+fmt(u.coin)+'</span><span style="color:#c05a1a">'+ic('arm',12)+u.pw+'</span></div>'
       +'</div><div class="bname">'+u.n+'</div></div>';
   });
-  h+='</div></div><div class="dep"><span>Troop deployment point: <b>'+S.dep+'</b></span><div class="btn teal sm" onclick="chDep()">Change</div><div class="btn teal sm" onclick="openTrain(\'tank\')">'+ic('hammer',16)+'</div></div>';
+  /* depBar50 already solved this for the old army bar, and its own comment says the war room keeps its markup - which
+     stopped being true when the two screens converged. With one deployment point the Change control's only job was to
+     toast an excuse, so the room renders it disabled the way depBar50 does: aria-disabled, grayscale, the reason in the
+     tooltip. Not a second line in the bar: ref02 draws one line there, measured twice, and that bar is the spec. */
+  var _dn=1;try{_dn=depList50().length}catch(e){}
+  var _dwhy='Your capital is the only gathering point. Capture a state to add more.';
+  h+='</div></div><div class="dep'+(_dn<2?' dep1':'')+'"><span>Troop deployment point: <b>'+S.dep+'</b></span>'
+    +(_dn<2?'<div class="btn teal sm depdis" aria-disabled="true" title="'+_dwhy+'">Change</div>'
+           :'<div class="btn teal sm" onclick="chDep()">Change</div>')
+    +'<div class="btn teal sm" onclick="openTrain(\'tank\')">'+ic('hammer',16)+'</div></div>';
   F2.innerHTML='<div class="ov dim" style="align-items:flex-start;padding-top:30px" onclick="if(event.target===this)closeModal()">'+mdl(h,'min(660px,calc(100% - 16px))')+'</div>';
   F2.style.display='block';document.body.classList.add('mopen');
   /* dlgopen28 is otherwise set by a 300ms poll in prem/kit60.js, so it can arrive up to 300ms after this room paints
@@ -7036,7 +7045,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261207960000';
+window.BUILD50='20261207970000';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -7436,7 +7445,7 @@ function regGo(){
  }).catch(function(){})}
 function notes(){try{
  if(/^#/.test(location.hash))return;
- var NB=(typeof BUILD50!=='undefined')?String(BUILD50):'20261207960000';
+ var NB=(typeof BUILD50!=='undefined')?String(BUILD50):'20261207970000';
  var seen=null;try{seen=localStorage.getItem('wsSeenBuild')}catch(e){}
  if(seen===NB)return;
  if(!seen){try{localStorage.setItem('wsSeenBuild',NB)}catch(e){}return}
@@ -7568,7 +7577,7 @@ window.addEventListener('load',function(){var t0=Date.now(),go=false;
 
 
 
-<!--map3--><script src="map3/map3.js?v=20261207960000"></script><script src="map3/dossier3.js?v=20261207960000"></script><script src="map3/fix3.js?v=20261207960000"></script><!--/map3-->
+<!--map3--><script src="map3/map3.js?v=20261207970000"></script><script src="map3/dossier3.js?v=20261207970000"></script><script src="map3/fix3.js?v=20261207970000"></script><!--/map3-->
 
 
 
@@ -8527,18 +8536,18 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END--><script src="prem/p3.js?v=20261207960000"></script>
-<script src="prem/nuc65.js?v=20261207960000"></script>
-<script src="prem/res71.js?v=20261207960000"></script>
-<script src="prem/battle73.js?v=20261207960000"></script>
-<script src="prem/setup73.js?v=20261207960000"></script>
-<script src="prem/occ74.js?v=20261207960000"></script>
+</script><!--L4-END--><script src="prem/p3.js?v=20261207970000"></script>
+<script src="prem/nuc65.js?v=20261207970000"></script>
+<script src="prem/res71.js?v=20261207970000"></script>
+<script src="prem/battle73.js?v=20261207970000"></script>
+<script src="prem/setup73.js?v=20261207970000"></script>
+<script src="prem/occ74.js?v=20261207970000"></script>
 
 
 
 
 
-<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261207960000"><script src="prem/ui70.js?v=20261207960000"></script><!--/UI70-->
+<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261207970000"><script src="prem/ui70.js?v=20261207970000"></script><!--/UI70-->
 
 
 
@@ -10421,7 +10430,7 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207960000"><link rel="stylesheet" href="prem/kit60.css?v=20261207960000"><link rel="stylesheet" href="prem/look1.css?v=20261207960000"><script src="prem/strings_en.js?v=20261207960000"></script><script src="prem/prem_data.js?v=20261207960000"></script><script src="prem/prem60.js?v=20261207960000"></script><script src="prem/kit60.js?v=20261207960000"></script><script src="prem/end60.js?v=20261207960000"></script><script src="prem/sum13.js?v=20261207960000"></script><script src="prem/ma3b.js?v=20261207960000"></script><script src="prem/un80.js?v=20261207960000"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207970000"><link rel="stylesheet" href="prem/kit60.css?v=20261207970000"><link rel="stylesheet" href="prem/look1.css?v=20261207970000"><script src="prem/strings_en.js?v=20261207970000"></script><script src="prem/prem_data.js?v=20261207970000"></script><script src="prem/prem60.js?v=20261207970000"></script><script src="prem/kit60.js?v=20261207970000"></script><script src="prem/end60.js?v=20261207970000"></script><script src="prem/sum13.js?v=20261207970000"></script><script src="prem/ma3b.js?v=20261207970000"></script><script src="prem/un80.js?v=20261207970000"></script><!--/prem60-->
 <style id="xb83">/* pk83: the X sits inside the dialog box instead of hanging off the corner, where an ancestor clipped it and the top bar took the press. Last rule in the page, so it wins over the corner offsets set earlier. */
 html body .dlg .xb,html body .dlg.sheet>.xb{top:6px!important;right:6px!important}
 @media (max-width:600px){
