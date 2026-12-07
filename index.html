@@ -241,6 +241,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .qdlg,.mildlg{max-height:100%}
 .qexp{text-align:center;font-size:15px;color:#3b2c12;padding:8px 6px 10px;font-family:Georgia,serif}
 .qexp b{color:#c0392b;font-weight:700}
+.qcard.cur{cursor:pointer}
 .qdlg .sbody{scrollbar-width:thin;scrollbar-color:#b8912f #0000}
 .qdlg .sbody::-webkit-scrollbar{width:8px}
 .qdlg .sbody::-webkit-scrollbar-track{background:#e3d2a6}
@@ -2558,6 +2559,10 @@ function openCouncil(){const cn=council(),r=S.unr;let h='<div class="bn"><span>U
  fmodal(mdl(h+'</div>','min(600px,calc(100% - 16px))'))}
 /* ---------- chosen missions ---------- */
 const TIERS=[['Priority: Low','#2e7d32'],['Priority: Medium','#c98a12'],['Priority: High','#c0392b'],['Priority: Critical','#6a1f7a']];
+/* ref35 title bars: teal for tier 1, purple above it. Sampled flat across the bar: centre #4b8b94 / #906b96, ends #40777e / #433745. */
+const QBG={1:['#40777e','#4b8b94','#40777e'],2:['#5e4c61','#906b96','#433745'],3:['#5e4c61','#906b96','#433745'],4:['#5e4c61','#906b96','#433745']};
+function qbg(t){const c=QBG[t]||QBG[2];return 'linear-gradient(90deg,'+c[0]+','+c[1]+' 55%,'+c[2]+')'}
+function mrwLine(o){let r='';for(const x in o)r+='<span class="rwi">'+(x==='xp'?'':ic(x==='coins'?'coin':x,16))+fmt(o[x])+(x==='xp'?' XP':x==='coins'?' coins':x==='gems'?' prestige':'')+'</span>';return r}
 function mrw(t){const s=S.s||1,b=Math.round((3000+8000*s)*[1,2.2,4.5,9][t-1]);const r={coins:b,gems:[3,6,12,25][t-1],xp:[1,2,4,8][t-1]*3};if(t===3)r.rare=15;if(t===4){r.rare=40;r.uranium=15;r.gold=60}return r}
 function MCAT(){const k=S.s>.5?4:2,inf=Math.max(500,Math.round(CD[MY].army*.03)),emb=Object.keys(S.fl).filter(i=>S.fl[i].embassy&&!S.cap[i]).length,tr=Object.keys(S.fl).filter(i=>S.fl[i].trade&&!S.cap[i]).length,al=Object.keys(S.fl).filter(i=>S.fl[i].alliance&&!S.cap[i]).length;
  const gv=Object.values(S.min).reduce((x,y)=>x+y,0),L=[];const A=(id,t,ic,tier,m,why,when)=>L.push(Object.assign({id,t,ic,tier,why,when:when||(()=>true)},m));
@@ -2589,18 +2594,22 @@ function MCAT(){const k=S.s>.5?4:2,inf=Math.max(500,Math.round(CD[MY].army*.03))
 function mDef(id){return MCAT().find(x=>x.id===id)}
 function mAccept(id){if(!S.mAct)S.mAct=[];if(S.mAct.length>=3){toast('You can run 3 missions at once');return}if(S.mAct.some(x=>x.id===id))return;const d=mDef(id);if(!d)return;const m={id,t:d.t,ic:d.ic,tier:d.tier,k:d.k,a:d.a,n:d.n,rw:mrw(d.tier)};m.base=mbase(m);S.mAct.push(m);openQuests()}
 function mDrop(id){S.mAct=(S.mAct||[]).filter(x=>x.id!==id);openQuests()}
+/* The running card's own tap opens it, and Drop lives in there: the row keeps one verb and no second control. */
+mOpen=function(id){const m=(S.mAct||[]).find(x=>x.id===id);if(!m)return;const p=Math.min(mprog(m),m.n),ok=p>=m.n,d=mDef(id)||{};
+ const h='<div style="padding:10px 12px 0"><div style="display:flex;gap:10px;align-items:flex-start"><div class="qic">'+ic(m.ic,44)+'</div><div class="qmid"><div class="qt" style="background:'+qbg(m.tier)+'">'+m.t+' ('+fmt(p)+'/'+fmt(m.n)+')</div><div class="qrw">Reward: '+mrwLine(m.rw)+'</div></div></div>'+(d.why?'<p class="pt">'+d.why+'</p>':'')+'<p class="pt">Progress: '+fmt(p)+' of '+fmt(m.n)+'. Dropping it frees the slot and puts the mission back in the list.</p></div><div style="display:flex;gap:8px;justify-content:flex-end;padding:6px 4px 2px">'+(ok?'<div class="btn gold sm" onclick="mClaim(\''+id+'\')">Claim</div>':'')+'<div class="btn gold sm" onclick="mDrop(\''+id+'\')">Drop mission</div></div>';
+ fshow('quests',dlg(h,{cls:'qdlg',w:'min(460px,calc(100% - 16px))'}),{group:'quest',tab:0,re:openQuests})};
 function mClaim(id){const m=(S.mAct||[]).find(x=>x.id===id);if(!m||mprog(m)<m.n)return;give(m.rw);S.mAct=S.mAct.filter(x=>x.id!==id);if(!S.mDone)S.mDone=[];S.mDone.push(id+':'+S.day);S.mAny=1;note('Mission done: '+m.t);updHUD();openQuests()}
 checkMission=function(){(S.mAct||[]).forEach(m=>{if(!m.rdy&&mprog(m)>=m.n){m.rdy=1;toast('Mission complete: '+m.t+'. Open Missions to claim.')}})};
 openQuests=function(){S._qopen=1;checkMission();const act=S.mAct||[];let h='<div class="qexp">Amount of experience: <b>Ex</b> '+S.xp+'</div><div class="sbody">';
- const rw=o=>{let r='';for(const x in o)r+='<span class="rwi">'+(x==='xp'?'':ic(x==='coins'?'coin':x,16))+fmt(o[x])+(x==='xp'?' XP':x==='coins'?' coins':x==='gems'?' prestige':'')+'</span>';return r};
+ const rw=mrwLine;
  const tg=t=>CFG_PARK.mission_extras?'':'<span style="font-size:11px;font-weight:700;color:#fff;background:'+TIERS[t-1][1]+';border-radius:5px;padding:1px 6px;margin-left:6px">'+TIERS[t-1][0]+'</span>';
 
  if(!act.length)h+='<p class="pt">Pick a mission below. They match how your country is doing now.</p>';
- act.forEach(m=>{const p=Math.min(mprog(m),m.n),ok=p>=m.n;h+='<div class="qcard cur"><div class="qic">'+ic(m.ic,36)+'</div><div class="qmid"><div class="qt" style="background:linear-gradient(#4a8f8d,#2f6f6f)">'+m.t+' ('+fmt(p)+'/'+fmt(m.n)+')'+tg(m.tier)+'</div><div class="qrw">Reward: '+rw(m.rw)+'</div></div>'+(ok?'<div class="btn gold sm" onclick="mClaim(\''+m.id+'\')">Claim</div>':'')+'</div>'});
+ act.forEach(m=>{const p=Math.min(mprog(m),m.n),ok=p>=m.n;h+='<div class="qcard cur" onclick="mOpen(\''+m.id+'\')"><div class="qic">'+ic(m.ic,36)+'</div><div class="qmid"><div class="qt" style="background:'+qbg(m.tier)+'">'+m.t+' ('+fmt(p)+'/'+fmt(m.n)+')'+tg(m.tier)+'</div><div class="qrw">Reward: '+rw(m.rw)+'</div></div>'+(ok?'<div class="btn gold sm" onclick="event.stopPropagation();mClaim(\''+m.id+'\')">Claim</div>':'')+'</div>'});
  const off=MCAT().filter(d=>!act.some(a=>a.id===d.id)&&d.when()&&!(S.mDone||[]).some(x=>x.split(':')[0]===d.id&&(d.tier<3||true)&&S.day-(+x.split(':')[1])<(d.tier<3?40:120)));
  off.sort((a,b)=>a.tier-b.tier);
  if(!act.length&&!off.length)h+='<p class="pt">Nothing new yet. Keep ruling and new missions will appear.</p>';
- off.forEach(d=>{h+='<div class="qcard lock"><div class="qic">'+ic(d.ic,32)+'</div><div class="qmid"><div class="qt" style="background:linear-gradient(#7a7a82,#52525a)">'+d.t+tg(d.tier)+'</div><div class="qrw">Reward: '+rw(mrw(d.tier))+'</div></div><div class="btn gold sm" onclick="mAccept(\''+d.id+'\')">Start</div></div>'});
+ off.forEach(d=>{h+='<div class="qcard lock"><div class="qic">'+ic(d.ic,32)+'</div><div class="qmid"><div class="qt" style="background:'+qbg(d.tier)+'">'+d.t+tg(d.tier)+'</div><div class="qrw">Reward: '+rw(mrw(d.tier))+'</div></div><div class="btn gold sm" onclick="mAccept(\''+d.id+'\')">Start</div></div>'});
  fshow('quests',dlg(h+'</div>',{cls:'qdlg',w:'min(640px,calc(100% - 16px))'}),{group:'quest',tab:0,re:openQuests})};
 /* ---------- nation sheet extras: threat, effective power, economy ---------- */
 const _cmi5=cmInfo;cmInfo=function(i){_cmi5(i);const pts=document.querySelectorAll('#f2 .pt');const el=pts[pts.length-1];if(!el)return;const c=CD[i];let h='';
