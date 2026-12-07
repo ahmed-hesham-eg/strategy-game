@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('strings_en.js@20261207250000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('strings_en.js@20261207260000');/*bld*/
 /* strings_en.js: the central English string table (batch 1). Track B re-keys its screens into window.EN via tEN().
    Rule (boss, 2026-12-01): English only, short simple words. Every new UI string lands here, keyed by screen. */
 window.EN={
