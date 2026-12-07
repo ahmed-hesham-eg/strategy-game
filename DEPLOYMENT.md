@@ -27,6 +27,16 @@ A screen's parity verdict is a pixel diff against the reference: the differing p
 
 **A parity figure is void without its rect, its viewport, its threshold and the image pair it was taken on.** The rect is written x,y,w,h here. The parity lane's own files quote a rectangle as two corners (x1,y1,x2,y2), so a rect that arrives from a lane is converted before it is used, and the converted rect is the one stated with the number. The image pair matters as much as the three numbers: a figure re-measured on a different capture is a different figure, not a reproduction.
 
+**diff.py's calibration, measured rather than described (lane 6, 2026-12-07).** The instrument proves itself on a known perturbation, not on its own docstring. On a 1280x576 capture, at the panel rect 271,107,780,371 with the eight photograph rects excluded and threshold 16: a self-compare reads 0 differing of 209,292 compared px; a 200x20 band inside the compared area brightened 12 per channel reads 0 differing, because 12 is at or below the threshold; the same band at 17 reads 4,000 differing, exactly the band, and exits 1; a 1px horizontal shift of the whole capture reads 11,712. The recipe needs no stored fixture, only the rect and the four numbers, so anyone can re-run it on any capture and get the same four answers.
+
+**What a gate may do with a parity figure (main, 2026-12-07, on lane 6's recommendation).** A parity gate may fail on a regression against the previous build's figure for the same rect, and may not fail on an absolute threshold until a screen is at or near zero. An absolute number taken from the first build that happens to be measured would keep the gate red for months, and a gate that is always red is a gate nobody reads. Three conditions keep the regression gate honest:
+
+- The baseline is stored with its rect, its viewport, its threshold and its reference image, and the gate compares like with like only. A change to any of the four re-baselines explicitly, with the reason recorded, and never counts as a regression.
+- The gate fails on an increase larger than a tolerance stated in the gate itself, and its failure text carries the count, the rect and the threshold, so a red can be acted on without re-running anything.
+- The baseline is trusted only after a same-build, same-state double capture reads the same count. That repeatability has not been measured yet; until it is, a one-pixel increase is not yet evidence of a regression.
+
+When a screen's figure reaches zero, or a small number that is understood, that screen's own figure becomes an absolute threshold for that screen, and only for that screen.
+
 Behaviour gates are not retro-fitted to this: the two war gates and the missions chevron gate test what a control does, not what it looks like, and they stay as they are.
 
 ## The sheet's skin is prem/look1.css, and it wins with :not(#z)
