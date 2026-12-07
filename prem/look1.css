@@ -698,3 +698,15 @@ html body .dlg.govdlg{max-height:calc((100vh - 66px) / max(1,100vw / 1280px))!im
 html body .dlg.sheet .acard.off>.th{filter:grayscale(.85) brightness(.82)!important}
 html body .dlg.sheet .acard.off>.cap{opacity:.7!important}
 html body .dlg.sheet .acard.off>.why{font-size:10px!important;line-height:1.15!important;text-align:center!important;opacity:.85!important;padding:0 3px 3px!important}
+
+/* ---- ref02/ref11: the War room is the Army screen ----
+   Six parchment cards in a 3x2 grid, each with an info button at its top-left, the count in numerals, the unit's art,
+   a coin cost on the left of the footer and a heart upkeep on the right, then a full-width deployment bar with the
+   serif line, a green Change button and a hammer square. ref02's body has no title bar and no paragraph text; ours
+   keeps the panel's header band because that is where the shared close control lives, and that is the one departure.
+   The cards are UNITS.filter(u=>u.start>0), the same six ref02 shows. */
+html body .dlg.wroom:not(#z):not(#z){width:min(660px,calc(100% - 16px))!important}
+html body .dlg.wroom:not(#z):not(#z) .wbody{padding:10px 12px 0!important}
+html body .dlg.wroom:not(#z):not(#z) .ugrid{gap:10px 10px!important}
+html body .dlg.wroom:not(#z):not(#z) .dep{margin:10px 12px 12px!important}
+html body .dlg.wroom:not(#z):not(#z) .stats{display:none!important}
