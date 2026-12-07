@@ -3913,6 +3913,10 @@ function openWar18(){
   h+='</div></div><div class="dep"><span>Troop deployment point: <b>'+S.dep+'</b></span><div class="btn teal sm" onclick="chDep()">Change</div><div class="btn teal sm" onclick="openTrain(\'tank\')">'+ic('hammer',16)+'</div></div>';
   F2.innerHTML='<div class="ov dim" style="align-items:flex-start;padding-top:30px" onclick="if(event.target===this)closeModal()">'+mdl(h,'min(660px,calc(100% - 16px))')+'</div>';
   F2.style.display='block';document.body.classList.add('mopen');
+  /* dlgopen28 is otherwise set by a 300ms poll in prem/kit60.js, so it can arrive up to 300ms after this room paints
+     and anything that reads it in that window - the toast's own position among them - gets the previous screen's
+     answer. Set it here, in the same tick the room is built, so the class is already true when the room first paints. */
+  document.body.classList.add('dlgopen28');
   var _d=F2.querySelector('.dlg');if(_d)_d.classList.add('wroom')}
 (function(){const _g=openGov;openGov=function(){_g.apply(this,arguments);try{const b=document.querySelector('.sbody');if(b)b.insertAdjacentHTML('afterbegin','<div class="rfl"><span style="flex:1"><b>War room</b><br><small>Readiness, morale, upkeep, last battle.</small></span><span class="rv"><div class="btn sm gold" onclick="openWar18()">Open</div></span></div>')}catch(e){}}})();
 /* Phase 7 allies and calls to arms. Numbers in CFG16. */

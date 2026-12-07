@@ -11,11 +11,15 @@ def ck(name, ok, got=''):
     if not ok: fails.append(name)
 
 for (w, h) in [(1280, 576), (844, 390), (390, 844)]:
+    tag = '%dx%d' % (w, h)
     b = B(w, h, 1)
     b.go('file:///tmp/w/index.html', 6)
     b.ev("(function(){P3.testGame('EGY');var s=document.getElementById('start');if(s){s.style.display='none';s.classList.add('gone')}try{closeModal()}catch(e){}S.hoff=1;S.speed=0;S.cap={LBY:1};return 1})()")
     time.sleep(1.0)
-    b.ev("(function(){openWar18();return 1})()")
+    # the room must set body.dlgopen28 in the same tick it paints: the class is otherwise set by a 300ms poll, and a
+    # toast fired inside that window used to be positioned by the previous screen's rules
+    cls0 = b.ev("(function(){openWar18();return document.body.classList.contains('dlgopen28')?1:0})()")
+    ck(tag + ': the room sets dlgopen28 in the same tick it paints', cls0 == 1, cls0)
     time.sleep(1.0)
     b.ev("(function(){toast('Troops now gather in Tripoli');return 1})()")
     time.sleep(0.45)  # #toast fades in over .25s; computed opacity reads the animated value, so let it land first
@@ -23,7 +27,6 @@ for (w, h) in [(1280, 576), (844, 390), (390, 844)]:
 var t=document.getElementById('toast');var room=document.querySelector('.dlg.wroom');
 return JSON.stringify({toast:R(t),room:R(room),op:getComputedStyle(t).opacity,vis:getComputedStyle(t).display})}catch(e){return JSON.stringify({err:''+e.message})}})()"""))
     t, r = d['toast'], d['room']
-    tag = '%dx%d' % (w, h)
     ck(tag + ': the toast is showing', d['op'] == '1' and d['vis'] != 'none', d)
     ck(tag + ': the toast does not overlap the room', t[1] >= r[1] + r[3] or t[1] + t[3] <= r[1], {'toast': t, 'room': r})
     ck(tag + ': the toast is fully on screen', t[0] >= 0 and t[0] + t[2] <= w and t[1] + t[3] <= h, {'toast': t, 'vp': [w, h]})
