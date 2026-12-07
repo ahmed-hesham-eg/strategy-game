@@ -4,7 +4,7 @@
 /* type: one sans for every UI surface (the map's own SVG labels are not listed here) */
 html body #top,html body #top *,html body #date,html body #bl *,html body #nav *,html body #hudl *,html body #hudr *,html body #stat *,html body #newsbar,html body #newsbar *,html body .dlg,html body .dlg *,html body .layer *,html body .btn,html body #toast{font-family:var(--l1f)!important;letter-spacing:0!important}
 /* top bar: flat plum-grey strip, 1px lighter lower edge, white sans numbers, down chevrons */
-html body #top#top{background:linear-gradient(#4c424c,#433744)!important;border:0!important;border-bottom:1px solid #565155!important;box-shadow:none!important;height:auto!important;min-height:clamp(28px,5.1vh,34px)!important;padding:0 64px!important}
+html body #top#top{background:#3a303b!important;border:0!important;border-bottom:1px solid #565155!important;box-shadow:none!important;height:auto!important;min-height:clamp(28px,5.1vh,34px)!important;padding:0 64px!important}
 html body #topin#topin{height:auto!important;min-height:28px;flex-wrap:wrap!important;row-gap:1px!important;align-content:center!important}
 html body #topin#topin>.cnt{font-size:clamp(13px,3.4vh,19px)!important;font-weight:500!important;text-shadow:none!important;color:#fff!important}
 html body #topin>.cnt>svg:first-child:not(:last-child){transform:rotate(180deg)}

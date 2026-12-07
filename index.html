@@ -26,7 +26,9 @@ svg.ic{width:1em;height:1em;display:inline-block;vertical-align:middle;flex:none
 #xchg{width:28px;height:24px;border-radius:5px;background:linear-gradient(#f0b84a,#c9842a);border:2px solid #7a521a;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;margin-left:8px}
 #armv{position:absolute;right:66px;top:34px;height:20px;background:#2b2531cc;border-radius:0 0 10px 10px;padding:0 10px 0 8px;display:flex;align-items:center;gap:4px;color:#fff;font-size:12px;font-weight:bold;cursor:pointer;z-index:19}
 #avatarw,#flagbtn{position:absolute;top:3px;width:52px;height:52px;border-radius:50%;border:3px solid #b8912f;box-shadow:0 0 0 1px #3a2a0a,0 3px 6px #000a;overflow:hidden;z-index:30;cursor:pointer;background:#5b6a8a}
-#avatarw{left:6px}#flagbtn{right:6px;background:#fff}
+#avatarw{left:13px;top:4px;width:74px;height:74px;overflow:visible}#flagbtn{right:6px;background:#fff}
+#avatarw .avc{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden}
+#avatarw .avb{position:absolute;left:-6px;bottom:-4px;width:21px;height:21px;border-radius:50%;background:radial-gradient(#d8ae52,#9a6f22);border:1px solid #5c3f10;display:flex;align-items:center;justify-content:center;color:#3a2410;pointer-events:none;box-shadow:0 1px 2px #0008}
 #flagbtn svg,#avatarw svg{width:100%;height:100%;display:block}
 #mapw{position:relative;flex:1;min-height:0;overflow:hidden;background:#0d4a68}
 #hudl,#hudr{position:absolute;top:26px;display:flex;flex-direction:column;gap:6px;z-index:5}#hudl{left:6px}#hudr{right:6px}
@@ -1571,6 +1573,7 @@ function setNav(g,tab){let h='';
   else GROUPS[g].forEach((n,i)=>h+=hx(n[0],g==='dip'?'sheetPage('+n[1]+')':n[1],i===tab));
   $('#nav').innerHTML=h}
 /* HUD */
+function AVW(){return '<span class="avc">'+avatarSVG()+'</span><i class="avb">'+ic('head',13)+'</i>'}
 function updHUD(){
   const cnt=(i,v,x,fn)=>'<div class="cnt" '+(fn?'onclick="'+fn+'"':'')+'>'+i+v+(x||'')+'</div>',sep='<i class="sep"></i>';
   const h=[cnt(ic('gem',20),fc(S.gems)),cnt(tri('iron')+ic('iron',20),fmt(S.res.iron),'','openRes(0)'),cnt(tri('wood')+ic('wood',20),fmt(S.res.wood),'','openRes(0)'),cnt(ic('head',20),fmt(S.pop),'<small>'+sgn(S.popDelta)+'</small>','popRules()'),cnt(ic('coin',20),fmt(S.coins),'<small>'+sgn(perDay().coins)+'</small>')].join(sep);
@@ -1588,7 +1591,7 @@ function initUI(){
   $('#hudl').innerHTML='<div class="fb" onclick="openMail()">'+ic('env',30)+'</div><div class="fb sqr" onclick="openRocket()">'+ic('rocket',26)+'<div class="ring" id="ringrock"><i></i></div></div>';
   $('#hudr').innerHTML='<div class="fb" onclick="claimGift()">'+ic('gift',30)+'</div><div class="fb" onclick="openNews()">'+ic('news',30)+'</div>';
   $('#br').innerHTML='<div id="date"></div><div class="qb" id="bplay" onclick="setSpeed(1)">'+ic('play',16)+'</div><div class="qb on" id="bpause" onclick="setSpeed(0)">'+ic('pause',16)+'</div><div class="qb" id="bff" onclick="setSpeed(5)">'+ic('ff',16)+'</div>';
-  $('#avatarw').innerHTML=avatarSVG();$('#flagw').innerHTML=flag(MY,40,40,'width:100%;height:100%');
+  $('#avatarw').innerHTML=AVW();$('#flagw').innerHTML=flag(MY,40,40,'width:100%;height:100%');
   const s=$('#flagw svg');if(s)s.setAttribute('preserveAspectRatio','xMidYMid slice');
 }
 /* ================= COUNTRY SHEET ================= */
@@ -9901,7 +9904,7 @@ var st=document.createElement('style');st.id='m9hud1';st.textContent=[
 '@media (max-width:420px){html body #top{padding:4px 56px!important}}',
 'html body #br .qb{width:clamp(36px,3.9vw,50px)!important;height:clamp(32px,7.8vh,45px)!important}',
 'html body #date{font-size:clamp(11px,1.3vw,17px)!important}',
-'html body #avatarw,html body #flagbtn{width:clamp(46px,5vw,64px)!important;height:clamp(46px,5vw,64px)!important}'
+'html body #avatarw{width:clamp(46px,5.78vw,74px)!important;height:clamp(46px,5.78vw,74px)!important}html body #flagbtn{width:clamp(46px,5vw,64px)!important;height:clamp(46px,5vw,64px)!important}'
 ].join('');document.head.appendChild(st);
 }catch(e){console.log('m9hud1',e)}})();
 </script>
@@ -10296,10 +10299,10 @@ html body .dlg.bdlg,html body .dlg.armydlg,html body .dlg.res,html body .dlg.mil
    report: we have no VIP system, so the label carries the game's own level, S.xp at 100 per level); the
    gold exchange button sits after the counters; the army-power figure hangs under the top bar at the right
    end; the rocket tile is shown again between the envelope and the left grid, at the ref's height. */
-#vip26{position:absolute;left:74px;top:4px;z-index:31;display:flex;flex-direction:column;gap:3px;pointer-events:none}
-#vip26 .vr{display:flex;align-items:center;gap:6px;font:700 13px Georgia,'Times New Roman',serif;color:#f5d071;text-shadow:0 1px 2px #000c;letter-spacing:.5px;line-height:1}
+#vip26{position:absolute;left:95px;top:6px;z-index:31;display:flex;flex-direction:column;gap:8px;pointer-events:none;padding-bottom:10px}
+#vip26 .vr{display:flex;align-items:center;gap:6px;padding-left:10px;font:700 17px Georgia,'Times New Roman',serif;color:#f5d071;text-shadow:0 1px 2px #000c;letter-spacing:.5px;line-height:1}
 #vip26 .dot{width:9px;height:9px;border-radius:50%;background:#54d85a;box-shadow:0 0 0 1px #12360f,0 0 4px #54d85a88}
-#vip26 .vb{width:148px;height:7px;border-radius:4px;background:#221c26;border:1px solid #6d5a2c;overflow:hidden;box-shadow:0 1px 2px #000a}
+#vip26 .vb{width:108px;height:6px;border-radius:4px;background:#221c26;border:1px solid #6d5a2c;overflow:hidden;box-shadow:0 1px 2px #000a}
 #vip26 .vb i{display:block;height:100%;width:0;background:linear-gradient(#8cf07a,#3aa03a)}
 #armv{gap:4px}#armv svg{width:13px;height:13px}
 #rk138{position:absolute;left:6px;top:66%;z-index:5}
@@ -10327,13 +10330,13 @@ html body .dlg.bdlg,html body .dlg.armydlg,html body .dlg.res,html body .dlg.mil
   var rk0=document.querySelector('#hudl .fb[onclick="openRocket()"]');
   if(rk0&&!document.getElementById('rk138')){rk0.id='rk138';mw.appendChild(rk0)}   /* 66% of the map height, ref36's y460/720 */
   var aw=document.getElementById('avatarw');
-  if(aw)try{aw.innerHTML=avatarSVG()}catch(e){}   /* LEAD26 is defined after initUI runs, so the bust is drawn here */
+  if(aw)try{aw.innerHTML=AVW()}catch(e){}   /* LEAD26 is defined after initUI runs, so the bust is drawn here */
   place();try{updHUD()}catch(e){}
  }
  function place(){
   var mw=document.getElementById('mapw'),aw=document.getElementById('avatarw'),v=document.getElementById('vip26'),rk=document.querySelector('#hudl .fb[onclick="openRocket()"]');
   if(!mw)return;var h=mw.getBoundingClientRect().height;if(!h)return;
-  if(v&&aw){var r=aw.getBoundingClientRect();v.style.left=Math.round(r.width+16)+'px'}
+  if(v&&aw){var r=aw.getBoundingClientRect();v.style.left=Math.round(r.width+21)+'px'}
  }
  window.place138=place;window.addEventListener('resize',place);
  [0,200,600,1500,3000].forEach(function(t){setTimeout(function(){mk();place()},t)});
