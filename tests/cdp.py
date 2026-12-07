@@ -1,4 +1,26 @@
 import json, subprocess, time, base64, urllib.request, websocket, os, sys
+
+MAX_ATTEMPTS = 2
+
+def _crash(why):
+    """A gate whose harness died must never look green.
+
+    The headless Chrome behind a gate sometimes drops its WebSocket between the first and second browser in
+    one process. That is the harness dying, not a verdict on the app: report it, re-run the gate from the top
+    on a fresh port, and after MAX_ATTEMPTS say CRASH and exit non-zero. A crash is never a pass and must not
+    be counted as one in a suite total.
+    """
+    n = int(os.environ.get('GATE_ATTEMPT', '0'))
+    if n < MAX_ATTEMPTS:
+        os.environ['GATE_ATTEMPT'] = str(n + 1)
+        os.environ['PORT'] = str(9300 + (n + 1) * 37)
+        print('CRASH (%s) - re-running this gate from the top on port %s, attempt %d of %d'
+              % (why, os.environ['PORT'], n + 1, MAX_ATTEMPTS), flush=True)
+        os.execv(sys.executable, [sys.executable] + sys.argv)
+    print('CRASH: the harness died and this gate did not finish (%s). Not a pass. '
+          'Attempts made: %d.' % (why, n + 1), flush=True)
+    os._exit(3)
+
 class B:
     def __init__(s, w=844, h=390, dpr=1):
         s.p=subprocess.Popen(['google-chrome','--headless=new','--no-sandbox','--disable-gpu','--hide-scrollbars','--remote-debugging-port=%d'%int(os.environ.get('PORT','9333')),'--remote-debugging-address=127.0.0.1','--allow-file-access-from-files','--user-data-dir=/tmp/cdpprof%d_%d'%(os.getpid(),int(time.time()*1000)),'about:blank'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
@@ -7,13 +29,20 @@ class B:
                 tabs=json.load(urllib.request.urlopen('http://127.0.0.1:%d/json'%int(os.environ.get('PORT','9333'))+'')); break
             except Exception: time.sleep(.3)
         t=[x for x in tabs if x['type']=='page'][0]
-        s.ws=websocket.create_connection(t['webSocketDebuggerUrl'],max_size=None); s.i=0; s.logs=[]; s.console=[]
+        try:
+            s.ws=websocket.create_connection(t['webSocketDebuggerUrl'],max_size=None)
+        except Exception as e:
+            _crash('connect: %s' % e)
+        s.i=0; s.logs=[]; s.console=[]
         s.cmd('Page.enable'); s.cmd('Runtime.enable')
         s.view(w,h,dpr)
     def cmd(s,m,**p):
         s.i+=1; s.ws.send(json.dumps({'id':s.i,'method':m,'params':p}))
         while True:
-            r=json.loads(s.ws.recv())
+            try:
+                r=json.loads(s.ws.recv())
+            except Exception as e:
+                _crash('recv: %s' % e)
             if r.get('method')=='Runtime.exceptionThrown': s.logs.append(r['params']['exceptionDetails'].get('exception',{}).get('description','exc')[:200])
             if r.get('method')=='Runtime.consoleAPICalled':
                 try: s.console.append(' '.join(str(a.get('value','')) for a in r['params'].get('args',[]))[:2000])
