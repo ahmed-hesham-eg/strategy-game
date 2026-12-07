@@ -745,7 +745,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
-<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261207910000"><script src="prem/early60.js?v=20261207910000"></script><!--/early60-->
+<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261207920000"><script src="prem/early60.js?v=20261207920000"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
@@ -1434,7 +1434,18 @@ function openEmbassy(){if(S.sel&&!S.cap[S.sel])openSheet(S.sel,sheetHome(S.sel))
 function openSheet(iso,pg){SH={iso,pg:pg||0};S.sel=iso;renderSheet()}
 function sheetPage(p){SH.pg=p;renderSheet()}
 function actClick(k){const a=ACTS.find(x=>x.k===k),c=CD[SH.iso];if(a.special==='attack'){openAttack(SH.iso);return}
-  const dead=a.flag&&fl(SH.iso)[a.flag];const err=dead?null:a.need(c);if(err){toast(err);return}openActModal(a,c,!!dead)}
+  const dead=a.flag&&fl(SH.iso)[a.flag];const err=dead?null:a.need(c);if(err){if(SH.pg===0&&!dead){openActLocked(a,c,err);return}toast(err);return}openActModal(a,c,!!dead)}
+/* A locked tile on the Contracts page opens its OWN dialog: its own name, its own art, its own cost and its own
+   reason, with a Close and no Start or Instantly, so nothing can be spent from it. Every other page keeps the
+   toast it already had (the War and Gifts tiles are not this lane's to change). */
+function openActLocked(a,c,why){try{
+  const cost=actCost(a,c),dd=actDays(a,c);
+  const h='<div class="bn"><span>'+a.n+' · '+c.name+'</span></div><div class="mbody"><div class="mth">'+actThumb(a.art,'m'+a.k)+'</div><div class="mcol">'+costRows(cost)+'</div></div>'
+   +'<div class="pt mpad">'+a.info+'</div>'
+   +'<div class="pt mpad" style="color:#8a2a1a;font-weight:700">Not available yet: '+why+'.</div>'
+   +'<div class="mrows"><div class="row"><span>Takes</span><span class="rv">'+dd+' days</span></div></div>'
+   +'<div class="mfoot"><div class="btn green" style="width:100%" onclick="closeModal()">Close</div></div>';
+  fmodal(mdl(h))}catch(e){toast(why)}}
 function runAct(k,off,inst){const a=ACTS.find(x=>x.k===k),c=CD[SH.iso];const cost=off?{}:actCost(a,c);const fr=(k==='embassy'&&!off&&window.EMBFRAME&&window.EMBFRAME[c.iso])||null;const dd=fr?fr.days:actDays(a,c),gm=fr?fr.gem:Math.max(1,Math.ceil(dd*.7));
   if(!canPay(cost)){toast('Not enough coins');return}if(inst&&S.gems<gm){toast('Not enough gems');return}
   pay(cost);const it={t:'act',k,iso:SH.iso,off:!!off,left:dd};closeModal();
@@ -6764,7 +6775,10 @@ const _ag=atGo;atGo=function(){const iso=AT&&AT.iso;const r=_ag.apply(this,argum
 /* fix50 (tester 8 s27 / tester 7 / Japan s14): trade tab, embassy tile, aid result, attack button */
 (function(){try{
  const st=document.createElement('style');st.textContent='.bgrid{padding-top:6px}.bcard.lk22 .bchip{height:auto!important;min-height:20px;padding:1px 2px}.btabs{overflow-y:auto;overflow-x:hidden;max-height:100%}.btab{min-height:40px}body .sh50{margin-top:0!important}#rlegend{flex-wrap:wrap;max-width:calc(100vw - 110px);justify-content:flex-end}';document.head.appendChild(st);
- const _rs=renderSheet;renderSheet=function(){const r=_rs.apply(this,arguments);try{document.querySelectorAll('.acard').forEach(function(el){const l=el.querySelector('div[onclick*="actClick(\'embassy\')"]');if(l&&el.getAttribute('onclick')&&el.getAttribute('onclick').indexOf("'embassy'")<0){el.setAttribute('onclick',"actClick('embassy')");el.style.cursor='pointer'}})}catch(e){}return r};
+ /* lane contract-tiles: a renderSheet wrapper used to live here that rewrote every .acard carrying the
+    "Open an embassy first" line to onclick="actClick('embassy')", so all five locked treaty tiles ran the embassy
+    flow instead of their own action. Each card keeps its own handler now; the reason line keeps its own
+    stopPropagation deep link to the embassy dialog. Do not put a tile-level rewrite back. */
  const _au2=atUpd;atUpd=function(){const r=_au2.apply(this,arguments);try{const go=$('#atgo'),sub=go&&go.querySelector('.sub');if(go&&sub&&AT&&AT.iso){const off=go.style.opacity==='0.5'||go.style.opacity==='.5';const t=go.title||'';if(off&&/^Short of/.test(t))sub.innerHTML=t.replace('Short of ','Need ');else if(off)sub.innerHTML='Pick units';else sub.innerHTML=ic('clock',14)+atkDays(AT.iso)+' d.';go.style.filter=off?'grayscale(.6)':'none'}}catch(e){}return r};
  const A=ACTS.find(a=>a.k==='aid');if(A&&!A._f50){A._f50=1;const e0=A.eff;A.eff=function(c){const b=S.coins;const r=e0.apply(this,arguments);try{const g=Math.round(S.coins-b);if(g>0)inbox10({cat:'diplomacy',title:'Aid received from '+c.name,from:'Foreign office',iso:c.iso,body:'<p class="pt" style="font-size:12px">'+c.name+' sent you '+fmt(g)+' coins. Relations with them fell a little.</p>'})}catch(x){}return r}}
 }catch(e){window.ERRAID50=''+e}})();
@@ -6983,7 +6997,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261207910000';
+window.BUILD50='20261207920000';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -7383,7 +7397,7 @@ function regGo(){
  }).catch(function(){})}
 function notes(){try{
  if(/^#/.test(location.hash))return;
- var NB=(typeof BUILD50!=='undefined')?String(BUILD50):'20261207910000';
+ var NB=(typeof BUILD50!=='undefined')?String(BUILD50):'20261207920000';
  var seen=null;try{seen=localStorage.getItem('wsSeenBuild')}catch(e){}
  if(seen===NB)return;
  if(!seen){try{localStorage.setItem('wsSeenBuild',NB)}catch(e){}return}
@@ -7515,7 +7529,7 @@ window.addEventListener('load',function(){var t0=Date.now(),go=false;
 
 
 
-<!--map3--><script src="map3/map3.js?v=20261207910000"></script><script src="map3/dossier3.js?v=20261207910000"></script><script src="map3/fix3.js?v=20261207910000"></script><!--/map3-->
+<!--map3--><script src="map3/map3.js?v=20261207920000"></script><script src="map3/dossier3.js?v=20261207920000"></script><script src="map3/fix3.js?v=20261207920000"></script><!--/map3-->
 
 
 
@@ -8474,18 +8488,18 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END--><script src="prem/p3.js?v=20261207910000"></script>
-<script src="prem/nuc65.js?v=20261207910000"></script>
-<script src="prem/res71.js?v=20261207910000"></script>
-<script src="prem/battle73.js?v=20261207910000"></script>
-<script src="prem/setup73.js?v=20261207910000"></script>
-<script src="prem/occ74.js?v=20261207910000"></script>
+</script><!--L4-END--><script src="prem/p3.js?v=20261207920000"></script>
+<script src="prem/nuc65.js?v=20261207920000"></script>
+<script src="prem/res71.js?v=20261207920000"></script>
+<script src="prem/battle73.js?v=20261207920000"></script>
+<script src="prem/setup73.js?v=20261207920000"></script>
+<script src="prem/occ74.js?v=20261207920000"></script>
 
 
 
 
 
-<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261207910000"><script src="prem/ui70.js?v=20261207910000"></script><!--/UI70-->
+<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261207920000"><script src="prem/ui70.js?v=20261207920000"></script><!--/UI70-->
 
 
 
@@ -10368,7 +10382,7 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207910000"><link rel="stylesheet" href="prem/kit60.css?v=20261207910000"><link rel="stylesheet" href="prem/look1.css?v=20261207910000"><script src="prem/strings_en.js?v=20261207910000"></script><script src="prem/prem_data.js?v=20261207910000"></script><script src="prem/prem60.js?v=20261207910000"></script><script src="prem/kit60.js?v=20261207910000"></script><script src="prem/end60.js?v=20261207910000"></script><script src="prem/sum13.js?v=20261207910000"></script><script src="prem/ma3b.js?v=20261207910000"></script><script src="prem/un80.js?v=20261207910000"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207920000"><link rel="stylesheet" href="prem/kit60.css?v=20261207920000"><link rel="stylesheet" href="prem/look1.css?v=20261207920000"><script src="prem/strings_en.js?v=20261207920000"></script><script src="prem/prem_data.js?v=20261207920000"></script><script src="prem/prem60.js?v=20261207920000"></script><script src="prem/kit60.js?v=20261207920000"></script><script src="prem/end60.js?v=20261207920000"></script><script src="prem/sum13.js?v=20261207920000"></script><script src="prem/ma3b.js?v=20261207920000"></script><script src="prem/un80.js?v=20261207920000"></script><!--/prem60-->
 <style id="xb83">/* pk83: the X sits inside the dialog box instead of hanging off the corner, where an ancestor clipped it and the top bar took the press. Last rule in the page, so it wins over the corner offsets set earlier. */
 html body .dlg .xb,html body .dlg.sheet>.xb{top:6px!important;right:6px!important}
 @media (max-width:600px){

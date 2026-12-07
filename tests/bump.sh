@@ -90,6 +90,12 @@ if bad:
 if missing or bad:
     sys.exit(1)
 PY
+# a conflicted git apply can leave markers in a shipped file; never finish a restamp over one
+if grep -rl -e '<<<<<<<' -e '>>>>>>>' --include='*.js' --include='*.css' --include='*.html' --include='*.md' . 2>/dev/null | grep -v '^./.git/' | head -5 | grep -q .; then
+  echo "bump.sh: conflict markers in the tree, refusing to restamp:" >&2
+  grep -rl -e '<<<<<<<' -e '>>>>>>>' --include='*.js' --include='*.css' --include='*.html' --include='*.md' . 2>/dev/null | grep -v '^./.git/' | head -5 >&2
+  exit 1
+fi
 AFTER=$(grep -o '?v=' index.html | wc -l | tr -d ' ')
 if [ "$AFTER" -lt "$BEFORE" ]; then
   echo "bump.sh: ?v= token count dropped $BEFORE -> $AFTER in index.html" >&2
