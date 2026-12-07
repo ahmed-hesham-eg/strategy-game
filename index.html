@@ -3903,7 +3903,7 @@ function incomeTip22(){try{const t=S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1),up
 window.K22={wood:5846,concrete:1852,oil:.897,iron:5954,rare:59.2,rubber:1384,uranium:5,water:6.17e7,salt:142349,food:172.4,armor:4000,barrel:8000,engine:500};
 function real22(iso,r){const d=(window.STOCK22||{})[iso];if(!d)return 0;const v={oil:((d.oilP||0)+(d.oilC||0))/2,wood:d.woodP,food:d.foodP,iron:d.ironP,rare:d.rareP,rubber:d.rubberP,uranium:d.uraniumP,concrete:d.cementP,salt:d.saltP,water:d.waterP,armor:d.steelP,barrel:d.steelP,engine:d.vehP}[r]||0;return Math.round(v/K22[r])}
 stock22=function(c,res){return real22(c.iso,res)};
-(function(){const _a=applyProfile;applyProfile=function(){_a.apply(this,arguments);try{const fl={concrete:900,wood:400,iron:350,oil:80,rare:3,rubber:3,uranium:0,water:60,salt:10,food:30000};['wood','concrete','oil','iron','rare','rubber','uranium','water','salt','food'].forEach(r=>{S.res[r]=Math.max(fl[r]||0,real22(MY,r))})}catch(e){console.log('stock22',e)}}})();
+(function(){const _a=applyProfile;applyProfile=function(){_a.apply(this,arguments);try{const fl={concrete:900,wood:400,iron:350,oil:80,rare:3,rubber:3,uranium:0,water:60,salt:10,food:30000};['wood','concrete','oil','iron','rare','rubber','uranium','water','salt','food'].forEach(r=>{S.res[r]=Math.max(fl[r]||0,real22(MY,r))});if(MY==='USA')S.res.rubber=Math.max(380,S.res.rubber)/*pk129 G13: ref18/ref16 show the USA starting on 380 Rubber; ours started on 3 because of the floor above. USA only - it is the only start the reference shows.*/}catch(e){console.log('stock22',e)}}})();
 /* 1.11 icon audit: every dialog gets its own icon, no generic flask or shield. */
 (function(){
 /* extra icons this round */
@@ -10077,11 +10077,13 @@ html body .dlg.bdlg,html body .dlg.armydlg,html body .dlg.res,html body .dlg.mil
 }
 </style>
 <script>
-/* pk128 G18 - the TV is NOT BUILT and never will be: Ahmed ruled out ads in the game (2026-12-07), so the
-   rewarded-ad TV was removed from this parked set entirely rather than left here as something to build later.
-   The right column is deliberately one control short of ref36. The percentage tile stays parked until the
-   timed-offer rule is decided.
-   pk125j G18 - right-edge column. ref36 puts the gift at y250/720 (34.7%) and the newspaper at y450/720 (62.5%) of the map height; ours sat both at the top. Placed by measured fraction, not by eye. The ref's percentage tile (y260-300, 57:19 pill at y307-325) and TV (y355-415) are drawn in window.PARK125 and never inserted: there is no offer state and no ad system in the tree, so showing them would be dead controls. GAPS G18. */
+/* pk129 G18 - right-edge column, settled. Placement: ref36 puts the gift at y250/720 (34.7%) and the
+   newspaper at y450/720 (62.5%) of the map height, and ours sits at those measured fractions, recomputed
+   on resize. The two controls ref36 carries between them - the percentage tag with its countdown pill and
+   the rewarded-ad TV - are NOT built and never will be: Ahmed ruled out ads anywhere in the game and ruled
+   out the discount as a money mechanic the game does not need (2026-12-07). Their art is deleted, not
+   parked: window.PARK125 is null and nothing is drawn and hidden waiting for a rule. The right column is
+   deliberately two controls short of ref36 - a decision, not an oversight. GAPS G18, closed. */
 (function(){
  var ART={
  };
