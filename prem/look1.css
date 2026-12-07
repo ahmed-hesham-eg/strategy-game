@@ -404,3 +404,34 @@ html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z){top:0.47vw!important}
   html body .dlg.sheet:has(.acard):not(#z):not(#z){height:auto!important;margin-top:-2.8844vw!important;padding-top:0!important}
   html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z){top:2vh!important}
 }
+
+/* pk162: the four stat chips carry the reference's own glyphs instead of ours. ref15 draws a gold diamond, a
+   flexed bicep, a marble bust and an angry face where we had a lettered coin, a fist, a head and a dial; the crops
+   are the reference's pixels at native size with 4px of parchment round each (ink 28x24, 28x25, 24x26, 34x25;
+   crop 36x32, 36x33, 32x34, 42x33), so each glyph box is the ink box and the crop sits at -4,-4 inside it. The
+   relation text takes ref15's own fill, #E6C381, measured as the brightest decile of its text pixels in
+   787,118-905,148; ours read #B39669 by the same method. The dial arc goes with the icon it belongs to. */
+html body .dlg.sheet .stats>span:not(.rl)>svg,html body .dlg.sheet .stats .rl>svg{display:none!important}
+html body .dlg.sheet .stats>span:not(.rl)::before,html body .dlg.sheet .stats .rl::before{content:'';flex:none;display:inline-block;background-repeat:no-repeat;background-position:-4px -4px;margin-top:6px}
+html body .dlg.sheet .stats>span:nth-child(1)::before{width:28px;height:24px;background-image:url('../assets/chip/chip1.png');background-size:36px 32px}
+html body .dlg.sheet .stats>span:nth-child(2)::before{width:28px;height:25px;background-image:url('../assets/chip/chip2.png');background-size:36px 33px}
+html body .dlg.sheet .stats>span:nth-child(3)::before{width:24px;height:26px;background-image:url('../assets/chip/chip3.png');background-size:32px 34px}
+html body .dlg.sheet .stats .rl::before{width:34px;height:25px;background-image:url('../assets/chip/chip4.png');background-size:42px 33px}
+html body .dlg.sheet .stats .rl{color:#E6C381!important}
+html body .dlg.sheet .stats .rl b,html body .dlg.sheet .stats .rl span{color:#E6C381!important}
+/* The chips sit on the reference's own icon columns: ref15 puts the four glyphs at x413, x507, x624 and x752, so
+   the row is laid out from the panel's left edge (271 + 142 = 413) with each chip holding the reference's own slot
+   width minus the row's own 18px gap - 76, 99, 110 - rather than a gap of its own. Our figures are wider or narrower than the frame's from day to day, and
+   a gap would move the next glyph with them; a fixed slot keeps every glyph on its column. */
+html body .dlg.sheet .stats{justify-content:flex-start!important;gap:0!important}
+html body .dlg.sheet .stats>span:nth-child(1){margin-left:142px}
+html body .dlg.sheet .stats>span:nth-child(1){width:76px}
+html body .dlg.sheet .stats>span:nth-child(2){width:99px}
+html body .dlg.sheet .stats>span:nth-child(3){width:110px}
+/* The relation chip was being dimmed by a blanket filter from map3/fix3.js (.dlg .stats .rl, brightness .55 and
+   saturate 1.3). That dim is what made our text read #B39669 where the reference reads #E6C381, and it would have
+   dimmed the reference's own glyph too, so it comes off for the war page's chips. This selector reaches every dialog
+   that carries the tile grid - the war page and the diplomacy page, both .dlg.sheet with .acard - and it does not
+   touch the top bar, which has its own .stats outside .dlg. */
+html body .dlg.sheet:has(.acard) .stats .rl{filter:none!important}
+html body .dlg.sheet .stats>span:nth-child(3)::before{margin-top:6.953px!important}
