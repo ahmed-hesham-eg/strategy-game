@@ -10851,6 +10851,8 @@ html body .dlg.bdlg,html body .dlg.armydlg,html body .dlg.res,html body .dlg.mil
    map height, measured off ref36 (its rocket tile is at y460/720 with the bar 34 and 42 tall), and the plate
    starts clear of the ring whatever the ring's clamped size is. Recomputed on resize like place125. */
 (function(){
+ function hudSig138(){try{return [S.day,S.coins,S.gems,S.pop,Math.round((S.popDelta||0)*100),Math.round((perDay().coins||0)*100),Math.round(armyPower()),S.speed,S.rcur?S.rcur.left:-1,Math.round(spaceProg()*1000),S.xp||0,(typeof lvl16==='function')?lvl16():1].join('|')}catch(e){return 'e'+Math.random()}}
+ window.hudSig138=hudSig138;
  function mk(){
   var mw=document.getElementById('mapw');if(!mw)return;
   if(!document.getElementById('armv')){var a=document.createElement('div');a.id='armv';a.setAttribute('onclick','openArmy()');a.title='Army power';mw.appendChild(a)}
@@ -10859,8 +10861,13 @@ html body .dlg.bdlg,html body .dlg.armydlg,html body .dlg.res,html body .dlg.mil
   var rk0=document.querySelector('#hudl .fb[onclick="openRocket()"]');
   if(rk0&&!document.getElementById('rk138')){rk0.id='rk138';mw.appendChild(rk0)}   /* 66% of the map height, ref36's y460/720 */
   var aw=document.getElementById('avatarw');
-  if(aw)try{aw.innerHTML=AVW()}catch(e){}   /* LEAD26 is defined after initUI runs, so the bust is drawn here */
-  place();try{updHUD()}catch(e){}
+  if(aw)try{var _av=AVW();if(aw.__avw!==_av){aw.__avw=_av;aw.innerHTML=_av}}catch(e){}   /* LEAD26 is defined after initUI runs, so the bust is drawn here */
+  place();
+  /* perf: this chain runs five times on the way up, and a HUD refresh builds ~2KB of inline SVG icon
+     markup each time (25-30ms on a phone at 4x) even when every figure it would print is unchanged.
+     The signature below covers the inputs the bar, the army chip, the level bar, the date, the two
+     rings and the speed toggles read; refresh only when one of them moved. */
+  try{var _hs=hudSig138();if(window.__hs138!==_hs){window.__hs138=_hs;updHUD()}}catch(e){}
  }
  function place(){
   var mw=document.getElementById('mapw'),aw=document.getElementById('avatarw'),v=document.getElementById('vip26'),rk=document.querySelector('#hudl .fb[onclick="openRocket()"]');
