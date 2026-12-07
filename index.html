@@ -3901,7 +3901,7 @@ function upkeep18(){const raw=armyPower()*CFG15.upkeep,cap=Math.max(20,(S.taxes|
    .wbody, not .sbody, so the two wrappers that append an Allies band and a Last war band into .sbody return early:
    on this screen the cards are the content. */
 function openWar18(){
-  var h='<div class="bn"><span>Army</span></div><div class="wbody"><div class="ugrid">';
+  var h='<div class="wbody"><div class="ugrid">';
   UNITS.filter(function(u){return u.start>0}).forEach(function(u){
     h+='<div class="ucard" onclick="openTrain(\''+u.id+'\')"><div class="pcard2">'
       +'<div class="tip" onclick="event.stopPropagation();infoUnit(\''+u.id+'\')">i</div>'

@@ -705,8 +705,16 @@ html body .dlg.sheet .acard.off>.why{font-size:10px!important;line-height:1.15!i
    serif line, a green Change button and a hammer square. ref02's body has no title bar and no paragraph text; ours
    keeps the panel's header band because that is where the shared close control lives, and that is the one departure.
    The cards are UNITS.filter(u=>u.start>0), the same six ref02 shows. */
-html body .dlg.wroom:not(#z):not(#z){width:min(660px,calc(100% - 16px))!important}
-html body .dlg.wroom:not(#z):not(#z) .wbody{padding:10px 12px 0!important}
-html body .dlg.wroom:not(#z):not(#z) .ugrid{gap:10px 10px!important}
-html body .dlg.wroom:not(#z):not(#z) .dep{margin:10px 12px 12px!important}
-html body .dlg.wroom:not(#z):not(#z) .stats{display:none!important}
+/* ref02's own rects at 1280: panel x218..1094 (876 wide) y80..494; three cards 189 wide at x240, x528, x815 with
+   95px between them and 41px between the rows; the cards 156 tall; the deployment bar x237..1073 y446..486 (836x40).
+   ref02 has no title band and no stats strip, so both are gone here: .bn is not rendered by openWar18 any more and
+   .m9chips, which mdl() injects into every dialog, is hidden for this room only - the same template still shows its
+   chips elsewhere. The close control is the shared .xb, which sits at the panel's top-right corner as on the country
+   sheet. */
+html body .dlg.wroom:not(#z):not(#z){width:876px!important;max-width:calc(100% - 16px)!important}
+html body .dlg.wroom:not(#z):not(#z) .bn{display:none!important}
+html body .dlg.wroom:not(#z):not(#z) .m9chips{display:none!important}
+html body .dlg.wroom:not(#z):not(#z) .wbody{padding:10px 21px 0!important}
+html body .dlg.wroom:not(#z):not(#z) .ugrid{grid-template-columns:repeat(3,189px)!important;column-gap:95px!important;row-gap:25px!important;justify-content:start!important}
+html body .dlg.wroom:not(#z):not(#z) .pcard2{height:156px!important;box-sizing:border-box!important}
+html body .dlg.wroom:not(#z):not(#z) .dep{margin:8px 21px 8px 19px!important;height:40px!important}
