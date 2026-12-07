@@ -1744,7 +1744,7 @@ function openMil(){const P=[['attack','Attack Country'],['spy','Espionage'],['sa
   fshow('mil',dlg(h+'</div>',{cls:'mildlg',w:'min(700px,calc(100% - 16px))'}),{group:'mil',tab:0})}
 function renderArmy(){let h='<div class="bn"><span>Army</span></div><div class="sbody"><div class="ugrid">';
   UNITS.forEach(u=>{h+='<div class="ucard" onclick="openTrain(\''+u.id+'\')"><div class="pcard2"><div class="tip" onclick="event.stopPropagation();infoUnit(\''+u.id+'\')">i</div><div class="bcnt">'+fc(S.units[u.id])+(S.bq['u'+u.id]?' <span class="grn">+'+fmt(S.bq['u'+u.id])+'</span>':'')+'</div><div class="uart">'+unitArt(u.art,100,60)+'</div><div class="ufoot"><span>'+ic('coin',12)+fmt(u.coin)+'</span><span style="color:#c05a1a">'+ic('arm',12)+u.pw+'</span></div></div><div class="bname">'+u.n+'</div></div>'});
-  h+='</div></div><div class="dep"><span>Troop deployment point: <b>'+S.dep+'</b></span><div class="btn teal sm" onclick="chDep()">Change</div><div class="btn teal sm" onclick="openTrain(\'tank\')">'+ic('hammer',16)+'</div></div>';
+  h+='</div></div>'+(window.depBar50?window.depBar50():'<div class="dep"><span>Troop deployment point: <b>'+S.dep+'</b></span><div class="btn teal sm" onclick="chDep()">Change</div><div class="btn teal sm" onclick="openTrain(\'tank\')">'+ic('hammer',16)+'</div></div>');
   fshow('army',dlg(h,{cls:'armydlg',w:'min(660px,calc(100% - 16px))'}),{group:'mil',tab:1,re:renderArmy})}
 function renderTrain(){const u=UBYID[TU.id],cost=tuCost(),dd=tuDays();
   const h='<div class="bn"><span>'+u.n+'</span></div><div class="mbody"><div class="mth bart" style="aspect-ratio:16/10">'+unitArt(u.art,160,100)+'</div><div class="mcol">'+costRows(cost)+'</div></div>'
@@ -6650,6 +6650,24 @@ setInterval(function(){try{if(typeof SH==='undefined'||!SH||!SH.iso||SH.iso===MY
 /* fix50: deployment point only offers the player's own capital and captured capitals; no US list, no stray hammer button */
 (function(){try{
 function depList50(){const l=[];try{l.push(CD[MY].cap)}catch(e){}try{Object.keys(S.cap||{}).forEach(i=>{if(S.cap[i]&&CD[i]&&CD[i].cap&&l.indexOf(CD[i].cap)<0)l.push(CD[i].cap)})}catch(e){}return l}
+/* fix50: the Army window's Change control. depList50 is the list the player can actually gather at - their capital
+   plus every captured capital - so with one point there is nothing to change. The control then renders disabled and
+   the reason sits in the same bar, instead of a live button whose only job is to toast an excuse. The war room
+   keeps its own markup and its own pill; nothing here touches it. */
+function depBar50(){let n=1;try{n=depList50().length}catch(e){}
+ const why='Your capital is the only gathering point. Capture a state to add more.';
+ const one=n<2;
+ return '<div class="dep'+(one?' dep1':'')+'"><span>Troop deployment point: <b>'+(S.dep||'')+'</b>'
+  +(one?'<small class="depwhy">'+why+'</small>':'')+'</span>'
+  +(one?'<div class="btn teal sm depdis" aria-disabled="true" title="'+why+'">Change</div>'
+        :'<div class="btn teal sm" onclick="chDep()">Change</div>')
+  +'<div class="btn teal sm" onclick="openTrain(\'tank\')">'+ic('hammer',16)+'</div></div>'}
+window.depBar50=depBar50;window.depList50=depList50;
+(function(){try{const s=document.createElement('style');s.id='dep71css';
+ s.textContent='html body .dep.dep1{height:auto!important;min-height:34px!important;align-items:center!important}'
+ +'html body .dep .depwhy{display:block;font-size:11px;line-height:1.25;opacity:.78;margin-top:1px}'
+ +'html body .dep .depdis{filter:grayscale(1);opacity:.55;cursor:default;pointer-events:none}';
+ document.head.appendChild(s)}catch(e){}})();
 chDep=function(){const o=depList50();if(o.length<2){toast('Your capital is the only gathering point. Capture a state to add more.');return}S.dep=o[(o.indexOf(S.dep)+1)%o.length];toast('Troops now gather in '+S.dep);
  /* repaint the screen that is actually open, and only that one: the war room repaints its own bar in place, the
     legacy army screen repaints itself if it is the one showing, and with neither open there is nothing to repaint.
