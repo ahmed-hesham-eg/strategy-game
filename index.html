@@ -2344,7 +2344,17 @@ function labels6(k){const rects=[];
  const kfit=Math.min(MW/7200,MH/3400),kdef=Math.max(.22,MW/1560),overview=(kfit>0&&k>=ctryGate());const hit=r=>rects.some(q=>r[0]<q[0]+q[2]&&r[0]+r[2]>q[0]&&r[1]<q[1]+q[3]&&r[1]+r[3]>q[1]);
  const vis=MAP.filter(m=>m.c&&CD[m.id]).map(m=>({m,x:V.x+m.cx*k,y:V.y+m.cy*k})).filter(p=>p.x>-30&&p.x<MW+30&&p.y>-10&&p.y<MH+10);
  vis.sort((p,q)=>(q.m.id===MY)-(p.m.id===MY)||(q.m.id===S.sel)-(p.m.id===S.sel)||q.m.a-p.m.a);
- try{const mr=document.getElementById('map').getBoundingClientRect();document.querySelectorAll('#hudl>*,#rk138,#hudr>*,#stat>*,#stat,#bl,#br,#bot,#top,#nav,#bl>*,#br>*,#bot>*,#top>*,#nav>*,#newsbar,#avatarw,#flagbtn,#rlegend,#alert10,#hint.on,#xchg').forEach(e=>{const r=e.getBoundingClientRect();if(r.width>0&&r.height>0){const q=[r.left-mr.left-3,r.top-mr.top-3,r.width+6,r.height+6];q.hud=1;rects.push(q)}})}catch(e){}
+ try{const mr=document.getElementById('map').getBoundingClientRect();
+  /* a wrapper with no area of its own is not the chrome. The bottom strip (#bot) and the medallion row
+     (#med125) both measure 1500x0 while their buttons sit at y 629-680, so a zero-area box was skipped
+     and no country name was ever rejected for the medallion row: SOUTH AFRICA printed straight through
+     it. Recurse into a zero-area element instead of dropping it. #nav has a real box, which is why the
+     nav never had this problem. The rects are stable, not stale: the same elements measure the same at
+     the moment labels6 reads them and a frame later. */
+  const addHud=e=>{const r=e.getBoundingClientRect();
+   if(r.width>1&&r.height>1){const q=[r.left-mr.left-3,r.top-mr.top-3,r.width+6,r.height+6];q.hud=1;rects.push(q);return}
+   for(const c of e.children)addHud(c)};
+  document.querySelectorAll('#hudl>*,#rk138,#hudr>*,#stat>*,#stat,#bl,#br,#bot,#top,#nav,#bl>*,#br>*,#bot>*,#top>*,#nav>*,#newsbar,#avatarw,#flagbtn,#rlegend,#alert10,#hint.on,#xchg').forEach(addHud)}catch(e){}
  if(!window.P2D)window.P2D={};const cvx=window.CVX||(window.CVX=document.createElement('canvas').getContext('2d'));
  if(!window.__BC||window.__BC.k!==k)window.__BC={k:k,m:new Map()};
  const inside=(m,sx,sy)=>{const lx=(sx-V.x)/k,ly=(sy-V.y)/k,key=m.id+','+Math.round(lx*10)+','+Math.round(ly*10),C=window.__BC;const c=C.m.get(key);if(c!==undefined)return c;
