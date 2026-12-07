@@ -441,3 +441,23 @@ html body .dlg.sheet .stats>span:nth-child(3)::before{margin-top:6.953px!importa
   html body .dlg.sheet .stats>span:nth-child(1){margin-left:0;width:auto}
   html body .dlg.sheet .stats>span:nth-child(2),html body .dlg.sheet .stats>span:nth-child(3){width:auto}
 }
+
+/* pk165: above the design width the whole app scales with the viewport, the way the reference does - ref19 at 1280
+   and ref35 at 1600 are the same layout at exactly 1.25x (panel 872 to 1090, row pitch 95 to 119, title cap height
+   20 to 25). The root rule is a zoom of viewport/1280, so at 1280 it is 1.0 and nothing measured at the design width
+   moves. Everything inside that already resolves against the viewport would then be scaled a second time, so the war
+   sheet's own numbers are restated here as design-width pixels - the value each one has at 1280 today - and the same
+   goes for the chip slots. Below 1281 none of this applies and the sheet is exactly as it was. */
+@media (min-width:1281px){
+  html body #root{zoom:calc(100vw / 1280px)}
+  html body .dlg.sheet:has(.acard):not(#z):not(#z){
+    width:780px!important;
+    height:427px!important;
+    margin-top:-85.9px!important;
+    padding-top:49px!important;
+  }
+  html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z){top:6px!important}
+  html body .dlg.sheet .stats>span:nth-child(1){margin-left:142px;width:76px}
+  html body .dlg.sheet .stats>span:nth-child(2){width:99px}
+  html body .dlg.sheet .stats>span:nth-child(3){width:110px}
+}
