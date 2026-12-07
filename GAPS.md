@@ -8,7 +8,7 @@ G5 was re-read on 2026-12-06 against main **7805d9b** (pk108, build 202612064000
 ## Open
 
 Next: what a won war gives you: loot or the land.
-- **G4 (war):** the campaign is multi-turn and the front percentage is the war score, but occupation is not modelled and there are no provinces.
+- **G4 (war):** the campaign is multi-turn and the front percentage is the war score, but occupation is not modelled and there are no provinces. **Stage 1 of Ahmed's 2026-12-07 decision is done (pk137, on a lane branch, not yet published):** a won war now states the choice on the result screen and Plunder actually moves the defeated state's resources, not only 15% of its treasury. Still open: occupation. Annex at a collapsed front still runs today's capture - 30% of the people and the treasury - and the country's production, its stores and its army do not become the player's, its former owner is not removed as a rival, and there are still no provinces. That is stage 2, behind a flag.
 - **G7 (start, #start41 starting-advantage labels):** not re-run on fee53f9.
 - **G8 (testinfra, in-page gates with no readable result):** not re-run on fee53f9.
 - **G10 (map, provinces):** there are none. Construction is national, one build queue; `BLD` entries have cost, days and outputs but no province.
