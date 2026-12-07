@@ -635,6 +635,17 @@ html body .dlg.m3res:not(#z):not(#z) .rfl .rfc{right:21px!important;width:30px!i
    is 3.2:1 - it clears the 3:1 bar and does not reach 4.5:1, which is the reference's own figure, not a regression
    from it. **Rejected:** #6d5c42, about 4.6:1, which departs from the reference by 24/20/24 per channel. */
 html body .dlg.m3res:not(#z):not(#z) .rfl:has(>.rfc) .rlv{color:#85745a!important}
+/* ...and the label with it. Measured off ref18's own pixels, darkest glyph pixel per zone: a chip row reads
+   (133,116,90) on the label and (133,116,90) on the figure (Iron 137,119,97 on both, Rare Earth 135,118,92 label /
+   140,122,98 figure, Rubber 136,119,91 / 127,110,84, Uranium 140,123,97 / 141,124,98, Barrel 143,125,101 /
+   141,124,96), while a produced row reads (54,45,28) on the label and (55,46,31) on the figure. Ours had the label at
+   (58,49,38) on both kinds of row, so only the figure was moving. The reference de-emphasises the whole row, not the
+   number: label and figure take the same ink. */
+html body .dlg.m3res:not(#z):not(#z) .rfl:has(>.rfc) .rll{color:#85745a!important}
+/* ref18's list runs to the panel's bottom edge and cuts the last row through the middle (Engine). Ours stopped 41px
+   short of it: the row builder carries max-height:calc(100% - 90px), which reserves the header and a footer this
+   dialog does not have. Taking the reservation down to the header's own 39px lets the list end at the panel's edge. */
+html body .dlg.m3res:not(#z):not(#z) .sbody{max-height:calc(100% - 39px)!important}
 /* icon ink x373 -> x370 (ref18's Wood icon ink starts x369, the row's other icons 368..371); the label box stays
    at x403 by giving back the 3px to .rll, since the gate's label ink at x404 against 403 passes. */
 html body .dlg.m3res:not(#z):not(#z) .rfl .rli{margin-left:7px!important;width:31px!important}
