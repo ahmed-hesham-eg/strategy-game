@@ -24,5 +24,7 @@ try:
     print(json.dumps(res))
     bad=[k for k,v in res.items() if v.get('err') or v['bottomGap']<0 or v['hOverflow']>1]
     print('LAYOUT FAIL '+','.join(bad) if bad else 'LAYOUT OK')
+    code = 1 if bad else 0
 finally:
     b.close()
+sys.exit(code)

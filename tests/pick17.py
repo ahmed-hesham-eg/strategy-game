@@ -29,13 +29,18 @@ country and the four asserted rows above pass on the pre-fix tree as well (measu
 the point has to be a near-tie with a known answer, which no real coastline at any zoom provides on demand.
 A3 builds that near-tie synthetically and calls the shipped resolver directly: two shapes are added to
 #world as paths carrying class 'cp' and their own data-i, 5 CSS px and 2 CSS px from the finger and both
-inside the resolver's 22px cap, then one real press and click is dispatched at that pixel. The resolver
+inside the resolver's 22px cap, then one real press and click is dispatched at that pixel. The shapes are
+placed in map units, not with a transform: isPointInFill answers in the element's own user space, so a
+shape carrying translate(p) is invisible to the map-space probe and the tap falls through to the
+client-space fallback instead of the map-space resolver this case exists to test (measured - three
+different breaks of nearInMap left this case green until the shapes were baked in map units). The resolver
 itself is not touched, copied or re-implemented - the same listener, the same 1px steps, the same 32
 angles, the same cap - only its input is synthetic. It must return the shape 2px away, not the one 5px
 away. The case also measures the distances itself and reports what a first-found walk starting at 6px
 (fix34's rings) picks on the same geometry, and fails if that walk would pick the same shape, so the case
-cannot quietly stop discriminating. Measured: the nearer shape is chosen on db1f5b2, the farther one on
-bae12dd (build 20261206560000, the tree before fix58 landed).
+cannot quietly stop discriminating. Measured: the nearer shape is chosen on 7fece1d at 390x844 and
+1280x800; the farther one (G21FAR) on bae12dd (build 20261206560000, the tree before fix58 landed) and on a
+scratch tree of 7fece1d whose nearInMap has fix34's first-found rule put back.
 Rows are written to --out (a JSON next to the points file) after every tap, so a killed run leaves
 a file behind.
 
@@ -221,9 +226,12 @@ G21_SETUP = r"""(function(){
  var k=(typeof V!=='undefined'&&V&&V.k)?V.k:0.2;
  function rect(id,x0,x1){var el=document.createElementNS('http://www.w3.org/2000/svg','path');
   el.setAttribute('class','cp');el.setAttribute('data-i',id);
-  el.setAttribute('d','M'+x0+' -40L'+x1+' -40L'+x1+' 40L'+x0+' 40Z');
+  /* the shape is placed in MAP units, not with a transform: isPointInFill answers in the element's own user
+     space, so a shape carrying translate(p) is invisible to a map-space point probe and the tap fell through
+     to the client-space fallback instead of the map-space resolver this case exists to test (measured). */
+  el.setAttribute('d','M'+(p.x+x0)+' '+(p.y-40)+'L'+(p.x+x1)+' '+(p.y-40)+'L'+(p.x+x1)+' '+(p.y+40)+'L'+(p.x+x0)+' '+(p.y+40)+'Z');
   el.setAttribute('fill','#3355aa');el.setAttribute('stroke','none');
-  el.setAttribute('transform','translate('+p.x+','+p.y+')');w.appendChild(el);return el}
+  w.appendChild(el);return el}
  rect('G21FAR', 5/k, 60/k);
  rect('G21NEAR', -60/k, -2/k);
  window.__G21MP=[+p.x.toFixed(2),+p.y.toFixed(2)];

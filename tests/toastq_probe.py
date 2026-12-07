@@ -16,5 +16,7 @@ try:
     print(json.dumps(seen))
     ok=seen[:3]==['Msg one','Msg two','Msg three'] or [x for x in seen if x.startswith('Msg')]==['Msg one','Msg two','Msg three']
     print('TOASTQ OK' if ok else 'TOASTQ FAIL')
+    code = 0 if ok else 1
 finally:
     b.close()
+sys.exit(code)
