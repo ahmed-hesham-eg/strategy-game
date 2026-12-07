@@ -73,8 +73,9 @@ svg.ic{width:1em;height:1em;display:inline-block;vertical-align:middle;flex:none
 .urow input[type=range]{grid-column:2/5;height:16px}
 .urow input[type=range]::-webkit-slider-runnable-track{height:10px}
 .urow input[type=range]::-webkit-slider-thumb{width:18px;height:18px;margin-top:-6px}
-.afoot{flex:none;height:48px;display:flex;align-items:center;gap:10px;padding:0 8px;background:linear-gradient(#d9c48e,#b99a55);border-top:3px solid #b8912f;box-shadow:inset 0 2px 0 #fff8}
-.afoot .cost{flex:1;display:flex;align-items:center;gap:10px;height:32px;padding:0 10px;background:#f3e8cc;border:2px solid #b8912f;border-radius:4px;font-size:14px}
+.afoot{flex:none;height:48px;min-height:86px;display:flex;align-items:center;gap:10px;padding:0 8px;background:linear-gradient(#d9c48e,#b99a55);border-top:3px solid #b8912f;box-shadow:inset 0 2px 0 #fff8}
+.afoot .cost{flex:0 0 auto;margin-right:auto;display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;background:#524755;border:1px solid #3a3240;border-radius:8px;box-sizing:border-box;font-family:system-ui,sans-serif;font-weight:700;font-size:14px!important;color:#fff}
+.afoot .cost svg.ic{width:20px;height:20px}
 .afoot .cost span{display:flex;align-items:center;gap:4px}
 /* panels */
 .layer{position:absolute;inset:0;z-index:50}

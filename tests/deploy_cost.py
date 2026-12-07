@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
-"""A deployment costs gold, and only gold.
+"""A deployment costs gold, and only gold here.
 
 The screen used to print four figures and charge four resources: coins at 1% of the power sent, plus
 iron, food and oil deducted after the order was queued. This gate holds the build to the one currency
 that is charged and proves the other three are untouched by a real deployment.
+
+The gold-only charge is a recorded deviation from the reference, not a claim that MA 3 charges gold
+alone. ref01's cost pill carries a gold figure and an oil figure side by side, and ref18's labelled
+Resources panel identifies the second icon as Oil (DECISIONS 236, GAPS G48, 2026-12-07). We charge gold
+only because no frame shows what the oil figure is at a committed deployment, so this gate holds the
+build to one figure until such a frame exists, and its title must not be read as the reference's model.
 
 What it checks:
   1. the cost line carries exactly one figure, and that figure is the gold the engine charges;
@@ -13,7 +19,9 @@ What it checks:
   4. a real deployment, pressed through the real confirmation, leaves iron, food and oil exactly as
      they were and debits gold equal to ceil(0.01 x power), with the power added up here from the
      unit counts and the price list rather than read back from atCost();
-  5. the queued order carries no fuel demand, and no native dialog is involved.
+  5. the queued order carries no fuel demand, and no native dialog is involved;
+  6. the cost pill wears the reference's treatment - a content-hugging dark pill with white bold text
+     and a 20px coin - and the figure stays legible on it when the player is short of gold.
 
 Usage: python3 tests/deploy_cost.py [--root DIR]
 Exit 0 = PASS, 1 = FAIL.
@@ -119,6 +127,26 @@ MEASURE_PILL = r"""(function(){try{var el=document.getElementById('alert10'),od=
  return JSON.stringify({shown:shown,overlap:!dis,
   badge:[Math.round(e.left),Math.round(e.top),Math.round(e.right),Math.round(e.bottom)],
   sub:[Math.round(s.left),Math.round(s.top),Math.round(s.right),Math.round(s.bottom)]})}catch(x){return 'ERR '+x}})()"""
+
+# ref01's cost pill, measured at 6x: a content-hugging dark strip, interior rgb(82,71,85), 44px tall in a
+# 1280-wide frame, white bold type and the coin at its left. Our footer is 48px with a 32px pill, so the
+# colour is the frame's and the type size is the frame's ratio (20/44) scaled to 32px.
+PILL = """(function(){try{
+ var c=document.querySelector('.atk .cost');if(!c)return 'no cost pill';
+ var ft=document.querySelector('.atk .afoot');
+ function R(e){var r=e.getBoundingClientRect();return {l:Math.round(r.left),t:Math.round(r.top),r:Math.round(r.right),w:Math.round(r.width),h:Math.round(r.height)}}
+ function lum(s){var m=/rgba?\((\d+), ?(\d+), ?(\d+)/.exec(s||'');if(!m)return null;
+   return (0.2126*m[1]+0.7152*m[2]+0.0722*m[3])/255}
+ var cs=getComputedStyle(c);
+ var svg=c.querySelector('svg.ic');
+ var fig=c.querySelector('#atc1 span')||c.querySelector('#atc1');
+ var tcs=fig?getComputedStyle(fig):cs;
+ var cancel=[].slice.call(document.querySelectorAll('.atk .afoot .btn')).filter(function(x){
+   return (x.textContent||'').trim()==='Cancel'})[0];
+ return JSON.stringify({bg:cs.backgroundColor,bgLum:lum(cs.backgroundColor),color:tcs.color,txtLum:lum(tcs.color),
+  weight:tcs.fontWeight,radius:cs.borderRadius,pill:R(c),foot:ft?R(ft):null,
+  svg:svg?{w:Math.round(svg.getBoundingClientRect().width),h:Math.round(svg.getBoundingClientRect().height)}:null,
+  cancel:cancel?R(cancel):null})}catch(e){return 'ERR '+e}})()"""
 
 def main():
     ap = argparse.ArgumentParser()
@@ -265,6 +293,43 @@ def main():
                   (g3.get('sw') or 0) <= (g3.get('cw') or 0), g3)
             check('no header line prints over another at %dx%d' % (w, h), g3.get('overlaps') == [], g3)
         b.ev("(function(){try{closeModal()}catch(e){}})()"); time.sleep(.3)
+
+        # 9. the cost pill wears the reference's treatment. The old strip filled the footer (1264 of 1280
+        #    wide, parchment #f3e8cc with 13px dark Georgia), so width and colour are what separate the two
+        #    builds; the coin size and the white bold type are the parts the frame shows.
+        b.ev("AT.iso='CAN';AT.u={};renderAttack()"); time.sleep(.7)
+        b.ev("S.cbok47=1;S.units.inf=Math.max(S.units.inf||0,1000);atSet('inf',100)"); time.sleep(.4)
+        for w, h in ((1280, 720), (390, 844)):
+            b.view(w, h); time.sleep(.5)
+            raw = b.ev(PILL)
+            g4 = json.loads(raw) if isinstance(raw, str) and raw.startswith('{') else {'raw': raw}
+            check('the cost pill is on screen to measure at %dx%d' % (w, h), bool(g4.get('pill')), g4)
+            check('the cost pill is dark, not parchment, at %dx%d' % (w, h),
+                  g4.get('bgLum') is not None and g4['bgLum'] < 0.35, g4.get('bg'))
+            check('the cost text is white at %dx%d' % (w, h), (g4.get('txtLum') or 0) > 0.85, g4.get('color'))
+            check('the cost text is bold at %dx%d' % (w, h),
+                  str(g4.get('weight') or '').isdigit() and int(g4['weight']) >= 700, g4.get('weight'))
+            check('the coin is 20px at %dx%d' % (w, h),
+                  bool(g4.get('svg')) and abs(g4['svg']['w'] - 20) <= 1 and abs(g4['svg']['h'] - 20) <= 1,
+                  g4.get('svg'))
+            if w == 1280:
+                check('the pill hugs its content instead of filling the footer',
+                      bool(g4.get('foot')) and g4['pill']['w'] < g4['foot']['w'] * 0.5,
+                      (g4.get('pill'), g4.get('foot')))
+                check('the pill has rounded corners',
+                      float(str(g4.get('radius') or '0px').replace('px', '')) >= 6, g4.get('radius'))
+                check('the buttons stay to the right of the pill',
+                      bool(g4.get('cancel')) and g4['pill']['r'] < g4['cancel']['l'],
+                      (g4.get('pill'), g4.get('cancel')))
+        # the short-of-gold figure printed #b01818, a red chosen for a parchment strip; on the dark pill it
+        # has to stay readable, so this asserts the colour actually in force and not the one in the source
+        b.view(1280, 720); time.sleep(.4)
+        b.ev("window.__c2=S.coins;S.coins=0;atUpd();"); time.sleep(.4)
+        raw = b.ev(PILL)
+        g5 = json.loads(raw) if isinstance(raw, str) and raw.startswith('{') else {'raw': raw}
+        check('short of gold, the figure stays legible on the dark pill',
+              (g5.get('txtLum') or 0) > 0.45, g5.get('color'))
+        b.ev("S.coins=window.__c2;atUpd();"); time.sleep(.3)
 
         try:
             b.shot('deploy-cost')

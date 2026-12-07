@@ -335,7 +335,7 @@ const _au=atUpd;atUpd=function(){_au.apply(this,arguments);try{const n=need50w()
     have marked an attack unaffordable for supplies the screen no longer takes. */
  if(n.p&&n.coins>have.coins)short.push('gold');
  const c1=$('#atc1'),c2=$('#atc2');
- if(c1)c1.innerHTML='<span style="'+(short.length?'color:#b01818;font-weight:700':'')+'">'+ic('coin',18)+fc(n.coins)+(short.length?' (have '+fc(have.coins)+')':'')+'</span>';
+ if(c1)c1.innerHTML='<span style="'+(short.length?'color:#ff9a9a;font-weight:700':'')+'">'+ic('coin',18)+fc(n.coins)+(short.length?' (have '+fc(have.coins)+')':'')+'</span>';
  if(c2)c2.innerHTML='';
  const sp=(c1&&c1.parentNode)?c1.parentNode:null;if(sp){sp.style.fontSize='12px'}
  const od=$('#atodds');if(od)od.textContent=n.p?'Sent force '+fmt(n.p*(1+rbonus('war')+S.callBonus))+' vs their whole army '+fmt(CD[AT.iso].army*1.25):'Pick units to send';
