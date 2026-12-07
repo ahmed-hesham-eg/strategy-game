@@ -571,3 +571,26 @@ html body .dlg.sheet:not(#z):not(#z) .agrid .acard:not(.dead)>.th:not(#z)::after
   content:""!important;position:absolute!important;inset:0!important;border-radius:3px!important;background:none!important;
   box-shadow:inset 0 0 0 1px #b5935c,inset 0 0 0 3px #856a4e!important;
   pointer-events:none!important;z-index:3!important}
+
+/* Tile corners, measured on the gold edge as the 50% crossing between the page ground and the tile fill, walking
+   down from each tile's own top edge (ref21 x=294.4 y=166; ours x=294.5 y=166). Insets in px by row:
+     ref21   4.9  2.7  1.5  0.7  0.4  0.1  0.0
+     6px     3.9  2.1  1.2  0.7  0.2  0.0  0.0
+     7px     5.5  3.5  2.5  2.0  1.0  0.5
+   The tiles shipped square: one row of curve, an effective 2px. 6px is the closest fit - 7px is already 1.5px
+   rounder by row 2 and runs a row longer, and 8px runs over six rows where the reference is straight by the
+   fourth. The bevel's own rings follow the same corner at 5px so the two edges stay concentric. */
+html body .dlg.sheet:not(#z):not(#z) .agrid .acard>.th:not(#z){border-radius:6px!important}
+html body .dlg.sheet:not(#z):not(#z) .agrid .acard:not(.dead)>.th:not(#z)::after{border-radius:5px!important}
+/* The mark is a folded ribbon in ref21, not a flat bar. Luminance across one arm of the upper-left stroke, row
+   y=190, the arm's own red run in each frame (ref x344-363, ours x345-362):
+     ref21   104.4 - 126.7   spread 22.3   mean 118.5
+     ours    104.6 - 127.9   spread 23.3   mean 116.7   after this gradient
+     ours     99.6 - 121.8   spread 22.3   mean 110.3   one ramp step darker, before it
+   Ours was flat red with the light in the middle of the bar (112, 104, 112 across it, spread 12), which reads as a
+   painted stripe rather than a ribbon. The gradient is one direction across the bar, bright face to shadowed face,
+   which is where ref21 has the fold. Along the bar the reference still brightens ~8 levels from the outer end
+   toward the crossing (row 186 mean 109.9, row 190 mean 118.5); ours is flat down the arm, and that second axis is
+   not in this rule. */
+html body .acard .th .xmk:before,html body .acard .th .xmk:after{
+  background:linear-gradient(90deg,#dc685e,#ca584e 58%,#c44e45)!important}
