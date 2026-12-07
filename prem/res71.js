@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('res71.js@20261207666000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('res71.js@20261207669000');/*bld*/
 /* MA 3 parity: the battle RESULT screen.
    Lane ma3-spy-nuclear, base 01d68af (pk94 + the staged tap-target fix). Decisions 71-75 in DECISIONS.md.
    Shape from watched gameplay (briefs 10.5, evidence log 01, video szae-RwOaH4): VICTORY with a medal badge
@@ -202,10 +202,17 @@ function show(){
   +(front>=100?'Their defence has collapsed: plunder their stores, or annex the country and keep it.<br>':'')
   +'Front '+front+'% &middot; Occupied '+occ+'% &middot; War exhaustion '+(R.exh||0)+'%</div>'
   +(R.win?'<div id="r71loot" style="flex:none;padding:2px 10px 3px;font:400 10px/1.3 system-ui,-apple-system,sans-serif;text-align:center;opacity:.9">Plunder carries off '+fmt(L.coins)+' coins'+(L.n?' and '+lootLine(L,3):'')+'</div>':'')
-  +'<div id="r71btns" style="flex:none;display:flex;gap:6px;padding:0 9px 9px">'
+  +'<div id="r71btns" style="flex:none;display:flex;gap:6px;padding:0 9px 5px">'
   +btnHTML('retreat','Retreat',true,'Pull out. The war ends and nothing changes hands.')
   +btnHTML('plunder','Plunder',!!R.win,R.win?'Carry off 15% of their treasury and of their stores. The war ends.':'You lost this battle: there is nothing to carry off.',R.win?'':'after a defeat')
   +btnHTML('annex','Annex',annexOn,annexOn?'Take the country: its whole treasury and 30% of its people join you.':'Their defence has not collapsed yet (front '+front+'% of 100%).',annexOn?('+'+fmt(Math.round((c.pop||0)*.3))+' people'):'front '+front+'% of 100%')
+  +'</div>'
+  /* the door between two battles (DECISIONS #56): Retreat and Plunder both end the war, so a won battle used to
+     be the end of it and the front the player had earned was thrown away. This fourth control closes the screen
+     and nothing else - the war record keeps its front, so the next attack continues the same war. It sits under
+     the three on its own row: those three are the reference screen's, and a fourth in that row would squeeze
+     them at 390. */
+  +(live?'<div id="r71fight" class="btn r71btn" data-k="fight" style="box-sizing:border-box;flex:none;margin:0 9px 9px;height:40px;min-height:40px!important;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 6px;background:#4a4a38;font:700 11.5px/1 system-ui,-apple-system,sans-serif;text-align:center" onclick="RES71.finish(\'fight\')" title="Close this screen and keep the war running at its current front, so you can attack again.">Fight on<span style="font:400 10px/1 system-ui,-apple-system,sans-serif;opacity:.8">&middot; the war goes on at front '+front+'%</span></div>':'')
   +'</div></div>';
  var f=document.getElementById('f2');
  if(!f)return null;
@@ -231,6 +238,15 @@ function finish(k){
   R.done='annex';
   if(typeof peace47==='function'){peace47(iso,'land')}
   updHUD();return;
+ }
+ if(k==='fight'){
+  /* nothing but the exit: no end47, no capture, no stores. The war record keeps its front, which is the whole
+     point of the control - the next battle continues this war instead of starting at 0. */
+  var w0=war47of(iso);
+  R.done='fight';
+  closeModal();updHUD();
+  toast('Fighting on: the war with '+c.name+' continues at front '+(w0?(w0.front||0):0)+'%.');
+  return;
  }
  if(k==='retreat'){
   if(war47of(iso)){end47(iso,'you pulled back')}
@@ -496,8 +512,8 @@ if(/^#p3t71a$/.test(location.hash)){setTimeout(function(){
    var dp=0;UNITS.forEach(function(u){dp+=((S.du71[iso]||{})[u.id]||0)*u.pw});
    out.defPower=Math.round(dp);out.defArmy=Math.round(CD[iso].army);
    if(CD[iso].army>0&&Math.abs(dp-CD[iso].army)/CD[iso].army>.03)out.err.push('the defender cards add to '+Math.round(dp)+' but their army is '+Math.round(CD[iso].army));
-   /* --- the three buttons --- */
-   var btns=[].slice.call(el.querySelectorAll('.r71btn'));
+   /* --- the three reference buttons (the fourth control under them is checked in #g4c) --- */
+   var btns=[].slice.call(el.querySelectorAll('#r71btns .r71btn'));
    out.btnN=btns.length;
    out.btns=btns.map(function(b){var r=b.getBoundingClientRect();return b.getAttribute('data-k')+':'+Math.round(r.width)+'x'+Math.round(r.height)});
    if(btns.length!==3)out.err.push('there are '+btns.length+' buttons');
@@ -634,6 +650,12 @@ if(/^#p3t71a$/.test(location.hash)){setTimeout(function(){
      if(br.bottom>vr.bottom+.5)out.err.push('at '+W+'x'+H+' the buttons fall outside the dialog');
      if(br.bottom>H+.5)out.err.push('at '+W+'x'+H+' the buttons are below the screen');
      if(br.top<0)out.err.push('at '+W+'x'+H+' the buttons are above the screen')}
+    var fg=e2.querySelector('#r71fight');
+    row.fight=fg?box(fg):null;
+    if(!fg)out.err.push('at '+W+'x'+H+' there is no Fight on control on the result screen');
+    else{var fr2=fg.getBoundingClientRect();
+     if(fr2.bottom>vr.bottom+.5)out.err.push('at '+W+'x'+H+' the Fight on control falls outside the dialog');
+     if(fr2.bottom>H+.5)out.err.push('at '+W+'x'+H+' the Fight on control is below the screen')}
     var nb=[].slice.call(e2.querySelectorAll('.r71btn'));
     row.btns=nb.map(function(b){var r=b.getBoundingClientRect();return Math.round(r.width)+'x'+Math.round(r.height)});
     nb.forEach(function(b){var r=b.getBoundingClientRect();
@@ -786,6 +808,84 @@ if(/^#g4a$/.test(location.hash))setTimeout(function(){
     report();
    },1900);
    return;
+  }
+ }catch(e){out.err.push(String(e&&e.stack||e).slice(0,400))}
+ report();
+},2000)
+
+/* ---------------- gate: the door between two battles ----------------
+   #g4c wins a battle, then leaves the result screen by the fourth control and checks, in the DOM and in the
+   engine, that the screen closed, that the war is still running with the same front, that nothing changed
+   hands, and that a second battle is reachable with the front carried into it. */
+if(/^#g4c$/.test(location.hash))setTimeout(function(){
+ var out={err:[]};
+ function box(e){if(!e)return null;var r=e.getBoundingClientRect();return[Math.round(r.width),Math.round(r.height),Math.round(r.left),Math.round(r.top),Math.round(r.bottom),Math.round(r.right)]}
+ function tap(el,label){
+  var r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+  var hit=document.elementFromPoint(x,y);
+  if(!hit||!(hit===el||el.contains(hit)))out.err.push('something is on top of '+(label||el.getAttribute('data-k'))+': '+(hit?(hit.id||hit.className||hit.tagName):'nothing'));
+  el.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,clientX:x,clientY:y,button:0}));
+ }
+ function report(){out.vw=innerWidth;out.vh=innerHeight;var pre=document.createElement('pre');pre.textContent='AUDIT '+JSON.stringify(out);document.body.appendChild(pre)}
+ function start(){P3.testGame('EGY');var s=document.getElementById('start');if(s){s.style.display='none';s.classList.add('gone')}
+  P3.st().tut={i:0,done:1};closeModal();S.hoff=1;S.speed=0;
+  S.p3.story.nextDay=99999;S.d24next=99999;S.calm50=0;S.scene9=null;S.q=[];S.cbok47=1}
+ function army(){UNITS.forEach(function(u){S.units[u.id]=u.start});S.units.inf=UBYID.inf.start}
+ var SEND={inf:120000,tank:9000,apc:6000,can:1200,heli:800,bomb:300};
+ try{
+  start();var iso='VEN';army();CD[iso].army=1;
+  var f=fight(iso,SEND);
+  if(f.err)out.err.push('attack: '+f.err);
+  var el=document.getElementById('r71');
+  if(!el)out.err.push('no result screen after a won battle');
+  else{
+   var have={};
+   [].forEach.call(el.querySelectorAll('.r71btn'),function(b){var l=b.querySelector('.lbl')||b;have[b.getAttribute('data-k')]=String(l.textContent).replace(/\s+/g,' ').trim()});
+   out.labels=have;
+   ['retreat','plunder','annex','fight'].forEach(function(k){if(!have[k])out.err.push('no '+k+' control on the result screen')});
+   if(have.fight&&have.fight.indexOf('Fight on')<0)out.err.push('the fourth control reads "'+have.fight+'"');
+   var fb=el.querySelector('.r71btn[data-k=fight]');
+   if(fb){
+    out.fbtn=box(fb);
+    if(out.fbtn[1]<34)out.err.push('the Fight on control is only '+out.fbtn[1]+'px tall');
+    var rr=fb.getBoundingClientRect(),dr=el.getBoundingClientRect();
+    if(rr.right>dr.right+1||rr.left<dr.left-1)out.err.push('the Fight on control sits outside the dialog');
+    if(rr.bottom>dr.bottom+1)out.err.push('the Fight on control hangs below the dialog');
+   }
+   var w=war47of(iso),front0=w?(w.front||0):-1;
+   if(!w)out.err.push('no war record before the tap');
+   if(front0<0||front0>=100)out.err.push('the won battle left the front at '+front0+', so the war is not the one this gate needs');
+   var co0=S.coins,po0=S.pop,cap0=Object.keys(S.cap).length,army0=CD[iso].army,res0={};
+   RESL.forEach(function(x){res0[x]=S.res[x]||0});
+   if(fb)tap(fb,'fight');
+   var after=document.getElementById('r71');
+   out.after=after?String(after.className):'gone';
+   if(after&&!/ghost/.test(after.className))out.err.push('Fight on left the screen open');
+   var f2=document.getElementById('f2');
+   if(f2&&getComputedStyle(f2).display!=='none')out.err.push('Fight on left the modal layer showing');
+   var w2=war47of(iso);out.warAfter=!!w2;
+   if(!w2)out.err.push('Fight on ended the war');
+   out.front={before:front0,after:w2?(w2.front||0):null};
+   if(w2&&(w2.front||0)!==front0)out.err.push('Fight on changed the front '+front0+' -> '+(w2.front||0));
+   out.moved={coins:S.coins-co0,pop:S.pop-po0,cap:Object.keys(S.cap).length-cap0,army:CD[iso].army-army0};
+   if(out.moved.coins||out.moved.pop||out.moved.cap||out.moved.army)out.err.push('Fight on moved a number: '+JSON.stringify(out.moved));
+   var bad=[];RESL.forEach(function(x){if((S.res[x]||0)!==res0[x])bad.push(x)});
+   if(bad.length)out.err.push('Fight on moved stores: '+bad.join(','));
+   if(!out.err.length){
+    army();CD[iso].army=1;
+    var f3=fight(iso,SEND);
+    if(f3.err)out.err.push('second attack: '+f3.err);
+    var e3=document.getElementById('r71');
+    if(!e3)out.err.push('the second battle opened no result screen');
+    else{
+     var w3=war47of(iso);out.front2=w3?(w3.front||0):null;
+     if(!w3)out.err.push('the second battle lost the war record');
+     else if((w3.front||0)<=front0)out.err.push('the front did not carry into the second battle ('+front0+' -> '+(w3.front||0)+')');
+     var rb=e3.querySelector('.r71btn[data-k=retreat]');
+     if(rb){tap(rb,'retreat');if(war47of(iso))out.err.push('Retreat after Fight on did not end the war')}
+     else out.err.push('no Retreat on the second screen');
+    }
+   }
   }
  }catch(e){out.err.push(String(e&&e.stack||e).slice(0,400))}
  report();
