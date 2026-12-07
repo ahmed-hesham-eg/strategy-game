@@ -1,6 +1,12 @@
 # MA3 reference frames - index
 
-Ahmed's reference screenshots of MA President Simulator 3, one file per frame. ref01-ref25 are 1280x576; ref26-ref39 are 1600x720. They are his own files, sent by him on WhatsApp: the 25 in the message of Dec 1 at 12:20 ("I attach screenshots of a reference game (MA 3 - President Simulator) and earlier reference screens"), the 14 on Dec 6.
+**A number means nothing without its frame, rect, threshold and viewport attached. A frame's own dimensions are part of the measurement, so read them off the file before you use them.**
+
+Ahmed's reference screenshots of MA President Simulator 3, one file per frame. ref01-ref25 measure 1280x576; ref26-ref39 measure 1600x720. Those are the files' own dimensions, verified on every file by five independent checks - `file(1)`, the JPEG start-of-frame marker, PIL's decode, ImageMagick's identify and ffprobe - with no outliers across the 39.
+
+One trap, because it cost a correction tonight: the renderer used to open these frames for reading prints `1598x719` for a 1600x720 file. That is a rendering report, not the file. Nobody should capture at 1598 to match it; the reference width is 1600 and a capture at 1598 is two pixels off at every column.
+
+They are his own files, sent by him on WhatsApp: the 25 in the message of Dec 1 at 12:20 ("I attach screenshots of a reference game (MA 3 - President Simulator) and earlier reference screens"), the 14 on Dec 6.
 
 The confidence column is the important one. **read** means the frame was opened at full size and its content read off the pixels, so the screen name can be trusted and a lane can measure against it. **thumb** means the frame was identified from a contact sheet at reduced scale, so the screen name is likely but not verified - a lane that needs that frame must open it before measuring anything.
 
