@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('setup73.js@20261207220000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('setup73.js@20261207230000');/*bld*/
 /* MA 3 parity: the ATTACK SETUP screen, reshaped to Ahmed's own recording (catalogue
    MA3_AHMED_RECORDING_ATTACK_01, frames a_071 and a_075). Decision 78 in DECISIONS.md.
    SEEN in the footage and built to it: the two-sided header with both flags and names, a comparison bar
@@ -199,7 +199,7 @@ function rush(){
  var gm=window.SET73.price(),cs=atCost();
  if(!atPower()){toast('Send at least one unit');return}
  if(!canPay({coins:cs.coins,oil:cs.oil})){toast('Not enough coins or oil for this attack');return}
- if(S.gems<gm){toast('Not enough prestige: Instantly needs '+gm+', you have '+Math.floor(S.gems));return}
+ if(S.gems<gm){toast('Not enough gems: Instantly needs '+gm+', you have '+Math.floor(S.gems));return}
  S.gems-=gm;GO0.apply(window,arguments);
  var it=S.q.filter(function(x){return x.t==='attack'&&x.iso===AT.iso}).pop();
  if(it){S.q=S.q.filter(function(x){return x!==it});it.left=0;resolveAttack(it)}

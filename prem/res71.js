@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('res71.js@20261207220000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('res71.js@20261207230000');/*bld*/
 /* MA 3 parity: the battle RESULT screen.
    Lane ma3-spy-nuclear, base 01d68af (pk94 + the staged tap-target fix). Decisions 71-75 in DECISIONS.md.
    Shape from watched gameplay (briefs 10.5, evidence log 01, video szae-RwOaH4): VICTORY with a medal badge
@@ -195,7 +195,7 @@ function show(){
   +'<div style="flex:1 1 0;min-width:0;display:flex;align-items:center;gap:5px;justify-content:flex-end"><span id="r71nameB" style="font:700 11.5px/1.2 system-ui,-apple-system,sans-serif;text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis">'+c.name+'</span>'+flag(R.iso,24,16)+'</div>'
   +'</div>'
   +'<div id="r71xp" style="flex:none;display:flex;align-items:center;justify-content:flex-end;gap:4px;padding:0 10px 4px;font:700 11px/1.2 system-ui,-apple-system,sans-serif;color:#4a3a1a">'
-  +'<span>Experience: '+R.xp+'</span>'+upArrow()+'<span style="font-weight:400;opacity:.6">&middot; total '+S.xp+'</span></div>'
+  +'<span>Ex: '+R.xp+'</span>'+upArrow()+'<span style="font-weight:400;opacity:.6">&middot; total '+S.xp+'</span></div>'
   +'<div id="r71cols" style="flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;gap:6px;padding:0 9px 3px;align-items:flex-start">'
   +colHTML('us',me.name,R.mine)+colHTML('them',c.name,R.theirs)+'</div>'
   +'<div id="r71note" style="flex:none;padding:1px 10px 4px;font:400 10px/1.25 system-ui,-apple-system,sans-serif;opacity:.72;text-align:center">'
@@ -465,7 +465,7 @@ if(/^#p3t71a$/.test(location.hash)){setTimeout(function(){
    out.xpText=xpEl?xpEl.textContent.replace(/\s+/g,' ').trim():'';
    out.xp=R.xp;out.xpTotal=S.xp;out.xpGain=S.xp-xp0;
    if(out.xpGain!==R.xp)out.err.push('experience moved '+out.xpGain+' but the screen says '+R.xp);
-   if(!xpEl||xpEl.textContent.indexOf('Experience: '+R.xp)<0)out.err.push('the experience line does not print the award');
+   if(!xpEl||xpEl.textContent.indexOf('Ex: '+R.xp)<0)out.err.push('the experience line does not print the award');
    if(!xpEl||xpEl.textContent.indexOf('total '+S.xp)<0)out.err.push('the experience line does not print the total');
    if(xpEl&&!xpEl.querySelector('svg'))out.err.push('the experience line has no up arrow');
    /* --- every card, both sides, against engine state --- */

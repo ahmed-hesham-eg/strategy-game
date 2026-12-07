@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('p3.js@20261207220000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('p3.js@20261207230000');/*bld*/
 
 /* p3_10_core.js (builder 2, phase 3, ideas 21-32): shared helpers, state S.p3 and the "Grand strategy" hub (Menu > Grand strategy).
    Every phase-3 system registers a screen here with P3.reg(). All state lives in S.p3 so it is saved and loaded with the game. */
@@ -60,13 +60,13 @@ const _ad=atkDays;
 atkDays=function(iso){let d=_ad.apply(this,arguments);try{d=Math.max(1,d-doc().lg)}catch(e){}return d};
 function upgrade(k){const l=doc()[k],c=docCost(k);if(l>=MAXL){toast('Maximum level');return}if(S.coins<c){toast('Not enough coins: '+fmt(c));return}
  S.coins-=c;doc()[k]++;toast(DOC.find(x=>x.k===k).n+' level '+doc()[k]);updHUD();checkTier(true);openDoctrine()}
-function checkTier(open){const t=tier(),s=P3.st();const was=s.tier||0;if(t>was){s.tier=t;S.gems=(S.gems||0)+(t===2?25:10);P3.inbox('military','Your army is now a '+TN[t].toLowerCase(),'Rivals take notice. Your battle strength grows and ultimatums against you become rarer. Prestige +'+(t===2?25:10)+'.',null,'General staff');wnews('Your army is now a '+TN[t].toLowerCase()+'.');if(window.P3.focusEvent)P3.focusEvent('tier',t)}
+function checkTier(open){const t=tier(),s=P3.st();const was=s.tier||0;if(t>was){s.tier=t;S.gems=(S.gems||0)+(t===2?25:10);P3.inbox('military','Your army is now a '+TN[t].toLowerCase(),'Rivals take notice. Your battle strength grows and ultimatums against you become rarer. Gems +'+(t===2?25:10)+'.',null,'General staff');wnews('Your army is now a '+TN[t].toLowerCase()+'.');if(window.P3.focusEvent)P3.focusEvent('tier',t)}
  else if(t<was){s.tier=t}}
 P3.checkTier=checkTier;
 function openDoctrine(){
  const d=doc(),t=tier(),r=armyRank();
- let h='<div style="display:flex;gap:10px;flex-wrap:wrap;font-size:12px"><span>Tier <b>'+TN[t]+'</b></span><span>Army rank <b>#'+r+'</b></span><span>Doctrine <b>'+docSum()+'/15</b></span><span>Prestige <b>'+(S.gems||0)+'</b></span></div>';
- h+='<div style="font-size:11px;opacity:.85;margin:3px 0">Great power: army in the top 30 and doctrine 3. Superpower: top 8, doctrine 9 and prestige 300. Tier bonus to battle strength: +5% and +12%.</div>';
+ let h='<div style="display:flex;gap:10px;flex-wrap:wrap;font-size:12px"><span>Tier <b>'+TN[t]+'</b></span><span>Army rank <b>#'+r+'</b></span><span>Doctrine <b>'+docSum()+'/15</b></span><span>Gems <b>'+(S.gems||0)+'</b></span></div>';
+ h+='<div style="font-size:11px;opacity:.85;margin:3px 0">Great power: army in the top 30 and doctrine 3. Superpower: top 8, doctrine 9 and gems 300. Tier bonus to battle strength: +5% and +12%.</div>';
  DOC.forEach(function(x){const l=d[x.k],c=docCost(x.k);h+=P3.row('<b>'+x.n+'</b> level '+l+'/'+MAXL+'<br><span style="opacity:.8">'+x.d+'</span>'+P3.bar(l/MAXL,'#b8912f'),'',l>=MAXL?'<span style="font-size:11px">Max</span>':P3.btn('Upgrade '+fmt(c),"P3W.up('"+x.k+"')",'gold',S.coins<c))});
  h+='<div style="font-size:12px;margin-top:6px">Battle strength bonus now: <b>+'+Math.round((rbonus('war'))*100)+'%</b></div>';
  P3.card('Army doctrine and tier',h)}
@@ -160,7 +160,7 @@ function sB(s,d){return s.btn||d}
 function uA(en,ar){return en}
 const STEPS=[
  {id:'hello',t:function(){const _n=(window.pname111?pname111():String(S.name==null?'':S.name).trim());return(_n?'Welcome, '+_n+'. ':'')+'You are the '+role()+' of '+CD[MY].name},big:1,txt:function(){let p;try{p=profile(MY);const t=p.t;return p.text+' <b>Allies:</b> '+relNames(t.allies)+'. <b>Rivals:</b> '+relNames(t.rivals)+'. A short guided start takes about 5 minutes. Time is paused until you press Play.'}catch(e){return'A short guided start takes about 5 minutes. Time is paused until you press Play.'}},btn:'Start the guide'},
- {id:'top',t:function(){return'Your numbers'},txt:function(){return'The top bar shows <b>Prestige</b> (respect, earned by goals), <b>Iron</b>, <b>Wood</b>, <b>Population</b> and <b>Coins</b> (with the change per day). Hold your finger on any of them to see what moves it. Green means growing, red means falling.'},tgt:'#top',next:1},
+ {id:'top',t:function(){return'Your numbers'},txt:function(){return'The top bar shows <b>Gems</b> (respect, earned by goals), <b>Iron</b>, <b>Wood</b>, <b>Population</b> and <b>Coins</b> (with the change per day). Hold your finger on any of them to see what moves it. Green means growing, red means falling.'},tgt:'#top',next:1},
  {id:'power',t:function(){return'1. Build power'},txt:function(){return'Machines and mines need power. Open <b>Build</b> (bottom bar) and build 1 <b>Thermal Power Plant</b> to start. The Next banner shows how many the mission needs.'},tgt:'.rb22[onclick*="openBuild"],.rb22[title="Construction"],.rb22[title="Build"]',done:function(){return cnt('thermal')>T().b0.thermal}},
  {id:'farm',t:function(){return'2. Build a farm'},txt:function(){return'People need food or they leave. In Construction, build 1 <b>Farm</b>.'},tgt:'.rb22[onclick*="openBuild"],.rb22[title="Construction"],.rb22[title="Build"]',done:function(){return cnt('farm')>T().b0.farm}},
  {id:'research',t:function(){return'3. Start research'},txt:function(){return'Open the <b>lab</b> (flask button, bottom left) and start any research. It runs in the background and makes your country stronger.'},tgt:'#bl [onclick="openResearch()"]',done:function(){return!!S.rcur||(S.rdone||0)>T().b0.rdone}},
@@ -169,7 +169,7 @@ const STEPS=[
  {id:'embassy',t:function(){return'6. Meet the world'},txt:function(){return'Open <b>Diplomacy</b> (globe button) or tap a neighbour on the map, and build an <b>embassy</b>. Treaties and trade need one.'},tgt:'.rb22[onclick*="openEmbassy"],.rb22[title="Diplomacy"]',done:hasEmbassy},
  {id:'trade',t:function(){return'7. Trade with the world'},txt:function(){return'Open <b>Trade</b> (ship button, or the arrows at the top). Pick a country, choose a material, then <b>buy</b> what you lack or <b>sell</b> what you have extra. Friendly countries sell cheaper, and a trade agreement takes 15% off.'},tgt:'.rb22[onclick*="openTrade"],.rb22[title="Trade"],#xchg',done:function(){return!!T().topen}},
  {id:'missions',t:function(){return'8. Follow the missions'},txt:function(){return'Open <b>Missions</b> (list button, bottom left). They give the next step and a reward each time.'},tgt:'#bl [onclick="openQuests()"]',done:function(){return!!T().qopen}},
- {id:'end',t:function(){return'You are ready'},big:1,txt:function(){return'Reward: coins and prestige. Next goals: make an ally, grow your army (Menu, Grand strategy, Army doctrine) and become a superpower. The Mission list keeps going. Good luck, '+S.name+'.'},btn:'Finish'}];
+ {id:'end',t:function(){return'You are ready'},big:1,txt:function(){return'Reward: coins and gems. Next goals: make an ally, grow your army (Menu, Grand strategy, Army doctrine) and become a superpower. The Mission list keeps going. Good luck, '+S.name+'.'},btn:'Finish'}];
 P3.TUT_STEPS=STEPS;
 function active(){const t=S&&S.p3&&S.p3.tut;return!!(t&&!t.done&&!t.skipped)}
 function start(replay){const t=P3.st().tut={i:0,d0:S.day,b0:{thermal:cnt('thermal'),farm:cnt('farm'),rdone:S.rdone||0},done:0,skipped:0,replay:!!replay};S.hoff=1;if(S.speed&&!replay){setSpeed(0)}render()}
@@ -195,7 +195,7 @@ window._p3guard=0;document.addEventListener('click',function(e){if(Date.now()<wi
 function advance(){window._p3guard=Date.now()+600;const t=T();t.i++;t.d0=Math.max(t.d0,S.day);if(t.i>=STEPS.length){finish();return}
  const s=STEPS[t.i];if(s.id==='wait'||s.id==='embassy')t.d0=S.day;render()}
 function finish(){const t=T();if(t.done)return;t.done=1;S.hoff=1;const r=Math.max(20000,Math.round(P3.scale()*.1/1000)*1000+5000); /* DECISIONS #8: modest boost, never more than the starting treasury, never under 20k */if(!t.replay){S.coins+=r;S.gems=(S.gems||0)+5}
- P3.inbox('home','Guide complete',('You finished the guided start'+(t.replay?'.':'. Reward: '+fmt(r)+' coins and 5 prestige.')+' Menu, Grand strategy has your next goals.'),null,'Advisor');try{toast('Guide complete')}catch(e){}
+ P3.inbox('home','Guide complete',('You finished the guided start'+(t.replay?'.':'. Reward: '+fmt(r)+' coins and 5 gems.')+' Menu, Grand strategy has your next goals.'),null,'Advisor');try{toast('Guide complete')}catch(e){}
  render();try{updHUD()}catch(e){}}
 function skip(){const t=T();if(!t||t.done)return;t.skipped=1;S.hoff=1;render()}
 function never(){try{localStorage.setItem(KEYOFF,'1')}catch(e){}skip()}
@@ -204,7 +204,7 @@ function tick(){try{if(!MY||!S||S.pick||!S.p3)return;if(active()){const t=T();if
 setInterval(tick,600);
 const _l30=window.lang22;window.lang22=function(){const r=_l30&&_l30.apply(this,arguments);try{render()}catch(e){}return r};
 const _ot=openTrade;openTrade=function(){const r=_ot.apply(this,arguments);try{if(S.p3&&S.p3.tut)S.p3.tut.topen=1}catch(e){}return r};
-setInterval(function(){try{const T={0:'Prestige: respect earned by goals and wins. Hold to see more.',1:'Iron in store. Hold to see what makes and uses it.',2:'Wood in store. Hold to see what makes and uses it.',3:'Population. Hold to see births and deaths.',4:'Coins. Tap to see where money comes from and goes.'};document.querySelectorAll('#topin .cnt').forEach(function(e,i){if(!e.title||e._p3t!==isAr()){e.title=T[i]||'';e._p3t=isAr()}})}catch(e){}},2000);
+setInterval(function(){try{const T={0:'Gems: respect earned by goals and wins. Hold to see more.',1:'Iron in store. Hold to see what makes and uses it.',2:'Wood in store. Hold to see what makes and uses it.',3:'Population. Hold to see births and deaths.',4:'Coins. Tap to see where money comes from and goes.'};document.querySelectorAll('#topin .cnt').forEach(function(e,i){if(!e.title||e._p3t!==isAr()){e.title=T[i]||'';e._p3t=isAr()}})}catch(e){}},2000);
 const _oq=openQuests;openQuests=function(){const r=_oq.apply(this,arguments);try{if(S.p3&&S.p3.tut)S.p3.tut.qopen=1}catch(e){}return r};
 const _bg=beginGame;
 beginGame=function(iso){const r=_bg.apply(this,arguments);try{const off=(function(){try{return localStorage.getItem(KEYOFF)==='1'}catch(e){return false}})();
@@ -276,8 +276,8 @@ rule('rel',/relation|friend|hostile|trust|stance|attitude|embassy|alliance|ally|
 rule('raid',/raid|pirate|convoy|escort|loot/i,'Raid risk','Convoys at sea or through hostile land can be looted. Risk rises with distance and hostile neighbours and falls with a strong army and an escort.',function(){let r=0;try{r=raidProb(window.TR&&TR.iso||iso())}catch(e){}return['Risk now: '+Math.round(r*100)+'%','Your army power: '+n(armyPower()),'An escort removes the risk for that shipment.']},'openArmy()','Army');
 rule('price',/price|buy|sell|contract|trade|deal|import|export|market|per ton|spread|seller|buyer|quantity/i,'Trade price','Price starts from the world price per ton, then changes with relations (friendly countries sell cheaper), a trade deal (-15%) and a buy/sell spread.',function(){let p=0;try{p=trPrice()}catch(e){}return['This deal: '+n(p)+' coins','Relations with the partner: '+(window.TR&&TR.iso&&S.rel[TR.iso]!==undefined?Math.round(S.rel[TR.iso]):'?'),'Delivery: '+(window.TR&&TR.iso?trDays()+' days':'?'),'Trade deal in force: '+(window.TR&&TR.iso&&fl(TR.iso).trade?'yes (-15%)':'no')]},'openTrade()','Trade');
 rule('research',/research|lab|card|branch|tech|sawmill|\d+ ?d\.?$/i,'Research','Each card costs coins and days. Labs speed it up. Finished cards unlock buildings, units and bonuses.',function(){const r=S.rcur;return['Researched cards: '+(S.rdone||0),r?'Now: '+r.left+' of '+r.total+' days left':'The lab is idle','War bonus from research: +'+Math.round((rbonus('war')-0)*100)+'%']},'openResearch()','Research');
-rule('prestige',/prestige|respect|fame|gems/i,'Prestige','Prestige is earned by goals, wins, achievements and wise choices. It buys speed-ups and shows respect.',function(){return['Prestige: '+n(S.gems||0),'It cannot be bought.']},'openRank29()','World ranking');
-rule('rank',/rank|economy|top \d|place|leaderboard|score|survive|years|goal|earned/i,'World rank','Rank compares you with every country on economy, army and prestige.',function(){try{const r=RANK29.ranks();return['Economy: #'+r.eco.rank,'Army: #'+r.army.rank,'Prestige: #'+r.pre.rank]}catch(e){return['Open World ranking.']}},'openRank29()','World ranking');
+rule('prestige',/prestige|respect|fame|gems/i,'Gems','Gems are earned by goals, wins, achievements and wise choices. They buy speed-ups and show respect.',function(){return['Gems: '+n(S.gems||0),'It cannot be bought.']},'openRank29()','World ranking');
+rule('rank',/rank|economy|top \d|place|leaderboard|score|survive|years|goal|earned/i,'World rank','Rank compares you with every country on economy, army and gems.',function(){try{const r=RANK29.ranks();return['Economy: #'+r.eco.rank,'Army: #'+r.army.rank,'Gems: #'+r.pre.rank]}catch(e){return['Open World ranking.']}},'openRank29()','World ranking');
 rule('days',/day|arrive|march|ready in|left|duration|eta|build time|travel/i,'Time and days','Times count game days. Distance adds days. Logistics doctrine and research cut them. A day lasts a few real seconds at normal speed.',function(){return['Today: day '+S.day,'Speed: '+(S.speed?'x'+S.speed:'paused'),'Queue items: '+(S.q?S.q.length:0)]},'',''); 
 rule('stock',/iron|wood|oil|steel|stone|cement|gold|uranium|rubber|rare|salt|water|resource|stock|material|goods|ton|made|used|\/ ?mo|concrete|armor|barrel|fuel|ammo|weapon|coal|gas|lumber|food ?proc|plastic|glass|copper|electronic|chemical|vehicle|machinery|sugar|bread|ship parts/i,'Materials','Mines and factories make materials every day. Nothing caps a store. Buildings and army use them.',function(c,el){const d=pd();const lc=(c||'').toLowerCase();const name=function(k){if(X.rowName&&k===X.rowKey)return X.rowName;const v=(window.RNAME&&RNAME[k])||k;return String(v).charAt(0).toUpperCase()+String(v).slice(1)};const k=(X.rowKey&&S.res[X.rowKey]!==undefined?X.rowKey:null)||Object.keys(S.res).find(function(k){return lc.indexOf(String(name(k)).toLowerCase())>=0});const row=function(r){const st=S.res[r]||0;return name(r)+': '+n(st)+' in store, '+sg(d[r]||0)+' a day'};const L=k?[row(k)]:[];const rest=['iron','wood','oil'].filter(function(r){return r!==k}).map(row);return L.concat(X.rowText?['This row: '+X.rowText]:[]).concat(rest).concat(['Made = produced by your buildings, Used = eaten by buildings, army and people. Nothing caps a store: everything you make stays.'])},'openRes(0)','Resources');
 rule('civic',/environment|crime|culture|sport|religion|ideolog|area|capital/i,'National indicators','These indicators feed mood and birth rate. Funding and buildings change them.',function(){return['Open the country panel (tap your flag) to see each indicator with its cause.']},'openNation()','Country panel');
@@ -289,7 +289,7 @@ rule('build',/alternative|plant|mine\b|factory|farm|bakery|port\b|bank|barracks|
    the arsenal's warheads, the national-character axes, the coup risk and the volume slider. A number is resolved
    from the element the player tapped first (X.byEl), the same way the stock rows are (pk115), so the audit and the
    tap path cannot disagree about what a number is. */
-rule('mission',/mission|experience|\bxp\b/i,'Missions and experience','A mission pays coins, prestige and experience when its target is met. Missions count what you have built or done since the game began.',function(){const L=(S.missions||[]);const cur=L[S.mi]||null;return['Missions open: '+L.length+', claimed: '+(S.mi||0),'Experience: '+n(S.xp||0),cur?('Now: '+cur.t):'No mission chosen',cur&&cur.rw?('Its reward: '+n(cur.rw.coins||0)+' coins, '+(cur.rw.gems||0)+' prestige, '+(cur.rw.xp||0)+' experience'):'']},'openQuests()','Missions');
+rule('mission',/mission|experience|\bxp\b/i,'Missions and experience','A mission pays coins, gems and experience when its target is met. Missions count what you have built or done since the game began.',function(){const L=(S.missions||[]);const cur=L[S.mi]||null;return['Missions open: '+L.length+', claimed: '+(S.mi||0),'Experience: '+n(S.xp||0),cur?('Now: '+cur.t):'No mission chosen',cur&&cur.rw?('Its reward: '+n(cur.rw.coins||0)+' coins, '+(cur.rw.gems||0)+' gems, '+(cur.rw.xp||0)+' experience'):'']},'openQuests()','Missions');
 rule('warhead',/warhead|nuke|nuclear|missile/i,'Warheads','A warhead is built at the nuclear plant and fired from the war room. Only real nuclear states start with any, and firing one costs reputation with every country.',function(){return['Warheads in store: '+n(S.nukes||0),'Nuclear states start with 3; every other country builds them at the nuclear plant.','Firing one costs reputation and invites sanctions.']},'openNuke46()','War room','Warheads');
 rule('character',/national character|industrial|agrarian|scientific|diplomatic\b/i,'National character','What you build, trade and sign decides your national character. Each axis pays a small bonus and a small cost every day, and the axis with the most points is what the country is called.',function(c){return['This row: '+String(c||'').replace(/\d+/g,'').replace(/\s+/g,' ').trim(),'Points come from what you build and sign; the leading axis names the country.','Every axis trades a bonus for a cost, shown under its name in the National character panel.']},'openChar43()','National character');
 rule('coup',/coup|plot|resignation/i,'Coup risk','Coup risk rises with low mood, an unhappy army and a weak security ministry. At 60% or more a coup can happen and the game ends.',function(){let r=null;try{r=coup16()}catch(e){}let loy='?';try{loy=Math.round(w47().loy)+'%'}catch(e){}return['Coup risk: '+(r==null?'see Politics':Math.round(r)+'%'),'Mood: '+Math.round(S.appr)+'%','Army loyalty: '+loy,'Security ministry level: '+((S.min&&S.min.sec)||0)]},'openPol410()','Politics','Coup risk');
@@ -326,17 +326,17 @@ X.named=function(c,el){
  const dts=document.querySelectorAll('.dlg .bn span');const dt=((dts[dts.length-1]||{}).textContent||'');
  if(/World ranking/i.test(dt)&&el){
   const G=RANK29.goals(),g=G.find(function(g){const w=g.t.split(':')[1]||g.t;return c.indexOf(g.t)>=0||c.indexOf(w.trim().split(' ').slice(0,2).join(' '))>=0&&/have|reach|survive/i.test(c)});
-  if(g)return{key:'goal',label:g.t,title:'Long-term goal',how:'Each goal pays +10 prestige once. The bar shows how far you are.',lines:['Goal: '+g.t,'Progress: '+g.s+' ('+Math.round(g.v*100)+'%)',g.ok?'Done.':'Not done yet.'],go:'',btn:''};
+  if(g)return{key:'goal',label:g.t,title:'Long-term goal',how:'Each goal pays +10 gems once. The bar shows how far you are.',lines:['Goal: '+g.t,'Progress: '+g.s+' ('+Math.round(g.v*100)+'%)',g.ok?'Done.':'Not done yet.'],go:'',btn:''};
   const card=el.closest&&el.closest('[style*="flex:1"]');
-  if(card){const tt=(card.textContent.match(/Economy|Army|Prestige/)||[''])[0],k={Economy:'eco',Army:'army',Prestige:'pre'}[tt];
+  if(card){const tt=(card.textContent.match(/Economy|Army|Gems/)||[''])[0],k={Economy:'eco',Army:'army',Gems:'pre'}[tt];
    if(k){const r=RANK29.ranks()[k],nx=r.next?CD[r.next[0]].name:null;
-    const how={eco:'Economy rank compares the size of every country\'s economy (income and production).',army:'Army rank compares total army power of every country.',pre:'Prestige rank compares your prestige with an estimate for every rival.'}[k];
+    const how={eco:'Economy rank compares the size of every country\'s economy (income and production).',army:'Army rank compares total army power of every country.',pre:'Gems rank compares your gems with an estimate for every rival.'}[k];
     return{key:'rankcard',label:tt+' rank',title:tt+' rank',how:how,lines:['Your rank: #'+r.rank+' of '+r.of,'Your value: '+n(r.mine),nx?'Next above you: '+nx+' with '+n(r.next[1])+' (gap '+n(r.next[1]-r.mine)+')':'You are first.','Top three: '+r.top.map(function(i){return CD[i].name}).join(', ')],go:'',btn:''}}}
  }
 
  if(el&&/Instantly/.test(c)){const b=el.closest&&el.closest('.btn'),sub=b&&b.querySelector('.sub'),g=sub?parseInt((sub.textContent||'').replace(/[^\d]/g,''),10):NaN;
   const gold=/gold/i.test((sub&&sub.textContent)||''),cur=gold?'gold':'prestige',have=gold?(S.res.gold||0):(S.gems||0);
-  return{key:'instant',label:'Instantly',title:'Instantly',how:gold?'Instantly finishes the job at once and pays in gold (the premium currency). The other button takes the days shown and costs no gold.':'Instantly finishes the job at once and pays in prestige (the gem icon). The other button takes the days shown and costs no prestige. Prestige comes from goals and wins and cannot be bought, so spend it only when time matters.',lines:['Cost: '+(isFinite(g)?g+' '+cur:cur),'You have: '+n(Math.floor(have))+' '+cur,(isFinite(g)&&have<g)?'You do not have enough '+cur+' for this.':'You can afford it.'],go:'',btn:''}}
+  return{key:'instant',label:'Instantly',title:'Instantly',how:gold?'Instantly finishes the job at once and pays in gold (the premium currency). The other button takes the days shown and costs no gold.':'Instantly finishes the job at once and pays in gems (the gem icon). The other button takes the days shown and costs no gems. Gems come from goals and wins and cannot be bought, so spend it only when time matters.',lines:['Cost: '+(isFinite(g)?g+' '+cur:cur),'You have: '+n(Math.floor(have))+' '+cur,(isFinite(g)&&have<g)?'You do not have enough '+cur+' for this.':'You can afford it.'],go:'',btn:''}}
  if(el&&el.closest&&el.closest('.row.clk')&&/\d/.test(c)){const ci=Object.keys(CD).find(function(i){return c.indexOf(CD[i].name)>=0});
   if(ci&&CD[ci].army!=null){let mine='?';try{mine=n(RANK29.ranks().army.mine)}catch(e){}return{key:'countryarmy',label:CD[ci].name+' army',title:'Army power',how:'The number next to each country is its army power (the same measure as the Army rank). A bigger number means a stronger army.',lines:[CD[ci].name+': '+n(CD[ci].army),'Your army power: '+mine,'Relations with them: '+Math.round((S.rel&&S.rel[ci])||0)],go:'',btn:''}}}
 
@@ -369,7 +369,7 @@ X.match=function(c){for(let i=0;i<R.length;i++)if(R[i].re.test(c))return R[i];re
 X.stockRow=function(el){try{const row=el&&el.closest&&el.closest('.rfl');if(!row||!row.closest('.dlg'))return null;const all=[].concat(typeof RES!=='undefined'?RES:[],typeof EQP!=='undefined'?EQP:[]);let hit=null;[].slice.call(row.querySelectorAll('b,span')).forEach(function(e){if(hit||e.children.length)return;const t=(e.textContent||'').trim();const q=all.filter(function(r){return r[1]===t})[0];if(q)hit={id:q[0],name:q[1]}});if(!hit)return null;const sub=row.querySelector('span[style*="opacity:.75"]'),big=row.querySelector('.c b');hit.text=sub?(sub.textContent||'').replace(/\s+/g,' ').trim():'';hit.stock=big?(big.textContent||'').trim():'';return hit}catch(e){return null}};
 X.explain=function(el){
  X.tapLabel=null;X.tapNum=null;X.eqKey=null;
- let hlE=null;try{const cn=el.closest&&el.closest('#topin .cnt[data-tip]'),sc=!cn&&el.closest&&el.closest('#stat .sc');const E=['Prestige','Iron','Wood','Population','Treasury'],E2=['Power','Workers','Mood','Army'];if(cn){const i=+cn.getAttribute('data-tip');hlE=E[i]}else if(sc){const i=[].indexOf.call(sc.parentNode.children,sc);hlE=E2[i]}}catch(e){}
+ let hlE=null;try{const cn=el.closest&&el.closest('#topin .cnt[data-tip]'),sc=!cn&&el.closest&&el.closest('#stat .sc');const E=['Gems','Iron','Wood','Population','Treasury'],E2=['Power','Workers','Mood','Army'];if(cn){const i=+cn.getAttribute('data-tip');hlE=E[i]}else if(sc){const i=[].indexOf.call(sc.parentNode.children,sc);hlE=E2[i]}}catch(e){}
  const rr=hlE?null:X.stockRow(el);X.rowKey=rr?rr.id:null;X.rowName=rr?rr.name:null;X.rowText=rr?rr.text:null;const c=hlE||(rr?rr.name+' '+ctxText(el):ctxText(el)),own=(el.textContent||'').trim().slice(0,40);let stk=null;try{if(rr)stk=R.filter(function(q){return q.key==='stock'})[0];else if(el&&el.closest&&el.closest('.stk .sr'))stk=X.match('materials '+((el.closest('.stk .sr').textContent||'')))}catch(e){}const r=stk||(hlE?null:(X.byEl(el)||X.named(c,el)))||X.match(c);
  const num=((X.tapNum?[X.tapNum]:null)||own.match(/[-+]?\d[\d.,]*\s?[kKmMbB%]?/)||(rr&&rr.stock?[rr.stock]:null)||c.match(/[-+]?\d[\d.,]*\s?[kKmMbB%]?/)||[''])[0];
  let lines;if(r){try{lines=Array.isArray(r.lines)?r.lines:r.lines(c,el)}catch(e){lines=['(values unavailable)']}}
@@ -399,7 +399,7 @@ X.rules=R;
 /* ---- test ---- */
 if(/^#p3t40/.test(location.hash)){setTimeout(async function(){const out={err:[],cov:{}};window.addEventListener('error',function(e){out.err.push(String(e.message))});
  try{P3.testGame('EGY');P3.st().tut={i:0,done:1};S.hoff=1;
-  const labels=['Raid risk 12%','Income per day +45','Mood 62%','Tax rate 20%','Food 3.1k','Electricity consumption 1,848','Workers 100%','Population 100.8M','Army 2.5M','Win chance 72%','Relations with France 55','Price 1,200 coins','Research Sawmill 3 days','Prestige 440','Rank #11','Iron 13.5k','War exhaustion 12%','Contract price 840','Embassy 4 days','Production per day 5'];
+  const labels=['Raid risk 12%','Income per day +45','Mood 62%','Tax rate 20%','Food 3.1k','Electricity consumption 1,848','Workers 100%','Population 100.8M','Army 2.5M','Win chance 72%','Relations with France 55','Price 1,200 coins','Research Sawmill 3 days','Gems 440','Rank #11','Iron 13.5k','War exhaustion 12%','Contract price 840','Embassy 4 days','Production per day 5'];
   const miss=[];labels.forEach(function(l){const d=document.createElement('div');d.className='row';d.innerHTML='<span>'+l+'</span>';document.body.appendChild(d);const r=X.match(l);if(!r)miss.push(l);d.remove()});
   out.labels=labels.length;out.miss=miss;if(miss.length)out.err.push('unmatched: '+miss.join('; '));
   /* explain popup content */
@@ -4167,7 +4167,7 @@ doRes=function(r,c,inst,br){migrate();const b=br||RB,nm=cardName(b,r,c);if(!nm)r
   if(nlv(b,r,c)>=5){toast('Already fully researched');return}
   const w0=nlockWhy(b,r,c);if(w0){toast(w0);return}
   if(inst){const gm=Math.max(1,Math.ceil(rcost(b,r,c)*.5));
-    if(S.gems<gm){toast('Not enough prestige: Instantly needs '+gm+', you have '+Math.floor(S.gems));return}
+    if(S.gems<gm){toast('Not enough gems: Instantly needs '+gm+', you have '+Math.floor(S.gems));return}
     S.gems-=gm;S.rs[b][r][c]++;S.rdone++;
     const a=active(b);if(a&&a.r===r&&a.c===c){delete S.rpar[b]}
     toast('Researched '+nm);sync();closeModal();updHUD();renderBranch();return}
@@ -4219,12 +4219,12 @@ renderBranch=function(){migrate();sync();const r=_rb.apply(this,arguments);
     if(a){const el=document.querySelector('.bnode[data-n="'+a.r+'-'+a.c+'"]');
       if(el){el.classList.add('run');const ch=el.querySelector('.bchip');if(ch)ch.textContent='\u25b6';
         const cos=el.querySelector('.bcos');if(cos){const ic0=cos.querySelector('svg');cos.textContent='';if(ic0)cos.appendChild(ic0);cos.appendChild(document.createTextNode(leftDays(a)+' d'))}
-        const row=el.querySelector('.brow');if(row&&!row.querySelector('.r25ff')){const f=document.createElement('span');f.className='bnext r25ff';f.textContent='\u00bb';f.title='Finish this level now for prestige';
+        const row=el.querySelector('.brow');if(row&&!row.querySelector('.r25ff')){const f=document.createElement('span');f.className='bnext r25ff';f.textContent='\u00bb';f.title='Finish this level now for gems';
           f.onclick=function(ev){ev.stopPropagation();R25.ffAsk(b,a.r,a.c)};row.appendChild(f)}}}
   }catch(e){console.log('r25 branch',e)}
   return r};
 R25.ffAsk=function(b,r,c){const a=active(b);if(!a||a.r!==r||a.c!==c)return;const gm=Math.max(1,Math.ceil(rcost(b,r,c)*.5));
-  const h='<div class="bn"><span>'+cardName(b,r,c)+'</span></div><div class="mbody"><div class="pt"><b>'+leftDays(a)+' days left.</b><br>Finish this level now for '+gm+' prestige. You have '+Math.floor(S.gems)+'.</div></div><div class="mfoot"><div class="btn gold two" onclick="R25.ff(\''+b+'\','+r+','+c+')">Finish now<span class="sub">'+PST(15)+gm+' prestige</span></div><div class="btn green two" onclick="closeModal()">Keep waiting</div></div>';
+  const h='<div class="bn"><span>'+cardName(b,r,c)+'</span></div><div class="mbody"><div class="pt"><b>'+leftDays(a)+' days left.</b><br>Finish this level now for '+gm+' gems. You have '+Math.floor(S.gems)+'.</div></div><div class="mfoot"><div class="btn gold two" onclick="R25.ff(\''+b+'\','+r+','+c+')">Finish now<span class="sub">'+PST(15)+gm+' gems</span></div><div class="btn green two" onclick="closeModal()">Keep waiting</div></div>';
   fmodal(mdl(h,'min(460px,calc(100% - 16px))'))};
 const _nc=nodeClick;
 nodeClick=function(r,c){const x=_nc.apply(this,arguments);
@@ -4409,7 +4409,7 @@ finish=function(it){
 R25.instant=function(){
   const o=offer();
   if(o.limit<1){R25.noSale(o.res);return}
-  if(S.gems<o.gems){toast('Not enough prestige: Instantly needs '+o.gems+', you have '+Math.floor(S.gems));return}
+  if(S.gems<o.gems){toast('Not enough gems: Instantly needs '+o.gems+', you have '+Math.floor(S.gems));return}
   if(S.coins<o.price){toast('Not enough coins');return}
   const n0=S.q.length,c0=S.coins;
   doTrade(0);
@@ -4489,7 +4489,7 @@ function paint(){
       const oc=b.getAttribute('onclick')||'';
       if(!/^doTrade\(/.test(oc))return;
       if(/^doTrade\(0\)/.test(oc))b.innerHTML='Buy<span class="sub">'+ic('clock',14)+o.days+' d.</span>'});
-    if(!window.R25.gemRate){const sb=d.querySelector('.m5i .sub');if(sb)sb.innerHTML=ic('gem',14)+o.gems+' prestige'}
+    if(!window.R25.gemRate){const sb=d.querySelector('.m5i .sub');if(sb)sb.innerHTML=ic('gem',14)+o.gems+' gems'}
     const inp=d.querySelector('.qrow .numin');
     if(inp){inp.setAttribute('max',String(o.limit));
       const txt=fc(Math.floor(TR.q||1));
@@ -4540,7 +4540,7 @@ function fixInstant(){
   try{
     const b=document.querySelector('.mdl:has(.trsel) .m5i');if(!b)return;
     const o=offer(),sub=b.querySelector('.sub');
-    if(sub)sub.innerHTML=ic('gem',14)+o.gems+' prestige';
+    if(sub)sub.innerHTML=ic('gem',14)+o.gems+' gems';
     if(o.limit<1){b.style.filter='grayscale(1)';b.style.opacity='.55';b.setAttribute('aria-disabled','true');b.setAttribute('onclick','R25.noSale(\''+TR.res+'\')')}
   }catch(e){}
 }
@@ -4657,7 +4657,7 @@ if(/^#p3t99a$/.test(location.hash)){setTimeout(async function(){
   /* Instantly: one flat price from the offer, charged as it says */
   const ins=d.querySelector('.m5i');out.instantLabel=ins?ins.innerText.replace(/\n/g,' '):null;
   if(!ins)out.err.push('no Instantly button');
-  else if(out.instantLabel.indexOf(R25.offer().gems+' prestige')<0)out.err.push('Instantly reads '+out.instantLabel+' not the offer price');
+  else if(out.instantLabel.indexOf(R25.offer().gems+' gems')<0)out.err.push('Instantly reads '+out.instantLabel+' not the offer price');
   const g0=S.gems,w1=S.res.wood;R25.instant();
   out.instant={gems:g0-S.gems,wood:S.res.wood-w1};
   if(S.gems!==g0-R25.offer().gems)out.err.push('Instantly charged '+(g0-S.gems)+' not '+R25.offer().gems);

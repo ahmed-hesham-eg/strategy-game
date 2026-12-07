@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('kit60.js@20261207220000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('kit60.js@20261207230000');/*bld*/
 /* kit60.js: lane 2 item 3. Window animations, ghost close, number tick and flash, parallax. */
 (function(){
 'use strict';
@@ -53,7 +53,7 @@ if(window.DeviceOrientationEvent)window.addEventListener('deviceorientation',e=>
 /* fix4: HUD counters get a name (tooltip, and a tap toast for the coin counter) so the HUD coin is not mistaken for the country budget */
 (function(){try{
   var T=function(a,b){return window.T60?window.T60(a):a};
-  var names=[['Prestige','Prestige: your standing in the world'],null,null,['Population','Population: tap for the rules'],['Treasury','Treasury: coins you can spend now. The small number is coins per day.']];
+  var names=[['Gems','Gems: your standing in the world'],null,null,['Population','Population: tap for the rules'],['Treasury','Treasury: coins you can spend now. The small number is coins per day.']];
   function tag(){var all=document.querySelectorAll('#hudr .cnt,#hudl .cnt,#f1 .cnt');var top=document.querySelector('#hud, #topbar');
     var l=[].slice.call(document.querySelectorAll('.cnt'));if(l.length<5)return;var f=l.slice(0,5);
     f.forEach(function(e,i){var n=names[i];if(!n||e.dataset.n60)return;e.dataset.n60=1;e.title=T(n[1]);e.setAttribute('aria-label',T(n[1]));

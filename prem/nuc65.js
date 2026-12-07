@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('nuc65.js@20261207220000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('nuc65.js@20261207230000');/*bld*/
 /* MA 3 parity: Nuclear Program (three cards), the Espionage dialog and the Hire spies dialog.
    Lane ma3-spy-nuclear, base aefe354 (pk93). Decisions 65-70 in DECISIONS.md.
    Shape comes from catalogue rows 13, 15, 16, 17. Numbers that the shots do not show are ours and
@@ -205,7 +205,7 @@ window.runAct=function(k,off,inst){
   const a=ACTS.filter(function(x){return x.k==='nuke'})[0];
   const c=CD[SH&&SH.iso];
   if((S.nukes||0)<1){toast('No warhead ready. Build one in Nuclear Program.');return}
-  if(inst&&c&&a){const gm=Math.max(1,Math.ceil(actDays(a,c)*.7));if((S.gems||0)<gm){toast('Not enough prestige');return}}
+  if(inst&&c&&a){const gm=Math.max(1,Math.ceil(actDays(a,c)*.7));if((S.gems||0)<gm){toast('Not enough gems');return}}
   S.nukes=(S.nukes||0)-1;S.nuke65hold=nukeHold()+1;
   try{return _runAct.apply(this,arguments)}catch(e){S.nukes=(S.nukes||0)+1;S.nuke65hold=Math.max(0,nukeHold()-1);throw e}
  }

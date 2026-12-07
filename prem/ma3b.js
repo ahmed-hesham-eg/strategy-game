@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('ma3b.js@20261207220000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('ma3b.js@20261207230000');/*bld*/
 /* ma3b.js (lane ma3b): four MA 3 screens built as parity, own art, own module.
    1 Laws grid + select dialog, 2 Government offices + hire dialog + pip service,
    3 Rankings list (Military Power), 4 Trade history.
@@ -257,8 +257,8 @@ MB.openHist=function(){
  open('hist',h)};
 MB.tf=function(k){TF=TF===k?'all':k;MB.openHist()}; /* T3: Buy and Sell filter. Tapping the active one clears it. */
 MB.rush=function(i){var it=inflight()[i];if(!it)return;var gm=Math.max(2,Math.round((it.paid||1)/250));
- dialog('<div class="mbt" style="margin:6px">'+(RNAME[it.res]||'Delivery')+'</div><div class="bd" style="text-align:center;font-size:13px;padding:12px">'+it.left+' days left. Finish now for '+gm+' prestige?</div><div class="ft"><div class="b" onclick="MA3B.undialog()">Cancel</div><div class="b gold" onclick="MA3B.rushDo('+i+','+gm+')">Instantly '+gm+'</div></div>')};
-MB.rushDo=function(i,gm){var it=inflight()[i];if(!it){undialog();return}if(S.gems<gm){say('Not enough prestige');return}
+ dialog('<div class="mbt" style="margin:6px">'+(RNAME[it.res]||'Delivery')+'</div><div class="bd" style="text-align:center;font-size:13px;padding:12px">'+it.left+' days left. Finish now for '+gm+' gems?</div><div class="ft"><div class="b" onclick="MA3B.undialog()">Cancel</div><div class="b gold" onclick="MA3B.rushDo('+i+','+gm+')">Instantly '+gm+'</div></div>')};
+MB.rushDo=function(i,gm){var it=inflight()[i];if(!it){undialog();return}if(S.gems<gm){say('Not enough gems');return}
  S.gems-=gm;S.q=S.q.filter(function(x){return x!==it});finish(it);undialog();try{updHUD()}catch(e){}MB.openHist()}; /* T1: the play button expedites the delivery for gems. */
 MB.sellAll=function(){
  var tot=0,ls=[];RES.forEach(function(r){var q=Math.floor(S.res[r[0]]||0);if(q>0){var v=Math.round(q*(RPRICE[r[0]]||0)*sellMult());tot+=v;ls.push([r[0],q,v])}});
