@@ -4425,6 +4425,24 @@ R25.pickRes=function(res){if(sellerStock(world()?anchor(res):TR.iso,res,world())
 R25.pickCountry=function(iso){TR.iso=iso;TR.wm=false;renderTrade()};
 R25.pickWorld=function(){TR.wm=true;renderTrade()};
 
+/* Closing a picker comes back to the Trade window, not the map: the trade the player was setting up
+   stays on screen. The X, the backdrop and Escape all take that route. */
+function pickBack(){
+  /* the picker is the only modal whose text opens with its own field name */
+  const isPick=function(){const m=document.querySelector('.mdl');return !!m&&/^(Product|State)/.test((m.innerText||'').trim())};
+  const back=function(){document.removeEventListener('keydown',k,true);closeModal();renderTrade()};
+  const k=function(e){
+    if(e.key!=='Escape')return;
+    if(!isPick()){document.removeEventListener('keydown',k,true);return}
+    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+    back();
+  };
+  document.addEventListener('keydown',k,true);
+  const m=document.querySelector('.mdl');
+  if(m){const xb=m.querySelector('.xb');if(xb)xb.onclick=back}
+  const ov=document.querySelector('.ov');
+  if(ov)ov.addEventListener('click',function(e){if(e.target===ov)back()});
+}
 R25.pickProduct=function(){
   const w=world(),iso=w?anchor(TR.res):TR.iso;
   let h='<div class="bn"><span>Product</span></div><div class="sbody">';
@@ -4437,7 +4455,7 @@ R25.pickProduct=function(){
        +'<span class="rv" style="display:flex;align-items:center;gap:6px">'+fc(own)+(none?noBadge(15):'')+'</span></div>';
     });
   });
-  fmodal(mdl(h+'</div>','min(420px,calc(100% - 16px))'))};
+  fmodal(mdl(h+'</div>','min(420px,calc(100% - 16px))'));pickBack()};
 
 R25.pickState=function(){
   const res=TR.res;
@@ -4460,7 +4478,7 @@ R25.pickState=function(){
      +'<div style="font-size:11px;opacity:.85">Current limit: '+ic('crate',12)+' '+fc(x.lim)+'</div>'
      +'</span></div>';
   });
-  fmodal(mdl(h+'</div>','min(440px,calc(100% - 16px))'))};
+  fmodal(mdl(h+'</div>','min(440px,calc(100% - 16px))'));pickBack()};
 
 const _tu=trUpd;
 trUpd=function(){try{return _tu.apply(this,arguments)}catch(e){try{const el=document.getElementById('trq');if(el)el.focus()}catch(x){}return}};
