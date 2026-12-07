@@ -1,14 +1,14 @@
 {
  "size": "390x844",
  "tree": "/home/sandbox/sg",
- "commit": "2a8b72d",
+ "commit": "d3e6196",
  "data": {
   "vw": 390,
   "vh": 844,
   "nav": {
-   "x": 87,
+   "x": 42.5,
    "y": 674,
-   "w": 216,
+   "w": 305,
    "h": 52,
    "centre": 195,
    "bottomGap": 118

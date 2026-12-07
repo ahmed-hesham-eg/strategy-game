@@ -722,7 +722,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
-<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261207660200"><script src="prem/early60.js?v=20261207660200"></script><!--/early60-->
+<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261207660300"><script src="prem/early60.js?v=20261207660300"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
@@ -4083,22 +4083,21 @@ openQuests=function(){const r=_oq.apply(this,arguments);try{
 /* --- the six emblems, drawn in the same 32x32 space as the rest of the icons --- */
 const B='#f2d79a',D='#7a5410',SW='#fff6d8';
 const EM={
- medal:'<circle cx="16" cy="13" r="8.4" fill="#e8c24a" stroke="'+D+'" stroke-width="1.8"/><path d="M16 8.4l1.7 3.4 3.7.5-2.7 2.6.7 3.7L16 16.9l-3.4 1.7.7-3.7-2.7-2.6 3.7-.5z" fill="'+SW+'"/><path d="M11 20l-3 9 4-2.2 4 2.2 4-2.2 4 2.2-3-9" fill="none" stroke="'+D+'" stroke-width="2" stroke-linejoin="round"/><path d="M6 15c-2 4-2 8 1 11M26 15c2 4 2 8-1 11" fill="none" stroke="#2f6a34" stroke-width="2" stroke-linecap="round"/>',
- chart:'<path d="M4 12l7 6 5-4 8-7" fill="none" stroke="'+SW+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 7h4v4" fill="none" stroke="'+SW+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="8" cy="26" rx="5" ry="2.2" fill="#e8c24a" stroke="'+D+'" stroke-width="1.4"/><ellipse cx="8" cy="23" rx="5" ry="2.2" fill="#f2d79a" stroke="'+D+'" stroke-width="1.4"/><ellipse cx="20" cy="26" rx="5" ry="2.2" fill="#e8c24a" stroke="'+D+'" stroke-width="1.4"/><ellipse cx="20" cy="23" rx="5" ry="2.2" fill="#f2d79a" stroke="'+D+'" stroke-width="1.4"/>',
- dome:'<path d="M16 4c-5 2-8 6-8 11h16c0-5-3-9-8-11z" fill="'+B+'" stroke="'+D+'" stroke-width="1.6"/><path d="M16 4v11" stroke="'+D+'" stroke-width="1"/><rect x="6" y="16" width="20" height="2.6" fill="'+B+'" stroke="'+D+'" stroke-width="1.2"/><path d="M8 19h2.6v7H8zM14.7 19h2.6v7h-2.6zM21.4 19h2.6v7h-2.6z" fill="'+B+'" stroke="'+D+'" stroke-width="1.2"/><rect x="6" y="26" width="20" height="2.4" fill="'+B+'" stroke="'+D+'" stroke-width="1.2"/><path d="M16 1v3" stroke="'+D+'" stroke-width="1.6"/><path d="M16 1h5l-1.4 1.6L21 4h-5z" fill="#c8281e" stroke="#7a1010" stroke-width=".8"/>',
+ medal:'<path d="M16 2.6l4.1 8.4 9.2 1.3-6.7 6.4 1.6 9.1L16 23.4l-8.2 4.4 1.6-9.1-6.7-6.4 9.2-1.3z" fill="#e8c24a" stroke="#5a3c08" stroke-width="1.5" stroke-linejoin="round"/><path d="M16 2.6l4.1 8.4 9.2 1.3-6.7 6.4 1.6 9.1L16 23.4z" fill="#d8ab2e" stroke="none"/><path d="M16 2.6L11.9 11l-9.2 1.3 6.7 6.4-1.6 9.1L16 23.4z" fill="#f6dc86" stroke="none"/><path d="M16 23.4l7.7 4.1-1.6-9.1 6.7-6.4-4.6-.7z" fill="#8a6414" stroke="none" opacity=".85"/><path d="M16 23.4l-7.7 4.1 1.6-9.1-4.9-4.7 3.4-.5z" fill="#a87c1c" stroke="none" opacity=".55"/>',
+ dome:'<path d="M16 4.6l11.4 5.8H4.6z" fill="#f4f4ec" stroke="#33332c" stroke-width="1.3" stroke-linejoin="round"/><rect x="5.4" y="10.4" width="21.2" height="2.8" fill="#e8e8de" stroke="#33332c" stroke-width="1.2"/><path d="M7.6 13.2h2.6v11H7.6zM12.6 13.2h2.6v11h-2.6zM17.4 13.2h2.6v11h-2.6zM22.2 13.2h2.6v11h-2.6z" fill="#f4f4ec" stroke="#33332c" stroke-width="1.1"/><rect x="4.6" y="24.2" width="22.8" height="3.2" fill="#e8e8de" stroke="#33332c" stroke-width="1.2"/><circle cx="16" cy="8.2" r="1.1" fill="#d8b24a" stroke="#7a5410" stroke-width=".8"/>',
  crane:'<path d="M7 29V8h2.6v21z" fill="'+B+'" stroke="'+D+'" stroke-width="1.4"/><path d="M7 8h18v2.4H7z" fill="'+B+'" stroke="'+D+'" stroke-width="1.4"/><path d="M22 10v6" stroke="'+D+'" stroke-width="1.2"/><path d="M22 16l2 2-2 2-2-2z" fill="'+B+'" stroke="'+D+'" stroke-width="1"/><path d="M4 29h12v2H4z" fill="'+D+'"/><path d="M13 20c0-3 6-3 6 0v3h-6z" fill="#f2a63a" stroke="#6b3a08" stroke-width="1.4"/><path d="M11 23h10v1.8H11z" fill="#e08a1a" stroke="#6b3a08" stroke-width="1.2"/>',
- shield:'<path d="M16 3l10 3.4v8c0 6.6-4.4 10.6-10 13-5.6-2.4-10-6.4-10-13v-8z" fill="'+B+'" stroke="'+D+'" stroke-width="1.8"/><path d="M8 20h15l-2 4H10z" fill="#5f6a52" stroke="#20261a" stroke-width="1.2"/><path d="M11 15h8l2 5H9z" fill="#7c8768" stroke="#20261a" stroke-width="1.2"/><path d="M19 16h6" stroke="#20261a" stroke-width="2"/>',
+ hammer:'<path d="M3.2 21.4h9.6v7.4H3.2z" fill="#a8763c" stroke="#3f2410" stroke-width="1.4"/><path d="M6.8 17.2h9v4.2h-9z" fill="#c2925a" stroke="#3f2410" stroke-width="1.4"/><path d="M17.4 20.8h6.6v8H17.4z" fill="#c8402e" stroke="#5a1a12" stroke-width="1.5"/><path d="M17 20.8h7.4" stroke="#f2f2ea" stroke-width="1.4"/><path d="M19.4 4.6l11 6-4.6 8.2-11-6z" fill="#e2e6ea" stroke="#2a2e34" stroke-width="1.8"/><path d="M22.2 12.6l-9.4 6.4" stroke="#b8894e" stroke-width="3.8" stroke-linecap="round"/><path d="M22.2 12.6l-9.4 6.4" stroke="#3a2208" stroke-width="1" stroke-linecap="round"/>',
  flask:'<path d="M12 3h8v8l7 14a3 3 0 01-3 4H8a3 3 0 01-3-4l7-14z" fill="#dff1ff" stroke="#3a6a9a" stroke-width="2"/><path d="M8 22h16l3 4a2 2 0 01-2 3H7a2 2 0 01-2-3z" fill="#e84a3a"/>',
  globe:'<circle cx="15" cy="16" r="10" fill="#4a8fc0" stroke="'+D+'" stroke-width="1.8"/><path d="M5 16h20M15 6c-3.4 3-3.4 17 0 20M15 6c3.4 3 3.4 17 0 20" fill="none" stroke="#dff0ff" stroke-width="1.3"/><path d="M22 22c4-2 7-1 8 1-3-1-5 0-6 2" fill="none" stroke="#3f8a46" stroke-width="2" stroke-linecap="round"/><ellipse cx="24" cy="25" rx="2.4" ry="1.4" fill="#3f8a46" transform="rotate(-25 24 25)"/><ellipse cx="20.6" cy="22.6" rx="2.2" ry="1.3" fill="#2f7a38" transform="rotate(30 20.6 22.6)"/>',
- cg:'<g fill="#cfc7b4" stroke="'+D+'" stroke-width="1.4"><rect x="18.6" y="1.4" width="3.8" height="4" rx="1"/><rect x="18.6" y="15.6" width="3.8" height="4" rx="1"/><rect x="11.5" y="8.5" width="4" height="3.8" rx="1"/><rect x="25.5" y="8.5" width="4" height="3.8" rx="1"/><rect x="13.6" y="3.6" width="3.8" height="3.6" rx="1"/><rect x="23.6" y="13.8" width="3.8" height="3.6" rx="1"/><rect x="23.6" y="3.6" width="3.8" height="3.6" rx="1"/><rect x="13.6" y="13.8" width="3.8" height="3.6" rx="1"/></g><circle cx="20.5" cy="10.5" r="7.4" fill="#cfc7b4" stroke="'+D+'" stroke-width="1.6"/><circle cx="20.5" cy="10.5" r="2.8" fill="'+D+'"/><ellipse cx="11" cy="24.4" rx="8.2" ry="5.2" fill="#d9b45c" stroke="'+D+'" stroke-width="1.6"/><ellipse cx="11" cy="21.8" rx="8.2" ry="5.2" fill="#f2d79a" stroke="'+D+'" stroke-width="1.6"/><circle cx="11" cy="21.8" r="2.2" fill="none" stroke="'+D+'" stroke-width="1.2"/>',
- tmap:'<path d="M3 8l7-3 12 3 7-3v19l-7 3-12-3-7 3z" fill="#efe4c6" stroke="'+D+'" stroke-width="1.5"/><path d="M10 5v19M22 8v19" stroke="'+D+'" stroke-width="1"/><path d="M6 18.4h13l-1.6 3.4H7.6z" fill="#42502a" stroke="#1c2412" stroke-width="1.2"/><rect x="9" y="14.8" width="7" height="3.8" rx="1" fill="#55663a" stroke="#1c2412" stroke-width="1.2"/><path d="M16 16.2h6.4" stroke="#2a331a" stroke-width="1.8"/>',
- hs:'<path d="M4 27l10.6-8.6M28 27l-10.6-8.6" stroke="#e8bd93" stroke-width="6.4" stroke-linecap="round"/><path d="M4 27l10.6-8.6M28 27l-10.6-8.6" stroke="#5a3a1a" stroke-width="1.1" stroke-linecap="round" fill="none"/><rect x="2.2" y="21.4" width="5" height="8.4" rx="1.3" fill="'+B+'" stroke="'+D+'" stroke-width="1.5"/><rect x="24.8" y="21.4" width="5" height="8.4" rx="1.3" fill="'+B+'" stroke="'+D+'" stroke-width="1.5"/><g transform="rotate(-16 12.4 16.4)"><rect x="7.6" y="12.4" width="9.6" height="8" rx="3" fill="#f6d9b6" stroke="#5a3a1a" stroke-width="1.5"/></g><g transform="rotate(16 19.6 16.4)"><rect x="14.8" y="12.4" width="9.6" height="8" rx="3" fill="#dfae80" stroke="#5a3a1a" stroke-width="1.5"/></g><path d="M13.6 14.6l1.6 4.4M16.4 14.2l1.6 4.6M19 14.2l1.6 4.4" stroke="#5a3a1a" stroke-width="1"/>',
+ cg:'<circle cx="20.6" cy="11" r="8.6" fill="#c4c8cc" stroke="#33383e" stroke-width="1.6"/><g fill="#c4c8cc" stroke="#33383e" stroke-width="1.3"><rect x="18.9" y=".4" width="3.4" height="3.6" rx="1"/><rect x="18.9" y="18" width="3.4" height="3.6" rx="1"/><rect x="10.4" y="9.2" width="3.6" height="3.4" rx="1"/><rect x="27.2" y="9.2" width="3.6" height="3.4" rx="1"/><rect x="12.6" y="3.4" width="3.4" height="3.4" rx="1"/><rect x="25.2" y="15" width="3.4" height="3.4" rx="1"/><rect x="25.2" y="3.4" width="3.4" height="3.4" rx="1"/><rect x="12.6" y="15" width="3.4" height="3.4" rx="1"/></g><circle cx="20.6" cy="11" r="3.4" fill="#7f858c" stroke="#33383e" stroke-width="1.2"/><ellipse cx="11" cy="24.6" rx="8.2" ry="5.2" fill="#d9a83a" stroke="#6b4a10" stroke-width="1.6"/><ellipse cx="11" cy="21.8" rx="8.2" ry="5.2" fill="#f2cf6a" stroke="#6b4a10" stroke-width="1.6"/><circle cx="11" cy="21.8" r="2.2" fill="none" stroke="#6b4a10" stroke-width="1.2"/>',
+ tmap:'<path d="M3 8l7-3 12 3 7-3v19l-7 3-12-3-7 3z" fill="#93b866" stroke="#2e3a1c" stroke-width="1.5"/><path d="M10 5v19M22 8v19" stroke="#2e3a1c" stroke-width="1"/><path d="M4.6 12c2 1.4 4.4 1.2 6-.4M13 21.6c2.2-1.6 4.6-1.8 6.4-.6" stroke="#6b9440" stroke-width="1.6" fill="none"/><path d="M5.4 18h13.4l-1.8 3.8H7.4z" fill="#232b1a" stroke="#cfd8b0" stroke-width="1.1"/><rect x="8.4" y="14.2" width="7.4" height="4.1" rx="1" fill="#33402a" stroke="#cfd8b0" stroke-width="1.1"/><path d="M15.8 15.9h6.8" stroke="#cfd8b0" stroke-width="1.9"/>',
+ hs:'<circle cx="16" cy="20.2" r="10.2" fill="#3f8f8a" stroke="#1b4240" stroke-width="1.5"/><path d="M6 16.4c3.2 2 6.8 2 10 0M5.6 22.4c3.4 2 7 2 10.4 0" stroke="#79c8c0" stroke-width="1.2" fill="none"/><path d="M4.6 26.4l5.4-6.6" stroke="#f0b8a8" stroke-width="4.4" stroke-linecap="round"/><path d="M27.4 26.4l-5.4-6.6" stroke="#f0b8a8" stroke-width="4.4" stroke-linecap="round"/><path d="M4.6 26.4l5.4-6.6M27.4 26.4l-5.4-6.6" stroke="#2a1408" stroke-width="1.7" stroke-linecap="round" fill="none"/><path d="M10.6 12.4c-1.8 0-3 1.4-3 3.2v3.6c0 1.8 1.2 3.2 3 3.2h10.8c1.8 0 3-1.4 3-3.2v-3.6c0-1.8-1.2-3.2-3-3.2z" fill="#f2bcab" stroke="#2a1408" stroke-width="2.1"/><path d="M11.4 12.4v-1.6c0-1 .8-1.8 1.8-1.8s1.8.8 1.8 1.8v1.6M19 12.4v-1.6c0-1 .8-1.8 1.8-1.8s1.8.8 1.8 1.8v1.6" fill="#f2bcab" stroke="#2a1408" stroke-width="1.6"/><path d="M16 13.4v8.8M11.8 16.6h8.4M11.8 19.2h8.4" stroke="#2a1408" stroke-width="1.4"/>',
 };
 const NAV22=[
  ['medal','Leader and missions','openQuests()','q'],
  ['cg','Market and trade','openTrade()','e'],
  ['dome','Government','openGov()','g'],
- ['crane','Construction','openBuild()','b'],
+ ['hammer','Construction','openBuild()','b'],
  ['tmap','Military','openArmy()',''],
  ['hs','Diplomacy','openEmbassy()','']];
 const st=document.createElement('style');
@@ -4151,11 +4150,13 @@ updHUD=function(){const r=_uh.apply(this,arguments);try{if(!document.querySelect
       const it=b.querySelector('i');if(it)it.style.width=v+'%'})}}catch(e){}return r};
 window.RIB22={EM,NAV22,bar:bar22,refresh:function(){setNav(null)}};
 /* pk125i (G17): ref36's medallion row. Four gold discs sit above the round row, engraved dark brown on gold rather
-   than coloured, and they are not one per tile: the ref puts the diamond over the star, the smiley over the gap
-   between the coins+gear tile and the capitol, the pin over the hammer and the skull over the tank-on-a-map. Ours
-   follows those anchors by control, not by spacing, so the row can change under it (G26) without moving the row's
-   meaning: diamond on the star (leader), smiley on the gap after the star (approval), pin on the hammer (map layers),
-   skull on the fifth tile (war). Sizes come off ref36: 50px disc on a 47px tile, centres 65px above the tile centres.
+   than coloured. They are NOT one per tile and they are not anchored to tiles: the ref draws four discs as their own
+   evenly spaced cluster over a six-tile row, and ours is placed the same way, from the row's mid-point at the ref's
+   pitch. Measured off ref36 at 8x (r36_lift8x.png): tile diameter 55px on a 102px tile pitch, disc diameter 56px on
+   a 70px disc pitch, disc centre 69px above the tile centre = 1.25 tile diameters centre to centre, which is 0.75 of
+   a tile above the tile's top edge. Against the tile centres the diamond sits 39.5px right of the star, the smiley
+   4.5px left of the capitol, the pin 4.5px right of the crane and the skull 14.5px right of the tank: that offset is
+   inherent to the ref's spacing, not a regression. Each disc opens its own panel; none of them is anchored to a tile.
    Every one opens a panel that exists in this tree - treasury, government (approval), map layers, the war screen -
    so none is parked. */
 (function(){try{
@@ -4166,7 +4167,11 @@ window.RIB22={EM,NAV22,bar:bar22,refresh:function(){setNav(null)}};
   +'<circle cx="20" cy="20" r="15.6" fill="none" stroke="#a9772a" stroke-opacity=".45" stroke-width=".9"/>'
   +'<g fill="#4a3410" stroke="#4a3410" stroke-width=".9" stroke-linejoin="round" stroke-linecap="round">'+g+'</g></svg>'};
  var ART={
-  dia:'<path d="M20 9.8l7 6-7 15.4-7-15.4z" fill="none" stroke-width="1.8"/>'+'<path d="M13 15.8h14M16.4 15.8L20 9.8l3.6 6M16.4 15.8L20 31.2l3.6-15.4" fill="none" stroke-width="1.1"/>',
+  dia:'<path d="M20 8.2l8.6 7.4-8.6 16.4-8.6-16.4z" fill="#f7dc93" stroke-width="2.5"/>'
+      +'<path d="M11.4 15.6h17.2" fill="none" stroke-width="2.3"/>'
+      +'<path d="M15.2 15.6L20 8.2l4.8 7.4M15.2 15.6L20 32l4.8-16.4" fill="none" stroke-width="1.9"/>'
+      +'<path d="M20 8.2v7.4" fill="none" stroke-width="1.5"/>'
+      +'<path d="M12.6 15.6L20 22.4l7.4-6.8" fill="#fbeec2" stroke="none" opacity=".55"/>',
   smi:'<circle cx="20" cy="20" r="8.2" fill="none" stroke-width="2.3"/><circle cx="17" cy="17.8" r="1.5" stroke="none"/>'
       +'<circle cx="23" cy="17.8" r="1.5" stroke="none"/><path d="M16.2 21.6q3.8 4 7.6 0" fill="none" stroke-width="2.1"/>',
   pin:'<path d="M20 8.6c3.2 0 5.8 2.6 5.8 5.8 0 4.3-5.8 9.8-5.8 9.8s-5.8-5.5-5.8-9.8c0-3.2 2.6-5.8 5.8-5.8z"/>'
@@ -4198,14 +4203,27 @@ window.RIB22={EM,NAV22,bar:bar22,refresh:function(){setNav(null)}};
   var br0=bot?bot.getBoundingClientRect():nav.getBoundingClientRect();
   var tr0=tiles[0].getBoundingClientRect();
   var tw=tr0.width||34;
-  var size=Math.round(tw*1.06);
-  var lift=Math.round(tw*1.38);          /* 65/47 of the tile */
+  /* pk126: the row's pitch and the medallions' size, pitch and lift are the verifier's 8x numbers off ref36.
+     Ref: tiles 69 across on a 90.5 pitch (0.76), discs 56/56/56/54 on a 70 pitch, disc centre 40.5 above the
+     tile's top edge with a 13px disc-to-tile gap. As ratios of the tile: disc 0.81, disc pitch 0.77 of the tile
+     pitch, centre 0.59 of a tile above the tile's top, gap 0.19. Built from the ratios, so 1280/tile46 gives
+     disc 37, pitch 47, lift 27, gap 9, span 178 and 390/tile40 gives disc 32, pitch 41, lift 24, gap 8, span 155. */
+  var size=Math.round(tw*0.81);
+  var lift=Math.round(tw*0.59);
+  /* the row's pitch: the ref's 0.76 tile-to-pitch ratio, capped by the band the row actually has on screen */
+  var navp=nav.getBoundingClientRect();
+  var blEl=document.getElementById('bl'), brEl=document.getElementById('br');
+  var avail=window.innerWidth*0.94;
+  try{if(blEl&&brEl){var band=brEl.getBoundingClientRect().left-blEl.getBoundingClientRect().right-14;if(band>tw*4.2)avail=band}}catch(e){}
+  var wantPitch=Math.round(tw/0.76);
+  var maxPitch=Math.floor((avail-tw)/5)+tw;
+  var pitch=Math.max(tw+2,Math.min(wantPitch,maxPitch));
+  if(nav.style.getPropertyValue('gap')!==(pitch-tw)+'px')nav.style.setProperty('gap',(pitch-tw)+'px','important');
   /* ref36: the four discs are their own evenly spaced cluster over the row, not one per tile. Row tile centres
      565..1055, medallion centres 710, 770, 840, 910 - a 65px spacing on a 98px tile pitch, centred on the row. */
   var r0=tiles[0].getBoundingClientRect(), rl=tiles[tiles.length-1].getBoundingClientRect();
-  var mid=(r0.left+r0.width/2+rl.left+rl.width/2)/2;
-  var pitch=tiles.length>1?((rl.left+rl.width/2)-(r0.left+r0.width/2))/(tiles.length-1):tw;
-  var gap=size*1.30;   /* ref36: 50px disc, 65px centre spacing */
+  var mid=(r0.left+r0.width/2+rl.left+rl.width/2)/2;   /* ref's own cluster centre is 7 ref px right of the row's: centred here */
+  var gap=Math.round(pitch*0.77);   /* ref36: disc pitch 70 on a tile pitch 90.5 */
   var out='';
   MED.forEach(function(m,i){
    var cx=mid+(i-1.5)*gap;
@@ -6710,7 +6728,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261207660200';
+window.BUILD50='20261207660300';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -7124,7 +7142,7 @@ function notes(){try{
  if(!pre)return;
  var d=document.createElement('div');d.id='notesbar';d.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:99999;background:#1f4f5c;color:#fff;border:2px solid #d8b24a;border-radius:10px;padding:10px 14px;font:13px/1.4 Georgia,serif;width:min(560px,calc(100% - 24px));max-height:calc(100vh - 40px);overflow:auto;box-sizing:border-box;box-shadow:0 4px 14px rgba(0,0,0,.6)';
  d.innerHTML='<span style="display:block;line-height:1.35"><b>New in this build</b><br>'
-  +'A tap on the country picker now selects the country you aimed at, on a phone or on a wide screen, even when the map starts zooming under your finger. The date sits on its own line above the playback buttons, and the treasury and quests tiles draw the reference chest and book.<br>'
+  +'Four gold medallions now sit above the round row, and each opens a screen: the diamond the treasury, the smiley the government, the pin the map layers, the skull the war room. The round row follows the reference - market, government, construction, army, diplomacy - with progress bars under the market and the hammer, and the two tiles that used to sit there have moved rather than gone: research is the flask in the left grid and diplomacy is the handshake. The gift has moved down the right edge to where the reference puts it.<br>'
   +'GAPS: 12 open.<br>'
   +'Next: the two parked controls on the right edge, then a proper storage model for resources.</span>';
  var x=document.createElement('button');x.textContent='Got it';x.style.cssText='font:bold 13px Georgia,serif;padding:6px 14px;border-radius:7px;border:1px solid #6a4a10;background:#f2c24a;color:#2a1a00;min-height:32px;margin-top:6px';x.onclick=function(){d.remove()};d.appendChild(x);
@@ -7234,7 +7252,7 @@ window.addEventListener('load',function(){var t0=Date.now(),go=false;
 
 
 
-<!--map3--><script src="map3/map3.js?v=20261207660200"></script><script src="map3/dossier3.js?v=20261207660200"></script><script src="map3/fix3.js?v=20261207660200"></script><!--/map3-->
+<!--map3--><script src="map3/map3.js?v=20261207660300"></script><script src="map3/dossier3.js?v=20261207660300"></script><script src="map3/fix3.js?v=20261207660300"></script><!--/map3-->
 
 
 
@@ -8193,17 +8211,17 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END--><script src="prem/p3.js?v=20261207660200"></script>
-<script src="prem/nuc65.js?v=20261207660200"></script>
-<script src="prem/res71.js?v=20261207660200"></script>
-<script src="prem/battle73.js?v=20261207660200"></script>
-<script src="prem/setup73.js?v=20261207660200"></script>
+</script><!--L4-END--><script src="prem/p3.js?v=20261207660300"></script>
+<script src="prem/nuc65.js?v=20261207660300"></script>
+<script src="prem/res71.js?v=20261207660300"></script>
+<script src="prem/battle73.js?v=20261207660300"></script>
+<script src="prem/setup73.js?v=20261207660300"></script>
 
 
 
 
 
-<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261207660200"><script src="prem/ui70.js?v=20261207660200"></script><!--/UI70-->
+<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261207660300"><script src="prem/ui70.js?v=20261207660300"></script><!--/UI70-->
 
 
 
@@ -9988,7 +10006,7 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207660200"><link rel="stylesheet" href="prem/kit60.css?v=20261207660200"><link rel="stylesheet" href="prem/look1.css?v=20261207660200"><script src="prem/strings_en.js?v=20261207660200"></script><script src="prem/prem_data.js?v=20261207660200"></script><script src="prem/prem60.js?v=20261207660200"></script><script src="prem/kit60.js?v=20261207660200"></script><script src="prem/end60.js?v=20261207660200"></script><script src="prem/sum13.js?v=20261207660200"></script><script src="prem/ma3b.js?v=20261207660200"></script><script src="prem/un80.js?v=20261207660200"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207660300"><link rel="stylesheet" href="prem/kit60.css?v=20261207660300"><link rel="stylesheet" href="prem/look1.css?v=20261207660300"><script src="prem/strings_en.js?v=20261207660300"></script><script src="prem/prem_data.js?v=20261207660300"></script><script src="prem/prem60.js?v=20261207660300"></script><script src="prem/kit60.js?v=20261207660300"></script><script src="prem/end60.js?v=20261207660300"></script><script src="prem/sum13.js?v=20261207660300"></script><script src="prem/ma3b.js?v=20261207660300"></script><script src="prem/un80.js?v=20261207660300"></script><!--/prem60-->
 <style id="xb83">/* pk83: the X sits inside the dialog box instead of hanging off the corner, where an ancestor clipped it and the top bar took the press. Last rule in the page, so it wins over the corner offsets set earlier. */
 html body .dlg .xb,html body .dlg.sheet>.xb{top:6px!important;right:6px!important}
 @media (max-width:600px){
@@ -10062,9 +10080,9 @@ html body .dlg.bdlg,html body .dlg.armydlg,html body .dlg.res,html body .dlg.mil
   var hr=document.getElementById('hudr'),mw=document.getElementById('mapw');
   if(!hr||!mw)return;
   var h=mw.getBoundingClientRect().height;if(!h)return;
-  var giftTop=Math.round(h*0.347),newsTop=Math.round(h*0.625);
+  var giftTop=Math.round(h*0.204),newsTop=Math.round(h*0.629);   /* ref36: gift 20.4% of frame height, newspaper 62.9% */
   hr.style.top=giftTop+'px';
-  var k=hr.children;if(k.length>1){var g=newsTop-giftTop-k[0].getBoundingClientRect().height;k[1].style.marginTop=Math.max(6,g)+'px'}
+  var k=hr.children;if(k.length>1){var gp=parseFloat(getComputedStyle(hr).rowGap)||0;var g=newsTop-giftTop-k[0].getBoundingClientRect().height-gp;k[1].style.marginTop=Math.max(0,Math.round(g))+'px'}
  }
  window.place125=place;window.addEventListener('resize',place);
  [200,600,1500,3000].forEach(function(t){setTimeout(place,t)});
