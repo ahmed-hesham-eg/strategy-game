@@ -1562,7 +1562,11 @@ let MW=844,MH=316;const appEl=$('#app'),mapw=$('#mapw'),FL=$('#fl'),F1=$('#f1'),
 function measure(){const r=mapw.getBoundingClientRect();if(r.width<10)return;const ch=Math.abs(r.width-MW)>1||Math.abs(r.height-MH)>1;MW=r.width;MH=r.height;if(ch){const m=$('#map');m.setAttribute('viewBox','0 0 '+MW+' '+MH);clampV();drawMap()}}
 new ResizeObserver(measure).observe(mapw);
 /* dialogs */
-function dlg(inner,o){o=o||{};return '<div class="ov" onclick="if(event.target===this)closeMain()"><div class="dlg'+(o.cls?' '+o.cls:'')+'" style="width:'+(o.w||'min(640px,calc(100% - 16px))')+'">'+inner+(o.nox?'':'<div class="xb" onclick="closeMain()">'+ic('x',16)+'</div>')+'</div></div>'}
+/* One level back, one function, every way out of a window: the modal on top first, then the main window.
+   The X used to call closeMain while Escape reached closeModal, so with a modal open the X closed the
+   window underneath the one the player was looking at - the "the sheet will not close" reports. */
+function backOne(){try{if(document.querySelector('.mdl')){closeModal();return}}catch(e){}closeMain()}
+function dlg(inner,o){o=o||{};return '<div class="ov" onclick="if(event.target===this)backOne()"><div class="dlg'+(o.cls?' '+o.cls:'')+'" style="width:'+(o.w||'min(640px,calc(100% - 16px))')+'">'+inner+(o.nox?'':'<div class="xb" onclick="backOne()">'+ic('x',16)+'</div>')+'</div></div>'}
 function fshow(name,html,o){o=o||{};CUR={name,o};closeLegacy();const t=o.full?FL:F1;FL.innerHTML='';F1.innerHTML='';t.innerHTML=html;t.style.display='block';(o.full?F1:FL).style.display='none';appEl.classList.toggle('fullmode',!!o.full);setNav(o.group||null,o.tab||0);S.mode=o.mode||'res';updHUD()}
 function closeLegacy(){}
 function closeMain(){appEl.classList.remove('fullmode');CUR=null;closeLegacy();FL.innerHTML='';F1.innerHTML='';FL.style.display='none';F1.style.display='none';F2.innerHTML='';F2.style.display='none';setNav(null);S.mode='res';updHUD()}
@@ -9575,6 +9579,7 @@ var st=document.createElement('style');st.id='m9dlg7';st.textContent=[
 ].join('');document.head.appendChild(st);
 }catch(e){console.log('m9dlg7',e)}})();
 </script>
+
 
 
 
