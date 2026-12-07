@@ -46,6 +46,31 @@ def press(b, js_rect, what):
     time.sleep(.45)
     return True
 
+# the explanation's own body is what constrains its layout, so the gate measures the body, not the window
+LAYOUT = """(function(){
+ function R(e){var r=e.getBoundingClientRect();return {l:r.left,t:r.top,r:r.right,b:r.bottom,w:r.width,h:r.height}}
+ var body=document.getElementById('p11body');
+ // the grid lives on an inner wrapper so a container query can restyle it; a build without that wrapper is
+ // measured on the body itself, so the check fails on the layout it is testing, not on a missing element
+ var g=document.getElementById('p11grid')||body;
+ if(!body)return JSON.stringify({missing:true});
+ var cols=getComputedStyle(g).gridTemplateColumns||'';
+ var para=document.getElementById('p11prices');
+ var sign=document.querySelector('.p97sign');
+ var texts=[].slice.call(document.querySelectorAll('.atk .ahd *')).filter(function(e){
+   return e.children.length===0 && (e.textContent||'').trim()!=='' && e.getBoundingClientRect().height>0;});
+ var boxes=texts.map(function(e){return {t:(e.textContent||'').trim().slice(0,24),r:R(e)}});
+ if(sign) boxes.push({t:'(signer)',r:R(sign)});
+ var ov=[];
+ for(var i=0;i<boxes.length;i++)for(var j=i+1;j<boxes.length;j++){
+   var a=boxes[i].r,c=boxes[j].r;
+   if(a.l<c.r-1 && c.l<a.r-1 && a.t<c.b-1 && c.t<a.b-1) ov.push(boxes[i].t+' / '+boxes[j].t);}
+ return JSON.stringify({vw:innerWidth,cw:body.clientWidth,sw:body.scrollWidth,
+   cols:cols,ncols:cols.split(/\s+/).filter(function(x){return x;}).length,
+   paraW:para?Math.round(R(para).w):0,paraH:para?Math.round(R(para).h):0,
+   overlaps:ov,signTop:sign?Math.round(R(sign).t):null,
+   ahdB:Math.round(R(document.querySelector('.atk .ahd')).b)});})()"""
+
 RECT_ATGO = """(function(){var e=document.getElementById('atgo');if(!e)return null;var r=e.getBoundingClientRect();
  return {l:r.left,t:r.top,w:r.width,h:r.height}})()"""
 
@@ -210,6 +235,36 @@ def main():
         b.ev("openAttack('CAN')"); time.sleep(.7)
         b.ev("S.units.inf=Math.max(S.units.inf||0,1000);atSet('inf',100)"); time.sleep(.3)
 
+
+
+        # 8. the explanation stacks on its own body width, and no header line prints over another
+        #    The sheet's dialog is 810 wide at a 1280 window, 506 at 800 and 247 at 390, so a breakpoint on the
+        #    viewport left three columns in a 498px body at 800 and the paragraph became a ribbon. The rule now
+        #    queries #p11body itself. Each width below is checked for what it should be, not for one shape.
+        #    Section 7 leaves the dialog's wrapper hidden, so this section starts from a clean load of the page
+        #    rather than from that state: a measurement taken through a hidden wrapper reads 0 wide and would
+        #    pass a "nothing overlaps" check on an empty screen.
+        b.go('http://127.0.0.1:%d/index.html' % a.port, 6.0)
+        b.ev("var s=document.getElementById('start');if(s)s.style.display='none';")
+        b.ev("AT.iso='CAN';AT.u={};renderAttack()"); time.sleep(.9)
+        b.ev("S.cbok47=1;S.units.inf=Math.max(S.units.inf||0,1000);atSet('inf',100)"); time.sleep(.4)
+        for w, h in ((390, 844), (800, 600), (1280, 720)):
+            b.view(w, h); time.sleep(.5)
+            b.ev("(function(){try{closeModal()}catch(e){}})()"); time.sleep(.3)
+            b.ev("SET73.info()"); time.sleep(.8)
+            raw = b.ev(LAYOUT)
+            g3 = json.loads(raw) if isinstance(raw, str) and raw.startswith('{') else {'raw': raw}
+            check('the explanation is on screen to measure at %dx%d' % (w, h),
+                  not g3.get('missing') and g3.get('cw'), g3)
+            want = 1 if (g3.get('cw') or 0) < 560 else 3
+            check('the explanation is %d column(s) in a %spx body at %dx%d' % (want, g3.get('cw'), w, h),
+                  g3.get('ncols') == want, g3)
+            check('the paragraph column is at least 180px wide at %dx%d' % (w, h),
+                  (g3.get('paraW') or 0) >= 180, g3)
+            check('the body clips nothing sideways at %dx%d' % (w, h),
+                  (g3.get('sw') or 0) <= (g3.get('cw') or 0), g3)
+            check('no header line prints over another at %dx%d' % (w, h), g3.get('overlaps') == [], g3)
+        b.ev("(function(){try{closeModal()}catch(e){}})()"); time.sleep(.3)
 
         try:
             b.shot('deploy-cost')

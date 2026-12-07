@@ -32,6 +32,11 @@ try{var st=document.createElement('style');st.id='s73css';st.textContent=[
     signer line under it puts the first card top at 101, which is exactly the frame's first card top, and the
     frame's own fifth card then clips against the footer plate by about 6px - parity, not a regression. */
  'html body .atk .ahd{height:81px!important;min-height:81px!important;align-items:center}',
+ /* 81px is the frame's geometry at a desktop width, where the odds line and its losses sub-line fit in two rows. On a
+    phone they wrap to four and the box overflowed onto the signer line below it, so the attack-force line, the losses
+    line and "Signed:" printed over each other. Under 700 the box grows to its content instead: the header is taller on
+    a phone and nothing overlaps. The 101 measurement is a desktop measurement and is unchanged. */
+ '@media (max-width:700px){html body .atk .ahd{height:auto!important;min-height:81px!important}}',
  'html body .atk .odds{height:auto!important;min-height:32px;padding-top:2px;padding-bottom:4px;overflow:visible}',
  /* ref01 measured: a unit card is 75 tall with a 5px gap under it, so nine rows sit in a 396px roster and the
     ninth is fully visible. Ours was a 68 card plus a 23 gap - the gap was the per-row Limit caption this file
@@ -207,7 +212,7 @@ window.SET73.set=function(i){
 function info(){
  var parts=UNITS.filter(function(u){return (AT.u[u.id]||0)>0});
  var s=sumOf();
- var h='<div class="bn"><span>Attack cost</span></div><div class="mbody" id="p11body" style="max-height:56vh;overflow:auto">'
+ var h='<div class="bn"><span>Attack cost</span></div><div class="mbody" id="p11body" style="max-height:56vh;overflow:auto"><div id="p11grid">'
   +'<p class="pt" style="font-size:11px">Gold is the only charge: 1% of the units you send times their values. No iron, food or oil comes off the stock.</p>'
   +'<div class="p11rows">'
   +(parts.length?parts.map(function(u){return '<div class="row" style="height:22px;font-size:11px;white-space:nowrap"><span>'+u.n+' '+fmt(AT.u[u.id])+' \u00d7 '+u.pw+' = '+fmt(AT.u[u.id]*u.pw)+'</span></div>'}).join('')
@@ -215,16 +220,21 @@ function info(){
      :'<p class="pt" style="font-size:12px">No units chosen yet.</p>')
   +(function(){var cs=atCost()||{},rows='';Object.keys(cs).forEach(function(k){rows+='<div class="row" style="height:22px;font-size:11px;white-space:nowrap"><span>'+k.charAt(0).toUpperCase()+k.slice(1)+' '+fc(cs[k])+'</span></div>'});return rows})()
   +'</div>'
-  +'<style>html body #p11body{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:10px;padding-bottom:12px}'
-  +'html body #p11body>p{margin:0;min-width:0}html body #p11body>.p11rows{min-width:0}'
-  +'@media (max-width:560px){html body #p11body{grid-template-columns:minmax(0,1fr)}}</style>'
+  /* The thing that constrains this layout is the BODY's width, not the viewport's: at an 800 viewport the dialog is
+     506 wide, so a viewport media query left three columns inside 498px and the paragraph became a ribbon of two or
+     three words per line. #p11body is now the query container, so the layout stacks whenever the body itself is under
+     560, whatever the window is doing. */
+  +'<style>html body #p11body{container-type:inline-size;padding-bottom:12px}'
+  +'html body #p11grid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:10px}'
+  +'html body #p11grid>p{margin:0;min-width:0}html body #p11grid>.p11rows{min-width:0}'
+  +'@container (max-width:560px){html body #p11grid{grid-template-columns:minmax(0,1fr)}}</style>'
   /* The BASE value of a type is the number MA 3 prints on its own unit card. Unit research raises it at runtime:
      tech22() in research22.js multiplies pw by 1 + the research per cent, so u.pw0 is the base and u.pw is the value
      in force. This paragraph states the base values and says so, because a list typed from u.pw would freeze whatever
      the researching player happened to hold and read wrong in every other save - which is exactly how the typed
      version came to say 2 and 23 while the row above it showed 2.4 and 23.92. */
   +'<p class="pt" id="p11prices" style="font-size:11px">The values are the ones MA 3 prints on its unit cards - Infantry 2, Cannons 23, APC 53, Helicopters 144, Bombers 257 - raised by unit research, so the rows show the value in force. Tanks is 91 here and the one frame we have reads 100 with a digit hidden, so we claim neither. The formula is ours: the footage does not show how MA 3 computes its cost, and there the cost rose while the troops fell. MA 3 also prints a second figure beside its gold; we cannot identify it, so this build charges gold only.</p>'
-  +'</div><div class="mfoot"><div class="btn green" style="height:44px;min-width:90px" onclick="closeModal()">Close</div></div>';
+  +'</div></div><div class="mfoot"><div class="btn green" style="height:44px;min-width:90px" onclick="closeModal()">Close</div></div>';
  fmodal(mdl(h,'min(480px,calc(100% - 16px))'));
 }
 
