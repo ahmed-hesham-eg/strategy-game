@@ -7123,8 +7123,8 @@ function notes(){try{
  var d=document.createElement('div');d.id='notesbar';d.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:99999;background:#1f4f5c;color:#fff;border:2px solid #d8b24a;border-radius:10px;padding:10px 14px;font:13px/1.4 Georgia,serif;width:min(560px,calc(100% - 24px));max-height:calc(100vh - 40px);overflow:auto;box-sizing:border-box;box-shadow:0 4px 14px rgba(0,0,0,.6)';
  d.innerHTML='<span style="display:block;line-height:1.35"><b>New in this build</b><br>'
   +'A tap on the country picker now selects the country you aimed at, on a phone or on a wide screen, even when the map starts zooming under your finger. The date sits on its own line above the playback buttons, and the treasury and quests tiles draw the reference chest and book.<br>'
-  +'GAPS: 14 open.<br>'
-  +'Next: the medallion row, the right-edge column and the round tile set, then a proper storage model for resources.</span>';
+  +'GAPS: 13 open.<br>'
+  +'Next: the right-edge column and the round tile set, then a proper storage model for resources.</span>';
  var x=document.createElement('button');x.textContent='Got it';x.style.cssText='font:bold 13px Georgia,serif;padding:6px 14px;border-radius:7px;border:1px solid #6a4a10;background:#f2c24a;color:#2a1a00;min-height:32px;margin-top:6px';x.onclick=function(){d.remove()};d.appendChild(x);
  d.onclick=function(){d.remove()};
  document.body.appendChild(d)}catch(e){}}
@@ -10048,4 +10048,24 @@ html body .dlg.bdlg,html body .dlg.armydlg,html body .dlg.res,html body .dlg.mil
  width:calc(100vw - 60px)!important;max-width:calc(100vw - 60px)!important;margin-left:auto!important;margin-right:auto!important}
 }
 </style>
+<script>
+/* pk125j G18 - right-edge column. ref36 puts the gift at y250/720 (34.7%) and the newspaper at y450/720 (62.5%) of the map height; ours sat both at the top. Placed by measured fraction, not by eye. The ref's percentage tile (y260-300, 57:19 pill at y307-325) and TV (y355-415) are drawn in window.PARK125 and never inserted: there is no offer state and no ad system in the tree, so showing them would be dead controls. GAPS G18. */
+(function(){
+ var ART={
+  pct:'<svg viewBox="0 0 44 44" width="34" height="34"><rect x="4" y="10" width="36" height="24" rx="4" fill="#f6e6b4" stroke="#7d5514" stroke-width="2"/><text x="22" y="27" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#5a3a08" text-anchor="middle">%</text><rect x="6" y="34" width="32" height="8" rx="4" fill="#2a1e0a" stroke="#7d5514" stroke-width="1"/><text x="22" y="41" font-family="Georgia,serif" font-size="6" fill="#f0d89a" text-anchor="middle">57:19</text></svg>',
+  tv:'<svg viewBox="0 0 44 40" width="34" height="30"><rect x="4" y="6" width="36" height="26" rx="3" fill="#3a3a44" stroke="#1c1c22" stroke-width="2"/><rect x="8" y="10" width="28" height="18" fill="#7ab0d8"/><path d="M14 40h16M22 32v8" stroke="#1c1c22" stroke-width="3"/><path d="M19 15l10 4-10 4z" fill="#fff"/></svg>'
+ };
+ window.PARK125={ART:ART,why:'percentage needs an offer state, TV needs an ad system - neither exists in the tree'};
+ function place(){
+  var hr=document.getElementById('hudr'),mw=document.getElementById('mapw');
+  if(!hr||!mw)return;
+  var h=mw.getBoundingClientRect().height;if(!h)return;
+  var giftTop=Math.round(h*0.347),newsTop=Math.round(h*0.625);
+  hr.style.top=giftTop+'px';
+  var k=hr.children;if(k.length>1){var g=newsTop-giftTop-k[0].getBoundingClientRect().height;k[1].style.marginTop=Math.max(6,g)+'px'}
+ }
+ window.place125=place;window.addEventListener('resize',place);
+ [200,600,1500,3000].forEach(function(t){setTimeout(place,t)});
+})();
+</script>
 </body></html>
