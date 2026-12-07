@@ -76,6 +76,22 @@ def main():
               d.get('strip') is False and d.get('depTxt') is False, {'strip': d.get('strip'), 'text': d.get('depTxt')})
         sg = d.get('sign') or {}
         check('the signer line is present', bool(sg), sg)
+        def sign_count():
+            return b.ev("document.querySelectorAll('.atk .p97sign').length")
+        check('exactly one signer line is drawn, not one per render path', sign_count() == 1, sign_count())
+        # re-render twice: a per-render append would leave three here, which is how this shipped once
+        b.ev("renderAttack()"); time.sleep(.4)
+        b.ev("renderAttack()"); time.sleep(.4)
+        check('two more renders still leave exactly one signer line', sign_count() == 1, sign_count())
+        # REPLACE, not guard. The signer's name lives inside prem/p3.js's closure (fig is not reachable from
+        # here), so the gate proves the property that separates the two implementations instead of the name:
+        # a guard leaves the same node in place, a replace puts a new one there. Same count either way, so
+        # counting alone cannot tell them apart - node identity can.
+        b.ev("window.__signNode1=document.querySelector('.atk .p97sign')")
+        b.ev("P3CH2.sign()"); time.sleep(.3)
+        same = b.ev("(function(){var n=document.querySelector('.atk .p97sign');return !!n&&n===window.__signNode1})()")
+        check('signing again replaces the line instead of returning early on the old one', same is False, same)
+        check('and still leaves exactly one line', sign_count() == 1, sign_count())
         check('the signer line is one ~20px line, not two 69px chips', 0 < (sg.get('h') or 0) <= 24, sg.get('h'))
         check('it names the signer and the stance', 'Signed:' in (sg.get('txt') or '') and len((sg.get('txt') or '').split()) >= 3, sg.get('txt'))
         check('the cost of an overrule is in its tooltip', 'overruling' in (sg.get('title') or '').lower(), sg.get('title'))

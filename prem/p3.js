@@ -3536,6 +3536,12 @@ wrap1('openAttack',function(o,a){
 function signAttack(){
  try{const box=document.querySelector('.atk');if(!box)return;
   const f=fig('gen'),st=stance('gen');
+  /* REPLACE, not guard. This function is called from the screen's own render now as well as from the moment an
+     order is signed, so more than one call can land on one screen; a guard that returned early when a line
+     already existed would also be wrong for a different reason - the signer changes when a general is refused,
+     replaced or reshuffled, and a guard would leave the old name on screen next to a new signer. Every call
+     removes what is there and draws the line for whoever signs now. */
+  [].slice.call(box.querySelectorAll('.p97sign')).forEach(function(x){if(x.parentNode)x.parentNode.removeChild(x)});
   const d=document.createElement('div');d.className='p97sign';
   /* One line, 20px, not two 69px chips: ref01 has no signed line at all, but this one is not decoration. allow()
      below refuses an order from a general whose loyalty is under DOUBT, and the only way out is an overrule that
