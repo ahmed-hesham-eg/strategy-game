@@ -21,6 +21,8 @@ A screen's parity verdict is a pixel diff against the reference: the differing p
 - **Compare the panel, not the whole frame.** The map, the top bar and the save state differ by design, so a whole-frame diff measures the state rather than the screen.
 - **Where game state touches a figure, pin it or exclude it.** Either reproduce the reference's visible values with a fixture, or exclude that region from the comparison and say which region and why, in the same breath as the number.
 
+**The ruler is part of the number (main, 2026-12-07, settling lane 6 against the parity lane).** DOM measurement is the instrument for spill, overflow, scroll height and hit targets. Ink for anything compared to the reference is read off a screenshot at the same viewport, because the verdict itself is a pixel diff and a label's number has to come from the same place as the verdict. A Range over a text node returns the line box, which runs tall by the font's ascent and descent - it is a fine instrument for layout and the wrong one for parity. Two people measuring the same label with two rulers got 114 and 115, and the argument was about the ruler. So from here no parity figure leaves the project without its rect, its viewport, its threshold and the ruler named.
+
 Behaviour gates are not retro-fitted to this: the two war gates and the missions chevron gate test what a control does, not what it looks like, and they stay as they are.
 
 ## The sheet's skin is prem/look1.css, and it wins with :not(#z)
