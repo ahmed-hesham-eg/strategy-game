@@ -382,3 +382,34 @@ html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z)::after{right:0;transform:sc
    size is set from the reference's ink height (11 * 17/12) and not from a round number. */
 html body .dlg.sheet:has(.acard) .agrid:not(#z):not(#z){row-gap:12px!important}
 html body .dlg.sheet:has(.acard) .agrid:not(#z):not(#z) .cap:not(#z):not(#z){font-size:17px!important;line-height:1.1!important;min-height:23px!important}
+
+/* pk160: the panel's surface is the reference's own parchment, cropped from ref15 and tiled, not a flat fill.
+   The parity lane measured the band between the chips and the tiles - flat tan on both sides, no layout
+   difference at all - at 75.04% differing at threshold 16 and 2.00% at 48, so at the house threshold the number
+   is made of paper rather than layout. The swatch is 240x80 taken from ref15 at (330,395), an area with no text
+   or rule in it; the reference's parchment measures (206.9,184.6,147.3) there with a per-channel std of 3.7. */
+html body .dlg.sheet:has(.acard):not(#z):not(#z){
+  background-color:#ceb893!important;
+  background-image:url('../assets/panel/parch15.png')!important;
+  background-repeat:repeat!important;
+  background-size:auto!important;
+}
+
+/* pk161: the war page's panel is the reference's own box - 779x427 with its top edge at y58 - and the ribbon sits
+   inside that box at panel top + 6. At 1280 our panel was 377 tall starting at y107, while everything inside it
+   (the chips row at y111, the first tile row at y167, the ribbon at y63) already stood where ref15 puts them. So the
+   box grows up and down around still content: the panel gains the reference's height (33.36vw = 427 at 1280) and
+   loses 49px of margin at the top, and the same 49px comes back as padding so the chips and tiles do not move. The
+   ribbon's own offset is measured from the sheet's border box, so it is re-stated as 0.47vw (6px at 1280) to keep it
+   at panel top + 6. Measured at 1280: panel [271,58,780,427] against ref15's (271,58,779,427), ribbon [361,64,574,35]
+   at barRel 6, chips [271,111,780,33], first tile row at y167 - all four on the reference's lines. */
+html body .dlg.sheet:has(.acard):not(#z):not(#z){
+  height:33.36vw!important;
+  margin-top:calc(-2.8844vw - 3.8281vw)!important;
+  padding-top:3.8281vw!important;
+}
+html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z){top:0.47vw!important}
+@media (max-width:700px){
+  html body .dlg.sheet:has(.acard):not(#z):not(#z){height:auto!important;margin-top:-2.8844vw!important;padding-top:0!important}
+  html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z){top:2vh!important}
+}

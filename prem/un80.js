@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('un80.js@20261207290000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('un80.js@20261207300000');/*bld*/
 /* prem/un80.js (pk94): MA 3's United Nations cluster, the organisations grid with its admission
    dialog, and the festivals shop. Built from MA3_BUILD_BRIEFS sections 7, 8 and 9 and the decisions
    in section 6.7, 6.8 and 6.9 (all DECIDED 2026-12-05).
