@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('kit60.js@20261207890000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('kit60.js@20261207910000');/*bld*/
 /* kit60.js: lane 2 item 3. Window animations, ghost close, number tick and flash, parallax. */
 (function(){
 'use strict';
@@ -314,9 +314,9 @@ renderBuild=function(){var r=_rb.apply(this,arguments);try{document.querySelecto
 (function(){try{var _o=openSet22;openSet22=function(){var r=_o.apply(this,arguments);try{document.querySelectorAll('.dlg .btn[onclick*="pref22(\'dig\',\'en\')"]').forEach(function(b){b.textContent='';b.classList.add('dg47en')})}catch(x){}return r}}catch(e){}})();
 
 /* fix52: the "My routes only" chip is placed under the deposits chip (left side), clear of the map labels, borders and the right icon column. It is kept in place by measuring, so it follows any layout. */
-(function(){try{function place(){var c=document.querySelector('#tlbtn .rtc3'),b=document.getElementById('tlbtn'),d=document.getElementById('dep34');if(!c||!b)return;
-  var br=b.getBoundingClientRect(),dr=d&&d.offsetWidth?d.getBoundingClientRect():null;if(!br.width)return;
-  var L=dr?dr.left:62,T=dr?dr.bottom+8:116;var l=Math.round(L-br.left),t=Math.round(T-br.top);
+(function(){try{function place(){/* pkl138b: the chip now lives in #mapw beside #dep34, so both are measured in map space and the
+  hidden #tlbtn is out of the chain */var c=document.querySelector('#mapw>.rtc3'),d=document.getElementById('dep34');if(!c)return;
+  var l=d?d.offsetLeft:62,t=d?d.offsetTop+(d.offsetHeight||0)+8:116;
   if(c.dataset.p60!==l+','+t){c.dataset.p60=l+','+t;c.style.left=l+'px';c.style.top=t+'px'}}
   setInterval(place,400);window.addEventListener('resize',place);place()}catch(e){}})();
 /* fix53: the army/relations legend sits just above the news ticker (measured), so the ticker and bottom bar never clip it. */

@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('fix3.js@20261207890000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('fix3.js@20261207910000');/*bld*/
 (function(){try{
 var st=document.createElement('style');st.id='fix3css';
 st.textContent=''
@@ -6,8 +6,14 @@ st.textContent=''
 +'.dlg .stats .rl{white-space:nowrap!important;filter:none;font-weight:700;font-size:12.5px;flex:0 0 auto}'
 ;document.head.appendChild(st);
 /* routes: visible "My routes only" / "All routes" chip on the trade-layer button (default: my routes only) */
-try{(function(){var st2=document.createElement('style');st2.textContent='#tlbtn{position:relative}#tlbtn .rtc3{position:absolute;right:42px;top:6px;white-space:nowrap;font:700 11px system-ui,sans-serif;padding:3px 8px;border-radius:10px;background:#fdf6e3;color:#3b2f1c;border:1.5px solid #b8912f;box-shadow:0 1px 3px #0006;pointer-events:none}#tlbtn.on .rtc3{background:#ffe27a}';document.head.appendChild(st2);
-function sync(){var b=document.getElementById('tlbtn');if(!b)return;var c=b.querySelector('.rtc3');if(!c){c=document.createElement('span');c.className='rtc3';b.appendChild(c)}var on=!!(typeof S!=='undefined'&&S&&S.rlayer);var t=on?'All routes':'My routes only';if(c.textContent!==t)c.textContent=t;b.title=on?'Showing all world routes. Tap to show only mine.':'Showing only my routes. Tap to show all.'}
+try{(function(){var st2=document.createElement('style');st2.textContent='#mapw>.rtc3{position:absolute;left:62px;top:116px;z-index:29;white-space:nowrap;font:700 11px system-ui,sans-serif;padding:3px 8px;border-radius:10px;background:#fdf6e3;color:#3b2f1c;border:1.5px solid #b8912f;box-shadow:0 1px 3px #0006;pointer-events:none}#mapw>.rtc3.on{background:#ffe27a}';document.head.appendChild(st2);
+/* pkl138b: the chip lived inside #tlbtn, which m1css hides at every width, so it was never once drawn. It now
+   lives in #mapw, where the map draws, under the deposits chip; kit60's place() keeps it there. */
+function sync(){var b=document.getElementById('tlbtn');var host=document.getElementById('mapw')||b;if(!host)return;
+ var c=host.querySelector(':scope>.rtc3');if(!c){c=document.createElement('span');c.className='rtc3';host.appendChild(c)}
+ var on=!!(typeof S!=='undefined'&&S&&S.rlayer);var t=on?'All routes':'My routes only';if(c.textContent!==t)c.textContent=t;
+ if(c.classList.contains('on')!==on)c.classList.toggle('on',on);
+ if(b)b.title=on?'Showing all world routes. Tap to show only mine.':'Showing only my routes. Tap to show all.'}
 if(typeof toggleTl==='function'&&!toggleTl.f3){var _t3=toggleTl;toggleTl=function(){var r=_t3.apply(this,arguments);try{sync()}catch(e){}return r};toggleTl.f3=1}
 setInterval(sync,700);sync()})()}catch(e){window.ERR3f=''+e}
 /* country-select map: flags and label boxes are tiny, so a tap within ~22px of a flag picks the nearest flag */

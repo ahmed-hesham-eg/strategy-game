@@ -745,7 +745,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
-<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261207890000"><script src="prem/early60.js?v=20261207890000"></script><!--/early60-->
+<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261207910000"><script src="prem/early60.js?v=20261207910000"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
@@ -6983,7 +6983,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261207890000';
+window.BUILD50='20261207910000';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -7383,7 +7383,7 @@ function regGo(){
  }).catch(function(){})}
 function notes(){try{
  if(/^#/.test(location.hash))return;
- var NB=(typeof BUILD50!=='undefined')?String(BUILD50):'20261207890000';
+ var NB=(typeof BUILD50!=='undefined')?String(BUILD50):'20261207910000';
  var seen=null;try{seen=localStorage.getItem('wsSeenBuild')}catch(e){}
  if(seen===NB)return;
  if(!seen){try{localStorage.setItem('wsSeenBuild',NB)}catch(e){}return}
@@ -7515,7 +7515,7 @@ window.addEventListener('load',function(){var t0=Date.now(),go=false;
 
 
 
-<!--map3--><script src="map3/map3.js?v=20261207890000"></script><script src="map3/dossier3.js?v=20261207890000"></script><script src="map3/fix3.js?v=20261207890000"></script><!--/map3-->
+<!--map3--><script src="map3/map3.js?v=20261207910000"></script><script src="map3/dossier3.js?v=20261207910000"></script><script src="map3/fix3.js?v=20261207910000"></script><!--/map3-->
 
 
 
@@ -8474,18 +8474,18 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END--><script src="prem/p3.js?v=20261207890000"></script>
-<script src="prem/nuc65.js?v=20261207890000"></script>
-<script src="prem/res71.js?v=20261207890000"></script>
-<script src="prem/battle73.js?v=20261207890000"></script>
-<script src="prem/setup73.js?v=20261207890000"></script>
-<script src="prem/occ74.js?v=20261207890000"></script>
+</script><!--L4-END--><script src="prem/p3.js?v=20261207910000"></script>
+<script src="prem/nuc65.js?v=20261207910000"></script>
+<script src="prem/res71.js?v=20261207910000"></script>
+<script src="prem/battle73.js?v=20261207910000"></script>
+<script src="prem/setup73.js?v=20261207910000"></script>
+<script src="prem/occ74.js?v=20261207910000"></script>
 
 
 
 
 
-<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261207890000"><script src="prem/ui70.js?v=20261207890000"></script><!--/UI70-->
+<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261207910000"><script src="prem/ui70.js?v=20261207910000"></script><!--/UI70-->
 
 
 
@@ -9295,7 +9295,19 @@ if(location.hash==='#sc9a'){setTimeout(()=>{const out={err:[]};try{
 <script>/* M1 HUD collapse (MA3 parity): 14 controls on the map. Everything else lives in Menu or its own hub. */
 (function(){try{
 var st=document.createElement('style');st.id='m1css';st.textContent='#p3xbtn,#rmbtn,#cmbtn,#tlbtn,#dep34,#hudl .fb:not(:first-child):not([onclick="openRocket()"]),#hudr .fb:not([onclick="claimGift()"]):not([onclick="openNews()"]),#bl .qb:not([onclick="openMenu()"]):not([onclick="openResearch()"]){display:none!important}.mdl:has(.trsel) .tr50{display:none!important}.mdl:has(.trsel) .row.clk{padding-top:2px!important;padding-bottom:2px!important;min-height:0!important;margin:2px 0!important}.mdl:has(.trsel) .qrow{margin:2px 0!important;height:auto!important;min-height:44px;overflow:visible!important}.mdl:has(.trsel) .mrows{height:auto!important;max-height:none!important;overflow:visible!important}.mdl:has(.trsel) .upbtn{height:36px!important}.mdl:has(.trsel) .pwarn{padding:2px 8px!important;margin:2px 0!important;font-size:11px}.mdl:has(.trsel) .trsel{margin-bottom:0}.sbody:has(>.rgrid)::after,.sbody:has(>.ugrid)::after,.sbody:has(.govgrid22)::after{display:none!important}@media (max-width:760px){#bot #nav{left:100px!important;gap:3px!important}#bot #nav .rb22{width:40px!important;height:40px!important}}@media (max-height:400px){.govdlg .govgrid22[style*="repeat(2"] .gart{height:48px!important}.govdlg .govgrid22[style*="repeat(2"] .gcard22 small{display:none}body .rgrid .rimg{height:44px!important}body .rgrid .rimg svg{height:84px!important;margin-top:-20px}body .rgrid .rstrip{height:30px!important}.ui70-more::after{height:8px!important;margin-top:-8px!important;background:linear-gradient(180deg,#0000,#0003)!important}}#rad4{position:fixed;inset:0;z-index:300;background:#0005}#rad4 .rc{position:absolute;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;border:4px solid #d9b24a;background:radial-gradient(#f6ecd0,#cdb27a);box-shadow:0 0 0 3px #4a3410,0 4px 10px #000a;display:flex;align-items:center;justify-content:center;overflow:hidden}#rad4 .rb{position:absolute;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;border:3px solid #d9b24a;background:linear-gradient(#2f8a74,#1c5a4a);box-shadow:0 0 0 2px #14352c,0 3px 6px #000a;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;cursor:pointer;font:700 8px system-ui,sans-serif}#rad4 .rb svg{width:22px;height:22px}#rad4 .rn{position:absolute;transform:translateX(-50%);font:700 12px Georgia,serif;color:#fff;text-shadow:0 1px 3px #000;white-space:nowrap}.dlg.sheet .acard>div:not(.th):not(.cap),.dlg.sheet .p3war,.dlg.sheet .pg50,.dlg.sheet .d3btn,.dlg.sheet div:has(>.war50),.dlg.sheet .p3embtag{display:none!important}.dlg.sheet .bn{position:relative;padding:0 62px!important;min-height:34px}.dlg.sheet .bn>svg{display:none}.dlg.sheet .bn .m3fl{position:absolute;top:-6px;width:56px;height:38px;filter:drop-shadow(0 2px 2px #0008)}.dlg.sheet .bn .m3fl svg{width:100%;height:100%}.dlg.sheet .bn .m3l{left:-4px}.dlg.sheet .bn .m3r{right:32px}.dlg.sheet .sbody .row{padding-top:2px!important;padding-bottom:2px!important;min-height:0!important;margin:3px 0!important}.dlg.sheet .agrid{gap:6px 8px;padding-top:2px}.dlg.sheet .agrid .th{aspect-ratio:auto!important;height:54px!important}.dlg.sheet .agrid .cap{min-height:20px!important;font-size:11px}.dlg.sheet .stats{justify-content:center}.sbody:has(>.rgrid){padding-bottom:4px!important;margin-bottom:6px!important}.rgrid .rimg{height:60px!important;overflow:hidden}.rgrid .rimg svg{height:84px!important;margin-top:-12px}.sbody:has(>.ugrid){padding-bottom:4px!important;margin-bottom:6px!important}.sbody>.ugrid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px!important;margin-top:4px!important}.sbody>.ugrid .uart>div{width:100%!important;max-width:84px}.sbody>.ugrid .bname{font-size:11px!important}.govdlg .govgrid22[style*="repeat(2"]{grid-template-columns:repeat(4,1fr)!important}.govdlg .govgrid22[style*="repeat(2"] .gart{height:64px!important}.govdlg .govgrid22[style*="repeat(2"] .gcard22 small{font-size:10px}';document.head.appendChild(st);
-function layers(){infoModal('Map layers','<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="btn green" onclick="closeModal();toggleRel()">Relations colors</div><div class="btn green" onclick="closeModal();toggleCm()">War map</div><div class="btn green" onclick="closeModal();toggleTl()">Trade routes</div><div class="btn green" onclick="closeModal();S.dep34=!S.dep34;dep34()">My deposits</div><div class="btn green" onclick="closeModal();P3X.toggle()">Explain a number</div></div>','doc')}
+/* pkl138b: the layer buttons carried no state, and the HUD buttons that used to (m1css hides them) are gone, so a
+   layer that is on looked exactly like one that is off. Each button now says so, in the .sub line every other
+   button in the game already uses. */
+function layerOn(v){return v?'<span class="sub">on</span>':''}
+function layers(){infoModal('Map layers','<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="btn green" onclick="closeModal();relLayer()">Relations colors'+layerOn(S.mm10==='rel')+'</div><div class="btn green" onclick="closeModal();toggleCm()">War map'+layerOn(S.cmode)+'</div><div class="btn green" onclick="closeModal();toggleTl()">Trade routes'+layerOn(S.rlayer)+'</div><div class="btn green" onclick="closeModal();S.dep34=!S.dep34;dep34()">My deposits</div><div class="btn green" onclick="closeModal();P3X.toggle()">Explain a number</div><div class="btn green" onclick="closeModal();openModes11()">Map modes</div></div>','doc')}
+/* pkl138: Relations colors called toggleRel(), which core11 had repointed at the retired globe button's
+   mode picker: it opened the six-icon flyout, left S.rmode false, and so the legend appeared while no
+   country changed colour. It now drives the live mode system that actually paints the map, and toggles
+   back to political. */
+window.relLayer=function(){try{if(S.mm10==='rel')setMode11('pol');else setMode11('rel')}catch(e){console.error(e)}}
+/* pkl138: the six-mode picker (political, relations, economy, resources, war, blocs) was reachable only
+   through the globe button that m1css hides, so it keeps a labelled entry in this dialog. */
+window.openModes11=function(){try{var fl=document.getElementById('mm11');if(!fl)return;fl.style.display='block';legend11()}catch(e){console.error(e)}}
 window.openLayers1=layers;window.tradeInstant4=function(){try{var gm=Math.max(2,Math.round(trPrice()/250));if(S.gems<gm){toast('Not enough gems: Instantly needs '+gm+', you have '+Math.floor(S.gems));return}if(S.coins<trPrice()){toast('Not enough coins');return}var n0=S.q.length,c0=S.coins;doTrade(0);if(S.q.length>n0&&S.coins<c0){var it=S.q.pop();S.gems-=gm;S.res[it.res]+=it.qty;toast(fc(it.qty)+' '+RNAME[it.res]+' arrived');updHUD();refreshOpen()}}catch(e){console.error(e)}};var _rt1=renderTrade;renderTrade=function(){var r=_rt1.apply(this,arguments);try{var f=document.querySelector('.mdl:has(.trsel) .mfoot');if(f&&!f.querySelector('.m5i')){var gm=Math.max(2,Math.round(trPrice()/250));f.insertAdjacentHTML('afterbegin','<div class="btn gold two m5i" onclick="tradeInstant4()">Instantly<span class="sub">'+ic('gem',14)+gm+' gems</span></div>')}}catch(e){}return r};window.radial4=function(id,ev){try{var u=UBYID[id];var r=(ev&&ev.currentTarget||ev.target).getBoundingClientRect();var cx=Math.max(70,Math.min(innerWidth-70,r.left+r.width/2)),cy=Math.max(90,Math.min(innerHeight-70,r.top+r.height/2));var d=document.getElementById('rad4');if(d)d.remove();d=document.createElement('div');d.id='rad4';d.onclick=function(e){if(e.target===d)d.remove()};var h='<div class="rc" style="left:'+cx+'px;top:'+cy+'px">'+unitArt(u.art,96,96)+'</div><div class="rn" style="left:'+cx+'px;top:'+(cy+58)+'px">'+u.n+'  '+fc(S.units[id])+'</div>';var B=[['info','Info','document.getElementById(\'rad4\').remove();infoUnit(\''+id+'\')',-140],['hammer','Train','document.getElementById(\'rad4\').remove();openTrain(\''+id+'\')',-40],['x','Close','document.getElementById(\'rad4\').remove()',60]];B.forEach(function(b){var a=b[3]*Math.PI/180;h+='<div class="rb" style="left:'+(cx+Math.cos(a)*74)+'px;top:'+(cy+Math.sin(a)*74)+'px" onclick="'+b[2]+'">'+ic(b[0],22)+'</div>'});d.innerHTML=h;document.body.appendChild(d)}catch(e){console.error(e);openTrain(id)}};var _ra1=renderArmy;renderArmy=function(){var r=_ra1.apply(this,arguments);try{document.querySelectorAll('.ucard').forEach(function(c){var o=c.getAttribute('onclick')||'';var m=o.match(/openTrain\('(\w+)'\)/);if(m)c.setAttribute('onclick','radial4(\''+m[1]+'\',event)')})}catch(e){}return r};var _rs1=renderSheet;renderSheet=function(){var r=_rs1.apply(this,arguments);try{var bn=document.querySelector('.dlg.sheet .bn');if(bn&&!bn.querySelector('.m3fl')){var f=bn.querySelector('svg');if(f&&SH){var h=function(c){return '<span class="m3fl '+c+'">'+flag(SH.iso,56,38)+'</span>'};bn.insertAdjacentHTML('afterbegin',h('m3l'));bn.insertAdjacentHTML('beforeend',h('m3r'))}}}catch(e){}return r};/* pk135: the dedupe1 pass that used to wrap updHUD is gone. It walked '#topin [onclick],#stat [onclick]' and removed the onclick attribute from any element whose handler string it had already seen, so it deleted real actions instead of duplicates: the wood counter lost openRes(0) because the iron counter declares it first, and two of the three left stat circles lost econModal(). Two elements declaring the same handler is not a double fire - only the tapped element's handler runs - so there was nothing to dedupe. */
 var _om=openMenu;openMenu=function(){var r=_om.apply(this,arguments);try{var g=document.querySelector('.dlg [style*="grid-template-columns"]');if(g)g.querySelectorAll('.btn').forEach(function(b){var o=b.getAttribute('onclick')||'';if(o==='popRules()'||o==='openRes(0)')b.remove()});if(g&&!g.querySelector('.m1x')){[['Space program','openRocket()'],['Advisors','openChat()'],['Map layers','openLayers1()']].forEach(function(p){var b=document.createElement('div');b.className='btn green m1x';b.textContent=p[0];b.setAttribute('onclick',p[1]);g.appendChild(b)})}}catch(e){}return r};
 }catch(e){console.error('m1',e)}})();
@@ -10356,7 +10368,7 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207890000"><link rel="stylesheet" href="prem/kit60.css?v=20261207890000"><link rel="stylesheet" href="prem/look1.css?v=20261207890000"><script src="prem/strings_en.js?v=20261207890000"></script><script src="prem/prem_data.js?v=20261207890000"></script><script src="prem/prem60.js?v=20261207890000"></script><script src="prem/kit60.js?v=20261207890000"></script><script src="prem/end60.js?v=20261207890000"></script><script src="prem/sum13.js?v=20261207890000"></script><script src="prem/ma3b.js?v=20261207890000"></script><script src="prem/un80.js?v=20261207890000"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207910000"><link rel="stylesheet" href="prem/kit60.css?v=20261207910000"><link rel="stylesheet" href="prem/look1.css?v=20261207910000"><script src="prem/strings_en.js?v=20261207910000"></script><script src="prem/prem_data.js?v=20261207910000"></script><script src="prem/prem60.js?v=20261207910000"></script><script src="prem/kit60.js?v=20261207910000"></script><script src="prem/end60.js?v=20261207910000"></script><script src="prem/sum13.js?v=20261207910000"></script><script src="prem/ma3b.js?v=20261207910000"></script><script src="prem/un80.js?v=20261207910000"></script><!--/prem60-->
 <style id="xb83">/* pk83: the X sits inside the dialog box instead of hanging off the corner, where an ancestor clipped it and the top bar took the press. Last rule in the page, so it wins over the corner offsets set earlier. */
 html body .dlg .xb,html body .dlg.sheet>.xb{top:6px!important;right:6px!important}
 @media (max-width:600px){
@@ -10449,6 +10461,12 @@ html body .dlg.bdlg,html body .dlg.armydlg,html body .dlg.res,html body .dlg.mil
    HUD row has room for one more 34px control; below 900 it stays collapsed, where the row is tight
    and long press still works. */
 @media (min-width:900px){#hudr #p3xbtn{display:flex!important}}
+</style>
+<style id="dep138">/* pkl138: the deposits chip and the list under it are the whole output of the "My deposits" layer, but
+   m1css retires it with display:none !important alongside the quick map-layer buttons it was grouped with.
+   The chip is still the layer's toggle, so the layer is shown again where it draws: on the map, under the
+   left HUD column. Block, not flex, so the chip and its list stack as they were written. */
+#dep34{display:block!important}
 </style>
 <style id="ctlw137">/* the resource row a counter opened the list on */
 .row.rfocus,.rfl.rfocus{background:#f2e2b4;box-shadow:inset 3px 0 0 #b8912f}
