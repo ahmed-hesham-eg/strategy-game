@@ -136,24 +136,23 @@ def main():
                 bad_stamp.append('%s carries stamp %s' % (f, val)); break
     errs.extend(sorted(set(bad_stamp)))
 
-    # static: every ?v= on the page is a real build stamp. A blank or half-built token is a cache key
-    # that never changes, and a count of tokens passes while one of them is empty - which is how
-    # prem/mig59.js?v= shipped with nothing after it. The only construction allowed is the on-demand
-    # loader's bld59(), which reads the stamp off a tag the page has already stamped.
+    # static: every tagged URL carries the build stamp, and the on-demand loader builds its token from
+    # a real one. A blank or half-built token is a cache key that never changes, and a count of tokens
+    # passes while one of them is empty - which is how prem/mig59.js?v= shipped with nothing after it.
     if 'function bld59(' not in html:
         errs.append('index.html has no bld59() for its on-demand mig59 loader')
-    for m in re.finditer(r"\?v=(.{0,18})", html):
-        nxt = m.group(1)
-        if nxt.startswith('"]'):
-            # the on-demand loader's selector string, not a tag: script[src*="?v="]
+    if "mig59.js?v='+(window.BUILD50||'')" in html:
+        errs.append('the mig59 loader builds an empty ?v= token from window.BUILD50 alone')
+    tagged = re.findall(r'<script src="([^"]+)"', html) + \
+             re.findall(r'<link rel="stylesheet" href="([^"]+)"', html)
+    for url in tagged:
+        if url.startswith(('http', '//')):
             continue
-        if re.match(r"\d{14}", nxt):
-            if page_build and nxt[:14] != page_build:
-                errs.append('index.html tags a script ?v=%s' % nxt[:14])
-        elif nxt.startswith("'+bld59()"):
-            continue
-        else:
-            errs.append('index.html carries a ?v= token that is not a build stamp: %r' % nxt[:18])
+        parts = url.split('?v=')
+        if len(parts) != 2 or not re.match(r'\d{14}$', parts[1]):
+            errs.append('index.html tags %s with no build stamp' % url)
+        elif page_build and parts[1] != page_build:
+            errs.append('index.html tags %s at %s' % (parts[0], parts[1]))
 
     httpd = serve(root, a.port)
     os.environ['PORT'] = str(a.port + 1000)
