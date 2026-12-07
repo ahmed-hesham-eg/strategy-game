@@ -10301,4 +10301,17 @@ var _rs148=renderSheet;renderSheet=function(){var r=_rs148.apply(this,arguments)
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){document.head.appendChild(st)});else document.head.appendChild(st);
 }catch(e){console.log('geo148',e)}})();
 </script>
+<script>
+/* nav152: the country sheet's pager was dead. #nav lives in #bot (z-index 6) while the sheet renders into
+   #f1, a .layer at z-index 50, so the overlay painted over every hex: elementFromPoint at a hex centre returned
+   .ov and a tap closed the sheet instead of turning the page. Raise #bot to 60 only while a sheet is open -
+   above #f1 (50) and below #f2 (90), so modals still cover the pager - and make the side buttons inert in that
+   state so an outside tap still reaches the overlay and closes the sheet. */
+(function(){try{
+var st=document.createElement('style');st.id='nav152';st.textContent=[
+'html body:has(#f1 .dlg.sheet) #bot:not(#z){z-index:60!important}',
+'html body:has(#f1 .dlg.sheet) #bot:not(#z)>#bl:not(#z),html body:has(#f1 .dlg.sheet) #bot:not(#z)>#br:not(#z){pointer-events:none!important}'
+].join('');document.head.appendChild(st);
+}catch(e){console.log('nav152',e)}})();
+</script>
 </body></html>
