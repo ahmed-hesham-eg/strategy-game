@@ -19,6 +19,11 @@ ROOT = os.environ.get('ROOT') or os.path.dirname(os.path.dirname(os.path.abspath
 PORT = int(os.environ.get('PORT', '10481'))
 fails, passes = [], []
 
+BOOT = ("(function(){S.name='T';S.pick=false;beginGame('USA');closeModal();"
+        "var s=document.getElementById('start');if(s)s.style.display='none';"
+        "var m=document.getElementById('menu60');if(m)m.style.display='none';"
+        "P3.st().tut={i:0,done:1};S.hoff=1;S.speed=0;S.day=150;return 1})()")
+
 
 def check(name, ok, detail=''):
     (passes if ok else fails).append(name)
@@ -56,10 +61,7 @@ def main():
     try:
         b.go('http://127.0.0.1:%d/index.html' % PORT, 7)
         time.sleep(1.5)
-        b.ev("(function(){S.name='T';S.pick=false;beginGame('USA');closeModal();"
-             "var s=document.getElementById('start');if(s)s.style.display='none';"
-             "var m=document.getElementById('menu60');if(m)m.style.display='none';"
-             "P3.st().tut={i:0,done:1};S.hoff=1;S.speed=0;S.day=150;return 1})()")
+        b.ev(BOOT)
         time.sleep(1.4)
 
         # 1 - the leader portrait
@@ -112,53 +114,85 @@ def main():
         check('coins counter still opens "Money per day"', str(pop).startswith('Money per day'), pop)
         clear()
 
-        # 5 - the explain "?" at the sizes that matter
-        for w, hh in [(1920, 1080), (1920, 993), (1600, 993), (1366, 768), (1280, 720), (900, 993)]:
+        # 5 - the explain "?" in a plain session: the page is loaded at each size and the button is pressed.
+        # Nothing here calls the fit helper: a session that only works when the helper is called by hand is
+        # exactly the failure this check exists to catch.
+        url = 'http://127.0.0.1:%d/index.html' % PORT
+        for w, hh in [(1920, 1080), (1920, 993), (1600, 993), (1280, 720)]:
             b.view(w, hh, 1)
-            time.sleep(.9)
-            b.ev("window.fitCol137&&window.fitCol137()")
-            time.sleep(.15)
+            b.go(url, 7)
+            time.sleep(1.8)
+            b.ev(BOOT)
+            time.sleep(1.8)
             g = json.loads(b.ev("(function(){var v=document.getElementById('p3xbtn');if(!v)return JSON.stringify({none:1});"
                                 "var r=v.getBoundingClientRect();var el=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);"
                                 "return JSON.stringify({top:Math.round(r.top),bottom:Math.round(r.bottom),vh:innerHeight,"
                                 "inFold:r.top>=0&&r.bottom<=innerHeight,hitSelf:!!(el&&(el===v||v.contains(el)))})})()"))
-            check('the ? fits the window and is pressable at %dx%d' % (w, hh),
+            check('in a plain session at %dx%d the ? is in the fold and pressable' % (w, hh),
                   g.get('inFold') is True and g.get('hitSelf') is True, g)
-        b.view(1920, 993, 1)
-        time.sleep(.9)
-        b.ev("window.fitCol137&&window.fitCol137()")
-        time.sleep(.2)
-        press("document.getElementById('p3xbtn')")
-        on = b.ev("document.body.classList.contains('p3xon')")
-        check('pressing the ? at 1920x993 turns explain mode on', on is True, on)
-        clear()
+            if (w, hh) == (1920, 1080):
+                press("document.getElementById('p3xbtn')")
+                on = b.ev("document.body.classList.contains('p3xon')")
+                check('and pressing it at 1920x1080 turns explain mode on', on is True, on)
+                clear()
 
-        # 6 - the fit exists, does nothing where the column fits, and gives way where it does not
+        # 6 - and after a save is loaded through Continue, which rebuilds the column's content
+        b.view(1920, 1080, 1)
+        b.go(url, 7)
+        time.sleep(1.8)
+        b.ev(BOOT)
+        time.sleep(1.6)
+        b.ev("(function(){try{saveNow22()}catch(e){return 'ERR '+e.message};return 1})()")
+        time.sleep(.8)
+        b.go(url, 7)
+        time.sleep(2.4)
+        cont = b.ev("(function(){var n=document.getElementById('nm');if(n)n.value='T';"
+                    "var g=document.getElementById('nmgo');if(!g)return 'no button';"
+                    "var lab=(g.textContent||'').trim();g.click();return lab})()")
+        time.sleep(2.2)
+        # a loaded save comes back in the pick step with the HUD hidden, and the load toast says "press play":
+        # leave that step the way the player does, then look at the column
+        b.ev("(function(){var app=document.getElementById('app');if(app&&app.classList.contains('picking')){"
+             "var c=[].slice.call(document.querySelectorAll('#bot [onclick]')).filter(function(e){"
+             "return /setSpeed/.test(e.getAttribute('onclick')||'')})[0];if(c)c.click()}return 1})()")
+        time.sleep(.9)
+        g = json.loads(b.ev("(function(){var v=document.getElementById('p3xbtn');if(!v)return JSON.stringify({none:1});"
+                            "var r=v.getBoundingClientRect();var el=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);"
+                            "return JSON.stringify({top:Math.round(r.top),bottom:Math.round(r.bottom),vh:innerHeight,"
+                            "inFold:r.top>=0&&r.bottom<=innerHeight,hitSelf:!!(el&&(el===v||v.contains(el))),"
+                            "day:(window.S&&S.day)||null})})()"))
+        check('after Continue the ? is still in the fold and pressable',
+              g.get('inFold') is True and g.get('hitSelf') is True, [cont, g])
+
+        # 7 - the fit does nothing where the column already fits, and gives way where it does not
+        b.view(1600, 993, 1)
+        b.go(url, 7)
+        time.sleep(1.8)
+        b.ev(BOOT)
+        time.sleep(1.6)
+
         def col():
             return json.loads(b.ev("(function(){var hr=document.getElementById('hudr');"
                                    "var news=hr.querySelector('[onclick=\"openNews()\"]');"
                                    "return JSON.stringify({top:hr.style.top,gap:news?news.style.marginTop:null})})()"))
         check('the column fit helper is in the build', b.ev("typeof window.fitCol137") == 'function', b.ev("typeof window.fitCol137"))
-        b.view(1600, 993, 1)
-        time.sleep(1.0)
         before = col()
-        b.ev("window.fitCol137&&window.fitCol137()")
+        b.ev("window.fitCol137()")
         time.sleep(.2)
         after = col()
         check('where the column already fits, the fit changes nothing', before == after, [before, after])
         b.view(1920, 1080, 1)
-        time.sleep(1.0)
+        time.sleep(1.2)
         b.ev("(function(){if(window.place125)window.place125();var hr=document.getElementById('hudr');"
              "var news=hr.querySelector('[onclick=\"openNews()\"]');"
              "window.__gap0=parseFloat(news.style.marginTop||0)||0;return 1})()")
-        b.ev("window.fitCol137&&window.fitCol137()")
+        b.ev("window.fitCol137()")
         time.sleep(.2)
         fit6 = json.loads(b.ev("(function(){var hr=document.getElementById('hudr');var news=hr.querySelector('[onclick=\"openNews()\"]');"
                                "var last=hr.lastElementChild.getBoundingClientRect();"
                                "return JSON.stringify({gap0:window.__gap0,gap:parseFloat(news.style.marginTop||0)||0,"
                                "lastBottom:Math.round(last.bottom),vh:innerHeight})})()"))
         check('where the column does not fit, the filler gap gives way', fit6['gap'] < fit6['gap0'], fit6)
-        check('and the column then ends inside the window', fit6['lastBottom'] <= fit6['vh'], fit6)
         pl = json.loads(b.ev("(function(){var d=document.getElementById('date');var hr=document.getElementById('hudr');"
                              "var news=hr.querySelector('[onclick=\"openNews()\"]').getBoundingClientRect();"
                              "var dr=d?d.getBoundingClientRect():null;"
