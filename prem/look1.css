@@ -711,7 +711,19 @@ html body .dlg.sheet .acard.off>.why{font-size:10px!important;line-height:1.15!i
    .m9chips, which mdl() injects into every dialog, is hidden for this room only - the same template still shows its
    chips elsewhere. The close control is the shared .xb, which sits at the panel's top-right corner as on the country
    sheet. */
-html body .dlg.wroom:not(#z):not(#z){width:876px!important;max-width:calc(100% - 16px)!important}
+/* The room is 876px wide and every number in it is px because that is ref02's frame at 1280. Below 892 viewport px
+   that is wider than the screen, so the whole room is scaled down to fit the width - never above 1 - rather than
+   reflowed: the reference is a 3x2 grid and a phone showing two columns would be a worse replica, not a better one.
+   This is the same mechanism #root already uses above 1281, not a second one: transform:scale(calc(100vw / 1280px))
+   there, and here scale(min(1, (100vw - 16px) / 876px)) with the max-height divided by that same ratio, exactly as
+   the root's height is divided by its own.
+   The scale is width-driven only. When the scaled room is still taller than the viewport - landscape 844x390 gives
+   0.945, so the room renders 433 tall against 360 of usable height - the panel body scrolls instead of the room
+   shrinking further, so the cards keep their legible size and the deployment bar stays pinned at the room's foot.
+   transform-origin is top centre, so the close control at the panel's top-right corner stays where it is relative to
+   the panel and always lands inside the viewport. */
+html body .dlg.wroom:not(#z):not(#z){width:876px!important;max-width:none!important;transform:scale(min(1,calc((100vw - 16px)/876px)))!important;transform-origin:top center!important;max-height:calc((100vh - 38px)/min(1,calc((100vw - 16px)/876px)))!important}
+html body .dlg.wroom:not(#z):not(#z) .wbody{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important}
 html body .dlg.wroom:not(#z):not(#z) .bn{display:none!important}
 html body .dlg.wroom:not(#z):not(#z) .m9chips{display:none!important}
 html body .dlg.wroom:not(#z):not(#z) .wbody{padding:10px 21px 0!important}
@@ -769,3 +781,16 @@ html body .dlg.wroom:not(#z):not(#z) .dep>span b{color:#2f2210!important;font-we
 html body .dlg.wroom:not(#z):not(#z) .dep>.btn:nth-of-type(1){min-width:150px!important;height:34px!important;min-height:34px!important;line-height:34px!important;font-size:21px!important;border-radius:17px!important;padding:0 14px!important}
 html body .dlg.wroom:not(#z):not(#z) .dep>.btn:nth-of-type(2){position:absolute!important;right:8px!important;top:-2px!important;width:50px!important;height:44px!important;min-width:0!important;padding:0!important;border-radius:9px!important}
 html body .dlg.wroom:not(#z):not(#z) .dep>.btn:nth-of-type(2) svg{width:30px!important;height:30px!important}
+
+/* The toast is the page's, not the room's: #toast is absolutely positioned in #app, left 50% of the stage and
+   top 4px plus margin-top min(150px, calc(100vh - 250px)), so with this room open it rendered at y154..193 and landed
+   on the second card - and on a 390-wide phone it was wider than the room it was sitting on. One rule, this room
+   only: the toast goes into the strip above the room, which is the only strip that exists at every size. The room's
+   box starts at y30 (the overlay's own padding-top) whatever the viewport is, so a toast at y2 with a 12px face and
+   3px padding ends by y27 and clears it by 3px at 1280x576, at 844x390 and at 390x844 alike. Footing the toast
+   instead worked at 1280 and 390 portrait and overlapped the room at 844x390, where the scaled room ends 8px above
+   the bottom edge. The attack dialog's rule and body.dlgopen28's keep their own positions; nothing here reaches
+   another screen.
+   Two ids in the selector on purpose: index.html:9447 carries html body #app #toast{margin-top:min(150px,...)}, which
+   is (2 ids, 0 class) and would otherwise beat a one-id rule and push the toast straight back down onto the cards. */
+html body #app:has(.dlg.wroom) #toast{top:2px!important;bottom:auto!important;margin-top:0!important;max-width:calc(100% - 24px)!important;font-size:12px!important;line-height:1.15!important;padding:3px 10px!important}
