@@ -10397,6 +10397,7 @@ html body .dlg.m3vic .mfoot{flex:0 0 auto!important;height:60px!important;margin
 html body .dlg.m3vic .mfoot .vclose{width:183px!important;height:42px!important;background:linear-gradient(#3f8f88,#2a6a63)!important;border:1px solid #1f4d49!important;border-radius:6px!important;color:#fff!important;font:400 22px/40px Roboto,Arial,system-ui,sans-serif!important;text-align:center!important;box-shadow:inset 0 1px 0 rgba(190,230,225,.5),0 2px 4px #0006!important;text-shadow:0 1px 2px #0007!important;margin:0!important}
 }
 </style>
+
 <style id="look161b">
 html body .dlg.m3res{position:absolute!important;left:360px!important;top:28px!important;width:372px!important;height:519px!important;max-height:519px!important;padding:0!important;border-radius:3px!important;background:#e9d8ba!important;background-image:none!important;overflow:hidden!important;box-shadow:0 0 0 1px #b9a887!important;display:block!important}
 html body .dlg.m3res .bn{height:40px!important;line-height:40px!important;margin:0!important;background:linear-gradient(#4a8f95,#427d82)!important;color:#fff!important;font:700 17px/40px Roboto,Arial,sans-serif!important;text-align:center!important;border-radius:3px 3px 0 0!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important}
@@ -10421,4 +10422,27 @@ html body .dlg.m3res .mfoot{position:absolute!important;left:0!important;right:0
 html body .dlg.m3res .mfoot .btn{height:28px!important;line-height:28px!important;margin-top:4px!important;font-size:14px!important}
 </style><script>/* tag the resources dialog so ref18 styling can target it, whichever openRes definition wins */
 (function(){var o=window.openRes;window.openRes=function(){var r=o.apply(this,arguments);try{var d=document.querySelector("#f2 .dlg");if(d){d.classList.add("m3res");var sc=d.querySelector(".sbody");if(sc)window.m3sb(sc)}}catch(e){}return r};})();
-</script></body></html>
+</script><script>/* ref04: tag the four-card picker dialog so the look161c rules apply. Wrapped at the end of the document so it
+wraps whatever openResearch is after every other patch has had its turn. */
+(function(){var o=window.openResearch;if(typeof o!=='function')return;window.openResearch=function(){var r=o.apply(this,arguments);try{var d=document.querySelector('#f2 .dlg')||document.querySelector('.dlg');if(d&&d.querySelector('.rgrid'))d.classList.add('m3pick')}catch(e){}return r};})();
+</script>
+<style id="look161c">
+/* ref04 four-card branch picker, measured off the reference at 2x: frame 303,90 716x378 parchment #e2cca7,
+   1px #8c7241 border, radius 6, soft shadow; four cards 159 wide, 20px gaps, 10px margins; art 217 tall with a
+   5px white border and rounded top; label strip holding the branch name at 19px, the count box 128x36 fill
+   #f7ebd5 inset 15, and the bar 128x8 with #7fcc79 on a #41505f track. */
+html body .dlg.res.m3pick{position:absolute!important;left:303px!important;top:61px!important;margin:0!important;right:auto!important;bottom:auto!important;transform:none!important;width:716px!important;height:378px!important;max-height:378px!important;padding:0!important;border-radius:6px!important;background:#e2cca7!important;background-image:none!important;border:1px solid #8c7241!important;box-shadow:0 6px 18px #0007!important;overflow:hidden!important;display:block!important}
+html body .dlg.res.m3pick .bn{display:none!important}
+html body .dlg.res.m3pick .sbody{padding:0!important;margin:0!important;max-height:none!important;height:auto!important;overflow:visible!important}
+html body .dlg.res.m3pick .rgrid{display:flex!important;gap:20px!important;padding:23px 9px 10px 9px!important;margin:0!important}
+html body .dlg.res.m3pick .rcard{flex:0 0 159px!important;width:159px!important;height:342px!important;display:flex!important;flex-direction:column!important;position:relative!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;padding:0!important}
+html body .dlg.res.m3pick .rcard .rimg{position:absolute!important;left:0!important;top:0!important;width:159px!important;height:217px!important;border-radius:8px 8px 0 0!important;overflow:hidden!important;border:5px solid #fff!important;border-bottom:0!important;box-sizing:border-box!important}
+html body .dlg.res.m3pick .rcard .rimg svg,html body .dlg.res.m3pick .rcard .rimg img{width:100%!important;height:100%!important;object-fit:cover!important}
+html body .dlg.res.m3pick .rcard .rstrip{position:absolute!important;left:0!important;top:150px!important;width:159px!important;height:67px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;gap:2px!important;color:#fff!important;font:400 15px/17px Roboto,Arial,sans-serif!important;text-align:center!important;text-shadow:0 1px 3px #000a!important;padding:0 6px!important;box-sizing:border-box!important;pointer-events:none!important}
+html body .dlg.res.m3pick .rcard .rstrip b{font:700 19px/22px Roboto,Arial,sans-serif!important;color:#fff!important;display:block!important}
+html body .dlg.res.m3pick .rcard .rname{position:absolute!important;left:0!important;top:219px!important;width:159px!important;height:44px!important;display:flex!important;align-items:center!important;justify-content:center!important;font:400 19px/22px Roboto,Arial,sans-serif!important;color:#2f2a20!important;text-align:center!important}
+html body .dlg.res.m3pick .rcard .rcost{position:absolute!important;left:15px!important;top:273px!important;width:128px!important;height:36px!important;display:flex!important;align-items:center!important;justify-content:center!important;background:#f7ebd5!important;border-radius:3px!important;font:400 17px/20px Roboto,Arial,sans-serif!important;color:#2f2a20!important}
+html body .dlg.res.m3pick .rcard .pbar{position:absolute!important;left:15px!important;top:322px!important;width:128px!important;height:8px!important;background:#41505f!important;border-radius:2px!important;overflow:hidden!important;border:1px solid #2b3a49!important;box-sizing:border-box!important}
+html body .dlg.res.m3pick .rcard .pbar i{display:block!important;height:100%!important;background:#7fcc79!important}
+</style>
+</body></html>
