@@ -36,12 +36,12 @@ html body .atk .ahd .side span{overflow:hidden;text-overflow:ellipsis;white-spac
 html body .atk .ahd .vs{color:#e2a53c;font-style:italic;font-weight:700;font-size:26px;line-height:1;
   text-align:center;text-shadow:0 2px 3px rgba(0,0,0,.85),0 0 1px #5a3a08}
 html body .atk .ahd .odds{position:relative;margin-left:5px;height:auto;min-width:0;
-  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;padding:5px 10px 3px;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;padding:4px 10px 3px;
   background:linear-gradient(rgba(18,24,29,.74),rgba(10,14,17,.74));
   border:1px solid rgba(214,232,236,.26);border-radius:9px;
   box-shadow:0 2px 7px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.13);
   text-align:center;font-size:11px;box-sizing:border-box}
-html body .atk .ahd .obarw{position:static;width:43.7%;max-width:300px;margin:24px 0 1px;flex:none}
+html body .atk .ahd .obarw{position:static;width:43.7%;max-width:300px;margin:24px 0 4px;flex:none}
 html body .atk .ahd .obar{position:relative;height:11px;border-radius:6px;overflow:hidden;
   background:linear-gradient(#0d272c,#143b40);border:1px solid rgba(158,214,220,.55);
   box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
@@ -60,9 +60,9 @@ html body .atk .ahd .ati{position:absolute;top:3px;right:calc(28.15% + 4px);widt
 /* the force sentence wraps instead of truncating: at 636px of panel it is about 700px of 11px type, and an ellipsis
    would eat the win chance - the one number on the screen a player decides with. The frame has no such line, so its
    own layout gives no reason to clip it. */
-html body .atk .ahd #atodds{color:#eef4f5;font-size:11px;line-height:1.2;text-shadow:0 1px 1px rgba(0,0,0,.7);
+html body .atk .ahd #atodds{color:#eef4f5;font-size:11px;line-height:1.1;text-shadow:0 1px 1px rgba(0,0,0,.7);
   max-width:100%;white-space:normal;overflow:visible;text-align:center}
-html body .atk .ahd #p3fc{color:#dbe6e8;font-size:10px;line-height:1.15;text-shadow:0 1px 1px rgba(0,0,0,.7)}
+html body .atk .ahd #p3fc{color:#dbe6e8;font-size:10px;line-height:1.1;margin-top:1px;text-shadow:0 1px 1px rgba(0,0,0,.7)}
 
 /* ---------- the cost strip ---------- */
 /* !important on the box and the type because prem/kit60.css pins this strip to 32px / 14px with !important from a
@@ -90,7 +90,7 @@ html body .atk .afoot .cost span{gap:8px}
 @media (max-width:700px){
   html body .atk .ahd{grid-template-columns:1fr 42px 1fr;height:auto;row-gap:5px;padding:4px 8px 5px}
   html body .atk .ahd .odds{grid-column:1/-1;margin-left:0;padding:4px 8px 4px}
-  html body .atk .ahd .obarw{width:70%;max-width:none;margin:10px 0 1px}
+  html body .atk .ahd .obarw{width:70%;max-width:none;margin:10px 0 4px}
   html body .atk .ahd .side{min-height:34px}
   html body .atk .ahd .side svg.fl{width:30px!important;height:18px!important}
   html body .atk .ahd .ati{width:22px;height:22px;top:2px;right:4px;font-size:13px}

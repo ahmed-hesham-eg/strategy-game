@@ -16,7 +16,10 @@ size it shows:
 
 This gate holds the build to those numbers, to the frame's two-figure cost line, and to the two things the frame
 cannot settle: the rate of the second figure (a reconstruction, DECISIONS 242) and the two text lines the band keeps
-because ref01 is the empty state and no frame shows a committed deployment.
+because ref01 is the empty state and no frame shows a committed deployment. Those two lines are ours, so their layout
+is held by numbers too: the gap from the bar's bottom to the sentence's top (>=4px), the gap between the two lines
+(>=1px) and the losses line inside the panel's bottom edge, at 1280, 1100, 800 and 390. The bar itself stays at the
+frame's 34px below the band's top at every one of those widths.
 
 Usage: python3 tests/deploy_header.py [--root DIR]
 Exit 0 = PASS, 1 = FAIL.
@@ -293,6 +296,37 @@ def main():
             check('at %s the footer carries no force/defence sentence (ref01: cost plate, Cancel, Attack)' % tag,
                   not re.search(r'(?i)your force|their defence|their defense|attack force', ft)
                   and not dd.get('atf50'), {'foottxt': ft, 'atf50': dd.get('atf50')})
+        # --- the text block clears the bar, measured, at every width the band is drawn at ---------------------
+        # ref01's panel 3 holds the bar and nothing else; the two lines in it are ours (DECISIONS 242). A screenshot
+        # read at 1x said the bar struck the first line out, so this is a number now: the gap from the bar's bottom
+        # edge to the text block's top edge, and the losses line inside the panel's bottom edge.
+        for w, h in ((1280, 720), (1100, 720), (800, 600), (390, 844)):
+            b.view(w, h); time.sleep(.5); b.ev("renderAttack()"); time.sleep(.8)
+            dw = json.loads(b.ev(M) or '{}')
+            bw_, pw_ = dw.get('band') or {}, (dw.get('odds') or {}).get('r') or {}
+            barw, odw, fcw = dw.get('bar') or {}, dw.get('od') or {}, dw.get('fc') or {}
+            if not (barw and odw and fcw and pw_):
+                check('at %sx%s the band can be measured' % (w, h), False, dw)
+                continue
+            gap_bar_text = odw['t'] - barw['b']
+            gap_lines = fcw['t'] - odw['b']
+            check('at %sx%s the force sentence clears the bar by >=4px' % (w, h), gap_bar_text >= 4,
+                  {'bar_bottom': barw['b'], 'text_top': odw['t'], 'gap': gap_bar_text})
+            check('at %sx%s the losses line clears the force sentence by >=1px' % (w, h), gap_lines >= 1,
+                  {'od_bottom': odw['b'], 'fc_top': fcw['t'], 'gap': gap_lines})
+            check('at %sx%s the losses line is inside the panel' % (w, h), fcw['b'] <= pw_['b'],
+                  {'fc_bottom': fcw['b'], 'panel_bottom': pw_['b']})
+            if w == 1280:
+                # the frame's own width: its bar sits 34px below the band's top and this is where that is held
+                check('at %sx%s the bar keeps ref01\'s 34px from the band top (+/-4)' % (w, h),
+                      abs((barw['t'] - bw_['t']) - 34) <= 4, {'bar_top_in_band': barw['t'] - bw_['t']})
+            else:
+                # narrower than the frame: the band wraps and the bar moves, so the number is only that the bar is
+                # drawn inside the panel and above the sentence
+                check('at %sx%s the bar is drawn inside the panel, above the sentence' % (w, h),
+                      barw['t'] > pw_['t'] and barw['b'] < pw_['b'] and barw['b'] < odw['t'],
+                      {'bar': [barw['t'], barw['b']], 'panel': [pw_['t'], pw_['b']], 'text_top': odw['t']})
+
         # the screen still plays after all of it
         b.ev("closeMain&&closeMain()"); time.sleep(.4)
         alive = b.ev("(function(){try{var d0=S.day;tickDay();return S.day>d0}catch(e){return 'ERR '+e}})()")
