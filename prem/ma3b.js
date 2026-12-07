@@ -20,6 +20,9 @@ var css=''
 +'#mb3 .mbs{position:absolute;inset:0;background:#0005}'
 +'#mb3 .mbp{position:absolute;left:8px;top:8px;bottom:8px;right:56px;background:linear-gradient(180deg,#e8d7b0,#d6c096);border:3px solid #b8912f;border-color:#d9b24f #8a6a1c #8a6a1c #d9b24f;border-radius:10px;box-shadow:0 0 0 1px #4a3410,inset 0 0 0 1px #fff3b8,inset 0 0 40px #8a5a1a66,0 10px 24px #000b;color:#4a3a1a;font-size:12px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#2f7471 #c9b27a}'
 +'#mb3 .mbp::-webkit-scrollbar{width:9px}#mb3 .mbp::-webkit-scrollbar-thumb{background:#2f7471;border-radius:5px}#mb3 .mbp::-webkit-scrollbar-track{background:#c9b27a}'
+/* the close button stays above an open dialog (.mbd is z-index 3 and is appended last), so the player
+   always has a way out of a law/office dialog even when the dialog covers the panel. */
++'#mb3 .mbb{z-index:6}'
 +'#mb3 .mbb{position:absolute;right:8px;top:12px;width:40px;height:40px;border-radius:50%;background:radial-gradient(#3f8a72,#1e5442);border:3px solid #c9a24a;box-shadow:0 0 0 1px #1a2e26,0 2px 4px #000a;display:flex;align-items:center;justify-content:center;color:#f6ead0;cursor:pointer}'
 +'.mbt{display:flex;align-items:center;justify-content:center;gap:6px;min-height:24px;padding:2px 6px;background:linear-gradient(#4a9b98,#2f7471 55%,#1b5352);border-top:1px solid #bfe6e0;border-bottom:3px solid #164a4a;color:#fff;font-size:12px;text-shadow:0 1px 2px #0008;text-align:center;line-height:1.15}'
 +'.mbg{display:grid;grid-template-columns:1fr 1fr;gap:0}'
@@ -60,12 +63,21 @@ var root=document.createElement('div');root.id='mb3';root.innerHTML='<div class=
 (document.getElementById('app')||document.body).appendChild(root);
 var panel=$q('#mbp',root),cur=null;
 function close(){root.classList.remove('on');panel.innerHTML='';cur=null;var d=$q('.mbd',root);if(d)d.remove()}
-function open(name,html){cur=name;panel.innerHTML=html;root.classList.add('on');panel.scrollTop=0;try{closeModal()}catch(e){}}
+function open(name,html){cur=name;panel.innerHTML=html;root.classList.add('on');panel.scrollTop=0;undialog();try{closeModal()}catch(e){}}
 $q('#mbb',root).addEventListener('click',function(){var d=$q('.mbd',root);if(d){d.remove();return}close()});
 $q('.mbs',root).addEventListener('click',function(){var d=$q('.mbd',root);if(d){d.remove();return}close()});
 function dialog(inner){var d=$q('.mbd',root);if(d)d.remove();d=document.createElement('div');d.className='mbd';d.innerHTML='<div class="dg">'+inner+'</div>';d.addEventListener('click',function(e){if(e.target===d)d.remove()});root.appendChild(d);return d}
 function undialog(){var d=$q('.mbd',root);if(d)d.remove()}
 MB.close=close;MB.open=open;
+/* Escape backs out one level: the open dialog first, then the panel. Caught on the way down so it
+   cannot fall through to the game's own Escape handler, which closed the Government window underneath
+   and left this panel and its backdrop standing (the Laws trap). */
+document.addEventListener('keydown',function(e){
+ if(e.key!=='Escape'||!root.classList.contains('on'))return;
+ var d=$q('.mbd',root);
+ if(d)d.remove();else close();
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+},true);
 
 /* ---------------- art (own, drawn here) ---------------- */
 function tile(bg1,bg2,inner){return '<svg viewBox="0 0 90 90"><rect x="2" y="2" width="86" height="86" rx="10" fill="'+bg1+'" stroke="#6b4a12" stroke-width="2"/><rect x="6" y="6" width="78" height="78" rx="8" fill="'+bg2+'" opacity=".55"/>'+inner+'</svg>'}
