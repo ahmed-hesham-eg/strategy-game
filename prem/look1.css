@@ -485,7 +485,9 @@ html body .dlg.sheet .stats>span:nth-child(3)::before{margin-top:6.953px!importa
   html body .dlg>.bn span{font-size:25.34px!important}
   html body .dlg:has(.bn .m3fl)>.bn span{font-size:15px!important}
   html body .dlg:has(.bn .m3fl)>.bn:not(#z){height:35px!important}
-  html body .dlg>.bn .m3fl:not(#z){--fw:133.12px;--ph:199.68px}
+  /* The flag cloth's effective rule at 1280 is the small variant: --fw 7.2vw (92.16 design px) and --ph min(15.6vw,10vh)
+     (57.6 at the design height). 15.6vw is the pole's own cap, not the cloth's width, so the cloth is 92.16 here. */
+  html body .dlg>.bn .m3fl:not(#z){--fw:92.16px;--ph:min(199.68px, calc(100vh / (100vw / 1280px) * 0.10))}
   html body .dlg.sheet .stats>span:nth-child(1){margin-left:142px;width:76px}
   html body .dlg.sheet .stats>span:nth-child(2){width:99px}
   html body .dlg.sheet .stats>span:nth-child(3){width:110px}
