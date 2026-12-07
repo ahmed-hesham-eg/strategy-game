@@ -1885,7 +1885,12 @@ function renderSheet(){
      flat and dark. Both action tabs are always present and the sheet opens on the one the country's state calls for
      (sheetHome), because a tab that appears and disappears is worse than one that is always there - a decision, not a
      frame fact (DECISIONS 235). */
-  fshow('sheet',dlg(b,{cls:'sheet pg'+SH.pg,w:'min(620px,calc(100% - 16px))'}),{group:'dip',tab:SH.pg,mode:'coin',re:renderSheet});try{const _ss=document.querySelectorAll('.dlg.sheet'),_el=_ss[_ss.length-1];fitSheet34(_el,SH.pg);setTimeout(function(){fitSheet34(_el,SH.pg)},0);setTimeout(function(){fitSheet34(_el,SH.pg)},140)}catch(e){console.log('fit34 call',e)}
+  fshow('sheet',dlg(b,{cls:'sheet pg'+SH.pg,w:'min(620px,calc(100% - 16px))'}),{group:'dip',tab:SH.pg,mode:'coin',re:renderSheet});try{const _ss=document.querySelectorAll('.dlg.sheet'),_el=_ss[_ss.length-1];
+ /* the first fit used to run inside the task that inserted the sheet, so the fade could not start until it finished:
+    67ms of the 333ms between the node existing and the first visible frame on a 4x-throttled 390x844 press. It now runs
+    on the first timer instead, and the fade runs over it. The two timer calls stay, and the frame check is that the panel and the
+    tile grid measure the same on the first visible frame as one frame later. */
+ setTimeout(function(){fitSheet34(_el,SH.pg)},0);setTimeout(function(){fitSheet34(_el,SH.pg)},140)}catch(e){console.log('fit34 call',e)}
 }
 /* ================= ATTACK ================= */
 function renderAttack(){const c=CD[AT.iso];
