@@ -1426,12 +1426,9 @@ const lowz=k<Math.min(MW/7200,MH/3400)*3.3;
 if(lowz&&!window.__P2DF){window.P2D=window.P2D||{};MAP.forEach(m=>{if(m.d)window.P2D[m.id]=new Path2D(m.d)});window.__P2DF=1}
 const lctx=lowz?(window.__LCTX||(window.__LCTX=document.createElement('canvas').getContext('2d'))):null;
 const seaLandPct=b=>{const ids=Object.keys(window.P2D);let n=0,l=0;for(let i=0;i<=6;i++)for(let j=0;j<=3;j++){const px=b[0]+(b[2]-b[0])*i/6,py=b[1]+(b[3]-b[1])*j/3;n++;const lx=(px-V.x)/k,ly=(py-V.y)/k;for(let q=0;q<ids.length;q++){if(lctx.isPointInPath(window.P2D[ids[q]],lx,ly,'evenodd')){l++;break}}}return 100*l/n};
-/* an ocean and a sea are not the same claim on the water: a name that says OCEAN has to sit in one of the
-   five great oceans, whose label is short and whose water runs for thousands of km, and it keeps its label
-   at a higher land share than a named sea, whose box is usually wider than the water it names at these zooms.
-   The split is on the kind of feature the label names, not on the measurement, and both ceilings are fixed. */
-const SEA_LAND_CAP=20,OCEAN_LAND_CAP=40,landCap=/OCEAN/.test(String(s[0]))?OCEAN_LAND_CAP:SEA_LAND_CAP;
-if(lowz&&seaLandPct(sb)>landCap)return;
+/* seaLandPct is the measured land share of a label's block. Nothing is dropped on it: dropping on the block
+   was withdrawn - the block is bigger than the letters, so it answers "is the label's box near land", not
+   "do the letters sit on land". It stays here because the placement pass needs the same predicate. */
 SP.push(sb);lines.forEach((t,li)=>{const axx=ax+sdx,ly=sy-sdy+sdyy+(li-(lines.length-1)/2)*fs*1.12;SB.push([axx-wmax/2-4,ly-fs*1.16,wmax+8,fs*1.3]);o+='<text x="'+axx+'" y="'+ly+'" font-size="'+fs+'" fill="#ffffff" stroke="#0d0904" stroke-opacity=".95" stroke-width="'+(Math.max(2.2,fs*.09)).toFixed(2)+'" paint-order="stroke" stroke-linejoin="round" fill-opacity=".98" filter="url(#lshadow)" text-anchor="middle" letter-spacing="'+tk.toFixed(1)+'" font-family="system-ui,sans-serif" pointer-events="none">'+t+'</text>'})});window.__SB=SB;
   const LY=labelLayout();
   if(!(CUR&&CUR.o.full))o+=labels6(k);
