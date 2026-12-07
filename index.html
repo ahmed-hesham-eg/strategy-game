@@ -10044,7 +10044,8 @@ var st=document.createElement('style');st.id='m9atk10';st.textContent=[
 }catch(e){console.log('m9atk10',e)}})();
 (function(){try{
 var st=document.createElement('style');st.id='m9army2';st.textContent=[
-'html body .ov .dlg.armydlg{width:min(920px,calc(100% - 16px))!important;height:calc(100vh - 14px)!important;max-height:calc(100vh - 14px)!important}',
+'/* pk-army1: the box has to obey its own cap, and the cap has to mean the window. Two things were wrong: (a) as a flex item of .ov the box kept its automatic minimum size (min-height:auto), so once the roster got tall the box grew past max-height instead of letting .sbody scroll; min-height:0 lets the cap hold. (b) the cap was written in vh, but above 1281px wide the app scales its root by innerWidth/1280 (look1.css), so 100vh inside that root is taller than the window and the box was centred past the top edge. --armyh is set by pkarmy2 to the visible height in the app\'s own coordinates. */',
+'html body .ov .dlg.armydlg{width:min(920px,calc(100% - 16px))!important;height:var(--armyh,calc(100vh - 14px))!important;max-height:var(--armyh,calc(100vh - 14px))!important;min-height:0!important}',
 'html body .dlg.armydlg>.bn{min-height:0!important;height:40px!important}',
 'html body .dlg.armydlg .m9chips{padding:2px 8px 0!important;min-height:0!important}',
 'html body .dlg.armydlg .m9c{min-height:36px!important}',
@@ -10053,6 +10054,19 @@ var st=document.createElement('style');st.id='m9army2';st.textContent=[
 '@media (max-height:400px){html body .dlg.armydlg>.bn{height:32px!important}html body .dlg.armydlg .m9c{min-height:28px!important}html body .dlg.armydlg .m9c span{font-size:9px!important}html body .dlg.armydlg .m9c b{font-size:11px!important}html body .dlg.armydlg .dep{padding:2px 6px!important;min-height:0!important}html body .dlg.armydlg .sbody>.ugrid{gap:4px!important;margin-top:2px!important}html body .dlg.armydlg .sbody>.ugrid .ucard{min-height:0!important}html body .dlg.armydlg .sbody>.ugrid .uart{height:17px}html body .dlg.armydlg .sbody>.ugrid .uart svg,html body .dlg.armydlg .sbody>.ugrid .uart img{max-height:17px}html body .dlg.armydlg .sbody>.ugrid .bname{font-size:9px!important;margin:0!important;line-height:1.05!important}html body .dlg.armydlg .sbody>.ugrid .pcard2{padding:1px!important}html body .dlg.armydlg .sbody>.ugrid .bcnt{font-size:9px!important;line-height:1.05!important}html body .dlg.armydlg .sbody>.ugrid .ufoot{font-size:9px!important;line-height:1.05!important;min-height:0!important}}'
 ].join('');document.head.appendChild(st);
 }catch(e){console.log('m9army2',e)}})();
+/* pk-army2: --armyh is the height the army window may use, measured in the app's own coordinates so it means the
+   window even when the root is scaled. Above 1281px wide the app draws a 1280px layout scaled by innerWidth/1280,
+   so the visible height inside that root is innerHeight/scale, not innerHeight. The roster scrolls in .sbody and
+   the .bn header stays above it. Recomputed on open and on resize, never per breakpoint. */
+(function(){try{
+function armyH(){var sc=Math.max(1,innerWidth/1280);var d=document.querySelector('.dlg.armydlg');var ov=d&&d.parentElement;
+ var ovh=ov?ov.getBoundingClientRect().height/sc:innerHeight/sc;
+ return Math.max(240,Math.floor(Math.min(innerHeight/sc,ovh)-14))}
+function fitArmy(){try{var h=armyH();if(document.documentElement.style.getPropertyValue('--armyh')!==h+'px')document.documentElement.style.setProperty('--armyh',h+'px')}catch(e){}}
+var _ra=window.renderArmy;if(_ra&&!_ra._pkarmy){var w=function(){var r=_ra.apply(this,arguments);fitArmy();setTimeout(fitArmy,0);setTimeout(fitArmy,150);return r};w._pkarmy=1;window.renderArmy=w}
+fitArmy();
+window.addEventListener('resize',function(){fitArmy()});
+}catch(e){console.log('pkarmy2',e)}})();
 </script>
 
 <script>
@@ -10182,10 +10196,11 @@ var st=document.createElement('style');st.id='m9nit17d';st.textContent=[
 /* m9army3: army hub final fit pass (must come after m9fix17c: same-specificity overrides) */
 (function(){try{
 var st=document.createElement('style');st.id='m9army3';st.textContent=[
-'html body .ov .dlg.armydlg{height:calc(100vh - 56px)!important;max-height:calc(100vh - 56px)!important}',
+'html body .ov .dlg.armydlg{height:var(--armyh,calc(100vh - 56px))!important;max-height:var(--armyh,calc(100vh - 56px))!important;min-height:0!important}',
 'html body .dlg.armydlg .m9c{min-height:40px!important}',
 'html body .dlg.armydlg .xb{top:4px!important;right:4px!important}',
-'html body .dlg.armydlg .sbody>.ugrid{padding-bottom:0!important;gap:clamp(4px,0.8vw,6px)!important;height:100%!important;grid-auto-rows:1fr!important;margin-top:0!important}',
+'/* pk-army3: rows size to their content and .sbody scrolls. height:100% + grid-auto-rows:1fr squeezed the cards into whatever room was left; with the box now capped at the window those rows would have shrunk, and the roster is what the player compares to the frame. */',
+'html body .dlg.armydlg .sbody>.ugrid{padding-bottom:0!important;gap:clamp(4px,0.8vw,6px)!important;height:auto!important;grid-auto-rows:auto!important;align-content:start!important;margin-top:0!important}',
 'html body .dlg.armydlg .sbody>.ugrid .ucard{position:relative;display:flex;flex-direction:column;min-height:0!important;height:auto!important}',
 'html body .dlg.armydlg .sbody>.ugrid .pcard2{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}',
 'html body .dlg.armydlg .sbody>.ugrid .bcnt{position:absolute;top:2px;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:2;background:linear-gradient(#f6ecd2d8,#ead9add8);border-radius:6px;padding:0 9px}',
