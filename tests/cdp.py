@@ -33,3 +33,24 @@ class B:
         try: s.ws.close()
         except Exception: pass
         s.p.terminate()
+
+def playable(br):
+    """Liveness assertion for every gate: the page plays a turn.
+
+    A gate built from absence assertions passes on a page whose inline script died partway - the markup
+    renders, hoisted functions still answer a direct call, and the feature under test is "absent" because
+    it never ran. Press a turn and require S.day to advance; that is the assertion a dead page cannot
+    satisfy. Proven red on the alert-pill tree before its missing semicolon (ReferenceError: WIN is not
+    defined) and green after it. Call it before a gate's own assertions, on a page with a game started.
+    """
+    js = ("(function(){try{S.name='T';S.pick=false;beginGame('EGY');closeModal();"
+          "var s=document.getElementById('start');if(s)s.style.display='none';S.hoff=1;S.speed=0;"
+          "var d0=S.day;tickDay();return JSON.stringify({d0:d0,d1:S.day})}catch(e){return JSON.stringify({err:String(e)})}})()")
+    try:
+        r = json.loads(br.ev(js) or '{}')
+    except Exception as e:
+        r = {'err': str(e)}
+    if r.get('err') or r.get('d1') is None or not (r['d1'] > r['d0']):
+        print('FATAL the page is not playable: %s' % (r.get('err') or 'a turn did not advance S.day (d0=%s d1=%s)' % (r.get('d0'), r.get('d1'))))
+        sys.exit(2)
+    return r

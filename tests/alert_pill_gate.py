@@ -14,7 +14,7 @@ Run: python3 tests/alert_pill_gate.py
 """
 import os, sys, json, time, functools, http.server, threading
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cdp import B
+from cdp import B, playable
 
 ROOT = os.environ.get('ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRV = int(os.environ.get('SRVPORT', '10791'))
@@ -47,6 +47,18 @@ def main():
     h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
     srv = http.server.ThreadingHTTPServer(('127.0.0.1', SRV), h)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
+    # Liveness first, on its own fresh load: a gate made of absence assertions is green on a page whose
+    # script died, so the page must play a turn before any assertion below means anything.
+    b0 = B(1280, 720, 1)
+    try:
+        b0.go('http://127.0.0.1:%d/index.html' % SRV, 9); time.sleep(2.0)
+        b0.ev("(function(){try{localStorage.clear()}catch(e){}return 1})()")
+        b0.cmd('Page.reload'); time.sleep(3.0)
+        r = playable(b0)
+        print('liveness: a turn advanced S.day %s -> %s' % (r['d0'], r['d1']))
+    finally:
+        b0.close()
+
     for (w, hh) in [(390, 844), (1280, 720)]:
         W = '%dx%d' % (w, hh)
         b = B(w, hh, 1)
