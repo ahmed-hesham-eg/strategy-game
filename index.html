@@ -10080,6 +10080,32 @@ document.head.appendChild(st);
 </script>
 
 
+<script>
+/* rail71: the Build sheet's tab rail is five tabs (four categories and the Trade tab that opens the Ministry) but its
+   height was capped at 100% of the body beside it, so on a short sheet the last tab was laid out below the rail's own
+   box: drawn under the modal overlay, not hit-testable, and a press there closed the sheet and fell through to the map.
+   The rail now gets the height its tabs need, up to the room the viewport actually has, and the sheet grows with it. */
+(function(){try{
+var st=document.createElement('style');st.id='rail71css';st.textContent=
+ 'html body .dlg.bdlg .btabs{max-height:calc(100vh - 210px)!important;overflow-y:auto!important;overflow-x:hidden!important}'
+ +'html body .dlg.bdlg .bwrap{flex:0 0 auto!important}'
+ +'html body .dlg.bdlg .btab{flex:none!important}';
+document.head.appendChild(st)}catch(e){console.log('rail71',e)}
+/* The rail is absolutely positioned inside .bwrap (kit60.css:554), so it is out of flow and the sheet's height is
+   the body's alone: on a short sheet the rail hung below the sheet's own box and the modal overlay painted over its
+   last tab. The sheet is now at least as tall as the rail, up to the room the viewport has. */
+function railfit71(){try{const d=document.querySelector('.dlg.bdlg');if(!d)return;
+ const w=d.querySelector('.bwrap'),t=d.querySelector('.btabs');if(!w||!t)return;
+ const need=Math.ceil(t.scrollHeight||0);if(!need)return;
+ const room=Math.max(120,innerHeight-260);
+ w.style.minHeight=Math.min(need,room)+'px'}catch(e){}}
+try{window.railfit71=railfit71;const _rb=window.renderBuild;
+ if(typeof _rb==='function')window.renderBuild=function(){const r=_rb.apply(this,arguments);railfit71();setTimeout(railfit71,0);return r};
+ addEventListener('resize',function(){railfit71()});
+}catch(e){console.log('rail71fit',e)}})();
+</script>
+
+
 <script>(function(){try{
 var st=document.createElement('style');st.id='m9army4';st.textContent=['@media (max-height:400px){',
 'html body .ov .dlg.armydlg{height:calc(100vh - 62px)!important;max-height:calc(100vh - 62px)!important}',
