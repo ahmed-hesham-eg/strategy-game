@@ -2121,3 +2121,11 @@ MA 3's glyph action is not knowable from the frames we hold: ref02 shows the arm
 The button now opens a deployment-point chooser built from depList50() - the player's capital plus every captured capital, which is the list Change already cycles and the same list the footer's disabled state is derived from. Tapping a row assigns through depSet50, the same assignment Change makes, so the footer bar and the toast follow exactly as they do from Change. The current point is marked, and with a single gathering point the panel shows that one row and the sentence the footer already carries. It uses the existing mdl chrome.
 
 The alternatives were a second control that repeats Change's cycle, or a dead button. The chooser is the same subject as its neighbour and needs no new state, so it is the one taken. The glyph is redrawn as the frame's hammer (grey head with a peen, wooden handle) at 16px in the same spot.
+
+
+## 2026-12-08 - The gesture matrix sits on the <svg>, and user units are CSS pixels
+
+- **Where the matrix goes.** During a pan or a pinch the map layer carries a CSS `matrix()` and the map is drawn once, at the final scale, on release. On `<svg id="map">` that is about 6.5x on a zoom step; on the `#world` group it is 9%, because an SVG transform on a group still re-rasterises the vector content. Measured on build 20261208090000: a zoom step 376ms -> 17ms at 1500x812, 138ms -> 21ms at 390x844.
+- **Pointer maths must use the rect the gesture started with** (`window.gestRect`), not the live rect. A transformed element's own rect moves with the gesture, so anything that converts a client point by subtracting that rect's left and top subtracts a moving origin. map3's wheel handler did exactly that and the anchor slid 160px over six notches.
+- **User units are CSS pixels, and only because the viewBox is rewritten.** `measure()` sets `viewBox="0 0 <clientWidth> <clientHeight>"` at boot and on resize. The static `viewBox="0 0 844 316"` in the HTML is a decoy: anyone who scales the translate by 844/clientWidth will turn correct maths into a bug. The scale factor is 1.
+- **The wheel idle window is 420ms, deliberately.** A notch's own render can outlast 160ms on a slow device, so a shorter window tears the gesture down between notches and every notch pays a full re-render again.
