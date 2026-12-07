@@ -40,7 +40,7 @@ threading.Thread(target=srv.serve_forever, daemon=True).start()
 os.environ.setdefault('PORT', '9995')
 M = """(function(){
  var nav=document.getElementById('nav'), bl=document.getElementById('bl'), br=document.getElementById('br');
- var date=document.getElementById('date');
+ var date=document.getElementById('date'), dd=date.getBoundingClientRect();
  var n=nav.getBoundingClientRect(), g=bl.getBoundingClientRect();
  var tiles=[].slice.call(bl.querySelectorAll('.qb'));
  var t0=tiles.length?tiles[0].getBoundingClientRect():null;
@@ -54,7 +54,12 @@ M = """(function(){
   grid:{x:+g.left.toFixed(1),y:+g.top.toFixed(1),w:+g.width.toFixed(1),h:+g.height.toFixed(1),top:+g.top.toFixed(1)},
   tile:t0?[+t0.width.toFixed(1),+t0.height.toFixed(1)]:null,
   btns:btns,
-  date:{bg:cs.backgroundColor,bgi:cs.backgroundImage,radius:cs.borderRadius,pad:cs.padding},
+  date:{bg:cs.backgroundColor,bgi:cs.backgroundImage,radius:cs.borderRadius,pad:cs.padding,
+        box:[+dd.left.toFixed(1),+dd.top.toFixed(1),+dd.width.toFixed(1),+dd.height.toFixed(1)]},
+  btnRow:(function(){var b=[].slice.call(br.querySelectorAll('.qb')).map(function(e){return e.getBoundingClientRect()});
+    if(!b.length)return null;var l=Math.min.apply(null,b.map(function(r){return r.left})),t=Math.min.apply(null,b.map(function(r){return r.top}));
+    var rr=Math.max.apply(null,b.map(function(r){return r.right})),bb=Math.max.apply(null,b.map(function(r){return r.bottom}));
+    return [+l.toFixed(1),+t.toFixed(1),+rr.toFixed(1),+bb.toFixed(1)]})(),
   tileBg:getComputedStyle(tiles[0]).backgroundImage.slice(0,60),
   tileBorder:getComputedStyle(tiles[0]).borderWidth,
   sixSvg:six?(six.querySelector('svg')||{}).outerHTML?six.querySelector('svg').outerHTML.slice(0,2000):'':'',
@@ -94,6 +99,19 @@ try:
         'E. the date sits on a rounded plate (bg %s, radius %s, all corners equal %s)'
         % (d['date']['bgi'][:40], d['date']['radius'], same))
     say(not d['pill'], 'F. no paused pill in the bar region (pill %s, speed %s)' % (d['pill'], d['speed']))
+    # I (G23): ref36 puts the date on its own line above the three playback buttons, its plate's right edge
+    # at the frame's right edge and the buttons inset from it. The pre-fix state had the plate on the
+    # buttons' own line, to their left, so a plate whose box is not entirely above the row fails here.
+    db, bb = d['date']['box'], d['btnRow']
+    if bb:
+        above = db[1] + db[3] <= bb[1] + 0.5
+        gap = bb[1] - (db[1] + db[3])
+        over = (db[0] + db[2]) - bb[2]
+        say(above, 'I. the date plate is on its own line above the playback buttons (plate bottom %.1f, buttons top %.1f, gap %.1f)'
+            % (db[1] + db[3], bb[1], gap))
+        say(above and 2 <= gap <= 16, 'I2. the gap between the plate and the buttons is 2-16px (%.1f)' % gap)
+        say(above and -1 <= over <= 9, 'I3. the plate is right-anchored: its right edge %.1fpx past the buttons right edge (ref36: 45px of a 1600px frame)'
+            % over)
     say('gradient' in d['tileBg'] and 'rgba(14, 20, 32' not in d['tileBg'],
         'G. the left tiles are gold, not the dark #49 fill (%s)' % d['tileBg'][:44])
     say('#2f7bd6' in d['sixSvg'], 'H. the sixth left tile is the boot with the blue arrow (%s)'

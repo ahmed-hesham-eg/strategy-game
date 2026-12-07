@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('kit60.js@20261206620000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('kit60.js@20261206640000');/*bld*/
 /* kit60.js: lane 2 item 3. Window animations, ghost close, number tick and flash, parallax. */
 (function(){
 'use strict';
@@ -373,15 +373,57 @@ renderBuild=function(){var r=_rb.apply(this,arguments);try{document.querySelecto
   if(now-chg>=120)window.PKSET=1;
  }catch(e){}},30);
  function onMap(el){return !!(el&&el.closest&&el.closest('#map')&&!el.closest('#pickbar,.btn,#top,#bot,#dos60'))}
+ /* the transform and the map box, as they were when the finger went down */
+ function snapV(){try{if(typeof V==='undefined'||!V)return null;return{k:V.k,x:V.x,y:V.y}}catch(e){return null}}
+ function mapRect(){try{var m=document.getElementById('map');if(!m)return null;var r=m.getBoundingClientRect();return{l:r.left,t:r.top}}catch(e){return null}}
+ /* #world carries translate(V.x,V.y) scale(V.k) and measure() sets the viewBox to the map's own CSS size,
+    so one map unit is one CSS pixel: the inverse is exact, no matrix needed. The projection goes into the
+    frame the DOM is PAINTED at, read from #world's own transform, not into V: paintMap is rAF-throttled, so
+    V can be one or two frames ahead of the geometry a hit test actually sees, and projecting into V while
+    the DOM still shows the old frame moves the point into a country the finger was never over (measured:
+    Denmark's box still 28.2px wide while V.k had already left 0.2, and the tap resolved to Algeria). */
+ function paintedV(){
+  try{
+   var w=document.getElementById('world');if(!w)return null;
+   var t=w.getAttribute('transform')||'';
+   var m=/translate\(\s*([-\d.eE+]+)[ ,]+([-\d.eE+]+)\s*\)\s*scale\(\s*([-\d.eE+]+)\s*\)/.exec(t);
+   if(!m)return null;
+   var o={x:+m[1],y:+m[2],k:+m[3]};
+   return (isFinite(o.x)&&isFinite(o.y)&&isFinite(o.k)&&o.k>0)?o:null;
+  }catch(e){return null}
+ }
+ function aim(d,x,y){
+  try{
+   if(!d||!d.vk||!d.mr)return [x,y];
+   var v=paintedV()||(typeof V!=='undefined'?V:null);if(!v)return [x,y];
+   var mx=(d.x-d.mr.l-d.vk.x)/d.vk.k, my=(d.y-d.mr.t-d.vk.y)/d.vk.k;
+   if(!isFinite(mx)||!isFinite(my))return [x,y];
+   var cx=d.mr.l+mx*v.k+v.x, cy=d.mr.t+my*v.k+v.y;
+   window.FIX58AIM={aimX:+cx.toFixed(1),aimY:+cy.toFixed(1),clickX:x,clickY:y,
+                    kDown:+d.vk.k.toFixed(5),kPaint:+v.k.toFixed(5),
+                    moved:(Math.abs(cx-x)>0.5||Math.abs(cy-y)>0.5)};
+   return [cx,cy];
+  }catch(e){return [x,y]}
+ }
  /* A press is remembered from pointerdown, not from the click. pk119 made #start vanish the moment the picker
     opens, and a press that began on the start screen is retargeted onto the map when it is released: the
     synthesized click then lands on the map at the release point and used to select whatever country was
     under it (G16, measured on the live pk119 build - a press held on the start card at 573,288 selected
     Canada, 211px away from the finger). A click only counts if the press that produced it began on the map
     and began after the picker opened. */
+ /* pk124 (G22): the frame the tap was AIMED at. fix50's pointerup handler on #map (index.html) calls
+    selectStart -> focus -> camTo the moment the finger lifts, so on the picker the camera starts moving to
+    the country under the finger between pointerdown and click; the click's hit test then ran against the
+    zoomed frame, found no country path under the finger and fell through to the 22px ring walk, which
+    returned Sweden for a tap on Denmark (4 of 14 reps at 390x844 (196,285) on pk123, and Denmark's own box
+    redrawn 28.2x22.4 -> 275.9x219.2 between the two events). The tap now resolves against the transform
+    recorded at pointerdown: the finger is turned into a map point with that frame, and the map point is
+    projected into the frame that is on screen now, so the country that was under the finger is the one
+    asked for however far the camera has moved since. Nothing changes when the frame did not move.
+    window.FIX58AIM keeps the last conversion so a gate can see it. */
  document.addEventListener('pointerdown',function(ev){
   down={x:ev.clientX,y:ev.clientY,t:Date.now(),onMap:onMap(ev.target),
-        pick:!!(typeof S!=='undefined'&&S&&S.pick)};moved=0},true);
+        pick:!!(typeof S!=='undefined'&&S&&S.pick),vk:snapV(),mr:mapRect()};moved=0},true);
  document.addEventListener('pointermove',function(ev){if(!down)return;if(Math.hypot(ev.clientX-down.x,ev.clientY-down.y)>8)moved=1},true);
  window.addEventListener('click',function(ev){
   if(typeof S==='undefined'||!S||!S.pick)return;
@@ -397,7 +439,8 @@ renderBuild=function(){var r=_rb.apply(this,arguments);try{document.querySelecto
   if(Date.now()-d.t>4000)return;    /* a stale record, not this click's press */
   if(moved)return;             /* a pan, not a tap */
   if(!window.PKSET)return;     /* the map is still moving */
-  var iso=isoAt(ev.clientX,ev.clientY)||near(ev.clientX,ev.clientY);
+  var pt=aim(d,ev.clientX,ev.clientY);
+  var iso=isoAt(pt[0],pt[1])||near(pt[0],pt[1]);
   if(!iso)return;
   try{onCountry(iso)}catch(e){}
  },true)}catch(e){}})();
