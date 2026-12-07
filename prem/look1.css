@@ -335,3 +335,41 @@ html body .dlg.own34 .ow34row:not(#z){height:clamp(23px,3.1vw,39px)!important}
   html body .dlg.own34 .ow34stats:not(#z){gap:14px!important}
   html body .dlg.own34 .ow34stats>.ow34st:not(#z){gap:7px!important}
 }
+
+/* pk156: the war page against ref15 - three deltas, measured on the frame.
+   1. ref15 draws no circular badge on a tile; ours put a 22x22 gold-ringed disc at each tile's top-left
+      (8 of them, one per tile). They are hidden here, not deleted from the renderer, so nothing else that
+      keys off .abadge changes.
+   2. ref15's title is a ribbon banner, not a flat bar: the teal runs x 360..934, y 64..98 (574x35), the text
+      is centred, the colour is a horizontal gradient whose ends measure 2.4x darker than its centre (row
+      luminance 145 at the middle, 58-67 at the ends), and each end carries a fold. Ours was 561x40 at
+      y 57..97 with the text left-aligned and no fold.
+   3. no scrollbar track: measured, the sheet's body cannot overflow at any page at 1280, 1920 or 390
+      (clientHeight == scrollHeight on all eight pages), so a track would be a control with nothing to
+      scroll. Left off.
+   Everything is scoped with :has(.acard) so the country sheet's plaque (ref21/ref22 parity, DECISIONS
+   148-150: 560 wide, 35px left of the panel centre) is not touched by the war page's numbers. */
+html body .dlg.sheet:has(.acard) .abadge:not(#z):not(#z){display:none!important}
+/* Two :not(#z) on the bar, because the sheet's own floating-plaque block in index.html
+   ("html body .dlg.sheet:not(#z)>.bn:not(#z)") carries two ids' worth of specificity and wins a tie.
+   The cream strips above and below the teal are drawn as box-shadow spread rather than borders so the
+   teal keeps the frame's full 35px and the box does not grow. */
+html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z){
+  display:flex!important;flex:0 0 auto!important;
+  width:44.84vw!important;height:35px!important;min-height:0!important;box-sizing:border-box!important;
+  top:-3.44vw!important;left:calc(50% - 1.05vw)!important;
+  border:0!important;border-radius:0!important;overflow:visible!important;justify-content:center!important;
+  background:linear-gradient(90deg,#31565a 0%,#4b807c 13%,#7cb0ab 40%,#86bab4 50%,#7cb0ab 60%,#4b807c 87%,#31565a 100%)!important;
+  box-shadow:0 -6px 0 0 #f2e6c6,0 6px 0 0 #f2e6c6,0 -7px 0 0 #b98f3a,0 7px 0 0 #6b5a33!important;
+}
+html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z) span:not(#z):not(#z){
+  margin:0 auto!important;font-size:clamp(13px,1.62vw,21px)!important;font-weight:700!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.55)!important;letter-spacing:.2px!important;
+}
+html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z)::before,
+html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z)::after{
+  content:'';position:absolute;top:0;bottom:0;width:22px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.34),rgba(0,0,0,0));
+}
+html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z)::before{left:0;clip-path:polygon(0 0,100% 0,42% 100%,0 100%)}
+html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z)::after{right:0;transform:scaleX(-1);clip-path:polygon(0 0,100% 0,42% 100%,0 100%)}
