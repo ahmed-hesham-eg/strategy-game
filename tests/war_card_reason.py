@@ -172,10 +172,12 @@ def main():
                'warhead' in (fired or '').lower() or 'openActLocked' in (fired or ''),
                'fired=%s' % (fired or '')[:150])
 
-            # the named removals still behave as before the fix (p3embtag lives on the embassy card, page 0)
+            # p3war stays hidden because it duplicates a visible control. d3btn is asserted the other way
+            # round from this commit on: 36f01f1 took it out of the hide list because it is the only entry
+            # point to the dossier, and tests/sheet_hidden_reach.py presses it at both widths.
             nm = st['named']
             ok('%s the other named removals stay hidden' % W,
-               nm.get('p3war') == 'none' and nm.get('d3btn') == 'none',
+               nm.get('p3war') == 'none' and nm.get('d3btn') == 'flex',
                'p3war=%s d3btn=%s' % (nm.get('p3war'), nm.get('d3btn')))
 
             ok('%s no stray div among the war page cards' % W, not st['stray'] and not st['zero'],
