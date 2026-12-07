@@ -28,3 +28,13 @@ on 2026-12-07 while building the panel geometry:
 - The teal title plaque is `html body .dlg:has(.bn .m3fl)>.bn`. Move the flag spans out of `.bn` (which geo148 does,
   to anchor them to the panel) and that selector stops matching, so the plaque loses its background and the title
   goes dark-on-map. The background has to be restated on `.bn` itself in the same block.
+
+## DECISIONS entries go in through tests/dec.py, not a substring guard
+
+A guard of the form `if '147.' not in text` skips the write whenever that string appears anywhere in
+DECISIONS.md - inside a measurement, a date, another entry's prose - and the caller then reports success. It
+dropped two real entries on 2026-12-07 and told the agent they were written. `tests/dec.py FILE N "text"` is
+the replacement: it treats an entry as a line that STARTS with `N.` (or `## N.`), exits 3 and prints the
+existing heading when the number is taken, and after writing reads the file back and exits 4 unless the new
+heading is actually there. It never returns 0 without the heading in the file. Same rule for any report:
+when a guard says it wrote something, read it back and show the heading.
