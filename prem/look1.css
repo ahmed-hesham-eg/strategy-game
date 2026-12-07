@@ -477,6 +477,42 @@ html body .dlg.sheet.pg1:not(#z)>.sbody:not(#z):not(#z){
 }
 html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z) span:not(#z):not(#z){white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important}
 
+/* The banner never reserved room for the Dossier button that map3/dossier3.js:117 injects at right:52, so the widest
+   country titles ran straight through it: measured on f88614a7 at 1280x720 with Malaysia open, the span was
+   383.9..911.2 against a button at 797.5..882.5 - the title covered the whole button and 28.7px past it, and at
+   1920x993 the same 113.7 CSS px of intrusion. ref15 and ref21 show no button at all, so no reference geometry
+   governs the title beyond the panel and reserving room inside the banner costs no parity.
+   Above 1000px the room is symmetric and the title stays centred, because there is room for it there and the
+   centred title is what the reference shows. At 1000 and below the reserve is on the right only and the title
+   runs flush left: symmetric room there leaves 114.7px of a 344px banner for a 145px title, which clipped the
+   capital off the country the player had just tapped ("Saudi Arabia ." at 390 and at 800). Full words beat a
+   centred box on a narrow banner, and no frame shows a button in the banner to be faithful to.
+   The reserve is the button's own reach, measured at eight viewports from 720 to 1920: its 52px right offset, its
+   20px of horizontal padding, its 3.13em of label, and a 10px gap. Its font is clamp(13px,1.62vw,20.736px) - 14.58px
+   at 900, 16.2 at 1000, 17.82 at 1100, 19.44 at 1200, capped at 20.736 from 1280 up - so the reserve is 82px plus
+   3.13 of that: 122.7 at 720, 132.7 at 1000, 147 at 1280 and at 1920. Below 700 the button sits at right:44 instead
+   of 52, which is the 74px in the band override further down.
+   The span is a flex item, so max-width resolves against this content box: past the reserve the title ellipsises
+   instead of running under the button. Measured after the change at 1280: content box 279.9, so "Saudi Arabia .
+   Riyadh" (219) still reads whole and the four longest titles clip. */
+html body .dlg.sheet:has(.bn .d3btn)>.bn:not(#z):not(#z){
+  --d3res:calc(82px + 3.13*clamp(13px,1.62vw,20.736px));
+  padding-left:var(--d3res)!important;padding-right:var(--d3res)!important}
+html body .dlg.sheet:has(.bn .d3btn)>.bn:not(#z):not(#z)>span:not(#z):not(#z){
+  display:block!important;min-width:0!important;flex:0 1 auto!important;max-width:100%!important;
+  overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+
+/* 1000 and below: reserve on the right only, title flush left - the shape the phone bands already carried.
+   The auto margins are the part that matters: the span carries margin:0 auto, which centres a flex item in its
+   content box whatever justify-content says, so measured at 390 the title still began 57.2px in (30 of padding
+   plus 27.2 of split free space) until the margins went to 0/auto. Flush left it begins at 59.4, 145 wide. */
+@media (max-width:1000px){
+  html body .dlg.sheet:has(.bn .d3btn)>.bn:not(#z):not(#z){
+    padding-left:30px!important;padding-right:var(--d3res)!important;justify-content:flex-start!important}
+  html body .dlg.sheet:has(.bn .d3btn)>.bn:not(#z):not(#z)>span:not(#z):not(#z){
+    margin-left:0!important;margin-right:auto!important}
+}
+
 @media (max-width:700px){
   /* the plaque hangs on the panel's top edge instead of 2vh below it, so the strip below has one number to clear */
   html body .dlg.sheet:has(.acard):not(#z):not(#z){height:auto!important;margin-top:-2.8844vw!important;padding-top:44px!important}
@@ -484,6 +520,10 @@ html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z) span:not(#z):not(#z){white-
   /* the plaque is centred by a translateX(-50%) on top of its left, so a left edge alone still lands it half its
      width off the panel (measured -143 at 390); the transform goes with the new width. */
   html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z){top:-2px!important;width:calc(100% - 20px)!important;left:10px!important;transform:none!important}
+
+  /* the Dossier button sits at right:44 in this band (kit60.css:179), not 52, so the symmetric reserve is
+     44 + 20 + 3.13x13 + 10 = 114.7 instead of the wide rule's 147 */
+  html body .dlg.sheet:has(.bn .d3btn)>.bn:not(#z):not(#z){--d3res:calc(74px + 3.13*13px)}
 
   html body .dlg.sheet:has(.acard) .agrid.agrid:not(#z):not(#z){grid-template-columns:repeat(2,minmax(0,1fr))!important}
   /* The two-column body is taller than the phone, so the body scrolls - on the block sheet, with no flex anywhere.
