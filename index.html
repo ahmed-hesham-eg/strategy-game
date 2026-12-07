@@ -110,6 +110,9 @@ svg.ic{width:1em;height:1em;display:inline-block;vertical-align:middle;flex:none
 .acard .th svg{width:100%;height:100%;display:block}
 .acard .cap{margin-top:4px;line-height:1.05;height:52px;display:flex;align-items:flex-start;justify-content:center}
 .acard.dead .th:after{content:"";position:absolute;inset:0;background:linear-gradient(45deg,#0000 46%,#d02a2a 46% 54%,#0000 54%),linear-gradient(-45deg,#0000 46%,#d02a2a 46% 54%,#0000 54%);opacity:.9}
+.acard .th .xmk{position:absolute;left:50%;top:50%;width:36%;height:82%;transform:translate(-50%,-50%);pointer-events:none;z-index:2;filter:drop-shadow(0 1px 1px #3a000080)}
+.acard .th .xmk:before,.acard .th .xmk:after{content:"";position:absolute;left:50%;top:50%;width:26%;height:104%;background:linear-gradient(90deg,#ce4a41,#bc3e35 55%,#ce4a41);border-radius:3px;opacity:.92;transform:translate(-50%,-50%) rotate(45deg)}
+.acard .th .xmk:after{transform:translate(-50%,-50%) rotate(-45deg)}
 .acard.dis{opacity:.45}
 .tip{position:absolute;width:30px;height:30px;border-radius:50%;background:radial-gradient(#3f8a72,#1e5442);border:2px solid #c9a24a;color:#fff;font-style:italic;font-weight:bold;font-size:20px;text-align:center;line-height:24px;z-index:3;cursor:pointer}
 .scroll{position:absolute;overflow-y:auto;overflow-x:hidden;touch-action:pan-y}
@@ -1150,7 +1153,7 @@ const ROM=['I','II','III','IV','V'],TCOL=['#bdb7a6','#5cb85c','#8d9bc8','#c15ca8
 const ACTS=[
  {k:'embassy',pg:0,n:'Embassy',off:'Destroy Embassy',art:'embassy',coins:20000,days:3,flag:'embassy',info:'Open an embassy in this country. Relations grow slowly every day.',need:()=>null,eff:(c)=>{rel(c.iso,10)}},
  {k:'pact',pg:0,n:'Non-Aggression Pact',off:'Break Non-Aggression Pact',art:'pact',coins:30000,days:4,flag:'pact',info:'Both sides promise not to attack. Needs relations of 40 or more.',need:(c)=>S.rel[c.iso]<40?'Relations must be at least 40':null,eff:(c)=>{rel(c.iso,6)}},
- {k:'alliance',pg:0,n:'Defensive Alliance',off:'Leave Alliance',art:'alliance',coins:80000,days:6,flag:'alliance',info:'An ally sends troops when you call. Needs a pact and relations of 65.',need:(c)=>!fl(c.iso).pact?'Sign a non-aggression pact first':S.rel[c.iso]<65?'Relations must be at least 65':null,eff:(c)=>{rel(c.iso,8)}},
+ {k:'alliance',pg:0,n:'Defensive Alliance',off:'Defensive Alliance',art:'alliance',coins:80000,days:6,flag:'alliance',info:'An ally sends troops when you call. Needs a pact and relations of 65.',need:(c)=>!fl(c.iso).pact?'Sign a non-aggression pact first':S.rel[c.iso]<65?'Relations must be at least 65':null,eff:(c)=>{rel(c.iso,8)}},
  {k:'trade',pg:0,n:'Trade Agreement',off:'Terminate Trade Agreement',art:'trade',coins:15000,days:5,flag:'trade',info:'Buy resources from this country at a 15% discount.',need:(c)=>!fl(c.iso).embassy?'Open an embassy first':null,eff:(c)=>{rel(c.iso,4)}},
  {k:'research',pg:0,n:'Research Contract',art:'research',coins:25000,days:7,info:'Share research with this country. Adds 1% to every research branch for good.',need:(c)=>!fl(c.iso).embassy?'Open an embassy first':fl(c.iso).research?'Contract already signed':null,eff:(c)=>{fl(c.iso).research=1;S.rbonus++;rel(c.iso,5)}},
  {k:'troops',pg:0,n:'Send Troops',art:'troops',coins:5000,days:3,info:'A show of strength. When the visit ends, relations with this country rise by 8. Your army stays at home at full strength.',need:()=>null,eff:(c)=>{rel(c.iso,8)}},
@@ -1595,7 +1598,12 @@ function renderSheet(){
        flag toggled in finish() - but the card kept printing the positive label and struck it, so the way
        back was invisible and a player who signed a treaty could never undo it from this page. */
     const have=a.flag&&fg[a.flag],inv=!!(have&&a.off),dead=!!have&&!inv;
-    b+='<div class="acard'+(dead?' dead':'')+'" onclick="actClick(\''+a.k+'\')"><div class="th">'+actThumb(a.art,a.k)+'<i class="abadge">'+ic(AIC[a.k]||'info',15)+'</i></div><div class="cap">'+(inv?a.off:a.n)+'</div></div>'});b+='</div>'}
+    /* The red X marks an action that cancels something you already hold - destroy the embassy, break the pact,
+       leave the alliance, terminate trade, lift sanctions. It is the reference's mark (ref21: Destroy Embassy,
+       Break Non-Aggression Pact, Terminate Trade Agreement) widened to every inverse by Ahmed's own words on
+       2026-12-07 16:04 ("هتلغي حاجه زي انها تدمر السفارة او تلغي حاجه عموما"), which covers Leave Alliance and
+       Lift Sanctions too. Only the five inverse actions exist, so `inv` is exactly the set. */
+    b+='<div class="acard'+(dead?' dead':'')+'" onclick="actClick(\''+a.k+'\')"><div class="th">'+actThumb(a.art,a.k)+'<i class="abadge">'+ic(AIC[a.k]||'info',15)+'</i>'+(inv?'<i class="xmk"></i>':'')+'</div><div class="cap">'+(inv?a.off:a.n)+'</div></div>'});b+='</div>'}
   else if(SH.pg===3){
     let rows=[['Resource Deposits:','<span style="display:flex;gap:6px">'+c.dep.map(d=>ic(d==='gold'?'coin':d,20)).join('')+'</span>'],['Number of votes in the UN:',ic('thumb',18)+' '+c.votes],['Religion:',ic(c.rel==='Islam'?'islam':'cross',18)+' '+c.rel],['Ideology:',ic('sstar',18)+' '+c.ide]];
     rows.forEach(x=>{b+='<div class="row"><span>'+x[0]+'</span><span class="rv">'+x[1]+'</span></div>'});
