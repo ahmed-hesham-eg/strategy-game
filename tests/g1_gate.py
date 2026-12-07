@@ -8,7 +8,7 @@ the removal in a real game (beginGame, real day ticks, no testGame):
   A. nothing is clamped: every item pushed above the old cap keeps its stock and its production
   B. production at the old cap is not gated (the store grows past it)
   C. a trade delivery of 100,000 onto a store at 100,000 lands in full
-  D. the stock list shows 13 rows and no cap, max, storage or warehouse word
+  D. the stock list shows one row per declared good (RES+EQP) and no cap, max, storage or warehouse word
   E. the Resources dialog carries no "of N max" and no Storage limits block
   F. the Materials explanation says nothing about a cap and names no warehouse
   G. the page no longer defines cap14 or records a cap hit
@@ -96,9 +96,12 @@ ev("(function(){closeModal();openStock();return 1})()")
 st = json.loads(ev(r"""(function(){var d=document.querySelector('.dlg.mdl')||document.querySelector('.mdl');
  if(!d)return JSON.stringify({err:'nodlg'});var t=d.textContent.replace(/\s+/g,' ');
  return JSON.stringify({n:d.querySelectorAll('.sr').length,mentions:/cap|max|storage|full|warehouse/i.test(t)})})()"""))
-say(st.get('n') == 13 and not st.get('mentions'),
-    'D. the stock list has 13 rows and no cap, max, storage or warehouse word (%s rows, mentions=%s)'
-    % (st.get('n'), st.get('mentions')))
+# G14 added three goods, so the row count is taken from the declared goods rather than a fixed 13:
+# the invariant this check owns is one row per declared good, and none of the cap words.
+nres = int(b.ev("RES.length+EQP.length"))
+say(st.get('n') == nres and not st.get('mentions'),
+    'D. the stock list has one row per declared good and no cap, max, storage or warehouse word (%s rows, RES+EQP = %s, mentions=%s)'
+    % (st.get('n'), nres, st.get('mentions')))
 
 # E. the Resources dialog carries no cap text at all
 ev("(function(){closeModal();openRes(0);return 1})()")
@@ -106,9 +109,9 @@ rd = json.loads(ev(r"""(function(){var d=document.querySelector('.dlg.mdl')||doc
  if(!d)return JSON.stringify({err:'nodlg'});var t=d.textContent.replace(/\s+/g,' ');
  return JSON.stringify({rows:d.querySelectorAll('.rfl').length,ofMax:/of\s+[\d.,]+\s*[kKmM]?\s*max/i.test(t),
   limits:/Storage limits/i.test(t)})})()"""))
-say(rd.get('rows') == 13 and not rd.get('ofMax') and not rd.get('limits'),
-    'E. the Resources dialog has 13 rows, no "of N max" and no Storage limits block (%s rows, ofMax=%s, limits=%s)'
-    % (rd.get('rows'), rd.get('ofMax'), rd.get('limits')))
+say(rd.get('rows') == nres and not rd.get('ofMax') and not rd.get('limits'),
+    'E. the Resources dialog has one row per declared good, no "of N max" and no Storage limits block (%s rows, RES+EQP = %s, ofMax=%s, limits=%s)'
+    % (rd.get('rows'), nres, rd.get('ofMax'), rd.get('limits')))
 
 # F. the Materials explanation says nothing about a cap
 time.sleep(.4)
