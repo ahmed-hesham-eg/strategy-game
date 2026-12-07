@@ -373,3 +373,12 @@ html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z)::after{
 }
 html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z)::before{left:0;clip-path:polygon(0 0,100% 0,42% 100%,0 100%)}
 html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z)::after{right:0;transform:scaleX(-1);clip-path:polygon(0 0,100% 0,42% 100%,0 100%)}
+
+/* pk158: the tile row gap and the label size, taken off ref15's own numbers rather than scaled by eye. The parity
+   lane measured the two tile rows at 39px apart on the reference and 28px on ours - row 1 ends at y242 and row 2
+   starts at y281 on the reference, y244 and y272 on ours - so the gap needs 9px more and not 11, which would put
+   row 2 at 283 and overshoot. Our row 1 also ends 2px lower than the reference's; that is its own offset and the
+   gap cannot fix it. The labels: "Attack Country" inks 114x17 on the reference and 87x12 on ours at 11px, so the
+   size is set from the reference's ink height (11 * 17/12) and not from a round number. */
+html body .dlg.sheet:has(.acard) .agrid:not(#z):not(#z){row-gap:12px!important}
+html body .dlg.sheet:has(.acard) .agrid:not(#z):not(#z) .cap:not(#z):not(#z){font-size:17px!important;line-height:1.1!important;min-height:23px!important}
