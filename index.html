@@ -10375,6 +10375,12 @@ html body .dlg.m3vic .mfoot .vclose{width:183px!important;height:42px!important;
 }
 </style>
 <style id="look161b">
+/* INTERIM GUARD, not the fix: our loss paragraph is a different, longer rule than the reference's, so at the
+   reference's type it does not fit the reference's box. Until the text decision is made, the note is clipped to
+   the card with the scrollbar hidden and no fade of any kind, so nothing is drawn outside the parchment. */
+html body .dlg.m3pop .m3pad{height:305px!important;max-height:305px!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:none!important}
+html body .dlg.m3pop .m3pad::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+
 html body .dlg.m3pop{background:#dcc6a1!important}
 html body .dlg.m3vic .rkbar{position:relative!important;padding-left:120px!important}
 html body .dlg.m3vic .rkbar svg.up161{position:absolute!important;left:2px!important;top:50%!important;transform:translateY(-50%)!important}
