@@ -89,9 +89,9 @@ def wait_for(b, js, secs=25):
         time.sleep(0.3)
     return False
 
-MODAL = r"""(function(){var f=document.getElementById('f2');var d=f?f.querySelector('.dlg'):null;
+MODAL = r"""(function(){var f=null,d=null;['f2','f1','fl'].forEach(function(id){var e=document.getElementById(id);if(!f&&e&&e.style.display!=='none'&&e.innerHTML.trim().length>0){f=e;d=e.querySelector('.dlg')}});
  var bn=d?d.querySelector('.bn span'):null;
- return JSON.stringify({open:!!(f&&f.style.display!=='none'&&f.innerHTML.length>0),
+ return JSON.stringify({open:!!f,
   title:bn?bn.textContent.trim():(d?(d.textContent||'').replace(/\s+/g,' ').trim().slice(0,60):''),
   pill:!!(d&&d.querySelector('.m3pill')),
   m3pop:!!(d&&d.classList.contains('m3pop')),
@@ -212,6 +212,59 @@ try:
         say(rows['afterChip']['open'], 'D2. a real tap on the panel chip row opens a card (%s)' % rows['afterChip']['title'])
     else:
         say(False, 'D2. no chip row found in the Government panel')
+    b.ev("closeModal();1")
+    time.sleep(0.2)
+
+    # ---- F: the tooltip guard must not eat a real press on a HUD counter ----
+    b.ev("closeModal();1")
+    counters = json.loads(b.ev(r"""(function(){var o=[];[].slice.call(document.querySelectorAll('#topin .cnt')).forEach(function(e,i){var a=e.getAttribute('onclick');if(!a)return;var r=e.getBoundingClientRect();o.push({i:i,oc:a,x:Math.round(r.left+r.width/2),y:Math.round(r.top+r.height/2)})});return JSON.stringify(o)})()"""))
+    rows['countersWithAction'] = len(counters)
+    TIPJS = "(function(){var t=document.getElementById('tip10');return JSON.stringify({vis:!!t&&getComputedStyle(t).display!=='none',txt:t?(t.textContent||'').replace(/\\s+/g,' ').trim().slice(0,24):''})})()"
+    fired = []
+    for c in counters:
+        b.ev("closeModal();window.__popN=0;1")
+        time.sleep(0.25)
+        b.cmd('Input.dispatchMouseEvent', type='mouseMoved', x=c['x'], y=c['y'])
+        time.sleep(0.15)                      # inside the 700ms tooltip window on purpose
+        tip = json.loads(b.ev(TIPJS))
+        b.cmd('Input.dispatchMouseEvent', type='mousePressed', x=c['x'], y=c['y'], button='left', clickCount=1)
+        time.sleep(0.06)
+        b.cmd('Input.dispatchMouseEvent', type='mouseReleased', x=c['x'], y=c['y'], button='left', clickCount=1)
+        time.sleep(0.5)
+        m = json.loads(b.ev(MODAL))
+        n = b.ev("window.__popN") or 0
+        fired.append({'oc': c['oc'], 'i': c['i'], 'tip': tip, 'calls': n, 'open': m['open'],
+                      'title': m['title'][:28],
+                      'acted': (n == 1) if c['oc'].startswith('popRules') else m['open']})
+    rows['tooltip'] = fired
+    acted = sum(1 for f in fired if f['acted'])
+    say(rows['countersWithAction'] == 4,
+        'F. four of the five counters declare their own action (%d)' % rows['countersWithAction'])
+    say(acted == len(fired),
+        'F2. a press inside the 700ms tooltip window still fires each counter action: %d of %d (%s)'
+        % (acted, len(fired), ', '.join('%s:%s' % (f['oc'].split('(')[0], 'yes' if f['acted'] else 'no') for f in fired)))
+    say(all(f['tip']['vis'] for f in fired),
+        'F3. the tooltip still appears on hover (%s)'
+        % ', '.join('%s:%s' % (f['oc'].split('(')[0], f['tip']['txt'][:12] or '-') for f in fired))
+    # a finger hold must still raise the tooltip; its own click stays swallowed by design
+    b.ev("closeModal();window.__popN=0;1")
+    pop = [f for f in counters if f['oc'].startswith('popRules')][0]
+    # take the pointer off the HUD first, or the tooltip left over from the last hover is what we would read
+    b.cmd('Input.dispatchMouseEvent', type='mouseMoved', x=8, y=a.h - 8)
+    time.sleep(0.35)
+    rows['hold'] = {'tipBefore': json.loads(b.ev(TIPJS))}
+    b.cmd('Emulation.setTouchEmulationEnabled', enabled=True, maxTouchPoints=1)
+    b.cmd('Input.dispatchTouchEvent', type='touchStart', touchPoints=[{'x': pop['x'], 'y': pop['y']}])
+    time.sleep(0.5)
+    tt = json.loads(b.ev(TIPJS))
+    b.cmd('Input.dispatchTouchEvent', type='touchEnd', touchPoints=[])
+    time.sleep(0.6)
+    rows['hold']['tip'] = tt
+    rows['hold']['calls'] = b.ev("window.__popN") or 0
+    b.cmd('Emulation.setTouchEmulationEnabled', enabled=False)
+    say((not rows['hold']['tipBefore']['vis']) and tt['vis'],
+        'F4. a 380ms finger hold still raises the tooltip (hidden before %s, shown after %s)'
+        % (rows['hold']['tipBefore']['vis'], tt['txt'][:20]))
     b.ev("closeModal();1")
     time.sleep(0.2)
 
