@@ -715,20 +715,57 @@ html body .dlg.wroom:not(#z):not(#z){width:876px!important;max-width:calc(100% -
 html body .dlg.wroom:not(#z):not(#z) .bn{display:none!important}
 html body .dlg.wroom:not(#z):not(#z) .m9chips{display:none!important}
 html body .dlg.wroom:not(#z):not(#z) .wbody{padding:10px 21px 0!important}
-html body .dlg.wroom:not(#z):not(#z) .ugrid{grid-template-columns:repeat(3,189px)!important;column-gap:95px!important;row-gap:25px!important;justify-content:start!important}
+html body .dlg.wroom:not(#z):not(#z) .ugrid{grid-template-columns:repeat(3,189px)!important;column-gap:95px!important;row-gap:10px!important;justify-content:start!important}
 html body .dlg.wroom:not(#z):not(#z) .pcard2{height:156px!important;box-sizing:border-box!important}
 html body .dlg.wroom:not(#z):not(#z) .dep{margin:8px 21px 8px 19px!important;height:40px!important}
 
 /* ref02's card internals, measured off the reference at 1280 in the card at x240..429 y95..250:
-   the count's ink is 16px tall (cap) and 91px wide for "1,359,450", so about 22px; the unit art's ink is 70x69,
-   centred, sitting y142..211; the coin and heart icons are 15-18px at y218..239; the name is serif, cap 17px, so
-   about 24px, and it sits outside the card, 6px under its bottom edge. The card fill is (245,225,188) over a panel
-   of (231,209,172), with a lighter inner edge. Ours had a 13px count, a 12px name, a 100x60 art box whose ink was
-   about 60x35, and a flat pale fill. */
-html body .dlg.wroom:not(#z):not(#z) .pcard2{background:linear-gradient(#f9efd8,#f3e1bd)!important;border:1px solid #c9a875!important;box-shadow:inset 0 0 0 1px #fff9,0 1px 2px #0003!important}
-html body .dlg.wroom:not(#z):not(#z) .bcnt{font:400 22px/1.15 Roboto,Arial,sans-serif!important;color:#4a3a22!important;margin-top:4px!important}
-html body .dlg.wroom:not(#z):not(#z) .uart svg{width:118px!important;height:69px!important}
-html body .dlg.wroom:not(#z):not(#z) .ufoot{font:400 15px/1 Roboto,Arial,sans-serif!important;color:#4a3a22!important;padding:0 8px 2px!important}
-html body .dlg.wroom:not(#z):not(#z) .ufoot svg{width:16px!important;height:16px!important}
+   the count's ink is 16px tall (cap) and 91px wide for "1,359,450", so about 22px; the unit art's ink is 70x69 on
+   the infantry card and 90 wide on the tank, centred, sitting y142..211; the coin and heart icons are 15-18px at
+   y218..239, which is 11px above the card's bottom edge at y250; the name is serif, cap 17px, so about 24px, and it
+   sits outside the card, 6px under its bottom edge. The card fill is (245,225,188) over a panel of (231,209,172),
+   with a lighter inner edge and a 10px corner.
+
+   Second pass, from the same crop: the footer is PINNED to the card's foot, not stacked under the art. Ours had it
+   at y136..154 in a card of y44..200, leaving a 46px band of empty parchment at the bottom of every card. The card
+   is now a column - count, art centred in the space that is left, footer at the foot - so the art floats in the gap
+   the reference leaves between the count and the coin row.
+
+   The art itself is the drawn SVG, not the photo pack. unitArt() was patched to overlay assets/units/*.webp over the
+   drawing, and units/infantry.webp is a photograph of a rifle rack: the room labelled "Infantry" was showing
+   helmets, rifles and rucksacks, which no framing fixes. The reference shows three standing soldiers, and the drawn
+   infantry art in UNIT_ART is exactly that (three #uSol figures), so this room calls the pre-patch drawing directly
+   (_ua13) and keeps the photo pack everywhere else. That also removes the framed-rectangle look: the drawing has no
+   background, so the card's parchment shows through it the way the reference's does.
+
+   The fill is the shared parchment swatch (assets/panel/parch15.png, the same one the country sheet and the
+   population card tile), but not as it stands: parch15 measures (206.4,184.7,147.8) and the reference's card is
+   (244.6,224.8,187.7), so tiling it here would have been a card 38 levels darker than ref02's. assets/panel/
+   parch_card.png is that same swatch mirror-tiled to the card's own 189x156 - tiled straight it showed a seam
+   across the middle of every card - and lifted to the card's tone with its variation scaled by 0.85:
+   out = (245,225,188) + (in - (206.4,184.7,147.8)) * 0.85, per channel. It measures (245.1,225.2,188.2) with
+   per-channel std 3.78/3.93/4.01, and the card renders at (242.5,223.0,186.0) with std 1.75/1.42/1.42 against the
+   reference card's own (244.6,224.8,187.7) and std 2.03/1.92/2.20 over an empty patch at (250,150)-(292,205).
+   tests/make_parch_card.py regenerates the asset from parch15 and prints those numbers. A translucent wash over
+   the dark swatch could reach the tone but only by compressing the texture to std 0.72, which is a smooth fill
+   with a rumour of paper in it. */
+html body .dlg.wroom:not(#z):not(#z) .pcard2{display:flex!important;flex-direction:column!important;background-color:#f5e1bc!important;background-image:url('../assets/panel/parch_card.png')!important;background-repeat:no-repeat!important;background-size:100% 100%!important;border:1px solid #c9a875!important;border-radius:10px!important;box-shadow:inset 0 0 0 1px #fffa!important;padding:6px 8px 10px!important}
+html body .dlg.wroom:not(#z):not(#z) .bcnt{font:400 22px/1.15 Roboto,Arial,sans-serif!important;color:#4a3a22!important;margin:2px 0 0!important}
+html body .dlg.wroom:not(#z):not(#z) .uart{flex:1 1 auto!important;min-height:0!important;display:flex!important;align-items:center!important;justify-content:center!important}
+html body .dlg.wroom:not(#z):not(#z) .uart svg{width:126px!important;height:74px!important}
+html body .dlg.wroom:not(#z):not(#z) .ufoot{margin-top:auto!important;font:400 19px/1 Roboto,Arial,sans-serif!important;color:#3f2f18!important;padding:0 4px 0!important;text-shadow:0 0 1px #2f2210,0 1px 1px #2f221066!important}
+html body .dlg.wroom:not(#z):not(#z) .ufoot svg{width:19px!important;height:19px!important;vertical-align:-4px!important}
+html body .dlg.wroom:not(#z):not(#z) .tip{background:radial-gradient(circle at 34% 28%,#5fae90,#1e5442)!important;box-shadow:inset 0 1px 0 #ffffffa0,0 1px 2px #0004!important}
 html body .dlg.wroom:not(#z):not(#z) .bname{margin-top:6px!important;font:400 24px/1 Georgia,'Times New Roman',serif!important;color:#5a4630!important;min-height:0!important}
-html body .dlg.wroom:not(#z):not(#z) .dep{margin:8px 18px 8px 16px!important}
+
+/* the deployment bar's own furniture: the reference centres "Troop deployment point: <b>Washington</b>" and a wide
+   green Change pill as one group (text 22px with the value bold and dark, the pill about 150x34) and puts a
+   crate-and-hammer tile about 50x44 at the bar's far right, hanging 2px above the bar's top edge. Ours had a 13px
+   single-weight label with the button pushed to the right end at 67x44 and a 44x44 square behind a 16px glyph, which
+   is why the bar read as a form rather than as the game's own furniture. The bar itself is ref02's 836x40 at y446. */
+html body .dlg.wroom:not(#z):not(#z) .dep{margin:8px auto 10px 15px!important;width:836px!important;box-sizing:border-box!important;height:40px!important;padding:0 8px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:16px!important;position:relative!important}
+html body .dlg.wroom:not(#z):not(#z) .dep>span{flex:0 0 auto!important;text-align:right!important;font-size:22px!important;color:#4a3a22!important}
+html body .dlg.wroom:not(#z):not(#z) .dep>span b{color:#2f2210!important;font-weight:700!important}
+html body .dlg.wroom:not(#z):not(#z) .dep>.btn:nth-of-type(1){min-width:150px!important;height:34px!important;min-height:34px!important;line-height:34px!important;font-size:21px!important;border-radius:17px!important;padding:0 14px!important}
+html body .dlg.wroom:not(#z):not(#z) .dep>.btn:nth-of-type(2){position:absolute!important;right:8px!important;top:-2px!important;width:50px!important;height:44px!important;min-width:0!important;padding:0!important;border-radius:9px!important}
+html body .dlg.wroom:not(#z):not(#z) .dep>.btn:nth-of-type(2) svg{width:30px!important;height:30px!important}

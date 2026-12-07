@@ -3906,7 +3906,7 @@ function openWar18(){
     h+='<div class="ucard" onclick="openTrain(\''+u.id+'\')"><div class="pcard2">'
       +'<div class="tip" onclick="event.stopPropagation();infoUnit(\''+u.id+'\')">i</div>'
       +'<div class="bcnt">'+fc(S.units[u.id])+(S.bq['u'+u.id]?' <span class="grn">+'+fmt(S.bq['u'+u.id])+'</span>':'')+'</div>'
-      +'<div class="uart">'+unitArt(u.art,100,60)+'</div>'
+      +'<div class="uart">'+_ua13(u.art,100,60)+'</div>'
       +'<div class="ufoot"><span>'+ic('coin',12)+fmt(u.coin)+'</span><span style="color:#c05a1a">'+ic('arm',12)+u.pw+'</span></div>'
       +'</div><div class="bname">'+u.n+'</div></div>';
   });
@@ -6642,7 +6642,14 @@ setInterval(function(){try{if(typeof SH==='undefined'||!SH||!SH.iso||SH.iso===MY
 /* fix50: deployment point only offers the player's own capital and captured capitals; no US list, no stray hammer button */
 (function(){try{
 function depList50(){const l=[];try{l.push(CD[MY].cap)}catch(e){}try{Object.keys(S.cap||{}).forEach(i=>{if(S.cap[i]&&CD[i]&&CD[i].cap&&l.indexOf(CD[i].cap)<0)l.push(CD[i].cap)})}catch(e){}return l}
-chDep=function(){const o=depList50();if(o.length<2){toast('Your capital is the only gathering point. Capture a state to add more.');return}S.dep=o[(o.indexOf(S.dep)+1)%o.length];toast('Troops now gather in '+S.dep);renderArmy()};
+chDep=function(){const o=depList50();if(o.length<2){toast('Your capital is the only gathering point. Capture a state to add more.');return}S.dep=o[(o.indexOf(S.dep)+1)%o.length];toast('Troops now gather in '+S.dep);
+ /* repaint the screen that is actually open, and only that one: the war room repaints its own bar in place, the
+    legacy army screen repaints itself if it is the one showing, and with neither open there is nothing to repaint.
+    This used to call renderArmy() unconditionally, which stacked a second army dialog under the war room and left
+    the bar reading the old city - a control that worked and then told the player it had not. */
+ const _w=document.querySelector('.dlg.wroom');
+ if(_w){const _b=_w.querySelector('.dep span b');if(_b)_b.textContent=S.dep;return}
+ if(document.querySelector('.dlg.armydlg'))renderArmy()};
 const _ra=renderArmy;renderArmy=function(){try{const o=depList50();if(o.length&&o.indexOf(S.dep)<0)S.dep=o[0]}catch(e){}const r=_ra.apply(this,arguments);return r};
 }catch(e){window.ERRDEP50=''+e}})();
 /* fix50: war unit screen: Cancel returns to the country sheet, says nothing was declared, and clears the reputation OK flag */
