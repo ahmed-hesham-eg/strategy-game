@@ -433,7 +433,6 @@ html body .dlg.sheet .stats>span:nth-child(3){width:8.59375vw}
    dimmed the reference's own glyph too, so it comes off for the war page's chips. This selector reaches every dialog
    that carries the tile grid - the war page and the diplomacy page, both .dlg.sheet with .acard - and it does not
    touch the top bar, which has its own .stats outside .dlg. */
-html body .dlg.sheet:has(.acard) .stats .rl{filter:none!important}
 html body .dlg.sheet .stats>span:nth-child(3)::before{margin-top:6.953px!important}
 /* The slots are vw so the row keeps the reference's proportions on a wider frame; on a phone the row goes back to
    the centred flex it had before this bundle, because a 1280 layout squeezed into 364px is not a layout. */

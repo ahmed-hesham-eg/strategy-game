@@ -1,9 +1,9 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('fix3.js@20261207450000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('fix3.js@20261207460000');/*bld*/
 (function(){try{
 var st=document.createElement('style');st.id='fix3css';
 st.textContent=''
 +'.armydlg .dep{padding:3px 8px}.armydlg .dep .btn{min-height:0!important;height:28px!important;line-height:28px!important;padding-top:0!important;padding-bottom:0!important}.armydlg .sbody,.govdlg .sbody{padding-bottom:16px!important}.dlg.mdl .itext{padding-bottom:14px}.dlg.mdl{max-height:296px!important}.dlg.mdl .ibody{min-height:0;flex:1 1 auto}'
-+'.dlg .stats .rl{white-space:nowrap!important;filter:brightness(.55) saturate(1.3);font-weight:700;font-size:12.5px;flex:0 0 auto}'
++'.dlg .stats .rl{white-space:nowrap!important;filter:none;font-weight:700;font-size:12.5px;flex:0 0 auto}'
 ;document.head.appendChild(st);
 /* routes: visible "My routes only" / "All routes" chip on the trade-layer button (default: my routes only) */
 try{(function(){var st2=document.createElement('style');st2.textContent='#tlbtn{position:relative}#tlbtn .rtc3{position:absolute;right:42px;top:6px;white-space:nowrap;font:700 11px system-ui,sans-serif;padding:3px 8px;border-radius:10px;background:#fdf6e3;color:#3b2f1c;border:1.5px solid #b8912f;box-shadow:0 1px 3px #0006;pointer-events:none}#tlbtn.on .rtc3{background:#ffe27a}';document.head.appendChild(st2);
