@@ -1396,10 +1396,10 @@ function paintMap(){if(window.__lk!==undefined&&window.__lk!==V.k){clearTimeout(
   let o='';
   // own / captured outlines
   const w=$('#world');
-  if(k<=nameGate())SEA.forEach(s=>{const [x,y]=mproj(s[1],s[2]);const sx=V.x+x*k,sy=V.y+y*k;if(sx<0||sx>MW||sy<0||sy>MH)return;const fs=Math.max(12,Math.round(38*k)),tk=fs*.22;const wid=t=>t.length*(fs*.66+tk);const words=String(s[0]).split(' ');let lines=[String(s[0])];if(words.length>1&&(sx-wid(words[0])/2<8||sx+wid(String(s[0]))/2>MW-8))lines=words;const wmax=Math.max.apply(null,lines.map(wid)),ax=Math.max(8+wmax/2,Math.min(MW-8-wmax/2,sx));/* the right-hand chrome column (map-layers icon, help, date badge) is drawn over the map at the bottom
+  const SB=[];if(k<=nameGate())SEA.forEach(s=>{const [x,y]=mproj(s[1],s[2]);const sx=V.x+x*k,sy=V.y+y*k;if(sx<0||sx>MW||sy<0||sy>MH)return;const fs=Math.max(12,Math.round(38*k)),tk=fs*.22;const wid=t=>t.length*(fs*.66+tk);const words=String(s[0]).split(' ');let lines=[String(s[0])];if(words.length>1&&(sx-wid(words[0])/2<8||sx+wid(String(s[0]))/2>MW-8))lines=words;const wmax=Math.max.apply(null,lines.map(wid)),ax=Math.max(8+wmax/2,Math.min(MW-8-wmax/2,sx));/* the right-hand chrome column (map-layers icon, help, date badge) is drawn over the map at the bottom
    right. A sea name whose block would run into it is lifted clear of the column instead of printing
    over the controls; only names that actually intersect that column move. */
-let sdy=0;const sbot=sy+((lines.length-1)/2)*fs*1.12+fs*.38,schromeTop=MH-236,schromeLeft=MW-210;if(ax+wmax/2>schromeLeft&&sbot>schromeTop)sdy=sbot-schromeTop;lines.forEach((t,li)=>{const ly=sy-sdy+(li-(lines.length-1)/2)*fs*1.12;o+='<text x="'+ax+'" y="'+ly+'" font-size="'+fs+'" fill="#ffffff" stroke="#0d0904" stroke-opacity=".95" stroke-width="'+(Math.max(2.2,fs*.09)).toFixed(2)+'" paint-order="stroke" stroke-linejoin="round" fill-opacity=".98" filter="url(#lshadow)" text-anchor="middle" letter-spacing="'+tk.toFixed(1)+'" font-family="system-ui,sans-serif" pointer-events="none">'+t+'</text>'})});
+let sdy=0;const sbot=sy+((lines.length-1)/2)*fs*1.12+fs*.38,schromeTop=MH-236,schromeLeft=MW-210;if(ax+wmax/2>schromeLeft&&sbot>schromeTop)sdy=sbot-schromeTop;lines.forEach((t,li)=>{const ly=sy-sdy+(li-(lines.length-1)/2)*fs*1.12;SB.push([ax-wmax/2-4,ly-fs*1.16,wmax+8,fs*1.3]);o+='<text x="'+ax+'" y="'+ly+'" font-size="'+fs+'" fill="#ffffff" stroke="#0d0904" stroke-opacity=".95" stroke-width="'+(Math.max(2.2,fs*.09)).toFixed(2)+'" paint-order="stroke" stroke-linejoin="round" fill-opacity=".98" filter="url(#lshadow)" text-anchor="middle" letter-spacing="'+tk.toFixed(1)+'" font-family="system-ui,sans-serif" pointer-events="none">'+t+'</text>'})});window.__SB=SB;
   const LY=labelLayout();
   if(!(CUR&&CUR.o.full))o+=labels6(k);
   o=routesSvg(k)+o;$('#ov').innerHTML=o;routesBind();
@@ -2156,6 +2156,10 @@ function lshape0(m){let r=window.LSH[m.id];if(r)return r;r={ang:0,a:0};window.LS
   us.forEach(q=>{const u=q[0]/um;su4+=u*u*u*u;sun+=u*u*q[1]});const a=su4>0?sun/su4/(um*um):0;
   r.ang=th;r.a=Math.max(-.004,Math.min(.004,a))}catch(e){}return r}
 function labels6(k){const rects=[];
+ /* sea names are painted before this runs and the country fit test could not see them, which is how
+    OMAN ended up printed across ARABIAN SEA. Their boxes join the obstacle list here, so a country
+    name fits around a sea name instead of over it. */
+ (window.__SB||[]).forEach(r=>rects.push(r.slice()));
  /* pk138 (map36, G31), re-measured 2026-12-07. Names are an overview layer, the way the reference uses them:
     ref04 is a world view and carries BURKINA FASO, NIGER, CAMEROON, CAR across the land; ref36 is zoomed to
     one region and carries no name anywhere in the frame. The test is the zoom against the scale at which the
