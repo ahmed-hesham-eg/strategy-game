@@ -745,7 +745,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
-<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261207920000"><script src="prem/early60.js?v=20261207920000"></script><!--/early60-->
+<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261207930000"><script src="prem/early60.js?v=20261207930000"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
@@ -3966,7 +3966,7 @@ function openWar18(){
      answer. Set it here, in the same tick the room is built, so the class is already true when the room first paints. */
   document.body.classList.add('dlgopen28');
   var _d=F2.querySelector('.dlg');if(_d)_d.classList.add('wroom')}
-(function(){const _g=openGov;openGov=function(){_g.apply(this,arguments);try{const b=document.querySelector('.sbody');if(b)b.insertAdjacentHTML('afterbegin','<div class="rfl"><span style="flex:1"><b>War room</b><br><small>Readiness, morale, upkeep, last battle.</small></span><span class="rv"><div class="btn sm gold" onclick="openWar18()">Open</div></span></div>')}catch(e){}}})();
+(function(){const _g=openGov;openGov=function(){_g.apply(this,arguments);try{const b=document.querySelector('.sbody');if(b)b.insertAdjacentHTML('afterbegin','<div class="rfl"><span style="flex:1"><b>Army</b><br><small>Troops and deployment.</small></span><span class="rv"><div class="btn sm gold" onclick="openWar18()">Open</div></span></div>')}catch(e){}}})();
 /* Phase 7 allies and calls to arms. Numbers in CFG16. */
 function a19(){return S.a19||(S.a19={cd:{},req:null,next:S.day+CFG16.askEvery,trust:50})}
 function wars19(i){try{return W().r.filter(x=>x.kind==='war'&&(x.a===i||x.b===i)).length}catch(e){return 0}}
@@ -5031,8 +5031,8 @@ const ADV={
   fx:function(){return['Workers ready: '+Math.round((laborF()||0)*100)+'%','Falls when population or health spending is low.','Empty jobs make buildings produce less.']}},
  mood:{role:'Chief of Staff',name:'Hana Lunden',tip:'How happy your people are. Below 40% expect protests.',go:'popRules()',btn:'Taxes and rules',
   fx:function(){return['Mood now: '+Math.round(S.appr)+'%','Food, power, jobs and low taxes raise it.','Hard decisions and war can lower it.','Very low mood for a long time ends in revolt.']}},
- army:{role:'Defence Minister',name:'Tarek Halvane',tip:'The size of your army. It decides wars and keeps rivals careful.',go:'openWar18()',btn:'War room',
-  fx:function(){return['Army: '+fmt(Math.round(CD[MY].army||0)),'Upkeep: -'+fmt(Math.round(upkeep18()))+' coins per day','Train more in the War room. A bigger army costs more every day.']}}};
+ army:{role:'Defence Minister',name:'Tarek Halvane',tip:'The size of your army. It decides wars and keeps rivals careful.',go:'openWar18()',btn:'Army',
+  fx:function(){return['Army: '+fmt(Math.round(CD[MY].army||0)),'Upkeep: -'+fmt(Math.round(upkeep18()))+' coins per day','Train more in the Army screen. A bigger army costs more every day.']}}};
 function might31(){
   try{
     const F='font-family:Roboto,Arial,system-ui,sans-serif;font-size:14px;line-height:1.5';
@@ -6997,7 +6997,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261207920000';
+window.BUILD50='20261207930000';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -7397,7 +7397,7 @@ function regGo(){
  }).catch(function(){})}
 function notes(){try{
  if(/^#/.test(location.hash))return;
- var NB=(typeof BUILD50!=='undefined')?String(BUILD50):'20261207920000';
+ var NB=(typeof BUILD50!=='undefined')?String(BUILD50):'20261207930000';
  var seen=null;try{seen=localStorage.getItem('wsSeenBuild')}catch(e){}
  if(seen===NB)return;
  if(!seen){try{localStorage.setItem('wsSeenBuild',NB)}catch(e){}return}
@@ -7529,7 +7529,7 @@ window.addEventListener('load',function(){var t0=Date.now(),go=false;
 
 
 
-<!--map3--><script src="map3/map3.js?v=20261207920000"></script><script src="map3/dossier3.js?v=20261207920000"></script><script src="map3/fix3.js?v=20261207920000"></script><!--/map3-->
+<!--map3--><script src="map3/map3.js?v=20261207930000"></script><script src="map3/dossier3.js?v=20261207930000"></script><script src="map3/fix3.js?v=20261207930000"></script><!--/map3-->
 
 
 
@@ -8488,18 +8488,18 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END--><script src="prem/p3.js?v=20261207920000"></script>
-<script src="prem/nuc65.js?v=20261207920000"></script>
-<script src="prem/res71.js?v=20261207920000"></script>
-<script src="prem/battle73.js?v=20261207920000"></script>
-<script src="prem/setup73.js?v=20261207920000"></script>
-<script src="prem/occ74.js?v=20261207920000"></script>
+</script><!--L4-END--><script src="prem/p3.js?v=20261207930000"></script>
+<script src="prem/nuc65.js?v=20261207930000"></script>
+<script src="prem/res71.js?v=20261207930000"></script>
+<script src="prem/battle73.js?v=20261207930000"></script>
+<script src="prem/setup73.js?v=20261207930000"></script>
+<script src="prem/occ74.js?v=20261207930000"></script>
 
 
 
 
 
-<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261207920000"><script src="prem/ui70.js?v=20261207920000"></script><!--/UI70-->
+<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261207930000"><script src="prem/ui70.js?v=20261207930000"></script><!--/UI70-->
 
 
 
@@ -10382,7 +10382,7 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207920000"><link rel="stylesheet" href="prem/kit60.css?v=20261207920000"><link rel="stylesheet" href="prem/look1.css?v=20261207920000"><script src="prem/strings_en.js?v=20261207920000"></script><script src="prem/prem_data.js?v=20261207920000"></script><script src="prem/prem60.js?v=20261207920000"></script><script src="prem/kit60.js?v=20261207920000"></script><script src="prem/end60.js?v=20261207920000"></script><script src="prem/sum13.js?v=20261207920000"></script><script src="prem/ma3b.js?v=20261207920000"></script><script src="prem/un80.js?v=20261207920000"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207930000"><link rel="stylesheet" href="prem/kit60.css?v=20261207930000"><link rel="stylesheet" href="prem/look1.css?v=20261207930000"><script src="prem/strings_en.js?v=20261207930000"></script><script src="prem/prem_data.js?v=20261207930000"></script><script src="prem/prem60.js?v=20261207930000"></script><script src="prem/kit60.js?v=20261207930000"></script><script src="prem/end60.js?v=20261207930000"></script><script src="prem/sum13.js?v=20261207930000"></script><script src="prem/ma3b.js?v=20261207930000"></script><script src="prem/un80.js?v=20261207930000"></script><!--/prem60-->
 <style id="xb83">/* pk83: the X sits inside the dialog box instead of hanging off the corner, where an ancestor clipped it and the top bar took the press. Last rule in the page, so it wins over the corner offsets set earlier. */
 html body .dlg .xb,html body .dlg.sheet>.xb{top:6px!important;right:6px!important}
 @media (max-width:600px){
