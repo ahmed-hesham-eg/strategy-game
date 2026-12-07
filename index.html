@@ -10506,8 +10506,11 @@ html body .dlg>.xb:not(#z):not(#zz)>svg,html body .dlg .xb:not(#z):not(#zz)>svg{
 html body .dlg>.xb:not(#z):not(#zz)>svg path,html body .dlg .xb:not(#z):not(#zz)>svg path{
   stroke:#d4f3ee!important;stroke-width:14.4px!important;
 }
-/* m3pick carries a 1px frame border where the mdl dialogs carry 4px, so its offsets are 3px and 2px smaller */
+/* m3pick carries a 1px frame border where the mdl dialogs carry 4px, so its offsets are 3px and 2px smaller.
+   Its frame also clips (overflow:hidden on the dialog), which cut the disc to a crescent, so the frame is
+   allowed to overflow: the only child that ever reaches the frame's edge is the disc itself. */
 html body .dlg.res.m3pick>.xb:not(#z):not(#zz){top:-10px!important;right:0!important}
+html body .dlg.res.m3pick:not(#z):not(#zz){overflow:visible!important}
 </style>
 <style id="look200">
 /* look200: the parchment mottle the reference cards carry and ours did not. ref25's card interior runs luma
