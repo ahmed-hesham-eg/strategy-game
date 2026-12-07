@@ -4097,7 +4097,7 @@ const NAV22=[
  ['dome','Government','openGov()','g'],
  ['crane','Construction','openBuild()','b'],
  ['shield','Military','openArmy()','m'],
- ['globe','Diplomacy','openEmbassy()','d'],
+ ['globe','Diplomacy','openEmbassy()','e'],
  ['flask','Research','openResearch()','r']];
 const st=document.createElement('style');
 st.textContent='#nav{display:flex;align-items:center;justify-content:center;gap:5px;position:absolute;left:55%;transform:translateX(-50%);bottom:3px}'
@@ -4109,7 +4109,7 @@ st.textContent='#nav{display:flex;align-items:center;justify-content:center;gap:
  +'.rb22 .rpb22{position:absolute;left:-4px;right:-4px;bottom:-5px;height:7px;background:#241a06;'
  +'border:1px solid #d8b24a;border-radius:3px;overflow:hidden;box-shadow:0 1px 2px #0007}'
  +'.rb22 .rpb22 i{display:block;height:100%;background:linear-gradient(#c6e79a,#5f9c2e)}'
- +'.rb22[onclick="openResearch()"] .rpb22 i{background:linear-gradient(#ffe9a8,#e2a83a)}'
+ +'#ringlab i{background:linear-gradient(#ffe9a8,#e2a83a)}'
  +'@media (max-height:360px){.rb22{width:30px;height:30px}.rb22 svg{width:19px;height:19px}}';
 document.head.appendChild(st);
 function bar22(kind){
@@ -4123,8 +4123,6 @@ function bar22(kind){
       const x=q[0];return Math.max(4,Math.round(100*(1-x.left/Math.max(1,x.total||1))))}
     if(kind==='g'){return 0}
     if(kind==='d'){return 0}
-    if(kind==='r'){const r=S.rcur;if(!r)return 0;
-      return Math.max(4,Math.round(100*(1-r.left/Math.max(1,r.total||1))))}
     if(kind==='q'){try{const M=S.missions||[],m=M[S.mi];if(!m||!S.mReady)return 0;
       const p=Math.min(100,Math.round(100*Math.min(mprog(m),m.n)/Math.max(1,m.n)));return Math.max(4,p)}catch(e){return 0}}
   }catch(e){}
@@ -4143,7 +4141,7 @@ setNav=function(g,tab){
 /* refresh the bars as the game runs */
 const _uh=updHUD;
 updHUD=function(){const r=_uh.apply(this,arguments);try{if(!document.querySelector('#nav .rb22,#nav .hex'))setNav(null);
-  else{const w={b:bar22('b'),m:bar22('m'),e:bar22('e'),q:bar22('q'),r:bar22('r')};const bs=document.querySelectorAll('#nav .rb22');
+  else{const w={b:bar22('b'),m:bar22('m'),e:bar22('e'),q:bar22('q')};const bs=document.querySelectorAll('#nav .rb22');
     NAV22.forEach((n,i)=>{const el=bs[i];if(!el)return;const v=w[n[3]]||0;let b=el.querySelector('.rpb22');
       if(!v){if(b)b.remove();return}
       if(!b){el.insertAdjacentHTML('beforeend','<div class="rpb22"><i></i></div>');b=el.querySelector('.rpb22')}
