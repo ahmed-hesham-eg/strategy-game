@@ -9347,7 +9347,12 @@ function stkfade17(){try{var w=document.querySelector('#f2 .stkw');if(!w)return;
  f.classList.toggle('off',s.scrollHeight-s.scrollTop-s.clientHeight<6)}catch(e){}}
 /* stock list from the explain popups and the treasury */
 var _ex=window.explain;
-document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closest&&ev.target.closest('#topin .cnt');if(!t)return;var ix=[].indexOf.call(t.parentNode.querySelectorAll('.cnt'),t);if(ix===1||ix===2){ev.stopPropagation();ev.preventDefault();openStock()}},true);
+/* res18 reach: the two resource counters in the top bar carry their own onclick="openRes(0)".
+   pk117's interceptor used to swallow them and open the three-column openStock panel instead, so the
+   rebuilt resources card had no ordinary way in. STOCK_COUNTERS=false lets the counters' own handler
+   run; true restores the old panel, which stays in the tree behind this flag rather than being deleted. */
+window.STOCK_COUNTERS=false;
+document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closest&&ev.target.closest('#topin .cnt');if(!t)return;if(!window.STOCK_COUNTERS)return;var ix=[].indexOf.call(t.parentNode.querySelectorAll('.cnt'),t);if(ix===1||ix===2){ev.stopPropagation();ev.preventDefault();openStock()}},true);
 })();
 </script>
 
