@@ -7142,7 +7142,7 @@ function notes(){try{
  if(!pre)return;
  var d=document.createElement('div');d.id='notesbar';d.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:99999;background:#1f4f5c;color:#fff;border:2px solid #d8b24a;border-radius:10px;padding:10px 14px;font:13px/1.4 Georgia,serif;width:min(560px,calc(100% - 24px));max-height:calc(100vh - 40px);overflow:auto;box-sizing:border-box;box-shadow:0 4px 14px rgba(0,0,0,.6)';
  d.innerHTML='<span style="display:block;line-height:1.35"><b>New in this build</b><br>'
-  +'The round row is redrawn: round tiles with a pale rim that the emblems break out of, the coins tile carrying a pile of coins, and the rim turning gold on whichever panel is open. The tank is redrawn as one silhouette that reads at this size; the handshake is still being drawn and will change again.<br>'
+  +'The round row is redrawn: round tiles with a pale rim that the emblems break out of, the coins tile carrying a pile of coins, and the gold rim marks the construction tile while that panel is open. The tank is redrawn as one silhouette that reads at this size; the handshake is still being drawn and will change again.<br>'
   +'GAPS: 13 open.<br>'
   +'Next: the two parked controls on the right edge, then a proper storage model for resources.</span>';
  var x=document.createElement('button');x.textContent='Got it';x.style.cssText='font:bold 13px Georgia,serif;padding:6px 14px;border-radius:7px;border:1px solid #6a4a10;background:#f2c24a;color:#2a1a00;min-height:32px;margin-top:6px';x.onclick=function(){d.remove()};d.appendChild(x);
