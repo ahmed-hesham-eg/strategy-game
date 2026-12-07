@@ -424,13 +424,26 @@ html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z){top:0.47vw!important}
    stamps the page on the sheet (.pg0 to .pg4), and every page except the war page takes its height from content with the
    banner back in flow. The banner was position:absolute and only a padding-top held the stat row clear of it, so at 800
    the stat row began at 264 while the banner ended at 270 - a 6px overlap - and at 1280 the same padding left 12px. In
-   flow the clearance is the banner's own height at every size, with no per-breakpoint number to drift. */
+   flow the clearance is the banner's own height at every size, with no per-breakpoint number to drift.
+   This is now the sheet's only live box: the 420px and 440px heights in index.html's m9sheet17 and m9geom blocks carry
+   no id in their selectors, so they lose to these two :not(#z) and never applied to the sheet - left in place because
+   m9geom's margin-top also positions the war page, which is measured and must not move. Every number this rule reads
+   is written by fitSheet34 in the app's own coordinates. */
 html body .dlg.sheet.pg0:not(#z):not(#z),html body .dlg.sheet.pg2:not(#z):not(#z),
 html body .dlg.sheet.pg3:not(#z):not(#z),html body .dlg.sheet.pg4:not(#z):not(#z){
   height:auto!important;min-height:0!important;
   align-self:flex-start!important;
   margin-top:var(--f34mt,0px)!important;max-height:var(--f34max,none)!important;
 }
+/* Two lines that are not in MA 3 stole the body's space on this sheet, one on each kind of country. On the player's
+   own country the m9chips patch injects the four old pills (Power/Workers/Approval/Army power) into every dialog whose
+   banner names it, a 46px row the reference does not have; the own-country panel and the war room already hide that
+   row for exactly this reason. On a foreign country the pk16 status row (.sub16, the embassy chip and the leader's
+   name) sits between the stats row and the tiles, 26px, and ref21 is banner, stats row, eight tiles with nothing
+   between them. Measured on d1aeb7bc at 1280x720: own country 489 tall, foreign 469, and 443 once each row is gone -
+   which is what the box measures when the body is 348 and nothing is drawn outside the panel. */
+html body .dlg.sheet>.m9chips:not(#z){display:none!important}
+html body .dlg.sheet .sub16:not(#z){display:none!important}
 /* the banner stays exactly where the other lane put it (absolute, top .47vw, the flag poles anchored to it); the stat row
    is lifted clear of it by padding instead, 3.8281vw + 10px, which is banner-top 4 plus its 35px height at both sizes. */
 html body .dlg.sheet.pg0:not(#z):not(#z),html body .dlg.sheet.pg2:not(#z):not(#z),
@@ -504,12 +517,21 @@ html body .dlg.sheet .stats>span:nth-child(3)::before{margin-top:6.953px!importa
     transform-origin:0 0!important;
   }
   html body #top#top{height:29.375px!important;min-height:29.375px!important}
+  /* The sheet's box is deliberately not restated here any more. Pinning it to 427 design px with margin-top -85.9px
+     was the defect itself: its content is 443 tall at this width, so 16px of it was drawn outside the panel, and the
+     negative margin lifted the panel 58px above the top of the window. The page-0 rule above now governs at every
+     width, with both numbers measured by fitSheet34 in the app's own coordinates, so they mean the same thing inside
+     this scaled root. What is restated here is the reference's proportion as a floor - 34.4531vw is 441 design px,
+     ref21's panel height at the design width - and it is capped by the measured room so a short window can still
+     never make the box taller than the space it has. */
+  html body .dlg.sheet.pg0:not(#z):not(#z),html body .dlg.sheet.pg2:not(#z):not(#z),
+  html body .dlg.sheet.pg3:not(#z):not(#z),html body .dlg.sheet.pg4:not(#z):not(#z){
+    min-height:min(441px,var(--f34max,441px))!important;
+  }
   html body .dlg.sheet:has(.acard):not(#z):not(#z){
     width:780px!important;
-    height:427px!important;
     top:11.52px!important;
     margin-left:41.984px!important;
-    margin-top:-85.9px!important;
     padding-top:49px!important;
   }
   html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z){top:6px!important}

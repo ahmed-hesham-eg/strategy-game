@@ -1795,28 +1795,35 @@ const AIC={embassy:'embassy',pact:'book',alliance:'shake',trade:'tradeship',rese
 function fitSheet34(el,pg){try{
   if(!el||pg===1)return;
   el.style.removeProperty('--f34mt');el.style.removeProperty('--f34max');
-  var barT=1e9,mk=function(e){if(!e)return;var r=e.getBoundingClientRect();if(r.height>4&&r.top>8&&r.top<barT)barT=r.top};
+  /* Every number here is in the app's own coordinates. Above 1281 the root is a 1280 canvas scaled by
+     innerWidth/1280, so a device-pixel delta written into a margin is 1.5x too large at 1920 - the panel lands
+     higher than the clamp asked for, or off the top of the window. */
+  var sc=Math.max(1,innerWidth/1280);
+  var barT=1e9,mk=function(e){if(!e)return;var r=e.getBoundingClientRect();if(r.height>4*sc&&r.top>8*sc&&r.top<barT)barT=r.top};
   mk(document.getElementById('nav'));
   var med=document.getElementById('med125');if(med)Array.prototype.forEach.call(med.children,mk);
   if(!isFinite(barT)||barT>=1e8)return;
+  barT=Math.round(barT/sc);
   var limit=Math.round(barT-8);
-  var r=el.getBoundingClientRect(),h=Math.round(r.height),top=Math.round(r.top);
+  var r=el.getBoundingClientRect(),h=Math.round(r.height/sc),top=Math.round(r.top/sc);
   /* Every page now shares one top edge: 58px, which is ref15's measured panel top and where the war page lands on its
      own. It is raised only when our own top bar is taller than the frame's - the close disc hangs 29px above the panel,
      so the panel's top must be at least bar bottom + 29 or the disc's top edge sits inside the bar. At 1280 the bar ends
      at 28 and 58 wins by 1px; at 800 the bar ends at 31, so the edge becomes 60 rather than letting 2px of the disc fall
      inside it. Pages too tall for the room still take limit-h, as before. */
   var hud=document.getElementById('topin')||document.getElementById('top');
-  var hudB=hud?Math.round(hud.getBoundingClientRect().bottom):0;
+  var hudB=hud?Math.round(hud.getBoundingClientRect().bottom/sc):0;
   var topEdge=Math.max(58,hudB+29);
   var want=Math.max(44,Math.min(topEdge,limit-h));
   if(Math.abs(want-top)>0){
     el.style.setProperty('--f34mt',(want-top)+'px');
-    r=el.getBoundingClientRect();h=Math.round(r.height);top=Math.round(r.top);
-    if(top+h>limit)el.style.setProperty('--f34max',Math.max(120,limit-top)+'px');
-    r=el.getBoundingClientRect();
+    r=el.getBoundingClientRect();h=Math.round(r.height/sc);top=Math.round(r.top/sc);
   }
-  window.__fit34={top:Math.round(r.top),bottom:Math.round(r.bottom),limit:limit,barT:Math.round(barT),scroll:el.scrollHeight,client:el.clientHeight};
+  /* the room under the panel's own top edge is the box's cap at every width, so the box can never be taller than
+     the window; the reference floor in the 1281 block reads the same number, so the two cannot disagree. */
+  el.style.setProperty('--f34max',Math.max(120,limit-top)+'px');
+  r=el.getBoundingClientRect();
+  window.__fit34={top:Math.round(r.top/sc),bottom:Math.round(r.bottom/sc),limit:limit,barT:barT,scroll:el.scrollHeight,client:el.clientHeight};
 }catch(e){console.log('fit34',e)}}
 function renderSheet(){
 
