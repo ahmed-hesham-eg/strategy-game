@@ -179,6 +179,60 @@ def case_today(url):
         b.close()
 
 
+def case_cycles(url):
+    """Three cycles deep: the settled election must not fire the next one early.
+
+    Loads a save whose election is already due (one settle on load), then advances the
+    clock with the game's own day tick, one day per call, exactly as the play button's
+    interval does, for 370 days, closing result dialogs as a player would.
+    """
+    tag = 'cycles'
+    b = B(800, 720, 1)
+    try:
+        b.go(url, 3)
+        b.ev("(function(){S.name='Gate';S.pick=false;beginGame('EGY');closeModal();"
+             "var s=document.getElementById('start');if(s)s.style.display='none';"
+             "try{P3.st().tut={i:0,done:1}}catch(e){};S.hoff=1;S.speed=0;S.day=200;"
+             "var X=ex();X.nextElec=190;X.elecs=3;X.wins=2;X.camp=0;S.appr=57;S.opp=40;return 1})()")
+        time.sleep(.4)
+        b.ev("(async function(){await svSave(true);return 1})()")
+        time.sleep(1.5)
+        b.go(url, 3)
+        if not wait_continue(b):
+            check('%s: Continue button on screen' % tag, False, True)
+            return
+        press(b, "document.getElementById('pbCont')", 4)
+        start = json.loads(b.ev(STATE))
+        check('%s: one settle on load' % tag, (start['elecs'], start['nextElec']), (4, 320))
+        press(b, "Array.prototype.find.call(document.querySelectorAll('#f2 .dlg .btn'),"
+                 "function(e){return e.textContent.trim()==='Close'})", .8)
+        run = json.loads(b.ev(
+            "(function(){var out=[],err=0;for(var i=0;i<370;i++){try{tickDay()}catch(e){err++}"
+            "var X=ex();out.push(S.day+':'+X.elecs+':'+X.nextElec);"
+            "var d=document.querySelector('#f2 .dlg');"
+            "if(d){var c=Array.prototype.find.call(d.querySelectorAll('.btn'),function(x){"
+            "return /^(Close|OK|Continue)$/.test(x.textContent.trim())});if(c)c.click()}}"
+            "return JSON.stringify({err:err,over:!!S.over,log:out.join(',')})})()"))
+        check('%s: no tick threw' % tag, run['err'], 0)
+        check('%s: game did not end during the run' % tag, run['over'], False)
+        rows = [r.split(':') for r in run['log'].split(',')]
+        days = [int(r[0]) for r in rows]
+        check('%s: day advances one per tick' % tag, days[-1] - days[0], len(days) - 1)
+        fired = []
+        for prev, cur in zip(rows, rows[1:]):
+            if cur[1] != prev[1]:
+                fired.append((int(cur[0]), int(cur[1]), int(cur[2])))
+        check('%s: election days' % tag, [f[0] for f in fired], [320, 440, 560])
+        check('%s: held after each' % tag, [f[1] for f in fired], [5, 6, 7])
+        check('%s: next due after each' % tag, [f[2] for f in fired], [440, 560, 680])
+        early = [d for d, e, n in fired if d not in (320, 440, 560)]
+        check('%s: none fired off its due date' % tag, early, [])
+        check('%s: no page errors' % tag, b.logs[-3:], [])
+        b.shot('elecset-cycles-tab')
+    finally:
+        b.close()
+
+
 def main():
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
     srv = http.server.ThreadingHTTPServer(('127.0.0.1', SRV), handler)
@@ -189,6 +243,7 @@ def main():
     case(url, 'late10', 200, 190)
     case(url, 'late110', 300, 190, size=(1280, 576))
     case_today(url)
+    case_cycles(url)
     bad = [c for c in checks if not c[1]]
     print('\n%d checks, %d failed' % (len(checks), len(bad)))
     for name, ok, got, want in bad:
