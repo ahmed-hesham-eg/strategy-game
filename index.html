@@ -1096,7 +1096,7 @@ const CD={};
     if(c&&!c.ide)c.ide=['Democracy','Authoritarian','Conservatism','Socialism','Monarchy'][h%5];
     if(c&&!c.flag)c.flag=genFlag(m.id);
     c.n=NAMEFIX[m.n]||m.n.toUpperCase();c.name=m.n==='United States of America'?'United States':m.n;m.c=c;c.m=m;c.lon=lon;c.lat=lat;
-    c.coins=Math.round(c.pop*0.01);c.votes=Math.round(Math.sqrt(c.pop/1e6)*4.8)||1;c.attr=Math.round(c.pop/1e6*0.675)||1;
+    c.coins=Math.round(c.pop*0.01);c.food=Math.round(c.pop*0.04);c.votes=Math.round(Math.sqrt(c.pop/1e6)*4.8)||1;c.attr=Math.round(c.pop/1e6*0.675)||1;
     c.dep=[];
   });
 })();
@@ -1614,7 +1614,7 @@ const AIC={embassy:'embassy',pact:'book',alliance:'shake',trade:'tradeship',rese
 function renderSheet(){
   const c=CD[SH.iso],r=Math.round(S.rel[SH.iso]),f=relFace(r),fg=fl(SH.iso);let b='';
   b+='<div class="bn">'+flag(SH.iso,22,15)+'<span>'+c.name+' · '+c.cap+'</span></div>';
-  b+='<div class="stats">'+chip('coin',fmt(c.coins))+chip('arm',fmt(c.iso===MY?armyPower():c.army))+chip('head',fmt(c.pop))+'<span class="rl">'+ic(f[0],18)+f[1]+' ('+r+')</span></div>';
+  b+='<div class="stats">'+chip('coin',fmt(c.coins))+chip('food',fmt(c.iso===MY?Math.round(S.res.food):c.food))+chip('head',fmt(c.pop))+'<span class="rl">'+ic(f[0],18)+f[1]+' ('+r+')</span></div>';
   b+='<div class="sbody">';
   if(SH.pg<=2){b+='<div class="agrid">';ACTS.filter(a=>a.pg===SH.pg&&(a.pg!==2||(window.FLAGS98&&window.FLAGS98.sheetExtra))).forEach(a=>{
     /* A treaty you already hold shows the way back in the same slot, as the reference does: Embassy becomes
@@ -1645,7 +1645,16 @@ function renderSheet(){
     b+='<div class="sub">Permanent changes in relations</div>';
     rows.forEach(x=>{b+='<div class="row"><span>'+x[0]+'</span><span class="'+(x[1]<0?'red':'grn')+'">'+(x[1]>0?'+':'')+x[1]+'</span></div>'})}
   b+='</div>';
-  fshow('sheet',dlg(b,{cls:'sheet',w:'min(620px,calc(100% - 16px))'}),{group:'dip',tab:SH.pg,mode:'coin',re:renderSheet})}
+  /* ref09 and ref21 carry no secondary navigation on the sheet: the bottom bar a player already has stays put and the
+   sheet draws only the banner, the stat row, the eight tiles and the X. The page rail (dip group: treaties, hostile,
+   gifts, info, relations) is therefore not drawn. Pages 3 and 4 have no other control anywhere, so they stay in the
+   code reachable by the #sheet/ISO/3 hash route and by the audit harness, and nothing replaces them until Ahmed says
+   what he wants there. */
+  fshow('sheet',dlg(b,{cls:'sheet',w:'min(620px,calc(100% - 16px))'}),{mode:'coin',re:renderSheet})
+  /* the four ref36 medallions are map chrome, absolutely placed over the map's tile row; they floated over the sheet
+     and read as a page rail that ref09 and ref21 do not have. They stay on the map and are hidden while the sheet is up. */
+  if(!document.getElementById('shHid125')){const st=document.createElement('style');st.id='shHid125';
+    st.textContent='html body:has(.dlg.sheet) #med125{display:none!important}';document.head.appendChild(st)}}
 /* ================= ATTACK ================= */
 function renderAttack(){const c=CD[AT.iso];
   const L=['inf','apc','heli','sub','carr'],R=['can','tank','bomb','ship'];
