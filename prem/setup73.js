@@ -207,12 +207,17 @@ window.SET73.set=function(i){
 function info(){
  var parts=UNITS.filter(function(u){return (AT.u[u.id]||0)>0});
  var s=sumOf();
- var h='<div class="bn"><span>Attack cost</span></div><div class="mbody" style="max-height:56vh;overflow:auto">'
+ var h='<div class="bn"><span>Attack cost</span></div><div class="mbody" id="p11body" style="max-height:56vh;overflow:auto">'
   +'<p class="pt" style="font-size:11px">Gold is the only charge: 1% of the units you send times their values. No iron, food or oil comes off the stock.</p>'
+  +'<div class="p11rows">'
   +(parts.length?parts.map(function(u){return '<div class="row" style="height:22px;font-size:11px;white-space:nowrap"><span>'+u.n+' '+fmt(AT.u[u.id])+' \u00d7 '+u.pw+' = '+fmt(AT.u[u.id]*u.pw)+'</span></div>'}).join('')
      +'<div class="row" style="height:22px;font-size:11px;white-space:nowrap"><b>Sum '+fmt(s)+'</b></div>'
      :'<p class="pt" style="font-size:12px">No units chosen yet.</p>')
   +(function(){var cs=atCost()||{},rows='';Object.keys(cs).forEach(function(k){rows+='<div class="row" style="height:22px;font-size:11px;white-space:nowrap"><span>'+k.charAt(0).toUpperCase()+k.slice(1)+' '+fc(cs[k])+'</span></div>'});return rows})()
+  +'</div>'
+  +'<style>html body #p11body{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:10px;padding-bottom:12px}'
+  +'html body #p11body>p{margin:0;min-width:0}html body #p11body>.p11rows{min-width:0}'
+  +'@media (max-width:560px){html body #p11body{grid-template-columns:minmax(0,1fr)}}</style>'
   /* The BASE value of a type is the number MA 3 prints on its own unit card. Unit research raises it at runtime:
      tech22() in research22.js multiplies pw by 1 + the research per cent, so u.pw0 is the base and u.pw is the value
      in force. This paragraph states the base values and says so, because a list typed from u.pw would freeze whatever
