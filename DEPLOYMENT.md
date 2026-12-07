@@ -1,3 +1,16 @@
+## Map tiles: redundant request lifecycles removed (perf lane, 2026-12-07)
+
+`drawMap` used to build sixteen `Image()` preloads for the map tiles and then let the SVG `<image>` elements fetch the same sixteen hrefs a second time, on every map draw. The patch creates the sixteen `<image>` elements once, counts their own `onload`/`onerror` to keep the `__lt` gate, and reveals them at `V.k>=0.5` as before.
+
+Measured on a local mirror of `c81a0aa` (build 20261207870000), 1920x1080 and 390x844 dsf3 at 4x CPU throttle:
+
+- Tile requests per draw: **32 -> 16**. Before, sixteen fetched 3,776,661 bytes and sixteen more came back from the HTTP cache at 0 bytes; after, sixteen fetch the same 3,776,661 bytes.
+- Frame during a zoom-in gesture: before avg 29.4ms, p95 134ms, worst 250ms; after avg 28.7ms, p95 134ms, worst 216ms.
+
+This is a request-lifecycle change, not a byte saving: the extra sixteen requests were cache hits, so the payload is the same before and after. It is not 3.78MB saved.
+
+Frame check: the sixteen tile `<image>` elements carry the same hrefs, the same rounded rects and the same computed visibility as the pre-patch build at k=0.85 and k=0.222 in the same zoom cycle (signature `9c2f0544` and `97f48720` on both builds). Screenshot pairs at 1920x1080 and 390x844 show the same land, sea and tiles. Per-pixel diffs between the two builds are the size of the diffs between two runs of the unmodified build, because the trade-route callouts are drawn at random each session and the sea and fog layers animate.
+
 ## Containment is a required field on any bundle that touches a card or a panel (integrator, 2026-12-07 17:07)
 
 Every bundle that touches a card or a panel now reports four numbers per box, measured on the merged tree by the integrator and not taken from the lane's message: the text's overflow on the left, top, right and bottom edges of the card's own border box. Positive is text outside the box; negative is clearance in px. `python3 tests/containment.py --game index.html` prints them for the population card and the victory panel at 1280x576 and exits non-zero if any edge spills. Add a case to CASES for a new card; the opener is the page's own function, so the gate measures the card a player actually gets.
