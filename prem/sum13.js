@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('sum13.js@20261208070000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('sum13.js@20261208080000');/*bld*/
 /* sum13: any total on the State affairs Budget tab equals the sum of the numbers printed under it.
    Tax lines: largest-remainder rounding so the four "brings N / day" lines add up to the printed "Tax collected per day".
    Monthly report: rows are whole days x 30 and "Other income" is the balancing row, so Net = taxes + other - ministries - interest. */
