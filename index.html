@@ -9241,6 +9241,9 @@ st.textContent=[
 'body .vx .vt3 .pill{margin:3px auto 0;max-width:120px;background:#fffaf0;border:1px solid #cdb67f;border-radius:5px;font-size:13px;font-weight:bold;line-height:22px}',
 'body .vx h3{margin:8px 0 4px;text-align:center;font-size:14px;color:#2b2418}',
 'body .vx .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}',
+'body .vx .vsp14{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}',
+'body .vx .vsp14 .pt2{height:64px;display:flex;align-items:center;gap:14px;padding:6px 12px;border-radius:9px;background:rgba(255,255,255,.34);border:1px solid rgba(120,90,30,.28);font:600 20px Georgia,serif;cursor:pointer}',
+'body .vx .vsp14 .pt2 i{width:52px;height:52px;border-radius:50%;flex:none}',
 'body .vx .pt2{display:flex;align-items:center;gap:8px;background:linear-gradient(#f6ecd2,#ead9ad);border:1px solid #cdb67f;border-radius:6px;padding:4px 8px;color:#2b2418;font-size:13px;min-height:44px}',
 'body .vx .pt2 i{width:32px;height:32px;border-radius:50%;flex:none}body .vx .pt2 em{margin-left:auto;font-style:normal;font-size:11px}',
 'body .rkbar{display:flex;align-items:center;gap:8px;margin:6px 10px 0;background:linear-gradient(#3b8d93,#256a70);border:1px solid #17484d;border-radius:5px;color:#fff;font-size:13px;padding:0 8px;height:32px;cursor:pointer}',
@@ -9268,11 +9271,11 @@ var PL={moon:'#cfcfd4',mars:'#c8582a',venus:'#e8c88a'};
 function pdot(k){return '<i style="background:radial-gradient(circle at 35% 35%,#fff9,'+(PL[k]||'#9a9a9a')+' 45%,#0007)"></i>'}
 window.openVictory=function(){try{var vs=vicState(),tot=vs.tot,s=sp(),W=window.WIN||{mil:180,rel:181,ide:181};
  function t(ic1,ti,sub,v,mx){return '<div class="vt3"><div class="vi">'+ic(ic1,40)+'<span class="tr" style="min-height:0">'+ic('trophy',20)+'</span></div><b>'+ti+'</b><span>'+sub+'</span><div class="pill">'+v+'/'+mx+'</div></div>'}
- var h='<div class="bn"><span>Victory</span></div><div class="vx"><div class="v3">'+t('helmet','Military Victory','Captured countries:',vs.caps,W.mil)+t('book','Religious Victory','Countries confessing our religion:',vs.relig,W.rel)+t('embassy','Ideological Victory','Countries with our ideology:',vs.ide,W.ide)+'</div><h3>Space Victory</h3><div class="pg">';
+ var h='<div class="bn"><span>Victory</span></div><div class="vx"><div class="v3">'+t('helmet','Military Victory','Captured countries:',vs.caps,W.mil)+t('book','Religious Victory','Countries confessing our religion:',vs.relig,W.rel)+t('embassy','Ideological Victory','Countries with our ideology:',vs.ide,W.ide)+'</div><h3>Space Victory</h3><div class="vsp14">';
  var nx=VIC35.mis.find(function(m){return!s.done[m.k]});
- VIC35.mis.forEach(function(m){var d=s.done[m.k],f=s.cur&&s.cur.k===m.k;h+='<div class="pt2" onclick="openSpace(\''+m.k+'\')">'+pdot(m.k)+'<span>'+m.n+'</span><em style="color:'+(d?'#2f8a2a':'#7a6a4a')+'">'+(d?'reached':f?s.cur.left+' d':'Lv '+m.lv)+'</em></div>'});
+ VIC35.mis.slice().reverse().forEach(function(m){h+='<div class="pt2" onclick="openSpace(\''+m.k+'\')">'+pdot(m.k)+'<span>'+m.n+'</span></div>'});
  h+='</div></div><div class="rkbar" onclick="openRank29()">'+ic('trophy',20)+'<span>Ranking among players</span>'+'<b style="font-size:18px">&#8635;</b></div><div class="mfoot"><div class="btn green" onclick="closeModal()">Close</div></div>';
- fmodal(mdl(h,'min(600px,calc(100% - 16px))'))}catch(e){console.log('m8vic',e)}};
+ fmodal(mdl(h,'min(600px,calc(100% - 16px))'));const _v=document.querySelector('.mdl');if(_v){_v.style.setProperty('max-height','calc(100vh - 191px)','important');_v.style.setProperty('overflow-y','auto','important')}}catch(e){console.log('m8vic',e)}};
 window.openSpace=function(k){try{var M=VIC35.mis,s=sp(),m=M.find(function(x){return x.k===k})||M[0],i=M.indexOf(m),nx=M.find(function(x){return!s.done[x.k]}),d=s.done[m.k],f=s.cur&&s.cur.k===m.k,l=lv(),ready=nx&&nx.k===m.k&&!s.cur;
  function stp(a,b,ok){return '<div class="stp">'+'<b style="width:16px;color:'+(ok?'#2f8a2a':'#8a2a1a')+'">'+(ok?'&#10003;':'&#10007;')+'</b>'+'<span>'+a+'</span><em style="color:'+(ok?'#2f8a2a':'#8a2a1a')+'">'+b+'</em></div>'}
  var h='<div class="bn"><span>'+m.n+'</span></div><div class="spx"><div class="big">'+pdot(m.k)+'<div style="font-size:12px">'+(d?'Your flag is on '+m.n+'.':f?'Mission flying: '+s.cur.left+' days left.':'Reach '+m.n+' to move toward Space Victory. Missions go in order.')+'</div></div>'
