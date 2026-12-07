@@ -64,12 +64,20 @@ def main():
     h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
     srv = http.server.ThreadingHTTPServer(('127.0.0.1', SRV), h)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
+    # Liveness on its own load, before anything is measured: playable() starts a game and presses a turn,
+    # so it must not run on the page this gate measures.
+    b0 = B(1280, 720, 1)
+    try:
+        b0.go('http://127.0.0.1:%d/index.html' % SRV, 9); time.sleep(2.0)
+        playable(b0)
+    finally:
+        b0.close()
+
     for (w, hh) in [(800, 720), (1280, 720)]:
         W = '%dx%d' % (w, hh)
         b = B(w, hh, 1)
         try:
             b.go('http://127.0.0.1:%d/index.html' % SRV, 8); time.sleep(1.2)
-            playable(b)   # liveness first: a page whose script died cannot pass on absence
             b.ev(BOOT); time.sleep(1.0)
             iso = b.ev("(function(){return Object.keys(CD).filter(function(k){return k!==MY})[0]})()")
             name = b.ev("(function(){return CD['%s'].name})()" % iso)

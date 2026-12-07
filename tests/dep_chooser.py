@@ -46,11 +46,20 @@ def ck(name, ok, got=''):
     if not ok: fails.append(name)
 
 total = 0
+# Liveness on its own load, before anything is measured. playable() starts a game and presses a turn, so
+# it must not run on the page this gate measures - an inline call drifts into a false green. A gate that
+# cannot be split stays unwired rather than wired inline.
+_b0 = B(1280, 720, 1)
+try:
+    _b0.go('file://%s' % GAME, 9); time.sleep(2.0)
+    playable(_b0)
+finally:
+    _b0.close()
+
 for (W, H) in [(1280, 720), (800, 720)]:
     b = B(W, H, 1)
     try:
         b.go('file://%s' % GAME, 8); time.sleep(1.2)
-        playable(b)   # liveness first: a page whose script died cannot pass on absence
         b.ev(BOOT); time.sleep(1.0)
         b.ev("(function(){S.cap={};S.dep='Cairo';openArmy();return 1})()"); time.sleep(1.0)
         tag = '%dx%d' % (W, H)
