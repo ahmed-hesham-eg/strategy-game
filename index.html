@@ -4110,8 +4110,8 @@ st.textContent='#nav{display:flex;align-items:center;justify-content:center;gap:
  +'html body #nav .rb22 .rpb22{position:absolute;left:-7px!important;right:-7px!important;bottom:-6px!important;'
  +'height:10px!important;background:#241a06;border:1px solid #d8b24a;border-radius:4px;overflow:hidden;box-shadow:0 1px 2px #0007}'
  +'.rb22 .rpb22 i{display:block;height:100%;background:linear-gradient(#c6e79a,#5f9c2e)}'
- +'html body #ringlab{background:#241a06;border-color:#d8b24a}'
- +'#ringlab i{background:linear-gradient(#ffe9a8,#e2a83a)}'
+ +'html body #ringlab{left:0;right:0;bottom:13.5%;height:17.5%;background:#45546b;border:1.5px solid #c6b456;border-radius:2px}'
+ +'#ringlab i{background:#70d261}'
  +'@media (max-height:360px){.rb22{width:30px;height:30px}.rb22 svg{width:19px;height:19px}}';
 document.head.appendChild(st);
 function bar22(kind){
@@ -7146,8 +7146,8 @@ function notes(){try{
     and it goes away with the start screen the moment play begins. */
  d.style.cssText='width:100%;max-width:560px;box-sizing:border-box;margin:4px auto 10px;background:#1f4f5c;color:#fff;border:2px solid #d8b24a;border-radius:10px;padding:10px 14px;font:13px/1.4 Georgia,serif;box-shadow:0 4px 14px rgba(0,0,0,.6)';
  d.innerHTML='<span style="display:block;line-height:1.35"><b>New in this build</b><br>'
-  +'The row is circles at every width now, with the pale rim and the gold ring on the construction tile while its panel is open. This note sits above the buttons on the start screen instead of over them. The tank is drawn as one silhouette that reads at this size, the handshake is redrawn as two clasped hands and reads at this size.<br>'
-  +'GAPS: 11 open.<br>'
+  +'The research bar under the left grid\'s flask now matches the reference: full tile width, its gold rim and dark trough, and a green fill that moves with research. The USA starts on 380 rubber, as the reference shows. This note sits above the buttons on the start screen instead of over them.<br>'
+  +'GAPS: 10 open.<br>'
   +'Next: a proper storage model for resources.</span>';
  var x=document.createElement('button');x.textContent='Got it';x.style.cssText='display:block;font:bold 13px Georgia,serif;padding:6px 14px;border-radius:7px;border:1px solid #6a4a10;background:#f2c24a;color:#2a1a00;min-height:32px;margin-top:8px';x.onclick=function(e){if(e)e.stopPropagation();d.remove()};d.appendChild(x);
  var host=st0.querySelector('#menu60 .col')||st0.querySelector('.stc')||st0;
