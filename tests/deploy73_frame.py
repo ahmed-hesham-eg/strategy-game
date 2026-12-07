@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""The deployment screen against ref01: nine rows at the frame's pitch, the signer line kept, the
+inventions out.
+
+ref01 (1280x576) draws a 75px unit card with a 5px gap, so nine rows sit in the roster and Aircraft
+Carriers is fully visible. Ours was a 68 card plus a 23 gap, and the gap was a per-row "Limit: N"
+caption the frame does not have. This gate measures the cards, the pitch, the roster's overflow, the
+slider track, the signer line and the three elements that came off the screen, and it turns the
+readiness line's flag on and off to prove the line is behind a flag rather than deleted.
+
+Usage: python3 tests/deploy73_frame.py [--root DIR]
+Exit 0 = PASS, 1 = FAIL.
+"""
+import argparse, functools, http.server, json, os, sys, threading, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from cdp import B
+
+FAILS = []
+def check(n, ok, d=None):
+    print(('  ok   ' if ok else '  FAIL ') + n + ('' if ok else '  <- %r' % (d,)))
+    if not ok: FAILS.append(n)
+
+class H(http.server.SimpleHTTPRequestHandler):
+    def end_headers(s):
+        s.send_header('Cache-Control', 'no-store'); http.server.SimpleHTTPRequestHandler.end_headers(s)
+    def log_message(s, *a): pass
+
+J = """(function(){
+ var atk=document.querySelector('.atk'); if(!atk) return JSON.stringify({none:1});
+ var R=function(e){var r=e.getBoundingClientRect();return {l:Math.round(r.left),t:Math.round(r.top),w:Math.round(r.width),h:Math.round(r.height),b:Math.round(r.bottom)}};
+ var rows=[].slice.call(document.querySelectorAll('.atk .urow'));
+ var sg=document.querySelector('.atk .p97sign');
+ var uc=document.querySelector('.atk .ucols');
+ var tr=document.querySelector('.atk .urow input[type=range]');
+ var carr=rows.filter(function(r){return /an_carr/.test((r.querySelector('.numin')||{}).id||'')})[0];
+ var foot=document.querySelector('.atk .afoot');
+ return JSON.stringify({
+  rows:rows.length,
+  rowIds:rows.map(function(r){return (r.querySelector('.numin')||{}).id}),
+  h:rows.map(function(r){return Math.round(r.getBoundingClientRect().height)}),
+  tops:rows.map(function(r){return Math.round(r.getBoundingClientRect().top)}),
+  lim:document.querySelectorAll('.atlim73').length,
+  strip:!!document.getElementById('atdep73strip'),
+  depTxt:/Troop deployment point/.test(atk.innerText),
+  sign:sg?{h:Math.round(sg.getBoundingClientRect().height),txt:sg.innerText.replace(/\\s+/g,' ').trim(),title:sg.getAttribute('title')||''}:null,
+  slider:tr?{h:Math.round(tr.getBoundingClientRect().height),w:Math.round(tr.getBoundingClientRect().width)}:null,
+  carrBottom:carr?Math.round(carr.getBoundingClientRect().bottom):null,
+  footTop:foot?Math.round(foot.getBoundingClientRect().top):null,
+  scroll:uc?{sh:uc.scrollHeight,ch:uc.clientHeight}:null,
+  mil:!!document.querySelector('.atk .cost div'),
+  rush:!!document.getElementById('atrush73'),
+  go:!!document.getElementById('atgo')})})()"""
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--root', default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    ap.add_argument('--port', type=int, default=int(os.environ.get('GATEPORT', '9483')))
+    a = ap.parse_args()
+    srv = http.server.ThreadingHTTPServer(('127.0.0.1', a.port), functools.partial(H, directory=os.path.abspath(a.root)))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    b = B(1280, 576)
+    try:
+        b.go('http://127.0.0.1:%d/index.html' % a.port, 6.0)
+        b.ev("var s=document.getElementById('start');if(s)s.style.display='none';")
+        b.ev("AT.iso='CAN';AT.u={};renderAttack()"); time.sleep(.9)
+        d = json.loads(b.ev(J) or '{}')
+        check('the deployment screen opens', d.get('rows') == 9, d.get('rows'))
+        check('nine rows, the frame\'s order', d.get('rowIds') == ['an_inf','an_apc','an_heli','an_sub','an_carr','an_can','an_tank','an_bomb','an_ship'], d.get('rowIds'))
+        check('every card is 75 tall, as ref01 measures it', set(d.get('h') or []) == {75}, d.get('h'))
+        tops = d.get('tops') or []
+        left = tops[:5]
+        check('row pitch is 80: 75 card, 5 gap',
+              len(left) == 5 and all(left[i+1]-left[i] == 80 for i in range(4)), left)
+        check('the per-row Limit caption is gone', d.get('lim') == 0, d.get('lim'))
+        check('the deployment point line is gone from this screen',
+              d.get('strip') is False and d.get('depTxt') is False, {'strip': d.get('strip'), 'text': d.get('depTxt')})
+        sg = d.get('sign') or {}
+        check('the signer line is present', bool(sg), sg)
+        check('the signer line is one ~20px line, not two 69px chips', 0 < (sg.get('h') or 0) <= 24, sg.get('h'))
+        check('it names the signer and the stance', 'Signed:' in (sg.get('txt') or '') and len((sg.get('txt') or '').split()) >= 3, sg.get('txt'))
+        check('the cost of an overrule is in its tooltip', 'overruling' in (sg.get('title') or '').lower(), sg.get('title'))
+        sl = d.get('slider') or {}
+        check('the slider draws a 16px bar', sl.get('h') == 16, sl)
+        check('Aircraft Carriers is fully visible above the footer',
+              d.get('carrBottom') is not None and d.get('footTop') is not None and d['carrBottom'] <= d['footTop'],
+              {'carrBottom': d.get('carrBottom'), 'footTop': d.get('footTop')})
+        sc = d.get('scroll') or {}
+        check('the roster does not scroll: every row fits', (sc.get('sh') or 0) <= (sc.get('ch') or 0), sc)
+        check('the readiness/upkeep line is off by default', d.get('mil') is False, d.get('mil'))
+        check('the gem rush and the cost explanation stayed on the screen', d.get('rush') is True and d.get('go') is True, {'rush': d.get('rush'), 'go': d.get('go')})
+        # the flag: on, the line returns; off, it goes again
+        b.ev("CFG18.milStat=true;renderAttack()"); time.sleep(.7)
+        on = json.loads(b.ev(J) or '{}')
+        check('with CFG18.milStat on, the readiness line comes back', on.get('mil') is True, on.get('mil'))
+        b.ev("CFG18.milStat=false;renderAttack()"); time.sleep(.7)
+        off = json.loads(b.ev(J) or '{}')
+        check('and off again, it is gone', off.get('mil') is False, off.get('mil'))
+        # 800: no frame exists, but the screen must not clip its last row
+        b.view(800, 720); time.sleep(.6)
+        b.ev("renderAttack()"); time.sleep(.7)
+        d8 = json.loads(b.ev(J) or '{}')
+        check('at 800x720 all nine rows are still drawn', d8.get('rows') == 9, d8.get('rows'))
+        sc8 = d8.get('scroll') or {}
+        check('at 800x720 the last row is reachable, not clipped', (sc8.get('sh') or 0) <= (sc8.get('ch') or 0) or d8.get('carrBottom', 0) <= d8.get('footTop', 0) + (sc8.get('sh', 0) - sc8.get('ch', 0)), {'scroll': sc8, 'carrBottom': d8.get('carrBottom'), 'footTop': d8.get('footTop')})
+    finally:
+        b.close(); srv.shutdown()
+    print('PASS: the deployment screen is the frame\'s pitch with the signer kept' if not FAILS else 'FAIL: %d check(s)' % len(FAILS))
+    return 1 if FAILS else 0
+
+if __name__ == '__main__':
+    sys.exit(main())

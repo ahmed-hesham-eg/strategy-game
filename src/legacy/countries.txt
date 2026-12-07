@@ -224,7 +224,7 @@ TZA|Dodoma|70|0.107|Protestantism|Socialism|hGBY
 UGA|Kampala|45.9|0.055
 UKR|Kyiv|32.4|0.677|Orthodoxy|Democracy|hLY
 URY|Montevideo|3.5|0.0211
-USA|Washington, D.C.|341.8|2.145|Protestantism|Conservatism|US
+USA|Washington|341.8|2.145|Protestantism|Conservatism|US
 UZB|Tashkent|39|0.048|Islam|Authoritarian|hLWG
 VCT|Kingstown|0.1|0
 VEN|Caracas|28.6|0.131|Catholicism|Socialism|hYBR

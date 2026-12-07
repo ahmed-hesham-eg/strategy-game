@@ -28,7 +28,17 @@ try{var st=document.createElement('style');st.id='s73css';st.textContent=[
     painted outside the border at any width. */
  'html body .atk .ahd{height:auto!important;min-height:44px}',
  'html body .atk .odds{height:auto!important;min-height:32px;padding-top:2px;padding-bottom:4px;overflow:visible}',
- 'html body .atk div.urow{height:68px!important;min-height:68px!important}',
+ /* ref01 measured: a unit card is 75 tall with a 5px gap under it, so nine rows sit in a 396px roster and the
+    ninth is fully visible. Ours was a 68 card plus a 23 gap - the gap was the per-row Limit caption this file
+    printed under every row, which ref01 does not have and which had no mechanic behind it. The caption is gone,
+    the card takes the frame's 75, and the column gap is the frame's 5. */
+ 'html body .atk div.urow{height:75px!important;min-height:75px!important;max-height:75px!important;flex:none!important;margin:0!important;grid-template-rows:38px 26px!important}',
+ 'html body .atk .ucol{gap:5px!important}',
+ /* ref01 draws a real draggable bar, 16 tall, with a gold knob; ours was a 10px track under an 18px thumb. The hit
+    box was already 16, so this is the drawing catching up with the target. */
+ 'html body .atk .urow input[type=range]{height:16px!important}',
+ 'html body .atk .urow input[type=range]::-webkit-slider-runnable-track{height:16px!important;border-radius:8px;background:linear-gradient(#c9b077,#9d7f45);border:1px solid #7a6132}',
+ 'html body .atk .urow input[type=range]::-webkit-slider-thumb{width:20px!important;height:20px!important;margin-top:-3px!important;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#d8a52a 60%,#a97c14);border:1px solid #7a5a10;box-shadow:0 1px 2px #0006}',
  '@media (max-width:480px){html body .atk div.urow{padding-left:2px;padding-right:2px}html body .atk div.urow .upbtn{width:26px;min-width:26px}}',
  '@media (max-width:500px){html body .atk div.urow .upbtn{width:26px;min-width:26px}}',
  '@media (max-height:520px){html body .atk div.urow .upbtn{min-height:0!important;height:36px!important;max-height:100%!important;align-self:center}}',
@@ -91,35 +101,42 @@ function fill(){
   if(nb){if(top){nb.style.opacity='.45';nb.setAttribute('aria-disabled','true')}else{nb.style.opacity='';nb.removeAttribute('aria-disabled')}}
   /* one line per unit, keyed by the unit id and moved to follow its row: order73 re-sorts the rows after the
      first paint, and a line that only ever sat at its first position would drift to the top of the column */
-  var lim=document.querySelector('.atlim73[data-for="'+id+'"]');
-  if(!lim){lim=document.createElement('div');lim.className='atlim73';lim.setAttribute('data-for',id);
-    lim.style.cssText='font-size:10px;line-height:1.3;padding:0 2px 2px;text-align:right;opacity:.8;font-weight:700'}
-  if(r.nextElementSibling!==lim)r.parentNode.insertBefore(lim,r.nextSibling);
-  var ltxt='Limit: '+fc(have)+' '+((uu&&uu.n)||id)+' (all you have)'+(full?' - you are at the limit':'');
-  if(lim.textContent!==ltxt)lim.textContent=ltxt;
+  /* The per-row "Limit: N <unit> (all you have)" caption is gone: ref01 has no such line, nothing is refused at
+     the ceiling and nothing is spent reaching it, so it was invention holding 23px of every row. The ceiling still
+     works the same way - the count field is capped at what you hold and the step arrow dims at it, below. */
  });
  var rb=document.getElementById('atrush73');
  if(rb)rb.innerHTML=ic('gem',16)+'<b style="font-size:12px">'+window.SET73.price()+'</b>';
- var dn=document.getElementById('atdep73');
- if(dn)dn.textContent=(CD[deployIso()]&&CD[deployIso()].name)||deployIso();
 }
 function decorate(){
  var f=document.querySelector('.atk .afoot');if(!f)return;
- if(!document.getElementById('atdep73')){
-  var d=document.createElement('div');
-  d.id='atdep73strip';
-  d.style.cssText='flex:none;display:flex;align-items:center;gap:6px;padding:0 8px;height:48px;box-sizing:border-box;background:linear-gradient(#e6d3a4,#d2b87e);border-top:2px solid #b8912f';
-  d.innerHTML='<div style="flex:1;min-width:0;font-size:12px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Troop deployment point: <b id="atdep73"></b></div>'
-   +'<div class="btn teal" style="height:44px;min-width:66px;font-size:12px;display:flex;align-items:center;justify-content:center" onclick="SET73.pick()">Change</div>'
-   +'<div class="btn gold" id="atrush73" title="Send the army at once" style="height:44px;min-width:72px;font-size:12px;display:flex;align-items:center;justify-content:center;gap:4px" onclick="SET73.rush()"></div>'
-   +'<div class="btn teal" title="How this cost is worked out" style="height:44px;width:44px;min-width:44px;font-size:13px;display:flex;align-items:center;justify-content:center" onclick="SET73.info()">i</div>';
-  f.parentNode.insertBefore(d,f);
+ /* The "Troop deployment point: <place>" line and its Change button are gone from this screen: the deployment
+    point is set in the army room, and printing it twice meant two controls for one setting, only one of which
+    could be pressed at the start of a game. The point still governs this screen - atkDays() and the gem price
+    both read deployIso() - it is simply no longer re-offered here. The two buttons that lived in that strip are
+    OURS, not the frame's, and they do something: the gem rush and the cost explanation. They move into the
+    footer beside Cancel and Attack rather than leaving with the strip. */
+ if(!document.getElementById('atrush73')){
+  var rush=document.createElement('div');
+  rush.className='btn gold';rush.id='atrush73';rush.title='Send the army at once';
+  rush.style.cssText='height:44px;min-width:64px;font-size:12px;display:flex;align-items:center;justify-content:center;gap:4px';
+  rush.onclick=function(){SET73.rush()};
+  var inf=document.createElement('div');
+  inf.className='btn teal';inf.title='How this cost is worked out';
+  inf.style.cssText='height:44px;width:44px;min-width:44px;font-size:13px;display:flex;align-items:center;justify-content:center';
+  inf.textContent='i';inf.onclick=function(){SET73.info()};
+  var cancel=[].slice.call(f.querySelectorAll('.btn')).filter(function(x){return /Cancel/.test(x.textContent)})[0];
+  if(cancel&&cancel.parentNode){cancel.parentNode.insertBefore(rush,cancel);cancel.parentNode.insertBefore(inf,cancel)}
+  else{f.appendChild(rush);f.appendChild(inf)}
  }
  var b=f.querySelector('#atgo');
  /* The Attack button asks before it pays: a real tap on it opens the confirmation. atGo() itself is left
     alone, so every test harness and gate that orders an attack by calling it still gets the plain chain. */
  if(b&&b.getAttribute('data-c73')!=='1'){b.setAttribute('data-c73','1');b.onclick=function(e){if(e&&e.preventDefault)e.preventDefault();go()}}
  fill();
+ /* The signer line belongs to the screen, not to the moment an order is signed: signAttack() used to run only
+    inside the openAttack wrapper, so the signer was invisible until the player had already committed. */
+ try{if(window.P3CH2&&P3CH2.sign)P3CH2.sign()}catch(e){}
 }
 /* The recording's order, read row-wise across the two columns: Infantry, Cannons, APC, Tanks,
    Helicopters, Bombers, Submarines, Warships, Aircraft Carriers. The shipped sheet builds two

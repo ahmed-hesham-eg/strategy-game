@@ -3537,8 +3537,14 @@ function signAttack(){
  try{const box=document.querySelector('.atk');if(!box)return;
   const f=fig('gen'),st=stance('gen');
   const d=document.createElement('div');d.className='p97sign';
-  d.style.cssText='display:flex;gap:7px;align-items:center;padding:4px 8px;margin:0 0 2px;border-bottom:1px solid rgba(120,90,30,.3)';
-  d.innerHTML=portrait('gen',30)+'<div style="min-width:0;font-size:11px;line-height:1.25"><b>Signed: '+f.n+'</b><br><span style="color:'+STANCE_COL[st]+';font-weight:700">'+STANCE[st]+'</span> &middot; loyalty '+Math.round(f.loy)+'</div>';
+  /* One line, 20px, not two 69px chips: ref01 has no signed line at all, but this one is not decoration. allow()
+     below refuses an order from a general whose loyalty is under DOUBT, and the only way out is an overrule that
+     costs 10 loyalty and 1 public mood. The line keeps the signer and the stance on screen - that is the whole of
+     what the player needs to see the refusal coming - and the loyalty figure, the threshold and the cost of an
+     overrule are in the tooltip rather than on the screen. */
+  d.style.cssText='display:flex;gap:6px;align-items:center;padding:2px 8px;margin:0;height:20px;box-sizing:border-box;border-bottom:1px solid rgba(120,90,30,.3)';
+  d.title='Loyalty '+Math.round(f.loy)+'. A signer below the confidence threshold refuses the order; overruling costs 10 loyalty and 1 public mood.';
+  d.innerHTML=portrait('gen',16)+'<div style="min-width:0;font-size:11px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b>Signed: '+f.n+'</b> &middot; <span style="color:'+STANCE_COL[st]+';font-weight:700">'+STANCE[st]+'</span></div>';
   const hd=box.querySelector('.ahd');
   if(hd&&hd.parentNode)hd.parentNode.insertBefore(d,hd.nextSibling);else box.insertBefore(d,box.firstChild);
  }catch(e){}
@@ -3710,7 +3716,7 @@ CH.open=openPeople;CH.talk=openTalk;
 /* the menu entry was registered by pk75 against its own screen; point it at this one so the
    player's route and the function are the same route */
 try{const e=(P3.sys||[]).filter(function(x){return x.id==='people'})[0];if(e){e.fn=openPeople;e.desc='Six named figures who remember what you did: the general, the finance minister, the spymaster, the party chairman, the foreign minister and the opposition leader. Each keeps a file on your choices, sends a demand, and can refuse or turn.'}}catch(e){}
-window.P3CH2={open:openPeople,talk:openTalk,letter:openLetter,answer:answer,overrule:overrule,ask:ask,replace:replace,
+window.P3CH2={sign:signAttack,open:openPeople,talk:openTalk,letter:openLetter,answer:answer,overrule:overrule,ask:ask,replace:replace,
  portrait:portrait,stance:stance,stanceLine:stanceLine,mem:memAll,acts:memAdd,watch:watch,
  fire:fireDemand,demandOpen:demandOpen,release:releaseHeld,peopleLine:peopleLine,ACTS:ACTS,DEMAND:DEMAND,
  grief:grievance,cabNames:cabNames};
