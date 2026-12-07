@@ -7144,20 +7144,15 @@ function notes(){try{
  /* pk128: the note is part of the start screen, a strip above the buttons, not a floating panel.
     In flow it cannot cover the title, the New Game button or the welcome-back dialog at any width,
     and it goes away with the start screen the moment play begins. */
- d.style.cssText='width:100%;max-width:560px;box-sizing:border-box;margin:4px auto 10px;background:#1f4f5c;color:#fff;border:2px solid #d8b24a;border-radius:10px;padding:10px 14px;font:13px/1.4 Georgia,serif;box-shadow:0 4px 14px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:8px';
- var tx=document.createElement('div');tx.style.cssText='overflow:auto;min-height:0;flex:1 1 auto';
- tx.innerHTML='<span style="display:block;line-height:1.35"><b>New in this build</b><br>'
-  +'The row is circles at every width now, with the pale rim and the gold ring on the construction tile while its panel is open. This note sits above the buttons on the start screen instead of over them. The tank is drawn as one silhouette that reads at this size, and the handshake is two clasped hands over a globe.<br>'
+ d.style.cssText='width:100%;max-width:560px;box-sizing:border-box;margin:4px auto 10px;background:#1f4f5c;color:#fff;border:2px solid #d8b24a;border-radius:10px;padding:10px 14px;font:13px/1.4 Georgia,serif;box-shadow:0 4px 14px rgba(0,0,0,.6)';
+ d.innerHTML='<span style="display:block;line-height:1.35"><b>New in this build</b><br>'
+  +'The row is circles at every width now, with the pale rim and the gold ring on the construction tile while its panel is open. This note sits above the buttons on the start screen instead of over them. The tank is drawn as one silhouette that reads at this size, and the handshake is still being drawn and will change again.<br>'
   +'GAPS: 13 open.<br>'
   +'Next: the two parked controls on the right edge, then a proper storage model for resources.</span>';
- d.appendChild(tx);
- var x=document.createElement('button');x.textContent='Got it';x.style.cssText='font:bold 13px Georgia,serif;padding:6px 14px;border-radius:7px;border:1px solid #6a4a10;background:#f2c24a;color:#2a1a00;min-height:32px;flex:0 0 auto;align-self:flex-start';x.onclick=function(e){if(e)e.stopPropagation();d.remove()};d.appendChild(x);
+ var x=document.createElement('button');x.textContent='Got it';x.style.cssText='display:block;font:bold 13px Georgia,serif;padding:6px 14px;border-radius:7px;border:1px solid #6a4a10;background:#f2c24a;color:#2a1a00;min-height:32px;margin-top:8px';x.onclick=function(e){if(e)e.stopPropagation();d.remove()};d.appendChild(x);
  var host=st0.querySelector('#menu60 .col')||st0.querySelector('.stc')||st0;
  var anchor=st0.querySelector('#menu60 .btns')||st0.querySelector('#stbtn');
  if(anchor&&anchor.parentNode===host)host.insertBefore(d,anchor);else host.appendChild(d);
- /* if the strip pushes the column past the viewport, cap its own height and let the text scroll */
- try{var hb=host.getBoundingClientRect();var over=Math.max(0,Math.round(hb.bottom-window.innerHeight)+8);
-  if(over>0){var cur=d.getBoundingClientRect().height;d.style.maxHeight=Math.max(96,Math.round(cur-over))+'px'}}catch(e){}
 }catch(e){}}
 window.addEventListener('load',function(){var t0=Date.now(),go=false;
  (function poll(){if(go)return;if(menuUp()&&Date.now()-t0>1500||Date.now()-t0>60000){go=true;setTimeout(regGo,2500)}else setTimeout(poll,400)})();setTimeout(notes,4000)})})();
