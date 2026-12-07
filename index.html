@@ -722,7 +722,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
-<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261207660100"><script src="prem/early60.js?v=20261207660100"></script><!--/early60-->
+<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261207660200"><script src="prem/early60.js?v=20261207660200"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
@@ -1588,7 +1588,7 @@ function openResearch(){
   Object.keys(RTREE).forEach(k=>{const t=RTREE[k];const lv=branchLv(k);let nxt='',cost='';outer:for(let c=0;c<5;c++)for(let r=0;r<5;r++){if(nlv(k,r,c)<5&&!nlocked(k,r,c)){nxt=t.rows[r][c];cost=rcost(k,r,c);break outer}}
     h+='<div class="rcard'+(k==='space'&&lv===0?' gray':'')+'" onclick="openBranch(\''+k+'\')"><div class="rimg">'+researchPhoto(t.art,k)+'</div><div class="rstrip">'+nxt+'<b>'+(cost>=120?daysTxt42(cost).replace(' years','y').replace(' months',' mo').replace(' weeks',' wk'):cost+' d.')+'</b></div><div class="rname">'+t.n+'</div><div class="rcost">'+lv+'/25'+(k==='space'?' · Venus needs 20':'')+'</div><div class="pbar"><i style="width:'+(lv*4)+'%"></i></div></div>'});
   h+='</div><div class="rstat">'+(S.rcur?'Researching: '+RTREE[S.rcur.b].rows[S.rcur.r][S.rcur.c]+' ('+S.rcur.left+' d. left)':'Lab is idle. Pick a branch.')+'</div></div>';
-  fshow('research',dlg(h,{cls:'res',w:'min(640px,calc(100% - 16px))'}),{re:openResearch});setNavMain(4)}
+  fshow('research',dlg(h,{cls:'res',w:'min(640px,calc(100% - 16px))'}),{re:openResearch});setNav(null)}
 function renderBranch(){const t=RTREE[RB];
   let h='<div class="bhd"><div class="back" onclick="openResearch()">'+ic('back',18)+'</div><span>'+t.n+'</span><em>Branch bonus +'+Math.round(rbonus(RB)*100)+'% ('+t.eff+')</em></div><div class="btree"><div class="bcols">';
   for(let c=0;c<5;c++){h+='<div class="bcol">';
@@ -4089,16 +4089,18 @@ const EM={
  crane:'<path d="M7 29V8h2.6v21z" fill="'+B+'" stroke="'+D+'" stroke-width="1.4"/><path d="M7 8h18v2.4H7z" fill="'+B+'" stroke="'+D+'" stroke-width="1.4"/><path d="M22 10v6" stroke="'+D+'" stroke-width="1.2"/><path d="M22 16l2 2-2 2-2-2z" fill="'+B+'" stroke="'+D+'" stroke-width="1"/><path d="M4 29h12v2H4z" fill="'+D+'"/><path d="M13 20c0-3 6-3 6 0v3h-6z" fill="#f2a63a" stroke="#6b3a08" stroke-width="1.4"/><path d="M11 23h10v1.8H11z" fill="#e08a1a" stroke="#6b3a08" stroke-width="1.2"/>',
  shield:'<path d="M16 3l10 3.4v8c0 6.6-4.4 10.6-10 13-5.6-2.4-10-6.4-10-13v-8z" fill="'+B+'" stroke="'+D+'" stroke-width="1.8"/><path d="M8 20h15l-2 4H10z" fill="#5f6a52" stroke="#20261a" stroke-width="1.2"/><path d="M11 15h8l2 5H9z" fill="#7c8768" stroke="#20261a" stroke-width="1.2"/><path d="M19 16h6" stroke="#20261a" stroke-width="2"/>',
  flask:'<path d="M12 3h8v8l7 14a3 3 0 01-3 4H8a3 3 0 01-3-4l7-14z" fill="#dff1ff" stroke="#3a6a9a" stroke-width="2"/><path d="M8 22h16l3 4a2 2 0 01-2 3H7a2 2 0 01-2-3z" fill="#e84a3a"/>',
- globe:'<circle cx="15" cy="16" r="10" fill="#4a8fc0" stroke="'+D+'" stroke-width="1.8"/><path d="M5 16h20M15 6c-3.4 3-3.4 17 0 20M15 6c3.4 3 3.4 17 0 20" fill="none" stroke="#dff0ff" stroke-width="1.3"/><path d="M22 22c4-2 7-1 8 1-3-1-5 0-6 2" fill="none" stroke="#3f8a46" stroke-width="2" stroke-linecap="round"/><ellipse cx="24" cy="25" rx="2.4" ry="1.4" fill="#3f8a46" transform="rotate(-25 24 25)"/><ellipse cx="20.6" cy="22.6" rx="2.2" ry="1.3" fill="#2f7a38" transform="rotate(30 20.6 22.6)"/>'
+ globe:'<circle cx="15" cy="16" r="10" fill="#4a8fc0" stroke="'+D+'" stroke-width="1.8"/><path d="M5 16h20M15 6c-3.4 3-3.4 17 0 20M15 6c3.4 3 3.4 17 0 20" fill="none" stroke="#dff0ff" stroke-width="1.3"/><path d="M22 22c4-2 7-1 8 1-3-1-5 0-6 2" fill="none" stroke="#3f8a46" stroke-width="2" stroke-linecap="round"/><ellipse cx="24" cy="25" rx="2.4" ry="1.4" fill="#3f8a46" transform="rotate(-25 24 25)"/><ellipse cx="20.6" cy="22.6" rx="2.2" ry="1.3" fill="#2f7a38" transform="rotate(30 20.6 22.6)"/>',
+ cg:'<g fill="#cfc7b4" stroke="'+D+'" stroke-width="1.4"><rect x="18.6" y="1.4" width="3.8" height="4" rx="1"/><rect x="18.6" y="15.6" width="3.8" height="4" rx="1"/><rect x="11.5" y="8.5" width="4" height="3.8" rx="1"/><rect x="25.5" y="8.5" width="4" height="3.8" rx="1"/><rect x="13.6" y="3.6" width="3.8" height="3.6" rx="1"/><rect x="23.6" y="13.8" width="3.8" height="3.6" rx="1"/><rect x="23.6" y="3.6" width="3.8" height="3.6" rx="1"/><rect x="13.6" y="13.8" width="3.8" height="3.6" rx="1"/></g><circle cx="20.5" cy="10.5" r="7.4" fill="#cfc7b4" stroke="'+D+'" stroke-width="1.6"/><circle cx="20.5" cy="10.5" r="2.8" fill="'+D+'"/><ellipse cx="11" cy="24.4" rx="8.2" ry="5.2" fill="#d9b45c" stroke="'+D+'" stroke-width="1.6"/><ellipse cx="11" cy="21.8" rx="8.2" ry="5.2" fill="#f2d79a" stroke="'+D+'" stroke-width="1.6"/><circle cx="11" cy="21.8" r="2.2" fill="none" stroke="'+D+'" stroke-width="1.2"/>',
+ tmap:'<path d="M3 8l7-3 12 3 7-3v19l-7 3-12-3-7 3z" fill="#efe4c6" stroke="'+D+'" stroke-width="1.5"/><path d="M10 5v19M22 8v19" stroke="'+D+'" stroke-width="1"/><path d="M6 18.4h13l-1.6 3.4H7.6z" fill="#42502a" stroke="#1c2412" stroke-width="1.2"/><rect x="9" y="14.8" width="7" height="3.8" rx="1" fill="#55663a" stroke="#1c2412" stroke-width="1.2"/><path d="M16 16.2h6.4" stroke="#2a331a" stroke-width="1.8"/>',
+ hs:'<path d="M4 27l10.6-8.6M28 27l-10.6-8.6" stroke="#e8bd93" stroke-width="6.4" stroke-linecap="round"/><path d="M4 27l10.6-8.6M28 27l-10.6-8.6" stroke="#5a3a1a" stroke-width="1.1" stroke-linecap="round" fill="none"/><rect x="2.2" y="21.4" width="5" height="8.4" rx="1.3" fill="'+B+'" stroke="'+D+'" stroke-width="1.5"/><rect x="24.8" y="21.4" width="5" height="8.4" rx="1.3" fill="'+B+'" stroke="'+D+'" stroke-width="1.5"/><g transform="rotate(-16 12.4 16.4)"><rect x="7.6" y="12.4" width="9.6" height="8" rx="3" fill="#f6d9b6" stroke="#5a3a1a" stroke-width="1.5"/></g><g transform="rotate(16 19.6 16.4)"><rect x="14.8" y="12.4" width="9.6" height="8" rx="3" fill="#dfae80" stroke="#5a3a1a" stroke-width="1.5"/></g><path d="M13.6 14.6l1.6 4.4M16.4 14.2l1.6 4.6M19 14.2l1.6 4.4" stroke="#5a3a1a" stroke-width="1"/>',
 };
 const NAV22=[
  ['medal','Leader and missions','openQuests()','q'],
- 
+ ['cg','Market and trade','openTrade()','e'],
  ['dome','Government','openGov()','g'],
  ['crane','Construction','openBuild()','b'],
- ['shield','Military','openArmy()','m'],
- ['globe','Diplomacy','openEmbassy()','e'],
- ['flask','Research','openResearch()','r']];
+ ['tmap','Military','openArmy()',''],
+ ['hs','Diplomacy','openEmbassy()','']];
 const st=document.createElement('style');
 st.textContent='#nav{display:flex;align-items:center;justify-content:center;gap:5px;position:absolute;left:55%;transform:translateX(-50%);bottom:3px}'
  +'.rb22{position:relative;width:34px;height:34px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;'
@@ -5326,7 +5328,7 @@ openResearch=function(){ens();let h='<div class="bn"><span>Research</span></div>
   h+='<div class="rcard'+(k==='space'&&branchLv(k)===0?' gray':'')+'" onclick="openBranch(\''+k+'\')"><div class="rimg">'+researchPhoto(t.art,k)+'</div><div class="rstrip">'+nxt+'<b>'+(cost>=120?daysTxt42(cost).replace(' years','y').replace(' months',' mo').replace(' weeks',' wk'):cost+' d.')+'</b></div><div class="rname">'+t.n+'</div><div class="rcost">'+done+'/'+NR*5+'</div><div class="pbar"><i style="width:'+Math.round(done/(NR*5)*100)+'%"></i></div></div>'});
  const run=x=>RTREE[x.b].rows[x.r][x.c]+' ('+realLeft50(x)+' d.)';
  const stt='<div class="rstat" style="font-size:11px;line-height:1.25;white-space:normal;padding:2px 6px 6px">'+(S.rcur?'Lab 1: '+run(S.rcur):'Lab 1 idle')+(open2()?(S.rcur2?' | Lab 2: '+run(S.rcur2):' | Lab 2 idle'):' | Lab 2 opens after 8 different cards ('+Math.min(8,rcards())+'/8)')+(contracts()?' | Contracts: '+contracts()+' (-'+Math.round(cut()*100)+'% time)':'')+'</div>';h=h.replace('@@ST@@',stt)+'</div></div>';
- fshow('research',dlg(h,{cls:'res',w:'min(640px,calc(100% - 16px))'}),{re:openResearch});setNavMain(4)};
+ fshow('research',dlg(h,{cls:'res',w:'min(640px,calc(100% - 16px))'}),{re:openResearch});setNav(null)};
 const st=document.createElement('style');st.textContent='.branch .n22{position:relative;overflow:auto;display:grid;grid-template-rows:repeat(8,62px);grid-auto-rows:62px;align-content:start}.n22 .ncell{z-index:1}.n22 .ncell:after,.n22 .ncell:before{display:none!important}.n22 .node2{min-height:54px}.branch .n22{column-gap:22px;padding:6px 12px 10px}.bhd em{font-size:11px}';document.head.appendChild(st);
 })();
 if(location.hash==='#res22')setTimeout(()=>{try{S.name='T';S.pick=false;beginGame('EGY');closeModal();S.hoff=1;S.bcnt.lab=2;S.coins=5e7;S.gems=999;const o={};RB='eco';
@@ -6708,7 +6710,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261207660100';
+window.BUILD50='20261207660200';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -7123,8 +7125,8 @@ function notes(){try{
  var d=document.createElement('div');d.id='notesbar';d.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:99999;background:#1f4f5c;color:#fff;border:2px solid #d8b24a;border-radius:10px;padding:10px 14px;font:13px/1.4 Georgia,serif;width:min(560px,calc(100% - 24px));max-height:calc(100vh - 40px);overflow:auto;box-sizing:border-box;box-shadow:0 4px 14px rgba(0,0,0,.6)';
  d.innerHTML='<span style="display:block;line-height:1.35"><b>New in this build</b><br>'
   +'A tap on the country picker now selects the country you aimed at, on a phone or on a wide screen, even when the map starts zooming under your finger. The date sits on its own line above the playback buttons, and the treasury and quests tiles draw the reference chest and book.<br>'
-  +'GAPS: 13 open.<br>'
-  +'Next: the right-edge column and the round tile set, then a proper storage model for resources.</span>';
+  +'GAPS: 12 open.<br>'
+  +'Next: the two parked controls on the right edge, then a proper storage model for resources.</span>';
  var x=document.createElement('button');x.textContent='Got it';x.style.cssText='font:bold 13px Georgia,serif;padding:6px 14px;border-radius:7px;border:1px solid #6a4a10;background:#f2c24a;color:#2a1a00;min-height:32px;margin-top:6px';x.onclick=function(){d.remove()};d.appendChild(x);
  d.onclick=function(){d.remove()};
  document.body.appendChild(d)}catch(e){}}
@@ -7232,7 +7234,7 @@ window.addEventListener('load',function(){var t0=Date.now(),go=false;
 
 
 
-<!--map3--><script src="map3/map3.js?v=20261207660100"></script><script src="map3/dossier3.js?v=20261207660100"></script><script src="map3/fix3.js?v=20261207660100"></script><!--/map3-->
+<!--map3--><script src="map3/map3.js?v=20261207660200"></script><script src="map3/dossier3.js?v=20261207660200"></script><script src="map3/fix3.js?v=20261207660200"></script><!--/map3-->
 
 
 
@@ -8191,17 +8193,17 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END--><script src="prem/p3.js?v=20261207660100"></script>
-<script src="prem/nuc65.js?v=20261207660100"></script>
-<script src="prem/res71.js?v=20261207660100"></script>
-<script src="prem/battle73.js?v=20261207660100"></script>
-<script src="prem/setup73.js?v=20261207660100"></script>
+</script><!--L4-END--><script src="prem/p3.js?v=20261207660200"></script>
+<script src="prem/nuc65.js?v=20261207660200"></script>
+<script src="prem/res71.js?v=20261207660200"></script>
+<script src="prem/battle73.js?v=20261207660200"></script>
+<script src="prem/setup73.js?v=20261207660200"></script>
 
 
 
 
 
-<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261207660100"><script src="prem/ui70.js?v=20261207660100"></script><!--/UI70-->
+<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261207660200"><script src="prem/ui70.js?v=20261207660200"></script><!--/UI70-->
 
 
 
@@ -9251,7 +9253,7 @@ st.textContent=[
 'html body #bot>*{pointer-events:auto}',
 'html body #bl{position:absolute!important;left:6px;bottom:6px;display:grid!important;grid-template-columns:repeat(3,42px);grid-auto-rows:42px;gap:5px!important}',
 'html body #bot #bl .qb:not(.q1):not(.q2):not(.q3){display:flex!important;width:42px!important;height:42px!important;min-width:0!important;max-width:44px!important;margin:0!important}',
-'html body #nav .rb22[onclick="openArmy()"]{display:none!important}',
+
 'html body #bot #nav{position:absolute!important;left:50%!important;transform:translateX(-50%)!important;bottom:4px!important;order:0!important;width:auto!important;gap:4px!important;background:none!important}',
 'html body #br{position:absolute!important;right:6px;bottom:6px;display:flex!important;flex-wrap:wrap;justify-content:flex-end;width:150px;gap:4px!important}',
 'html body #br #date{order:-1;width:100%;text-align:right;color:#fff;font-weight:700;font-size:12px;text-shadow:0 1px 2px #000,0 0 3px #000;margin:0 0 -1px}',
@@ -9986,7 +9988,7 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207660100"><link rel="stylesheet" href="prem/kit60.css?v=20261207660100"><link rel="stylesheet" href="prem/look1.css?v=20261207660100"><script src="prem/strings_en.js?v=20261207660100"></script><script src="prem/prem_data.js?v=20261207660100"></script><script src="prem/prem60.js?v=20261207660100"></script><script src="prem/kit60.js?v=20261207660100"></script><script src="prem/end60.js?v=20261207660100"></script><script src="prem/sum13.js?v=20261207660100"></script><script src="prem/ma3b.js?v=20261207660100"></script><script src="prem/un80.js?v=20261207660100"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207660200"><link rel="stylesheet" href="prem/kit60.css?v=20261207660200"><link rel="stylesheet" href="prem/look1.css?v=20261207660200"><script src="prem/strings_en.js?v=20261207660200"></script><script src="prem/prem_data.js?v=20261207660200"></script><script src="prem/prem60.js?v=20261207660200"></script><script src="prem/kit60.js?v=20261207660200"></script><script src="prem/end60.js?v=20261207660200"></script><script src="prem/sum13.js?v=20261207660200"></script><script src="prem/ma3b.js?v=20261207660200"></script><script src="prem/un80.js?v=20261207660200"></script><!--/prem60-->
 <style id="xb83">/* pk83: the X sits inside the dialog box instead of hanging off the corner, where an ancestor clipped it and the top bar took the press. Last rule in the page, so it wins over the corner offsets set earlier. */
 html body .dlg .xb,html body .dlg.sheet>.xb{top:6px!important;right:6px!important}
 @media (max-width:600px){
