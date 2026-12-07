@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('setup73.js@20261207230657');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('setup73.js@20261207231359');/*bld*/
 /* MA 3 parity: the ATTACK SETUP screen, reshaped to Ahmed's own recording (catalogue
    MA3_AHMED_RECORDING_ATTACK_01, frames a_071 and a_075). Decision 78 in DECISIONS.md.
    SEEN in the footage and built to it: the two-sided header with both flags and names, a comparison bar
@@ -208,10 +208,42 @@ function info(){
      +'<div class="row" style="height:28px"><b>Sum</b><b>'+fmt(s)+'</b></div>'
      :'<p class="pt" style="font-size:12px">No units chosen yet.</p>')
   +(function(){var cs=atCost()||{},rows='';Object.keys(cs).forEach(function(k){rows+='<div class="row" style="height:28px"><span>'+k.charAt(0).toUpperCase()+k.slice(1)+'</span><span>'+fc(cs[k])+'</span></div>'});return rows})()
-  +'<p class="pt" style="font-size:11px">The price of a type is its combat value: Infantry 2, Cannons 23, APC 53, Tanks 91, Helicopters 144, Bombers 257, Submarines 380, Warships 420, Aircraft Carriers 900. These prices are ours. MA 3 shows no per-type price on its attack screen, and its second currency is not readable. This build charges gold only: the iron, food and oil it used to deduct are gone, so there is no second currency to name.</p>'
+  /* Read from UNITS itself rather than typed in: the list here and the price the engine multiplies by are then the
+     same numbers, and the two cannot drift apart again. They had: this sentence said Infantry 2 and Cannons 23
+     while the engine multiplied by 2.4 and 23.92, so the explanation and the cost line disagreed on the same screen. */
+  +'<p class="pt" id="p11prices" style="font-size:11px">The price of a type is its combat value, read from the same list the engine multiplies by: '+UNITS.map(function(u){return u.n+' '+u.pw}).join(', ')+'. These prices are ours. MA 3 shows no per-type price on its attack screen, and its second currency is not readable. This build charges gold only: the iron, food and oil it used to deduct are gone, so there is no second currency to name.</p>'
   +'</div><div class="mfoot"><div class="btn green" style="height:44px;min-width:90px" onclick="closeModal()">Close</div></div>';
  fmodal(mdl(h,'min(480px,calc(100% - 16px))'));
 }
+
+/* ---------------- the map's alert pill on this screen ---------------- */
+/* #alert10 is position:fixed at the top of the page, so with this sheet open it landed on the odds sub-line and
+   covered its first words ("Losses 0% if you win ..."). While the sheet is open the pill is parked at the right end
+   of the odds box on the sub-line's own row, and the sub-line gives up exactly the width the pill takes, so the two
+   boxes cannot overlap at any width. The pill's style is restored verbatim when the sheet closes. */
+function placeAlert11(){try{
+ var el=document.getElementById('alert10'), atk=document.querySelector('.atk');
+ if(!el)return;
+ var shown=getComputedStyle(el).display!=='none';
+ var od=atk?atk.querySelector('.odds'):null;
+ var sub=od?od.lastElementChild:null;
+ if(!shown||!od||!sub){
+   if(el.getAttribute('data-p11')){el.setAttribute('style',el.getAttribute('data-p11'));el.removeAttribute('data-p11')}
+   return}
+ if(!el.getAttribute('data-p11'))el.setAttribute('data-p11',el.getAttribute('style')||'');
+ var or_=od.getBoundingClientRect(), sr=sub.getBoundingClientRect();
+ el.style.transform='none';el.style.left='auto';
+ el.style.height='16px';el.style.minHeight='0';el.style.padding='0 6px';el.style.borderRadius='8px';
+ el.style.font='700 10px system-ui,sans-serif';el.style.gap='3px';
+ el.style.right=Math.round(window.innerWidth-or_.right+8)+'px';
+ el.style.top=Math.round(sr.top+sr.height/2-el.offsetHeight/2)+'px';
+ sub.style.marginRight=(el.offsetWidth+14)+'px';
+}catch(e){}}
+window.placeAlert11=placeAlert11;   /* the gate measures this placement directly */
+try{var _auP11=window.atUpd;window.atUpd=function(){var r=_auP11.apply(this,arguments);placeAlert11();setTimeout(placeAlert11,0);return r}}catch(e){}
+try{var _al11=window.alertUpd11;window.alertUpd11=function(){var r=_al11.apply(this,arguments);setTimeout(placeAlert11,0);return r}}catch(e){}
+window.addEventListener('resize',function(){setTimeout(placeAlert11,0)});
+window.addEventListener('load',function(){setTimeout(placeAlert11,60)});
 
 /* ---------------- the confirmation: United Nations and Attack, no Cancel ---------------- */
 function go(){

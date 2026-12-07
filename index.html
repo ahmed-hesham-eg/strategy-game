@@ -745,7 +745,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
-<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261207230657"><script src="prem/early60.js?v=20261207230657"></script><!--/early60-->
+<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261207231359"><script src="prem/early60.js?v=20261207231359"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
@@ -7034,6 +7034,10 @@ window.peaceRow74=function(p,cls){const d=document.createElement('div');d.classN
 /* fix50: attack screen warns when the sent force is under about half of the defence */
 (function(){try{const _au9=atUpd;atUpd=function(){const r=_au9.apply(this,arguments);try{const c=CD[AT.iso],p=atPower()*(1+rbonus('war')+S.callBonus),d=c.army*1.25,e=document.getElementById('atodds');if(e&&p>0&&p<d*.5){e.style.color='#8a1208';e.style.fontWeight='700'}else if(e){e.style.color='';e.style.fontWeight=''}}catch(x){}return r}}catch(e){}})();
 /* fix50: attack screen, force vs defence next to the Attack button (red under half), arrow adds 10% of stock */
+/* The force this line shows is the fight's number - power times the war and call bonuses - so it can differ from
+   the power the charge is taken from (100 infantry is power 240 and a charge of 3, while this line reads 226 once
+   the bonuses apply). The difference is real: the bonuses apply to the fight, not to the power the charge is
+   computed from. Do not "fix" it by swapping in atPower() here. */
 (function(){try{const _au8=atUpd;atUpd=function(){const r=_au8.apply(this,arguments);try{const od=document.getElementById('atodds'),ft=document.querySelector('.afoot'),go=document.getElementById('atgo');if(od&&ft&&go){let e=document.getElementById('atf50');if(!e){e=document.createElement('div');e.id='atf50';e.style.cssText='flex:1;font:700 13px system-ui,sans-serif;text-align:center;padding:0 6px;line-height:1.25';ft.insertBefore(e,ft.querySelector('.btn.teal')||go)}
 const m=/(?:Sent|Your attack) force (\S+) vs defending force (\S+)/.exec(od.textContent);const p=atPower();if(!p||!m){e.textContent='Pick units to send';e.style.color=''}else{const c=CD[AT.iso],pw=p*(1+rbonus('war')+S.callBonus),d=c.army*1.25,low=pw<d*.5;e.textContent='Your force: '+m[1]+' vs their defence: '+m[2]+(low?'. Likely to lose.':'');e.style.color=low?'#c0291a':'#1f5a2a'}}}catch(x){}return r};
 document.addEventListener('click',function(ev){try{const u=ev.target.closest&&ev.target.closest('.upbtn');if(!u||!document.querySelector('.atk'))return;const mm=/atSet\('(\w+)'/.exec(u.getAttribute('onclick')||'');if(!mm)return;ev.stopImmediatePropagation();ev.preventDefault();const id=mm[1],st=S.units[id]||0,cur=AT.u[id]||0,step=Math.max(1,Math.ceil(st*.1)),nm=(UBYID[id]&&UBYID[id].n)||id;
@@ -7085,7 +7089,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261207230657';
+window.BUILD50='20261207231359';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -7485,7 +7489,7 @@ function regGo(){
  }).catch(function(){})}
 function notes(){try{
  if(/^#/.test(location.hash))return;
- var NB=(typeof BUILD50!=='undefined')?String(BUILD50):'20261207230657';
+ var NB=(typeof BUILD50!=='undefined')?String(BUILD50):'20261207231359';
  var seen=null;try{seen=localStorage.getItem('wsSeenBuild')}catch(e){}
  if(seen===NB)return;
  if(!seen){try{localStorage.setItem('wsSeenBuild',NB)}catch(e){}return}
@@ -7617,7 +7621,7 @@ window.addEventListener('load',function(){var t0=Date.now(),go=false;
 
 
 
-<!--map3--><script src="map3/map3.js?v=20261207230657"></script><script src="map3/dossier3.js?v=20261207230657"></script><script src="map3/fix3.js?v=20261207230657"></script><!--/map3-->
+<!--map3--><script src="map3/map3.js?v=20261207231359"></script><script src="map3/dossier3.js?v=20261207231359"></script><script src="map3/fix3.js?v=20261207231359"></script><!--/map3-->
 
 
 
@@ -8576,18 +8580,18 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END--><script src="prem/p3.js?v=20261207230657"></script>
-<script src="prem/nuc65.js?v=20261207230657"></script>
-<script src="prem/res71.js?v=20261207230657"></script>
-<script src="prem/battle73.js?v=20261207230657"></script>
-<script src="prem/setup73.js?v=20261207230657"></script>
-<script src="prem/occ74.js?v=20261207230657"></script>
+</script><!--L4-END--><script src="prem/p3.js?v=20261207231359"></script>
+<script src="prem/nuc65.js?v=20261207231359"></script>
+<script src="prem/res71.js?v=20261207231359"></script>
+<script src="prem/battle73.js?v=20261207231359"></script>
+<script src="prem/setup73.js?v=20261207231359"></script>
+<script src="prem/occ74.js?v=20261207231359"></script>
 
 
 
 
 
-<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261207230657"><script src="prem/ui70.js?v=20261207230657"></script><!--/UI70-->
+<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261207231359"><script src="prem/ui70.js?v=20261207231359"></script><!--/UI70-->
 
 
 
@@ -10465,7 +10469,7 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207230657"><link rel="stylesheet" href="prem/kit60.css?v=20261207230657"><link rel="stylesheet" href="prem/look1.css?v=20261207230657"><script src="prem/strings_en.js?v=20261207230657"></script><script src="prem/prem_data.js?v=20261207230657"></script><script src="prem/prem60.js?v=20261207230657"></script><script src="prem/kit60.js?v=20261207230657"></script><script src="prem/end60.js?v=20261207230657"></script><script src="prem/sum13.js?v=20261207230657"></script><script src="prem/ma3b.js?v=20261207230657"></script><script src="prem/un80.js?v=20261207230657"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207231359"><link rel="stylesheet" href="prem/kit60.css?v=20261207231359"><link rel="stylesheet" href="prem/look1.css?v=20261207231359"><script src="prem/strings_en.js?v=20261207231359"></script><script src="prem/prem_data.js?v=20261207231359"></script><script src="prem/prem60.js?v=20261207231359"></script><script src="prem/kit60.js?v=20261207231359"></script><script src="prem/end60.js?v=20261207231359"></script><script src="prem/sum13.js?v=20261207231359"></script><script src="prem/ma3b.js?v=20261207231359"></script><script src="prem/un80.js?v=20261207231359"></script><!--/prem60-->
 <style id="xb83">/* pk83: the X sits inside the dialog box instead of hanging off the corner, where an ancestor clipped it and the top bar took the press. Last rule in the page, so it wins over the corner offsets set earlier. */
 html body .dlg .xb,html body .dlg.sheet>.xb{top:6px!important;right:6px!important}
 @media (max-width:600px){

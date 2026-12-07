@@ -64,6 +64,31 @@ STATE = """(function(){
 
 POWER = """(function(){var s=0;UNITS.forEach(function(u){s+=(AT.u[u.id]||0)*u.pw});return s})()"""
 
+BADGE = """(function(){var el=document.getElementById('alert10'),od=document.querySelector('.atk .odds');
+ if(!el||!od)return null;var sub=od.lastElementChild;if(!sub)return null;
+ var e=el.getBoundingClientRect(),s=sub.getBoundingClientRect();
+ var shown=getComputedStyle(el).display!=='none';
+ var dis=(e.right<=s.left||e.left>=s.right||e.bottom<=s.top||e.top>=s.bottom);
+ return JSON.stringify({shown:shown,overlap:!dis,
+  badge:[Math.round(e.left),Math.round(e.top),Math.round(e.right),Math.round(e.bottom)],
+  sub:[Math.round(s.left),Math.round(s.top),Math.round(s.right),Math.round(s.bottom)]})})()"""
+
+PRICE_CHECK = r"""(function(){try{SET73.info();var p=document.getElementById('p11prices');
+  var t=p?p.textContent:'';var out=[];
+  UNITS.forEach(function(u){var nm=u.n.replace(/[^A-Za-z ]/g,'');var re=new RegExp(nm+'\\s+([0-9.]+)');
+    var m=re.exec(t);if(!m)out.push(u.n+': not named');else if(Math.abs(parseFloat(m[1])-u.pw)>1e-9)out.push(u.n+': says '+m[1]+', engine '+u.pw)});
+  return JSON.stringify(out)}catch(e){return 'ERR '+e}})()"""
+
+MEASURE_PILL = r"""(function(){try{var el=document.getElementById('alert10'),od=document.querySelector('.atk .odds');
+ if(!el||!od)return 'no pill or no odds box';var sub=od.lastElementChild;if(!sub)return 'no sub-line';
+ el.style.setProperty('display','flex','important');placeAlert11();
+ var e=el.getBoundingClientRect(),s=sub.getBoundingClientRect();
+ var shown=getComputedStyle(el).display!=='none';
+ var dis=(e.right<=s.left||e.left>=s.right||e.bottom<=s.top||e.top>=s.bottom);
+ return JSON.stringify({shown:shown,overlap:!dis,
+  badge:[Math.round(e.left),Math.round(e.top),Math.round(e.right),Math.round(e.bottom)],
+  sub:[Math.round(s.left),Math.round(s.top),Math.round(s.right),Math.round(s.bottom)]})}catch(x){return 'ERR '+x}})()"""
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--root', default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -150,6 +175,36 @@ def main():
         # 5. no native dialog anywhere on this path
         cf = json.loads(b.ev(STATE) or '{}').get('cf') or 0
         check('no native dialog was raised', cf == 0, cf)
+
+        # the deployment closes the sheet, so the two screen checks below reopen it the way the map does
+        b.ev("openAttack('CAN')"); time.sleep(.7)
+        b.ev("S.units.inf=Math.max(S.units.inf||0,1000);atSet('inf',100)"); time.sleep(.3)
+        # 6. the map's power-deficit pill does not sit on the odds sub-line, at either width
+        for w, h in ((1280, 576), (800, 720)):
+            b.view(w, h); time.sleep(.5)
+            raw = b.ev(MEASURE_PILL)
+            try:
+                g2 = json.loads(raw) if isinstance(raw, str) and raw.startswith('{') else {'raw': raw}
+            except Exception:
+                g2 = {'raw': raw}
+            check('the deficit pill is on screen at %dx%d' % (w, h), bool(g2) and g2.get('shown'), g2)
+            check('the pill and the odds sub-line do not overlap at %dx%d' % (w, h),
+                  bool(g2) and g2.get('shown') and g2.get('overlap') is False, g2)
+
+        # 7. the explanation's prices are the engine's prices, compared against UNITS itself
+        b.view(1280, 576); time.sleep(.4)
+        b.ev("AT.iso='CAN';AT.u={};renderAttack()"); time.sleep(.6)
+        b.ev("S.units.inf=Math.max(S.units.inf||0,1000);atSet('inf',100)"); time.sleep(.3)
+        bad = b.ev(PRICE_CHECK)
+        bad = json.loads(bad) if bad and bad.startswith('[') else bad
+        check('the explanation lists every type at the price the engine uses', bad == [], bad)
+        b.ev("(function(){try{closeModal()}catch(e){}var o=document.querySelector('.dlg');if(o&&o.parentElement)o.parentElement.style.display='none'})()")
+        time.sleep(.3)
+        # the info modal can take the sheet down with it, so reopen the screen the way the map does
+        b.ev("openAttack('CAN')"); time.sleep(.7)
+        b.ev("S.units.inf=Math.max(S.units.inf||0,1000);atSet('inf',100)"); time.sleep(.3)
+
+
         try:
             b.shot('deploy-cost')
         except Exception as e:
