@@ -847,3 +847,8 @@ html body .dlg.sheet .stats>span:nth-child(2)>svg:not(#z){display:inline-block!i
    untouched, so the war lane's measured geometry at 1280 is byte-identical: 427 tall at y113, ribbon, chips and both tile
    rows where pk161 put them. */
 html body .dlg.sheet.pg1:not(#z):not(#z){height:auto!important;min-height:33.36vw!important;max-height:none!important}
+
+/* Page 1's stat row still began under the banner at 800: pk161's padding-top is 3.8281vw, 30.6px at 800, while the banner
+   (absolute, top 4, 35 tall) ends 39px below the panel's top edge - a 6px overlap, the same fault the other pages had. A
+   max() keeps 1280 exactly where pk161 measured it (49px) and lifts 800 to 40px, which is banner-bottom plus one. */
+html body .dlg.sheet.pg1:not(#z):not(#z){padding-top:max(40px,3.8281vw)!important}
