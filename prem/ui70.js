@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('ui70.js@20261207200000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('ui70.js@20261207210000');/*bld*/
 /* UI70 (UI-STABILITY lane): scroll hints + current-screen name for Report a problem. */
 (function(){
   var cur='map';
