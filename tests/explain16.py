@@ -9,8 +9,12 @@ in-page audit that layer carries (#p3t40) and checks the entries by hand.
 
 Asserted:
   A. the in-page audit ran and reported no errors
-  B. at least 85% of the numbers on the twenty real screens match a rule, and the audit measured at least
-     twenty screens and at least 300 numbers (the widening from twelve screens and 20 rule groups)
+  B. at least 85% of the numbers on the twenty real screens match a rule, the audit measured twenty
+     screens, every one of those screens contributes at least one number, and the total clears 250.
+     The total is reported, not asserted against a fixed population: pk138 removed on-screen figures
+     (the "of N max" figure, the Storage limits block, the cap row) and moved it from 302 to 286-296,
+     so a fixed floor fails good trees and passes bad ones. A per-screen floor catches the failure the
+     old count was really guarding against, a screen that stops rendering its numbers.
 
 Panels are not cleared between screens by the game, so a number read while an earlier screen's panel is
 still open is that panel's number, not the screen's. The lane that widened the coverage found the audit
@@ -24,7 +28,7 @@ Seen failing on 703ff72: A/B/C/D/E (no P3X, no button, no long press).
 
 Usage: python3 tests/explain16.py [--root DIR] [--shots] [--w W] [--h H] [--tag T]
 """
-import sys, os, time, json, functools, http.server, threading, argparse
+import sys, os, re, time, json, functools, http.server, threading, argparse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cdp import B
@@ -106,8 +110,23 @@ try:
         say(isinstance(screens, int) and screens >= 20,
             'the audit measured %s screens (needs 20; the count was twelve before the coverage was widened)'
             % screens)
-        say(isinstance(numbers, int) and numbers >= 300,
-            'the audit measured %s numbers on screen (needs 300; it was 302 at the widening)' % numbers)
+        # pk138 moved the population: the "of N max" figure, the Storage limits block and the cap row
+        # left the screens this audit walks, 302 -> 286..296, with coverage still 100% of 20 screens.
+        # A fixed floor on a moving population fails good trees and passes bad ones, so the guard is
+        # per screen: a screen that stops contributing numbers is what the old count was guarding against.
+        per = {}
+        for k, v in (rep.get('cov') or {}).items():
+            m = re.match(r'^\s*(\d+)% of (\d+)\s*$', str(v))
+            if m:
+                per[k] = int(m.group(2))
+        empty = sorted(k for k, t in per.items() if t == 0)
+        say(len(per) == (screens or 0) and not empty,
+            'every one of the %s screens contributes at least one number (empty: %s)'
+            % (screens, ', '.join(empty) if empty else 'none'))
+        say(isinstance(numbers, int) and numbers > 250,
+            'the audit measured %s numbers on screen, clearing a floor of 250 (the count is reported, '
+            'not asserted against a fixed population; it was 302 at the pk131 widening and 286-296 after '
+            'pk138 removed on-screen figures)' % numbers)
         say(rep.get('labels') and len(rep.get('miss') or []) == 0,
             'every one of the %s sample labels matched a rule (missed %s)' % (rep.get('labels'), json.dumps(rep.get('miss'))))
     else:
