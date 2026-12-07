@@ -34,7 +34,7 @@ var css=''
 +'.mbo .hm{position:absolute;right:calc(clamp(34px,11vw,52px) + 8px);bottom:4px;width:26px;height:26px;border-radius:4px;background:linear-gradient(#3f8a72,#245443);border:2px solid #6fb2a0;display:flex;align-items:center;justify-content:center;cursor:pointer}.mbo .hm svg{width:18px;height:18px}'
 +'.mbo .hi{position:absolute;left:4px;bottom:3px;right:calc(clamp(34px,11vw,52px) + 40px);font-size:10px;line-height:1.2;color:#fff;text-shadow:0 1px 2px #000}'
 +'.mbo.wide{grid-column:1/3}.mbo.wide .ban{height:56px}.mbo .hi{font-size:9px}.mbo .chip{display:flex;align-items:center;justify-content:center;gap:4px;margin:4px auto;width:max-content;padding:2px 10px;border-radius:10px;background:#2f7471;color:#fff;font-weight:700;font-size:12px}'
-+'.mbo .pips{max-width:340px;margin:0 auto;display:grid;grid-template-columns:repeat(10,1fr);gap:4px;padding:2px 6px 8px}.mbo .pips i{aspect-ratio:1;min-height:26px;background:#1b4a4a;border:1px solid #0e2e2e;cursor:pointer}.mbo .pips.dim i.f{opacity:.45}.mbo .pipoff{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:40px;margin:0 0 8px;border-radius:7px;border:2px solid #6fb2a0;background:linear-gradient(#3f8a72,#245443);color:#fff;font-size:13px;cursor:pointer}.mbo .pips i.f{background:#e8a92a;border-color:#8a5a0e}'
++'.mbo .piplab{text-align:center;font-size:11px;font-weight:700;color:#3a4a2a;padding:0 0 2px}.mbo .piplab b{color:#1b5352;font-size:13px}.mbo .pips{max-width:640px;margin:0 auto;display:flex;flex-wrap:nowrap;justify-content:center;gap:3px;padding:0 6px 6px}.mbo .pips i{flex:1 1 0;max-width:26px;aspect-ratio:1;min-height:0;background:#1b4a4a;border:1px solid #0e2e2e;cursor:pointer}.mbo .pips i.f{background:linear-gradient(#f0c050,#b8802a);border-color:#8a6a1c}.mbo .pips i.cur{outline:2px solid #f6dc8a;outline-offset:1px}.mbo .pips.dim i.f{opacity:.45}.mbo .pipoff{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:40px;margin:0 0 8px;border-radius:7px;border:2px solid #6fb2a0;background:linear-gradient(#3f8a72,#245443);color:#fff;font-size:13px;cursor:pointer}.mbo .pips i.f{background:#e8a92a;border-color:#8a5a0e}'
 +'.mbd{position:absolute;inset:0;background:#0007;display:flex;align-items:center;justify-content:center;padding:8px;z-index:3}'
 +'.mbd .dg{position:relative;width:min(420px,100%);max-height:100%;display:flex;flex-direction:column;background:linear-gradient(180deg,#e8d7b0,#d6c096);border:3px solid #b8912f;border-radius:8px;box-shadow:0 10px 24px #000b,inset 0 0 40px #8a5a1a66;color:#4a3a1a;overflow:hidden}'
 +'.mbd .dg .bd{overflow-y:auto;padding:6px}.mbd .ft{display:flex;gap:8px;justify-content:center;padding:6px}'
@@ -146,7 +146,12 @@ function emb(k){var e={
  rocket:'<path d="M50 10c10 10 12 26 8 40H42c-4-14-2-30 8-40z" fill="#e8e8e8" stroke="#3a3e44" stroke-width="2"/><circle cx="50" cy="30" r="5" fill="#4a9ac0"/><path d="M42 50l-8 10 10-2zM58 50l8 10-10-2z" fill="#c8372a"/>',
  cross:'<rect x="38" y="20" width="24" height="48" fill="#e8e8e8" stroke="#8a2a2a" stroke-width="2"/><rect x="26" y="32" width="48" height="24" fill="#e8e8e8" stroke="#8a2a2a" stroke-width="2"/><path d="M50 28v32M34 44h32" stroke="#c8372a" stroke-width="7"/>'};
  return e[k]||''}
-function banner(c1,c2,k){return '<svg viewBox="0 0 100 70" preserveAspectRatio="xMidYMid slice"><rect width="100" height="70" fill="'+c1+'"/><rect y="40" width="100" height="30" fill="'+c2+'"/>'+emb(k)+'</svg>'}
+/* The card banners are long strips (a half card is about 10:1, the wide card 27:1) and the emblems are
+   drawn in a 100x70 space, so covering the strip with that art showed a 3.7-of-70 slice: a red bar with
+   the cross's arm smeared across it. The art is now composed for the strip: a 25:1 viewBox, the colour
+   field and its ground band stretched past both edges, and the emblem whole at 85% of the strip height,
+   centred so the crop on a narrow card never reaches it. preserveAspectRatio stays slice (cover). */
+function banner(c1,c2,k){return '<svg viewBox="0 0 1000 40" preserveAspectRatio="xMidYMid slice"><rect x="-2000" y="0" width="5000" height="40" fill="'+c1+'"/><rect x="-2000" y="29" width="5000" height="11" fill="'+c2+'"/><g transform="translate(500 20) scale(.7) translate(-50 -44)">'+emb(k)+'</g></svg>'}
 function sil(q){return '<svg viewBox="0 0 40 50"><rect width="40" height="50" fill="#33474a"/><circle cx="20" cy="17" r="8" fill="#0e1a1c"/><path d="M5 50c0-14 6-20 15-20s15 6 15 20z" fill="#0e1a1c"/>'+(q?'<text x="20" y="38" text-anchor="middle" font-size="26" font-weight="800" fill="#f4e8c0" stroke="#000" stroke-width=".6">?</text>':'')+'</svg>'}
 /* PLACEHOLDER: only Chief of General Staff is on a shot with tiers. The other offices reuse its ladder (5, 10, 15, 50) with their own lever wording, ours. */
 var OFF=[
@@ -173,8 +178,10 @@ function openOffices(){
  var m=st(),h='<div class="mbt" style="margin:6px 6px 0">Government</div><div class="mbg">';
  /* service card */
  h+='<div class="mbo wide"><div class="mbt">Emergency Services<span class="ii" onclick="MA3B.info(\'svc\')">i</span></div><div class="ban">'+banner('#8a5a5a','#5a3a3a','cross')+'</div>'
-  +'<div class="chip">'+(typeof ic==='function'?ic('coin',16):'')+(m.svc.set?C(m.svc.pips*70)+' per day':'Free until you set it')+'</div><div class="pips'+(m.svc.set?'':' dim')+'">';
- for(var p=1;p<=20;p++)h+='<i class="'+(p<=(m.svc.set||!m.svc.set?m.svc.pips:0)?'f':'')+'" onclick="MA3B.pip('+p+')"></i>';
+  +'<div class="chip">'+(typeof ic==='function'?ic('coin',16):'')+(m.svc.set?C(m.svc.pips*70)+' per day':'Free until you set it')+'</div>';
+ var pv=m.svc.set?(m.svc.pips|0):0;
+ h+='<div class="piplab">Funding <b>'+pv+'</b> of 20</div><div class="pips'+(m.svc.set?'':' dim')+'">';
+ for(var p=1;p<=20;p++)h+='<i class="'+(p<=pv?'f':'')+(p===pv?' cur':'')+'" onclick="MA3B.pip('+p+')"></i>';
  h+='</div>'+(m.svc.set&&m.svc.pips>0?'<div style="text-align:center"><div class="pipoff" onclick="MA3B.pip(0)">Turn off</div></div>':'')+'</div>';
  OFF.forEach(function(o){
   var hi=m.off[o.k];
