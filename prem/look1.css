@@ -685,3 +685,10 @@ html body .dlg.m3res:not(#z):not(#z) .rfl .rfc svg{filter:grayscale(1) brightnes
   html body .dlg.m3res:not(#z):not(#z) .sbt{height:100%!important}
   html body .dlg.m3res:not(#z):not(#z)>.xb:not(#z):not(#zz){top:3px!important;right:22px!important}
 }
+
+/* The Government window fits the screen at every width. The root scale above multiplies whatever height a
+   window is allowed, so a cap written as 100vh is measured against an unscaled viewport and never binds:
+   at 1600 the window was 798 design px, drawn 998 device px tall in a 993 px window, which put its title
+   and its close button off the top edge. Divide the allowance by the same scale the root applies, and leave
+   it alone below 1281 where the scale is inert. */
+html body .dlg.govdlg{max-height:calc((100vh - 66px) / max(1,100vw / 1280px))!important}
