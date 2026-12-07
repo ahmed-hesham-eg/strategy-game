@@ -413,3 +413,114 @@ html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z){top:0.47vw!important}
   html body .dlg.sheet:has(.acard):not(#z):not(#z){height:auto!important;margin-top:-2.8844vw!important;padding-top:0!important}
   html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z){top:2vh!important}
 }
+
+/* pk162: the four stat chips carry the reference's own glyphs instead of ours. ref15 draws a gold diamond, a
+   flexed bicep, a marble bust and an angry face where we had a lettered coin, a fist, a head and a dial; the crops
+   are the reference's pixels at native size with 4px of parchment round each (ink 28x24, 28x25, 24x26, 34x25;
+   crop 36x32, 36x33, 32x34, 42x33), so each glyph box is the ink box and the crop sits at -4,-4 inside it. The
+   relation text takes ref15's own fill, #E6C381, measured as the brightest decile of its text pixels in
+   787,118-905,148; ours read #B39669 by the same method. The dial arc goes with the icon it belongs to. */
+html body .dlg.sheet .stats>span:not(.rl)>svg,html body .dlg.sheet .stats .rl>svg{display:none!important}
+html body .dlg.sheet .stats>span:not(.rl)::before,html body .dlg.sheet .stats .rl::before{content:'';flex:none;display:inline-block;background-repeat:no-repeat;background-position:-4px -4px;margin-top:6px}
+html body .dlg.sheet .stats>span:nth-child(1)::before{width:28px;height:24px;background-image:url('../assets/chip/chip1.png');background-size:36px 32px}
+html body .dlg.sheet .stats>span:nth-child(2)::before{width:28px;height:25px;background-image:url('../assets/chip/chip2.png');background-size:36px 33px}
+html body .dlg.sheet .stats>span:nth-child(3)::before{width:24px;height:26px;background-image:url('../assets/chip/chip3.png');background-size:32px 34px}
+html body .dlg.sheet .stats .rl::before{width:34px;height:25px;background-image:url('../assets/chip/chip4.png');background-size:42px 33px}
+html body .dlg.sheet .stats .rl{color:#E6C381!important}
+html body .dlg.sheet .stats .rl b,html body .dlg.sheet .stats .rl span{color:#E6C381!important}
+/* The chips sit on the reference's own icon columns: ref15 puts the four glyphs at x413, x507, x624 and x752, so
+   the row is laid out from the panel's left edge (271 + 142 = 413) with each chip holding the reference's own slot
+   width minus the row's own 18px gap - 76, 99, 110 - rather than a gap of its own. Our figures are wider or narrower than the frame's from day to day, and
+   a gap would move the next glyph with them; a fixed slot keeps every glyph on its column. */
+html body .dlg.sheet .stats{justify-content:flex-start!important;gap:0!important}
+html body .dlg.sheet .stats>span:nth-child(1){margin-left:11.09375vw}
+html body .dlg.sheet .stats>span:nth-child(1){width:5.9375vw}
+html body .dlg.sheet .stats>span:nth-child(2){width:7.734375vw}
+html body .dlg.sheet .stats>span:nth-child(3){width:8.59375vw}
+/* The relation chip was being dimmed by a blanket filter from map3/fix3.js (.dlg .stats .rl, brightness .55 and
+   saturate 1.3). That dim is what made our text read #B39669 where the reference reads #E6C381, and it would have
+   dimmed the reference's own glyph too, so it comes off for the war page's chips. This selector reaches every dialog
+   that carries the tile grid - the war page and the diplomacy page, both .dlg.sheet with .acard - and it does not
+   touch the top bar, which has its own .stats outside .dlg. */
+html body .dlg.sheet .stats>span:nth-child(3)::before{margin-top:6.953px!important}
+/* The slots are vw so the row keeps the reference's proportions on a wider frame; on a phone the row goes back to
+   the centred flex it had before this bundle, because a 1280 layout squeezed into 364px is not a layout. */
+@media (max-width:700px){
+  html body .dlg.sheet .stats{justify-content:center!important;gap:18px!important}
+  html body .dlg.sheet .stats>span:nth-child(1){margin-left:0;width:auto}
+  html body .dlg.sheet .stats>span:nth-child(2),html body .dlg.sheet .stats>span:nth-child(3){width:auto}
+}
+
+/* pk165: the reference is a fixed 1280 canvas scaled to the window, not a fluid layout - ref19 at 1280 and ref35 at
+   1600 are the same layout at exactly 1.25x. So the app root becomes that canvas: 1280 wide, its height falling out
+   of the window's aspect, and a transform of viewport/1280 with origin 0 0. A transformed ancestor is the containing
+   block for fixed descendants, so overlays scale in position as well as size, which a zoom does not do. At 1280 the
+   scale is exactly 1 and nothing moves. The block only applies above 1281, so every width at or below the design
+   width keeps the layout it has today, fluid, filling the window.
+   Everything inside that resolves against the viewport would be scaled a second time, so the war sheet's own numbers
+   are restated here as design-width pixels - the value each one has at 1280 today - and the chip slots with them. */
+@media (min-width:1281px){
+  html body #root{
+    width:1280px!important;
+    height:calc(100vh / (100vw / 1280px))!important;
+    transform:scale(calc(100vw / 1280px));
+    transform-origin:0 0!important;
+  }
+  html body #top#top{height:29.375px!important;min-height:29.375px!important}
+  html body .dlg.sheet:has(.acard):not(#z):not(#z){
+    width:780px!important;
+    height:427px!important;
+    top:11.52px!important;
+    margin-left:41.984px!important;
+    margin-top:-85.9px!important;
+    padding-top:49px!important;
+  }
+  html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z){top:6px!important}
+  html body .dlg.sheet .stats{font-size:19.84px!important}
+  html body .dlg.sheet:has(.acard):not(#z):not(#z) .stats{gap:17.92px!important;column-gap:17.92px!important}
+  html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z){width:573.95px!important;top:6px!important;left:calc(50% - 13.44px)!important}
+  html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z) span:not(#z):not(#z){font-size:20.736px!important}
+  /* Country popup (own34): the gaps and the row's margin and padding are live viewport units at the design width, so
+     they are restated here. Its max-height uses the design height rather than the viewport's, so a popup cannot grow
+     past the design box on a tall window. */
+  html body .dlg.own34 .ow34stats:not(#z){gap:32px!important}
+  html body .dlg.own34 .ow34stats>.ow34st:not(#z){gap:9.22px!important}
+  html body .dlg.own34 .ow34row:not(#z){margin:0 0 7.94px!important;padding:0 7.55px!important}
+  html body .ov>.dlg.own34:not(#z){max-height:calc(100vh / (100vw / 1280px) - 100px)!important}
+  html body .dlg>.bn .m3fl:not(#z){--ph:min(199.68px, calc(100vh / (100vw / 1280px) * 0.10))}
+  /* kit60.css and prem60.css carry viewport units on the surfaces a player meets before any sheet: the menu, intro,
+     load and end screens, and every dialog's own max-width and max-height. Each is restated at its effective 1280
+     value with the whole expression kept, so the behaviour at 1280 is unchanged and only the scale is corrected.
+     Measured at 1280 before writing: #dos60 340px, #menu60 .l2 47.232px, .col left 64px width 360px, .ver left 64px,
+     #next23 max-width 560px, #menu60 .ver font 10px. dh is the design height. */
+  html body .dlg.mdl:not(.own34),html body .dlg.bdlg:not(.own34){max-width:none!important}
+  html body .dlg.bdlg:not(.own34){max-height:calc(calc(100vh / (100vw / 1280px)) - 140px)!important}
+  html body .dlg.mdl:not(.own34){max-height:min(calc(calc(100vh / (100vw / 1280px)) * 0.86),700px)!important}
+  html body .dlg.mdl:has(.tr17){max-width:none!important}
+  html body #f2 .dlg.mdl{max-height:calc(calc(100vh / (100vw / 1280px)) - 10px)!important}
+  html body #menu60 .l2{font-size:clamp(30px, calc(calc(100vh / (100vw / 1280px)) * 0.082), 50px)!important}
+  html body #menu60 .col{left:max(24px,64px);width:min(360px,640px)}
+  html body #menu60 .ver{left:max(24px,64px)}
+  html body #intro60 .tx{font-size:clamp(17px, calc(calc(100vh / (100vw / 1280px)) * 0.044), 26px)}
+  html body #load60 .tp{font-size:clamp(13px, calc(calc(100vh / (100vw / 1280px)) * 0.034), 17px)}
+  html body #end60 .pn{padding:max(14px, calc(calc(100vh / (100vw / 1280px)) * 0.035)) max(20px,64px)}
+  html body #end60 .ti{font-size:clamp(24px, calc(calc(100vh / (100vw / 1280px)) * 0.07), 40px)}
+  html body #dos60{width:min(340px,614.4px)!important}
+  html body .btabs{max-height:100%!important}
+  html body .ibody .itext{max-height:240px!important}
+  html body .ibody:has(>#setsc){max-height:min(620px,calc(calc(100vh / (100vw / 1280px)) - 215px))!important}
+  html body #pz33{max-width:none!important}
+  html body #next23{max-width:min(768px,560px)!important}
+  /* Top bar and ribbon: every clamp whose middle term is a viewport unit, restated at its design value. The base
+     rules keep the clamps, so below 1281 the rendering is unchanged; above it these pin the design-width size. */
+  html body #topin#topin>.cnt{font-size:19px!important}
+  html body .dlg>.bn span{font-size:25.34px!important}
+  html body .dlg:has(.bn .m3fl)>.bn span{font-size:15px!important}
+  html body .dlg:has(.bn .m3fl)>.bn:not(#z){height:35px!important}
+  /* The flag cloth's effective rule at 1280 is the small variant: --fw 7.2vw (92.16 design px) and --ph min(15.6vw,10vh)
+     (57.6 at the design height). 15.6vw is the pole's own cap, not the cloth's width, so the cloth is 92.16 here. */
+  html body .dlg>.bn .m3fl:not(#z){--fw:92.16px;--ph:min(199.68px, calc(100vh / (100vw / 1280px) * 0.10))}
+  html body .dlg.sheet .stats>span:nth-child(1){margin-left:142px;width:76px}
+  html body .dlg.sheet .stats>span:nth-child(2){width:99px}
+  html body .dlg.sheet .stats>span:nth-child(3){width:110px}
+}
