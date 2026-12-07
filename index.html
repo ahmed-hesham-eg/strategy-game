@@ -2061,11 +2061,19 @@ function rtStep(t,force){if(!force&&(document.hidden||t-rtLast<40))return;rtLast
     let sx=1;const ca=Math.cos(a);if(ca<0&&r.kind!=='army'&&r.kind!=='war'){a+=Math.PI;sx=-1}
     c.el.setAttribute('transform','translate('+p[0].toFixed(1)+' '+p[1].toFixed(1)+')');
     if(c.cr)c.cr.setAttribute('transform','rotate('+(a*180/Math.PI).toFixed(0)+') scale('+sx+' 1)')}}
-/* invalidate the map draw at every site that changes what it shows */
+/* a panel opening or closing does not change what the map draws: the labels sit behind the panel, the tiles
+   do not move and the outlines do not move, so openSheet, fshow, fmodal, closeModal, backOne, setNav and
+   sheetPage do not touch the draw's freshness. What does change the draw is the viewport: a resize or an
+   orientation change re-fits the map. (2026-12-08: the panel hooks were removed after a country press on the
+   combined tree still paid one full repaint, 100ms of paint work, because the sheet's open set the flag and
+   the gesture end called paintMap after it. tests/camera_frame_gate.py holds both halves.) */
 (function(){function md(){try{window.mdDirty=1}catch(e){}}
- function w(n){try{var o=window[n];if(typeof o!=='function')return;window[n]=function(){var r=o.apply(this,arguments);md();return r}}catch(e){}}
- ['fshow','fmodal','closeModal','backOne','setNav','openSheet','sheetPage'].forEach(w);
  try{window.addEventListener('resize',md);window.addEventListener('orientationchange',md)}catch(e){}
+})();
+/* the framing rides the recentre; it is bounded in beginGame and the first interaction ends it for good. */
+(function(){try{const _c=centerOn;centerOn=function(iso){const r=_c.apply(this,arguments);try{if(typeof MY==='undefined'||iso===MY)startFrame()}catch(e){}return r}}catch(e){}
+ function off(){window.__sfLive=0}
+ try{document.addEventListener('pointerdown',off,true);document.addEventListener('keydown',off,true);document.addEventListener('wheel',off,{capture:true,passive:true})}catch(e){}
 })();
 (function loop(t){requestAnimationFrame(loop);rtStep(t)})(0);
 /* ---- game events that react to play ---- */
@@ -2182,7 +2190,24 @@ function applyProfile(){const c=CD[MY];const s=Math.max(.004,Math.pow(c.pop/332.
 /* pk111: the player's name can be empty - the start screen's input can be skipped - and a greeting
    must never print "undefined". One helper so every composition of the name agrees. */
 function pname111(){try{return String((typeof S!=='undefined'&&S&&S.name!=null)?S.name:'').trim()}catch(e){return ''}}
-function beginGame(iso){const nm=S.name;MY=iso;S=newState();S.name=nm;S.sel=null;S.pick=false;applyProfile();
+/* the start-of-game framing, one intent in one place. Portrait only, and only until the player first touches
+   the map: it lifts your own country to a fifth of the map height so the welcome card does not sit on top of
+   it. It is applied after every recentre rather than on a timer, because prem/kit60.js re-fits and recentres
+   the map (centerOn(MY, MW/1560)) whenever the layout settles - measured a second after beginGame, and again
+   when the welcome card closes - and a one-shot at beginGame is undone by the next fit within a second.
+   The old version of this was three timers at 100, 700 and 1500ms, each gated on "is a dialog open right
+   now", so it fired whenever a country sheet happened to be up: the map moved a tenth of its height under
+   the player's finger, 343ms after the sheet appeared, and paid a full repaint for it. No timer now, no
+   dialog gate, and a country sheet opening never moves the camera (tests/camera_frame_gate.py). */
+window.__sfLive=1;
+function startFrame(){try{if(!window.__sfLive)return;if(!(window.innerHeight>window.innerWidth*1.2))return;if(typeof MY==='undefined'||!CD[MY]||!CD[MY].m||S.pick)return;
+ var lift=function(){try{const _fm=CD[MY].m;V.y=MH*.2-_fm.cy*V.k;clampV();drawMap()}catch(e){}};
+ /* twice: once now, once on the next frame. clampV clamps against MH as it is at that instant, and right after a
+    centerOn the layout can still be settling - measured on a clean tree the same code produced V.y -246.858 with
+    MH 791 and -192.858 with MH 845 for the same k, so a single application can be clamped against a viewport
+    height the map no longer has. */
+ lift();requestAnimationFrame(lift)}catch(e){}}
+function beginGame(iso){/* the opening framing ends on the first of the player's first interaction or 8s, whichever comes first */window.__sfLive=1;try{clearTimeout(window.__sfT);window.__sfT=setTimeout(function(){window.__sfLive=0},8000)}catch(e){}const nm=S.name;MY=iso;S=newState();S.name=nm;S.sel=null;S.pick=false;applyProfile();
  try{S.sn22={day:S.day||1,coins:S.coins,pop:S.pop,appr:S.appr}}catch(e){}
   const pb=$('#pickbar');pb.style.display='none';$('#app').classList.remove('picking');closeMain();_LY=null;
   $('#flagw').innerHTML=flag(MY,40,40,'width:100%;height:100%');const sv=$('#flagw svg');if(sv)sv.setAttribute('preserveAspectRatio','xMidYMid slice');
@@ -7373,7 +7398,12 @@ for(const p of pts){const els=document.elementsFromPoint(p[0],p[1]);if(els[0]&&e
 /* fix50 (Arabic): the date reads day, month, year from the right */
 (function(){try{if(document.getElementById('date50css'))return;const st=document.createElement('style');st.id='date50css';st.textContent='html.arfont #date{direction:rtl;unicode-bidi:isolate}';document.head.appendChild(st)}catch(e){}})();
 /* fix50: on a tall screen the welcome dialog covers the map centre, so the country sits in the upper part of the map after start */
-(function(){try{const _bg7=beginGame;beginGame=function(){const r=_bg7.apply(this,arguments);const up=function(){try{if(window.innerHeight>window.innerWidth*1.2&&typeof MY!=='undefined'&&CD[MY]&&CD[MY].m&&!S.pick&&document.querySelector('.dlg,.mdl')){const m=CD[MY].m;V.y=MH*.2-m.cy*V.k;clampV();drawMap()}}catch(e){}};[100,700,1500].forEach(function(t){setTimeout(up,t)});return r}}catch(e){}})();
+/* portrait framing used to run here as three timers at 100, 700 and 1500ms after beginGame, each gated on
+   "is a dialog open right now". The welcome card is open at beginGame, so the recentre fired whenever that
+   timer happened to land - measured at 343ms after a country sheet appeared, moving the map by a tenth of
+   its height under the player's finger and paying a full repaint for it, and not at all if the timers had
+   already passed. It is now one synchronous recentre inside beginGame, at the moment the game becomes
+   playable, and the camera never moves because a sheet opened (tests/camera_frame_gate.py). */
 /* fix50: Next chip wraps to two lines on portrait instead of ellipsis */
 (function(){const s=document.createElement('style');s.textContent='@media (max-width:600px) and (orientation:portrait){#next23{width:max-content;max-width:74vw;height:auto;min-height:21px;padding:3px 9px 3px 5px;white-space:normal;border-radius:12px}#next23 span{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2;display:block}}';document.head.appendChild(s)})();
 /* fix50: every war end leaves an inbox mail (cause + consequence) and a result line in the war room */
