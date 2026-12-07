@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('p3.js@20261207150000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('p3.js@20261207160000');/*bld*/
 
 /* p3_10_core.js (builder 2, phase 3, ideas 21-32): shared helpers, state S.p3 and the "Grand strategy" hub (Menu > Grand strategy).
    Every phase-3 system registers a screen here with P3.reg(). All state lives in S.p3 so it is saved and loaded with the game. */
@@ -4165,6 +4165,7 @@ function finish(n){const keep=S.rcur;S.rcur=n;try{finishRes()}catch(e){try{S.rs[
 function begin(b,r,c){const t=totalDays(b,r,c);S.rpar[b]={b:b,r:r,c:c,left:t,total:t}}
 doRes=function(r,c,inst,br){migrate();const b=br||RB,nm=cardName(b,r,c);if(!nm)return;
   if(nlv(b,r,c)>=5){toast('Already fully researched');return}
+  const w0=nlockWhy(b,r,c);if(w0){toast(w0);return}
   if(inst){const gm=Math.max(1,Math.ceil(rcost(b,r,c)*.5));
     if(S.gems<gm){toast('Not enough prestige: Instantly needs '+gm+', you have '+Math.floor(S.gems));return}
     S.gems-=gm;S.rs[b][r][c]++;S.rdone++;
