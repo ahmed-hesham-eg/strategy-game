@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('map3.js@20261207231506');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('map3.js@20261208050000');/*bld*/
 /* lane 3 (living map): map3.js
    One canvas layer (#anim3) over the SVG map, pointer-events none. Draws: drifting clouds, day-night tint,
    lit city lights on the night side, war smoke, glowing borders (yours gold, enemies red), event pulses
