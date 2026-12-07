@@ -745,7 +745,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
-<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261208040000"><script src="prem/early60.js?v=20261208040000"></script><!--/early60-->
+<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261207230657"><script src="prem/early60.js?v=20261207230657"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
@@ -1535,10 +1535,15 @@ function atkDays(iso){return Math.max(2,Math.min(12,Math.round(dist(iso)/110)))}
 function openAttack(iso){AT={iso,u:{}};renderAttack()}
 function atSet(id,v,fromInput){const cap=Math.max(0,S.units[id]||0),want=Math.floor(+v||0);v=Math.max(0,Math.min(cap,want));AT.u[id]=v;const s=$('#as_'+id);if(s)s.value=v;const n=$('#an_'+id);if(n&&!fromInput)n.value=v;atUpd();/* the clamp is the units you own, and it says so instead of silently rewriting a typed number */if(fromInput&&want>cap)toast('You have '+fc(cap)+' '+((UBYID[id]&&UBYID[id].n)||id)+': that is the most you can send')}
 function atPower(){let p=0;UNITS.forEach(u=>p+=(AT.u[u.id]||0)*u.pw);return p}
-function atCost(){const p=atPower();return{coins:Math.ceil(p*.01),oil:Math.ceil(p*.002)}}
-function atGo(){const p=atPower();if(!p){toast('Send at least one unit');return}const cs=atCost();if(!canPay({coins:cs.coins,oil:cs.oil})){toast('Not enough coins or oil for this attack');return}
+/* The deployment charges GOLD and takes the men. It used to charge oil here and iron, food and a second oil share
+   after the order was queued - ours, not the replica's, whose line carries gold and a second currency we do not yet
+   have evidence for (see DECISIONS: the helmet figure is not the troop count). Those charges are gone from the
+   charge and not merely from the line, because a line that shows one figure while five are taken is worse than a
+   line that shows all five. */
+function atCost(){return{coins:Math.ceil(atPower()*.01)}}
+function atGo(){const p=atPower();if(!p){toast('Send at least one unit');return}const cs=atCost();if(!canPay({coins:cs.coins})){toast('Not enough coins for this attack');return}
   const f=fl(AT.iso);if(f.alliance||f.pact){if(!confirmBreak()){return}}
-  pay({coins:cs.coins,oil:cs.oil});const u={};UNITS.forEach(x=>{u[x.id]=AT.u[x.id]||0;S.units[x.id]-=u[x.id]});const d=atkDays(AT.iso);S.q.push({t:'attack',iso:AT.iso,u,left:d,call:S.callBonus});toast('Army marching on '+CD[AT.iso].name+': arrives in '+d+' days');closeMain();updHUD();try{drawMap()}catch(e){}}
+  pay({coins:cs.coins});const u={};UNITS.forEach(x=>{u[x.id]=AT.u[x.id]||0;S.units[x.id]-=u[x.id]});const d=atkDays(AT.iso);S.q.push({t:'attack',iso:AT.iso,u,left:d,call:S.callBonus});toast('Army marching on '+CD[AT.iso].name+': arrives in '+d+' days');closeMain();updHUD();try{drawMap()}catch(e){}}
 function confirmBreak(){const f=fl(AT.iso);f.pact=false;f.alliance=false;window._relWhy='You broke your treaties to attack '+CD[AT.iso].name;try{rel(AT.iso,-30)}finally{window._relWhy=''}toast('You broke your treaties to attack');return true}
 function showBattle(r){const c=CD[r.iso];let rows='';UNITS.forEach(u=>{if(r.lost[u.id])rows+='<div class="row" style="height:40px;margin-bottom:5px;font-size:21px"><span>'+u.n+'</span><span class="red">-'+fc(r.lost[u.id])+'</span></div>'});
   infoModal(r.win?'Victory! '+c.name+' is yours':'Defeat at '+c.name,'<p class="pt">'+(r.win?'Your army broke their defence ('+fmt(r.att)+' against '+fmt(r.def)+'). The country joins yours: its people and treasury are now yours.':'Your army was not strong enough ('+fmt(r.att)+' against '+fmt(r.def)+'). The survivors came home.')+'</p><div class="pt">Losses</div>'+(rows||'<p class="pt">None.</p>'),r.win?'doc':'man')}
@@ -1737,7 +1742,7 @@ function renderAttack(){const c=CD[AT.iso];
    +'<div class="afoot"><div class="cost">Cost: <span id="atc1"></span><span id="atc2"></span></div><div class="btn teal" onclick="openMil()">Cancel</div><div class="btn gold two" id="atgo" onclick="atGo()">Attack<span class="sub">'+ic('clock',14)+atkDays(AT.iso)+' d.</span></div></div></div>';
   fshow('attack',h,{full:1});setNav(null);atUpd()}
 function atUpd(){const c=CD[AT.iso],p=atPower()*(1+rbonus('war')+S.callBonus),d=c.army*1.25;const cs=atCost();
-  $('#atc1').innerHTML=ic('coin',18)+fc(cs.coins);$('#atc2').innerHTML=ic('oil',18)+fc(cs.oil);
+  $('#atc1').innerHTML=ic('coin',18)+fc(cs.coins);$('#atc2').innerHTML='';
   $('#atbar').style.width=Math.round(p/(p+d||1)*100)+'%';$('#atodds').textContent=p?'Your power '+fmt(p)+' vs '+fmt(d):'Pick units to send';
   $('#atgo').className='btn two gold'}
 /* ================= INIT ================= */
@@ -2890,7 +2895,10 @@ function baseOk(i){const f=fl(i);return !S.cap[i]&&i!==MY&&f.embassy&&S.rel[i]>=
 function baseBuild(i){if(nBase()>=3){toast('You can hold 3 bases');return}if(!baseOk(i)){toast('Needs an embassy and relations of 70% or more');return}const cost={coins:UNIT()*8,concrete:2000,iron:500};if(!canPay(cost)){toast('Needs '+fmt(cost.coins)+' coins, 2,000 concrete, 500 iron');return}pay(cost);bases()[i]={ready:S.day+30};note('A base is being built in '+CD[i].name+'. Ready in 30 days.');updHUD();openNation('mil')}
 function baseClose(i){delete bases()[i];note('You closed your base in '+CD[i].name+'.');openNation('mil')}
 function baseNear(iso){let best=null;Object.keys(bases()).forEach(b=>{if(bases()[b].ready<=S.day&&CD[b]){const d=Math.hypot(CD[b].m.cx-CD[iso].m.cx,CD[b].m.cy-CD[iso].m.cy);if(d<1200&&(!best||d<best.d))best={b,d}}});return best}
-const _atGo7=atGo;atGo=function(){const iso=AT&&AT.iso,cs=atCost(),n=S.q.length;_atGo7();if(S.q.length>n&&iso){const it=S.q[S.q.length-1];it.sup=Math.max(1,Math.round(cs.oil*.12));S._lastAtk=S.day;const b=baseNear(iso);if(b){it.left=Math.max(1,Math.ceil(it.left*.75));it.sup=Math.round(it.sup/2);it.base=b.b;note('Your base in '+CD[b.b].name+' shortens the march and cuts fuel use.')}}};
+const _atGo7=atGo;atGo=function(){const iso=AT&&AT.iso,cs=atCost(),n=S.q.length;_atGo7();if(S.q.length>n&&iso){const it=S.q[S.q.length-1];/* parked, not deleted: the march-fuel slowdown at the day tick reads it.sup against S.res.oil, and this screen no
+     longer charges oil, so it is 0 and the slowdown cannot fire. One line to restore if the replica turns out to
+     have it. Logged in DECISIONS as one of our own additions parked pending evidence. */
+    it.sup=0;S._lastAtk=S.day;const b=baseNear(iso);if(b){it.left=Math.max(1,Math.ceil(it.left*.75));it.sup=Math.round(it.sup/2);it.base=b.b;note('Your base in '+CD[b.b].name+' shortens the march and cuts fuel use.')}}};
 /* ---- aid and loans ---- */
 function good(i){if(!S.good)S.good={};return S.good[i]||0}
 function aidGive(i,kind){const c=Math.round(UNIT()*(kind==='food'?1.5:3));if(!nspend(c))return;if(kind==='food'&&S.res.food<3000){S.coins+=c;toast('You need 3,000 food');return}if(kind==='food')S.res.food-=3000;const C=CD[i];
@@ -6161,9 +6169,10 @@ function end47(i,how){const w=w47(),k=w.wars.findIndex(x=>x.e===i);if(k<0)return
 (function(){const _g=atGo;atGo=function(){const iso=AT.iso,c=CD[iso];if(!iso||!c)return _g.apply(this,arguments);const p=atPower();if(!p){toast('Send at least one unit');return}
  if(NUCL44(iso)&&!war47of(iso)&&!cb47(iso)){infoModal('Too dangerous',"<p class=\"pt\" style=\"font-size:12px\">"+c.name+' has nuclear weapons. Attacking without a reason would risk a nuclear answer. A reason comes from them: they threaten you, put sanctions on you, are at war with your ally, or relations fall to 12 or less. Or choose another target.</p>','man');return}
  const cb=cb47(iso);if(!cb&&!S.cbok47){fmodal(mdl('<div class="bn"><span>No reason for war</span></div><div class="ibody" style="flex-direction:column;overflow:auto"><div class="itext" style="max-height:none"><p class="pt" style="font-size:12px">You have no casus belli against <b>'+c.name+'</b>. If you attack anyway:</p><ul style="font-size:12px;margin:0 0 4px 16px;padding:0"><li>Your reputation drops by 20</li><li>Relations fall by 6 with every country</li><li>Rivals put sanctions on you</li><li>The UN condemns you</li><li>A coalition may form against you</li></ul><p class="pt" style="font-size:12px">A reason appears when they threaten you, sanction you, attack your allies, or relations drop to 12 or less.</p></div></div><div class="mfoot"><div class="btn green" onclick="closeModal()">Cancel</div><div class="btn gold" onclick="S.cbok47=1;closeModal();atGo()">Attack anyway</div></div>','min(420px,calc(100% - 16px))'));return}
- const d=dist(iso),fm=1+d/900,need={iron:Math.ceil(p*.0005*fm),food:Math.ceil(p*.001*fm)},oilX=Math.ceil(p*.002*(d/900));
- if((S.res.iron||0)<need.iron||(S.res.food||0)<need.food||(S.res.oil||0)<atCost().oil+oilX){toast('Supply short: needs '+fmt(need.iron)+' iron, '+fmt(need.food)+' food and '+fmt(atCost().oil+oilX)+' oil for this distance');return}
- const n0=S.q.length,rep0=S.w47?S.w47.rep:60;S.cbok47=0;_g.apply(this,arguments);if(S.q.length<=n0)return;const it=S.q[S.q.length-1];S.res.iron-=need.iron;S.res.food-=need.food;S.res.oil-=oilX;
+ const d=dist(iso);
+ /* The supply refusal that stood here - "needs X iron, Y food and Z oil for this distance" - is gone with the
+    charges it guarded. Leaving it would refuse an attack for supplies the screen no longer takes. */
+ const n0=S.q.length,rep0=S.w47?S.w47.rep:60;S.cbok47=0;_g.apply(this,arguments);if(S.q.length<=n0)return;const it=S.q[S.q.length-1];
  const mob=2+Math.round(Math.min(4,p/Math.max(1,myPow47())*5));it.left+=mob;it.mob=mob;const w=w47();const r=newWar47(iso,'att',cb||'');r.cb=cb||null;
  if(!cb){w.rep=Math.max(0,w.rep-20);Object.keys(S.rel).forEach(i=>{if(i!==MY)S.rel[i]=Math.max(0,S.rel[i]-6)});const rv=live44().filter(i=>i!==iso&&(S.rel[i]||50)<45).sort((a,b)=>P44(CD[b])-P44(CD[a])).slice(0,3);rv.forEach(i=>{const W_=W();if(wrel(W_,i,MY,'embargo')<0)W_.r.push({a:i,b:MY,kind:'embargo',res:'oil',since:S.day,until:S.day+90,why:'Sanctions for attacking without a reason.'})});r.eb=[...new Set(r.eb.concat(rv))].slice(0,5);
   inbox10({cat:'diplomacy',title:'UN condemns your attack on '+c.name,from:'United Nations',iso:iso,body:'<p class="pt" style="font-size:12px">You attacked without a reason. Your reputation fell and '+rv.length+' countries put sanctions on you.</p>'})}
@@ -6812,10 +6821,17 @@ m.addEventListener('pointerdown',function(e){d0=[e.clientX,e.clientY]},true);
 m.addEventListener('pointerup',function(e){try{if(!S||!S.pick||!d0||Math.hypot(e.clientX-d0[0],e.clientY-d0[1])>6)return;const g=document.elementsFromPoint(e.clientX,e.clientY).map(x=>x.closest&&x.closest('g[data-i]')).find(x=>x);if(!g)return;const i=g.getAttribute('data-i');if(CD[i]&&S.sel!==i){e.stopPropagation();selectStart(i)}}catch(x){}},true)}catch(e){window.ERRFT50=''+e}})();
 /* fix50: war screen shows the real full cost and why Attack is blocked, arrows add a step, honest labels */
 (function(){try{
-function need50w(){const iso=AT.iso,p=atPower(),d=dist(iso),fm=1+d/900,cs=atCost();return{p:p,coins:cs.coins,iron:Math.ceil(p*.0005*fm),food:Math.ceil(p*.001*fm),oil:cs.oil+Math.ceil(p*.002*(d/900))}}
-const _au=atUpd;atUpd=function(){_au.apply(this,arguments);try{const n=need50w(),have={coins:S.coins,iron:S.res.iron||0,food:S.res.food||0,oil:S.res.oil||0},short=[];
- const it=(k,ico,nm)=>{const bad=n[k]>have[k];if(bad&&n.p)short.push(nm);return '<span style="'+(bad&&n.p?'color:#b01818;font-weight:700':'')+'">'+ic(ico,18)+fc(n[k])+' '+nm+(bad&&n.p?' (have '+fc(have[k])+')':'')+'</span> '};
- const c1=$('#atc1'),c2=$('#atc2');if(c1)c1.innerHTML=it('coins','coin','coins');if(c2)c2.innerHTML=it('iron','iron','iron')+it('food','food','food')+it('oil','oil','oil');
+/* One currency, because one is what this screen charges. The iron, food and oil this used to return were the
+   figures the four-currency line printed and the supplies the old refusal demanded; both are gone. */
+function need50w(){const p=atPower(),cs=atCost();return{p:p,coins:cs.coins}}
+const _au=atUpd;atUpd=function(){_au.apply(this,arguments);try{const n=need50w(),have={coins:S.coins},short=[];
+ /* the short list is what dims the Attack button, so it must be built from the one currency that is charged:
+    gold. It used to be built by walking coins, iron, food and oil, and with those charges gone that walk would
+    have marked an attack unaffordable for supplies the screen no longer takes. */
+ if(n.p&&n.coins>have.coins)short.push('gold');
+ const c1=$('#atc1'),c2=$('#atc2');
+ if(c1)c1.innerHTML='<span style="'+(short.length?'color:#b01818;font-weight:700':'')+'">'+ic('coin',18)+fc(n.coins)+(short.length?' (have '+fc(have.coins)+')':'')+'</span>';
+ if(c2)c2.innerHTML='';
  const sp=(c1&&c1.parentNode)?c1.parentNode:null;if(sp){sp.style.fontSize='12px'}
  const od=$('#atodds');if(od)od.textContent=n.p?'Sent force '+fmt(n.p*(1+rbonus('war')+S.callBonus))+' vs their whole army '+fmt(CD[AT.iso].army*1.25):'Pick units to send';
  const go=$('#atgo');if(go){const off=!n.p||short.length;go.style.opacity=off?'.5':'';go.title=!n.p?'Pick at least one unit':short.length?'Short of '+short.join(', '):''}
@@ -7069,7 +7085,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261208040000';
+window.BUILD50='20261207230657';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -7469,7 +7485,7 @@ function regGo(){
  }).catch(function(){})}
 function notes(){try{
  if(/^#/.test(location.hash))return;
- var NB=(typeof BUILD50!=='undefined')?String(BUILD50):'20261208040000';
+ var NB=(typeof BUILD50!=='undefined')?String(BUILD50):'20261207230657';
  var seen=null;try{seen=localStorage.getItem('wsSeenBuild')}catch(e){}
  if(seen===NB)return;
  if(!seen){try{localStorage.setItem('wsSeenBuild',NB)}catch(e){}return}
@@ -7601,7 +7617,7 @@ window.addEventListener('load',function(){var t0=Date.now(),go=false;
 
 
 
-<!--map3--><script src="map3/map3.js?v=20261208040000"></script><script src="map3/dossier3.js?v=20261208040000"></script><script src="map3/fix3.js?v=20261208040000"></script><!--/map3-->
+<!--map3--><script src="map3/map3.js?v=20261207230657"></script><script src="map3/dossier3.js?v=20261207230657"></script><script src="map3/fix3.js?v=20261207230657"></script><!--/map3-->
 
 
 
@@ -8560,18 +8576,18 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END--><script src="prem/p3.js?v=20261208040000"></script>
-<script src="prem/nuc65.js?v=20261208040000"></script>
-<script src="prem/res71.js?v=20261208040000"></script>
-<script src="prem/battle73.js?v=20261208040000"></script>
-<script src="prem/setup73.js?v=20261208040000"></script>
-<script src="prem/occ74.js?v=20261208040000"></script>
+</script><!--L4-END--><script src="prem/p3.js?v=20261207230657"></script>
+<script src="prem/nuc65.js?v=20261207230657"></script>
+<script src="prem/res71.js?v=20261207230657"></script>
+<script src="prem/battle73.js?v=20261207230657"></script>
+<script src="prem/setup73.js?v=20261207230657"></script>
+<script src="prem/occ74.js?v=20261207230657"></script>
 
 
 
 
 
-<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261208040000"><script src="prem/ui70.js?v=20261208040000"></script><!--/UI70-->
+<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261207230657"><script src="prem/ui70.js?v=20261207230657"></script><!--/UI70-->
 
 
 
@@ -10449,7 +10465,7 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261208040000"><link rel="stylesheet" href="prem/kit60.css?v=20261208040000"><link rel="stylesheet" href="prem/look1.css?v=20261208040000"><script src="prem/strings_en.js?v=20261208040000"></script><script src="prem/prem_data.js?v=20261208040000"></script><script src="prem/prem60.js?v=20261208040000"></script><script src="prem/kit60.js?v=20261208040000"></script><script src="prem/end60.js?v=20261208040000"></script><script src="prem/sum13.js?v=20261208040000"></script><script src="prem/ma3b.js?v=20261208040000"></script><script src="prem/un80.js?v=20261208040000"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207230657"><link rel="stylesheet" href="prem/kit60.css?v=20261207230657"><link rel="stylesheet" href="prem/look1.css?v=20261207230657"><script src="prem/strings_en.js?v=20261207230657"></script><script src="prem/prem_data.js?v=20261207230657"></script><script src="prem/prem60.js?v=20261207230657"></script><script src="prem/kit60.js?v=20261207230657"></script><script src="prem/end60.js?v=20261207230657"></script><script src="prem/sum13.js?v=20261207230657"></script><script src="prem/ma3b.js?v=20261207230657"></script><script src="prem/un80.js?v=20261207230657"></script><!--/prem60-->
 <style id="xb83">/* pk83: the X sits inside the dialog box instead of hanging off the corner, where an ancestor clipped it and the top bar took the press. Last rule in the page, so it wins over the corner offsets set earlier. */
 html body .dlg .xb,html body .dlg.sheet>.xb{top:6px!important;right:6px!important}
 @media (max-width:600px){

@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('setup73.js@20261208040000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('setup73.js@20261207230657');/*bld*/
 /* MA 3 parity: the ATTACK SETUP screen, reshaped to Ahmed's own recording (catalogue
    MA3_AHMED_RECORDING_ATTACK_01, frames a_071 and a_075). Decision 78 in DECISIONS.md.
    SEEN in the footage and built to it: the two-sided header with both flags and names, a comparison bar
@@ -203,12 +203,12 @@ function info(){
  var parts=UNITS.filter(function(u){return (AT.u[u.id]||0)>0});
  var s=sumOf();
  var h='<div class="bn"><span>Attack cost</span></div><div class="mbody" style="max-height:56vh;overflow:auto">'
-  +'<p class="pt" style="font-size:12px">The cost is the sum of every type you send multiplied by that type\'s price. Coins are 1% of that one sum; the other lines below are what this build already charges on top of it.</p>'
+  +'<p class="pt" style="font-size:12px">The cost is the sum of every type you send multiplied by that type\'s price. Coins are 1% of that one sum, and coins are the only thing a deployment charges: no iron, food or oil comes off the stock for it.</p>'
   +(parts.length?parts.map(function(u){return '<div class="row" style="height:28px"><span>'+u.n+' '+fmt(AT.u[u.id])+' \u00d7 '+u.pw+'</span><span>'+fmt(AT.u[u.id]*u.pw)+'</span></div>'}).join('')
      +'<div class="row" style="height:28px"><b>Sum</b><b>'+fmt(s)+'</b></div>'
      :'<p class="pt" style="font-size:12px">No units chosen yet.</p>')
   +(function(){var cs=atCost()||{},rows='';Object.keys(cs).forEach(function(k){rows+='<div class="row" style="height:28px"><span>'+k.charAt(0).toUpperCase()+k.slice(1)+'</span><span>'+fc(cs[k])+'</span></div>'});return rows})()
-  +'<p class="pt" style="font-size:11px">The price of a type is its combat value: Infantry 2, Cannons 23, APC 53, Tanks 91, Helicopters 144, Bombers 257, Submarines 380, Warships 420, Aircraft Carriers 900. These prices are ours. MA 3 shows no per-type price on its attack screen, and its second currency is not readable, so ours is oil and it is named here rather than guessed.</p>'
+  +'<p class="pt" style="font-size:11px">The price of a type is its combat value: Infantry 2, Cannons 23, APC 53, Tanks 91, Helicopters 144, Bombers 257, Submarines 380, Warships 420, Aircraft Carriers 900. These prices are ours. MA 3 shows no per-type price on its attack screen, and its second currency is not readable. This build charges gold only: the iron, food and oil it used to deduct are gone, so there is no second currency to name.</p>'
   +'</div><div class="mfoot"><div class="btn green" style="height:44px;min-width:90px" onclick="closeModal()">Close</div></div>';
  fmodal(mdl(h,'min(480px,calc(100% - 16px))'));
 }
@@ -217,7 +217,7 @@ function info(){
 function go(){
  if(!atPower()){toast('Send at least one unit');return}
  var c=CD[AT.iso],cs=atCost();
- if(!canPay({coins:cs.coins,oil:cs.oil})){toast('Not enough coins or oil for this attack');return}
+ if(!canPay({coins:cs.coins})){toast('Not enough coins for this attack');return}
  var h='<div class="bn"><span>Attack '+c.name+'?</span></div><div class="mbody" style="display:flex;gap:10px;align-items:flex-start">'
   +'<div style="flex:none;width:88px">'+unitArt(UBYID.inf.art,88,88)+'</div>'
   +'<div class="pt" style="font-size:12px;flex:1;min-width:0"><b>Are you sure you want to attack '+c.name+'?</b><br>'
@@ -235,7 +235,7 @@ window.SET73.send=function(){closeModal();window.atGo.apply(window,arguments)};
 function rush(){
  var gm=window.SET73.price(),cs=atCost();
  if(!atPower()){toast('Send at least one unit');return}
- if(!canPay({coins:cs.coins,oil:cs.oil})){toast('Not enough coins or oil for this attack');return}
+ if(!canPay({coins:cs.coins})){toast('Not enough coins for this attack');return}
  if(S.gems<gm){toast('Not enough gems: Instantly needs '+gm+', you have '+Math.floor(S.gems));return}
  S.gems-=gm;window.atGo.apply(window,arguments);
  var it=S.q.filter(function(x){return x.t==='attack'&&x.iso===AT.iso}).pop();

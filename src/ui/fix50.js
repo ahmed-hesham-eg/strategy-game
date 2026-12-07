@@ -326,10 +326,17 @@ m.addEventListener('pointerdown',function(e){d0=[e.clientX,e.clientY]},true);
 m.addEventListener('pointerup',function(e){try{if(!S||!S.pick||!d0||Math.hypot(e.clientX-d0[0],e.clientY-d0[1])>6)return;const g=document.elementsFromPoint(e.clientX,e.clientY).map(x=>x.closest&&x.closest('g[data-i]')).find(x=>x);if(!g)return;const i=g.getAttribute('data-i');if(CD[i]&&S.sel!==i){e.stopPropagation();selectStart(i)}}catch(x){}},true)}catch(e){window.ERRFT50=''+e}})();
 /* fix50: war screen shows the real full cost and why Attack is blocked, arrows add a step, honest labels */
 (function(){try{
-function need50w(){const iso=AT.iso,p=atPower(),d=dist(iso),fm=1+d/900,cs=atCost();return{p:p,coins:cs.coins,iron:Math.ceil(p*.0005*fm),food:Math.ceil(p*.001*fm),oil:cs.oil+Math.ceil(p*.002*(d/900))}}
-const _au=atUpd;atUpd=function(){_au.apply(this,arguments);try{const n=need50w(),have={coins:S.coins,iron:S.res.iron||0,food:S.res.food||0,oil:S.res.oil||0},short=[];
- const it=(k,ico,nm)=>{const bad=n[k]>have[k];if(bad&&n.p)short.push(nm);return '<span style="'+(bad&&n.p?'color:#b01818;font-weight:700':'')+'">'+ic(ico,18)+fc(n[k])+' '+nm+(bad&&n.p?' (have '+fc(have[k])+')':'')+'</span> '};
- const c1=$('#atc1'),c2=$('#atc2');if(c1)c1.innerHTML=it('coins','coin','coins');if(c2)c2.innerHTML=it('iron','iron','iron')+it('food','food','food')+it('oil','oil','oil');
+/* One currency, because one is what this screen charges. The iron, food and oil this used to return were the
+   figures the four-currency line printed and the supplies the old refusal demanded; both are gone. */
+function need50w(){const p=atPower(),cs=atCost();return{p:p,coins:cs.coins}}
+const _au=atUpd;atUpd=function(){_au.apply(this,arguments);try{const n=need50w(),have={coins:S.coins},short=[];
+ /* the short list is what dims the Attack button, so it must be built from the one currency that is charged:
+    gold. It used to be built by walking coins, iron, food and oil, and with those charges gone that walk would
+    have marked an attack unaffordable for supplies the screen no longer takes. */
+ if(n.p&&n.coins>have.coins)short.push('gold');
+ const c1=$('#atc1'),c2=$('#atc2');
+ if(c1)c1.innerHTML='<span style="'+(short.length?'color:#b01818;font-weight:700':'')+'">'+ic('coin',18)+fc(n.coins)+(short.length?' (have '+fc(have.coins)+')':'')+'</span>';
+ if(c2)c2.innerHTML='';
  const sp=(c1&&c1.parentNode)?c1.parentNode:null;if(sp){sp.style.fontSize='12px'}
  const od=$('#atodds');if(od)od.textContent=n.p?'Sent force '+fmt(n.p*(1+rbonus('war')+S.callBonus))+' vs their whole army '+fmt(CD[AT.iso].army*1.25):'Pick units to send';
  const go=$('#atgo');if(go){const off=!n.p||short.length;go.style.opacity=off?'.5':'';go.title=!n.p?'Pick at least one unit':short.length?'Short of '+short.join(', '):''}
