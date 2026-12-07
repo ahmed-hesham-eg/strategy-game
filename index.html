@@ -1195,7 +1195,7 @@ function newState(){
   const rs={};Object.keys(RTREE).forEach(k=>{rs[k]=RTREE[k].rows.map(r=>r.map(()=>0))});
   rs.war[0][0]=5;rs.war[1][0]=1;rs.eco[0][0]=5;rs.eco[1][0]=1;rs.dip[1][0]=1;
   const relm={};Object.keys(CD).forEach(i=>{relm[i]=i===MY?100:(()=>{try{return relBase(MY,i)}catch(e){return REL0[i]!==undefined?REL0[i]:30+hash(i)%36}})()});
-  return{day:0,coins:80000,gems:319,stars:49,xp:6,res,last:{},coinsLast:0,pop:332600000,pop0:332600000,popDelta:1300,units,trained:{tank:0},bc,bcnt,bq:{},q:[],rs,rcur:null,rdone:0,rbonus:0,rel:relm,fl:{},cap:{},relig:31,ideo:127,qs:{},log:[],speed:0,nukes:0,callBonus:0,sel:null,dep:'Washington',gift:0,over:null,mail:1,done:{},taxes:11,war:{}}
+  return{day:0,coins:80000,gems:319,stars:49,xp:6,res,last:{},coinsLast:0,pop:332600000,pop0:332600000,popDelta:1300,units,trained:{tank:0},bc,bcnt,bq:{},q:[],rs,rcur:null,rdone:0,rbonus:0,rel:relm,fl:{},cap:{},relig:31,ideo:127,qs:{},log:[],speed:0,nukes:0,callBonus:0,sel:null,dep:'Washington',gift:0,over:null,mail:1,done:{},taxes:11,gar:{},war:{}}
 }
 S=newState();
 function fl(i){return S.fl[i]||(S.fl[i]={})}
@@ -1208,7 +1208,7 @@ function fmt(n){const a=Math.abs(n),s=n<0?'-':'';if(a>=1e9)return s+(a/1e9).toFi
 function sgn(n,f){f=f||fmt;const v=Math.round(n);if(!v)return '<span style="color:#8a8a8a">0</span>';return v>0?'<span style="color:#2e9a3a">+'+f(v)+'</span>':'<span style="color:#d04a4a">-'+f(-v)+'</span>'}
 function fc(n){return Math.round(n).toLocaleString('en-US')}
 function dstr(){const d=new Date(Date.UTC(2025,10,24+S.day));const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return d.getUTCDate()+' '+M[d.getUTCMonth()]+' '+d.getUTCFullYear()}
-function armyPower(){let p=0;UNITS.forEach(u=>p+=S.units[u.id]*u.pw);return p}
+function armyPower(){let p=0;UNITS.forEach(u=>p+=S.units[u.id]*u.pw);const G=S.gar||{};Object.keys(G).forEach(i=>{const g=G[i]||{};UNITS.forEach(u=>p+=(g[u.id]||0)*u.pw)});return p}
 function relFace(v){const w=relBand(v)[1];return v>=60?['smile',w]:v>=25?['angry',w]:['rage',w]}
 /* ================= ECONOMY ================= */
 S.baseLoad=0;S.baseLoad=elecGen()-19-BLD.filter(b=>b.cat!=='p').reduce((a,b)=>a+b.start*b.use,0);
@@ -1240,8 +1240,12 @@ function tickDay(){
   if(S.rcur){S.rcur.left--;if(S.rcur.left<=0)finishRes()}
   if(S.day%14===0){const c=Object.values(CD).filter(x=>x.iso!==MY&&!S.cap[x.iso]);const t=c[hash('w'+S.day)%c.length];t.army=Math.round(t.army*(1+((hash('a'+S.day)%7)-2)/100));S.log.unshift({d:S.day,t:t.name+' reshuffled its army.'})}
   if(S.day%10===0&&S.gift<10)S.gift++;
-  gameEvents();checkEnd();updHUD();refreshOpen();drawMap();
+  garrisonCheck();gameEvents();checkEnd();updHUD();refreshOpen();drawMap();
 }
+function garrisonCheck(){const P=S.pend||{};Object.keys(P).forEach(i=>{if(!S.cap[i]||!CD[i])return;S.gar=S.gar||{};const G=S.gar[i]=S.gar[i]||{};const rq=(S.q||[]).filter(x=>x&&x.t==='ret'&&x.iso===i)[0];
+  UNITS.forEach(u=>{let n=rq?((rq.u&&rq.u[u.id])||0):Math.min(((P[i].u||{})[u.id]||0),S.units[u.id]||0);if(n>0){S.units[u.id]=(S.units[u.id]||0)-n;G[u.id]=(G[u.id]||0)+n}});
+  if(rq)S.q=S.q.filter(x=>x!==rq);
+  delete P[i];note('Your army stays to garrison '+CD[i].name+'.')})}
 function finish(it){
   if(it.t==='build'){S.bcnt[it.id]+=it.qty;S.bq[it.id]=(S.bq[it.id]||0)-it.qty;toast(BYID[it.id].n+' x'+it.qty+' built')}
   else if(it.t==='train'){S.units[it.id]+=it.qty;S.bq['u'+it.id]=(S.bq['u'+it.id]||0)-it.qty;if(it.id==='tank')S.trained.tank+=it.qty;toast(it.qty+' '+UBYID[it.id].n+' ready')}
@@ -1249,6 +1253,7 @@ function finish(it){
     if(a.eff)a.eff(c);if(a.k==='troops'){}toast(a.n+' done: '+c.name)}
   else if(it.t==='trade'){S.res[it.res]+=it.qty;toast(fc(it.qty)+' '+RNAME[it.res]+' arrived');try{inbox10({cat:'economy',iso:(it.iso&&CD[it.iso])?it.iso:undefined,title:'Delivery arrived: '+RNAME[it.res],from:'Trade ministry',body:'<p class="pt" style="font-size:12px">'+fc(it.qty)+' '+RNAME[it.res]+' arrived'+(it.iso&&CD[it.iso]?' from '+CD[it.iso].name:'')+' under your trade contract.</p>'})}catch(e){}}
   else if(it.t==='attack'){resolveAttack(it)}
+  else if(it.t==='ret'){UNITS.forEach(u=>{S.units[u.id]+=(it.u[u.id]||0)});note('Your army returned from '+CD[it.iso].name+'.')}
   else if(it.t==='nuke'){S.nukes++;toast('A warhead is ready')}
   else if(it.t==='quest'){const q=S.qs[it.id];if(q)q.ready=true}
 }
@@ -1282,10 +1287,12 @@ function resolveAttack(it){
   const c=CD[it.iso];let ap=0;UNITS.forEach(u=>ap+=(it.u[u.id]||0)*u.pw);
   const bonus=1+rbonus('war')+it.call;const att=ap*bonus*(.85+Math.random()*.3);const def=c.army*1.25*(.85+Math.random()*.3)*(fl(c.iso).alliance?1.3:1);
   const win=att>def;const lossF=win?Math.min(.8,def/att*.5):Math.min(.95,.45+def/att*.3);
-  const lost={};UNITS.forEach(u=>{const n=it.u[u.id]||0;const l=Math.round(n*lossF);lost[u.id]=l;S.units[u.id]+=n-l});
+  const lost={},sv={};UNITS.forEach(u=>{const n=it.u[u.id]||0;const l=Math.round(n*lossF);lost[u.id]=l;sv[u.id]=n-l});
   window._relWhy='Your attack on '+c.name;try{
   if(win)capture(c);else{c.army=Math.round(c.army*.92);rel(c.iso,-10)}
   }finally{window._relWhy=''}
+  {const rd=atkDays(c.iso);S.q.push({t:'ret',iso:c.iso,u:sv,left:rd,tot:rd});S.pend=S.pend||{};S.pend[c.iso]={u:sv,day:S.day};
+   toast((win?'Battle won. The army holds its ground for now, ':'The survivors march home from ')+c.name+': back in '+rd+' days')}
   S.callBonus=0;S.war.last={win,iso:c.iso,lost,att:Math.round(att),def:Math.round(def)};
   showBattle(S.war.last);updHUD()}
 /* ================= REALISTIC RELATIONS (world as of 2025) ================= */
@@ -1487,7 +1494,7 @@ function atPower(){let p=0;UNITS.forEach(u=>p+=(AT.u[u.id]||0)*u.pw);return p}
 function atCost(){const p=atPower();return{coins:Math.ceil(p*.01),oil:Math.ceil(p*.002)}}
 function atGo(){const p=atPower();if(!p){toast('Send at least one unit');return}const cs=atCost();if(!canPay({coins:cs.coins,oil:cs.oil})){toast('Not enough coins or oil for this attack');return}
   const f=fl(AT.iso);if(f.alliance||f.pact){if(!confirmBreak()){return}}
-  pay({coins:cs.coins,oil:cs.oil});const u={};UNITS.forEach(x=>{u[x.id]=AT.u[x.id]||0;S.units[x.id]-=u[x.id]});const d=atkDays(AT.iso);S.q.push({t:'attack',iso:AT.iso,u,left:d,call:S.callBonus});toast('Army marching on '+CD[AT.iso].name+': arrives in '+d+' days');closeMain();updHUD()}
+  pay({coins:cs.coins,oil:cs.oil});const u={};UNITS.forEach(x=>{u[x.id]=AT.u[x.id]||0;S.units[x.id]-=u[x.id]});const d=atkDays(AT.iso);S.q.push({t:'attack',iso:AT.iso,u,left:d,call:S.callBonus});toast('Army marching on '+CD[AT.iso].name+': arrives in '+d+' days');closeMain();updHUD();try{drawMap()}catch(e){}}
 function confirmBreak(){const f=fl(AT.iso);f.pact=false;f.alliance=false;window._relWhy='You broke your treaties to attack '+CD[AT.iso].name;try{rel(AT.iso,-30)}finally{window._relWhy=''}toast('You broke your treaties to attack');return true}
 function showBattle(r){const c=CD[r.iso];let rows='';UNITS.forEach(u=>{if(r.lost[u.id])rows+='<div class="row" style="height:40px;margin-bottom:5px;font-size:21px"><span>'+u.n+'</span><span class="red">-'+fc(r.lost[u.id])+'</span></div>'});
   infoModal(r.win?'Victory! '+c.name+' is yours':'Defeat at '+c.name,'<p class="pt">'+(r.win?'Your army broke their defence ('+fmt(r.att)+' against '+fmt(r.def)+'). The country joins yours: its people and treasury are now yours.':'Your army was not strong enough ('+fmt(r.att)+' against '+fmt(r.def)+'). The survivors came home.')+'</p><div class="pt">Losses</div>'+(rows||'<p class="pt">None.</p>'),r.win?'doc':'man')}
@@ -1769,10 +1776,10 @@ function routesSvg(k){RT=[];let o='<g pointer-events="none">';const L=buildRoute
     if((x0<-60&&x1<-60)||(x0>MW+60&&x1>MW+60)||(y0<-60&&y1<-60)||(y0>MH+60&&y1>MH+60))return;
     const dx=x1-x0,dy=y1-y0,len=Math.hypot(dx,dy)||1;let nx=dy/len,ny=-dx/len;if(ny>0){nx=-nx;ny=-ny}
     const bend=Math.min(len*.22,70);r.x0=x0;r.y0=y0;r.x1=x1;r.y1=y1;r.cx=(x0+x1)/2+nx*bend;r.cy=(y0+y1)/2+ny*bend;
-    r.mode=(r.kind==='army'||r.kind==='war'||landm(r.a)===landm(r.b))?'land':'ship';
+    r.mode=(r.kind==='army'||r.kind==='ret'||r.kind==='war'||landm(r.a)===landm(r.b))?'land':'ship';
     const d='M'+x0.toFixed(1)+' '+y0.toFixed(1)+'Q'+r.cx.toFixed(1)+' '+r.cy.toFixed(1)+' '+x1.toFixed(1)+' '+y1.toFixed(1);
-    const col=(r.kind==='embargo'||r.kind==='wemb'||r.kind==='war')?'#ff4a3a':r.kind==='army'?'#ff8a2a':r.kind==='ally'?'#8fe0ff':r.kind==='amb'?'#fff4cf':'#ffe27a';
-    const w=(r.kind==='army'||r.kind==='war')?2.2:1.4,op=.8,dash=(r.kind==='embargo'||r.kind==='wemb')?'3 4':(r.kind==='army'||r.kind==='war')?'8 4':'none';
+    const col=(r.kind==='embargo'||r.kind==='wemb'||r.kind==='war')?'#ff4a3a':(r.kind==='army'||r.kind==='ret')?'#ff8a2a':r.kind==='ally'?'#8fe0ff':r.kind==='amb'?'#fff4cf':'#ffe27a';
+    const w=(r.kind==='army'||r.kind==='ret'||r.kind==='war')?2.2:1.4,op=.8,dash=(r.kind==='embargo'||r.kind==='wemb')?'3 4':(r.kind==='army'||r.kind==='ret'||r.kind==='war')?'8 4':'none';
     o+='<path d="'+d+'" fill="none" stroke="#1d2a1c" stroke-opacity=".35" stroke-width="'+(w+2)+'"/><path d="'+d+'" fill="none" stroke="'+col+'" stroke-opacity="'+op+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'" stroke-linecap="round"/>';
     const idx=RT.push(r)-1;o+='<path d="'+d+'" fill="none" stroke="transparent" stroke-width="16" data-rt="'+idx+'" style="pointer-events:stroke;cursor:pointer"/>';
     const mk=(m,svg)=>'<g transform="translate('+m[0].toFixed(1)+' '+m[1].toFixed(1)+')"><circle r="8" fill="#fff8e0" stroke="'+col+'" stroke-width="1.6"/>'+svg+'</g>';
@@ -1780,7 +1787,9 @@ function routesSvg(k){RT=[];let o='<g pointer-events="none">';const L=buildRoute
     if(r.kind==='embargo'||r.kind==='wemb'){o+=mk(bezAt(r,.5),ik('nosanc'))}
     else if(r.kind==='ally'){o+=mk(bezAt(r,.5),ik('shake'))}
     else if(r.kind==='war'){o+=mk(bezAt(r,.5),ik('swords'));for(let j=0;j<2;j++)o+='<g class="cgm" data-r="'+idx+'" data-p="'+(j*.5)+'" data-d="'+(j?-1:1)+'" data-dur="4200">'+cargoSvg({kind:'army'})+'</g>'}
-    else{const n=1;for(let j=0;j<n;j++)o+='<g class="cgm" data-r="'+idx+'" data-p="'+((r.kind==='army'?0:j*.5+((hash(r.a+r.b)%10)/10))%1).toFixed(2)+'" data-d="'+(j?-1:1)+'" data-dur="'+(r.kind==='army'?5000:Math.round(9000+len*18))+'">'+cargoSvg(r)+'</g>'}});
+    else{const n=1;for(let j=0;j<n;j++)o+='<g class="cgm" data-r="'+idx+'" data-p="'+((r.kind==='army'?0:j*.5+((hash(r.a+r.b)%10)/10))%1).toFixed(2)+'" data-d="'+(j?-1:1)+'" data-dur="'+(r.kind==='army'?5000:Math.round(9000+len*18))+'">'+cargoSvg(r)+((r.kind==='army'||r.kind==='ret')?'<text x="0" y="-14" text-anchor="middle" font-size="10" font-weight="700" fill="#fff8e0" stroke="#4a3410" stroke-width="2.6" paint-order="stroke" style="pointer-events:none">'+((r.days||'')+'d')+'</text>':'')+'</g>'}});
+  Object.keys(S.gar||{}).forEach(i=>{const g=S.gar[i],c=CD[i];if(!c||!g)return;let n=0;UNITS.forEach(u=>n+=(g[u.id]||0));if(!n)return;const gx=V.x+c.m.cx*k,gy=V.y+c.m.cy*k;if(gx<-40||gy<-40||gx>MW+40||gy>MH+40)return;
+    o+='<g transform="translate('+gx.toFixed(1)+' '+gy.toFixed(1)+')"><circle r="9" fill="#fff8e0" stroke="#ff8a2a" stroke-width="1.6"/><svg x="-5.5" y="-5.5" width="11" height="11" viewBox="0 0 32 32">'+(ICONS.helmet||'')+'</svg><text x="0" y="20" text-anchor="middle" font-size="9" font-weight="700" fill="#fff8e0" stroke="#4a3410" stroke-width="2.4" paint-order="stroke">'+fmt(n)+'</text></g>'});
   return o+'</g>'}
 function routesBind(){CG=[];document.querySelectorAll('#ov .cgm').forEach(e=>{CG.push({el:e,cr:e.querySelector('.cr'),r:+e.dataset.r,ph:+e.dataset.p,dir:+e.dataset.d,dur:+e.dataset.dur})});rtStep(performance.now(),1)}
 let rtLast=0;
@@ -2391,7 +2400,7 @@ worldTick=function(){const w=W(),d=S.day;w.r.forEach(x=>{if(x.kind==='war')x.lef
 /* ---- routes: only those that touch you or the selected country, unless the trade layer is on ---- */
 buildRoutes=function(){const L=[],sel=S.sel&&S.sel!==MY&&!S.pick?S.sel:null;const show=r=>S.rlayer||r.a===MY||r.b===MY||(sel&&(r.a===sel||r.b===sel));
   Object.keys(S.fl).forEach(i=>{const f=S.fl[i];if(S.cap[i]||!CD[i]||i===MY)return;if(f.trade){if(!f.ts)f.ts=S.day;L.push({a:i,b:MY,res:partnerRes(i),kind:'trade',deal:{a:i,b:MY,res:partnerRes(i),since:f.ts,until:f.ts+180,price:Math.round(RPRICE[partnerRes(i)]*.85*100)/100,player:1,why:why3('You signed a trade agreement with '+CD[i].name+'. They sell what they have in surplus, you buy it at a 15% discount.')}})}if(f.sanction)L.push({a:MY,b:i,kind:'embargo',deal:{why:why3('You imposed sanctions on '+CD[i].name+'.'),since:f.sd||0}})});
-  S.q.forEach(it=>{if(it.t==='trade'&&it.iso&&CD[it.iso]&&it.iso!==MY)L.push({a:it.iso,b:MY,res:it.res,kind:'trade',deal:{a:it.iso,b:MY,res:it.res,since:S.day,until:S.day+it.left,price:0,player:1,ship:it,why:why3('A shipment you bought: '+fc(it.qty)+' '+RNAME[it.res]+' on its way.')}});if(it.t==='attack'&&it.iso&&CD[it.iso]){if(!it.tot)it.tot=it.left;L.push({a:MY,b:it.iso,kind:'army',pr:1-it.left/it.tot,deal:{why:why3('Your army is marching.')}})}});
+  S.q.forEach(it=>{if(it.t==='trade'&&it.iso&&CD[it.iso]&&it.iso!==MY)L.push({a:it.iso,b:MY,res:it.res,kind:'trade',deal:{a:it.iso,b:MY,res:it.res,since:S.day,until:S.day+it.left,price:0,player:1,ship:it,why:why3('A shipment you bought: '+fc(it.qty)+' '+RNAME[it.res]+' on its way.')}});if(it.t==='attack'&&it.iso&&CD[it.iso]){if(!it.tot)it.tot=it.left;L.push({a:MY,b:it.iso,kind:'army',pr:1-it.left/it.tot,days:Math.ceil(it.left),deal:{why:why3('Your army is marching.')}})}if(it.t==='ret'&&it.iso&&CD[it.iso]){if(!it.tot)it.tot=it.left;L.push({a:it.iso,b:MY,kind:'ret',pr:1-it.left/it.tot,days:Math.ceil(it.left),deal:{why:why3('Your army is coming home from '+CD[it.iso].name+'.')}})}});
   W().r.forEach(r=>{if(!CD[r.a]||!CD[r.b]||S.cap[r.a]||S.cap[r.b])return;const q={a:r.a,b:r.b,res:r.res,kind:r.kind==='trade'?'amb':r.kind==='embargo'?'wemb':r.kind==='war'?'war':'ally',deal:r};if(show(q))L.push(q)});
   Object.keys(S.fl).forEach(i=>{if(S.fl[i].alliance&&!S.cap[i]&&CD[i]&&i!==MY&&(S.rlayer||true)){L.push({a:MY,b:i,kind:'ally',deal:{kind:'alliance',since:S.fl[i].as||0,why:why3('You and '+CD[i].name+' signed a defensive alliance.')}})}});
   return L};
@@ -2814,7 +2823,7 @@ const _on7=openNation;openNation=function(tab){if(!['cab','law','mil','aid','his
  if(tab==='mil'){h+='<div class="sub">Sea lanes</div>';SEA7.forEach(x=>{const [id,n,o]=x,s=sea(id),mine=o===MY;h+=nrow(n+' ('+CD[o].name+')',mine?'Yours. Toll '+['none','low','medium','high'][s.toll]+' '+nbtn('-','seaToll(\''+id+'\',-1)')+' '+nbtn('+','seaToll(\''+id+'\',1)'):(s.st==='open'?'<span style="color:#2e7d32">Open</span>':'<span style="color:#c0392b">'+(s.st==='blocked'?'Costly for you':'Restricted')+'</span> '+nbtn('Ask ('+fmt(U)+')','seaEase(\''+id+'\')','teal')))+'<p class="pt" style="margin:0 0 4px">'+(mine?'You earn coins from every ship. High tolls annoy traders.':s.why)+'</p>'});
   h+=nrow('Shipping cost for you','x'+seaMult().toFixed(2));
   h+='<div class="sub">Army supply</div><p class="pt">Marching armies burn fuel every day. If your oil runs out, they slow down. A base near the target shortens the march by a quarter and halves the fuel.</p>';
-  const m=S.q.filter(it=>it.t==='attack');if(m.length)m.forEach(it=>{h+=nrow('Army to '+CD[it.iso].name,Math.ceil(it.left)+' days, fuel '+fmt(it.sup||0)+' a day'+(it.base?' (base)':''))});else h+=nrow('Armies on the march','none');
+  const m=S.q.filter(it=>it.t==='attack'||it.t==='ret');if(m.length)m.forEach(it=>{h+=nrow((it.t==='ret'?'Army home from ':'Army to ')+CD[it.iso].name,Math.ceil(it.left)+' days'+(it.t==='ret'?'':', fuel '+fmt(it.sup||0)+' a day'+(it.base?' (base)':'')))});else h+=nrow('Armies on the march','none');
   h+='<div class="sub">Bases abroad ('+nBase()+' of 3)</div>';Object.keys(bases()).forEach(b=>{const r=bases()[b];h+=nrow('Base in '+CD[b].name,(r.ready>S.day?'ready in '+(r.ready-S.day)+' days':'active')+' '+nbtn('Close','baseClose(\''+b+'\')'))});
   const cand=Object.values(CD).filter(c=>baseOk(c.iso)).slice(0,5);if(cand.length)cand.forEach(c=>{h+=nrow('Build in '+c.name+' (rel '+Math.round(S.rel[c.iso])+'%)',nbtn('Build ('+fmt(U*8)+')','baseBuild(\''+c.iso+'\')','gold'))});else h+='<p class="pt">Bases need an embassy and relations of 70% or more. Rivals of the host will dislike it.</p>'}
  if(tab==='aid'){h+='<div class="sub">Give help</div>'+nrow('Send 3,000 food ('+fmt(Math.round(U*1.5))+' coins)',nbtn('Choose','aidPick(\'food\')','teal'))+nrow('Send coins ('+fmt(U*3)+')',nbtn('Choose','aidPick(\'coins\')','teal'))+nrow('Lend '+fmt(U*5)+' for 120 days at 10%',nbtn('Choose','aidPick(\'loan\')','gold'))+'<p class="pt">Friends remember help and may stand by you in UN votes. Rivals take the gift and call it interference.</p>';
@@ -3956,7 +3965,7 @@ function relEv22(i,v){const o=S.rel[i]!==undefined?S.rel[i]:relBase(MY,i);S.rel[
 (function(){const _w=relWhy11;relWhy11=function(i){const r=_w.apply(this,arguments);try{const L=(S.rl22&&S.rl22[i])||[];const k=r.R.findIndex(x=>/^Past actions/.test(x[1]));let tot=0;const rows=L.slice(-4).map(x=>{tot+=x.v;return[Math.round(x.v*10)/10,x.src+' ('+dd10(x.d)+')']}).filter(x=>Math.abs(x[0])>=.5);if(k>=0){const rest=r.R[k][0]-Math.round(tot);r.R.splice(k,1,...rows);if(Math.abs(rest)>=1)r.R.push([rest,rest>0?'Slow drift toward the natural level':'Slow drift toward the natural level (loss)'])}}catch(e){}return r}})();
 if(location.hash==='#rel22b')setTimeout(()=>{try{S.name='T';S.pick=false;beginGame('EGY');closeModal();const m0=infoModal;infoModal=function(){};tickDay();S.rel.SAU=74;S.rel0.SAU=74;for(let i=0;i<5;i++)relEv22('SAU',-15);const a=S.rel.SAU;for(let i=0;i<200;i++)tickDay();const pre=document.createElement('pre');pre.textContent='REL22B '+JSON.stringify({after:a,d200:S.rel.SAU,why:relWhy11('SAU').R});document.body.appendChild(pre)}catch(e){document.body.innerHTML='<pre>REL22BERR '+e+'</pre>'}},1500);
 /* 4A: no relation/war/embargo lines in Political mode; tap a country to see only its links */
-(function(){const _b=buildRoutes;buildRoutes=function(){let L=_b();if(!S.mm10&&!S.rlayer){const sel=S.sel&&S.sel!==MY&&!S.pick?S.sel:null;L=L.filter(r=>r.kind==='trade'||r.kind==='army'||r.kind==='embargo'&&(r.a===MY||r.b===MY)&&false||(sel&&(r.a===sel||r.b===sel)))}
+(function(){const _b=buildRoutes;buildRoutes=function(){let L=_b();if(!S.mm10&&!S.rlayer){const sel=S.sel&&S.sel!==MY&&!S.pick?S.sel:null;L=L.filter(r=>r.kind==='trade'||r.kind==='army'||r.kind==='ret'||r.kind==='embargo'&&(r.a===MY||r.b===MY)&&false||(sel&&(r.a===sel||r.b===sel)))}
  return L};
  const m=document.getElementById('map');if(m)m.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-i]');const nh=t?t.dataset.i:null;if(S.hl22!==nh){S.hl22=nh;if(S.mm10)setTimeout(drawMap,0)}},true)})();
 /* item 8: war/diplomacy illustrations on the military cards */
