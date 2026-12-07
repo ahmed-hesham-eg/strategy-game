@@ -1424,7 +1424,21 @@ function gHold(){clearTimeout(GT);GT=setTimeout(gEnd,420)}
 /* the rect a gesture started with: other modules that map a pointer to the map must use this one while
    a gesture is open, because the live rect moves with the gesture matrix. */
 window.gestRect=function(el){if(GS)return{left:GS.r.l,top:GS.r.t};return el.getBoundingClientRect()};
+/* PERF (press window, 2026-12-08): the draw rebuilt the sea names, the country labels, the routes and
+   every country outline on every frame of a touch that had not moved the camera. On a 4x phone that was
+   117-132ms of JavaScript inside the 188-199ms a press took to reach its click handler, with 463
+   getBoundingClientRect calls in the press window against 0-11 in an idle window of the same length.
+   A frame that cannot have changed anything is now skipped.
+   Freshness is never inferred from the camera alone: mdSig() carries the camera, the viewport, the
+   selection and modes, the number of captured countries and the HUD signature, and mdDirty() is set by
+   every site that changes what the draw shows - a panel opening or closing, the alert, a resize. */
+window.mdDirty=1;
+function mdDirty(){window.mdDirty=1}
+function mdSig(){var n=0;try{n=Object.keys(S.cap||{}).length}catch(e){}var h='';try{h=window.hudSig138?window.hudSig138():''}catch(e){}
+ var al='';try{var _a=document.getElementById('alert10');if(_a)al=_a.style.display+'/'+_a.textContent}catch(e){}
+ return V.k+'|'+V.x+'|'+V.y+'|'+(MY||'')+'|'+(S.sel||'')+'|'+(S.pick?1:0)+'|'+(S.cmode?1:0)+'|'+(S.rmode?1:0)+'|'+n+'|'+h+'|'+al}
 function paintMap(){if(window.__lk!==undefined&&window.__lk!==V.k){clearTimeout(window.__rt);window.__rt=setTimeout(function(){var im=document.querySelector('#landlay image');if(im){im.style.opacity='0.999';requestAnimationFrame(function(){im.style.opacity=''})}},150)}window.__lk=V.k;try{var _st=document.querySelector('#start');if(window.loadLand&&(!_st||_st.classList.contains('gone')||getComputedStyle(_st).display==='none'))window.loadLand();}catch(e){}try{var _hi=document.getElementById('landhi'),_lo=document.getElementById('landlo');if(_hi&&_lo){if(!window.__lt0&&(!_st||_st.classList.contains('gone')||getComputedStyle(_st).display==='none')){window.__lt0=1}/* perf: the sixteen tiles were preloaded as Image() objects and then fetched a second time as SVG hrefs - 32 requests for 16 URLs, no cache hit. Create them once and count their own load events. */if(window.__lt0&&!_hi.childNodes.length){for(var _j=0;_j<4;_j++)for(var _i=0;_i<4;_i++){var _t=document.createElementNS('http://www.w3.org/2000/svg','image');var _yb=[0,1158,2316,3475,4633],_xb=[0,1800,3600,5400,7200];_t.onload=function(){window.__lt=(window.__lt||0)+1;if(window.__lt>=16){try{paintMap()}catch(e){}}};_t.onerror=function(){window.__lt=(window.__lt||0)+1};_t.setAttribute('href','assets/map/lt_'+_i+'_'+_j+'.jpg');_t.setAttribute('x',_xb[_i]);_t.setAttribute('y',(-501.94+_yb[_j]).toFixed(2));_t.setAttribute('width',_xb[_i+1]-_xb[_i]);_t.setAttribute('height',_yb[_j+1]-_yb[_j]);_t.setAttribute('preserveAspectRatio','none');_hi.appendChild(_t)}}var _all=(window.__lt||0)>=16;var _w=_all&&V.k>=0.5;if(_w!==(_hi.style.display!=='none')){_hi.style.display=_w?'':'none'}var _lh=_w&&_all;if(_lh!==(_lo.style.display==='none')){_lo.style.display=_lh?'none':''}}var _s1=document.getElementById('seaov'),_s2=document.getElementById('seaov2');if(_s1&&_s2){var _u=Math.max(0,Math.min(1,(V.k-1)/2));if(_u>0&&!_s2.getAttribute('href')&&!window.__s2){window.__s2=1;var _im2=new Image();_im2.onload=function(){_s2.setAttribute('href','assets/map/seaov2.png')};_im2.src='assets/map/seaov2.png'}_s1.setAttribute('opacity',((1-_u)*.85).toFixed(3));_s2.setAttribute('opacity',(_u*.55).toFixed(3))}var _sf=document.getElementById('landsoft');if(_sf){var _o=Math.max(0,Math.min(1,(V.k-1.8)/1.2))*.75;if(_o>.01){if(_sf.style.display==='none')_sf.style.display='';_sf.setAttribute('opacity',_o.toFixed(3))}else if(_sf.style.display!=='none')_sf.style.display='none'}}catch(e){}
+  const _ms=mdSig();if(!window.mdDirty&&_ms===window.__mdSig)return;window.mdDirty=0;window.__mdSig=_ms;
   const k=V.k;$('#world').setAttribute('transform','translate('+V.x+' '+V.y+') scale('+k+')');
   let o='';
   // own / captured outlines
@@ -2047,6 +2061,12 @@ function rtStep(t,force){if(!force&&(document.hidden||t-rtLast<40))return;rtLast
     let sx=1;const ca=Math.cos(a);if(ca<0&&r.kind!=='army'&&r.kind!=='war'){a+=Math.PI;sx=-1}
     c.el.setAttribute('transform','translate('+p[0].toFixed(1)+' '+p[1].toFixed(1)+')');
     if(c.cr)c.cr.setAttribute('transform','rotate('+(a*180/Math.PI).toFixed(0)+') scale('+sx+' 1)')}}
+/* invalidate the map draw at every site that changes what it shows */
+(function(){function md(){try{window.mdDirty=1}catch(e){}}
+ function w(n){try{var o=window[n];if(typeof o!=='function')return;window[n]=function(){var r=o.apply(this,arguments);md();return r}}catch(e){}}
+ ['fshow','fmodal','closeModal','backOne','setNav','openSheet','sheetPage'].forEach(w);
+ try{window.addEventListener('resize',md);window.addEventListener('orientationchange',md)}catch(e){}
+})();
 (function loop(t){requestAnimationFrame(loop);rtStep(t)})(0);
 /* ---- game events that react to play ---- */
 function evOpen(){return F2.style.display==='block'}
