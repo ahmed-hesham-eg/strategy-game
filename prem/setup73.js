@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('setup73.js@20261207260000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('setup73.js@20261207270000');/*bld*/
 /* MA 3 parity: the ATTACK SETUP screen, reshaped to Ahmed's own recording (catalogue
    MA3_AHMED_RECORDING_ATTACK_01, frames a_071 and a_075). Decision 78 in DECISIONS.md.
    SEEN in the footage and built to it: the two-sided header with both flags and names, a comparison bar
@@ -36,7 +36,10 @@ try{var st=document.createElement('style');st.id='s73css';st.textContent=[
 ].join('');document.head.appendChild(st)}catch(e){}
 var RA0=window.renderAttack;
 var UP0=window.atUpd;
-var GO0=window.atGo;
+/* No captured copy of window.atGo is kept: the confirmation and Instantly used to call a GO0 snapshot taken when
+   this script loaded, so a wrapper or an instrument installed on window.atGo afterwards never ran on a confirmed
+   attack (a gate counting atGo calls read 0 while the order was really queued). Both call the live function, so
+   the chain this script was written to preserve still runs and later patches are not bypassed. */
 var AD0=window.atkDays;
 
 /* ---------------- the cost: one sum, and four charges taken off it ----------------
@@ -190,7 +193,7 @@ function go(){
  fmodal(mdl(h,'min(460px,calc(100% - 16px))'));
 }
 function un(){closeModal();openNation('un')}
-window.SET73.send=function(){closeModal();GO0.apply(window,arguments)};
+window.SET73.send=function(){closeModal();window.atGo.apply(window,arguments)};
 /* Attack on the confirmation runs the whole chain that was there before, so every rule it already
    enforced (a reason for war, aggression, support) still runs after the player says yes. */
 
@@ -200,7 +203,7 @@ function rush(){
  if(!atPower()){toast('Send at least one unit');return}
  if(!canPay({coins:cs.coins,oil:cs.oil})){toast('Not enough coins or oil for this attack');return}
  if(S.gems<gm){toast('Not enough gems: Instantly needs '+gm+', you have '+Math.floor(S.gems));return}
- S.gems-=gm;GO0.apply(window,arguments);
+ S.gems-=gm;window.atGo.apply(window,arguments);
  var it=S.q.filter(function(x){return x.t==='attack'&&x.iso===AT.iso}).pop();
  if(it){S.q=S.q.filter(function(x){return x!==it});it.left=0;resolveAttack(it)}
  updHUD();
@@ -309,5 +312,76 @@ if(/^#p3t73a$/.test(location.hash)){setTimeout(function(){
  }catch(e){out.err.push('threw: '+e)}
  P3.report('#p3t73a',out);
 },1500)}
+
+/* ---------------- gate: the button, the climb and the confirmation's own chain ----------------
+   #p3t73b answers the three faults reported against this screen with dispatched events, at whatever viewport the
+   page is opened in:
+   1. the unit up-button climbs to the whole army and STAYS there - it used to reset the row to 0 on the tap after
+      full, so a player who tapped once too often sent nothing and the Attack button read unavailable;
+   2. the unavailable button is dimmed by its own inline opacity, not forced back up to .8 by a stylesheet;
+   3. a confirmed attack runs the LIVE window.atGo, so a gate that counts atGo calls sees the order go through
+      (it used to call a snapshot taken when this script loaded, and every counter read 0 while the order queued).
+   It also dispatches the eight event types the screen must still answer to and checks none of the rows spill. */
+if(/^#p3t73b$/.test(location.hash)){setTimeout(function(){
+ var out={err:[]};
+ function tap(el,type){
+  if(!el){out.err.push('nothing to tap for '+(type||'click'));return}
+  el.dispatchEvent(new MouseEvent(type||'click',{bubbles:true,cancelable:true,view:window}))
+ }
+ function f2(){return document.getElementById('f2')}
+ function f2title(){return ((f2().querySelector('.bn span')||{}).textContent||'')}
+ function btn(re){var b=[].filter.call(f2().querySelectorAll('.mfoot .btn'),function(x){return re.test(x.textContent)});return b[0]}
+ try{
+  window.__n154=0;var G=window.atGo;window.atGo=function(){window.__n154++;return G.apply(this,arguments)};
+  P3.testGame('EGY');var s=document.getElementById('start');if(s){s.style.display='none';s.classList.add('gone')}
+  closeModal();[].forEach.call(document.querySelectorAll('.dlg'),function(d){d.remove()});
+  S.hoff=1;S.speed=0;S.q=[];S.cbok47=1;S.coins=1e6;S.res.oil=1e6;S.units.inf=167501;
+  AT={iso:'LBY',u:{}};window.renderAttack();
+  var at=document.querySelector('.atk'),go1=document.getElementById('atgo');
+  out.open=!!at;out.btn=!!go1;
+  if(!at||!go1){out.err.push('the attack screen or its button did not render');P3.report('#p3t73b',out);return}
+  out.vw=innerWidth;out.vh=innerHeight;
+  /* 2. the unavailable button */
+  atUpd();
+  out.op0={inline:go1.style.opacity,computed:getComputedStyle(go1).opacity,sub:(go1.querySelector('.sub')||{}).textContent};
+  if(out.op0.inline!=='0.5')out.err.push('an empty selection does not set the button to .5 (inline "'+out.op0.inline+'")');
+  if(out.op0.computed!=='0.5')out.err.push('the stylesheet forces the unavailable button to '+out.op0.computed+' instead of .5');
+  if(!/Pick units/.test(out.op0.sub||''))out.err.push('the empty button does not say "Pick units" (reads "'+out.op0.sub+'")');
+  tap(go1);out.tap0={modal:f2().style.display,n:window.__n154,q:S.q.length};
+  if(out.tap0.modal!=='none'||out.tap0.q!==0)out.err.push('a tap with no units opened something or queued an order');
+  /* 1. the climb, ten taps to the whole army and one more that must not wrap */
+  var up=at.querySelector('.urow .upbtn');
+  var climb=[];
+  for(var i=0;i<11;i++){tap(up);climb.push(AT.u.inf||0)}
+  out.climb=climb;
+  if(climb[9]!==167501)out.err.push('ten taps reach '+climb[9]+' instead of the whole 167501');
+  if(climb[10]!==167501)out.err.push('the eleventh tap takes the row to '+climb[10]+' instead of staying at 167501');
+  if(atPower()!==335002)out.err.push('the power reads '+atPower()+' instead of 335002 at the whole army');
+  out.opFull={inline:go1.style.opacity,computed:getComputedStyle(go1).opacity};
+  if(out.opFull.computed!=='1')out.err.push('a full army still reads '+out.opFull.computed+' opacity');
+  var seen={},E=['pointerdown','pointerup','mousedown','mouseup','click','touchstart','touchend','keydown'];
+  E.forEach(function(t){document.addEventListener(t,function(){seen[t]=(seen[t]||0)+1},true)});
+  E.forEach(function(t){go1.dispatchEvent(new Event(t,{bubbles:true,cancelable:true}))});
+  out.ev8=E.filter(function(t){return seen[t]}).length;
+  if(out.ev8!==8)out.err.push('only '+out.ev8+' of the eight event types reached the screen');
+  var q0=S.q.length,c0=S.coins;
+  tap(go1);
+  out.confirm={title:f2title(),n:window.__n154,q:S.q.length};
+  if(!/^Attack /.test(out.confirm.title))out.err.push('the tap opened "'+out.confirm.title+'" instead of the confirmation');
+  if(out.confirm.n!==0||out.confirm.q!==q0)out.err.push('the first tap already ran atGo or queued an order');
+  tap(btn(/^Attack$/));
+  out.send={n:window.__n154,q:S.q.length,iso:(S.q[S.q.length-1]||{}).iso,coins:c0-S.coins,modal:f2().style.display};
+  if(out.send.n!==1)out.err.push('the confirmed Attack moved the atGo counter to '+out.send.n+' instead of 1');
+  if(out.send.q!==q0+1)out.err.push('the confirmed Attack queued '+out.send.q+' orders instead of '+(q0+1));
+  if(out.send.iso!=='LBY')out.err.push('the queued order is for '+out.send.iso);
+  if(!(out.send.coins>0))out.err.push('the confirmed attack charged no coins');
+  out.spill=0;
+  [].forEach.call(document.querySelectorAll('.atk .urow,.atk .afoot,.atk .ucols'),function(r){
+   if(r.scrollWidth>r.clientWidth+1)out.spill++
+  });
+  if(out.spill)out.err.push(out.spill+' row(s) spill past their box at '+innerWidth+'x'+innerHeight);
+ }catch(e){out.err.push('threw: '+e)}
+ P3.report('#p3t73b',out);
+},1800)}
 
 })();

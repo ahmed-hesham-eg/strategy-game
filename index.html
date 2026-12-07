@@ -729,7 +729,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
-<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261207260000"><script src="prem/early60.js?v=20261207260000"></script><!--/early60-->
+<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261207270000"><script src="prem/early60.js?v=20261207270000"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
@@ -6772,7 +6772,7 @@ window.peaceRow74=function(p,cls){const d=document.createElement('div');d.classN
 /* fix50: attack screen, force vs defence next to the Attack button (red under half), arrow adds 10% of stock */
 (function(){try{const _au8=atUpd;atUpd=function(){const r=_au8.apply(this,arguments);try{const od=document.getElementById('atodds'),ft=document.querySelector('.afoot'),go=document.getElementById('atgo');if(od&&ft&&go){let e=document.getElementById('atf50');if(!e){e=document.createElement('div');e.id='atf50';e.style.cssText='flex:1;font:700 13px system-ui,sans-serif;text-align:center;padding:0 6px;line-height:1.25';ft.insertBefore(e,ft.querySelector('.btn.teal')||go)}
 const m=/(?:Sent|Your attack) force (\S+) vs defending force (\S+)/.exec(od.textContent);const p=atPower();if(!p||!m){e.textContent='Pick units to send';e.style.color=''}else{const c=CD[AT.iso],pw=p*(1+rbonus('war')+S.callBonus),d=c.army*1.25,low=pw<d*.5;e.textContent='Your force: '+m[1]+' vs their defence: '+m[2]+(low?'. Likely to lose.':'');e.style.color=low?'#c0291a':'#1f5a2a'}}}catch(x){}return r};
-document.addEventListener('click',function(ev){try{const u=ev.target.closest&&ev.target.closest('.upbtn');if(!u||!document.querySelector('.atk'))return;const mm=/atSet\('(\w+)'/.exec(u.getAttribute('onclick')||'');if(!mm)return;ev.stopImmediatePropagation();ev.preventDefault();const id=mm[1],st=S.units[id]||0,cur=AT.u[id]||0,step=Math.max(1,Math.ceil(st*.1));atSet(id,cur>=st?0:Math.min(st,cur+step))}catch(x){}},true)}catch(e){}})();
+document.addEventListener('click',function(ev){try{const u=ev.target.closest&&ev.target.closest('.upbtn');if(!u||!document.querySelector('.atk'))return;const mm=/atSet\('(\w+)'/.exec(u.getAttribute('onclick')||'');if(!mm)return;ev.stopImmediatePropagation();ev.preventDefault();const id=mm[1],st=S.units[id]||0,cur=AT.u[id]||0,step=Math.max(1,Math.ceil(st*.1));atSet(id,Math.min(st,cur+step))}catch(x){}},true)}catch(e){}})();
 /* fix50: country card header keeps the relations chip on the same row (no wrap, no 9px jump), army stat explains itself */
 (function(){try{const _rs9=renderSheet;renderSheet=function(){const r=_rs9.apply(this,arguments);try{const st=document.querySelector('.sheet .stats,.mdl .stats');if(st&&st.querySelector('.emb33')){st.style.flexWrap='nowrap';st.style.gap='6px';st.style.justifyContent='center';[...st.children].forEach(function(x){x.style.marginRight='0';x.style.flex='0 1 auto';x.style.whiteSpace='nowrap'});const el=st.querySelector('.emb33');if(el)el.style.padding='0 6px'}}catch(e){}return r}}catch(e){}})();
 /* fix50: Hostile tab tile reads "Attack" while already at war with that country */
@@ -6795,7 +6795,7 @@ if(typeof openWar18==='function'){const _o=openWar18;openWar18=function(){_o.app
 (function(){const s=document.createElement('style');s.textContent='.mdl .sel{height:auto!important;min-height:30px;padding-top:3px!important;padding-bottom:3px!important;line-height:1.15!important;overflow:visible!important}';document.head.appendChild(s)})();
 /* embassy/treaty completion mail + Arabic "5 d." bidi (lane1) */
 (function(){try{
-const st=document.createElement('style');st.textContent='.btn .sub,.btn.two .sub{direction:ltr;unicode-bidi:isolate}#atgo{min-width:132px;height:auto;min-height:44px}#atgo .sub{font-size:12px;white-space:nowrap}#atgo[style*="opacity"]{opacity:.8!important}#atgo[style*="opacity"] .sub{color:#7a1a10;font-weight:700}';document.head.appendChild(st);
+const st=document.createElement('style');st.textContent='.btn .sub,.btn.two .sub{direction:ltr;unicode-bidi:isolate}#atgo{min-width:132px;height:auto;min-height:44px}#atgo .sub{font-size:12px;white-space:nowrap}#atgo[style*="opacity"] .sub{color:#7a1a10;font-weight:700}';document.head.appendChild(st);
 const _f=finish;finish=function(it){const a=it&&it.t==='act'&&!it.off&&['embassy','pact','alliance','trade','research'].includes(it.k);let had=0,rf=0;
  if(a){const A=ACTS.find(x=>x.k===it.k);had=A&&A.flag?!!fl(it.iso)[A.flag]:0;rf=S.refus||0}
  const r=_f.apply(this,arguments);
@@ -6819,7 +6819,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261207260000';
+window.BUILD50='20261207270000';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -7351,7 +7351,7 @@ window.addEventListener('load',function(){var t0=Date.now(),go=false;
 
 
 
-<!--map3--><script src="map3/map3.js?v=20261207260000"></script><script src="map3/dossier3.js?v=20261207260000"></script><script src="map3/fix3.js?v=20261207260000"></script><!--/map3-->
+<!--map3--><script src="map3/map3.js?v=20261207270000"></script><script src="map3/dossier3.js?v=20261207270000"></script><script src="map3/fix3.js?v=20261207270000"></script><!--/map3-->
 
 
 
@@ -8310,18 +8310,18 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END--><script src="prem/p3.js?v=20261207260000"></script>
-<script src="prem/nuc65.js?v=20261207260000"></script>
-<script src="prem/res71.js?v=20261207260000"></script>
-<script src="prem/battle73.js?v=20261207260000"></script>
-<script src="prem/setup73.js?v=20261207260000"></script>
-<script src="prem/occ74.js?v=20261207260000"></script>
+</script><!--L4-END--><script src="prem/p3.js?v=20261207270000"></script>
+<script src="prem/nuc65.js?v=20261207270000"></script>
+<script src="prem/res71.js?v=20261207270000"></script>
+<script src="prem/battle73.js?v=20261207270000"></script>
+<script src="prem/setup73.js?v=20261207270000"></script>
+<script src="prem/occ74.js?v=20261207270000"></script>
 
 
 
 
 
-<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261207260000"><script src="prem/ui70.js?v=20261207260000"></script><!--/UI70-->
+<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261207270000"><script src="prem/ui70.js?v=20261207270000"></script><!--/UI70-->
 
 
 
@@ -10122,7 +10122,7 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207260000"><link rel="stylesheet" href="prem/kit60.css?v=20261207260000"><link rel="stylesheet" href="prem/look1.css?v=20261207260000"><script src="prem/strings_en.js?v=20261207260000"></script><script src="prem/prem_data.js?v=20261207260000"></script><script src="prem/prem60.js?v=20261207260000"></script><script src="prem/kit60.js?v=20261207260000"></script><script src="prem/end60.js?v=20261207260000"></script><script src="prem/sum13.js?v=20261207260000"></script><script src="prem/ma3b.js?v=20261207260000"></script><script src="prem/un80.js?v=20261207260000"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207270000"><link rel="stylesheet" href="prem/kit60.css?v=20261207270000"><link rel="stylesheet" href="prem/look1.css?v=20261207270000"><script src="prem/strings_en.js?v=20261207270000"></script><script src="prem/prem_data.js?v=20261207270000"></script><script src="prem/prem60.js?v=20261207270000"></script><script src="prem/kit60.js?v=20261207270000"></script><script src="prem/end60.js?v=20261207270000"></script><script src="prem/sum13.js?v=20261207270000"></script><script src="prem/ma3b.js?v=20261207270000"></script><script src="prem/un80.js?v=20261207270000"></script><!--/prem60-->
 <style id="xb83">/* pk83: the X sits inside the dialog box instead of hanging off the corner, where an ancestor clipped it and the top bar took the press. Last rule in the page, so it wins over the corner offsets set earlier. */
 html body .dlg .xb,html body .dlg.sheet>.xb{top:6px!important;right:6px!important}
 @media (max-width:600px){

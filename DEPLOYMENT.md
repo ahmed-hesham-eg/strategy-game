@@ -12,6 +12,7 @@
 - After every conflict resolution, grep the served output for one string the merged side adds, before committing. A whole-file `--ours` resolution drops the other side's added lines silently: on the war merge it removed the new `occ74` script tag and the annex string from `index.html`, and only a grep for `occ74` caught it.
 
 - Screenshots come from `tests/cdp.py`, whose Chrome launch passes `--hide-scrollbars`. That flag hides every scrollbar in every render, so a missing scrollbar on a screenshot proves nothing about the page: check the scrollbar in the DOM or re-render with `--hide-scrollbars` removed from that launch line before reporting one missing.
+- A screenshot or a measurement waits for the page to settle, because two things land late: the sheet's photo map arrives asynchronously, and a modal fades in over 60ms (`.ov.dim.in60`). A frame shot the instant after a tap catches a half-transparent modal - the attack confirmation was read as see-through at 390 until the same shot was retaken a second later - and a count taken then catches placeholder cards. So: wait about a second after the tap, and require every `.th img` (sheet) or `.atk img` (attack screen) to report `naturalWidth>0` before treating a frame as the shippable state.
 
 ## The sheet's skin is prem/look1.css, and it wins with :not(#z)
 
