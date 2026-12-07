@@ -169,7 +169,7 @@ function info(){
  var parts=UNITS.filter(function(u){return (AT.u[u.id]||0)>0});
  var s=sumOf();
  var h='<div class="bn"><span>Attack cost</span></div><div class="mbody" style="max-height:56vh;overflow:auto">'
-  +'<p class="pt" style="font-size:12px">The cost is the sum of every type you send multiplied by that type\'s price. Gold is 1% of that one sum; the other lines below are what this build already charges on top of it.</p>'
+  +'<p class="pt" style="font-size:12px">The cost is the sum of every type you send multiplied by that type\'s price. Coins are 1% of that one sum; the other lines below are what this build already charges on top of it.</p>'
   +(parts.length?parts.map(function(u){return '<div class="row" style="height:28px"><span>'+u.n+' '+fmt(AT.u[u.id])+' \u00d7 '+u.pw+'</span><span>'+fmt(AT.u[u.id]*u.pw)+'</span></div>'}).join('')
      +'<div class="row" style="height:28px"><b>Sum</b><b>'+fmt(s)+'</b></div>'
      :'<p class="pt" style="font-size:12px">No units chosen yet.</p>')
