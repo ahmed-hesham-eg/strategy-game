@@ -2022,8 +2022,8 @@ function newGame(){enterPick()}
 const _ns=newState;function govInit(s){s.min={eco:1,def:1,for:1,hea:1,sec:1};s.appr=62;s.taxr=20;s.opp=45;s.cd={};s.warw=0;s.mu=Math.max(8,Math.round((s.taxes||11)*.05));s.pop0=s.pop;return s}
 newState=function(){return govInit(_ns())};govInit(S);
 
-function elecGen(){let g=0;BLD.filter(b=>b.cat==='p').forEach(b=>g+=S.bcnt[b.id]*b.elec);return g*((S.bo&&S.bo.left>0)?1-S.bo.loss:1)}
-function elecUse(){let u=S.baseLoad*(S.pop/(S.pop0||S.pop));BLD.filter(b=>b.cat!=='p').forEach(b=>u+=S.bcnt[b.id]*b.use);return u}
+function elecGen(){let g=0;BLD.filter(b=>b.cat==='p').forEach(b=>g+=(S.bcnt[b.id]||0)*b.elec);return g*((S.bo&&S.bo.left>0)?1-S.bo.loss:1)}
+function elecUse(){let u=S.baseLoad*(S.pop/(S.pop0||S.pop));BLD.filter(b=>b.cat!=='p').forEach(b=>u+=(S.bcnt[b.id]||0)*b.use);return u}
 function surplus(){return Math.round((elecGen()-elecUse())*100)/100}
 function powerF(){const u=elecUse();return u<=0?1:Math.min(1,elecGen()/u)}
 function laborNeed(){let n=0;BLD.filter(b=>b.cat!=='p').forEach(b=>n+=S.bcnt[b.id]*b.use);return n}
@@ -5958,6 +5958,12 @@ Object.keys(CD).forEach(iso=>{CD[iso].dep=depCalc22(iso)});CD.EGY.dep=['concrete
  window.LL22=LL;
  function ens(){try{BLD.forEach(b=>{if(S.bcnt&&typeof S.bcnt[b.id]!=='number')S.bcnt[b.id]=0;if(S.bq&&typeof S.bq[b.id]!=='number')S.bq[b.id]=0})}catch(e){}}
  window.ensB22=ens;
+  /* The boot state is built by S=newState() at line ~1207, long before this block and the space programme
+     push their buildings into BLD, so it holds a count for 20 of the 34 and elecUse read NaN on the Power
+     card of a first load (9316/NaN, Workers NaN%). Seed what the boot state is missing from each building's
+     own start, once, now that BLD is complete. ens() is left as it is: it fills a loaded save's gaps with 0,
+     and granting an old save fourteen buildings it never paid for would be a different bug. */
+  try{if(S&&S.bcnt)BLD.forEach(function(b){if(typeof S.bcnt[b.id]!=='number')S.bcnt[b.id]=b.start;if(S.bq&&typeof S.bq[b.id]!=='number')S.bq[b.id]=0;if(S.bc&&typeof S.bc[b.id]!=='number')S.bc[b.id]=b.start})}catch(e){}
  const _td=tickDay;tickDay=function(){ens();if(!S.over&&MY){try{const c=S.bcnt;if(S.rcur&&c.lab)S.rcur.left-=Math.min(.3,.03*c.lab);if(S.rcur2&&c.lab)S.rcur2.left-=Math.min(.3,.03*c.lab);if(c.barracks)S.units.inf+=25*c.barracks;if(c.airbase&&S.day%10===0)S.units.heli+=c.airbase;if(c.embassy){const g=Math.min(.04,.004*c.embassy);for(const i in CD){if(i!==MY&&!S.cap[i]&&S.rel[i]!==undefined)S.rel[i]=Math.min(100,S.rel[i]+g)}}}catch(e){}}_td()};
  const _bb=beginGame;beginGame=function(){const r=_bb.apply(this,arguments);try{ens();const lock=LL.has(MY);if(!lock&&!S.bcnt.port)S.bcnt.port=2;if(lock){S.bcnt.port=0;S.bcnt.shipyard=0}}catch(e){}return r};
  const _bl=blocked15;blocked15=function(iso){const w=_bl(iso);if(w)return w;try{const adj=((window.ADJ22||{})[MY]||[]).includes(iso);if(adj)return '';ens();if(!S.bcnt.port)return 'Needs a port or a land border. Build a Port.';if(LL.has(iso))return CD[iso].name+' has no coast and no land border with you.'}catch(e){}return ''};

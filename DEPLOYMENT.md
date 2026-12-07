@@ -75,3 +75,23 @@ Worked example, qty-feedback on 890000: base 80bfb15, head b1313ee, one content 
 index.html and a set of marker-only edits across the shipped scripts. The normalise-and-drop step
 removed every stamp-only hunk; `git apply -3` then applied the content hunk cleanly; `bump.sh`
 restamped the tree to 20261207890000 and sw_gate passed.
+
+## A state built before its inputs are complete
+
+`S=newState()` runs at the top of the inline block, and two IIFEs much later in the same file push
+fourteen more buildings into `BLD` (the space programme's spaceport, and the build22 list: bakery,
+foodproc, meat, sugar, refinery, bank, port, shipyard, railhub, lab, barracks, airbase, embassy). The
+boot state was therefore built against a 20-entry `BLD`, held a count for 20 of the 34 buildings, and
+`elecUse()` summed `undefined*use` into NaN: a first load read Power "9316/NaN" and Workers "NaN%".
+Nothing re-seeded. It survived five days because every test and every audit starts by loading a save
+or pressing New Game, and both of those call `newState()` again - after the pushes - so the only
+broken path was the one nobody started from.
+
+A state constructor that reads a list at call time is only as complete as the list is at that moment.
+Either build the state after the last thing that extends the list, or seed what it missed once the
+list is complete; do not rely on the readers to be defensive. A `||0` in a readout is a guard, not a
+fix: with the guard alone and no seeding the same tile reads 9316/9297, a plausible number that hides
+fourteen buildings' worth of consumption, and Workers stays NaN%. `tests/boot_state.py` exists for
+this class and asserts on a genuinely fresh boot - count against `BLD.length`, no missing id, finite
+generation and use, no NaN on the Government sheet, the guard still standing with two counts deleted,
+and New Game unaffected.
