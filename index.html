@@ -745,7 +745,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
-<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261207880000"><script src="prem/early60.js?v=20261207880000"></script><!--/early60-->
+<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261207890000"><script src="prem/early60.js?v=20261207890000"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
@@ -1449,7 +1449,7 @@ function openBonus(){infoModal('Bonuses','<p class="pt">Economy research: +'+Mat
 let BM={id:'thermal',q:1};
 function openBuildModal(id){BM={id,q:1};renderBM()}
 function bmCost(){const b=BYID[BM.id],c={};for(const r in b.cost)c[r]=b.cost[r]*BM.q;return c}
-function bmUpd(){renderBM();const e=$('#bmq');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}}
+function bmUpd(){renderBM();const e=$('#bmq');if(e){e.focus();if(e.type!=='number'&&e.setSelectionRange){try{e.setSelectionRange(e.value.length,e.value.length)}catch(x){}}}}
 function bmMax(){const b=BYID[BM.id];let n=999;for(const r in b.cost)n=Math.min(n,Math.floor(S.res[r]/b.cost[r]));BM.q=Math.max(1,n);renderBM()}
 function doBuild(inst){const b=BYID[BM.id],cost=bmCost(),gm=bgems(b,BM.q);if(!canPay(cost)){const sh=Object.keys(cost).filter(r=>(r==='coins'?S.coins:S.res[r])<cost[r]).map(r=>'Need '+fmt(cost[r])+' '+(r==='coins'?'coins':RNAME[r]||r)+', have '+fmt(Math.floor(r==='coins'?S.coins:S.res[r]||0)));toast(sh.join('. ')+'. Tap + to buy more.');return}if(inst){const _rb=rushBlock50();if(_rb){toast(_rb);return}const _rg=rushCost50('build');if((S.res.gold||0)<_rg){toast('Not enough gold: need '+_rg+', have '+Math.floor(S.res.gold||0)+' (rush costs 1.5 gold per build-day, more for larger orders)');return}}
   pay(cost);if(inst){S.res.gold-=rushCost50('build');S.rushCd=S.day+20;S.bcnt[b.id]+=BM.q;toast(b.n+' x'+BM.q+' built (rushed)')}else{S.q.push({t:'build',id:b.id,qty:BM.q,left:b.days});S.bq[b.id]=(S.bq[b.id]||0)+BM.q;toast(b.n+' started: '+b.days+' days')}
@@ -1500,7 +1500,7 @@ let TU={id:'tank',q:1};
 function openTrain(id){TU={id,q:1};renderTrain()}
 function tuCost(){const u=UBYID[TU.id],c={coins:u.coin*TU.q};for(const e in u.eq)c[e]=u.eq[e]*TU.q;return c}
 function tuDays(){const u=UBYID[TU.id];return u.d+Math.floor(Math.log10(TU.q+1)*2)}
-function tuUpd(){renderTrain();const e=$('#tuq');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}}
+function tuUpd(){renderTrain();const e=$('#tuq');if(e){e.focus();if(e.type!=='number'&&e.setSelectionRange){try{e.setSelectionRange(e.value.length,e.value.length)}catch(x){}}}}
 function tuMax(){const u=UBYID[TU.id];let n=Math.floor(S.coins/u.coin);for(const e in u.eq)n=Math.min(n,Math.floor(S.res[e]/u.eq[e]));TU.q=Math.max(1,n);renderTrain()}
 function doTrain(inst){const cost=tuCost(),dd=tuDays(),gm=Math.max(1,Math.ceil(dd*.9));if(!canPay(cost)){toast('Not enough coins or equipment');return}if(inst){const _rb=rushBlock50();if(_rb){toast(_rb);return}const _rg=rushCost50('train');if((S.res.gold||0)<_rg){toast('Not enough gold: need '+_rg+', have '+Math.floor(S.res.gold||0)+' (rush costs 1.2 gold per training-day, more for larger batches)');return}}pay(cost);const u=UBYID[TU.id];
   if(inst){S.res.gold-=rushCost50('train');S.rushCd=S.day+20;S.units[u.id]+=TU.q;if(u.id==='tank')S.trained.tank+=TU.q;toast(TU.q+' '+u.n+' trained')}else{S.q.push({t:'train',id:u.id,qty:TU.q,left:dd});S.bq['u'+u.id]=(S.bq['u'+u.id]||0)+TU.q;toast('Training: '+dd+' days')}closeModal();updHUD();refreshOpen()}
@@ -1508,7 +1508,7 @@ function doTrain(inst){const cost=tuCost(),dd=tuDays(),gm=Math.max(1,Math.ceil(d
 let AT={iso:'CAN',u:{}};
 function atkDays(iso){return Math.max(2,Math.min(12,Math.round(dist(iso)/110)))}
 function openAttack(iso){AT={iso,u:{}};renderAttack()}
-function atSet(id,v,fromInput){v=Math.max(0,Math.min(S.units[id],Math.floor(+v||0)));AT.u[id]=v;const s=$('#as_'+id);if(s)s.value=v;const n=$('#an_'+id);if(n&&!fromInput)n.value=v;atUpd()}
+function atSet(id,v,fromInput){const cap=Math.max(0,S.units[id]||0),want=Math.floor(+v||0);v=Math.max(0,Math.min(cap,want));AT.u[id]=v;const s=$('#as_'+id);if(s)s.value=v;const n=$('#an_'+id);if(n&&!fromInput)n.value=v;atUpd();/* the clamp is the units you own, and it says so instead of silently rewriting a typed number */if(fromInput&&want>cap)toast('You have '+fc(cap)+' '+((UBYID[id]&&UBYID[id].n)||id)+': that is the most you can send')}
 function atPower(){let p=0;UNITS.forEach(u=>p+=(AT.u[u.id]||0)*u.pw);return p}
 function atCost(){const p=atPower();return{coins:Math.ceil(p*.01),oil:Math.ceil(p*.002)}}
 function atGo(){const p=atPower();if(!p){toast('Send at least one unit');return}const cs=atCost();if(!canPay({coins:cs.coins,oil:cs.oil})){toast('Not enough coins or oil for this attack');return}
@@ -6654,9 +6654,15 @@ trDays=function(){const d=dist(TR.iso)||0;return Math.max(2,Math.min(30,Math.rou
  m.insertAdjacentHTML('afterbegin','<div class="row tr50"><span>Delivery:</span><span class="rv">'+dd+' days</span></div><div class="row tr50"><span>Your stock of '+(RNAME[TR.res]||TR.res)+':</span><span class="rv">'+fmt(have)+' &rarr; '+fmt(have+q)+' after delivery</span></div>')}catch(e){}}})();
 /* fix50: unaffordable actions: grey buttons plus a red "Not enough" line that names what is missing */
 function gate50(cost,sel){try{const miss=[];for(const r in cost){const have=r==='coins'?S.coins:S.res[r]||0;if(have<cost[r])miss.push('Not enough '+(r==='coins'?'coins':(RNAME[r]||r))+' (need '+fmt(Math.ceil(cost[r]))+', have '+fmt(Math.floor(have))+')')}
- if(!miss.length)return;const bs=[...document.querySelectorAll('#f2 .btn.two,#f1 .btn.two')].filter(b=>/^(runAct|doBuild|doTrade|doTrain)\(/.test(b.getAttribute('onclick')||''));if(!bs.length||document.querySelector('.un50'))return;
- bs.forEach(b=>{b.style.filter='grayscale(1)';b.style.opacity='.55';b.setAttribute('aria-disabled','true');b._miss50=miss.join('. ')});
- const p=bs[0].parentNode;p.insertAdjacentHTML('beforebegin','<div class="un50" style="color:#b01818;font-weight:700;font-size:12px;text-align:center;padding:4px 8px;background:#fbe9e7;border-radius:6px;margin:4px 8px">'+miss.join('. ')+'</div>')}catch(e){}}
+ const bs=[...document.querySelectorAll('#f2 .btn.two,#f1 .btn.two')].filter(b=>/^(runAct|doBuild|doTrade|doTrain)\(/.test(b.getAttribute('onclick')||''));
+ /* the line and the grey are rewritten on every call, not written once and left: a dialog that repaints its
+    numbers in place would otherwise keep the figure it was first given after the cost changed under it */
+ const want=miss.join('. '),old=document.querySelector('.un50');
+ if(!miss.length){if(old)old.remove();bs.forEach(b=>{if(b._miss50){b.style.filter='';b.style.opacity='';b.removeAttribute('aria-disabled');b._miss50=null}});return}
+ if(!bs.length)return;
+ bs.forEach(b=>{b.style.filter='grayscale(1)';b.style.opacity='.55';b.setAttribute('aria-disabled','true');b._miss50=want});
+ if(old){if(old.textContent!==want)old.textContent=want}
+ else{const p=bs[0].parentNode;p.insertAdjacentHTML('beforebegin','<div class="un50" style="color:#b01818;font-weight:700;font-size:12px;text-align:center;padding:4px 8px;background:#fbe9e7;border-radius:6px;margin:4px 8px">'+want+'</div>')}}catch(e){}}
 if(!window._grey50){window._grey50=1;document.addEventListener('click',function(e){try{const t=e.target&&e.target.closest?e.target.closest('.btn.two[aria-disabled="true"]'):null;if(t&&t._miss50){e.preventDefault();e.stopPropagation();toast(t._miss50)}}catch(_){}},true)}
 window.gateRun50=function(){try{if(document.querySelector('.un50'))return;const b=[...document.querySelectorAll('#f2 .btn.two,#f1 .btn.two')].map(x=>x.getAttribute('onclick')||'').find(x=>/^(runAct|doBuild|doTrade|doTrain)\(/.test(x));if(!b)return;
  if(b[2]==='B'){gate50(bmCost())}else if(/^doBuild/.test(b))gate50(bmCost());else if(/^doTrade/.test(b))gate50({coins:trPrice()});else if(/^doTrain/.test(b))gate50(tuCost());else{const m=/runAct\('([^']+)',(\d)/.exec(b);if(m){const a=ACTS.find(x=>x.k===m[1]),c=CD[SH.iso];gate50(m[2]==='1'?{}:actCost(a,c))}}
@@ -6928,7 +6934,9 @@ window.peaceRow74=function(p,cls){const d=document.createElement('div');d.classN
 /* fix50: attack screen, force vs defence next to the Attack button (red under half), arrow adds 10% of stock */
 (function(){try{const _au8=atUpd;atUpd=function(){const r=_au8.apply(this,arguments);try{const od=document.getElementById('atodds'),ft=document.querySelector('.afoot'),go=document.getElementById('atgo');if(od&&ft&&go){let e=document.getElementById('atf50');if(!e){e=document.createElement('div');e.id='atf50';e.style.cssText='flex:1;font:700 13px system-ui,sans-serif;text-align:center;padding:0 6px;line-height:1.25';ft.insertBefore(e,ft.querySelector('.btn.teal')||go)}
 const m=/(?:Sent|Your attack) force (\S+) vs defending force (\S+)/.exec(od.textContent);const p=atPower();if(!p||!m){e.textContent='Pick units to send';e.style.color=''}else{const c=CD[AT.iso],pw=p*(1+rbonus('war')+S.callBonus),d=c.army*1.25,low=pw<d*.5;e.textContent='Your force: '+m[1]+' vs their defence: '+m[2]+(low?'. Likely to lose.':'');e.style.color=low?'#c0291a':'#1f5a2a'}}}catch(x){}return r};
-document.addEventListener('click',function(ev){try{const u=ev.target.closest&&ev.target.closest('.upbtn');if(!u||!document.querySelector('.atk'))return;const mm=/atSet\('(\w+)'/.exec(u.getAttribute('onclick')||'');if(!mm)return;ev.stopImmediatePropagation();ev.preventDefault();const id=mm[1],st=S.units[id]||0,cur=AT.u[id]||0,step=Math.max(1,Math.ceil(st*.1));atSet(id,Math.min(st,cur+step))}catch(x){}},true)}catch(e){}})();
+document.addEventListener('click',function(ev){try{const u=ev.target.closest&&ev.target.closest('.upbtn');if(!u||!document.querySelector('.atk'))return;const mm=/atSet\('(\w+)'/.exec(u.getAttribute('onclick')||'');if(!mm)return;ev.stopImmediatePropagation();ev.preventDefault();const id=mm[1],st=S.units[id]||0,cur=AT.u[id]||0,step=Math.max(1,Math.ceil(st*.1)),nm=(UBYID[id]&&UBYID[id].n)||id;
+ if(st<1||cur>=st){toast('You have '+fc(st)+' '+nm+': all of them are already in the order');return}
+ const nx=Math.min(st,cur+step);atSet(id,nx);if(nx<cur+step)toast('That is every '+nm+' you have ('+fc(st)+')')}catch(x){}},true)}catch(e){}})();
 /* fix50: country card header keeps the relations chip on the same row (no wrap, no 9px jump), army stat explains itself */
 (function(){try{const _rs9=renderSheet;renderSheet=function(){const r=_rs9.apply(this,arguments);try{const st=document.querySelector('.sheet .stats,.mdl .stats');if(st&&st.querySelector('.emb33')){st.style.flexWrap='nowrap';st.style.gap='6px';st.style.justifyContent='center';[...st.children].forEach(function(x){x.style.marginRight='0';x.style.flex='0 1 auto';x.style.whiteSpace='nowrap'});const el=st.querySelector('.emb33');if(el)el.style.padding='0 6px'}}catch(e){}return r}}catch(e){}})();
 /* fix50: Hostile tab tile reads "Attack" while already at war with that country */
@@ -6975,7 +6983,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261207880000';
+window.BUILD50='20261207890000';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -7375,7 +7383,7 @@ function regGo(){
  }).catch(function(){})}
 function notes(){try{
  if(/^#/.test(location.hash))return;
- var NB=(typeof BUILD50!=='undefined')?String(BUILD50):'20261207880000';
+ var NB=(typeof BUILD50!=='undefined')?String(BUILD50):'20261207890000';
  var seen=null;try{seen=localStorage.getItem('wsSeenBuild')}catch(e){}
  if(seen===NB)return;
  if(!seen){try{localStorage.setItem('wsSeenBuild',NB)}catch(e){}return}
@@ -7507,7 +7515,7 @@ window.addEventListener('load',function(){var t0=Date.now(),go=false;
 
 
 
-<!--map3--><script src="map3/map3.js?v=20261207880000"></script><script src="map3/dossier3.js?v=20261207880000"></script><script src="map3/fix3.js?v=20261207880000"></script><!--/map3-->
+<!--map3--><script src="map3/map3.js?v=20261207890000"></script><script src="map3/dossier3.js?v=20261207890000"></script><script src="map3/fix3.js?v=20261207890000"></script><!--/map3-->
 
 
 
@@ -8466,18 +8474,18 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END--><script src="prem/p3.js?v=20261207880000"></script>
-<script src="prem/nuc65.js?v=20261207880000"></script>
-<script src="prem/res71.js?v=20261207880000"></script>
-<script src="prem/battle73.js?v=20261207880000"></script>
-<script src="prem/setup73.js?v=20261207880000"></script>
-<script src="prem/occ74.js?v=20261207880000"></script>
+</script><!--L4-END--><script src="prem/p3.js?v=20261207890000"></script>
+<script src="prem/nuc65.js?v=20261207890000"></script>
+<script src="prem/res71.js?v=20261207890000"></script>
+<script src="prem/battle73.js?v=20261207890000"></script>
+<script src="prem/setup73.js?v=20261207890000"></script>
+<script src="prem/occ74.js?v=20261207890000"></script>
 
 
 
 
 
-<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261207880000"><script src="prem/ui70.js?v=20261207880000"></script><!--/UI70-->
+<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261207890000"><script src="prem/ui70.js?v=20261207890000"></script><!--/UI70-->
 
 
 
@@ -10348,7 +10356,7 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207880000"><link rel="stylesheet" href="prem/kit60.css?v=20261207880000"><link rel="stylesheet" href="prem/look1.css?v=20261207880000"><script src="prem/strings_en.js?v=20261207880000"></script><script src="prem/prem_data.js?v=20261207880000"></script><script src="prem/prem60.js?v=20261207880000"></script><script src="prem/kit60.js?v=20261207880000"></script><script src="prem/end60.js?v=20261207880000"></script><script src="prem/sum13.js?v=20261207880000"></script><script src="prem/ma3b.js?v=20261207880000"></script><script src="prem/un80.js?v=20261207880000"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207890000"><link rel="stylesheet" href="prem/kit60.css?v=20261207890000"><link rel="stylesheet" href="prem/look1.css?v=20261207890000"><script src="prem/strings_en.js?v=20261207890000"></script><script src="prem/prem_data.js?v=20261207890000"></script><script src="prem/prem60.js?v=20261207890000"></script><script src="prem/kit60.js?v=20261207890000"></script><script src="prem/end60.js?v=20261207890000"></script><script src="prem/sum13.js?v=20261207890000"></script><script src="prem/ma3b.js?v=20261207890000"></script><script src="prem/un80.js?v=20261207890000"></script><!--/prem60-->
 <style id="xb83">/* pk83: the X sits inside the dialog box instead of hanging off the corner, where an ancestor clipped it and the top bar took the press. Last rule in the page, so it wins over the corner offsets set earlier. */
 html body .dlg .xb,html body .dlg.sheet>.xb{top:6px!important;right:6px!important}
 @media (max-width:600px){

@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('setup73.js@20261207880000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('setup73.js@20261207890000');/*bld*/
 /* MA 3 parity: the ATTACK SETUP screen, reshaped to Ahmed's own recording (catalogue
    MA3_AHMED_RECORDING_ATTACK_01, frames a_071 and a_075). Decision 78 in DECISIONS.md.
    SEEN in the footage and built to it: the two-sided header with both flags and names, a comparison bar
@@ -85,6 +85,18 @@ function fill(){
   i.style.background='linear-gradient(to right,#4ccf5a '+pct+'%,#fff0 '+pct+'%)';
   i.style.backgroundImage='linear-gradient(to right,#4ccf5a '+pct+'%,#fff0 '+pct+'%)';
   i.style.backgroundColor='#f7eed6';
+  /* the ceiling is the army you own, so it is printed under the row and the step arrow dims at it; the
+     green fill keeps its own meaning - a share of what you hold - and is not used as the ceiling signal */
+  var uu=(typeof UBYID!=='undefined'&&UBYID[id])||null,top=v>=have,full=have>0&&v>=have,nb=r.querySelector('.upbtn');
+  if(nb){if(top){nb.style.opacity='.45';nb.setAttribute('aria-disabled','true')}else{nb.style.opacity='';nb.removeAttribute('aria-disabled')}}
+  /* one line per unit, keyed by the unit id and moved to follow its row: order73 re-sorts the rows after the
+     first paint, and a line that only ever sat at its first position would drift to the top of the column */
+  var lim=document.querySelector('.atlim73[data-for="'+id+'"]');
+  if(!lim){lim=document.createElement('div');lim.className='atlim73';lim.setAttribute('data-for',id);
+    lim.style.cssText='font-size:10px;line-height:1.3;padding:0 2px 2px;text-align:right;opacity:.8;font-weight:700'}
+  if(r.nextElementSibling!==lim)r.parentNode.insertBefore(lim,r.nextSibling);
+  var ltxt='Limit: '+fc(have)+' '+((uu&&uu.n)||id)+' (all you have)'+(full?' - you are at the limit':'');
+  if(lim.textContent!==ltxt)lim.textContent=ltxt;
  });
  var rb=document.getElementById('atrush73');
  if(rb)rb.innerHTML=ic('gem',16)+'<b style="font-size:12px">'+window.SET73.price()+'</b>';
@@ -131,8 +143,13 @@ function order73(){
   ORDL.forEach(function(id){if(by[id])cs[0].appendChild(by[id])});
   ORDR.forEach(function(id){if(by[id])cs[1].appendChild(by[id])});
  }
+ /* moving a row to the end of its column leaves its limit line behind, so put the lines back under their
+    rows once the order is settled - this is the last thing that touches row order */
+ try{fill()}catch(e){}
 }
 window.renderAttack=function(){RA0.apply(this,arguments);try{decorate();order73();fc73()}catch(e){console.log('set73',e)}};
+/* the limit line and the dimmed arrow follow the quantity as it changes, not only when the screen renders */
+(function(){try{var _a=atUpd;atUpd=function(){var r=_a.apply(this,arguments);try{fill()}catch(e){}return r}}catch(e){}})();
 window.atUpd=function(){var r=UP0.apply(this,arguments);try{fill();order73();fc73()}catch(e){}return r};
 /* The shipped odds line already says the win chance in a sentence ("Win chance: 100%, victory is certain."),
    so our forecast line must not say it again: it keeps the two things that sentence does not carry, the
