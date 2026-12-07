@@ -743,7 +743,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
-<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261207810000"><script src="prem/early60.js?v=20261207810000"></script><!--/early60-->
+<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261207820000"><script src="prem/early60.js?v=20261207820000"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
@@ -2014,7 +2014,7 @@ function giveSpeech(){if(typeof S.cd.speech==='number'&&S.day-S.cd.speech<10){to
 function openGov(){let h='<div class="bn"><span>Government of '+CD[MY].name+'</span></div><div class="sbody"><div class="row"><span>'+ic('smile',16)+' Approval '+Math.round(S.appr)+'%</span><span class="rv">Opposition '+S.opp+'% of seats</span></div>'
   +'<div class="row"><span>Tax rate '+S.taxr+'% (tax income x'+(S.taxr/20).toFixed(2)+')</span><span class="rv"><div class="btn sm green" onclick="taxSet(-2)">-</div> <div class="btn sm green" onclick="taxSet(2)">+</div></span></div>';
   MIN.forEach(m=>{const k=m[0],lv=S.min[k];h+='<div class="row govrow"><span style="display:flex;align-items:center;gap:8px">'+ic(m[2],26)+'<span><b>'+m[1]+'</b> level '+lv+'<br><small>Minister '+minName(k,0)+', deputy '+minName(k,1)+'<br>'+m[3]+' &middot; '+fmt(S.mu)+'/day per level</small></span></span><span class="rv"><div class="btn sm green" onclick="govSet(\''+k+'\',-1)">-</div> <div class="btn sm gold" onclick="govSet(\''+k+'\',1)">+</div></span></div>'});
-  h+='<div class="row" onclick="giveSpeech()" style="cursor:pointer"><span>Give a speech (+4 approval)</span><span class="rv"><div class="btn sm teal" style="pointer-events:none">'+ic('coin',14)+' '+fmt(S.mu*3)+'</div></span></div></div>';
+  h+='<div class="row" onclick="giveSpeech()" style="cursor:pointer"><span>Give a speech (+4 approval, '+fmt(S.mu*3)+' coins)</span><span class="rv"><div class="btn sm teal" style="pointer-events:none">'+ic('coin',14)+' '+fmt(S.mu*3)+'</div></span></div></div>';
   fshow('gov',dlg(h,{cls:'govdlg',w:'min(640px,calc(100% - 16px))'}),{group:'quest',tab:2,re:openGov})}
 /* ---------- missions (one at a time) ---------- */
 function mbase(m){if(m.k==='build')return S.bcnt[m.a];if(m.k==='power')return elecGen();if(m.k==='unit')return S.units[m.a];if(m.k==='res')return S.rdone;if(m.k==='rel')return 0;return 0}
@@ -6942,7 +6942,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261207810000';
+window.BUILD50='20261207820000';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -7342,7 +7342,7 @@ function regGo(){
  }).catch(function(){})}
 function notes(){try{
  if(/^#/.test(location.hash))return;
- var NB=(typeof BUILD50!=='undefined')?String(BUILD50):'20261207810000';
+ var NB=(typeof BUILD50!=='undefined')?String(BUILD50):'20261207820000';
  var seen=null;try{seen=localStorage.getItem('wsSeenBuild')}catch(e){}
  if(seen===NB)return;
  if(!seen){try{localStorage.setItem('wsSeenBuild',NB)}catch(e){}return}
@@ -7474,7 +7474,7 @@ window.addEventListener('load',function(){var t0=Date.now(),go=false;
 
 
 
-<!--map3--><script src="map3/map3.js?v=20261207810000"></script><script src="map3/dossier3.js?v=20261207810000"></script><script src="map3/fix3.js?v=20261207810000"></script><!--/map3-->
+<!--map3--><script src="map3/map3.js?v=20261207820000"></script><script src="map3/dossier3.js?v=20261207820000"></script><script src="map3/fix3.js?v=20261207820000"></script><!--/map3-->
 
 
 
@@ -8433,18 +8433,18 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END--><script src="prem/p3.js?v=20261207810000"></script>
-<script src="prem/nuc65.js?v=20261207810000"></script>
-<script src="prem/res71.js?v=20261207810000"></script>
-<script src="prem/battle73.js?v=20261207810000"></script>
-<script src="prem/setup73.js?v=20261207810000"></script>
-<script src="prem/occ74.js?v=20261207810000"></script>
+</script><!--L4-END--><script src="prem/p3.js?v=20261207820000"></script>
+<script src="prem/nuc65.js?v=20261207820000"></script>
+<script src="prem/res71.js?v=20261207820000"></script>
+<script src="prem/battle73.js?v=20261207820000"></script>
+<script src="prem/setup73.js?v=20261207820000"></script>
+<script src="prem/occ74.js?v=20261207820000"></script>
 
 
 
 
 
-<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261207810000"><script src="prem/ui70.js?v=20261207810000"></script><!--/UI70-->
+<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261207820000"><script src="prem/ui70.js?v=20261207820000"></script><!--/UI70-->
 
 
 
@@ -10315,7 +10315,7 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207810000"><link rel="stylesheet" href="prem/kit60.css?v=20261207810000"><link rel="stylesheet" href="prem/look1.css?v=20261207810000"><script src="prem/strings_en.js?v=20261207810000"></script><script src="prem/prem_data.js?v=20261207810000"></script><script src="prem/prem60.js?v=20261207810000"></script><script src="prem/kit60.js?v=20261207810000"></script><script src="prem/end60.js?v=20261207810000"></script><script src="prem/sum13.js?v=20261207810000"></script><script src="prem/ma3b.js?v=20261207810000"></script><script src="prem/un80.js?v=20261207810000"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207820000"><link rel="stylesheet" href="prem/kit60.css?v=20261207820000"><link rel="stylesheet" href="prem/look1.css?v=20261207820000"><script src="prem/strings_en.js?v=20261207820000"></script><script src="prem/prem_data.js?v=20261207820000"></script><script src="prem/prem60.js?v=20261207820000"></script><script src="prem/kit60.js?v=20261207820000"></script><script src="prem/end60.js?v=20261207820000"></script><script src="prem/sum13.js?v=20261207820000"></script><script src="prem/ma3b.js?v=20261207820000"></script><script src="prem/un80.js?v=20261207820000"></script><!--/prem60-->
 <style id="xb83">/* pk83: the X sits inside the dialog box instead of hanging off the corner, where an ancestor clipped it and the top bar took the press. Last rule in the page, so it wins over the corner offsets set earlier. */
 html body .dlg .xb,html body .dlg.sheet>.xb{top:6px!important;right:6px!important}
 @media (max-width:600px){
@@ -10741,4 +10741,55 @@ html body .dlg.m3pop>.xb:not(#z):not(#zz){right:-9px!important}
 html body .dlg.res.m3pick>.xb:not(#z):not(#zz){display:none!important}
 html body .dlg.res.m3pick.pickx>.xb:not(#z):not(#zz){display:flex!important}
 </style>
+<script>
+/* Every control says what it opens, in the bottom bar's own voice: short, the player's words. The controls
+   below carried no title, no aria-label and no visible text, so the only way to learn what they did was to
+   press them - which is what Ahmed spent an evening doing. The label is also drawn as a bubble in the page,
+   so it shows on touch and in a screenshot, not only in a native tooltip. */
+(function(){try{
+var NAMES={
+ 'openMail()':'Mail','openNews()':'News','claimGift()':'Gift','openRocket()':'Rocket',
+ 'openMenu()':'Menu','openTreasury()':'Treasury','openChat()':'Chat',
+ 'openQuests()':'Leader and missions','openResearch()':'Research','openArmy()':'Military',
+ 'setSpeed(1)':'Play','setSpeed(0)':'Pause','setSpeed(5)':'Fast forward',
+ 'openGov()':'Government','popRules()':'Population',
+ 'toggleRel()':'Relations colors','toggleCm()':'War map','toggleTl()':'Trade routes',
+ 'P3X.toggle()':'Explain a number'
+};
+var IDS={'rmbtn':'Relations colors','cmbtn':'War map','tlbtn':'Trade routes','p3xbtn':'Explain a number','flagbtn':'My country'};
+var st=document.createElement('style');
+st.textContent='#ctip{position:fixed;display:none;z-index:99999;pointer-events:none;background:rgba(14,20,32,.95);color:#f6ead0;border:1px solid #c9a24a;border-radius:6px;padding:4px 8px;font:12px/1.2 system-ui,sans-serif;box-shadow:0 2px 6px #000a;white-space:nowrap}';
+document.head.appendChild(st);
+var tip=document.createElement('div');tip.id='ctip';document.body.appendChild(tip);
+function place(el,txt){tip.textContent=txt;tip.style.display='block';
+ var r=el.getBoundingClientRect();
+ tip.style.left=Math.round(Math.min(innerWidth-tip.offsetWidth-6,Math.max(6,r.left)))+'px';
+ var above=r.top-tip.offsetHeight-6;
+ tip.style.top=Math.round(above>4?above:r.bottom+6)+'px'}
+function hide(){tip.style.display='none'}
+function name(){[].forEach.call(document.querySelectorAll('[onclick],#rmbtn,#cmbtn,#tlbtn,#p3xbtn'),function(e){
+ var L=(e.id&&IDS[e.id])||NAMES[(e.getAttribute('onclick')||'').trim()];
+ if(e.id==='flagbtn'){try{if(typeof CD!=='undefined'&&CD[MY])L=CD[MY].name}catch(_){}}
+ if(!L)return;
+ if(e.getAttribute('aria-label')!==L)e.setAttribute('aria-label',L);
+ if(e.dataset.ctip)return;e.dataset.ctip='1';
+ e.addEventListener('mouseenter',function(){place(e,L)});
+ e.addEventListener('mouseleave',hide);
+ e.addEventListener('focus',function(){place(e,L)});
+ e.addEventListener('blur',hide);
+ e.addEventListener('pointerdown',hide)})}
+function nameNav(){[].forEach.call(document.querySelectorAll('#nav .rb22[title]'),function(e){
+ var L=e.getAttribute('title');if(!L)return;
+ if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',L);
+ if(e.dataset.ctip)return;e.dataset.ctip='1';
+ e.addEventListener('mouseenter',function(){place(e,L)});
+ e.addEventListener('mouseleave',hide);
+ e.addEventListener('focus',function(){place(e,L)});
+ e.addEventListener('blur',hide);
+ e.addEventListener('pointerdown',hide)})}
+function all(){name();nameNav()}
+all();setInterval(all,1200);
+new MutationObserver(all).observe(document.body,{childList:true,subtree:true});
+}catch(e){console.log('ctip',e)}})();
+</script>
 </body></html>
