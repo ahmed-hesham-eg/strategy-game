@@ -3621,17 +3621,17 @@ function hasDep12(id){const r=BDEP10[id];return !CFG11.depositLimit||!r||(CD[MY]
  const cm=closeModal;closeModal=function(){const r=cm.apply(this,arguments);setTimeout(()=>{if(!document.querySelector('.dlg'))document.body.classList.remove('mopen')},30);return r}})();
 /* ---- resources with monthly flows, storage and red build shortcut ---- */
 function bldFor12(r){return BLD.find(b=>b.out&&b.out[r]&&b.id!=='gold')}
-var M3RES_MINUS=true,M3RES_EXTRA=false;
+var M3RES_MINUS=true,M3RES_EXTRA=false,M3RES_FOOTER=false,M3RES_BAND=true;
 openRes=function(full,sel){const pd=perDay(),last=S.last||S.res;
  const rowOld=(r,eq)=>{const id=r[0],st=S.res[id]||0,made=(pd[id]||0),net=(st-(last[id]!==undefined?last[id]:st));const used=Math.max(0,made-net);const mo=n=>(n>=0?'+':'')+fmt(Math.round(n*30));
   const b=bldFor12(id),zero=!eq&&id!=='food'&&id!=='water'&&made<=0&&b&&hasDep12(b.id);const nc=net>0?'#17701f':net<0?'#a81818':'#555';
   return'<div class="rfl"'+(sel?' onclick="pickRes(\''+id+'\')" style="cursor:pointer"':'')+'><span style="flex:none">'+ic(id,20)+'</span><span style="flex:1;min-width:0"><b>'+r[1]+'</b><br><span style="font-size:11px;opacity:.75">'+(made<0?'Net -'+fmt(Math.round(-made*30))+' / mo: uses more than it makes':'Made '+fmt(Math.round(made*30))+' / mo &middot; Used '+fmt(Math.round(used*30))+' / mo')+'</span></span><span class="c"><b>'+(full?fc(st):fmt(st))+'</b><br><span style="font-size:11px;color:'+nc+';font-weight:700">'+(net>0?'\u25B2 ':net<0?'\u25BC ':'')+mo(net)+' / mo</span>'+''+'</span>'+(zero?'<span onclick="event.stopPropagation();closeModal();openBuildModal(\''+b.id+'\')" title="You make none. Tap to build" style="flex:none;cursor:pointer;background:#c8281e;border-radius:6px;padding:2px 3px;border:1.5px solid #fff">'+ic('factory',16,'color:#fff')+'</span>':'')+'</div>'};
- const RICON18={wood:[34,28],concrete:[27,24],oil:[19,26],iron:[23,24],rare:[26,24],rubber:[27,25],uranium:[24,26],armor:[23,26],barrel:[27,21]};
+ const RICON18={wood:[31,27],concrete:[31,28],oil:[19,26],iron:[23,24],rare:[26,24],rubber:[27,25],uranium:[24,26],armor:[23,26],barrel:[27,21]};
  const NO_MINUS18={wood:1,concrete:1};
  const rowNew=(r,eq)=>{const id=r[0],st=S.res[id]||0,sz=RICON18[id],made=(pd[id]||0),b=bldFor12(id),zero=!eq&&id!=='food'&&id!=='water'&&made<=0&&b&&hasDep12(b.id);
   return '<div class="rfl"'+(sel?' onclick="pickRes(\''+id+'\')" style="cursor:pointer"':'')+'><span class="rli">'+(sz?'<img class="ri" src="assets/panel/res18_'+id+'.png" width="'+sz[0]+'" height="'+sz[1]+'">':ic(id,18))+'</span><i class="rll">'+r[1]+'</i><span class="rlv">'+fc(st)+'</span>'+(zero?'<span class="rfc" onclick="event.stopPropagation();closeModal();openBuildModal(\''+b.id+'\')" title="You make none. Tap to build">'+ic('factory',16,'color:#fff')+'</span>':'')+'</div>'};
  const row=(r,eq)=>(M3RES_EXTRA?rowOld:rowNew)(r,eq);
- let h='<div class="bn"><span>Resources</span></div><div class="sbody" style="max-height:calc(100% - 90px);overflow:auto">'+RES.map(r=>row(r,0)).join('')+'<div class="sub">Equipment</div>'+EQP.map(r=>row(r,1)).join('')+'<p class="pt" style="font-size:11px;margin:5px 4px">Red factory icon: you produce none. Tap it to build one.</p></div>'+(sel?'':'<div class="mfoot"><div class="btn gold" style="width:100%" onclick="closeModal();openTrade()">Trade / Market</div></div>');
+ let h='<div class="bn">'+(M3RES_BAND?'<img class="bni" src="assets/panel/res18_band.png" width="38" height="25">':'')+'<span>Resources</span></div><div class="sbody" style="max-height:calc(100% - 90px);overflow:auto">'+RES.map(r=>row(r,0)).join('')+'<div class="sub">Equipment</div>'+EQP.map(r=>row(r,1)).join('')+'<p class="pt" style="font-size:11px;margin:5px 4px">Red factory icon: you produce none. Tap it to build one.</p></div>'+(sel||!M3RES_FOOTER?'':'<div class="mfoot"><div class="btn gold" style="width:100%" onclick="closeModal();openTrade()">Trade / Market</div></div>');
  F2.innerHTML='<div class="ov dim" style="align-items:flex-start;padding-top:36px" onclick="if(event.target===this)closeModal()">'+mdl(h,'min(470px,calc(100% - 16px))')+'</div>';F2.style.display='block';document.body.classList.add('mopen')};
 /* ---- four taxes ---- */
 function sync12(){const t=S.tx10||(S.tx10={inc:S.taxr,corp:S.taxr,vat:S.taxr,cus:S.taxr});const avg=Math.round(TAXES10.reduce((a,x)=>a+x.w*t[x.k],0));if(avg!==S.taxr){const d=S.taxr-avg;TAXES10.forEach(x=>t[x.k]=Math.max(8,Math.min(45,t[x.k]+d)))}return t}
@@ -10383,10 +10383,11 @@ html body .dlg.m3vic .mfoot .vclose{width:183px!important;height:42px!important;
 </style>
 <style id="look161b">
 html body .dlg.m3res{position:absolute!important;left:360px!important;top:28px!important;width:372px!important;height:519px!important;max-height:519px!important;padding:0!important;border-radius:3px!important;background:#e9d8ba!important;background-image:none!important;overflow:hidden!important;box-shadow:0 0 0 1px #b9a887!important;display:block!important}
-html body .dlg.m3res .bn{height:40px!important;line-height:40px!important;margin:0!important;background:linear-gradient(#5e8189,#4f787a)!important;color:#fff!important;font:700 17px/40px Roboto,Arial,sans-serif!important;text-align:center!important;border-radius:3px 3px 0 0!important}
+html body .dlg.m3res .bn{height:40px!important;line-height:40px!important;margin:0!important;background:linear-gradient(#4a8f95,#427d82)!important;color:#fff!important;font:700 17px/40px Roboto,Arial,sans-serif!important;text-align:center!important;border-radius:3px 3px 0 0!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important}
+html body .dlg.m3res .bn .bni{display:block!important;flex:none!important}
 html body .dlg.m3res .bn span{font:inherit!important;color:#fff!important}
 html body .dlg.m3res .bn svg{display:none!important}
-html body .dlg.m3res .sbody{padding:0!important;margin:0!important;max-height:403px!important;height:403px!important;overflow-y:auto!important;overflow-x:hidden!important}
+html body .dlg.m3res .sbody{padding:0!important;margin:0!important;max-height:439px!important;height:439px!important;overflow-y:auto!important;overflow-x:hidden!important}
 html body .dlg.m3res .rfl{display:flex!important;align-items:center!important;height:45.5px!important;box-sizing:border-box!important;padding:0!important;margin:0!important;border-bottom:1px solid #ddccae!important;background:#e9d8ba!important;min-height:0!important}
 html body .dlg.m3res .rfl .rli{flex:none!important;width:34px!important;display:flex!important;align-items:center!important;justify-content:center!important;margin-left:9px!important}
 html body .dlg.m3res .rfl .ri{display:block!important;flex:none!important}
@@ -10394,7 +10395,7 @@ html body .dlg.m3res .rfl .rll{flex:1 1 auto!important;font:400 18px/1 Roboto,Ar
 html body .dlg.m3res .rfl .rlv{flex:0 0 auto!important;font:400 18px/1 Roboto,Arial,sans-serif!important;color:#3a3126!important;text-align:right!important;min-width:0!important}
 html body .dlg.m3res .rfl .rlv b{font:inherit!important;color:inherit!important}
 html body .dlg.m3res .rfl .rfc{flex:none!important;width:30px!important;height:30px!important;margin-left:8px!important;margin-right:21px!important;border-radius:50%!important;background:#c8281e!important;border:1.5px solid #fff!important;display:flex!important;align-items:center!important;justify-content:center!important}
-html body .dlg.m3res .sub{height:40px!important;line-height:40px!important;margin:0!important;background:linear-gradient(#5e8189,#4f787a)!important;color:#fff!important;font:700 17px/40px Roboto,Arial,sans-serif!important;text-align:center!important}
+html body .dlg.m3res .sub{height:40px!important;line-height:40px!important;margin:0!important;background:linear-gradient(#4a8f95,#427d82)!important;color:#fff!important;font:700 17px/40px Roboto,Arial,sans-serif!important;text-align:center!important}
 html body .dlg.m3res .pt{display:none!important}
 html body .dlg.m3res .mfoot{position:absolute!important;left:0!important;right:0!important;bottom:0!important;height:36px!important;margin:0!important;padding:0 6px!important;background:#e9d8ba!important;border-top:1px solid #ddccae!important;z-index:2!important}
 html body .dlg.m3res .mfoot .btn{height:28px!important;line-height:28px!important;margin-top:4px!important;font-size:14px!important}
