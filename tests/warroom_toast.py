@@ -10,7 +10,7 @@ def ck(name, ok, got=''):
     print(('PASS ' if ok else 'FAIL ') + name + ('' if ok else '  got: ' + str(got)))
     if not ok: fails.append(name)
 
-for (w, h) in [(1280, 576), (390, 844)]:
+for (w, h) in [(1280, 576), (844, 390), (390, 844)]:
     b = B(w, h, 1)
     b.go('file:///tmp/w/index.html', 6)
     b.ev("(function(){P3.testGame('EGY');var s=document.getElementById('start');if(s){s.style.display='none';s.classList.add('gone')}try{closeModal()}catch(e){}S.hoff=1;S.speed=0;S.cap={LBY:1};return 1})()")
