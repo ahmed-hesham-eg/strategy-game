@@ -458,10 +458,34 @@ html body .dlg.sheet.pg3:not(#z)>.sbody:not(#z):not(#z),html body .dlg.sheet.pg4
 html body .dlg.sheet.pg1:not(#z)>.sbody:not(#z):not(#z){
   padding-bottom:8px!important;
 }
-@media (max-width:700px){
-  html body .dlg.sheet:has(.acard):not(#z):not(#z){height:auto!important;margin-top:-2.8844vw!important;padding-top:0!important}
+/* The sheet at phone width, measured on f88614a7 at 390x844 before this block. The tile grid was still four columns
+   of 82.5px, so "Non-Aggression Pact" took three lines and the reason chip under it broke to two, the chevron
+   ("&rsaquo;", the only mark in that string that cannot sit with a word) alone on the second - the stray glyph in
+   the phone screenshot. The banner's title is 145px of text, centred, and the Dossier button is absolute at the
+   banner's right:52 and 61 wide, so at 390 the name read "Saudi A[n]adh" with the button over its middle. And this
+   band's own rule set padding-top:0, so the stats strip began at the panel's top edge while the plaque ran to 118:
+   51px of the strip, the friendship figure included, was behind it.
+   Two columns at 700 and below: the panel is window-16 wide here, so a tile is (364-24)/2 = 170 at 390 and the
+   longest caption in the set, "Non-Aggression Pact" at 17px, fits on one line where at 82.5 it needed three. Above
+   700 the panel is 487 at 800 with 91px tiles, where the same captions fit in two lines and all eight tiles fit the
+   panel, so the breakpoint is the window's width and not the tile's: two columns there would put four rows of 230px
+   tiles in a 432px box. The plaque keeps its reference width above 700 and spans the panel below it, with 118px of
+   right padding reserved for the Dossier button at both, which is the 5px the centred title was short of clearing
+   it at 800. */
+@media (max-width:1000px){
+  html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z){padding-right:118px!important;padding-left:30px!important}
+}
+html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z) span:not(#z):not(#z){white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important}
 
-  html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z){top:2vh!important}
+@media (max-width:700px){
+  /* the plaque hangs on the panel's top edge instead of 2vh below it, so the strip below has one number to clear */
+  html body .dlg.sheet:has(.acard):not(#z):not(#z){height:auto!important;margin-top:-2.8844vw!important;padding-top:44px!important}
+
+  /* the plaque is centred by a translateX(-50%) on top of its left, so a left edge alone still lands it half its
+     width off the panel (measured -143 at 390); the transform goes with the new width. */
+  html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z){top:-2px!important;width:calc(100% - 20px)!important;left:10px!important;transform:none!important}
+
+  html body .dlg.sheet:has(.acard) .agrid.agrid:not(#z):not(#z){grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 
 /* pk162: the four stat chips carry the reference's own glyphs instead of ours. ref15 draws a gold diamond, a
