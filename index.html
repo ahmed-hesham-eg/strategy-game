@@ -743,7 +743,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
-<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261207810000"><script src="prem/early60.js?v=20261207810000"></script><!--/early60-->
+<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261207820000"><script src="prem/early60.js?v=20261207820000"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
@@ -1266,7 +1266,7 @@ function finishRes(){const r=S.rcur;if(r.b==='space'&&!(window.spaceReady&&windo
 /* ================= ACTIONS ================= */
 function dist(iso){const a=CD[MY].m,b=CD[iso].m;return Math.hypot(a.cx-b.cx,a.cy-b.cy)}
 function actDays(a,c){const d=a.days+(a.k==='troops'?Math.round(dist(c.iso)/150):0);return Math.max(1,Math.round(d*(1-Math.min(.5,rbonus('dip')))))}
-function actCost(a,c){return a.k==='gift'?{coins:10000}:a.coins?{coins:a.coins}:{}}
+function actCost(a,c){if(a.k==='embassy'){const fr=window.EMBFRAME&&c&&window.EMBFRAME[c.iso];if(fr&&fr.cost)return fr.cost}return a.k==='gift'?{coins:10000}:a.coins?{coins:a.coins}:{}}
 function recount(){S.relig=0;S.ideo=0;Object.values(CD).forEach(c=>{if(c.iso===MY)return;if(c.rel===CD[MY].rel)S.relig++;if(c.ide===CD[MY].ide)S.ideo++});S.relig=Math.min(181,S.relig+31-base0.r);S.ideo=Math.min(181,S.ideo+127-base0.i)}
 const base0={r:0,i:0};Object.values(CD).forEach(c=>{if(c.iso===MY)return;if(c.rel===CD[MY].rel)base0.r++;if(c.ide===CD[MY].ide)base0.i++});
 function capture(c,peace){
@@ -1412,11 +1412,15 @@ function zoomAt(px,py,f){const nk=Math.max(.13,Math.min(3.2,V.k*f));f=nk/V.k;V.x
 function centerOn(iso,k){const m=CD[iso].m;V.k=k||V.k;V.x=MW/2-m.cx*V.k;V.y=MH/2-m.cy*V.k;clampV();drawMap()}
 /* SHEET_HOME is the page a country opens on: MA3 opens the sheet on the Give Army page (ref22), not on
    the treaty page, so a map tap lands where the reference lands. */
-const SHEET_HOME=2;
-function onCountry(i){if(S.pick){selectStart(i);return}if(i===MY){toast('Your country: '+CD[MY].name+', '+CD[MY].cap);return}S.sel=i;if(S.cap[i]){toast(CD[i].name+' is a captured territory');return}openSheet(i,SHEET_HOME)}
+const SHEET_HOME=0;
+/* The sheet picks its own page from the state of the country: MA3 shows the treaty set (ref09 Egypt, ref21 Canada)
+   in peace and the war set (ref15 Libya) once a war is running with that country, and there is no page switch to
+   press. The page is still reachable by tab, but the sheet lands on the set the state calls for. */
+function sheetHome(iso){try{return W().r.some(function(r){return r.kind==='war'&&(r.a===iso||r.b===iso)})?1:0}catch(e){return 0}}
+function onCountry(i){if(S.pick){selectStart(i);return}if(i===MY){toast('Your country: '+CD[MY].name+', '+CD[MY].cap);return}S.sel=i;if(S.cap[i]){toast(CD[i].name+' is a captured territory');return}openSheet(i,sheetHome(i))}
 /* ================= COUNTRY SHEET ================= */
 let SH={iso:'EGY',pg:0};
-function openEmbassy(){if(S.sel&&!S.cap[S.sel])openSheet(S.sel,SHEET_HOME);else pickCountry('Choose a country',i=>openSheet(i,SHEET_HOME))}
+function openEmbassy(){if(S.sel&&!S.cap[S.sel])openSheet(S.sel,sheetHome(S.sel));else pickCountry('Choose a country',i=>openSheet(i,sheetHome(i)))}
 function openSheet(iso,pg){SH={iso,pg:pg||0};S.sel=iso;renderSheet()}
 function sheetPage(p){SH.pg=p;renderSheet()}
 function actClick(k){const a=ACTS.find(x=>x.k===k),c=CD[SH.iso];if(a.special==='attack'){openAttack(SH.iso);return}
@@ -1612,7 +1616,7 @@ function renderSheet(){
   b+='<div class="bn">'+flag(SH.iso,22,15)+'<span>'+c.name+' · '+c.cap+'</span></div>';
   b+='<div class="stats">'+chip('coin',fmt(c.coins))+chip('arm',fmt(c.iso===MY?armyPower():c.army))+chip('head',fmt(c.pop))+'<span class="rl">'+ic(f[0],18)+f[1]+' ('+r+')</span></div>';
   b+='<div class="sbody">';
-  if(SH.pg<=2){b+='<div class="agrid">';ACTS.filter(a=>a.pg===SH.pg).forEach(a=>{
+  if(SH.pg<=2){b+='<div class="agrid">';ACTS.filter(a=>a.pg===SH.pg&&(a.pg!==2||(window.FLAGS98&&window.FLAGS98.sheetExtra))).forEach(a=>{
     /* A treaty you already hold shows the way back in the same slot, as the reference does: Embassy becomes
        Destroy Embassy, Non-Aggression Pact becomes Break Non-Aggression Pact, Trade Agreement becomes
        Terminate Trade Agreement (ref21, Canada). The engine already modelled it - `off` on the action, the
@@ -5119,7 +5123,7 @@ function embState(iso){const f=fl(iso);if(f.embassy)return{k:'open',t:'Embassy o
    beside Build at 72 d. No frame prices any other state's embassy, and none shows the destroy direction, so
    every other state keeps the distance-derived duration and the destroy instant is priced from our own
    economy (ceil(days*0.7) of S.gems, the currency every instant in the game spends). */
-const EMBFRAME={CAN:{days:72,gem:43}};window.EMBFRAME=EMBFRAME;
+const EMBFRAME={CAN:{days:72,gem:43,cost:{coins:371,wood:66500,iron:46400}}};window.EMBFRAME=EMBFRAME;
 const _oa=openActModal;
 openActModal=function(a,c,off){
   if(!a||a.k!=='embassy')return _oa.apply(this,arguments);
@@ -5129,7 +5133,7 @@ openActModal=function(a,c,off){
     let h='<div class="bn"><span>'+(off?'Destroy embassy':'Embassy')+' &middot; '+c.name+'</span></div>'
      +'<div style="margin:0 10px;height:84px;border-radius:8px;overflow:hidden;border:2px solid #b8912f;position:relative">'+actThumb(a.art,'w'+a.k)+'</div>'
      +'<div class="mbody"><div class="mcol" style="flex:1">'+costRows(cost)+(Object.keys(cost).length?'':'<div class="pt">Costs nothing.</div>')+'</div></div>'
-     +'<div class="pt mpad" style="font-size:12px">'+(off?'Closing the embassy ends these treaties: '+(lost.length?lost.join(', '):'none yet')+'. Relations with '+c.name+' fall.':(fr?'Construction takes <b>'+dd+' days</b>. ':'Distance about '+fmt(dk)+' km, so it takes <b>'+dd+' days</b> to build. ')+'An embassy raises relations every day and is needed for trade, research contracts, pacts and alliances.')+'</div>'
+     +'<div class="pt mpad" style="font-size:12px">'+(off?'Closing the embassy ends these treaties: '+(lost.length?lost.join(', '):'none yet')+'. Relations with '+c.name+' fall.':(fr?'Construction takes <b>'+dd+' days</b>. ':'Distance about '+fmt(dk)+' km, so it takes <b>'+dd+' days</b> to build. ')+'An embassy raises relations every day and is needed for trade, research contracts, pacts and alliances.<br>Once construction is complete, it will open up the possibility of concluding contracts with this state.')+'</div>'
      +(off
        ?'<div class="mfoot"><div class="btn gold two" onclick="runAct(\'embassy\',1,1)">Instantly<span class="sub">'+PST(15)+gm+' gems</span></div><div class="btn red two" onclick="runAct(\'embassy\',1,0)">Destroy<span class="sub">'+ic('clock',14)+dd+' d.</span></div><div class="btn green two" onclick="closeModal()">Keep it</div></div>'
        :twoBtn('<div class="btn gold two" onclick="runAct(\'embassy\',0,1)">Instantly<span class="sub">'+PST(15)+gm+' gems</span></div>','<div class="btn green two" onclick="runAct(\'embassy\',0,0)">Start<span class="sub">'+ic('clock',14)+dd+' d.</span></div>'));
@@ -6942,7 +6946,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261207810000';
+window.BUILD50='20261207820000';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -7474,7 +7478,7 @@ window.addEventListener('load',function(){var t0=Date.now(),go=false;
 
 
 
-<!--map3--><script src="map3/map3.js?v=20261207810000"></script><script src="map3/dossier3.js?v=20261207810000"></script><script src="map3/fix3.js?v=20261207810000"></script><!--/map3-->
+<!--map3--><script src="map3/map3.js?v=20261207820000"></script><script src="map3/dossier3.js?v=20261207820000"></script><script src="map3/fix3.js?v=20261207820000"></script><!--/map3-->
 
 
 
@@ -8433,18 +8437,18 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END--><script src="prem/p3.js?v=20261207810000"></script>
-<script src="prem/nuc65.js?v=20261207810000"></script>
-<script src="prem/res71.js?v=20261207810000"></script>
-<script src="prem/battle73.js?v=20261207810000"></script>
-<script src="prem/setup73.js?v=20261207810000"></script>
-<script src="prem/occ74.js?v=20261207810000"></script>
+</script><!--L4-END--><script src="prem/p3.js?v=20261207820000"></script>
+<script src="prem/nuc65.js?v=20261207820000"></script>
+<script src="prem/res71.js?v=20261207820000"></script>
+<script src="prem/battle73.js?v=20261207820000"></script>
+<script src="prem/setup73.js?v=20261207820000"></script>
+<script src="prem/occ74.js?v=20261207820000"></script>
 
 
 
 
 
-<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261207810000"><script src="prem/ui70.js?v=20261207810000"></script><!--/UI70-->
+<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261207820000"><script src="prem/ui70.js?v=20261207820000"></script><!--/UI70-->
 
 
 
@@ -10315,7 +10319,7 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207810000"><link rel="stylesheet" href="prem/kit60.css?v=20261207810000"><link rel="stylesheet" href="prem/look1.css?v=20261207810000"><script src="prem/strings_en.js?v=20261207810000"></script><script src="prem/prem_data.js?v=20261207810000"></script><script src="prem/prem60.js?v=20261207810000"></script><script src="prem/kit60.js?v=20261207810000"></script><script src="prem/end60.js?v=20261207810000"></script><script src="prem/sum13.js?v=20261207810000"></script><script src="prem/ma3b.js?v=20261207810000"></script><script src="prem/un80.js?v=20261207810000"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261207820000"><link rel="stylesheet" href="prem/kit60.css?v=20261207820000"><link rel="stylesheet" href="prem/look1.css?v=20261207820000"><script src="prem/strings_en.js?v=20261207820000"></script><script src="prem/prem_data.js?v=20261207820000"></script><script src="prem/prem60.js?v=20261207820000"></script><script src="prem/kit60.js?v=20261207820000"></script><script src="prem/end60.js?v=20261207820000"></script><script src="prem/sum13.js?v=20261207820000"></script><script src="prem/ma3b.js?v=20261207820000"></script><script src="prem/un80.js?v=20261207820000"></script><!--/prem60-->
 <style id="xb83">/* pk83: the X sits inside the dialog box instead of hanging off the corner, where an ancestor clipped it and the top bar took the press. Last rule in the page, so it wins over the corner offsets set earlier. */
 html body .dlg .xb,html body .dlg.sheet>.xb{top:6px!important;right:6px!important}
 @media (max-width:600px){
