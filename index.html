@@ -1938,7 +1938,7 @@ new ResizeObserver(measure).observe(mapw);
    window underneath the one the player was looking at - the "the sheet will not close" reports. */
 function backOne(){try{if(document.querySelector('.mdl')){closeModal();return}}catch(e){}closeMain()}
 function dlg(inner,o){o=o||{};return '<div class="ov" onclick="if(event.target===this)backOne()"><div class="dlg'+(o.cls?' '+o.cls:'')+'" style="width:'+(o.w||'min(640px,calc(100% - 16px))')+'">'+inner+(o.nox?'':'<div class="xb" onclick="backOne()">'+ic('x',16)+'</div>')+'</div></div>'}
-function fshow(name,html,o){o=o||{};CUR={name,o};closeLegacy();const t=o.full?FL:F1;FL.innerHTML='';F1.innerHTML='';t.innerHTML=html;t.style.display='block';(o.full?F1:FL).style.display='none';appEl.classList.toggle('fullmode',!!o.full);setNav(o.group||null,o.tab||0);S.mode=o.mode||'res';updHUD()}
+function fshow(name,html,o){o=o||{};CUR={name,o};closeLegacy();const t=o.full?FL:F1;FL.innerHTML='';F1.innerHTML='';t.innerHTML=html;t.style.display='block';(o.full?F1:FL).style.display='none';appEl.classList.toggle('fullmode',!!o.full);setNav(o.group||null,o.tab||0);S.mode=o.mode||'res';if(!o.noHud)updHUD()}
 function closeLegacy(){}
 function closeMain(){appEl.classList.remove('fullmode');CUR=null;closeLegacy();FL.innerHTML='';F1.innerHTML='';FL.style.display='none';F1.style.display='none';F2.innerHTML='';F2.style.display='none';setNav(null);S.mode='res';updHUD()}
 function fmodal(html){F2.innerHTML='<div class="ov dim" onclick="if(event.target===this)closeModal()">'+html+'</div>';F2.style.display='block'}
@@ -2080,7 +2080,12 @@ function renderSheet(){
      flat and dark. Both action tabs are always present and the sheet opens on the one the country's state calls for
      (sheetHome), because a tab that appears and disappears is worse than one that is always there - a decision, not a
      frame fact (DECISIONS 235). */
-  fshow('sheet',dlg(b,{cls:'sheet pg'+SH.pg,w:'min(620px,calc(100% - 16px))'}),{group:'dip',tab:SH.pg,mode:'coin',re:renderSheet});try{const _ss=document.querySelectorAll('.dlg.sheet'),_el=_ss[_ss.length-1];
+  /* The sheet's markup goes in first and the HUD pass that places the alert badge runs after the paint, not before it.
+     updHUD inside fshow was 40ms of the task that has to finish before the first visible frame, and nothing on the sheet
+     depends on it: it reads the HUD and the alert element, not the panel. Only this call passes noHud, so every other
+     panel keeps the old order. */
+  fshow('sheet',dlg(b,{cls:'sheet pg'+SH.pg,w:'min(620px,calc(100% - 16px))'}),{group:'dip',tab:SH.pg,mode:'coin',re:renderSheet,noHud:true});
+  setTimeout(function(){try{updHUD()}catch(e){}},0);try{const _ss=document.querySelectorAll('.dlg.sheet'),_el=_ss[_ss.length-1];
  /* the first fit used to run inside the task that inserted the sheet, so the fade could not start until it finished:
     67ms of the 333ms between the node existing and the first visible frame on a 4x-throttled 390x844 press. It now runs
     on the first timer instead, and the fade runs over it. The two timer calls stay, and the frame check is that the panel and the
