@@ -12,7 +12,7 @@ Run: python3 tests/laws_exit.py                              (this tree)
 """
 import os, sys, json, time, functools, http.server, threading
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cdp import B
+from cdp import B, playable
 
 ROOT = os.environ.get('ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = int(os.environ.get('HPORT', '10497'))  # the served port; PORT stays for chrome's debug socket
@@ -39,6 +39,16 @@ def main():
     h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
     srv = http.server.ThreadingHTTPServer(('127.0.0.1', PORT), h)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
+    # Liveness on its own load, before anything is measured: playable() starts a game and presses a turn, and
+    # this gate measures a plain load with real presses. Without it, "the Laws panel opens with no dialog on it"
+    # passes on a page whose script died before the Laws panel could ever open.
+    _b0 = B(1600, 993, 1)
+    try:
+        _b0.go('http://127.0.0.1:%d/index.html' % PORT, 7); time.sleep(1.5)
+        playable(_b0)
+    finally:
+        _b0.close()
+
     b = B(1600, 993, 1)
 
     def hit(sel):

@@ -9,7 +9,7 @@
 # Run: python3 tests/toast.py [--game PATH]
 import sys, os, time, json, argparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cdp import B
+from cdp import B, playable
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ap = argparse.ArgumentParser()
 ap.add_argument('--game', default=os.environ.get('GAME', os.path.join(HERE, 'index.html')))
@@ -40,6 +40,16 @@ def ck(name, ok, got=''):
     if not ok: fails.append(name)
 total = 0
 def geo(b): return json.loads(b.ev(GEO) or '{}')
+# Liveness on its own load, before anything is measured: playable() starts a game and presses a turn, so it
+# must not run on a page this gate measures. Without it, the absence assertion below - "no band before anything
+# happens" - passes on a page whose script died before it could ever raise a band.
+_b0 = B(1280, 720, 1)
+try:
+    _b0.go('file://%s' % GAME, 8); time.sleep(1.4)
+    playable(_b0)
+finally:
+    _b0.close()
+
 for (W, H) in [(1280, 720), (1600, 900)]:
     tag = '%dx%d' % (W, H)
     b = B(W, H, 1)

@@ -164,3 +164,83 @@ def playable(br):
         print('FATAL the page is not playable: %s' % (r.get('err') or 'a turn did not advance S.day (d0=%s d1=%s)' % (r.get('d0'), r.get('d1'))))
         sys.exit(2)
     return r
+
+
+def on_screen(br, sel, container, label=''):
+    """Is this element actually visible to the player, inside the container it scrolls in?
+
+    One implementation, used by every gate that needs the question answered, so a gate and a helper cannot
+    drift apart until one of them is quietly wrong. Five assertions:
+
+      1. it has a non-zero intersection with the container's client box - not merely present in the DOM,
+         and not scrolled out of view above or below it;
+      2. it sits FULLY inside that client box, not merely overlapping it by a pixel;
+      3. no ancestor clips it to nothing: display:none, visibility:hidden, opacity:0, or an ancestor whose
+         own box it does not intersect while that ancestor hides its overflow;
+      4. the centre of the visible part hit-tests to the element or one of its descendants, so a row that is
+         technically on screen but painted over by a dialog, a pill or a fixed bar fails;
+      5. the container that was measured is the one the document actually resolves: if the selector matches
+         several nodes, the last is measured and `same` says whether it is the node getElementById returns.
+
+    The container's client box is converted into rect space by the element's own zoom factor, because a
+    dialog can carry a CSS zoom (PREF22.size) that scales rects but not clientWidth; comparing the two
+    without that conversion is how a zoomed panel reads as visible when it is not.
+
+    Returns {ok, why:[...], inter, el, client, hit, hitTag, scroll:[scrollTop,scrollHeight,clientHeight],
+    n, same, z, disp}. The caller prints it; a gate that asserts presence without this passes on a broken screen.
+    """
+    js = r"""(function(){
+ var SEL=__SEL__, CSEL=__CSEL__;
+ var el=document.querySelector(SEL), bodies=document.querySelectorAll(CSEL);
+ var ct=bodies[bodies.length-1];
+ function tag(e){return e?e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/).join('.'):''):null}
+ if(!el)return JSON.stringify({ok:false,why:['no element matches '+SEL],n:bodies.length});
+ if(!ct)return JSON.stringify({ok:false,why:['no container matches '+CSEL],n:bodies.length});
+ var same=ct.id?(ct===document.getElementById(ct.id)):true;
+ var er=el.getBoundingClientRect(), cr=ct.getBoundingClientRect();
+ var cs=getComputedStyle(ct);
+ var z=(cr.width/(ct.offsetWidth||cr.width))||1;
+ var bl=(parseFloat(cs.borderLeftWidth)||0)*z, bt=(parseFloat(cs.borderTopWidth)||0)*z;
+ var client={l:cr.left+bl,t:cr.top+bt,r:cr.left+bl+ct.clientWidth*z,b:cr.top+bt+ct.clientHeight*z};
+ var l=Math.max(er.left,client.l), t=Math.max(er.top,client.t),
+     r=Math.min(er.right,client.r), b=Math.min(er.bottom,client.b);
+ var inter=Math.max(0,r-l)*Math.max(0,b-t);
+ var inside=(er.top>=client.t-1&&er.bottom<=client.b+1&&er.left>=client.l-1&&er.right<=client.r+1);
+ var why=[];
+ if(inter<=0)why.push('no overlap with the scroll body (element '+
+   [Math.round(er.left),Math.round(er.top),Math.round(er.right),Math.round(er.bottom)]+', body '+
+   [Math.round(client.l),Math.round(client.t),Math.round(client.r),Math.round(client.b)]+')');
+ else if(!inside)why.push('only partly inside the scroll body (element '+
+   [Math.round(er.left),Math.round(er.top),Math.round(er.right),Math.round(er.bottom)]+', body '+
+   [Math.round(client.l),Math.round(client.t),Math.round(client.r),Math.round(client.b)]+')');
+ if(!same)why.push('the container measured is not the one getElementById resolves ('+bodies.length+' match '+CSEL+')');
+ for(var n=el;n&&n!==document.documentElement;n=n.parentElement){
+   var st=getComputedStyle(n);
+   if(st.display==='none')why.push('display:none on '+tag(n));
+   if(st.visibility==='hidden'||st.visibility==='collapse')why.push('visibility:'+st.visibility+' on '+tag(n));
+   if(parseFloat(st.opacity)===0)why.push('opacity:0 on '+tag(n));
+   if(n!==el&&n!==document.body&&(st.overflow!=='visible'||st.overflowX!=='visible'||st.overflowY!=='visible')){
+     var nb=n.getBoundingClientRect();
+     var ov=Math.max(0,Math.min(er.right,nb.right)-Math.max(er.left,nb.left))*
+            Math.max(0,Math.min(er.bottom,nb.bottom)-Math.max(er.top,nb.top));
+     if(ov<=0)why.push('clipped to nothing by '+tag(n)+' (overflow:'+st.overflow+')');
+   }
+ }
+ var hit=null,hitTag=null;
+ if(inter>0){
+   var cx=Math.min(Math.max((l+r)/2,0),innerWidth-1), cy=Math.min(Math.max((t+b)/2,0),innerHeight-1);
+   var at=document.elementFromPoint(cx,cy); hitTag=tag(at);
+   hit=!!(at&&(at===el||el.contains(at)));
+   if(!hit)why.push('the centre of the visible part hits '+(hitTag||'nothing')+' instead');
+ }
+ return JSON.stringify({ok:inter>0&&inside&&same&&hit===true&&why.length===0,why:why,inter:Math.round(inter),
+  n:bodies.length,same:same,z:Math.round(z*1000)/1000,disp:cs.display,
+  el:[Math.round(er.left),Math.round(er.top),Math.round(er.right),Math.round(er.bottom)],
+  client:[Math.round(client.l),Math.round(client.t),Math.round(client.r),Math.round(client.b)],
+  hit:hit,hitTag:hitTag,scroll:[Math.round(ct.scrollTop),Math.round(ct.scrollHeight),Math.round(ct.clientHeight)]})})()"""
+    import json as _j
+    js = js.replace('__SEL__', _j.dumps(sel)).replace('__CSEL__', _j.dumps(container))
+    try:
+        return _j.loads(br.ev(js) or '{}')
+    except Exception as e:
+        return {'ok': False, 'why': ['the probe did not return JSON: %s' % e]}

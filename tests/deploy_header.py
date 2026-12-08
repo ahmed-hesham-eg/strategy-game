@@ -26,7 +26,7 @@ Exit 0 = PASS, 1 = FAIL.
 """
 import argparse, functools, http.server, io, json, math, os, re, sys, threading, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cdp import B, playable
+from cdp import B, playable, on_screen
 
 FAILS = []
 CHECKS = [0]
@@ -392,7 +392,7 @@ def main():
         # and the two lines are behind the (i) - SEEN there, not merely present. A row that exists in the panel's
         # DOM but sits above its scroll origin is a deletion wearing the decision's paperwork, and that is what
         # shipped in 20261209500000: #p11band landed at y76.1 against #p11body's client top at 93, so no player could
-        # reach it and the gates that read its textContent passed anyway (DECISION-INFO-ROW). The assertion is therefore
+        # reach it and the gates that read its textContent passed anyway (DECISIONS 286). The assertion is therefore
         # the row's rect against the scroll container's CLIENT rect: a non-zero intersection, and the row fully
         # inside it with the panel at scrollTop 0 - at the desktop size and at both phone orientations.
         PANEL_JS = """(function(){var bodies=document.querySelectorAll('#p11body');
@@ -426,7 +426,10 @@ def main():
                  "S.coins=5e6;S.res.oil=1e6;renderAttack();"); time.sleep(1.2)
             b.ev("(function(){var e=document.getElementById('ati73');if(e)e.dispatchEvent(new MouseEvent('click',{bubbles:true}))})()")
             time.sleep(1.6)
-            out = json.loads(b.ev(PANEL_JS) or '{}')
+            # ONE implementation of the visibility question, in cdp.on_screen: this gate and every other gate
+            # that needs it call the same function, so the two cannot drift apart until one of them is wrong.
+            out = on_screen(b, '#p11band', '#p11body')
+            out['txt'] = b.ev("(function(){var e=document.querySelector('#p11band');return e?((e.textContent||'').replace(/\\s+/g,' ').trim()):''})()") or ''
             b.ev("(function(){try{closeModal()}catch(e){}})()"); time.sleep(.8)
             return out
         for w, h in ((1600, 720), (1280, 720), (844, 390), (390, 844)):

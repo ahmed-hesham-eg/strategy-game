@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('setup73.js@20261209600000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('setup73.js@20261209700000');/*bld*/
 /* MA 3 parity: the ATTACK SETUP screen, reshaped to Ahmed's own recording (catalogue
    MA3_AHMED_RECORDING_ATTACK_01, frames a_071 and a_075). Decision 78 in DECISIONS.md.
    SEEN in the footage and built to it: the two-sided header with both flags and names, a comparison bar
@@ -210,7 +210,7 @@ function info(){
  /* display:block, not the .mbody flex: as a flex container the body centred its single item, and with the grid
     taller than the 56vh the body allows, the first row of that item landed 17px above the body's own scroll origin -
     in the DOM, printed by every gate that read it, and invisible to the player because nothing can scroll above the
-    origin. Measured on build 20261209500000: #p11band at y76.1 against #p11body's client top at 93 (DECISION-INFO-ROW). */
+    origin. Measured on build 20261209500000: #p11band at y76.1 against #p11body's client top at 93 (DECISIONS 286). */
  var h='<div class="bn"><span>Attack cost</span></div><div class="mbody" id="p11body" style="max-height:56vh;overflow:auto"><div id="p11grid">'
   +(function(){var a=document.getElementById('atodds'),b=document.getElementById('p3fc'),t=[];
      if(a&&a.textContent.trim())t.push('<b>'+a.textContent.trim()+'</b>');
@@ -233,13 +233,13 @@ function info(){
   /* .mbody is a row flex container with align-items:center, and a flex item sizes to its content: the grid was
      973 wide inside an 802 client and, being taller than the body, was centred so its first row sat above the scroll
      origin. width:100% + min-width:0 makes it the body's width, and align-self:flex-start takes it out of the
-     centring, so the first row is the first thing in the scroll box at every size (DECISION-INFO-ROW). */
+     centring, so the first row is the first thing in the scroll box at every size (DECISIONS 286). */
   +'html body #p11grid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:10px;width:100%;min-width:0;align-self:flex-start}'
   /* the two lines the band gave up are a full-width row above the columns, not a cell of them */
   +'html body #p11band{grid-column:1/-1;margin:0 0 6px}'
   /* .mbody pins display:flex, and a flex container centres its single item: with the grid taller than the body's
      56vh the first row lands above the body's scroll origin and nothing can scroll to it. Measured on the shipped
-     build at 1600x720: the row at y76 against a client top at 93 (DECISION-INFO-ROW). The inline display:block lost to
+     build at 1600x720: the row at y76 against a client top at 93 (DECISIONS 286). The inline display:block lost to
      .mbody, so it is pinned here the way this sheet's other kit60 overrides are. */
   +'html body #p11body{display:block!important}'
   +'html body #p11grid>p{margin:0;min-width:0}html body #p11grid>.p11rows{min-width:0}'
@@ -252,7 +252,7 @@ function info(){
   +'<p class="pt" id="p11prices" style="font-size:11px">The values are the ones MA 3 prints on its unit cards - Infantry 2, Cannons 23, APC 53, Helicopters 144, Bombers 257 - raised by unit research, so the rows show the value in force. Tanks is 91 here and the one frame we have reads 100 with a digit hidden, so we claim neither. The formula is ours: the footage does not show how MA 3 computes its cost, and there the cost rose while the troops fell. The frame\'s second figure carries an amber droplet and is charged here as oil, at the frame\'s own rate of 0.8975% of the gold figure.</p>'
   +'</div></div><div class="mfoot"><div class="btn green" style="height:44px;min-width:90px" onclick="closeModal()">Close</div></div>';
  fmodal(mdl(h,'min(480px,calc(100% - 16px))'));
- /* DECISION-INFO-ROW: the row that carries the band's two lines must be inside the panel's scroll box at scrollTop 0.
+ /* DECISIONS 286: the row that carries the band's two lines must be inside the panel's scroll box at scrollTop 0.
     The CSS above is not enough on its own - the sheet's .mbody rules and the flex centring they bring can leave the
     first row above the scroll origin - so the three properties that decide it are set on the nodes directly, where
     nothing in the cascade can take them back. */
