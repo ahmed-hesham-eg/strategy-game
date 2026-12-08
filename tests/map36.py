@@ -120,6 +120,21 @@ try:
     # the computed width is the CSS px value, so it is the same at 1600 (root scale 1.25) as at 1280; the bounding
     # rect is device px and would read 19.4 there. Pre-fix this reads 28 at 1600 and 1280, 17.6 at 800, 19.8 at 899.
     ck('C the trend triangle is 15.5px at every width it renders', tri.get('triCss') is not None and tri['triCss'] <= 16.5, tri)
+    # map36 C, counter dividers 2026-12-08: the frames draw a vertical rule between the counter cells - ref04 and
+    # ref21 bit-identical, ref36 at 1600 the same once its left black band and scale are taken out - and the
+    # separator element the bar already emits never drew, because height:70% collapsed to 0 against an auto-height
+    # flex parent. The rule has to sit in the gap it divides, and a phone keeps none.
+    dv = evj("""(function(){try{function R(e){var b=e.getBoundingClientRect();return [Math.round(b.left*10)/10,Math.round(b.right*10)/10,Math.round(b.height*10)/10]}
+      var out={w:innerWidth,seps:[]};
+      [].slice.call(document.querySelectorAll('#topin .tbl>.sep')).forEach(function(e){var c=getComputedStyle(e),p=e.previousElementSibling,n=e.nextElementSibling;
+        out.seps.push({r:R(e),vis:c.visibility,prev:p?R(p):null,next:n?R(n):null})});
+      return JSON.stringify(out)}catch(e){return 'ERR '+e}})()""")
+    if dv['w'] <= 420:
+        ck('C the counter divider is absent on a phone', len(dv['seps']) > 0 and all(x['vis'] == 'hidden' for x in dv['seps']), dv)
+    else:
+        ok = len(dv['seps']) > 0 and all(x['vis'] == 'visible' and x['r'][2] >= 20 and x['prev'] and x['next']
+                                         and x['r'][0] > x['prev'][1] and x['r'][1] < x['next'][0] for x in dv['seps'])
+        ck('C the counter divider is drawn in the gap between the chips', ok, dv)
     # the button a player just pressed must not move under the finger: both pages put it and the two right-hand
     # figures in the same place, at every width the gate runs
     pages = evj("""(function(){function R(e){if(!e)return null;var r=e.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top),Math.round(r.width)]}

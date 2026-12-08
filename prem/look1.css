@@ -8,7 +8,25 @@ html body #top#top{background:#3a303b!important;border:0!important;border-bottom
 html body #topin#topin{height:auto!important;min-height:28px;flex-wrap:wrap!important;row-gap:1px!important;align-content:center!important}
 html body #topin#topin .cnt{font-size:clamp(13px,3.4vh,19px)!important;font-weight:500!important;text-shadow:none!important;color:#fff!important}
 html body #topin#topin .tbl>.cnt>svg:first-child:not(:last-child){transform:rotate(180deg)}
-html body #topin#topin .tbl>.sep{display:block!important;width:1px!important;height:70%!important;margin:0 6px!important;background:#5f565f!important}
+/* map36 counter dividers, 2026-12-08. The frames draw a vertical rule between the counter cells, and this
+   element has always been in the markup (index.html 1957 emits <i class="sep">) - it simply never drew, because
+   height:70% resolves against an auto-height flex parent and collapsed to 0px. Measured in the frames at native
+   pixels, over a plate of (62,50,64): the light core is one pixel of (131,119,133) in ref04 and ref21 (the two
+   are bit-identical) and (129,117,131) in ref09, with shoulders of (74,62,76) and (81,69,83) either side, and a
+   dark line of (50,38,52) one pixel to its right; in ref36 at 1600 the core is two pixels, (125,107,129) and
+   (129,112,131), with the same dark line. That is a light rule about 1.5px wide with a 1px dark edge. It is not a
+   hard line: its light runs from y3 to y23 of a 0..29 bar and peaks at y13..y15, so the colour is a vertical
+   gradient that fades out at both ends, and the rule is 21px tall, centred on the counter row.
+   The element is in flow, so its width is traded against its margin - 1.5px plus 6px plus 5.5px is the same 13px
+   the old 1px plus 6px plus 6px gave - and every chip stays exactly where it was. */
+html body #topin#topin .tbl>.sep{display:block!important;width:1.5px!important;height:21px!important;margin:0 5.5px 0 6px!important;
+  background:linear-gradient(to bottom,rgba(131,119,133,0) 0,rgba(131,119,133,1) 40%,rgba(131,119,133,1) 60%,rgba(131,119,133,0) 100%)!important;
+  box-shadow:2px 0 0 rgba(50,38,52,.9)!important}
+/* a phone is two rows and no attached frame shows what it does with a divider, so it keeps none: the rule above
+   is what would draw it, and this hides it below the phone breakpoint rather than guessing at ref pixels.
+   visibility, not display, because the element is in flow: taking it out of flow shifted the first chip 19px right
+   and the third 19px left at 390, which is the one thing this patch must not do. */
+@media (max-width:420px){html body #topin#topin .tbl>.sep{visibility:hidden!important}}
 /* ref04 top bar, part (b): chips left, trade button, then the right cluster. */
 html body #topin#topin{gap:0!important}
 html body #topin#topin>.tbl{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:clamp(12px,3.2vw,41px);padding-left:clamp(0px,15.6vw,200px);min-width:0}
