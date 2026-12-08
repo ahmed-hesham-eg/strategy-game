@@ -59,7 +59,11 @@ html body .atk .ahd .odds{position:relative;margin-left:5px;height:auto;min-widt
   text-align:center;font-size:11px;box-sizing:border-box}
 /* the bar's top sits 34px below the band's top in both frames (ref01: 47-13; ref40: 59-16 = 43 device, /1.25).
    29 + the panel's 4px padding-top + 1px border is that 34, and it is measured by the gate at every width. */
-html body .atk .ahd .obarw{position:static;width:43.7%;max-width:300px;margin:29px 0 4px;flex:none}
+/* DECISIONS 276: the bar is 45.0% of its plate, which is ref40's own ratio - 341 of 758 device px on the third
+   plate (x1045..1383 inside x782..1540, measured on the rim at y70). The percentage here resolves against the
+   panel's content box, 609.2 of the 631.2 outer, so the frame's 45.0% of the plate is 46.6% of the content box;
+   the old 43.7% was the same number read against the content box and was 1.3 points narrow against the frame. */
+html body .atk .ahd .obarw{position:static;width:46.6%;max-width:300px;margin:29px 0 4px;flex:none}
 html body .atk .ahd .obar{position:relative;height:11px;border-radius:6px;overflow:hidden;
   background:linear-gradient(#0d272c,#143b40);border:1px solid rgba(158,214,220,.55);
   box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
@@ -68,9 +72,12 @@ html body .atk .ahd .obar u{position:absolute;left:50%;top:0;bottom:0;width:3px;
   background:#e8c063;box-shadow:0 0 3px rgba(0,0,0,.7)}
 /* the (i): ref01 draws it 26px across with a gold ring, inside the band. It was in the footer here; the frame is
    where it lives, and it opens the same cost explanation it opened there. */
-/* The (i) rides over the bar's right end, which is where ref01 draws it: the bar is centred at 43.7% of the panel,
-   so its right edge sits at 28.15% from the panel's right and the button is pinned to that edge, not to the corner. */
-html body .atk .ahd .ati{position:absolute;top:3px;right:calc(28.15% + 4px);width:26px;height:26px;border-radius:50%;
+/* The (i) rides over the bar's right end, which is where both frames draw it: ref40 puts the bar's right edge at
+   x1383 and the (i) at x1353..1387, so the button's right edge is the bar's own. The bar is centred at 46.6% of the
+   panel's content box, so its right edge sits at 26.74% from the panel.s right and the button is pinned to that
+   edge, not to the corner. Move one of these two numbers and the other has to follow: the gate holds them within
+   16px, which is loose, so the comment is the real coupling. */
+html body .atk .ahd .ati{position:absolute;top:3px;right:calc(26.74% + 4px);width:26px;height:26px;border-radius:50%;
   display:flex;align-items:center;justify-content:center;cursor:pointer;
   background:radial-gradient(circle at 38% 32%,#2b4b52,#0f272c 70%);
   border:2px solid #c9a24a;box-shadow:0 1px 3px rgba(0,0,0,.65),inset 0 0 4px rgba(0,0,0,.6);
@@ -184,3 +191,12 @@ html body .atk .afoot #atgo .sub .bdg svg{width:9px;height:9px}
 
 /* the two band lines print in the (i) panel as a full-width row above the columns, not as a fourth grid cell */
 html body #p11grid>#p11band{grid-column:1/-1;white-space:normal;margin:0 0 6px}
+
+/* ---------- DECISIONS 275: the band's bar carries no fill ----------
+   MEASURED (ref01, the empty state, and ref40, nine rows filled, both read at full size): the bar is a dark groove
+   with ONE gold marker and nothing else - no green, in either state, at any ratio. The fill element stays in the DOM
+   because atUpd() still owns it, and draws nothing. The marker is the comparison now: atMark() sets its left from the
+   same strength ratio the fill used, and both frames happen to sit at about half, which is where a half ratio lands. */
+html body .atk .ahd .obar i{display:none!important;width:0!important}
+html body .atk .ahd .obar u{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;
+  background:#e8c063;box-shadow:0 0 3px rgba(0,0,0,.7)}

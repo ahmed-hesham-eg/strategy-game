@@ -196,10 +196,68 @@ def main():
         check('the bar is centred in its panel',
               abs((bar.get('l', 0) + bar.get('w', 0) / 2) - (odds.get('l', 0) + odds.get('w', 0) / 2)) <= 4,
               {'bar': bar.get('l'), 'panel': odds.get('l'), 'w': odds.get('w')})
-        check('one 3px marker at 50%, as the frame has it',
-              bool(mark) and 2 <= (mark.get('w') or 0) <= 4
-              and abs((mark.get('l', 0) + mark.get('w', 0) / 2) - (bar.get('l', 0) + bar.get('w', 0) / 2)) <= 2,
-              mark)
+        # DECISIONS 275: the frames' bar carries no fill at all and one gold marker, so the marker is what holds the
+        # comparison. It is driven by the strength ratio, not pinned at the frames' 50.1% - both frames sit at about
+        # half, which is where a half ratio lands, and the frames prove the shape rather than the range. Measured on
+        # pixels as well as on the rect: the marker's centre against the ratio, and no green anywhere in the groove.
+        # DECISIONS 275: the frames' bar carries no fill and one gold marker, so the marker is what holds the
+        # comparison. It is driven by the strength ratio rather than pinned at the frames' 50.1% - both frames sit at
+        # about half, which is where a half ratio lands, and the frames prove the shape rather than the range. Real
+        # renders at three strengths prove the driver, and the empty state is measured below.
+        def marker():
+            return json.loads(b.ev("""(function(){var m=document.querySelector('.atk .obar u'),
+              q=document.querySelector('.atk .obar');var r=m.getBoundingClientRect(),p=q.getBoundingClientRect();
+              return JSON.stringify({c:r.left+r.width/2,l:p.left,w:p.width,ml:r.left,mr:r.right})})()""") or '{}')
+        def marker():
+            return json.loads(b.ev("""(function(){var m=document.querySelector('.atk .obar u'),
+              q=document.querySelector('.atk .obar');var r=m.getBoundingClientRect(),p=q.getBoundingClientRect();
+              return JSON.stringify({c:r.left+r.width/2,l:p.left,w:p.width,ml:r.left,mr:r.right})})()""") or '{}')
+        def pratio():
+            return json.loads(b.ev("""(function(){var c=CD[AT.iso],p=atPower()*(1+rbonus('war')+S.callBonus),d=c.army*1.25;
+              return JSON.stringify({r:p/(p+d||1),p:p,d:d})})()""") or '{}').get('r', 0)
+        def drive(units):
+            b.ev("S.units.inf=9000000;AT={iso:'CAN',u:{inf:%d}};renderAttack()" % units); time.sleep(.9)
+            b.ev("closeModal();closeModal()"); time.sleep(.4)
+            m = marker(); r = pratio()
+            return m, m.get('l', 0) + 1.5 + r * (m.get('w', 0) - 3), r
+        # Two real renders at different strengths, each checked against the page's own power ratio, so this is a
+        # check on the screen and not on one function called by hand. The two positions must also differ, which is
+        # what "driven" means.
+        m1, want1, r1 = drive(4000)
+        check("a middling force puts the marker where the page's own power ratio puts it",
+              abs(m1.get('c', 0) - want1) <= 2,
+              {'centre': m1.get('c'), 'want': round(want1, 1), 'ratio': round(r1, 4)})
+        m2, want2, r2 = drive(9000000)
+        check("a force nine million strong puts it where that ratio puts it",
+              abs(m2.get('c', 0) - want2) <= 2,
+              {'centre': m2.get('c'), 'want': round(want2, 1), 'ratio': round(r2, 4)})
+        check('the marker moves with the ratio instead of being pinned at the frames\' 50.1%',
+              abs(m2.get('c', 0) - m1.get('c', 0)) > 40,
+              {'weak': m1.get('c'), 'strong': m2.get('c')})
+        # The marker is 3px wide inside a groove that clips it, so at the extreme ratios it must stay whole rather
+        # than be cut in half. That is marker geometry, driven here directly.
+        ends = {}
+        for v in (0, 1):
+            b.ev("atMark(%s)" % v); time.sleep(.25)
+            ends[v] = marker()
+        check('the 3px marker stays whole at both ends of the groove instead of being cut in half',
+              ends[0].get('ml', 0) >= ends[0].get('l', 0) - 0.6
+              and ends[1].get('mr', 0) <= ends[1].get('l', 0) + ends[1].get('w', 0) + 0.6,
+              {'at0': ends[0], 'at1': ends[1]})
+        # ref01 is the empty state - not one of its nine rows carries a green fill, so nothing is chosen there - and
+        # its marker still sits at the middle of the groove. With an army chosen the ratio takes over, which the two
+        # driven positions above prove. Both states are measured here.
+        b.ev("window.__u=JSON.stringify(AT.u);AT.u={};renderAttack()"); time.sleep(.8)
+        e0 = json.loads(b.ev("""(function(){var m=document.querySelector('.atk .obar u'),
+          q=document.querySelector('.atk .obar');var r=m.getBoundingClientRect(),p=q.getBoundingClientRect();
+          return JSON.stringify({c:r.left+r.width/2,l:p.left,w:p.width})})()""") or '{}')
+        check('with nothing chosen the marker sits at the middle, as ref01 draws the empty state',
+              abs((e0.get('c') or 0) - (e0.get('l', 0) + e0.get('w', 0) / 2)) <= 2, e0)
+        b.ev("AT.u=JSON.parse(window.__u);renderAttack()"); time.sleep(.7)
+        fillw = b.ev("(function(){var f=document.querySelector('.obar i');if(!f)return null;"
+                     "var r=f.getBoundingClientRect();return [Math.round(r.width),getComputedStyle(f).display]})()")
+        check('the bar carries no fill: the groove is empty, as both frames draw it',
+              fillw is None or (fillw[0] == 0 and fillw[1] == 'none'), {'fill': fillw})
 
         # --- the (i) ----------------------------------------------------------------------------------------
         ati = (d.get('ati') or {}).get('r') or {}
