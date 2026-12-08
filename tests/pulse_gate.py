@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A pulse stamped ahead of the clock must not break the map draw loop. usage: pulse_gate.py [index.html]"""
 import sys,os,json,time,subprocess,urllib.request,websocket
-F=os.path.abspath(sys.argv[1]) if len(sys.argv)>1 else '/tmp/strategy-game/index.html'
+F=os.path.abspath(sys.argv[1]) if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'index.html')
 port=9500+os.getpid()%400
 p=subprocess.Popen(['google-chrome','--headless=new','--no-sandbox','--disable-gpu','--remote-debugging-port=%d'%port,'--allow-file-access-from-files','--user-data-dir=/tmp/prof_p%d'%port,'about:blank'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 try:
