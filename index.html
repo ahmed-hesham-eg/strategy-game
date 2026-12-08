@@ -4166,9 +4166,14 @@ function alertUpd11(){const el=document.getElementById('alert10');if(!el)return;
     game existed: the guard below used to return without hiding, so whatever the last update left on
     screen stayed there. Hide on the title and picking screens and whenever there is no live game, and
     hide rather than return so a pill from a previous state cannot survive into them. */
+ /* The two hide conditions that need no style work are tested first, and the start screen's computed display -
+    which forces a style flush of the whole document - is only read when neither of them fired. Inserting a panel
+    changes .dlg presence, so this pass runs on every sheet open; reading getComputedStyle there cost 36ms inside
+    the task that has to finish before the panel's first frame (DECISIONS 252, measured on 20261208400000). */
+ const _dlg=!!document.querySelector('.dlg');
+ if(!MY||S.pick||typeof S==='undefined'||!S||S.day==null||document.body.classList.contains('picking')||_dlg){el.style.display='none';return}
  const _st11=document.getElementById('start');
- if(!MY||S.pick||typeof S==='undefined'||!S||S.day==null||document.body.classList.contains('picking')||(_st11&&getComputedStyle(_st11).display!=='none')){el.style.display='none';return}
- if(document.querySelector('.dlg')){el.style.display='none';return}let t='',icn='',col='';
+ if(_st11&&getComputedStyle(_st11).display!=='none'){el.style.display='none';return}let t='',icn='',col='';
  if(S.al11&&S.al11.until>=S.day){t=S.al11.t;icn=S.al11.ic;col='#2e7d4a';el.dataset.k='msg'}
  else{const c=ctx10();const lst=[];if(c&&c.short.length)lst.push('Shortage: '+c.short.map(r=>RNAME[r]||r).join(', '));if(elecUse()>elecGen())lst.push('Power deficit');if(lst.length){t=lst.join('. ');icn='bolt';col='#b0341f';el.dataset.k='short'}}
  if(!t){el.style.display='none';return}el.style.background=col;el.innerHTML='<svg viewBox="0 0 32 32" width="16" height="16" style="flex:none">'+(ICONS[icn]||ICONS.info)+'</svg><span style="overflow:hidden;text-overflow:ellipsis">'+t+'</span>';el.style.display='flex'}
