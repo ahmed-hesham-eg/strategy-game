@@ -2045,17 +2045,33 @@ function fitSheet34(el,pg){try{
      so the panel's top must be at least bar bottom + 29 or the disc's top edge sits inside the bar. At 1280 the bar ends
      at 28 and 58 wins by 1px; at 800 the bar ends at 31, so the edge becomes 60 rather than letting 2px of the disc fall
      inside it. Pages too tall for the room still take limit-h, as before. */
+  /* The top bar is not one element. In a phone's landscape window the resource strip (med125, the one that carries
+     the swap button and the treasury) drops to a second row below #top, and measuring only #top/#topin put the
+     panel's edge at 44 while the strip ran to 95 - the title bar hidden and the figures row cut. The edge is the
+     lowest of them. */
   var hud=document.getElementById('topin')||document.getElementById('top');
   var hudB=hud?Math.round(hud.getBoundingClientRect().bottom/sc):0;
+  var _med=document.getElementById('med125');
+  if(_med){var _mr=_med.getBoundingClientRect();if(_mr.height>0)hudB=Math.max(hudB,Math.round(_mr.bottom/sc))}
   var topEdge=Math.max(58,hudB+29);
-  var want=Math.max(44,Math.min(topEdge,limit-h));
+  /* The room under the panel's own top edge is the box's cap at every width, so the box can never be taller than the
+     window; the reference floor in the 1281 block reads the same number, so the two cannot disagree. */
+  /* The cap is the room below the panel's own top edge, not below wherever the box happens to sit. Using the
+     current top let a box that was already too tall keep the top it had, and in a phone's landscape window that
+     top is inside the HUD's second strip: measured at 844x390 on 20261210200000, the panel sat at y44 with the
+     strip over it to y95, so the title bar was hidden and the figures row was cut by the strip's edge. Capping
+     against topEdge instead shrinks the box until it fits under the strip, and the body scrolls. */
+  var cap=Math.max(120,limit-topEdge);
+  /* A box that is taller than the room is going to be capped, so its own height is the cap, not the content's: this
+     call starts by clearing the cap, so h is the natural content height and asking limit-h here pushed a tall box's
+     top up to 44 while the cap then made it short enough to sit lower. The height it will actually have is what the
+     room below its edge has to be measured against. */
+  var want=Math.max(44,Math.min(topEdge,limit-Math.min(h,cap)));
   if(Math.abs(want-top)>0){
     el.style.setProperty('--f34mt',(want-top)+'px');
     r=el.getBoundingClientRect();h=Math.round(r.height/sc);top=Math.round(r.top/sc);
   }
-  /* the room under the panel's own top edge is the box's cap at every width, so the box can never be taller than
-     the window; the reference floor in the 1281 block reads the same number, so the two cannot disagree. */
-  el.style.setProperty('--f34max',Math.max(120,limit-top)+'px');
+  el.style.setProperty('--f34max',cap+'px');
   r=el.getBoundingClientRect();
   window.__fit34={top:Math.round(r.top/sc),bottom:Math.round(r.bottom/sc),limit:limit,barT:barT,scroll:el.scrollHeight,client:el.clientHeight};
 }catch(e){console.log('fit34',e)}}

@@ -649,7 +649,12 @@ html body .dlg.sheet .stats>span:nth-child(3)::before{margin-top:6.953px!importa
 /* The slots are vw so the row keeps the reference's proportions on a wider frame; on a phone the row goes back to
    the centred flex it had before this bundle, because a 1280 layout squeezed into 364px is not a layout. */
 @media (max-width:700px){
-  html body .dlg.sheet .stats{justify-content:center!important;gap:18px!important}
+  /* One line at 390: the four slots are content-width there and 18px gaps pushed the relation chip onto a second
+     row (row 72px tall, the chip orphaned at x112). 6px gaps and a 13px face fit the same four on one 364px line. */
+  html body .dlg.sheet .stats{justify-content:center!important;gap:6px!important;flex-wrap:nowrap!important}
+  html body .dlg.sheet .stats>span{font-size:13px!important}
+  html body .dlg.sheet .stats>span svg{width:20px!important;height:20px!important}
+  html body .dlg.sheet .stats .rl{font-size:13px!important}
   html body .dlg.sheet .stats>span:nth-child(1){margin-left:0;width:auto}
   html body .dlg.sheet .stats>span:nth-child(2),html body .dlg.sheet .stats>span:nth-child(3){width:auto}
 }
@@ -1105,4 +1110,15 @@ html body #nav .hex.pent.on:not(#z):not(#z){
   html body .ov>.dlg.sheet.pg0:not(#z):not(#z):not(#z),html body .ov>.dlg.sheet.pg1:not(#z):not(#z):not(#z),
   html body .ov>.dlg.sheet.pg2:not(#z):not(#z):not(#z),html body .ov>.dlg.sheet.pg3:not(#z):not(#z):not(#z),
   html body .ov>.dlg.sheet.pg4:not(#z):not(#z):not(#z){width:780px!important}
+}
+
+/* G46: a phone held in landscape. The window is 390 tall, the HUD's resource strip drops to a second row, and the
+   sheet's own top edge came from the geo148 rules rather than from fitSheet34 - which measures the room and writes
+   --f34mt, but until now only the >1000px rule consumed it. Measured at 844x390 on 20261210200000: panel top 44,
+   the strip over it to 95, so the title bar was hidden and the figures row was cut by the strip's edge. The same
+   margin the wide band uses is consumed here, for short windows only, so 1280x720 and the portrait band do not move. */
+@media (max-height:520px){
+  html body .ov>.dlg.sheet.pg0:not(#z):not(#z),html body .ov>.dlg.sheet.pg1:not(#z):not(#z),
+  html body .ov>.dlg.sheet.pg2:not(#z):not(#z),html body .ov>.dlg.sheet.pg3:not(#z):not(#z),
+  html body .ov>.dlg.sheet.pg4:not(#z):not(#z){margin-top:calc(36px + var(--f34mt,0px))!important}
 }
