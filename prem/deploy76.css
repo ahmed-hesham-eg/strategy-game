@@ -1,0 +1,9 @@
+/* G61 / DECISION-ATK-BACKDROP: the attack screen's ground is a photograph, not a cream gradient.
+   ref40 and ref41 both show a battlefield photograph behind the whole screen, and it is the reference's
+   own screen art rather than the live map seen through a scrim (no tile edge, coast, label, marker or
+   grid in the exposed ground, and the right half of the band is byte-identical between the two frames).
+   This is NOT that asset and is not parity: it is a substitute - a free-licence photograph from Pexels
+   (photo 19115880), cropped to the tank and its dust, darkened, warmed and softened to sit under the
+   band's plates without fighting them. Logged as a substitute in DECISIONS so nobody later reads it as
+   the reference's own art. */
+html body .atk:not(#z){background:#cdb27a url(../assets/prem/atkbg.webp) center/cover no-repeat!important}
