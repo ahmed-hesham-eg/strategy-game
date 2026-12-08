@@ -29,7 +29,10 @@ svg.ic{width:1em;height:1em;display:inline-block;vertical-align:middle;flex:none
 #xchg{width:34px;height:24px;border-radius:6px;background:linear-gradient(#f0b84a,#c9842a);border:2px solid #7a521a;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;margin-left:clamp(8px,4.45vw,57px)}
 #armv{position:absolute;right:66px;top:34px;height:20px;background:#2b2531cc;border-radius:0 0 10px 10px;padding:0 10px 0 8px;display:flex;align-items:center;gap:4px;color:#fff;font-size:12px;font-weight:bold;cursor:pointer;z-index:19}
 #avatarw,#flagbtn{position:absolute;top:3px;width:52px;height:52px;border-radius:50%;border:3px solid #b8912f;box-shadow:0 0 0 1px #3a2a0a,0 3px 6px #000a;overflow:hidden;z-index:30;cursor:pointer;background:#5b6a8a}
-#avatarw{left:13px;top:4px;width:74px;height:74px;overflow:visible}#flagbtn{right:16px;top:7px;width:77px;height:77px;background:#fff}
+#avatarw{left:13px;top:4px;width:74px;height:74px;overflow:visible}#flagbtn{right:0;top:7px;width:77px;height:77px;background:#fff}/* map36: right:16 -> 0. ref36 puts the flag's ring hard against the frame's right edge (its circle is cut by
+   it); ours kept a 16px gutter, which is why the population pill read as running into the flag instead of
+   ending against it. The button stays whole - 96px at 1600, 46 at 390 - so the tap target is a full circle,
+   not a sliver, and its centre is still 48px (23px at 390) in from the edge. */
 #flagw{border-radius:50%;overflow:hidden}
 #flagbtn .avb{position:absolute;left:auto;right:0;bottom:clamp(6px,1.17vw,15px);width:20px;height:20px;border-radius:50%;background:radial-gradient(#d8ae52,#9a6f22);border:1px solid #5c3f10;display:flex;align-items:center;justify-content:center;color:#3a2410;pointer-events:none;box-shadow:0 1px 2px #0008;font:bold 13px Georgia}
 #avatarw .avc{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden}
