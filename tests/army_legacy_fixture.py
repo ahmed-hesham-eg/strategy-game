@@ -2,9 +2,11 @@
 # from the HUD helmet icon, the Army menu entry, the map's Military tab and #train deep links, so pressing Change
 # there must repaint that screen and stack nothing.
 # Run: python3 tests/army_legacy_fixture.py
-import sys, time, json
-sys.path.insert(0, '/tmp/w/tests')
+import os, sys, time, json
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cdp import B
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GAME = os.path.abspath(os.environ.get('GAME', os.path.join(HERE, 'index.html')))
 
 fails = []
 def ck(name, ok, got=''):
@@ -12,7 +14,7 @@ def ck(name, ok, got=''):
     if not ok: fails.append(name)
 
 b = B(1280, 576, 1)
-b.go('file:///tmp/w/index.html', 6)
+b.go('file://%s' % GAME, 6)
 b.ev("(function(){P3.testGame('EGY');var s=document.getElementById('start');if(s){s.style.display='none';s.classList.add('gone')}try{closeModal()}catch(e){}S.hoff=1;S.speed=0;S.cap={LBY:1};return 1})()")
 time.sleep(1.0)
 b.ev("(function(){openArmy();return 1})()")

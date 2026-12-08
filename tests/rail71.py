@@ -3,9 +3,11 @@
 # alone. On a short sheet the rail hung below the sheet's own box, the modal overlay painted over its last tab, and
 # a press there closed the sheet and fell through to the map. The sheet is now at least as tall as the rail.
 # Run: python3 tests/rail71.py
-import sys, time, json
-sys.path.insert(0, '/tmp/w/tests')
+import os, sys, time, json
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cdp import B
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GAME = os.path.abspath(os.environ.get('GAME', os.path.join(HERE, 'index.html')))
 
 fails = []
 def ck(name, ok, got=''):
@@ -23,7 +25,7 @@ SCAN = r"""(function(){function R(e){var q=e.getBoundingClientRect();
    return {on:(t.getAttribute('onclick')||'').slice(0,16),r:q,hit:h}})})})()"""
 
 def boot(b):
-    b.go('file:///tmp/w/index.html', 6)
+    b.go('file://%s' % GAME, 6)
     b.ev("(function(){P3.testGame('EGY');var s=document.getElementById('start');if(s){s.style.display='none';s.classList.add('gone')}"
          "try{closeModal()}catch(e){}S.hoff=1;S.speed=0;return 1})()")
     time.sleep(0.9)

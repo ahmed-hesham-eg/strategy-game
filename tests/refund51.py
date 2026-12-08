@@ -1,7 +1,9 @@
-import sys,time
-sys.path.insert(0,'/tmp/strategy-game/tests')
+import os, sys, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cdp import B
-b=B(844,390,1); b.go('file:///tmp/strategy-game/index.html?r=1#x',4.5)
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GAME = os.path.abspath(os.environ.get('GAME', os.path.join(HERE, 'index.html')))
+b=B(844,390,1); b.go('file://%s?r=1#x' % GAME,4.5)
 def clk(t): b.ev("(()=>{const e=[...document.querySelectorAll('#menu60 *,#intro60 *,#start *')].filter(x=>x.children.length===0||x.tagName==='BUTTON').find(x=>x.textContent.trim().toLowerCase()==='%s');if(e)e.click()})()"%t)
 clk('new game'); time.sleep(.8); b.ev("document.querySelector('#nm60').value='T'")
 clk('begin'); time.sleep(1.5); clk('skip'); time.sleep(1)

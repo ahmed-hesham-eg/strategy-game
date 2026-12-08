@@ -2,9 +2,11 @@
 # is transform-scaled to fit the width, never above 1, and when the scaled room is still taller than the viewport the
 # panel body scrolls rather than the room shrinking further. The close control has to stay on screen and pressable.
 # Run: python3 tests/warroom_scale.py
-import sys, time, json
-sys.path.insert(0, '/tmp/w/tests')
+import os, sys, time, json
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cdp import B
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GAME = os.path.abspath(os.environ.get('GAME', os.path.join(HERE, 'index.html')))
 
 fails = []
 def ck(name, ok, got=''):
@@ -15,7 +17,7 @@ for (w, h) in [(1280, 576), (844, 390), (390, 844)]:
     tag = '%dx%d' % (w, h)
     want = min(1.0, (w - 16) / 876.0)
     b = B(w, h, 1)
-    b.go('file:///tmp/w/index.html', 6)
+    b.go('file://%s' % GAME, 6)
     b.ev("(function(){P3.testGame('EGY');var s=document.getElementById('start');if(s){s.style.display='none';s.classList.add('gone')}try{closeModal()}catch(e){}S.hoff=1;S.speed=0;S.cap={LBY:1};return 1})()")
     time.sleep(1.0)
     b.ev("(function(){openWar18();return 1})()")

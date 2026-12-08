@@ -1,9 +1,11 @@
 # The War room's toast must not sit on the room. The toast is anchored to the stage (#app), not to the dialog, so it
 # needs its own rule for this room; this checks the rule at a desktop and a phone size.
 # Run: python3 tests/warroom_toast.py
-import sys, time, json
-sys.path.insert(0, '/tmp/w/tests')
+import os, sys, time, json
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cdp import B
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GAME = os.path.abspath(os.environ.get('GAME', os.path.join(HERE, 'index.html')))
 
 fails = []
 def ck(name, ok, got=''):
@@ -13,7 +15,7 @@ def ck(name, ok, got=''):
 for (w, h) in [(1280, 576), (844, 390), (390, 844)]:
     tag = '%dx%d' % (w, h)
     b = B(w, h, 1)
-    b.go('file:///tmp/w/index.html', 6)
+    b.go('file://%s' % GAME, 6)
     b.ev("(function(){P3.testGame('EGY');var s=document.getElementById('start');if(s){s.style.display='none';s.classList.add('gone')}try{closeModal()}catch(e){}S.hoff=1;S.speed=0;S.cap={LBY:1};return 1})()")
     time.sleep(1.0)
     # the room must set body.dlgopen28 in the same tick it paints: the class is otherwise set by a 300ms poll, and a

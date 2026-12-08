@@ -1,9 +1,11 @@
 # War room fixture: the Army screen built from ref02. Drives the real page, asserts the room's own numbers,
 # then presses Change and checks that the bar repaints in place instead of stacking the legacy army screen.
 # Run: python3 tests/warroom_fixture.py   (needs google-chrome and tests/cdp.py; shots land in /downloads/pg/shots/)
-import sys, time, json
-sys.path.insert(0, '/tmp/w/tests')
+import os, sys, time, json
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cdp import B
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GAME = os.path.abspath(os.environ.get('GAME', os.path.join(HERE, 'index.html')))
 
 R = """function R(e){if(!e)return null;var q=e.getBoundingClientRect();return [Math.round(q.x),Math.round(q.y),Math.round(q.width),Math.round(q.height)]}"""
 fails = []
@@ -12,7 +14,7 @@ def ck(name, ok, got=''):
     if not ok: fails.append(name)
 
 b = B(1280, 576, 1)
-b.go('file:///tmp/w/index.html', 6)
+b.go('file://%s' % GAME, 6)
 b.ev("(function(){P3.testGame('EGY');var s=document.getElementById('start');if(s){s.style.display='none';s.classList.add('gone')}try{closeModal()}catch(e){}S.hoff=1;S.speed=0;S.cap={LBY:1};return 1})()")
 time.sleep(1.0)
 b.ev("(function(){openWar18();return 1})()")

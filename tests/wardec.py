@@ -11,13 +11,15 @@
 #
 # Run: python3 tests/wardec.py
 import sys, os, time, json, random
-sys.path.insert(0, '/tmp/w/tests')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 # a unique debugging port per run: a browser left on 9333 by an earlier run makes a new B attach to the wrong
 # profile, and the wrong profile answers with another session's save
 os.environ['PORT'] = str(random.randint(21000, 44000))
 from cdp import B
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GAME = os.path.abspath(os.environ.get('GAME', os.path.join(HERE, 'index.html')))
 
-URL = 'file:///tmp/w/index.html'
+URL = 'file://%s' % GAME
 SETUP = ("(function(){P3.testGame('EGY');var s=document.getElementById('start');if(s){s.style.display='none';s.classList.add('gone')}"
          "P3.st().tut={i:0,done:1};closeModal();S.hoff=1;S.speed=0;S.p3.story.nextDay=99999;S.d24next=99999;"
          "S.calm50=0;S.scene9=null;S.cbok47=1;S.q=[];return 1})()")
