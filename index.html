@@ -2198,7 +2198,8 @@ function openMil(){const P=[['attack','Attack Country'],['spy','Espionage'],['sa
 function renderArmy(){var _ws=Math.max(1,innerWidth/1280),_wd=innerWidth/_ws;let h=(_wd<700?'<div class="bn"><span>Army</span></div>':'')+'<div class="sbody"><div class="ugrid">';
   UNITS.forEach(u=>{h+='<div class="ucard" onclick="openTrain(\''+u.id+'\')"><div class="pcard2"><div class="tip" onclick="event.stopPropagation();infoUnit(\''+u.id+'\')">i</div><div class="bcnt">'+fc(S.units[u.id])+(S.bq['u'+u.id]?' <span class="grn">+'+fmt(S.bq['u'+u.id])+'</span>':'')+'</div><div class="uart">'+unitArt(u.art,100,60)+'</div><div class="ufoot"><span>'+ic('coin',12)+fmt(u.coin)+'</span><span style="color:#c05a1a">'+ic('arm',12)+u.pw+'</span></div></div><div class="bname">'+u.n+'</div></div>'});
   h+='</div></div>'+(window.depBar50?window.depBar50():'<div class="dep"><span>Troop deployment point: <b>'+S.dep+'</b></span><div class="btn teal sm" onclick="chDep()">Change</div><div class="btn teal sm deppick" title="Deployment point" aria-label="Deployment point" onclick="depPick50()">'+ic('hammerF',16)+'</div></div>');
-  fshow('army',dlg(h,{cls:'armydlg',w:'min(660px,calc(100% - 16px))'}),{group:'mil',tab:1,re:renderArmy})}
+  /* bkpanel: ref02 and ref11 carry the back control on this screen, at design 1094,139 */
+  fshow('army',dlg(h,{cls:'armydlg bkpanel',w:'min(660px,calc(100% - 16px))'}),{group:'mil',tab:1,re:renderArmy})}
 function renderTrain(){const u=UBYID[TU.id],cost=tuCost(),dd=tuDays();
   const h='<div class="bn"><span>'+u.n+'</span></div><div class="mbody"><div class="mth bart" style="aspect-ratio:16/10">'+unitArt(u.art,160,100)+'</div><div class="mcol">'+costRows(cost)+'</div></div>'
    +bar2(0,TU.q,'tuq','TU.q=Math.max(1,Math.floor(+this.value||1));tuUpd()','tuMax()','+10','TU.q+=10;renderTrain()')
@@ -11757,7 +11758,7 @@ function gridify(){
    +'</div></div>';
  });
  sb.innerHTML=h+'</div>'+foot;
- d.classList.add('cabdlg');
+ d.classList.add('cabdlg','bkpanel'); /* bkpanel: ref27 carries the control on the cabinet and ref29 on the laws tab */
  if(d.children[1])d.children[1].classList.add('cabtabs');
 }
 window.cabDetail=function(k){try{
@@ -11800,17 +11801,31 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')cabBack()});
  var d=document.createElement('div');d.id='bkchip';
  d.innerHTML='<div class="bkface" role="button" tabindex="0" aria-label="Back" onclick="backOne()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();backOne()}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18 4 6 16l12 12 3.2-3.2L13 16 21.2 7.2z"/></svg></div>';
  var root=document.getElementById('root')||document.body;root.appendChild(d);
+ /* A screen counts as open when the player can see it, not when a layer still holds the last screen's
+    markup: closing a screen by taking its dialog node away leaves the layer full of the screen that is no
+    longer there, and a chip that trusts the layer stays lit over nothing. So the test is the visible dialog
+    node itself. .ov is not part of it: every screen here is .ov > .dlg built by dlg(), so a bare .ov is a
+    scrim with no screen behind it. */
+ /* The chip belongs to the panels that declare it, not to every dialog. A panel opts in where the panel is
+    defined, with the class bkpanel, so adding a screen to the chip's set is a one-line change at that screen
+    and a screen that never declares it cannot light the chip by accident. The map-level dialogs - country
+    sheet, trade, resources, prompts - are dialogs and stay dark: ref03, ref14 and ref18 show them with no
+    chip. The .dlg.mdl selector this replaces also missed the Army screen, which is .dlg.armydlg. */
  function isOpen(){try{
-   if(document.querySelector('.ov'))return true;
-   var f1=document.getElementById('f1'),f2=document.getElementById('f2');
-   if(f1&&f1.style.display!=='none'&&f1.innerHTML.trim())return true;
-   if(f2&&f2.style.display!=='none'&&f2.innerHTML.trim())return true;
+   var dl=document.querySelectorAll('.dlg.bkpanel'),i;
+   for(i=0;i<dl.length;i++){var e=dl[i],cs=getComputedStyle(e),r=e.getBoundingClientRect();
+     if(cs.display==='none'||cs.visibility==='hidden')continue;
+     if(e.offsetParent===null&&cs.position!=='fixed')continue;
+     if(r.width>0&&r.height>0)return true}
    return false}catch(e){return false}}
  function sync(){d.classList.toggle('on',isOpen())}
  window.bkSync=sync;
- /* one observer for the overlay being inserted or removed anywhere in the canvas, and the two panel layers'
-    style/innerHTML, rather than an attribute watch across the whole subtree */
- new MutationObserver(sync).observe(root,{childList:true,subtree:true});
+ /* Two observers, and neither watches class or style across the document: sync reads computed style, so a
+    global attribute watch would turn every class change in the app into a forced style recalculation.
+    The body observer is for nodes arriving and leaving anywhere, because a closing dialog is moved out of
+    #root while it fades - the removal that finally empties the screen happens outside the canvas, and a
+    canvas-only watch never re-ran for it. The layer watch stays style-only, as it was. */
+ new MutationObserver(sync).observe(document.body,{childList:true,subtree:true});
  ['f1','f2'].forEach(function(id){var el=document.getElementById(id);if(el)new MutationObserver(sync).observe(el,{childList:true,attributes:true,attributeFilter:['style']})});
  sync();
 }catch(e){console.error('bkchip',e)}})();

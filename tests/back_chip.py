@@ -51,7 +51,24 @@ for (W, H) in [(1280, 720), (1600, 720)]:
         b.ev("(function(){backOne();return 1})()"); time.sleep(0.7)
         e = json.loads(b.ev(GEO) or '{}')
         ck(tag + ': the same back path the X uses closes the panel and the chip', e.get('panel') is None and e.get('on') is False, [e.get('panel'), e.get('on')])
-        total += 5
+        # the case the integrator's harnesses disagreed on: a screen closed by taking its dialog node away
+        # leaves the layer that held it full of the screen that is no longer there. The chip follows what the
+        # player can see, so it goes off with the dialog, not with the container's leftover markup.
+        b.ev("(function(){openCabinet16();return 1})()"); time.sleep(0.8)
+        cut = b.ev('(function(){var ds=[].slice.call(document.querySelectorAll(".dlg.mdl")).filter(function(e){return e.getBoundingClientRect().width>0});'
+                   'var d=ds[0];if(!d||!d.parentNode)return "nodlg";var p=d.parentNode;p.removeChild(d);'
+                   'var x=document.createElement("div");x.className="panel";x.style.cssText="width:120px;height:120px";p.appendChild(x);'
+                   'return "cut "+(document.getElementById("f1").innerHTML.length+document.getElementById("f2").innerHTML.length)})()')
+        time.sleep(0.7)
+        f = json.loads(b.ev(GEO) or '{}')
+        ck(tag + ': a dialog taken away leaves no chip, whatever the layer still holds', f.get('on') is False and f.get('panel') is None,
+           [f.get('on'), f.get('panel'), cut])
+        b.ev("(function(){openCabinet16();return 1})()"); time.sleep(0.8)
+        g = json.loads(b.ev(GEO) or '{}')
+        ck(tag + ': and the chip comes back for the next screen that opens', g.get('on') is True and g.get('panel') is not None,
+           [g.get('on'), g.get('panel')])
+        b.ev("(function(){backOne();return 1})()"); time.sleep(0.6)
+        total += 7
     finally:
         b.close()
 
@@ -83,5 +100,31 @@ if os.path.isdir(BASE):
 else:
     print('SKIP 390x844: no base tree at %s, using the recorded chrome' % BASE)
 total += 4
+# The chip belongs to the panels that declare the marker. Each screen gets its own page load, and before the
+# chip is read the gate asserts that the screen's own dialog is actually there and visible: a "chip off" that
+# means "the screen never opened" is a false green, and it is how two harnesses measured the same four screens
+# and got opposite answers. Frames: ref02 and ref11 the Army screen with the chip, ref27 the cabinet with it,
+# ref29 the laws tab with it; ref03 the country sheet without, ref14 the trade dialog, ref18 the resources panel.
+def screen_state(js):
+    b = B(1280, 720, 1)
+    try:
+        b.go('file://%s' % GAME, 8); time.sleep(1.4)
+        b.ev(BOOT); time.sleep(0.8)
+        b.ev("(function(){try{%s}catch(e){return 'ERR '+e}return 1})()" % js); time.sleep(0.9)
+        return json.loads(b.ev(GEO) or '{}')
+    finally:
+        b.close()
+
+for name, js, want in [('the Army screen (ref02, ref11)', "openArmy()", True),
+                       ('the cabinet (ref27)', "openCabinet16()", True),
+                       ('the country sheet (ref03)', "SH.iso='CAN';openCountry34(0)", False),
+                       ('the trade dialog (ref14)', "openTrade()", False),
+                       ('the resources panel (ref18)', "openRes(1)", False),
+                       ('a modal prompt', "openMail()", False)]:
+    d = screen_state(js)
+    pre = d.get('panel') is not None
+    ck(name + ': its dialog is open before the chip is read', pre, d.get('panel'))
+    ck(name + ': the chip is ' + ('on' if want else 'off'), pre and d.get('on') is want, [d.get('on'), d.get('panel')])
+    total += 2
 print('\nback_chip: %d checks, %d passed, %d failed' % (total, total - len(fails), len(fails)))
 sys.exit(1 if fails else 0)
