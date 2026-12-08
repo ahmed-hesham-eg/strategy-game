@@ -33,6 +33,10 @@ fails = []
 def ck(name, cond, detail=''):
     if not cond: fails.append(name + (' :: ' + str(detail) if detail else ''))
     print(('PASS ' if cond else 'FAIL ') + name + ((' :: ' + str(detail)) if detail else ''))
+def evj(expr):
+    """cdp returns a JSON body already parsed when it recognises one, and a plain string otherwise."""
+    r = b.ev(expr)
+    return r if isinstance(r, (dict, list)) else json.loads(r)
 def cam(kexpr):
     """Country names drawn with the camera at kexpr x kfit, centred on Africa: the frame's own camera."""
     return json.loads(b.ev("(function(){try{centerOn('EGY',%s);paintMap();var t=[].slice.call(document.querySelectorAll('#map text')).map(function(e){return e.textContent.trim()});var cd=Object.keys(CD).map(function(k){return CD[k].name.toUpperCase()});return JSON.stringify({k:Math.round(V.k*1000)/1000,hit:t.filter(function(x){return cd.indexOf(x)>=0})})}catch(e){return JSON.stringify({err:String(e)})}})()" % kexpr))
@@ -82,15 +86,47 @@ try:
     # cluster (population in the row, coins on the strip under it), with the cluster between it and the
     # flag. Both frames show that order; "last child of the row" was a misreading of the same sentence and
     # it is not what either frame draws.
-    ck('C exchange is the last counter chip', st['order'] == ['tbl', 'xchg', 'tbr'], st['order'])
+    # map36 C, second correction 2026-12-08: the counter cluster is two pages and the exchange button between it
+    # and the right-hand figures is the switch (Ahmed: the two-arrow button "switches the bar", and switching is
+    # its only job). A phone-only layout spacer (#brk36, display:none above 899px, height 0) sits between the
+    # counters and the switch so the button keeps one place on both pages; it carries nothing, so the order
+    # assertion reads the items that do.
+    ck('C exchange is the last counter chip', [x for x in st['order'] if x != 'brk36'] == ['tbl', 'xchg', 'tbr'], st['order'])
     # the bar wraps to two rows on a phone (the goods chips on the first, the button and the cluster on the
     # second), so the geometry is only comparable when the button shares a row with the last goods chip.
     same_row = abs(st['goodT'] - st['xchg']['t']) < 10
     ck('C exchange follows the goods chips', (not same_row) or st['goodR'] <= st['xchg']['l'] + 1,
        [st['goodR'], st['xchg']['l'], 'same row' if same_row else 'button starts a new row'])
     ck('C cluster sits between the button and the flag', st['xchg']['l'] + st['xchg']['w'] <= st['popL'] + 1 and st['popL'] < st['flag']['l'], [st['xchg']['l'] + st['xchg']['w'], st['popL'], st['flag']['l']])
-    tr = b.ev("(function(){try{document.getElementById('xchg').click();var m=document.querySelector('.mdl');var t=m?m.innerText.replace(/\\n+/g,' ').slice(0,40):'none';closeModal();return t}catch(e){return 'ERR '+e}})()")
-    ck('C exchange opens Trade', 'Trade' in str(tr), tr)
+    # map36 C, changed 2026-12-08: the button used to open Trade. It is now the page switch (Ahmed, through main:
+    # the two-arrow button switches the bar and that is its only job), so this asserts the switch instead, and
+    # asserts separately that Trade is still reachable from the two places that always offered it.
+    sw = evj("""(function(){try{var x=document.getElementById('xchg');var before=barPage();x.click();var vis=[].slice.call(document.querySelectorAll('.mdl,.dlg')).filter(function(e){var s=getComputedStyle(e);return s.display!=='none'&&s.visibility!=='hidden'&&e.getBoundingClientRect().width>0});var m=vis.length?vis[0]:null;var after=barPage();var t=document.getElementById('toast');var toast=!!(t&&t.classList.contains('on'));if(after!==before)x.click();return JSON.stringify({before:before,after:after,panel:vis.length,toast:toast})}catch(e){return 'ERR '+e}})()""")
+    ck('C the button switches the counter page', sw.get('before') != 'cur' and sw.get('after') == 'cur' and not sw.get('panel') and not sw.get('toast'), sw)
+    kb = evj("""(function(){try{var x=document.getElementById('xchg');x.focus();var before=barPage();x.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));var after=barPage();var f=document.activeElement&&document.activeElement.id;if(after!==before)x.click();return JSON.stringify({before:before,after:after,focus:f})}catch(e){return 'ERR '+e}})()""")
+    ck('C the switch answers the keyboard', kb.get('before') != kb.get('after') and kb.get('focus') == 'xchg', kb)
+    # the button a player just pressed must not move under the finger: both pages put it and the two right-hand
+    # figures in the same place, at every width the gate runs
+    pages = evj("""(function(){function R(e){if(!e)return null;var r=e.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top),Math.round(r.width)]}
+      function snap(){return JSON.stringify({page:barPage(),x:R(document.getElementById('xchg')),pop:R(document.querySelector('#topin .tbr>.cnt')),army:R(document.getElementById('armv')),
+        keys:[].slice.call(document.querySelectorAll('#topin .cnt')).map(function(e){return e.getAttribute('data-k')}).join(','),
+        rows:[].slice.call(document.querySelectorAll('#topin .cnt')).map(function(e){return Math.round(e.getBoundingClientRect().top)}).join(','),
+        scroll:document.documentElement.scrollWidth,bar:Math.round(document.getElementById('topin').getBoundingClientRect().height)})}
+      var a=JSON.parse(snap());document.getElementById('xchg').click();var c=JSON.parse(snap());document.getElementById('xchg').click();return JSON.stringify({mat:a,cur:c})})()""")
+    mm, cc = pages['mat'], pages['cur']
+    ck('C both pages put the switch in the same place', mm['x'] == cc['x'] and mm['pop'] == cc['pop'] and mm['army'] == cc['army'], [mm['x'], cc['x']])
+    ck('C the two pages carry different counters', mm['keys'] != cc['keys'] and len(mm['keys'].split(',')) == 5 and len(cc['keys'].split(',')) == 5, [mm['keys'], cc['keys']])
+    ck('C materials page counts goods, currencies page counts money', mm['keys'].startswith('concrete,iron,wood') and cc['keys'].startswith('coins,gems,stars'), [mm['keys'], cc['keys']])
+    # the values still explain themselves: every chip on either page raises its own tip
+    tips = evj("""(function(){try{var out=[];function page(){var cs=[].slice.call(document.querySelectorAll('#topin .cnt'));cs.forEach(function(e){e.dispatchEvent(new MouseEvent('mouseover',{bubbles:true}));var t=document.getElementById('tip10');out.push(t&&t.style.display==='block'?t.textContent.replace(/\\s+/g,' ').trim().slice(0,24):'')});}
+      page();document.getElementById('xchg').click();page();document.getElementById('xchg').click();return JSON.stringify(out)}catch(e){return 'ERR '+e}})()""")
+    ck('C every counter on both pages opens a tip', isinstance(tips, list) and len(tips) == 10 and all(len(x) > 4 for x in tips), tips)
+    sv = evj("""(function(){try{var was=barPage();document.getElementById('xchg').click();var flipped=barPage();var d=JSON.parse(JSON.stringify(svSnap()));svRestore(d);var back=barPage();var old=JSON.parse(JSON.stringify(svSnap()));delete old.S.barPage;svRestore(old);var oldpage=barPage();if(barPage()!==was)document.getElementById('xchg').click();return JSON.stringify({was:was,flipped:flipped,back:back,oldpage:oldpage})}catch(e){return 'ERR '+e}})()""")
+    ck('C the open page survives the save', sv.get('was') != sv.get('flipped') and sv.get('back') == sv.get('flipped') and sv.get('oldpage') == 'mat', sv)
+    tr = b.ev("(function(){try{var n=document.querySelector('#nav [onclick=\"openTrade()\"]');if(!n)return 'no nav button';n.click();var m=document.querySelector('.mdl');var t=m?m.innerText.replace(/\\n+/g,' ').slice(0,40):'none';closeModal();return t}catch(e){return 'ERR '+e}})()")
+    ck('C trade still opens from the nav', 'Trade' in str(tr), tr)
+    trs = b.ev("(function(){try{var all=[].slice.call(document.querySelectorAll('[onclick*=\"openTrade\"]')).filter(function(e){return e.id!=='xchg'});return all.length+' :: '+all.map(function(e){return (e.id||e.className||e.tagName)}).join(',')}catch(e){return 'ERR '+e}})()")
+    ck('C trade keeps its other ways in', int(str(trs).split(' :: ')[0] or 0) >= 2, trs)
     ck('D army pill shown', st['armv'] and st['armv']['d'] != 'none', st['armv'])
     ck('D army pill reads fmt(armyPower())', st['armv'] and st['armv']['txt'].endswith(st['army']), (st['armv'] or {}).get('txt'))
     ck('D army pill inside the map', st['armv'] and st['armv']['l'] + st['armv']['w'] <= st['mapR'] + 1, st['armv'])
