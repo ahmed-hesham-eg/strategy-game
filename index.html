@@ -1590,7 +1590,10 @@ function paintMap(){if(window.__lk!==undefined&&window.__lk!==V.k){clearTimeout(
   const SB=[],SP=[];let MEDB=null;try{const mr=document.getElementById('map').getBoundingClientRect();let l=1e9,t=1e9,r=-1e9,b=-1e9;
  document.querySelectorAll('#med125 > *').forEach(e=>{const q=e.getBoundingClientRect();if(q.height>0&&q.width>0){l=Math.min(l,q.left-mr.left);r=Math.max(r,q.right-mr.left);t=Math.min(t,q.top-mr.top);b=Math.max(b,q.bottom-mr.top)}});
  if(r>l&&b>t)MEDB=[l,t,r,b]}catch(e){}
-if(k<=nameGate())o+=seaPaint(k,SB,SP,MEDB);
+/* sea names are drawn at every zoom: the reference shows CARIBBEAN SEA on a close map view (ref42),
+   and the fit below already refuses a name it cannot place on water at a legible size, which is the
+   right decision at any width. The old zoom gate hid the whole layer on a phone. */
+  o+=seaPaint(k,SB,SP,MEDB);
   window.__SB=SB;
   const LY=labelLayout();
   if(!(CUR&&CUR.o.full))o+=labels6(k);
