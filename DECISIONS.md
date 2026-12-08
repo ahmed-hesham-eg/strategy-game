@@ -2696,13 +2696,13 @@ Tried and rejected: one crisp 2400x1544 water grade carried by the existing k fa
 - **What it costs, and why it is still the right value.** At drawn size beside ref40 the band now reads as three plates over a ground rather than three slabs on a gradient, which is the frame's reading. Our plates carry longer names and a wider bar than the frame's, and at 0.47 they still read cleanly in the crop; if a later lane finds a specific label fighting the ground, the answer is the label's contrast, not a return to 0.74.
 - **Where it is judged.** The side-by-side crop of ref40's band against ours at 1600 wide, attached to the report that carries this change.
 
-## DECISION-COST-ICONS. The coin is struck and the droplet is a teardrop (2026-12-08)
+## 290. The coin is struck and the droplet is a teardrop (2026-12-08)
 
 - **What the frames show.** ref40's cost plate carries a coin with a rim, a bevelled face and an emblem struck into it, and an oil droplet that is a narrow teardrop with a specular down the left and a dark base. Ours were a flat disc with a letterform and a fat, heavily outlined drop.
 - **What changed.** The coin is now three concentric circles - a dark rim, a mid-gold shoulder and a bright face set 0.6px high - with the emblem drawn twice, a dark stroke and a pale one offset up and left, so it reads as struck at 18px. The droplet is a narrower teardrop with a 1.1px outline instead of 2px, a pale highlight down its left side and a small base catchlight.
 - **Judged where a player sees it.** In the cost plate at drawn size, ref40 above ours: the coin reads as metal rather than a token, and the droplet reads as a drop rather than a blob. Ours is still a little lighter in the droplet than the frame's, which is a fill value, not a form one; the form is what was matched.
 
-## DECISION-PRECACHE. A file the page loads but sw.js does not list is a silent offline hole (2026-12-08)
+## 291. A file the page loads but sw.js does not list is a silent offline hole (2026-12-08)
 
 - **What happened.** `prem/deploy76.css` was linked from `index.html` with the usual `?v=` stamp but was absent from `CORE`, and `assets/prem/atkbg.webp` was absent from `OPTIONAL`. The attack screen's backdrop rule was therefore fetched from the network on every load and was missing entirely offline.
 - **Why it is silent.** The worker's stamped-URL branch is cache-first with a network fallback that never writes the response back. So the file works while there is a connection, never enters the cache, and vanishes the moment there is not. `sw_gate` cannot catch it: sw_gate checks that the files `sw.js` lists carry the build stamp, so a file that is missing from the list is not looked at at all.
@@ -2721,10 +2721,18 @@ Tried and rejected: one crisp 2400x1544 water grade carried by the existing k fa
 - **What that leaves.** The nine are cold-start misses, not offline failures: on a first run with no connection they would not paint, and after any run that drew them once they do. They are not added to `OPTIONAL`, because adding nine images to a best-effort precache buys the cold start only and spends the install's bandwidth on every build.
 - **The rule that remains.** The hole is specific to stamped URLs: a `.js` or `.css` the page asks for with `?v=` that `sw.js` does not list is network-only, forever. That is the class the check in the entry above catches, and it is the class this batch fixed.
 
-## DECISION-UNIT-CONTROL. The unit row shows what the order holds, at every width (2026-12-08)
+## 292. The unit row shows what the order holds, at every width (2026-12-08)
 
 - **G42's wrap does not reproduce on the served build.** Eleven and fourteen taps on the infantry row's up button with 167,501 available, at 1600x720 and at 390x844, read: 16,751 / 33,502 / 50,253 / 67,004 / 83,755 / 100,506 / 117,257 / 134,008 / 150,759 / 167,501 and then 167,501 for every tap after. The handler is `atSet(id, Math.min(S.units[id], (AT.u[id]||0) + Math.max(1, Math.ceil(S.units[id]*.1))))` and `atSet` clamps to the army, so there is no path from a tap to zero. The entry's own note that the fix landed in 20261207270000 is right; what it was waiting for was a reader on the same build, and this is that reading.
 - **What was live in the same control, and is now fixed.** The wrap was gone but the control still showed something other than what it held, twice:
   - Typing a number above the army left it in the box. With 167,501 infantry, typing 999999 left the box reading 999999 while `AT.u.inf` held 167,501 and the order would have carried 167,501. The toast said what the cap was, but the box disagreed with it. `atSet` now writes the clamped value back whenever the typed number was over the cap, so the box and the model cannot differ.
   - At 390 the box was narrow enough to clip a six-digit count: it read "16750" while holding 167,501. A phone-width rule gives it room for seven digits.
 - **The rule.** A control that cannot hold what was asked for must show what it does hold. Saying so in a toast is not enough when the field still displays the number that was refused.
+
+## 293. Three tiles in the set are own generated art, not licensed photographs (2026-12-08)
+
+- **What changed.** Demand Annexation, Support Sovereignty and Missionary Work ship as generated own art. The other twenty-one tiles ship as licensed photographs - Pexels under the Pexels License, or Commons public domain or CC0 - and this entry exists so the record says plainly that the set has two provenances rather than implying all twenty-four came from one source.
+- **Why the rule was not enough for these three.** The licence rule plus the two constraints from 283 - no real national flag, no recognisable living person - had shrunk the pool until two of the three had no legible candidate at all. The remaining defect was composition: a tile at 91x47 has to put the ground line and the rostrum where the act reads, and a photograph either has that or it does not. Generating the image buys control over exactly those two things.
+- **Why it is safe.** Own art carries no licence exposure, no attribution obligation and no identifiable person, so both halves of 283 are satisfied by construction rather than by screening. Each of the three was checked against 283 before it was accepted: no flag, no emblem, no visible face, no reference pixels.
+- **What it costs, and where it stops.** It is a second production path to maintain, and it is not a licence to generate the rest: the twenty-one that have a legible licensed frame keep their frames. A future tile goes to own art only when the pool is empty for it, and the reason is recorded with the tile.
+- **Numbering.** DECISIONS 293, numbered by the integrator at merge; the three gaps it closes are GAPS G52, G53 and G54, closed in place in the same commit.
