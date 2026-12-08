@@ -16,11 +16,13 @@ Asserted, unchanged from the version this replaces:
      .mdl) with one visible .tip per unit card. Each counter is read after the previous dialog and its ghost60
      fade copy are gone, and the dialog read is the last live visible one, never the first in the DOM.
   B. each of the four chips in the Government panel (.m9chips .m9c) opens a dialog that fits. Chips 0-2 (advisor
-     dialogs) must carry a heading plus a numbered list of at least one lever, outside the state block; chip 3
+     dialogs) must carry a numbered list of at least one lever under a heading that starts "How to" (the
+     reference's own pattern, ref25: "How to increase birth rate"; one comparison, not a per-dialog string),
+     outside the state block; chip 3
      (Army power) opens the Military might card, whose lever is the Strengthen Troops button (visible, wired to
      openWar18, and pressing it opens another screen). No literal phrase is asserted: ref25's population panel
-     names its heading per subject ("How to increase birth rate"), so the gate checks the structure, not the
-     words. A screen with no lever fails.
+     names its heading per subject ("How to increase birth rate"), so the gate checks that shape, not a
+     fixed sentence. A screen with no lever fails, and so does a list left under a generic "What affects it".
   C. each screen carries its own explain controls and they are VISIBLE: Government four .m9chips .m9c, the
      Army screen one .tip per .ucard. The country sheet is not a row: the reference shows no explain control there
      (ref03, ref15, ref09, ref21; all 44 frames checked), see the comment in the C loop. One selector for all three is what broke this
@@ -79,8 +81,8 @@ JS = r"""(function(){
  else if(want==='strengthen'){var g=d.querySelector('.m3go'),gr=g&&g.getBoundingClientRect();
   got=d.classList.contains('m3mil')&&!!g&&gr.width>0&&gr.height>0&&/openWar18/.test(g.getAttribute('onclick')||'');
   why2=got?'':('the Military might card has no visible Strengthen Troops control wired to openWar18')}
- else{var L=levers(d);got=L.n>=1&&L.head.length>0&&!L.inState;
-  why2=got?'':(L.n<1?'no numbered list of levers in the dialog (a heading with "1." "2." lines)':(!L.head?'the numbered list has no heading':'the list sits inside the state block'));
+ else{var L=levers(d);got=L.n>=1&&/^how to\b/i.test(L.head)&&!L.inState;
+  why2=got?'':(L.n<1?'no numbered list of levers in the dialog (a heading with "1." "2." lines)':(!/^how to\b/i.test(L.head)?('the numbered list is under "'+L.head.slice(0,30)+'", not a "How to ..." heading'):'the list sits inside the state block'));
   out.lever=L.n+' lever(s) under "'+L.head.slice(0,40)+'"'}
  out.ok=out.fit&&got;
  out.why=!got?(why2||('the dialog does not say '+want)):(!out.fit?'the dialog does not fit the screen':'');
@@ -146,7 +148,7 @@ try:
         say(bool(r.get('ok')), 'A%d top-bar counter %d (%d on the bar) opens a dialog that fits and carries %s: '
                                '%s [%s]' % (i + 1, i, r.get('n', 0),
                                             {'Resources': 'the Resources panel', 'Army': 'the Army screen',
-                                             'levers': 'a headed numbered lever list'}[want],
+                                             'levers': 'a "How to" numbered lever list'}[want],
                                             r.get('title') or r.get('lever') or '-',
                                             r.get('why') or r.get('lever') or 'measured'))
         if a.shots and not r.get('ok'):
@@ -168,7 +170,7 @@ try:
         r = r if isinstance(r, dict) else {'found': False, 'why': 'the page returned %r' % (r,)}
         say(bool(r.get('ok')), 'B%d Government chip %d (%d in the panel) opens a dialog that fits and carries %s: %s [%s]'
             % (i + 1, i, r.get('n', 0),
-               'the Strengthen Troops control' if i == 3 else 'a headed numbered lever list',
+               'the Strengthen Troops control' if i == 3 else 'a "How to" numbered lever list',
                r.get('title') or '-', r.get('why') or r.get('lever') or 'measured'))
         if i == 3 and r.get('ok'):
             # the lever has to work: pressing it leaves the card and opens another screen
