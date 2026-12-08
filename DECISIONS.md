@@ -2401,3 +2401,18 @@ happens outside the canvas and a watch on #root never re-ran for it. The watch n
 nodes arriving and leaving, with no attribute filter, because sync reads computed style and a global
 attribute watch turns every class change in the app into a forced recalculation. Over 20 day ticks and 20
 zoom steps it fires zero times.
+
+## 272. F needed no app change: the country-name gate was inverted, not the layer (2026-12-08)
+
+- **What the frames show.** ref36 is the wide camera at 3.28x kfit (kfit is 0.201 at 1600x720, so k 0.659) and
+  it carries no country names. The Africa+Arabia camera at about 4.7-5x kfit (k 1.146 at 1600x720) carries
+  them, and flags are on the map at both.
+- **What was wrong.** The gate asserted the opposite - names at the wide view, none when zoomed in - so a green
+  line certified the layer pointing the wrong way. DECISIONS 2066 corrected the assertion. The app's own layer
+  was already right and needed no change; this entry exists because a later status note described F in the
+  gate's old inverted words, which is how a fixed defect reads as an open one.
+- **The exchange order, measured off ref36.** Left to right in the top bar: the counter chips end at frame
+  x 1245 (the wood counter's right edge), the gold two-arrow button runs 1284-1318, the population/army cluster
+  starts at 1340, and the flag runs from about 1495. In design px - design = (x-52)/1.2094 at 1600 - that is
+  986, 1019-1047 and 1065. So the button sits after the counters and before the cluster, which is the order the
+  gate asserts.

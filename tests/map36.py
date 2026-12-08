@@ -7,7 +7,9 @@ pk138. Six items the sheet read off ref36 (1600x720). Five are built, one is not
   C  the gold exchange button, after the counters
   D  the army-power figure at the right end of the top bar, under the flag
   E  the rocket tile in the left column, at the ref's height (0.66 of the map)
-  F  country names are an overview layer: none at a region zoom, present at a world zoom, flags always
+  F  country names are a zoomed-in layer: none at the wide camera (ref36, 3.28x kfit, k 0.659 at 1600x720),
+     names from the regional camera up (~4.7-5x kfit, k 1.146 here), flags at every zoom. The gate had this
+     inverted until DECISIONS 2066; the app never needed a change - see DECISIONS 272
   G  the percentage tag with its countdown is NOT built (GAPS G18, Ahmed 2026-12-07) - asserted absent
   H  the old save still loads
   I  nothing new overflows the top bar or leaves the map at any of the three sizes
