@@ -389,15 +389,57 @@ def main():
                 # the frame's own width: its bar sits 34px below the band's top and this is where that is held
                 check('at %sx%s the bar keeps ref01\'s 34px from the band top (+/-4)' % (w, h),
                       abs((barw['t'] - bw_['t']) - 34) <= 4, {'bar_top_in_band': barw['t'] - bw_['t']})
-        # and the two lines are behind the (i): the panel prints what the band used to carry
+        # and the two lines are behind the (i) - SEEN there, not merely present. A row that exists in the panel's
+        # DOM but sits above its scroll origin is a deletion wearing the decision's paperwork, and that is what
+        # shipped in 20261209500000: #p11band landed at y76.1 against #p11body's client top at 93, so no player could
+        # reach it and the gates that read its textContent passed anyway (DECISION-INFO-ROW). The assertion is therefore
+        # the row's rect against the scroll container's CLIENT rect: a non-zero intersection, and the row fully
+        # inside it with the panel at scrollTop 0 - at the desktop size and at both phone orientations.
+        PANEL_JS = """(function(){var bodies=document.querySelectorAll('#p11body');
+          var pb=bodies[bodies.length-1],row=pb?pb.querySelector('#p11band'):null;
+          if(!pb||!row)return JSON.stringify({found:false,row:!!row,body:!!pb});
+          var r=row.getBoundingClientRect(),p=pb.getBoundingClientRect();
+          /* .mdl can carry a zoom (PREF22.size), which scales the rect but not clientWidth, so the client box is
+             converted into rect space before the two are compared */
+          var z=(p.width/(pb.offsetWidth||p.width))||1;
+          var cl={l:p.left+pb.clientLeft*z,t:p.top+pb.clientTop*z,w:pb.clientWidth*z,h:pb.clientHeight*z};
+          var ix=Math.max(0,Math.min(r.right,cl.l+cl.w)-Math.max(r.left,cl.l));
+          var iy=Math.max(0,Math.min(r.bottom,cl.t+cl.h)-Math.max(r.top,cl.t));
+          var t=(row.textContent||'').replace(/\\s+/g,' ').trim();
+          var cs=getComputedStyle(pb),cr=getComputedStyle(row);
+          var gd=document.getElementById('p11grid'),gs=gd?getComputedStyle(gd):null;
+          var nst=0;document.querySelectorAll('style').forEach(function(st){if((st.textContent||'').indexOf('#p11body')>=0)nst++});
+          return JSON.stringify({found:true,n:bodies.length,par:pb.parentElement?String(pb.parentElement.className):'',same:(pb===document.getElementById('p11body')),txt:t,scrollTop:pb.scrollTop,disp:cs.display,gcol:cr.gridColumnStart+'/'+cr.gridColumnEnd,nst:nst,
+            as:gs?gs.alignSelf:null,gw:gs?gs.width:null,gmin:gs?gs.minWidth:null,
+            row:[Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)],
+            client:[Math.round(cl.l),Math.round(cl.t),Math.round(cl.w),Math.round(cl.h)],inter:[Math.round(ix),Math.round(iy)],
+            ok:(ix>0&&iy>0&&r.top>=cl.t-1&&r.bottom<=cl.t+cl.h+1&&r.left>=cl.l-1&&r.right<=cl.l+cl.w+1)})})()"""
+        def panel_probe(w, h):
+            # a FRESH page per size: on a reused page the probe measured a panel left over from the previous size,
+            # which is how a green-looking run can describe a screen nobody is looking at
+            b.view(w, h); time.sleep(.3)
+            b.go('http://127.0.0.1:%d/index.html' % a.port, 6.0)
+            b.ev("var s=document.getElementById('start');if(s)s.style.display='none';")
+            playable(b)
+            b.ev("S.units={inf:1200,apc:400,heli:300,sub:200,carr:120,can:500,tank:400,bomb:200,ship:150};"
+                 "AT={iso:'CAN',u:{inf:400,apc:80,heli:60,sub:30,carr:10,can:120,tank:90,bomb:40,ship:25}};"
+                 "S.coins=5e6;S.res.oil=1e6;renderAttack();"); time.sleep(1.2)
+            b.ev("(function(){var e=document.getElementById('ati73');if(e)e.dispatchEvent(new MouseEvent('click',{bubbles:true}))})()")
+            time.sleep(1.6)
+            out = json.loads(b.ev(PANEL_JS) or '{}')
+            b.ev("(function(){try{closeModal()}catch(e){}})()"); time.sleep(.8)
+            return out
+        for w, h in ((1600, 720), (1280, 720), (844, 390), (390, 844)):
+            pj = panel_probe(w, h)
+            tag = '%dx%d' % (w, h)
+            ptxt = (pj.get('txt') or '')
+            check('at %s the (i) panel prints the force sentence the band used to carry' % tag,
+                  'attack force' in ptxt.lower() or 'your power' in ptxt.lower(), ptxt[:140])
+            check('at %s the (i) panel prints the losses line the band used to carry' % tag,
+                  'losses' in ptxt.lower(), ptxt[:140])
+            check('at %s both lines sit inside the panel\'s scroll viewport at scrollTop 0' % tag,
+                  bool(pj.get('ok')), pj)
         b.view(1280, 720); time.sleep(.4); b.ev("renderAttack()"); time.sleep(.6)
-        b.ev("SET73.info()"); time.sleep(.9)
-        panel = b.ev("(function(){var p=document.getElementById('p11band');return p?{t:(p.textContent||'').replace(/\\s+/g,' ').trim()}:null})()")
-        ptxt = (panel or {}).get('t') or ''
-        check('the (i) panel prints the force sentence the band used to carry',
-              ('attack force' in ptxt.lower()) or ('your power' in ptxt.lower()), ptxt[:140])
-        check('the (i) panel prints the losses line the band used to carry', 'losses' in ptxt.lower(), ptxt[:140])
-        b.ev("(function(){try{closeModal()}catch(e){}})()"); time.sleep(.3)
 
         # the screen still plays after all of it
         b.ev("closeMain&&closeMain()"); time.sleep(.4)

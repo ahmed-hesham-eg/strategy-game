@@ -207,6 +207,10 @@ window.SET73.set=function(i){
 function info(){
  var parts=UNITS.filter(function(u){return (AT.u[u.id]||0)>0});
  var s=sumOf();
+ /* display:block, not the .mbody flex: as a flex container the body centred its single item, and with the grid
+    taller than the 56vh the body allows, the first row of that item landed 17px above the body's own scroll origin -
+    in the DOM, printed by every gate that read it, and invisible to the player because nothing can scroll above the
+    origin. Measured on build 20261209500000: #p11band at y76.1 against #p11body's client top at 93 (DECISION-INFO-ROW). */
  var h='<div class="bn"><span>Attack cost</span></div><div class="mbody" id="p11body" style="max-height:56vh;overflow:auto"><div id="p11grid">'
   +(function(){var a=document.getElementById('atodds'),b=document.getElementById('p3fc'),t=[];
      if(a&&a.textContent.trim())t.push('<b>'+a.textContent.trim()+'</b>');
@@ -226,7 +230,18 @@ function info(){
      three words per line. #p11body is now the query container, so the layout stacks whenever the body itself is under
      560, whatever the window is doing. */
   +'<style>html body #p11body{container-type:inline-size;padding-bottom:12px}'
-  +'html body #p11grid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:10px}'
+  /* .mbody is a row flex container with align-items:center, and a flex item sizes to its content: the grid was
+     973 wide inside an 802 client and, being taller than the body, was centred so its first row sat above the scroll
+     origin. width:100% + min-width:0 makes it the body's width, and align-self:flex-start takes it out of the
+     centring, so the first row is the first thing in the scroll box at every size (DECISION-INFO-ROW). */
+  +'html body #p11grid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:10px;width:100%;min-width:0;align-self:flex-start}'
+  /* the two lines the band gave up are a full-width row above the columns, not a cell of them */
+  +'html body #p11band{grid-column:1/-1;margin:0 0 6px}'
+  /* .mbody pins display:flex, and a flex container centres its single item: with the grid taller than the body's
+     56vh the first row lands above the body's scroll origin and nothing can scroll to it. Measured on the shipped
+     build at 1600x720: the row at y76 against a client top at 93 (DECISION-INFO-ROW). The inline display:block lost to
+     .mbody, so it is pinned here the way this sheet's other kit60 overrides are. */
+  +'html body #p11body{display:block!important}'
   +'html body #p11grid>p{margin:0;min-width:0}html body #p11grid>.p11rows{min-width:0}'
   +'@container (max-width:560px){html body #p11grid{grid-template-columns:minmax(0,1fr)}}</style>'
   /* The BASE value of a type is the number MA 3 prints on its own unit card. Unit research raises it at runtime:
@@ -237,6 +252,17 @@ function info(){
   +'<p class="pt" id="p11prices" style="font-size:11px">The values are the ones MA 3 prints on its unit cards - Infantry 2, Cannons 23, APC 53, Helicopters 144, Bombers 257 - raised by unit research, so the rows show the value in force. Tanks is 91 here and the one frame we have reads 100 with a digit hidden, so we claim neither. The formula is ours: the footage does not show how MA 3 computes its cost, and there the cost rose while the troops fell. The frame\'s second figure carries an amber droplet and is charged here as oil, at the frame\'s own rate of 0.8975% of the gold figure.</p>'
   +'</div></div><div class="mfoot"><div class="btn green" style="height:44px;min-width:90px" onclick="closeModal()">Close</div></div>';
  fmodal(mdl(h,'min(480px,calc(100% - 16px))'));
+ /* DECISION-INFO-ROW: the row that carries the band's two lines must be inside the panel's scroll box at scrollTop 0.
+    The CSS above is not enough on its own - the sheet's .mbody rules and the flex centring they bring can leave the
+    first row above the scroll origin - so the three properties that decide it are set on the nodes directly, where
+    nothing in the cascade can take them back. */
+ (function(){/* the LAST one: a panel that is still closing keeps its node, and getElementById would hand back that
+  older panel while the one just built stayed as the cascade left it */
+  var bs=document.querySelectorAll('#p11body'),pb=bs[bs.length-1];
+  var gd=pb?pb.querySelector('#p11grid'):null,bd=pb?pb.querySelector('#p11band'):null;
+  if(pb)pb.style.setProperty('display','block','important');
+  if(gd){gd.style.width='100%';gd.style.minWidth='0';gd.style.alignSelf='flex-start'}
+  if(bd){bd.style.gridColumn='1/-1';bd.style.margin='0 0 6px'}})();
 }
 
 /* ---------------- the map's alert pill on this screen ---------------- */
