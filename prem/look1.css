@@ -16,6 +16,20 @@ html body #topin#topin>.tbr{position:relative;flex:none;display:flex;align-items
 html body #top #topin#topin>.tbr>.cnt{height:28px;padding:0 9px 0 5px;background:#5a4d5a!important;border:0!important;border-radius:8px}
 html body #topin#topin>.tbr>.tbc{position:absolute;right:13px;top:100%;height:27px;display:flex;align-items:center;padding:0 10px 0 8px;background:rgba(40,34,46,0.55)!important;border:0!important;border-radius:9px;z-index:21}
 html body #topin#topin>.tbr>.tbc>.cnt{height:27px;padding:0!important;background:none!important}
+/* map36: the counter cluster is two pages, one of materials and one of currencies (see index.html barPage),
+   and the gold exchange button between the cluster and the population pill is the switch - Ahmed's own
+   answer, and the one element present in both frame compositions. No second control is added: the bar
+   keeps the frame's elements. The coins chip is the one chip whose icon must not be flipped by the rule
+   above (it has a <small> after its icon, which the leading-triangle rule reads as a chevron). */
+html body #topin#topin>.tbl>.cnt[data-k="coins"]>svg:first-child{transform:none!important}
+html body #topin#topin>.tbr>.tbc>#armv{height:27px;padding:0!important;background:none!important;gap:4px;color:#fff;font-size:13px;font-weight:600;cursor:pointer}
+html body #topin#topin>.tbr>.tbc>#armv svg{width:15px;height:15px}
+/* map36: on a phone the bar wraps and the two pages are different widths, so with the containers flattened
+   (display:contents above) the exchange button falls to row 2 on the materials page and stays on row 1 for
+   the narrower currencies page - the button a player just pressed would move under the finger. A zero-height
+   full-width break item after the counters (index.html #brk36) pins both page states to the same two rows:
+   counters on the first, the switch and the two right-hand figures on the second. Above 899 the item is
+   display:none, so the desktop bar is untouched. */
 /* date strip and speed buttons */
 html body #date#date,html body #br#br #date#date{background:linear-gradient(#39445f,#28324e)!important;color:#fff!important;font-weight:500!important;text-shadow:none!important;padding:3px 11px!important;border:1px solid #ffffff2e!important;border-radius:9px!important;box-shadow:0 1px 3px #0007,inset 0 1px 0 #ffffff26!important;width:auto!important;margin:0 0 4px auto!important;align-self:flex-end}
 /* panel frame: parchment, bronze frame, inner line */
@@ -766,6 +780,12 @@ html body #topin#topin>.tbl,html body #topin#topin>.tbr,html body #topin#topin .
 html body #top #topin#topin>.tbr>.cnt{height:auto!important;padding:0!important;background:none!important;border-radius:0!important}
 html body #topin#topin .tbc>.cnt{height:auto!important;padding:0!important}
 html body #xchg#xchg{margin-left:8px!important}
+html body #topin#topin>.tbr>.tbc>#armv{height:auto!important;min-height:0!important}
+/* the break item is a flex line of its own, so the 6px row gap is paid twice around it and the wrapped bar
+   is 59px tall here against 53px before the pages existed - one extra gap, recorded rather than hidden.
+   The alternative (pinning the currency chips to the materials chips' widths so the button wraps on its
+   own) goes back to moving the button the moment a figure gains a digit, which is the bug being fixed. */
+html body #topin#topin>#brk36{display:block!important;flex:0 0 100%!important;height:0!important;margin:0!important;padding:0!important;border:0!important}
 }
 
 /* ---- ref18/ref26: the Resources panel ----

@@ -204,7 +204,9 @@ function tick(){try{if(!MY||!S||S.pick||!S.p3)return;if(active()){const t=T();if
 setInterval(tick,600);
 const _l30=window.lang22;window.lang22=function(){const r=_l30&&_l30.apply(this,arguments);try{render()}catch(e){}return r};
 const _ot=openTrade;openTrade=function(){const r=_ot.apply(this,arguments);try{if(S.p3&&S.p3.tut)S.p3.tut.topen=1}catch(e){}return r};
-setInterval(function(){try{const T={0:'Gems: respect earned by goals and wins. Hold to see more.',1:'Iron in store. Hold to see what makes and uses it.',2:'Wood in store. Hold to see what makes and uses it.',3:'Population. Hold to see births and deaths.',4:'Coins. Tap to see where money comes from and goes.'};document.querySelectorAll('#topin .cnt').forEach(function(e,i){if(!e.title||e._p3t!==isAr()){e.title=T[i]||'';e._p3t=isAr()}})}catch(e){}},2000);
+setInterval(function(){try{/* map36: the counters are two pages, so the hold-to-see line is looked up by the chip's data-k, not by
+   its position - position 0 is concrete on one page and coins on the other. */
+const T=window.BARHOLD||{};document.querySelectorAll('#topin .cnt').forEach(function(e){var k=e.getAttribute('data-k')||'';if(!T[k])return;if(!e.title||e._p3t!==isAr()){e.title=T[k];e._p3t=isAr()}})}catch(e){}},2000);
 const _oq=openQuests;openQuests=function(){const r=_oq.apply(this,arguments);try{if(S.p3&&S.p3.tut)S.p3.tut.qopen=1}catch(e){}return r};
 const _bg=beginGame;
 beginGame=function(iso){const r=_bg.apply(this,arguments);try{const off=(function(){try{return localStorage.getItem(KEYOFF)==='1'}catch(e){return false}})();
@@ -369,7 +371,7 @@ X.match=function(c){for(let i=0;i<R.length;i++)if(R[i].re.test(c))return R[i];re
 X.stockRow=function(el){try{const row=el&&el.closest&&el.closest('.rfl');if(!row||!row.closest('.dlg'))return null;const all=[].concat(typeof RES!=='undefined'?RES:[],typeof EQP!=='undefined'?EQP:[]);let hit=null;[].slice.call(row.querySelectorAll('b,span')).forEach(function(e){if(hit||e.children.length)return;const t=(e.textContent||'').trim();const q=all.filter(function(r){return r[1]===t})[0];if(q)hit={id:q[0],name:q[1]}});if(!hit)return null;const sub=row.querySelector('span[style*="opacity:.75"]'),big=row.querySelector('.c b');hit.text=sub?(sub.textContent||'').replace(/\s+/g,' ').trim():'';hit.stock=big?(big.textContent||'').trim():'';return hit}catch(e){return null}};
 X.explain=function(el){
  X.tapLabel=null;X.tapNum=null;X.eqKey=null;
- let hlE=null;try{const cn=el.closest&&el.closest('#topin .cnt[data-tip]'),sc=!cn&&el.closest&&el.closest('#stat .sc');const E=['Gems','Iron','Wood','Population','Treasury'],E2=['Power','Workers','Approval','Army'];if(cn){const i=+cn.getAttribute('data-tip');hlE=E[i]}else if(sc){const i=[].indexOf.call(sc.parentNode.children,sc);hlE=E2[i]}}catch(e){}
+ let hlE=null;try{const cn=el.closest&&el.closest('#topin .cnt[data-tip]'),sc=!cn&&el.closest&&el.closest('#stat .sc');const E2=['Power','Workers','Approval','Army'];if(cn){hlE=(window.BARLABEL||{})[cn.getAttribute('data-k')||'']||''}else if(sc){const i=[].indexOf.call(sc.parentNode.children,sc);hlE=E2[i]}}catch(e){}
  const rr=hlE?null:X.stockRow(el);X.rowKey=rr?rr.id:null;X.rowName=rr?rr.name:null;X.rowText=rr?rr.text:null;const c=hlE||(rr?rr.name+' '+ctxText(el):ctxText(el)),own=(el.textContent||'').trim().slice(0,40);let stk=null;try{if(rr)stk=R.filter(function(q){return q.key==='stock'})[0];else if(el&&el.closest&&el.closest('.stk .sr'))stk=X.match('materials '+((el.closest('.stk .sr').textContent||'')))}catch(e){}const r=stk||(hlE?null:(X.byEl(el)||X.named(c,el)))||X.match(c);
  const num=((X.tapNum?[X.tapNum]:null)||own.match(/[-+]?\d[\d.,]*\s?[kKmMbB%]?/)||(rr&&rr.stock?[rr.stock]:null)||c.match(/[-+]?\d[\d.,]*\s?[kKmMbB%]?/)||[''])[0];
  let lines;if(r){try{lines=Array.isArray(r.lines)?r.lines:r.lines(c,el)}catch(e){lines=['(values unavailable)']}}
@@ -2559,7 +2561,7 @@ if(/^#p3t89/.test(location.hash)){setTimeout(async function(){const out={err:[]}
 (function(){const st=document.createElement('style');st.id='touch92';
 const U='width:44px!important;height:44px!important;min-width:44px!important;flex:none!important;box-sizing:border-box';
 st.textContent='@media (max-height:420px){'
-+'#top{height:46px}#top .cnt{min-height:44px;padding:0 2px;font-size:13px}#topin{gap:6px!important}#xchg{margin-left:2px}#top .sep{height:30px}#xchg{width:44px;height:44px}#armv{top:46px;min-height:44px}'
++'#top{height:46px}#top .cnt{min-height:44px;padding:0 2px;font-size:13px}#topin{gap:6px!important}#xchg{margin-left:2px}#top .sep{height:30px}#xchg{width:44px;height:44px}'
 +'#avatarw,#flagbtn{top:0;width:46px;height:46px}'
 +'#hudl,#hudr{top:50px;gap:4px}#hudr{flex-direction:row-reverse;flex-wrap:wrap;width:92px;right:6px;top:52px;align-content:flex-start}'
 +'#hudl .fb,#hudr .fb,#hudr>div,#hudl>div,#p3xbtn{'+U+'}'

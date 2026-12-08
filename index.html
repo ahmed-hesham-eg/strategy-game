@@ -26,8 +26,11 @@ svg.ic{width:1em;height:1em;display:inline-block;vertical-align:middle;flex:none
 #top .sep{width:2px;height:22px;background:#5b5163}
 #pop{display:flex;align-items:center;gap:4px;color:#fff;font-size:13px;font-weight:bold;white-space:nowrap;cursor:pointer;margin-left:8px}
 #pop small{font-size:11px;color:#68e04a}
+#brk36{display:none}
 #xchg{width:34px;height:24px;border-radius:6px;background:linear-gradient(#f0b84a,#c9842a);border:2px solid #7a521a;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;margin-left:clamp(8px,4.45vw,57px)}
-#armv{position:absolute;right:66px;top:34px;height:20px;background:#2b2531cc;border-radius:0 0 10px 10px;padding:0 10px 0 8px;display:flex;align-items:center;gap:4px;color:#fff;font-size:12px;font-weight:bold;cursor:pointer;z-index:19}
+/* map36: #armv is no longer an absolute pill at the top right. All eight MA3 frames draw the army figure
+   in the strip under the population pill (ref04 6.5M, ref09 6.5M, ref36 6.7M), so the node lives in .tbc. */
+#armv{display:flex;align-items:center;gap:4px;color:#fff;font-size:13px;font-weight:600;cursor:pointer}
 #avatarw,#flagbtn{position:absolute;top:3px;width:52px;height:52px;border-radius:50%;border:3px solid #b8912f;box-shadow:0 0 0 1px #3a2a0a,0 3px 6px #000a;overflow:hidden;z-index:30;cursor:pointer;background:#5b6a8a}
 #avatarw{left:13px;top:4px;width:74px;height:74px;overflow:visible}#flagbtn{right:0;top:7px;width:77px;height:77px;background:#fff}/* map36: right:16 -> 0. ref36 puts the flag's ring hard against the frame's right edge (its circle is cut by
    it); ours kept a 16px gutter, which is why the population pill read as running into the flag instead of
@@ -1237,7 +1240,7 @@ function newState(){
   const rs={};Object.keys(RTREE).forEach(k=>{rs[k]=RTREE[k].rows.map(r=>r.map(()=>0))});
   rs.war[0][0]=5;rs.war[1][0]=1;rs.eco[0][0]=5;rs.eco[1][0]=1;rs.dip[1][0]=1;
   const relm={};Object.keys(CD).forEach(i=>{relm[i]=i===MY?100:(()=>{try{return relBase(MY,i)}catch(e){return REL0[i]!==undefined?REL0[i]:30+hash(i)%36}})()});
-  return{day:0,coins:80000,gems:319,stars:49,xp:6,res,last:{},coinsLast:0,pop:332600000,pop0:332600000,popDelta:1300,units,trained:{tank:0},bc,bcnt,bq:{},q:[],rs,rcur:null,rdone:0,rbonus:0,rel:relm,fl:{},cap:{},relig:31,ideo:127,qs:{},log:[],speed:0,nukes:0,callBonus:0,sel:null,dep:'Washington',gift:0,over:null,mail:1,done:{},taxes:11,gar:{},war:{}}
+  return{day:0,barPage:'mat',coins:80000,gems:319,stars:49,xp:6,res,last:{},coinsLast:0,pop:332600000,pop0:332600000,popDelta:1300,units,trained:{tank:0},bc,bcnt,bq:{},q:[],rs,rcur:null,rdone:0,rbonus:0,rel:relm,fl:{},cap:{},relig:31,ideo:127,qs:{},log:[],speed:0,nukes:0,callBonus:0,sel:null,dep:'Washington',gift:0,over:null,mail:1,done:{},taxes:11,gar:{},war:{}}
 }
 S=newState();
 function fl(i){return S.fl[i]||(S.fl[i]={})}
@@ -1412,12 +1415,26 @@ const MAINNAV=[['shake','openEmbassy()'],['helmet','openArmy()'],['tradeship','o
 const GROUPS={dip:[['bank',0],['helmet',1],['gift',2],['book',3],['smile',4]],mil:[['swords','openMil()'],['helmet','openArmy()'],['crate','openArsenal()']],quest:[['book','openQuests()'],['trophy','openVictory()'],['gear','openMenu()']]};
 /* ================= HUD ================= */
 function tri(r){const d=S.last[r]!==undefined?S.res[r]-S.last[r]:0;return d>=0?ic('tria',16):ic('tri',16)}
-/* map36: the gems chip leads with the same trend arrow as iron and wood. ref36 and ref04 show it on all
-   three (v 41.2k | v 1k | v 103.3k, v 46.4k | v 8k | v 66.5k), and it is the frame's stock-trend mark,
-   not a per-chip extra. Gems are not a resource, so there is no S.res.gems to difference against S.last -
-   the trend comes from the day's own snapshot (S.snap10x, the same figure arrows10 differences), and no
-   fake entry is added to S.res. Unknown reads as flat, which draws the same arrow tri() draws at d=0. */
-function trig(){const a=S.snap10x;const v=(a&&a.gems!==undefined)?Math.sign(Math.round(S.gems-a.gems)):0;return v>=0?ic('tria',16):ic('tri',16)}
+/* map36: the left cluster is two pages, one of materials and one of currencies, and the frames show
+   exactly one page at a time. ref04, ref21 and ref36 draw concrete 46.4k | iron 8k | wood 66.5k, each chip
+   leading with the trend triangle, and carry no treasury figure anywhere on the bar. ref09, ref15, ref22,
+   ref03 and ref12 - the same save, same population 332.6M +1.3k, same bicep - draw coins 80k +371 | gems
+   319 | stars 49, no triangles. No frame mixes the two, and both a country dialog and the bare map appear
+   on both sides, so no screen decides it: the player is looking at one page and can turn to the other.
+   The page is kept in the save (S.barPage) so it survives a reload. The six chips are the game's own:
+   concrete/iron/wood are the three building goods and coins/gems/stars are S.coins/S.gems/S.stars - the
+   seed save carries the frame's own figures (concrete 46440, iron 8062, wood 66548). */
+function barPage(){return (S&&S.barPage==='cur')?'cur':'mat'}
+/* the exchange button turns the page (Ahmed: "لا شغله الوحيد يبدل البار"). updHUD re-renders the bar, so
+   the button node is replaced: focus is put back on it, otherwise a keyboard player loses the control
+   after one press. svSave() is silent - no toast, no panel, nothing else happens. */
+function barFlip(){try{S.barPage=barPage()==='mat'?'cur':'mat';var had=!!(document.activeElement&&document.activeElement.id==='xchg');updHUD();if(had){var x=document.getElementById('xchg');if(x)x.focus()}if(typeof svSave==='function')svSave()}catch(e){}}
+/* Enter or Space on the focused button, the two keys a keyboard player will try. */
+function barKey(e){try{if(e&&(e.key==='Enter'||e.key===' '||e.keyCode===13||e.keyCode===32)){e.preventDefault();barFlip()}}catch(_){}}
+/* the chips carry data-k, so every reader that used to go by position can go by name: the hold-to-see
+   lines and the explain labels live here once, and prem/p3.js reads them by key. */
+window.BARLABEL={concrete:'Concrete',iron:'Iron',wood:'Wood',coins:'Coins',gems:'Gems',stars:'Stars',pop:'Population',army:'Army power'};
+window.BARHOLD={concrete:'Concrete in store. Hold to see what makes and uses it.',iron:'Iron in store. Hold to see what makes and uses it.',wood:'Wood in store. Hold to see what makes and uses it.',coins:'Coins. Tap to see where money comes from and goes.',gems:'Gems: respect earned by goals and wins. Hold to see more.',stars:'Stars: the countries you have taken. Hold to see more.',pop:'Population. Hold to see births and deaths.',army:'Army power. Tap to open the army.'};
 /* ================= MAP ================= */
 const V={x:0,y:0,k:.5};
 const CLIM=c=>{const lat=c.lat,lon=c.lon;if(lat>62)return 'tun';if(lat>10&&lat<34&&lon>-18&&lon<62)return 'des';if(lat>30&&lat<48&&lon>50&&lon<110)return 'ste';if(Math.abs(lat)<14&&lon>-85)return 'trop';if(lat<-18&&lat>-35&&lon>112&&lon<150)return 'des';return 'tem'};
@@ -1931,19 +1948,24 @@ function setNav(g,tab){let h='';
 /* HUD */
 function AVW(){return '<span class="avc">'+avatarSVG()+'</span><i class="avb">'+ic('head',13)+'</i>'}
 function updHUD(){
-  const cnt=(i,v,x,fn)=>'<div class="cnt" '+(fn?'onclick="'+fn+'"':'')+'>'+i+v+(x||'')+'</div>',sep='<i class="sep"></i>';
-  /* ref04: three goods chips on the bar, then the trade button, then a two-row right cluster -
-     population inside the bar, coins on the strip that hangs under it. All five figures stay visible. */
-  const L=[cnt(trig()+ic('gem',20),fmt(S.gems)),cnt(tri('iron')+ic('iron',20),fmt(S.res.iron),'','openRes(0,0,\'iron\')'),cnt(tri('wood')+ic('wood',20),fmt(S.res.wood),'','openRes(0,0,\'wood\')')].join(sep);
-  const P=cnt(ic('head',20),fmt(S.pop),'<small>'+sgn(S.popDelta)+'</small>','popRules()');
-  const C=cnt(ic('coin',20),fmt(S.coins),'<small>'+sgn(perDay().coins)+'</small>');
+  const cnt=(i,v,x,fn,k,id)=>'<div class="cnt"'+(id?' id="'+id+'"':'')+' data-k="'+(k||'')+'" '+(fn?'onclick="'+fn+'"':'')+'>'+i+v+(x||'')+'</div>',sep='<i class="sep"></i>';
+  /* ref04: three counter chips on the bar, then the trade button, then a two-row right cluster -
+     population inside the bar, the army figure on the strip that hangs under it. The three counters are
+     one page of two (see barPage above) and the strip keeps its position in both. */
+  const PG=barPage();
+  const L=(PG==='mat'
+    ?['concrete','iron','wood'].map(function(k){return cnt(tri(k)+ic(k,20),fmt(S.res[k]),'','openRes(0,0,\''+k+'\')',k)})
+    :[cnt(ic('coin',20),fmt(S.coins),'<small>'+sgn(perDay().coins)+'</small>','','coins'),
+      cnt(ic('gem',20),fmt(S.gems),'','','gems'),
+      cnt(ic('star',20),fmt(S.stars),'','','stars')]).join(sep);
+  const P=cnt(ic('head',20),fmt(S.pop),'<small>'+sgn(S.popDelta)+'</small>','popRules()','pop');
+  const A=cnt(ic('arm',18),fmt(armyPower()),'','openArmy()','army','armv');
   /* map36 C: the exchange button is the last of the COUNTER chips and stands immediately before the
      two-row right cluster - goods chips, then the button, then population in the row with coins on the
      strip under it, then the flag. Read off ref36 (1600x720) and ref04 (1280x576), both of which show
      that order; an earlier pass moved the button to the end of the whole row, which put it on the wrong
      side of the population chip, and that was wrong. */
-  $('#topin').innerHTML='<div class="tbl">'+L+'</div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="tbr">'+P+'<div class="tbc">'+C+'</div></div>';
-  try{const av=document.getElementById('armv');if(av)av.innerHTML=ic('arm',13)+'<span>'+fmt(armyPower())+'</span>'}catch(e){}
+  $('#topin').innerHTML='<div class="tbl">'+L+'</div><i id="brk36" aria-hidden="true"></i><div id="xchg" role="button" tabindex="0" title="Switch counters" aria-label="Switch counters" onclick="barFlip()" onkeydown="barKey(event)"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="tbr">'+P+'<div class="tbc">'+A+'</div></div>';
   try{const vp=document.getElementById('vip26');if(vp){const xp=S.xp||0,lv=(typeof lvl16==='function')?lvl16():1,maxlv=(window.CFG14&&CFG14.maxLevel)||10,per=(window.CFG14&&CFG14.xpPerLevel)||15;vp.querySelector('.vl').textContent='LV '+lv;vp.querySelector('.vb i').style.width=(lv>=maxlv?100:Math.round((xp%per)/per*100))+'%'}}catch(e){}
   $('#date').textContent=dstr();
   $('#ringlab i').style.width=(S.rcur?Math.round(100*(1-S.rcur.left/S.rcur.total)):0)+'%';
@@ -3942,12 +3964,20 @@ const _td10=tickDay;tickDay=function(){snap10();_td10();if(S.over||!MY)return;tr
 /* ---- change arrows and tooltips ---- */
 function snap10(){S.snap10x={coins:S.coins,pop:S.pop,iron:S.res.iron,wood:S.res.wood,gems:S.gems,appr:S.appr,pw:elecGen()-elecUse()}}
 function arrows10(){const a=S.snap10x;if(!a)return;S.chg10={coins:Math.sign(Math.round(S.coins-a.coins)),pop:Math.sign(Math.round(S.pop-a.pop)),iron:Math.sign(Math.round(S.res.iron-a.iron)),wood:Math.sign(Math.round(S.res.wood-a.wood)),gems:Math.sign(Math.round(S.gems-a.gems)),appr:Math.sign(Math.round(S.appr-a.appr)),pw:Math.sign(Math.round((elecGen()-elecUse())-a.pw))};decor10()}
-const TIPS10=()=>{const pd=perDay(),I=ident9()||{};return[
- ['gem','Gems','Standing of your government. Earned by playing: missions, good choices, a calm country and power. Speeds up building and research. Cannot be bought.'],
+const TIPS10=()=>{const pd=perDay(),I=ident9()||{};
+ /* map36: the tips follow the page, in the same order the chips are drawn in, because decor10 numbers
+    them by position (data-tip=i) and the tip card looks itself up by that number. */
+ const mat=[
+ ['concrete','Concrete','Poured into every building and road: construction and upgrades spend concrete as well as wood and iron. Stock now '+fmt(S.res.concrete)+'.'],
  ['iron','Iron','Raw metal for factories and arms. Mines make +'+fmt(Math.round(pd.iron||0))+' a day from '+(S.bcnt.iron||0)+' mine'+(S.bcnt.iron===1?'':'s')+', and industry and the army use it. Stock now '+fmt(S.res.iron)+'.'],
- ['wood','Wood','Used in building. Lumber camps make +'+fmt(Math.round(pd.wood||0))+' a day from '+(S.bcnt.sawmill||0)+' camp'+(S.bcnt.sawmill===1?'':'s')+'. Stock now '+fmt(S.res.wood)+'.'],
+ ['wood','Wood','Used in building. Lumber camps make +'+fmt(Math.round(pd.wood||0))+' a day from '+(S.bcnt.sawmill||0)+' camp'+(S.bcnt.sawmill===1?'':'s')+'. Stock now '+fmt(S.res.wood)+'.']];
+ const cur=[
+ ['coin','Treasury','Money: '+fmt(S.coins)+' ('+fc(S.coins)+'). Income '+(pd.coins>=0?'+':'-')+fmt(Math.abs(Math.round(pd.coins)))+' per day. Taxes, trade and exports add. Buildings, army and aid spend it.'],
+ ['gem','Gems','Standing of your government. Earned by playing: missions, good choices, a calm country and power. Speeds up building and research. Cannot be bought.'],
+ ['star','Stars','Stars count the countries you have taken: +3 for each one. No screen spends them.']];
+ return (barPage()==='mat'?mat:cur).concat([
  ['head','Population','People of your country: '+fmt(S.pop)+' ('+fc(S.pop)+'). Grows with food, health and approval. Supplies workers and soldiers.'],
- ['coin','Treasury','Money: '+fmt(S.coins)+' ('+fc(S.coins)+'). Income '+(pd.coins>=0?'+':'-')+fmt(Math.abs(Math.round(pd.coins)))+' per day. Taxes, trade and exports add. Buildings, army and aid spend it.']]};
+ ['arm','Army power','Total fighting strength: '+fmt(Math.round(armyPower()))+'. Units, upgrades and doctrine all add to it. Tap to open the army.']]);};
 function decor10(){try{const cs=document.querySelectorAll('#topin .cnt'),T=TIPS10(),ch=S.chg10||{};const keys=['gems','iron','wood','pop','coins'];
  /* map36: the top bar carries no trailing change arrow. ref36's population pill ends at "+1.8k" and none of
     its goods chips carry one, because the leading triangle already carries the trend; ours appended a second
@@ -4657,7 +4687,7 @@ if(typeof CD!=='undefined'&&typeof flagInner==='function'){for(const k in ov)if(
 try{MAP.forEach(m=>{if(!CD[m.id])return;const cv=window.__pc||(window.__pc=document.createElement('canvas').getContext('2d'));const P=new Path2D(m.d);if(!cv.isPointInPath(P,m.cx,m.cy,'evenodd')){const q=m.d.match(/M(-?[\d.]+)[ ,](-?[\d.]+)/);if(q){m.cx=+q[1];m.cy=+q[2]}}})}catch(e){}})();
 if(location.hash==='#eco22')setTimeout(()=>{try{const out=[];['EGY','USA','KEN','DEU','BRA'].forEach(k=>{S.name='T';S.pick=false;beginGame(k);closeModal();const m0=infoModal;infoModal=function(){};const pd=perDay();const X=ex();const a0=S.appr;const c0=S.coins;const d0=[S.taxes,upkeep18(),X.debt,X.rate];for(let i=0;i<60;i++)tickDay();out.push({k,pd:Math.round(pd.coins),taxes:d0[0],upk:Math.round(d0[1]),debt:d0[2],rate:d0[3],appr0:Math.round(a0),appr60:Math.round(S.appr),coins0:Math.round(c0),coins60:Math.round(S.coins)})});const pre=document.createElement('pre');pre.textContent='ECO22 '+JSON.stringify(out);document.body.appendChild(pre)}catch(e){document.body.innerHTML='<pre>ECO22ERR '+e+'</pre>'}},1500);
 function incomeTip22(){try{const t=S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1),up=upkeep18(),X=ex(),ip=X.debt*.0004*(1+X.rate/10),tot=perDay().coins,oth=tot-t+up+ip;const L=(n,v)=>'<div style="display:flex;justify-content:space-between;gap:12px"><span>'+n+'</span><b style="color:'+(v>=0?'#2e7d32':'#b3261e')+'">'+(v>=0?'+':'-')+fmt(Math.abs(Math.round(v)))+'</b></div>';infoModal('Money per day',L('Taxes',t)+L('Army upkeep',-up)+L('Loan interest',-ip)+L('Other items (balancing figure)',oth)+'<hr>'+L('Net per day',tot),'eco')}catch(e){}}
-(function(){const _u=updHUD;updHUD=function(){_u.apply(this,arguments);try{const c=document.querySelector('#topin .tbc .cnt');if(c){c.setAttribute('onclick','incomeTip22()');c.title='Tap: where money comes from and goes'}}catch(e){}}})();
+(function(){const _u=updHUD;updHUD=function(){_u.apply(this,arguments);try{const c=document.querySelector('#topin .cnt[data-k="coins"]');if(c){c.setAttribute('onclick','incomeTip22()');c.title='Tap: where money comes from and goes'}}catch(e){}}})();
 /* item 1.10: stocks from real production and consumption (data_stock.js) */
 window.K22={wood:5846,concrete:1852,oil:.897,iron:5954,rare:59.2,rubber:1384,uranium:5,water:6.17e7,salt:142349,food:172.4,armor:4000,barrel:8000,engine:500};
 function real22(iso,r){const d=(window.STOCK22||{})[iso];if(!d)return 0;const v={oil:((d.oilP||0)+(d.oilC||0))/2,wood:d.woodP,food:d.foodP,iron:d.ironP,rare:d.rareP,rubber:d.rubberP,uranium:d.uraniumP,concrete:d.cementP,salt:d.saltP,water:d.waterP,armor:d.steelP,barrel:d.steelP,engine:d.vehP}[r]||0;return Math.round(v/K22[r])}
@@ -5631,14 +5661,16 @@ function advisor31(k){
     fmodal(mdl(h,'min(500px,calc(100% - 16px))'));return 1}catch(e){console.log('adv31',e);return 0}}
 window.advisor31=advisor31;
 const _us=updStat;updStat=function(){_us.apply(this,arguments);try{const e=document.getElementById('stat');if(e&&S.min){let d=e.querySelector('.army31');if(!d){d=document.createElement('div');d.className='sc ok army31';e.appendChild(d)}d.innerHTML=ic('helmet',14)+fmt(Math.round(armyPower()))}}catch(x){}};
-const KEYS=['gems','iron','iron','pop','coins'];
+/* map36: the counters are two pages now, so a chip is identified by its data-k, not by its position.
+   (The old table also read 'iron' twice, which sent the wood counter to the iron card.) */
+const KEYS=function(){return ['concrete','iron','wood','coins','gems','stars','pop','army']};
 document.addEventListener('click',function(e){
   try{if(S.pick||S.over)return;const t=e.target&&e.target.closest&&e.target.closest('#topin .cnt,#stat .sc');if(!t)return;
     /* pk135: a top-bar counter that declares its own action owns the tap. This listener runs in the
        capture phase and stops propagation, so claiming a counter here meant its inline handler never
        ran at all - the population counter's popRules() was dead under it. */
     if(t.closest('#topin')&&t.hasAttribute('onclick'))return;
-    let k=null;if(t.closest('#topin')){const i=[].indexOf.call(document.querySelectorAll('#topin .cnt'),t);k=KEYS[i]}else{const i=[].indexOf.call(document.querySelectorAll('#stat .sc'),t);k=['power','work','mood','army'][i]}
+    let k=null;if(t.closest('#topin')){k=t.getAttribute('data-k')||null}else{const i=[].indexOf.call(document.querySelectorAll('#stat .sc'),t);k=['power','work','mood','army'][i]}
     if(k&&advisor31(k)){e.stopPropagation();e.preventDefault()}}catch(_){}},true);
 window.ADV31=ADV;
 if(location.hash==='#adv31'){setTimeout(function(){
@@ -10058,7 +10090,7 @@ document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closes
    "?" explain mode and the long press in prem/p3.js, and Menu -> Map layers -> Explain a number. */
 if(t.closest('#topin')&&t.hasAttribute('onclick'))return;
 if(t.closest('#stat'))return;
-var k=null;if(t.closest('#topin')){var ix=[].indexOf.call(t.parentNode.querySelectorAll('.cnt'),t);k=['gems','iron','wood','pop','coins'][ix]}else{if(t.classList.contains('army31'))k='army';else{var ix2=[].indexOf.call(t.parentNode.children,t);k=['power','labor','mood'][ix2]}}
+var k=null;if(t.closest('#topin')){k=t.getAttribute('data-k')||null}else{if(t.classList.contains('army31'))k='army';else{var ix2=[].indexOf.call(t.parentNode.children,t);k=['power','labor','mood'][ix2]}}
 if(!k)return;ev.stopPropagation();ev.preventDefault();explain(k)},true);
 })();
 </script>
@@ -10147,7 +10179,7 @@ var _ex=window.explain;
    rebuilt resources card had no ordinary way in. STOCK_COUNTERS=false lets the counters' own handler
    run; true restores the old panel, which stays in the tree behind this flag rather than being deleted. */
 window.STOCK_COUNTERS=false;
-document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closest&&ev.target.closest('#topin .cnt');if(!t)return;if(!window.STOCK_COUNTERS)return;var ix=[].indexOf.call(t.parentNode.querySelectorAll('.cnt'),t);if(ix===1||ix===2){ev.stopPropagation();ev.preventDefault();openStock()}},true);
+document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closest&&ev.target.closest('#topin .cnt');if(!t)return;if(!window.STOCK_COUNTERS)return;var kk=t.getAttribute('data-k');if(kk==='iron'||kk==='wood'){ev.stopPropagation();ev.preventDefault();openStock()}},true);
 })();
 </script>
 
@@ -11174,7 +11206,7 @@ html body .dlg.bdlg,html body .dlg.armydlg,html body .dlg.res,html body .dlg.mil
 #vip26 .dot{width:9px;height:9px;border-radius:50%;background:#54d85a;box-shadow:0 0 0 1px #12360f,0 0 4px #54d85a88}
 #vip26 .vb{width:108px;height:6px;border-radius:4px;background:#221c26;border:1px solid #6d5a2c;overflow:hidden;box-shadow:0 1px 2px #000a}
 #vip26 .vb i{display:block;height:100%;width:0;background:linear-gradient(#8cf07a,#3aa03a)}
-#armv{gap:4px}#armv svg{width:13px;height:13px}
+#armv{gap:4px}#armv svg{width:15px;height:15px}
 #rk138{position:absolute;left:6px;top:66%;z-index:5}
 @media (max-width:900px){#vip26{display:none}}
 /* pk139 (build23): the build panel had no fixed height - it grew to fit its cards and covered the screen
@@ -11196,7 +11228,7 @@ html body .dlg.bdlg,html body .dlg.armydlg,html body .dlg.res,html body .dlg.mil
  window.hudSig138=hudSig138;
  function mk(){
   var mw=document.getElementById('mapw');if(!mw)return;
-  if(!document.getElementById('armv')){var a=document.createElement('div');a.id='armv';a.setAttribute('onclick','openArmy()');a.title='Army power';mw.appendChild(a)}
+  /* map36: #armv is rendered by updHUD inside the bar strip (.tbc), not appended to #mapw here. */
   var t=document.getElementById('top');
   if(t&&!document.getElementById('vip26')){var v=document.createElement('div');v.id='vip26';v.innerHTML='<div class="vr"><span class="vl">LV 1</span><i class="dot"></i></div><div class="vb"><i></i></div>';t.appendChild(v)}
   var rk0=document.querySelector('#hudl .fb[onclick="openRocket()"]');

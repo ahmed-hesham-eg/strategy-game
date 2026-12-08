@@ -15,11 +15,13 @@ function ghost(id){const c=document.getElementById(id),d=c&&c.querySelector('.dl
 const _cmn=closeMain;window.closeMain=closeMain=function(){try{ghost('fl')}catch(e){}return _cmn.apply(this,arguments)};
 const _cm=closeModal;window.closeModal=closeModal=function(){try{ghost('f2')}catch(e){}return _cm.apply(this,arguments)};
 /* numbers tick up and down, with a brief flash */
-const KEYS=[['gems',()=>S.gems,fc],['iron',()=>S.res.iron,fmt],['wood',()=>S.res.wood,fmt],['pop',()=>S.pop,fmt],['coins',()=>S.coins,fmt]];
+/* map36: the counters are two pages, so the ticker follows each chip by its data-k. A key that is not on
+   the page the player is looking at has no node and is simply not written. */
+const KEYS=[['concrete',()=>S.res.concrete,fmt],['iron',()=>S.res.iron,fmt],['wood',()=>S.res.wood,fmt],['pop',()=>S.pop,fmt],['army',()=>armyPower(),fmt],['coins',()=>S.coins,fmt],['gems',()=>S.gems,fmt],['stars',()=>S.stars,fmt]];
 const st=KEYS.map(()=>({disp:null,tgt:null,until:0,dir:0}));let raf=0;
-function nodeOf(i){const c=document.querySelectorAll('#topin .cnt')[i];if(!c)return null;for(const n of c.childNodes)if(n.nodeType===3&&n.nodeValue.trim())return {c,n};return null}
+function nodeOf(k){const c=document.querySelector('#topin .cnt[data-k="'+k+'"]');if(!c)return null;for(const n of c.childNodes)if(n.nodeType===3&&n.nodeValue.trim())return {c,n};return null}
 function paint(){let busy=false;const now=performance.now();
-  KEYS.forEach((k,i)=>{const s=st[i];if(s.tgt==null)return;const o=nodeOf(i);
+  KEYS.forEach((k,i)=>{const s=st[i];if(s.tgt==null)return;const o=nodeOf(k[0]);
     if(s.disp!==s.tgt){const d=s.tgt-s.disp;s.disp=Math.abs(d)<Math.max(1,Math.abs(s.tgt)*.0004)?s.tgt:s.disp+d*K.tickEase;busy=true}
     if(o){const t=k[2](Math.round(s.disp));if(o.n.nodeValue!==t)o.n.nodeValue=t;
       const want=now<s.until?(s.dir>0?'up60':'dn60'):'';if(want&&!o.c.classList.contains(want))o.c.classList.add(want)}});
