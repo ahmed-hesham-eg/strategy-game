@@ -1514,11 +1514,15 @@ function landMask3(){
   window.__LM3={a:a,W:W,H:H,S:S,Y0:LM_Y0};return window.__LM3}
 /* the width of a line of letters as the browser will actually set it: the model has to agree with the
    renderer or a fit that measured clean leaves a letter over the coast by a few pixels */
-let SEA_CTX=null;
+let SEA_CTX=null;const SEA_WM=new Map();
+/* perf: the sea-name fit measures the same strings thousands of times, and every call re-resolved the
+   font before measuring. 2.7 s of the 6.2 s to the start screen was this one function. Widths are a pure
+   function of the string and the font size, so they are cached; the renderer sees the same numbers. */
 function seaTextW(txt,fs){
+  const _k=fs+'|'+txt;const _c=SEA_WM.get(_k);if(_c!==undefined)return _c;
   if(!SEA_CTX)SEA_CTX=document.createElement('canvas').getContext('2d');
   SEA_CTX.font=fs+'px system-ui,sans-serif';
-  return SEA_CTX.measureText(txt).width+txt.length*fs*SEA_TRACK}
+  const _w=SEA_CTX.measureText(txt).width+txt.length*fs*SEA_TRACK;SEA_WM.set(_k,_w);return _w}
 function seaFit(){
   if(SEA_FIT)return SEA_FIT;
   const M=landMask3();
