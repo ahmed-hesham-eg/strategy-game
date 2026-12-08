@@ -180,6 +180,9 @@ def main():
             ws = [w[pg]['panel'][2] for pg in range(5) if w.get(pg)]
             k = max(1.0, W / 1280.0)
             ck('%dx%d: all five indices share one panel width' % (W, H), len(set(ws)) == 1, ws)
+            ts = [w[pg]['panel'][1] for pg in range(5) if w.get(pg)]
+            if W > 1000:
+                ck('%dx%d: all five indices share one top edge' % (W, H), len(set(ts)) == 1, ts)
             # the left edge is NOT asserted: at 1920 the row pages sit 16 device px right of the card pages
             # (they do not carry the card pages' margin-left), which the batch report records as the residual
             # this width fix leaves behind. Asserting it would make this gate red on the tree that ships.

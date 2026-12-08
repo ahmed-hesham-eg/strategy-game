@@ -2021,7 +2021,13 @@ const AIC={embassy:'embassy',pact:'book',alliance:'shake',trade:'tradeship',rese
    room above the bar: the bar's own top is measured here, never guessed, so the medallions and the five pentagons keep
    their strip at every size. Page 1 keeps pk161 untouched. */
 function fitSheet34(el,pg){try{
-  if(!el||pg===1)return;
+  /* Page 1 was excluded while pk161's fixed box (33.36vw, 427 at 1280) was the war page's reference height: the
+     fit sizes the box to its content, and fitting the war page would have taken that box away. Above 1000px the
+     sheet chrome batch pins all five pages to one 441px box, so there is no content-sized box left to protect and
+     the exclusion only leaves page 1 un-compensated - measured on d1d7e30d: indices 0, 2, 3 and 4 carry --f34mt
+     and --f34max and land on the target edge, index 1 carries neither and sits 11px high at 1920 (6px at 1280).
+     Below 1001 the war page keeps pk161 untouched, exactly as before. */
+  if(!el||(pg===1&&innerWidth<1001))return;
   el.style.removeProperty('--f34mt');el.style.removeProperty('--f34max');
   /* Every number here is in the app's own coordinates. Above 1281 the root is a 1280 canvas scaled by
      innerWidth/1280, so a device-pixel delta written into a margin is 1.5x too large at 1920 - the panel lands
