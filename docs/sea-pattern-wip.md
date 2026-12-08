@@ -137,3 +137,47 @@ reads as fine low ripple.
 
 Nothing else is outstanding. The tile is the only asset; there is no index.html change in this
 branch on purpose.
+
+## State after the 2026-12-08 evening pass
+
+Base: main `d1d7e30d`, branch `sea-pattern-wip` at `1eb4e228`. The pattern is now in `index.html` rather than
+injected: `#seapat` in the map's defs, `#searep` inside `#world` after the flat rect, and the transform rewritten
+in `paintMap` right after `#world`'s transform is set. The three sea rasters and their two fade blocks are gone.
+
+**The scale law, settled.** The factor of two is the app's own root scale, not a property of the page. Above
+1280px wide `look1.css` scales the root by `innerWidth/1280`, the map's viewBox is then set from the scaled
+box, and `getCTM().a` comes back divided by that scale while the real screen scale does not. Measured on this
+tree: at 1500x800 `getCTM().a` is 1.297 and the true scale is 1.52 (ratio 1.171875 = 1500/1280); at 2560x1370
+`getCTM().a` is 0.76 against the same true 1.52, which is exactly the 2.0 the first pass measured. The true
+scale is `V.k`, and `#searep.getScreenCTM().a` returns it. So the law is `a = SEA_PX/(1024*S)` with S read
+after the transform, and `SEA_PX` is the tile's drawn size in screen px: 1024 now, the same at every zoom and
+every window width. Checked with a 128px checkerboard: under the old `1/ctm.a` law the squares came out 150px
+wide at 1500x800 (tile drawn at 1200px), and 128px with the law above.
+
+**The vertical edge, not reproducible in the page.** `#searep` is the rect painting (its box covers the frame
+and hiding it takes the pattern away), no ancestor clips (`#world` has no clip-path; `overflow:hidden` is on
+the element box only), and the pattern paints to the frame edge at both cameras. The largest column-to-column
+step over open water at k 1.52 is the coastline at x 776: 38.7 levels on the baseline frame and 38.9 on the
+pattern frame. The left-edge ramp in the doc's profile (39 55 63 68 74 ... 83) is `#map`'s inset shadow
+(`box-shadow:inset 0 0 60px 6px`), which is smooth. It was an artifact of the injection, not of the machinery.
+
+**The wide crop was never water.** At k 0.13 a 600x480 crop carries land, coast, borders and labels: the final
+frame measures structure 44.7 / fine 33.7 there against 18.1 / 18.0 on the close crop, while the pattern itself
+is drawn at the same 1024px at both cameras by construction. Any wide-end check has to be a water-only patch.
+
+**Tone: closer, still out of band.** Close camera, crop (180,150)-(700,600) on a 1500x800 frame:
+
+| pass | med | p95 | structure | fine |
+|---|---|---|---|---|
+| flat raster (before) | 81.0 | 97.0 | 0.8 | 8.3 |
+| first pass, 2x draw | 79.1 | 199.4 | 22.9 | 19.2 |
+| this pass, 1024px draw | 76.0 | 152.0 | 18.1 | 18.0 |
+| target | 77-82 | 205-218 | 10-15 | 18-24 |
+
+The tile in this branch is re-graded (bulk flattened to 0.15 around the median, crests above p88 restored at
+full strength, median forced to 84 and p95 to 250 before the 3x clip pass). p95 cannot be recovered by grading:
+Chrome rasterises the pattern at `1024*a` CSS px and the world transform then scales that raster by `k`, so at
+k 1.52 the tile is upsampled 1.52x and the bright tail is lost (tile p95 202 measures 152 in the frame).
+Drawing bigger keeps the tail but costs structure: the same tile drawn at 1556px measures p95 181.7 and
+structure 33.3. Next pass: build the tile at the size it is drawn and cut the mid-frequency contrast, rather
+than stretching a 1024 tile and grading around the loss.
