@@ -2485,9 +2485,9 @@ draws 18 country names. The map had already given up on place words at the wide 
 going. The phone has done the same thing at W<900 since the layer was written, with the comment that the
 chip is the redundant half; this extends that judgement to every width instead of one.
 
-Reference frames, read at full size (ref36.jpg and ref04.jpg, Ahmed 2026-12-08; refs/README.md records them at
-1600x720 and 1280x576, and the reader printed 1598x719 for ref36, which that index documents as the reader's
-report rather than the file): no frame in the set shows a pulse, a ring or a chip. ref36 is South America and the Caribbean at the widest
+Reference frames, read at full size (ref36.jpg and ref04.jpg, Ahmed 2026-12-08; ref36.jpg decodes at 1600x720 and ref04.jpg at 1280x576, and the
+renderer printed 1598x719 for ref36, which refs/README.md documents as the renderer's report rather than the
+file): no frame in the set shows a pulse, a ring or a chip. ref36 is South America and the Caribbean at the widest
 camera in the set (3.28x kfit) and carries no country name, no flag icon on any country, and one sea name
 cut by the top edge; the only sentence on the screen is the ticker's "The goods arrived at the warehouse:
 20,000". ref04 is the research picker over Egypt and Arabia at about 5.7x kfit, carrying large country names
