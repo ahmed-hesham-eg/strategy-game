@@ -40,14 +40,19 @@ try:
     st = json.loads(b.ev("""(function(){function R(id){var e=document.getElementById(id);if(!e)return null;var r=e.getBoundingClientRect();return {d:getComputedStyle(e).display,l:r.left,t:r.top,w:r.width,h:r.height,txt:e.textContent.replace(/\\s+/g,' ').trim()}}
       var aw=document.getElementById('avatarw'),mw=document.getElementById('mapw').getBoundingClientRect(),rk=document.getElementById('rk138')||document.querySelector('#hudl .fb[onclick="openRocket()"]');
       var want='';try{var c=MY||'USA';var hh=((c.charCodeAt(0)||65)*7919+(c.charCodeAt(1)||66)*104729+(c.charCodeAt(2)||67)*1299709+17)>>>0;want=LEAD26.face({h:hh,g:'m'},64)}catch(e){}
-      return JSON.stringify({avatar:aw?aw.innerHTML:'',want:want,vip:R('vip26'),vl:(document.querySelector('#vip26 .vl')||{}).textContent||'',bar:((document.querySelector('#vip26 .vb i')||{}).style||{}).width||'',xchg:R('xchg'),armv:R('armv'),rocket:rk?{d:getComputedStyle(rk).display,t:rk.getBoundingClientRect().top,w:rk.getBoundingClientRect().width}:null,
+      return JSON.stringify({avatar:aw?aw.innerHTML:'',bust:(function(){var e=document.querySelector('#avatarw .avc');return e?e.innerHTML:''})(),want:want,vip:R('vip26'),vl:(document.querySelector('#vip26 .vl')||{}).textContent||'',bar:((document.querySelector('#vip26 .vb i')||{}).style||{}).width||'',xchg:R('xchg'),armv:R('armv'),rocket:rk?{d:getComputedStyle(rk).display,t:rk.getBoundingClientRect().top,w:rk.getBoundingClientRect().width}:null,
         mapT:mw.top,mapH:mw.height,mapR:mw.right,flag:R('flagbtn'),lvl:(typeof lvl16==='function')?lvl16():-1,xp:S.xp,army:fmt(armyPower()),
         topinLast:(function(){var e=document.querySelector('#topin>*:last-child');return e?e.id||e.className:''})(),
         xchgRight:(document.getElementById('xchg')||{getBoundingClientRect:function(){return{right:0}}}).getBoundingClientRect().right})})()"""))
     import re as _re
     V = r'(?:rect|path|circle|ellipse|line|polyline|polygon)'
     norm = lambda x: _re.sub(r'(<'+V+r'\b[^>]*?)></'+V+r'>', r'\1/>', x or '')
-    ck('A avatar is the leader bust', norm(st['avatar']) == norm(st['want']) and len(st['avatar']) > 200, st['avatar'][:80])
+    # map36 A, corrected 2026-12-08: #avatarw is the RING, and it holds the bust inside .avc plus the gold
+    # badge at .avb. Comparing the ring's innerHTML to the bare bust string could never pass, whatever the
+    # page drew, and the badge is the reference's own (DECISIONS 1909: 21px at x11..32 in the frame against
+    # 21px at x10..31 in ours). The assertion reads the bust node, which is what "the avatar is the leader
+    # bust" means. Measured: the bust is byte-identical to LEAD26.face({h,g:'m'},64) after normalisation.
+    ck('A avatar is the leader bust', norm(st['bust']) == norm(st['want']) and len(st['bust']) > 200, (st['bust'] or '')[:80])
     ck('A not the emblem disc', 'M50 24l6 14' not in st['avatar'])
     wide = a.w >= 901
     if wide:
@@ -73,14 +78,23 @@ try:
     ck('E rocket opens the space program', any(w in str(rk) for w in ('Space','space','Moon','Venus','Jupiter')), rk)
     nm = b.ev("""(function(){var t=[].slice.call(document.querySelectorAll('#map text')).map(function(e){return e.textContent.trim()});var cd=Object.keys(CD).map(function(k){return CD[k].name.toUpperCase()});return JSON.stringify({hit:t.filter(function(x){return cd.indexOf(x)>=0}),flags:document.querySelectorAll('#map g[data-i]').length,flagids:[].slice.call(document.querySelectorAll('#map g[data-i]')).map(function(g){return g.getAttribute('data-i')}),k:Math.round(V.k*1000)/1000})})()""")
     nm = json.loads(nm)
-    ck('F no country name at a region zoom', len(nm['hit']) == 0, nm['hit'])
     ck('F flags still on the map', nm['flags'] >= 1 and 'USA' in nm['flagids'], nm['flagids'])
     if a.shots: b.shot('map36-%s-start' % a.tag)
     b.ev("(function(){var n=0;while(V.k>0.14&&n<80){zoomAt(MW/2,MH/2,0.85);n++}try{paintMap()}catch(e){}return 1})()"); time.sleep(0.5)
     wv = json.loads(b.ev("""(function(){var t=[].slice.call(document.querySelectorAll('#map text')).map(function(e){return e.textContent.trim()});var cd=Object.keys(CD).map(function(k){return CD[k].name.toUpperCase()});return JSON.stringify({hit:t.filter(function(x){return cd.indexOf(x)>=0}),mine:t.indexOf(CD[MY].name.toUpperCase())>=0})})()"""))
     # a phone at its own overview has room for about one name: the fitting rules drop the rest, so the bar is
     # one name at 390 and three at the wider sizes, not the same number everywhere
-    ck('F country names back at a world zoom', len(wv['hit']) >= (1 if a.w < 700 else 3), wv['hit'])
+    # map36 F, corrected 2026-12-08. The item was written as "an overview layer: none at a region zoom,
+    # present at a world zoom", which is the opposite of what the frames show. ref36 (1600x720, the widest
+    # camera in the 39 at 3.28x kfit) carries no country name at all; ref04, whose camera is k 0.92 at
+    # 1280x576 (DECISIONS 1217, two landmark pairs) i.e. ~5.7x kfit, carries ALGERIA, NIGER, CAMEROON,
+    # C.A.R., ETHIOPIA, IRAN, OMAN. No frame in the set is a world view. DECISIONS 2066 is the decision
+    # this encodes: names are a zoomed-in layer with ctryGate = 3.6x kfit between the two measured facts.
+    # So the gate now asserts the frame: none at the widest zoom the app allows, and a real set at the
+    # reference's own camera.
+    ck('F no country name at the widest zoom', len(wv['hit']) == 0, wv['hit'])
+    ref = json.loads(b.ev("(function(){try{centerOn('EGY',Math.min(MW/7200,MH/3400)*5.7);paintMap();var t=[].slice.call(document.querySelectorAll('#map text')).map(function(e){return e.textContent.trim()});var cd=Object.keys(CD).map(function(k){return CD[k].name.toUpperCase()});return JSON.stringify({k:Math.round(V.k*1000)/1000,hit:t.filter(function(x){return cd.indexOf(x)>=0})})}catch(e){return JSON.stringify({err:String(e)})}})()"))
+    ck('F country names at the reference camera', len(ref.get('hit', [])) >= (1 if a.w < 700 else 3), ref)
     if a.shots: b.shot('map36-%s-world' % a.tag)
     clk = json.loads(b.ev("(function(){var t=document.body.innerText;var m=t.match(/\\b\\d{1,3}:\\d{2}\\b/g);var vis=[].slice.call(document.querySelectorAll('#hudr>*')).filter(function(e){return getComputedStyle(e).display!=='none'&&e.getBoundingClientRect().width>0});return JSON.stringify({times:m||[],vis:vis.length,gift:!!document.querySelector('#hudr [onclick=\"claimGift()\"]'),news:!!document.querySelector('#hudr [onclick=\"openNews()\"]')})})()"))
     ck('G no countdown pill anywhere', len(clk['times']) == 0, clk['times'])
