@@ -2195,7 +2195,7 @@ function renderTrade(){if(!CD[TR.iso]){TR.iso='CAN'}const c=CD[TR.iso];const pri
 function openMil(){const P=[['attack','Attack Country'],['spy','Espionage'],['sabotage','Sabotage'],['capt','Captured Territories'],['nuke','Nuclear Program']];let h='<div class="pgrid">';
   P.forEach((p,i)=>{h+='<div class="pster" onclick="milGo('+i+')"><div class="pimg">'+poster(p[0],i)+'</div><div class="pcap">'+p[1]+'</div></div>'});
   fshow('mil',dlg(h+'</div>',{cls:'mildlg',w:'min(700px,calc(100% - 16px))'}),{group:'mil',tab:0})}
-function renderArmy(){let h='<div class="sbody"><div class="ugrid">';
+function renderArmy(){var _ws=Math.max(1,innerWidth/1280),_wd=innerWidth/_ws;let h=(_wd<700?'<div class="bn"><span>Army</span></div>':'')+'<div class="sbody"><div class="ugrid">';
   UNITS.forEach(u=>{h+='<div class="ucard" onclick="openTrain(\''+u.id+'\')"><div class="pcard2"><div class="tip" onclick="event.stopPropagation();infoUnit(\''+u.id+'\')">i</div><div class="bcnt">'+fc(S.units[u.id])+(S.bq['u'+u.id]?' <span class="grn">+'+fmt(S.bq['u'+u.id])+'</span>':'')+'</div><div class="uart">'+unitArt(u.art,100,60)+'</div><div class="ufoot"><span>'+ic('coin',12)+fmt(u.coin)+'</span><span style="color:#c05a1a">'+ic('arm',12)+u.pw+'</span></div></div><div class="bname">'+u.n+'</div></div>'});
   h+='</div></div>'+(window.depBar50?window.depBar50():'<div class="dep"><span>Troop deployment point: <b>'+S.dep+'</b></span><div class="btn teal sm" onclick="chDep()">Change</div><div class="btn teal sm deppick" title="Deployment point" aria-label="Deployment point" onclick="depPick50()">'+ic('hammerF',16)+'</div></div>');
   fshow('army',dlg(h,{cls:'armydlg',w:'min(660px,calc(100% - 16px))'}),{group:'mil',tab:1,re:renderArmy})}
@@ -11603,7 +11603,7 @@ new MutationObserver(all).observe(document.body,{childList:true,subtree:true});
    the phone's dialog. */
 (function(){try{
 var ST=document.createElement('style');ST.id='armyfan1';
-ST.textContent=[
+ST.textContent='@media (min-width:700px){'+[
 'html body .ov .dlg.armydlg{width:min(920px,calc(100% - 16px))!important;height:var(--afh,calc(100vh - 14px))!important;max-height:var(--afh,calc(100vh - 14px))!important;min-height:0!important;position:relative}',
 'html body .dlg.armydlg>.bn{display:none!important}',
 'html body .dlg.armydlg .sbody{padding:0!important;overflow-y:auto!important;overflow-x:hidden!important}',
@@ -11628,7 +11628,7 @@ ST.textContent=[
 'html body .dlg.armydlg .fanL .medal{position:absolute}','html body .dlg.armydlg .fanL .medal svg,html body .dlg.armydlg .fanL .medal img{position:absolute!important;left:15%!important;top:15%!important;width:70%!important;height:70%!important;border-radius:50%!important;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 56%,#0000 76%);mask-image:radial-gradient(circle at 50% 50%,#000 56%,#0000 76%)}',
 'html body .dlg.armydlg .fanL .segi{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;display:flex;align-items:center;justify-content:center;pointer-events:none;filter:drop-shadow(0 1px 1px #0006)}',
 'html body .dlg.armydlg .fanL .segi svg{width:46px!important;height:46px!important;font-size:46px!important}'
-].join('\n');
+].join('\n')+'}';  /* the frames are 1280 and 1600 wide: nothing here may reach the phone */
 document.body.appendChild(ST);
 var RI=101,RO=165,RC=165,RM=133,K=9;
 var SEG=[[7.5,47.5],[50,88.75],[93.75,133.75],[138.75,180]];
@@ -11646,7 +11646,7 @@ function segPath(a1,a2){
   +' Q '+pt(RI,a1)+' '+pt(RI+K,a1)+' Z';
 }
 function fitH(){try{
- var sc=Math.max(1,innerWidth/1280);
+ var sc=Math.max(1,innerWidth/1280);if(innerWidth/sc<700){document.documentElement.style.removeProperty('--afh');return}
  var d=document.querySelector('.dlg.armydlg'),ov=d&&d.parentElement;
  var ovh=ov?ov.getBoundingClientRect().height/sc:innerHeight/sc;
  var avail=Math.min(innerHeight/sc,ovh)-12;
@@ -11702,6 +11702,7 @@ window.armyFanCard=function(card,ev){try{
 window.armyFanClose=closeFan;
 var _ra=window.renderArmy;
 if(_ra&&!_ra._fan){var w=function(){var r=_ra.apply(this,arguments);
+ if(innerWidth/Math.max(1,innerWidth/1280)<700)return r;
  try{
   fitH();
   var d=document.querySelector('.dlg.armydlg');

@@ -132,6 +132,33 @@ for (W, H) in [(1280, 720), (1600, 720)]:
     finally:
         b.close()
 
+# the frames are 1280 and 1600 wide. The phone is not in them, so at 390 the Army screen must be
+# exactly what 9ea22058 rendered: same box, same three columns, same nine cards, title bar and chips.
+PHONE = r"""
+(function(){function R(x){if(!x)return null;var b=x.getBoundingClientRect();return [Math.round(b.left),Math.round(b.top),Math.round(b.width),Math.round(b.height)]}
+var d=document.querySelector('.dlg.armydlg');if(!d)return JSON.stringify({err:'nodlg'});
+var g=d.querySelector('.ugrid'),cs=getComputedStyle(g);
+return JSON.stringify({dlg:R(d),cols:cs.gridTemplateColumns.split(' ').length,cards:d.querySelectorAll('.ucard').length,
+ bn:!!d.querySelector('.bn'),chips:!!d.querySelector('.m9chips')})})()
+"""
+b = B(390, 844, 1)
+try:
+    b.go('file://%s' % GAME, 8); time.sleep(1.4)
+    b.ev(BOOT); time.sleep(0.8)
+    b.ev("(function(){openArmy();return 1})()"); time.sleep(0.9)
+    p = json.loads(b.ev(PHONE) or '{}')
+    if p.get('err'):
+        ck('390x844: the army window opens', False, p['err'])
+    else:
+        ck('390x844: the dialog is the phone layout it always was, 330 x 770 at y 69', p['dlg'] == [30, 69, 330, 770], p['dlg'])
+        ck('390x844: the roster keeps three columns and nine cards', p['cols'] == 3 and p['cards'] == 9, [p['cols'], p['cards']])
+        ck('390x844: the title bar and the stats row are still there', p['bn'] is True and p['chips'] is True, [p['bn'], p['chips']])
+        b.ev("(function(){document.querySelector('.dlg.armydlg .ucard').click();return 1})()"); time.sleep(0.5)
+        ck('390x844: a tapped card opens no fan', b.ev("(function(){return !document.querySelector('.dlg.armydlg .fanL')})()") is True)
+        total += 4
+finally:
+    b.close()
+
 # the four segment actions, and the two ways out, at 1280
 b = B(1280, 720, 1)
 try:
