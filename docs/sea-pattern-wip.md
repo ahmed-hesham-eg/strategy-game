@@ -191,7 +191,8 @@ pale grain. Measured on the same close crop: med 83.3 / p95 140.4 / structure 16
 77-82 / 205-218 / 10-15 / 18-24, and on the frame the chop reads as long pale streaks, not the reference's fine
 even grain. Soft-light was tried first and is too weak to move a dark blue base at all (p95 88.1, structure 2.1).
 
-Not shipped. The flat sea stays, G56 stays open, and the branch keeps the machinery, the harness and the two
-findings above as the record. Every attempt so far has been built from the same 1024 ripple, which is a 1.33x
+Shipped as an improvement with a known difference, not as parity: blue water with pale chop beats the flat raster
+it replaces and holds across the coast, and G56 stays open on the streak character (long pale streaks where ref36
+has fine even grain), which is the source, not the grade. Every attempt so far has been built from the same 1024 ripple, which is a 1.33x
 upscale of a 768px crop of `px/30537410_hi.jpg`; that source is not in the repo, and a texture with the
 reference's grain has to start from a source that has it.
