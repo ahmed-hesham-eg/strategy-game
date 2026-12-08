@@ -2509,7 +2509,7 @@ names. 3.5x kfit: 0 chips, 0 names. 5.7x kfit (ref04's camera): every on-screen 
 names. A camera sweep from 0.65x to 9x kfit asserts chip text is painted iff k >= ctryGate(). 390x844 at a
 camera above the gate: still 0 chips, because the width rule stands.
 
-## 273. The flag and pin layer takes the country-name camera gate, because the reference draws no mark at ref36's camera (2026-12-08)
+## 281. The flag and pin layer takes the country-name camera gate, because the reference draws no mark at ref36's camera (2026-12-08)
 
 The chip gate (272) raised the same question one layer down: the flag icons were drawn at every camera.
 Measured on the served build, visible `#ov g[data-i]>svg` flags at 1600x720: 132 at the world camera k 0.13,
