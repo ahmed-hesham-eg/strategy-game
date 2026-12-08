@@ -1446,15 +1446,21 @@ const SEA_NOM=38;         /* nominal size at zoom 1, as before */
 const SEA_TRACK=0.22;     /* letter-spacing as a share of the font size, as before */
 const SEA_ADV=0.66+SEA_TRACK;
 let SEA_FIT=null;
+/* The land mask covers the WHOLE map, in the map's own coordinates. It used to start at y=0 and stop at
+   y=3400 while the map runs from y=-502 (lat 83N) to y=4131 (lat 58S), so every block above the Arctic
+   circle or below 34S fell outside the mask - and outside the mask read as water, which is how a name
+   came to be certified over land that was simply not in the picture. Y0 is the map's top edge; anything
+   off the mask is LAND, never water, because a block the mask cannot see has not been certified. */
+const LM_Y0=-510, LM_Y1=4140;
 function landMask3(){
   if(window.__LM3)return window.__LM3;
-  const S=3,W=Math.ceil(7200/S),H=Math.ceil(3400/S);
+  const S=3,W=Math.ceil(7200/S),H=Math.ceil((LM_Y1-LM_Y0)/S);
   const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
-  g.fillStyle='#000';g.fillRect(0,0,W,H);g.setTransform(1/S,0,0,1/S,0,0);g.fillStyle='#fff';
+  g.fillStyle='#000';g.fillRect(0,0,W,H);g.setTransform(1/S,0,0,1/S,0,-LM_Y0/S);g.fillStyle='#fff';
   MAP.forEach(m=>{if(!m.d)return;try{g.fill(new Path2D(m.d),'evenodd')}catch(e){}});
   const d=g.getImageData(0,0,W,H).data,a=new Uint8Array(W*H);
   for(let i=0,n=W*H;i<n;i++)if(d[i*4]>127)a[i]=1;
-  window.__LM3={a:a,W:W,H:H,S:S};return window.__LM3}
+  window.__LM3={a:a,W:W,H:H,S:S,Y0:LM_Y0};return window.__LM3}
 /* the width of a line of letters as the browser will actually set it: the model has to agree with the
    renderer or a fit that measured clean leaves a letter over the coast by a few pixels */
 let SEA_CTX=null;
@@ -1465,7 +1471,9 @@ function seaTextW(txt,fs){
 function seaFit(){
   if(SEA_FIT)return SEA_FIT;
   const M=landMask3();
-  const land=(x,y)=>{const i=Math.round(x/M.S),j=Math.round(y/M.S);return i>=0&&j>=0&&i<M.W&&j<M.H&&M.a[j*M.W+i]===1};
+  const land=(x,y)=>{const i=Math.round(x/M.S),j=Math.round((y-M.Y0)/M.S);
+    if(i<0||j<0||i>=M.W||j>=M.H)return true;      /* off the mask is not certified, so it is not water */
+    return M.a[j*M.W+i]===1};
   /* how far the water runs from the anchor along a direction */
   const run=(x,y,ux,uy)=>{let a=0;while(a<1600&&!land(x+ux*a,y+uy*a))a+=2;let b=0;while(b<1600&&!land(x-ux*b,y-uy*b))b+=2;return[a,b]};
   /* the water's width over the stretch the block would actually occupy - not the narrowest point of
@@ -1487,11 +1495,14 @@ function seaFit(){
      them. A grid can step over a small island; this cannot. */
   const exact=(cx,cy,ang,w,h)=>{const ca=Math.cos(ang*Math.PI/180),sa=Math.sin(ang*Math.PI/180);
     const ex=(Math.abs(ca)*w+Math.abs(sa)*h)/2+2,ey=(Math.abs(sa)*w+Math.abs(ca)*h)/2+2;
-    const i0=Math.floor((cx-ex)/M.S),i1=Math.ceil((cx+ex)/M.S),j0=Math.floor((cy-ey)/M.S),j1=Math.ceil((cy+ey)/M.S);
+    /* the mask's rows start at the map's top edge, not at y=0: read them through M.Y0 or this samples
+       a band of the world half a map away from the block it is supposed to be certifying */
+    const i0=Math.floor((cx-ex)/M.S),i1=Math.ceil((cx+ex)/M.S);
+    const j0=Math.floor((cy-ey-M.Y0)/M.S),j1=Math.ceil((cy+ey-M.Y0)/M.S);
     for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){
       if(i<0||j<0||i>=M.W||j>=M.H)continue;
       if(!M.a[j*M.W+i])continue;
-      const dx=i*M.S-cx,dy=j*M.S-cy;
+      const dx=i*M.S-cx,dy=j*M.S+M.Y0-cy;
       const lx=dx*ca+dy*sa,ly=-dx*sa+dy*ca;
       if(Math.abs(lx)<=w/2&&Math.abs(ly)<=h/2)return 1}
     return 0};
@@ -1516,7 +1527,10 @@ function seaFit(){
         if(!clean(cx,cy,deg,bw*1.09,bh*1.14)){
           /* a coarse pass finds the size; the dense pass certifies it, because a small island can sit
              between two coarse samples and a name over an island is a name over land */
-          if(!exact(cx,cy,deg,bw*1.10,bh*1.16)){
+          /* the certificate keeps a two-texel clearance past the inflated box: exact() tests texel
+             centres, and a coast can otherwise pass within a texel of the block's edge - invisible, but
+             it is still a name touching land */
+          if(!exact(cx,cy,deg,bw*1.10+2*M.S,bh*1.16+2*M.S)){
             if(!best||f>best.f*1.03||(f>best.f*0.97&&Math.abs(deg)<Math.abs(best.ang)))
               best={f:f,ang:deg,cx:cx,cy:cy,lines:lines,bw:bw,bh:bh};
             return}}
@@ -1533,6 +1547,19 @@ function seaFit(){
 function seaPaint(k,SB,SP,MEDB){
   const fit=seaFit(),nom=Math.min(Math.max(SEA_NOM*k,SEA_MIN_PX),SEA_MAX_PX);
   let NAVB=null;try{const _nv=document.querySelector('#nav');if(_nv){const _mr=document.getElementById('map').getBoundingClientRect(),_r=_nv.getBoundingClientRect();if(_r.height>0)NAVB=[_r.left-_mr.left,_r.top-_mr.top,_r.right-_mr.left,_r.bottom-_mr.top]}}catch(e){}
+  /* Chrome a name may not sit under: the nav bar, the medallion row, and the two permanent chips the
+     map carries ("My deposits" and "My routes only"). A name behind a chip is not really drawn - it is
+     half a word - so the block is placed around them, not through them. */
+  const EXCL=[];try{
+    if(NAVB)EXCL.push(NAVB);
+    if(MEDB)EXCL.push(MEDB);
+    const _mr2=document.getElementById('map').getBoundingClientRect();
+    ['#dep34','#mapw>.rtc3'].forEach(function(sel){
+      const e=document.querySelector(sel);if(!e)return;const r=e.getBoundingClientRect();
+      if(r.width>1&&r.height>1)EXCL.push([r.left-_mr2.left,r.top-_mr2.top,r.right-_mr2.left,r.bottom-_mr2.top])});
+  }catch(e){}
+  const rectHit=function(b){for(let i=0;i<EXCL.length;i++){const r=EXCL[i];
+    if(b[0]<r[2]&&b[2]>r[0]&&b[1]<r[3]&&b[3]>r[1])return true}return false};
   /* Where the name goes at this zoom. Every frame we hold shows a whole name, so the whole block has to
      land on the frame: a thirteen-letter name cut in half by the edge reads as a bug, not as a word
      running off the map. To get there it may slide along its own run, and it may shrink below the size
@@ -1559,7 +1586,18 @@ function seaPaint(k,SB,SP,MEDB){
       if(!lim(ca,bw/2-(bx-SEA_EDGE),(MW-SEA_EDGE)-bx-bw/2))return null;
       if(!lim(sa,bh/2-(by-SEA_EDGE),(MH-SEA_EDGE)-by-bh/2))return null;
       if(lo>hi+0.001)return null;
-      return {fs:f,d:(lo+hi)/2,w:w,h:h,bw:bw,bh:bh};
+      /* the centre of the allowed run first, then outward: the nearest clear spot, so the name stays
+         where it belongs instead of jumping to the end of the water */
+      const mid=(lo+hi)/2,step=Math.max(0.5,(hi-lo)/32);
+      for(let q=0;q<=16;q++){
+        for(let sg=0;sg<(q?2:1);sg++){
+          const d=Math.max(lo,Math.min(hi,mid+(sg?-1:1)*q*step));
+          const px=bx+d*ca,py=by+d*sa;
+          if(rectHit([px-bw/2,py-bh/2,px+bw/2,py+bh/2]))continue;
+          return {fs:f,d:d,px:px,py:py,w:w,h:h,bw:bw,bh:bh};
+        }
+      }
+      return null;
     };
     const fs0=Math.min(nom,c.f*k);
     if(fs0<SEA_MIN_PX)return null;
@@ -1570,7 +1608,7 @@ function seaPaint(k,SB,SP,MEDB){
       let a=SEA_MIN_PX,b=fs0;
       for(let i=0;i<16;i++){const m=(a+b)/2,pl=tryF(m);if(pl){a=m;best=pl}else b=m}
     }
-    return {fs:best.fs,c:c,cx:bx+best.d*ca,cy:by+best.d*sa,bw:best.bw,bh:best.bh};
+    return {fs:best.fs,c:c,cx:best.px,cy:best.py,bw:best.bw,bh:best.bh};
   };
   const cand=[];
   fit.forEach(q=>{
@@ -1600,6 +1638,13 @@ function seaPaint(k,SB,SP,MEDB){
   });
   return o}
 
+/* The fit is built once, on one mask, before anything depends on it. Built lazily it is a fit made on
+   whatever the first paint happened to see, and a fit measured with a font that had not settled is a
+   fit the renderer then disagrees with - either way the layer can answer differently for the same
+   camera. Warm it when the fonts are ready and again on load, and redraw when it changes. */
+(function(){function warm(){SEA_FIT=null;try{seaFit()}catch(e){return}try{window.mdDirty=1;drawMap()}catch(e){}}
+  try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(warm)}catch(e){}
+  window.addEventListener('load',warm)})();
 let drawQ=0;function drawMap(){if(GS){gApply();return}if(drawQ)return;drawQ=requestAnimationFrame(()=>{drawQ=0;paintMap()})}
 /* PERF (gesture layer): a pan or a pinch used to call paintMap() at every intermediate scale, which
    re-rasterises the whole vector map each time. Instead the map <svg> carries a CSS matrix for the
