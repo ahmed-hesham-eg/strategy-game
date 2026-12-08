@@ -12,11 +12,15 @@ gone) crashed it with a traceback instead of failing the case.
 Asserted, unchanged from the version this replaces:
   A. each of the five top-bar counters (#topin .cnt) opens a dialog that fits the viewport. Measured on
      e6e1309: counters 0-2 (concrete, iron, wood) open the Resources panel and must show "Resources"; counter 3
-     (population) must explain how to improve the number; counter 4 opens the Army screen (.dlg.armydlg, not
+     (population) must carry a headed numbered lever list; counter 4 opens the Army screen (.dlg.armydlg, not
      .mdl) with one visible .tip per unit card. Each counter is read after the previous dialog and its ghost60
      fade copy are gone, and the dialog read is the last live visible one, never the first in the DOM.
-  B. each of the four chips in the Government panel (.m9chips .m9c) opens a dialog that fits and explains
-     how to improve the number.
+  B. each of the four chips in the Government panel (.m9chips .m9c) opens a dialog that fits. Chips 0-2 (advisor
+     dialogs) must carry a heading plus a numbered list of at least one lever, outside the state block; chip 3
+     (Army power) opens the Military might card, whose lever is the Strengthen Troops button (visible, wired to
+     openWar18, and pressing it opens another screen). No literal phrase is asserted: ref25's population panel
+     names its heading per subject ("How to increase birth rate"), so the gate checks the structure, not the
+     words. A screen with no lever fails.
   C. each screen carries its own explain controls and they are VISIBLE: Government four .m9chips .m9c, the
      Army screen one .tip per .ucard. The country sheet is not a row: the reference shows no explain control there
      (ref03, ref15, ref09, ref21; all 44 frames checked), see the comment in the C loop. One selector for all three is what broke this
@@ -58,9 +62,28 @@ JS = r"""(function(){
  var hd=d.querySelector('h1,h2,h3,.hd,.ttl,b');
  out.title=((hd&&hd.innerText)||t).replace(/\s+/g,' ').trim().slice(0,42);
  out.fit=!!q&&q.bottom<=innerHeight+1&&q.top>=-1;
- var got=want==='Resources'?/Resources/.test(t):want==='Army'?(d.classList.contains('armydlg')&&d.querySelectorAll('.ucard').length>0&&d.querySelectorAll('.tip').length>=d.querySelectorAll('.ucard').length):/how to improve/i.test(t);
+ /* the lever, by structure and not by words: a numbered list (lines starting "1." "2.") that sits under a heading
+    and outside the state block (.bn title bar, .m3pill number pill, .m3head), or the control the screen offers */
+ function levers(d){var res={n:0,head:'',inState:false},re=/^\s*\d+[.)]\s+\S/m;
+  var els=[].filter.call(d.querySelectorAll('div,p'),function(e){var r=e.getBoundingClientRect();
+   return r.width>0&&r.height>0&&re.test(e.innerText)&&![].some.call(e.children,function(c){return re.test(c.innerText)})});
+  if(!els.length)return res;
+  var e=els[0],lines=e.innerText.split('\n').map(function(x){return x.trim()}).filter(Boolean);
+  var k=lines.findIndex(function(x){return /^\d+[.)]\s/.test(x)});
+  res.n=Math.max(els.length,lines.filter(function(x){return /^\d+[.)]\s+\S/.test(x)}).length);
+  res.head=k>0?lines[k-1]:((e.previousElementSibling&&e.previousElementSibling.innerText)||'').trim();
+  res.inState=!!e.closest('.bn,.m3pill,.m3head');return res}
+ var got,why2='';
+ if(want==='Resources')got=/Resources/.test(t);
+ else if(want==='Army')got=d.classList.contains('armydlg')&&d.querySelectorAll('.ucard').length>0&&d.querySelectorAll('.tip').length>=d.querySelectorAll('.ucard').length;
+ else if(want==='strengthen'){var g=d.querySelector('.m3go'),gr=g&&g.getBoundingClientRect();
+  got=d.classList.contains('m3mil')&&!!g&&gr.width>0&&gr.height>0&&/openWar18/.test(g.getAttribute('onclick')||'');
+  why2=got?'':('the Military might card has no visible Strengthen Troops control wired to openWar18')}
+ else{var L=levers(d);got=L.n>=1&&L.head.length>0&&!L.inState;
+  why2=got?'':(L.n<1?'no numbered list of levers in the dialog (a heading with "1." "2." lines)':(!L.head?'the numbered list has no heading':'the list sits inside the state block'));
+  out.lever=L.n+' lever(s) under "'+L.head.slice(0,40)+'"'}
  out.ok=out.fit&&got;
- out.why=!got?('the dialog does not say '+want):(!out.fit?'the dialog does not fit the screen':'');
+ out.why=!got?(why2||('the dialog does not say '+want)):(!out.fit?'the dialog does not fit the screen':'');
  return out})()"""
 
 BOOT = ("(()=>{const st=document.querySelector('#start');if(st){st.classList.add('gone');st.style.display='none'}"
@@ -117,12 +140,15 @@ try:
     for i in range(5):
         # measured on e6e1309: the bar is two pages; counters 0-2 are concrete, iron and wood (openRes), 3 is the
         # population panel (popRules), 4 is the Army screen (openArmy)
-        want = ('Resources', 'Resources', 'Resources', 'how to improve', 'Army')[i]
+        want = ('Resources', 'Resources', 'Resources', 'levers', 'Army')[i]
         r = b.ev(JS % {'sel': json.dumps('#topin .cnt'), 'idx': i, 'want': json.dumps(want)})
         r = r if isinstance(r, dict) else {'found': False, 'why': 'the page returned %r' % (r,)}
-        say(bool(r.get('ok')), 'A%d top-bar counter %d (%d on the bar) opens a dialog that fits and says %r: '
-                               '%s [%s]' % (i + 1, i, r.get('n', 0), want, r.get('title') or '-',
-                                            r.get('why') or 'measured'))
+        say(bool(r.get('ok')), 'A%d top-bar counter %d (%d on the bar) opens a dialog that fits and carries %s: '
+                               '%s [%s]' % (i + 1, i, r.get('n', 0),
+                                            {'Resources': 'the Resources panel', 'Army': 'the Army screen',
+                                             'levers': 'a headed numbered lever list'}[want],
+                                            r.get('title') or r.get('lever') or '-',
+                                            r.get('why') or r.get('lever') or 'measured'))
         if a.shots and not r.get('ok'):
             os.makedirs(a.shots, exist_ok=True)
             open(os.path.join(a.shots, 'explain_gate_topin_%d.png' % i), 'wb').write(
@@ -134,11 +160,25 @@ try:
     b.ev("try{openGov()}catch(e){};1")
     time.sleep(1.2)
     for i in range(4):
-        r = b.ev(JS % {'sel': json.dumps('.m9chips .m9c'), 'idx': i, 'want': json.dumps('how to improve')})
+        # chips 0-2 open advisor dialogs and must carry a headed numbered lever list; chip 3 (Army power) opens the
+        # Military might card, whose lever is its Strengthen Troops button (the reference's precedent is a card, so
+        # no list is required there)
+        r = b.ev(JS % {'sel': json.dumps('.m9chips .m9c'), 'idx': i,
+                       'want': json.dumps('strengthen' if i == 3 else 'levers')})
         r = r if isinstance(r, dict) else {'found': False, 'why': 'the page returned %r' % (r,)}
-        say(bool(r.get('ok')), 'B%d Government chip %d (%d in the panel) opens a dialog that fits and '
-                               'explains how to improve: %s [%s]'
-            % (i + 1, i, r.get('n', 0), r.get('title') or '-', r.get('why') or 'measured'))
+        say(bool(r.get('ok')), 'B%d Government chip %d (%d in the panel) opens a dialog that fits and carries %s: %s [%s]'
+            % (i + 1, i, r.get('n', 0),
+               'the Strengthen Troops control' if i == 3 else 'a headed numbered lever list',
+               r.get('title') or '-', r.get('why') or r.get('lever') or 'measured'))
+        if i == 3 and r.get('ok'):
+            # the lever has to work: pressing it leaves the card and opens another screen
+            b.ev("(function(){var g=document.querySelector('.dlg.m3mil:not(.ghost60) .m3go');if(g)g.click();return 1})()")
+            time.sleep(1.0)
+            nxt = b.ev("(function(){var ds=[].filter.call(document.querySelectorAll('.dlg:not(.ghost60)'),function(e){"
+                       "return e.getBoundingClientRect().width>0});var d=ds[ds.length-1];"
+                       "return d?(d.classList.contains('m3mil')?'still the card':d.className):'nothing opened'})()")
+            say(nxt not in ('still the card', 'nothing opened'),
+                'B4b pressing Strengthen Troops opens another screen (%s)' % nxt)
         if a.shots and not r.get('ok'):
             os.makedirs(a.shots, exist_ok=True)
             open(os.path.join(a.shots, 'explain_gate_m9_%d.png' % i), 'wb').write(
