@@ -41,19 +41,37 @@
 html body .atk .ahd{display:grid;grid-template-columns:22.6% 65px 22.1% 1fr;align-items:stretch;gap:0;
   padding:0 6px;height:auto;min-height:81px;box-sizing:border-box}
 html body .atk .ahd .side{display:flex;align-items:center;gap:10px;height:auto;min-width:0;padding:0 18px;
-  background:linear-gradient(rgba(18,24,29,.74),rgba(10,14,17,.74));
+  /* G61 translucency: measured off ref40, not guessed - regressing the plate's pixels against the photograph
+  just above it gives slope 0.52-0.55 per channel, so the plate passes about 47% of the ground through, with a
+  near-black warm tint around rgb(25,17,4). The 0.74 here hid the ground entirely and made the band three slabs. */
+  background:linear-gradient(rgba(26,20,10,.47),rgba(14,10,4,.52));
   border:1px solid rgba(214,232,236,.26);border-radius:9px;
   box-shadow:0 2px 7px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.13);
   color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:22px;font-weight:400;
   letter-spacing:.1px;text-shadow:0 1px 2px rgba(0,0,0,.7)}
 html body .atk .ahd .side svg.fl{flex:none}
 html body .atk .ahd .side span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* G60: ref40 draws the VS as cut metal - a pale gold face top left running to deep orange bottom right,
+  a soft edge and a shadow, and no outline at all. The 1.5px near-black stroke here read as a sticker at 1x.
+  The gradient is clipped to the glyphs on a fixed-height inline box, because .vs itself is stretched to
+  81x101 by the band's grid and a box-relative gradient spread its pale end over the whole word. */
 html body .atk .ahd .vs{color:#e2a53c;font-style:italic;font-weight:700;font-size:39px;line-height:1;
-  text-align:center;text-shadow:0 2px 3px rgba(0,0,0,.85),0 0 1px #5a3a08;
-  -webkit-text-stroke:1.5px rgba(44,24,2,.9);paint-order:stroke fill}
+  text-align:center;text-shadow:none;-webkit-text-stroke:0;filter:drop-shadow(0 2px 2px rgba(30,15,0,.55))}
+html body .atk .ahd .vs i{display:inline-block;position:relative;height:39px;line-height:39px;font-style:normal;
+  background:linear-gradient(168deg,#ffe6a0 0%,#f6c247 26%,#dd8a1c 62%,#a04f0d 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+/* the bevel: a light rim on the top-left edge and a dark one on the bottom-right, drawn as two copies of the
+   glyphs behind the gradient face, so the word reads as struck metal rather than a coloured word */
+html body .atk .ahd .vs i::before,html body .atk .ahd .vs i::after{content:attr(data-t);position:absolute;
+  inset:0;z-index:-1;-webkit-background-clip:border-box;background:none;font-style:italic}
+html body .atk .ahd .vs i::before{color:#fff3c8;-webkit-text-fill-color:#fff3c8;transform:translate(-1px,-1px)}
+html body .atk .ahd .vs i::after{color:#4a2306;-webkit-text-fill-color:#4a2306;transform:translate(1px,1.5px)}
 html body .atk .ahd .odds{position:relative;margin-left:5px;height:auto;min-width:0;
   display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;padding:4px 10px 3px;
-  background:linear-gradient(rgba(18,24,29,.74),rgba(10,14,17,.74));
+  /* G61 translucency: measured off ref40, not guessed - regressing the plate's pixels against the photograph
+  just above it gives slope 0.52-0.55 per channel, so the plate passes about 47% of the ground through, with a
+  near-black warm tint around rgb(25,17,4). The 0.74 here hid the ground entirely and made the band three slabs. */
+  background:linear-gradient(rgba(26,20,10,.47),rgba(14,10,4,.52));
   border:1px solid rgba(214,232,236,.26);border-radius:9px;
   box-shadow:0 2px 7px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.13);
   text-align:center;font-size:11px;box-sizing:border-box}
