@@ -10256,7 +10256,11 @@ st.textContent=[
 'html body #bot #nav .rb22::after,html body #bot #nav .rb22::before{display:none!important}',
 'html body #bot #nav .rb22 svg{width:117%!important;height:117%!important;overflow:visible!important;position:relative;z-index:1}',
 'html body .govdlg{max-height:calc(100vh - 66px)!important}',
-'@media (max-width:420px){html body #top .cnt{font-size:12px!important;gap:1px!important;padding:0 1px!important;margin:0!important}html body #topin{gap:0!important;padding:0!important;justify-content:space-evenly;transform:translateX(-8px)}html body #top .br64{display:none!important}html body #top .cnt svg:has(+img.a9){display:none!important}html body #top .cnt small,html body #top .cnt .chg{display:none!important}html body #top .cnt svg,html body #top .cnt img.a9{width:13px!important;height:13px!important}html body #bot #nav{bottom:96px!important}}'
+/* map36: the phone bar keeps its trend arrows hidden - the rule in this block drops the triangle that sits in
+   front of a raster (img.a9) icon. The gems chip's icon is an inline svg, so the leading triangle added for
+   ref36 escaped that rule and was the only arrow left on a 390 bar: it widened the chip 53 -> 72 and pulled the
+   first row 9px left. Hiding the triangle before an svg.ic too leaves the phone bar exactly as it was. */
+'@media (max-width:420px){html body #top .cnt{font-size:12px!important;gap:1px!important;padding:0 1px!important;margin:0!important}html body #topin{gap:0!important;padding:0!important;justify-content:space-evenly;transform:translateX(-8px)}html body #top .br64{display:none!important}html body #top .cnt svg:has(+img.a9){display:none!important}html body #top .cnt svg:has(+svg.ic){display:none!important}html body #top .cnt small,html body #top .cnt .chg{display:none!important}html body #top .cnt svg,html body #top .cnt img.a9{width:13px!important;height:13px!important}html body #bot #nav{bottom:96px!important}}'
 ].join('');document.head.appendChild(st)})();
 </script>
 
