@@ -2453,3 +2453,53 @@ Invariant, measured before and after rather than asserted: 1280x576 dialog 301,8
 The cabinet is a fixed-height flex dialog (bn, m9chips, sbody, close disc) and nothing capped it against a short viewport. At 844x390 it rendered 534x324 at y84: its bottom at 408, 18px past the screen and past the overlay's own bottom at 390, with the Approval / Opposition / Tax rate row cut by the edge and the tax stepper sitting on that edge. fitH() is the app's existing answer for the Army sheet - clamp the box to the overlay and let the body scroll - so this is the same answer rather than a new mechanism: a wrapper on openGov measures the dialog after it opens and, only when its bottom is outside min(innerHeight, overlay bottom), sets a max-height computed for a box that is centred in the overlay (the height that fits is 2*(limit - overlay centre) - 2, not limit - top, because shrinking a centred box moves its top down by half of what it loses). When the box already fits it removes the property and does nothing, so it cannot touch a viewport that works.
 Measured: 844x390 now 534x287 at y102, bottom 389, inside the overlay, with the body's scroll carrying 751px of content in 207. Unchanged and re-measured after: 390x844 247x778 at 72,63 (bottom 841), 1280x576 810x510 at 235,48, 700x500 443x434 at 128,62.
 The tax row is inside .sbody, so the clamp makes it scrollable rather than clipped. Reachable is not the same claim as visible, and the honest cost of this answer is that at 844x390 the row sits 12px below the pane's edge on open, so the control he would press needs one small scroll to reach it. Verified by pressing it, not by reading its box: a real mouse press on the stepper at 844x390 (643,240) took S.taxr 20 -> 22 and the row's own text from "Tax rate 20% (tax income x1.00)" to "Tax rate 22% (tax income x1.10)"; the same press at 390x844 (168,559) and 1280x576 (999,377) gives the same result, and the hit test at each point returns the control itself rather than something over it.
+## 280. The event chip's words take the country-name gate, because the defect was distance from the country, not overlap (2026-12-08)
+
+Reported as "at the widest zoom the Trade: and News: chips pile on top of each other and over the country
+flags" at 1600x720, k 0.13. Measured on build 20261209100000 (map3/map3.js, the pulse block in draw()),
+the pile is not box-on-box. Eight country events fired through the real mapPulse3 path, four country sets
+and three viewports: 0 intersecting chip-chip pairs in 22 of 24 cells; 2 pairs in the western-Europe set at
+k 0.13, both widths, and those two are the only intersections found. What is there instead is displacement.
+The placer pushes a chip up from its own anchor and never draws a leader line, so a chip sat up to 193px
+from the country it named (143px Europe, 115px the Med), and 3 to 8 of the 8 chips per frame sat over flag
+icons, 25 flag boxes across the 8 chips in a natural 40-day frame. In a natural frame the nearest two chips
+were 5px apart, not touching: they read as a pile because they are 14px labels in a vertical run through
+the flag mass, and the countries they name are 40 to 90px below them.
+
+Nudging cannot fix it, and this is the number that makes that a fact rather than an opinion. At k 0.13 each
+of the 240 country anchors has on average 12 other anchors inside one label-sized box (85x18px); 6.0 at
+k 0.2, 3.3 at k 0.3, 1.5 at k 0.5, 0.6 at k 0.8, 0.18 at k 2. The nearest anchor pair is 0.26px apart, and
+132 flag icons of 13x8px are on screen at k 0.13. There is no offset that puts a label near its country at
+that camera.
+
+So the chip's words take ctryGate, the same camera the country names come on at, instead of the width rule
+they had (W<900). The mark is not gated: the rings, the dot and the colour stay at every width and every
+camera. Above the gate the chip draws exactly as before; below it the words live in the ticker, which
+already carried the sentence that raised the pulse (addPulse is hooked on wnews and note, so the pulse and
+the ticker line are the same sentence). No leader lines, no declutter pass, no displacement cap: if a label
+cannot sit near its country it does not draw.
+
+This is not a new rule reaching a new surface, it is the map's existing rule reaching the one layer that had
+escaped it. At k 0.13 the map draws 0 country names and 4 ocean names; at the default camera (k 1.03) it
+draws 18 country names. The map had already given up on place words at the wide camera and the chips kept
+going. The phone has done the same thing at W<900 since the layer was written, with the comment that the
+chip is the redundant half; this extends that judgement to every width instead of one.
+
+Reference frames: none of the 39 shows these chips, and the question cannot be closed from the pixels here
+because the frames are not in this tree - refs/ carries the index only, and no MA3_refs directory exists on
+this filesystem. What the repo's own record says is that ref36 (1600x720) is the only map frame, its camera
+is the widest in the set at 3.28x kfit, it carries no country name at all, and no frame in the 39 is a
+world view (tests/map36.py item F, DECISIONS 2066). So the reference's widest camera is a map with no place
+text on it, and a chip layer that spelled 8 country names there would be a deviation from the frame rather
+than a reading of it.
+
+Fallback if words at world zoom are ever wanted: cap the chips at the 3 newest events, draw a 1px leader
+line from chip to ring, and drop the oldest chip instead of displacing it past 36px. That keeps the words
+everywhere and costs a leader-line draw plus a declutter pass that itself needs gating; it is not taken
+because at that camera the ring's colour already carries the kind and the flag already carries the country.
+
+Gate: tests/map_chips_gate.py, 12 checks, reading the text at the fillText call that paints it rather than
+a stored variable. Widest camera at 1600x720 and 1280x720: 0 chips painted, 48 ring arcs painted, 0 country
+names. 3.5x kfit: 0 chips, 0 names. 5.7x kfit (ref04's camera): every on-screen pulse paints its chip, 14
+names. A camera sweep from 0.65x to 9x kfit asserts chip text is painted iff k >= ctryGate(). 390x844 at a
+camera above the gate: still 0 chips, because the width rule stands.

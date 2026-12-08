@@ -105,10 +105,11 @@ function draw(now){
     var ex=V.x+ev.x*k,ey=V.y+ev.y*k;if(ex<-40||ex>W+40||ey<-40||ey>H+40)continue;
     for(var ring=0;ring<3;ring++){var u2=((age*.55+ring/3)%1);cx.strokeStyle=ev.c;cx.globalAlpha=(1-u2)*Math.min(1,(6-age))*.9;cx.lineWidth=2;cx.beginPath();cx.arc(ex,ey,6+u2*26,0,7);cx.stroke()}
     cx.globalAlpha=Math.min(1,6-age);cx.fillStyle=ev.c;cx.beginPath();cx.arc(ex,ey,4,0,7);cx.fill();cx.strokeStyle='#fff';cx.lineWidth=1.2;cx.stroke();
-    /* the ring marks the country's trade partner and stays at every width. The chip is the redundant
-       half: below 900 it collides with its neighbours and with the country names, so the text goes and
-       the ring stays. */
-    if(W<900){cx.globalAlpha=1;continue}
+    /* The ring, its dot and its colour are the mark: they stay at every width and every camera. The chip
+       is the words, and words are a zoomed-in layer on this map - ctryGate is the camera where the country
+       names come on. So the chip text obeys that same gate instead of a width of its own: below it the
+       pulse keeps the mark and the words stay in the ticker, which carried the sentence that raised it. */
+    if(W<900||!chipWord3(k)){cx.globalAlpha=1;continue}
     cx.font='700 11px system-ui,sans-serif';cx.textAlign='center';var lw=cx.measureText(ev.l).width,ly=ey-14,sdir=(ey-14<76)?1:-1,lx=Math.max(lw/2+50,Math.min(W-lw/2-50,ex));for(var tr=0;tr<6;tr++){var hit=0;for(var pl=0;pl<placed.length;pl++){var o=placed[pl];if(Math.abs(o.x-lx)<(o.w+lw)/2+4&&Math.abs(o.y-ly)<18){hit=1;break}}if(!hit)break;ly+=sdir*18}placed.push({x:lx,y:ly,w:lw});if(ly<44)ly=44;if(ly>H-8)ly=H-8;ly=avoid3(lx,ly,lw,cv);ly=names3(lx,ly,lw,cv,now,placed);placed[placed.length-1].y=ly;cx.lineWidth=3;cx.strokeStyle='rgba(0,0,0,.7)';cx.strokeText(ev.l,lx,ly);cx.fillStyle='#fff';cx.fillText(ev.l,lx,ly);cx.globalAlpha=1}
 }
 var NAMES=null;
@@ -124,6 +125,12 @@ function kind(t){t=t.toLowerCase();
 function isAr3(){try{var d=document.documentElement;if(typeof PREF22!=='undefined'&&PREF22&&PREF22.lang==='ar')return true;if(/^ar/i.test(d.lang||''))return true;if(d.classList.contains('ar'))return true;if((d.dir||'').toLowerCase()==='rtl')return true}catch(e){}return false}
 var ARN3={};
 function arl3(k,iso,nm){return k+': '+nm}
+/* chipWord3(k): whether a pulse may spell its event in words at this camera. The mark (ring, dot, colour)
+   is not gated. The words take the country-name gate, ctryGate, rather than a width of their own, so the
+   chip cannot outlive the map's own vocabulary: where the map has no place names, the pulse has no chip
+   and the ticker carries the words. Returns true if ctryGate is unavailable so the chip degrades to the
+   old width-only rule rather than vanishing; the gate test asserts the real condition either way. */
+function chipWord3(k){try{return typeof ctryGate==='function'?k>=ctryGate():true}catch(e){return true}}
 function avoid3(lx,ly,lw,c){try{var cr=c.getBoundingClientRect(),ids=['flagbtn','avatarw','nav'];for(var q=0;q<ids.length;q++){var el=document.getElementById(ids[q]);if(!el)continue;var r=el.getBoundingClientRect();if(!r.width)continue;var L=r.left-cr.left-4,R=r.right-cr.left+4,T=r.top-cr.top-4,B=r.bottom-cr.top+4;if(lx+lw/2>L&&lx-lw/2<R&&ly+4>T&&ly-12<B){ly=(q===2)?T-2:B+14}}if(ly>H-8)ly=H-8;}catch(e){}return ly}
 var NR3=null,NR3t=0;
 function names3(lx,ly,lw,c,now,placed){try{if(!NR3||now-NR3t>300){NR3t=now;NR3=[];var cr0=c.getBoundingClientRect();document.querySelectorAll('#map text').forEach(function(t){var r=t.getBoundingClientRect();if(r.width>2&&r.height>2)NR3.push([r.left-cr0.left,r.top-cr0.top,r.right-cr0.left,r.bottom-cr0.top])})}
