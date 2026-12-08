@@ -324,12 +324,6 @@ renderBuild=function(){var r=_rb.apply(this,arguments);try{document.querySelecto
 /* fix50: Settings: the "123" choice is drawn by CSS so Arabic digit mode cannot turn it into Arabic digits */
 (function(){try{var _o=openSet22;openSet22=function(){var r=_o.apply(this,arguments);try{document.querySelectorAll('.dlg .btn[onclick*="pref22(\'dig\',\'en\')"]').forEach(function(b){b.textContent='';b.classList.add('dg47en')})}catch(x){}return r}}catch(e){}})();
 
-/* fix52: the "My routes only" chip is placed under the deposits chip (left side), clear of the map labels, borders and the right icon column. It is kept in place by measuring, so it follows any layout. */
-(function(){try{function place(){/* pkl138b: the chip now lives in #mapw beside #dep34, so both are measured in map space and the
-  hidden #tlbtn is out of the chain */var c=document.querySelector('#mapw>.rtc3'),d=document.getElementById('dep34');if(!c)return;
-  var l=d?d.offsetLeft:62,t=d?d.offsetTop+(d.offsetHeight||0)+8:116;
-  if(c.dataset.p60!==l+','+t){c.dataset.p60=l+','+t;c.style.left=l+'px';c.style.top=t+'px'}}
-  setInterval(place,400);window.addEventListener('resize',place);place()}catch(e){}})();
 /* fix53: the army/relations legend sits just above the news ticker (measured), so the ticker and bottom bar never clip it. */
 (function(){try{function lift(){var g=document.getElementById('rlegend'),n=document.getElementById('newsbar');if(!g||!n||getComputedStyle(g).display==='none')return;
   var nr=n.getBoundingClientRect();if(!nr.height)return;var top=nr.top,pz=document.getElementById('pz33');if(pz&&pz.offsetHeight&&getComputedStyle(pz).display!=='none'){var pr=pz.getBoundingClientRect();if(pr.top<top)top=pr.top}var b=Math.round(innerHeight-top+6);if(g.dataset.l53!==String(b)){g.dataset.l53=b;g.style.setProperty('bottom',b+'px','important');g.style.setProperty('top','auto','important')}}

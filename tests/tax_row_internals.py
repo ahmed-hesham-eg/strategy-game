@@ -150,10 +150,13 @@ for (W, H) in [(1280, 720), (800, 720)]:
         rank = {'mild': 0, 'mid': 1, 'angry': 2}
         seq = [rank.get(F(q), -1) for q in (8, 13, 19, 20, 29, 30, 40, 45)]
         ck(tag + ': the face never gets calmer as the rate rises', seq == sorted(seq) and seq[0] == 0 and seq[-1] == 2, (seq, faces))
+        # pkl139: the row now prints its share of the printed total, apportioned with the other three rows, so it can
+        # sit a coin either side of the row's own exact share. The sum itself is gated by tests/tax_lines_sum.py.
         inc = json.loads(b.ev("""(function(){var t=sync12(),x=TAXES10[0],v=t[x.k],g=S.taxes*(S.appr>70?1.05:1);
-          var want=fmt(Math.round(g*x.w*v/20)),got=(document.getElementById('ti12_'+x.k)||{}).textContent||'';
-          return JSON.stringify({want:want,got:got.replace(/\\s+/g,''),v:v})})()""") or '{}')
-        ck(tag + ': the income printed on the row is the live figure', inc.get('got') == inc.get('want'), inc)
+          var share=g*x.w*v/20,got=(document.getElementById('ti12_'+x.k)||{}).textContent||'';
+          return JSON.stringify({share:share,got:parseInt(got.replace(/[^0-9-]/g,''),10),v:v})})()""") or '{}')
+        ck(tag + ': the income printed on the row is that row\'s share, to the nearest coin',
+           isinstance(inc.get('got'), int) and abs(inc['got'] - inc['share']) <= 1.5, inc)
         # the approval number the row used to print is in the explain popup for that row
         ex = json.loads(b.ev("""(function(){try{var el=document.getElementById('tx12_vat');var res=P3X.explain(el);
           var lines=(res&&res.lines)||[];var txt=(document.querySelector('.dlg')||document.body).innerText.replace(/\\s+/g,' ');

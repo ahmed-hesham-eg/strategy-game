@@ -5851,8 +5851,9 @@ function dep34(){
   try{const w=document.getElementById('mapw');if(!w||S.pick||S.over||!MY)return;let b=document.getElementById('dep34');
    if(!b){b=document.createElement('div');b.id='dep34';b.style.cssText='position:absolute;left:62px;top:72px;z-index:29;font:700 11px system-ui,sans-serif;color:#3a2708';w.appendChild(b)}
    const on=!!S.dep34,L=(CD[MY].dep||[]);
-   b.innerHTML='<div onclick="S.dep34=!S.dep34;dep34()" style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;background:#f3e6bf;border:1px solid #b8912f;border-radius:10px;padding:2px 8px"><span style="width:12px;height:12px;border:2px solid #3a2708;border-radius:3px;display:inline-block;text-align:center;line-height:10px;font-size:10px">'+(on?'&#10003;':'')+'</span>My deposits</div>'
-    +(on?'<div style="margin-top:3px;background:rgba(243,230,191,.96);border:1px solid #b8912f;border-radius:8px;padding:4px 8px;max-width:190px;font-size:11px">'+(L.length?L.map(function(r){return'<div style="display:flex;gap:5px;align-items:center;margin:1px 0">'+ic(r,16)+(RNAME[r]||r)+'</div>'}).join(''):'No deposits. Buy what you lack.')+'</div>':'')}catch(e){}}
+   /* pkl139: this list is the layer's whole output. Its toggle is Map layers > My deposits, so the chip that
+   used to sit above it is gone; both map chips were our invention and MA 3 has neither. */
+   b.innerHTML=(on?'<div style="background:rgba(243,230,191,.96);border:1px solid #b8912f;border-radius:8px;padding:4px 8px;max-width:190px;font-size:11px">'+(L.length?L.map(function(r){return'<div style="display:flex;gap:5px;align-items:center;margin:1px 0">'+ic(r,16)+(RNAME[r]||r)+'</div>'}).join(''):'No deposits. Buy what you lack.')+'</div>':'')}catch(e){}}
 window.dep34=dep34;
 const _uh=updHUD;updHUD=function(){_uh.apply(this,arguments);try{const f=document.getElementById('flagbtn');if(f&&f.getAttribute('onclick')!=='openCountry34()')f.setAttribute('onclick','openCountry34()');dep34()}catch(e){}};
 if(location.hash==='#st34'){setTimeout(function(){
@@ -5867,7 +5868,7 @@ if(location.hash==='#st34'){setTimeout(function(){
   var p0=S.pop;S.env31=20;S.appr=70;var a0=S.appr;for(var i=0;i<20;i++)tickDay();out.envLow=(S.appr<a0)?1:0;out.envMultLow=POP32.mult();
   S.crm34=95;S.env31=80;S.appr=70;S.taxr=20;a0=S.appr;tickDay();out.crimeHit=S.appr<a0+0.0?1:0;
   S.cf34={cul:3,spo:2};var c0=S.coins;S.crm34=10;S.env31=90;tickDay();out.cultureCost=(c0-S.coins>0)?1:0;
-  dep34();S.dep34=true;dep34();out.dep=document.querySelectorAll('#dep34 div').length>1?1:0;
+  dep34();S.dep34=true;dep34();out.dep=(document.querySelectorAll('#dep34>div').length>0&&!document.querySelector('#dep34 [onclick]'))?1:0;
  }catch(e){out.err.push(e.message)}
  console.log('AUDIT '+JSON.stringify(out));console.log('ST34 '+JSON.stringify(out));
 },1400)}
@@ -9914,7 +9915,7 @@ var st=document.createElement('style');st.id='m1css';st.textContent='#p3xbtn,#rm
    layer that is on looked exactly like one that is off. Each button now says so, in the .sub line every other
    button in the game already uses. */
 function layerOn(v){return v?'<span class="sub">on</span>':''}
-function layers(){infoModal('Map layers','<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="btn green" onclick="closeModal();relLayer()">Relations colors'+layerOn(S.mm10==='rel')+'</div><div class="btn green" onclick="closeModal();toggleCm()">War map'+layerOn(S.cmode)+'</div><div class="btn green" onclick="closeModal();toggleTl()">Trade routes'+layerOn(S.rlayer)+'</div><div class="btn green" onclick="closeModal();S.dep34=!S.dep34;dep34()">My deposits</div><div class="btn green" onclick="closeModal();P3X.toggle()">Explain a number</div><div class="btn green" onclick="closeModal();openModes11()">Map modes</div></div>','doc')}
+function layers(){infoModal('Map layers','<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="btn green" onclick="closeModal();relLayer()">Relations colors'+layerOn(S.mm10==='rel')+'</div><div class="btn green" onclick="closeModal();toggleCm()">War map'+layerOn(S.cmode)+'</div><div class="btn green" onclick="closeModal();toggleTl()">Trade routes'+layerOn(S.rlayer)+'</div><div class="btn green" onclick="closeModal();S.dep34=!S.dep34;dep34()">My deposits'+layerOn(S.dep34)+'</div><div class="btn green" onclick="closeModal();P3X.toggle()">Explain a number</div><div class="btn green" onclick="closeModal();openModes11()">Map modes</div></div>','doc')}
 /* pkl138: Relations colors called toggleRel(), which core11 had repointed at the retired globe button's
    mode picker: it opened the six-icon flyout, left S.rmode false, and so the legend appeared while no
    country changed colour. It now drives the live mode system that actually paints the map, and toggles
@@ -11087,10 +11088,10 @@ html body .dlg.bdlg,html body .dlg.armydlg,html body .dlg.res,html body .dlg.mil
    and long press still works. */
 @media (min-width:900px){#hudr #p3xbtn{display:flex!important}}
 </style>
-<style id="dep138">/* pkl138: the deposits chip and the list under it are the whole output of the "My deposits" layer, but
-   m1css retires it with display:none !important alongside the quick map-layer buttons it was grouped with.
-   The chip is still the layer's toggle, so the layer is shown again where it draws: on the map, under the
-   left HUD column. Block, not flex, so the chip and its list stack as they were written. */
+<style id="dep138">/* pkl138/pkl139: the deposits list is the whole output of the "My deposits" layer, but m1css retires it
+   with display:none !important alongside the quick map-layer buttons it was grouped with. The list is the
+   layer's output, so it is shown again where it draws: on the map, under the left HUD column. Its toggle is
+   Map layers > My deposits; the chip that used to be the toggle is gone. */
 #dep34{display:block!important}
 </style>
 <style id="ctlw137">/* the resource row a counter opened the list on */
