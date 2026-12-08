@@ -181,3 +181,17 @@ k 1.52 the tile is upsampled 1.52x and the bright tail is lost (tile p95 202 mea
 Drawing bigger keeps the tail but costs structure: the same tile drawn at 1556px measures p95 181.7 and
 structure 33.3. Next pass: build the tile at the size it is drawn and cut the mid-frequency contrast, rather
 than stretching a 1024 tile and grading around the loss.
+
+## Attempt 4: the tile as luminance only, and the verdict
+
+The grey was the tile's own colour, not a grade. So the tile went over the flat `#356082` base as luminance only:
+a grey crest mask (fine band at full strength, 8-20px band at 0.35, thresholded at p60) on black, screen-blended
+at full alpha, tile built at the size it is drawn. The blue then survives across the coast and the chop reads as
+pale grain. Measured on the same close crop: med 83.3 / p95 140.4 / structure 16.3 / fine 14.9 against
+77-82 / 205-218 / 10-15 / 18-24, and on the frame the chop reads as long pale streaks, not the reference's fine
+even grain. Soft-light was tried first and is too weak to move a dark blue base at all (p95 88.1, structure 2.1).
+
+Not shipped. The flat sea stays, G56 stays open, and the branch keeps the machinery, the harness and the two
+findings above as the record. Every attempt so far has been built from the same 1024 ripple, which is a 1.33x
+upscale of a 768px crop of `px/30537410_hi.jpg`; that source is not in the repo, and a texture with the
+reference's grain has to start from a source that has it.
