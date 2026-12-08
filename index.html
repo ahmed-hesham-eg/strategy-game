@@ -2195,7 +2195,7 @@ function renderTrade(){if(!CD[TR.iso]){TR.iso='CAN'}const c=CD[TR.iso];const pri
 function openMil(){const P=[['attack','Attack Country'],['spy','Espionage'],['sabotage','Sabotage'],['capt','Captured Territories'],['nuke','Nuclear Program']];let h='<div class="pgrid">';
   P.forEach((p,i)=>{h+='<div class="pster" onclick="milGo('+i+')"><div class="pimg">'+poster(p[0],i)+'</div><div class="pcap">'+p[1]+'</div></div>'});
   fshow('mil',dlg(h+'</div>',{cls:'mildlg',w:'min(700px,calc(100% - 16px))'}),{group:'mil',tab:0})}
-function renderArmy(){let h='<div class="bn"><span>Army</span></div><div class="sbody"><div class="ugrid">';
+function renderArmy(){let h='<div class="sbody"><div class="ugrid">';
   UNITS.forEach(u=>{h+='<div class="ucard" onclick="openTrain(\''+u.id+'\')"><div class="pcard2"><div class="tip" onclick="event.stopPropagation();infoUnit(\''+u.id+'\')">i</div><div class="bcnt">'+fc(S.units[u.id])+(S.bq['u'+u.id]?' <span class="grn">+'+fmt(S.bq['u'+u.id])+'</span>':'')+'</div><div class="uart">'+unitArt(u.art,100,60)+'</div><div class="ufoot"><span>'+ic('coin',12)+fmt(u.coin)+'</span><span style="color:#c05a1a">'+ic('arm',12)+u.pw+'</span></div></div><div class="bname">'+u.n+'</div></div>'});
   h+='</div></div>'+(window.depBar50?window.depBar50():'<div class="dep"><span>Troop deployment point: <b>'+S.dep+'</b></span><div class="btn teal sm" onclick="chDep()">Change</div><div class="btn teal sm deppick" title="Deployment point" aria-label="Deployment point" onclick="depPick50()">'+ic('hammerF',16)+'</div></div>');
   fshow('army',dlg(h,{cls:'armydlg',w:'min(660px,calc(100% - 16px))'}),{group:'mil',tab:1,re:renderArmy})}
@@ -11587,4 +11587,142 @@ new MutationObserver(all).observe(document.body,{childList:true,subtree:true});
    "Experienced" mission gate on the same number. */
 @media (max-width:480px){#vip26{display:none!important}}
 </style>
+<script>/* pk-armyfan: the Army roster takes ref02's grid and ref11's medallion fan.
+   Every number here was read off the two frames (1280x576 files; design = (x-41)/0.968, canvas 1280x595):
+     dialog 916 x 451, that is 71.6vw by 75.8vh, and the frame has no title bar: its roster starts at the panel's top edge
+     cards 188 wide by 145 tall, column pitch 296 (108 gutter), row pitch 208.6 (64 gap), left pad 29
+     the number is 34px, the art 105x70, the cost and heart row 19 with its icons 6 in from each edge,
+     the (i) is a 31px circle centred on the card's top-left corner, the label 22px serif below the card
+     the medallion is 168 across, centred on the card it replaces; the fan's inner radius is 101, outer 165,
+     four segments of about 40 degrees spanning 7.5 to 180 with y down, gaps 2.5 to 5, and the dialog is dimmed
+     to 50% behind it while the medallion and the fan stay at full brightness.
+   The fan carries the selected unit's own four figures, not a list of unit types, so nothing pages: star is Info,
+   coin is Train, clock is Train with the quantity set to the most you can afford (tuMax), X closes the fan.
+   All four use handlers that already existed. The roster locks while the fan is open so the fan cannot drift from
+   its card. Below 700px the card keeps radial4: the frames are desktop only and the medallion alone would be half
+   the phone's dialog. */
+(function(){try{
+var ST=document.createElement('style');ST.id='armyfan1';
+ST.textContent=[
+'html body .ov .dlg.armydlg{width:min(920px,calc(100% - 16px))!important;height:var(--afh,calc(100vh - 14px))!important;max-height:var(--afh,calc(100vh - 14px))!important;min-height:0!important;position:relative}',
+'html body .dlg.armydlg>.bn{display:none!important}',
+'html body .dlg.armydlg .sbody{padding:0!important;overflow-y:auto!important;overflow-x:hidden!important}',
+'html body .dlg.armydlg .sbody>.ugrid{display:grid!important;grid-template-columns:repeat(auto-fill,188px)!important;grid-auto-rows:179px!important;gap:30px 108px!important;justify-content:start!important;align-content:start!important;padding:29px 0 10px 22px!important;margin:0!important}',
+'html body .dlg.armydlg .sbody>.ugrid .ucard{width:188px!important;height:179px!important;min-height:0!important;max-height:none!important;position:relative;display:block!important}',
+'html body .dlg.armydlg .sbody>.ugrid .pcard2{width:188px!important;height:145px!important;flex:0 0 145px!important;box-sizing:border-box!important;padding:0 4px 4px!important;margin:0!important;display:flex!important;flex-direction:column!important}',
+'html body .dlg.armydlg .sbody>.ugrid .bcnt{font-size:34px!important;line-height:1!important;height:34px!important;margin-top:1px!important;color:#5a4a2a!important}',
+'html body .dlg.armydlg .sbody>.ugrid .uart{height:70px!important;flex:0 0 70px!important;min-height:0!important;align-items:center!important;justify-content:center!important;overflow:visible!important}',
+'html body .dlg.armydlg .sbody>.ugrid .uart svg,html body .dlg.armydlg .sbody>.ugrid .uart img{width:auto!important;height:70px!important;max-width:105px!important}',
+'html body .dlg.armydlg .sbody>.ugrid .ufoot{font-size:15px!important;padding:0 6px!important;margin-top:auto!important}',
+'html body .dlg.armydlg .sbody>.ugrid .ufoot svg{font-size:17px!important;width:17px!important;height:17px!important}',
+'html body .dlg.armydlg .sbody>.ugrid .tip{left:-7px!important;top:-7px!important;width:31px!important;height:31px!important;line-height:27px!important;font-size:16px!important}',
+'html body .dlg.armydlg .sbody>.ugrid .bname{font-size:22px!important;min-height:30px!important;margin:4px 0 0!important;font-family:Georgia,"Times New Roman",serif!important}',
+'html body .dlg.armydlg.fanon .sbody{overflow-y:hidden!important}',
+'html body .dlg.armydlg.fanon::before{content:"";position:absolute;inset:0;background:#00000080;border-radius:inherit;z-index:2;pointer-events:none}',
+'html body .dlg.armydlg .fanL{position:absolute;inset:0;z-index:3;pointer-events:none}',
+'html body .dlg.armydlg .fanL .fanbox{position:absolute;width:330px;height:330px;pointer-events:none}',
+'html body .dlg.armydlg .fanL svg.fanS{position:absolute;left:0;top:0;width:330px;height:330px;overflow:visible}',
+'html body .dlg.armydlg .fanL svg.fanS path.seg{stroke:#c9a24a;stroke-width:2.5;pointer-events:auto;cursor:pointer}',
+'html body .dlg.armydlg .fanL svg.fanS path.seg:hover{filter:brightness(1.1)}',
+'html body .dlg.armydlg .fanL .medal{position:absolute;left:81px;top:81px;width:168px;height:168px;border-radius:50%;box-sizing:border-box;border:7px solid #c8a24e;background:radial-gradient(circle at 40% 30%,#f6ebcd,#e9d6ab 62%,#dcc79a);box-shadow:0 3px 8px #0007,inset 0 0 0 3px #fff9,inset 0 0 0 5px #e2cda0;display:flex;align-items:center;justify-content:center;pointer-events:auto;cursor:pointer;z-index:2;overflow:hidden}',
+'html body .dlg.armydlg .fanL .medal svg,html body .dlg.armydlg .fanL .medal img{width:72%!important;height:72%!important;border-radius:50%!important}',
+'html body .dlg.armydlg .fanL .segi{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;display:flex;align-items:center;justify-content:center;pointer-events:none;filter:drop-shadow(0 1px 1px #0006)}',
+'html body .dlg.armydlg .fanL .segi svg{width:46px!important;height:46px!important;font-size:46px!important}'
+].join('\n');
+document.body.appendChild(ST);
+var RI=101,RO=165,RC=165,RM=133,K=9;
+var SEG=[[7.5,47.5],[50,88.75],[93.75,133.75],[138.75,180]];
+var ACT=[{i:'clock',t:'Train the most you can afford'},{i:'coin',t:'Train'},{i:'star',t:'Info'},{i:'x',t:'Close'}];
+function pt(r,a){var t=a*Math.PI/180;return (RC+r*Math.cos(t)).toFixed(2)+' '+(RC+r*Math.sin(t)).toFixed(2)}
+function segPath(a1,a2){
+ var doo=K/RO*180/Math.PI, dii=K/RI*180/Math.PI;
+ return 'M '+pt(RI+K,a1)+' L '+pt(RO-K,a1)
+  +' Q '+pt(RO,a1)+' '+pt(RO,a1+doo)
+  +' A '+RO+' '+RO+' 0 0 1 '+pt(RO,a2-doo)
+  +' Q '+pt(RO,a2)+' '+pt(RO-K,a2)
+  +' L '+pt(RI+K,a2)
+  +' Q '+pt(RI,a2)+' '+pt(RI,a2-dii)
+  +' A '+RI+' '+RI+' 0 0 0 '+pt(RI,a1+dii)
+  +' Q '+pt(RI,a1)+' '+pt(RI+K,a1)+' Z';
+}
+function fitH(){try{
+ var sc=Math.max(1,innerWidth/1280);
+ var d=document.querySelector('.dlg.armydlg'),ov=d&&d.parentElement;
+ var ovh=ov?ov.getBoundingClientRect().height/sc:innerHeight/sc;
+ var avail=Math.min(innerHeight/sc,ovh)-12;
+ var h=Math.max(340,Math.min(Math.floor(0.758*innerHeight/sc),Math.floor(avail)));
+ document.documentElement.style.setProperty('--afh',h+'px');
+}catch(e){}}
+function closeFan(){try{
+ var d=document.querySelector('.dlg.armydlg');if(!d)return;
+ var L=d.querySelector('.fanL');if(L)L.remove();
+ d.classList.remove('fanon');
+ d.querySelectorAll('.ucard .pcard2').forEach(function(e){e.style.visibility=''});
+ var sb=d.querySelector('.sbody');if(sb)sb.style.overflowY='';
+ window._fanId=null;
+}catch(e){}}
+function openFan(card,id){try{
+ closeFan();
+ var d=document.querySelector('.dlg.armydlg');if(!d)return;
+ var pc=card.querySelector('.pcard2');if(!pc)return;
+ var b=d.getBoundingClientRect(),c=pc.getBoundingClientRect();
+ var sc=Math.max(1,innerWidth/1280);
+ var cx=(c.left+c.width/2-b.left)/sc, cy=(c.top+c.height/2-b.top)/sc;
+ var L=document.createElement('div');L.className='fanL';
+ var box=document.createElement('div');box.className='fanbox';
+ box.style.left=(cx-RO)+'px';box.style.top=(cy-RO)+'px';
+ var h='<svg class="fanS" viewBox="0 0 330 330"><defs><linearGradient id="afg" x1="0" y1="0" x2="0" y2="1">'
+  +'<stop offset="0" stop-color="#57a89b"/><stop offset="1" stop-color="#2c5a55"/></linearGradient></defs>';
+ SEG.forEach(function(s,i){h+='<path class="seg" data-i="'+i+'" style="fill:url(#afg)" d="'+segPath(s[0],s[1])+'"/>'});
+ h+='</svg>';
+ SEG.forEach(function(s,i){var a=(s[0]+s[1])/2,t=a*Math.PI/180;
+  h+='<div class="segi" style="left:'+(RC+RM*Math.cos(t)).toFixed(1)+'px;top:'+(RC+RM*Math.sin(t)).toFixed(1)+'px" title="'+ACT[i].t+'">'+ic(ACT[i].i,46)+'</div>'});
+ var u=UBYID[id]||{art:'infantry'};
+ h+='<div class="medal" title="Close">'+unitArt(u.art,160,160)+'</div>';
+ box.innerHTML=h;L.appendChild(box);d.appendChild(L);
+ pc.style.visibility='hidden';
+ d.classList.add('fanon');
+  L.querySelectorAll('path.seg').forEach(function(p){p.addEventListener('click',function(e){
+  e.stopPropagation();var i=+p.getAttribute('data-i');
+  if(i===3){closeFan();return}
+  closeFan();
+  if(i===0){openTrain(id);if(typeof tuMax==='function')tuMax()}
+  else if(i===1){openTrain(id)}
+  else{infoUnit(id)}
+ })});
+ L.querySelector('.medal').addEventListener('click',function(e){e.stopPropagation();closeFan()});
+ window._fanId=id;
+}catch(e){console.error('openFan',e)}}
+window.armyFanCard=function(card,ev){try{
+ var id=card.getAttribute('data-uid');
+ if(!id)return;
+ if(innerWidth<700){if(window.radial4)return radial4(id,ev);return openTrain(id)}
+ openFan(card,id);
+}catch(e){console.error('armyFanCard',e)}};
+window.armyFanClose=closeFan;
+var _ra=window.renderArmy;
+if(_ra&&!_ra._fan){var w=function(){var r=_ra.apply(this,arguments);
+ try{
+  fitH();
+  var d=document.querySelector('.dlg.armydlg');
+  if(d){
+   /* the frames' box, set inline: the sheet's own .dlg width rules carry !important at a specificity this
+      block would have to out-rank, and an inline !important is the one declaration that cannot be out-ranked */
+   d.style.setProperty('width','min(920px,calc(100% - 16px))','important');
+   d.style.setProperty('height','var(--afh)','important');
+   d.style.setProperty('max-height','var(--afh)','important');
+  }
+  if(d&&innerWidth>=700){
+   d.querySelectorAll('.ucard').forEach(function(c){
+    var o=c.getAttribute('onclick')||'',m=o.match(/(?:radial4|openTrain)\(['"]([\w]+)['"]/);
+    if(m){c.setAttribute('data-uid',m[1]);c.setAttribute('onclick','armyFanCard(this,event)')}
+   });
+  }
+ }catch(e){console.error('armyFanWrap',e)}
+ return r};w._fan=1;window.renderArmy=w}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeFan()});
+fitH();
+window.addEventListener('resize',function(){fitH()});
+}catch(e){console.error('armyfan',e)}})();
+</script>
 </body></html>

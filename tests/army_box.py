@@ -9,7 +9,9 @@
 #   1600x720   y=-50  h=830  top 50px above the window
 #   1920x993   y=-200 h=1406 three (i) buttons at y=-62, title and first row unreachable
 #
-# What this gate holds: the box is inside the window at every viewport, it stays within its own cap, the .bn header
+# pk-armyfan removed the Army title bar (the frame has none), so the fixed top the roster scrolls under is
+# the .sbody's own edge rather than the .bn header; everything else is unchanged.
+# What this gate holds: the box is inside the window at every viewport, it stays within its own cap, the fixed top
 # does not move while the roster scrolls, all nine (i) buttons can be reached, and the cards are not squeezed into
 # overlapping rows.
 # Run: python3 tests/army_box.py [--game PATH]
@@ -30,7 +32,7 @@ BOOT = ("(function(){S.name='T';S.pick=false;beginGame('EGY');closeModal();var s
 
 MEASURE = r"""
 (function(){var d=document.querySelector('.dlg.armydlg');if(!d)return JSON.stringify({err:'no army dialog'});
- var r=d.getBoundingClientRect(),cs=getComputedStyle(d),sb=d.querySelector('.sbody'),bn=d.querySelector('.bn');
+ var r=d.getBoundingClientRect(),cs=getComputedStyle(d),sb=d.querySelector('.sbody'),bn=d.querySelector('.sbody');
  var cards=[].slice.call(d.querySelectorAll('.ucard')),tips=[].slice.call(d.querySelectorAll('.tip'));
  var bn0=bn.getBoundingClientRect().top,bnMoved=0;
  var seen={};function mark(){tips.forEach(function(e,i){var t=e.getBoundingClientRect();
