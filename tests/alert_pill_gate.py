@@ -36,6 +36,16 @@ DEFICIT = ("(function(){var k=null;for(var i=0;i<BLD.length;i++){if(BLD[i].use){
            "if(!k)return 'no consumer';S.bcnt[k]=60;alertUpd11();"
            "return JSON.stringify({k:k,use:elecUse(),gen:elecGen()})})()")
 
+
+# Leave the pill painted, open a sheet, and read the pill before returning - the state at the end of the
+# open task, with no game running. No timers and no frames involved.
+OPEN_SYNC = ("(function(){var el=document.getElementById('alert10');"
+             "if(el){el.textContent='Power deficit';el.style.display='flex'}"
+             "try{openSheet('SAU',0)}catch(e){}"
+             "var p=document.getElementById('alert10');"
+             "return JSON.stringify({dlg:!!document.querySelector('.dlg'),"
+             "disp:p?p.style.display:'-'})})()")
+
 def ok(name, cond, detail=''):
     if cond: passes.append(name); print('PASS %s :: %s' % (name, detail))
     else: fails.append(name); print('FAIL %s :: %s' % (name, detail))
@@ -91,6 +101,18 @@ def main():
             st5 = json.loads(b.ev(READ))
             ok('%s the pill comes back when the dialog closes' % W, shown(st5),
                'display=%s rect=%s text=%r' % (st5['disp'], st5['rect'], st5['txt']))
+
+            # The property the fix adds, asserted where it is decided: at the end of the synchronous open
+            # task, before the browser yields to a frame, a timer or an observer. No game running, and the
+            # pill left painted as a previous state can leave it. On 461ec9a0 this reads display flex and the
+            # flash follows; the fix hides it inside fshow, so the same read is display none. Nothing here
+            # depends on which side of a frame an observer or a 0ms timer lands on.
+            b.ev("(function(){MY=null;S.pick=false;S.day=null;return 1})()"); time.sleep(0.2)
+            sy = json.loads(b.ev(OPEN_SYNC))
+            ok('%s the open task ends with the pill hidden, not one frame later' % W,
+               sy['dlg'] and sy['disp'] != 'flex',
+               'at the end of the open task: dlg=%s display=%s' % (sy['dlg'], sy['disp']))
+            b.ev("(function(){try{closeMain()}catch(e){};alertUpd11();return 1})()"); time.sleep(0.4)
         finally:
             b.close()
     srv.shutdown()
