@@ -10,7 +10,11 @@
 # What this gate holds: those numbers at both widths, the four segment actions, and the two ways out
 # (a tap outside the dialog, and the X) - the title bar is gone, so the exits are the only chrome left.
 # Run: python3 tests/army_fan.py [--game PATH]
-import sys, os, time, json, argparse
+import sys, os, re, time, json, argparse
+
+def rgb(s):
+    m = re.findall(r'\d+', s or '')
+    return tuple(int(x) for x in m[:3])
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cdp import B
 
@@ -31,7 +35,13 @@ return JSON.stringify({sc:sc,dlg:[b.width/sc,b.height/sc],bn:!!d.querySelector('
  cols:cs.gridTemplateColumns.split(' ').map(function(v){return parseFloat(v)}),
  rowGap:parseFloat(cs.rowGap),colGap:parseFloat(cs.columnGap),
  pc:[cb.width/sc,cb.height/sc],ncards:d.querySelectorAll('.ucard').length,
- stat:(function(){var e=document.querySelector('#stat');if(!e)return null;var r=e.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)]})()})})()
+ stat:(function(){var e=document.querySelector('#stat');if(!e)return null;var r=e.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)]})(),
+ card:(function(){var bc=c.querySelector('.bcnt'),nm=c.querySelector('.bname'),uf=c.querySelector('.ufoot'),pb=pc.getBoundingClientRect();
+  var sb=getComputedStyle(bc),sn=getComputedStyle(nm);
+  return {bcntImg:sb.backgroundImage,bcntBg:sb.backgroundColor,bcntFs:parseFloat(sb.fontSize),
+   nameGap:(nm.getBoundingClientRect().top-pb.bottom)/sc,nameImg:sn.backgroundImage,
+   footIn:(pb.bottom-uf.getBoundingClientRect().bottom)/sc,
+   cardFill:getComputedStyle(pc).backgroundColor,dlgImg:getComputedStyle(d).backgroundImage}})()})})()
 """
 FAN = r"""
 (function(){function R(x){if(!x)return null;var b=x.getBoundingClientRect();return [b.left,b.top,b.width,b.height]}
@@ -90,6 +100,14 @@ for (W, H) in [(1280, 720), (1600, 720)]:
            len(d['cols']) == 3 and all(abs(v - 188) <= 2 for v in d['cols']) and abs(d['colGap'] - 108) <= 2 and abs(d['rowGap'] - 30) <= 2,
            [round(v, 1) for v in d['cols']] + [d['colGap'], d['rowGap']])
         ck(tag + ': the card is 188 x 145', abs(d['pc'][0] - 188) <= 2 and abs(d['pc'][1] - 145) <= 2, [round(v, 1) for v in d['pc']])
+        cr = d['card']
+        ck(tag + ': the number sits on the parchment with no band behind it',
+           cr['bcntImg'] == 'none' and cr['bcntBg'] == 'rgba(0, 0, 0, 0)', [cr['bcntImg'][:40], cr['bcntBg'], cr['bcntFs']])
+        ck(tag + ': the label sits outside the card on the parchment below it',
+           cr['nameGap'] >= 6 and cr['nameImg'] == 'none', [round(cr['nameGap'], 1), cr['nameImg'][:40]])
+        ck(tag + ': the cost row sits inside the card above its border', 1 <= cr['footIn'] <= 14, round(cr['footIn'], 1))
+        ck(tag + ": the card's fill is lighter than the dialog's",
+           sum(rgb(cr['cardFill'])) - sum(rgb(cr['dlgImg'])) >= 60, [cr['cardFill'], (cr['dlgImg'] or '')[:44]])
         stat0 = d['stat']
         f = json.loads(b.ev(FAN) or '{}')
         if f.get('err'):
@@ -110,7 +128,7 @@ for (W, H) in [(1280, 720), (1600, 720)]:
         ck(tag + ': nothing outside the Army window moved', json.loads(b.ev(GEO))['stat'] == stat0, [stat0, json.loads(b.ev(GEO))['stat']])
         if a.shots:
             b.shot('army_fan_%dx%d' % (W, H))
-        total += 11
+        total += 15
     finally:
         b.close()
 
