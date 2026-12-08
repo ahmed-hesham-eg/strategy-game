@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('occ74.js@20261210200000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('occ74.js@20261210300000');/*bld*/
 /* occ74.js - G4 stage 2: occupation.
    Ahmed's decision, 2026-12-07: "when I win a war I get options: either loot that country's resources, or
    occupy the land, and then the map turns to me, its production, its resources and its army become mine,

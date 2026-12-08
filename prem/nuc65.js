@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('nuc65.js@20261210200000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('nuc65.js@20261210300000');/*bld*/
 /* MA 3 parity: Nuclear Program (three cards), the Espionage dialog and the Hire spies dialog.
    Lane ma3-spy-nuclear, base aefe354 (pk93). Decisions 65-70 in DECISIONS.md.
    Shape comes from catalogue rows 13, 15, 16, 17. Numbers that the shots do not show are ours and
