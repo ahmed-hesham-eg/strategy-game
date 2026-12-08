@@ -1412,6 +1412,12 @@ const MAINNAV=[['shake','openEmbassy()'],['helmet','openArmy()'],['tradeship','o
 const GROUPS={dip:[['bank',0],['helmet',1],['gift',2],['book',3],['smile',4]],mil:[['swords','openMil()'],['helmet','openArmy()'],['crate','openArsenal()']],quest:[['book','openQuests()'],['trophy','openVictory()'],['gear','openMenu()']]};
 /* ================= HUD ================= */
 function tri(r){const d=S.last[r]!==undefined?S.res[r]-S.last[r]:0;return d>=0?ic('tria',16):ic('tri',16)}
+/* map36: the gems chip leads with the same trend arrow as iron and wood. ref36 and ref04 show it on all
+   three (v 41.2k | v 1k | v 103.3k, v 46.4k | v 8k | v 66.5k), and it is the frame's stock-trend mark,
+   not a per-chip extra. Gems are not a resource, so there is no S.res.gems to difference against S.last -
+   the trend comes from the day's own snapshot (S.snap10x, the same figure arrows10 differences), and no
+   fake entry is added to S.res. Unknown reads as flat, which draws the same arrow tri() draws at d=0. */
+function trig(){const a=S.snap10x;const v=(a&&a.gems!==undefined)?Math.sign(Math.round(S.gems-a.gems)):0;return v>=0?ic('tria',16):ic('tri',16)}
 /* ================= MAP ================= */
 const V={x:0,y:0,k:.5};
 const CLIM=c=>{const lat=c.lat,lon=c.lon;if(lat>62)return 'tun';if(lat>10&&lat<34&&lon>-18&&lon<62)return 'des';if(lat>30&&lat<48&&lon>50&&lon<110)return 'ste';if(Math.abs(lat)<14&&lon>-85)return 'trop';if(lat<-18&&lat>-35&&lon>112&&lon<150)return 'des';return 'tem'};
@@ -1928,7 +1934,7 @@ function updHUD(){
   const cnt=(i,v,x,fn)=>'<div class="cnt" '+(fn?'onclick="'+fn+'"':'')+'>'+i+v+(x||'')+'</div>',sep='<i class="sep"></i>';
   /* ref04: three goods chips on the bar, then the trade button, then a two-row right cluster -
      population inside the bar, coins on the strip that hangs under it. All five figures stay visible. */
-  const L=[cnt(ic('gem',20),fmt(S.gems)),cnt(tri('iron')+ic('iron',20),fmt(S.res.iron),'','openRes(0,0,\'iron\')'),cnt(tri('wood')+ic('wood',20),fmt(S.res.wood),'','openRes(0,0,\'wood\')')].join(sep);
+  const L=[cnt(trig()+ic('gem',20),fmt(S.gems)),cnt(tri('iron')+ic('iron',20),fmt(S.res.iron),'','openRes(0,0,\'iron\')'),cnt(tri('wood')+ic('wood',20),fmt(S.res.wood),'','openRes(0,0,\'wood\')')].join(sep);
   const P=cnt(ic('head',20),fmt(S.pop),'<small>'+sgn(S.popDelta)+'</small>','popRules()');
   const C=cnt(ic('coin',20),fmt(S.coins),'<small>'+sgn(perDay().coins)+'</small>');
   /* map36 C: the exchange button is the last of the COUNTER chips and stands immediately before the
