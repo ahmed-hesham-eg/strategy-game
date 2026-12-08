@@ -14,13 +14,15 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--game', default=os.environ.get('GAME', os.path.join(HERE, 'index.html')))
 ap.add_argument('--base', default=os.environ.get('BASE', '/tmp/base0'))
 ap.add_argument('--shots', default='')
+ap.add_argument('--screens', action='store_true', help='run only the six screen cases')
 a = ap.parse_args()
 GAME, BASE = os.path.abspath(a.game), os.path.abspath(a.base)
 BOOT = ("(function(){S.name='T';S.pick=false;beginGame('EGY');closeModal();var s=document.getElementById('start');if(s)s.style.display='none';"
         "try{P3.st().tut={i:0,done:1}}catch(e){}S.hoff=1;S.speed=0;S.day=150;document.body.classList.remove('mopen');return 1})()")
 GEO = r"""
 (function(){function R(e){if(!e)return null;var r=e.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)]}
-var c=document.getElementById('bkchip'),f=c?c.querySelector('.bkface'):null,dl=document.querySelector('.dlg.mdl');
+/* the screen's own dialog, whatever its class: the Army screen is .dlg.armydlg, the cabinet .dlg.mdl.cabdlg */
+var c=document.getElementById('bkchip'),f=c?c.querySelector('.bkface'):null;var dl=[].slice.call(document.querySelectorAll('.dlg')).filter(function(e){var r=e.getBoundingClientRect();return r.width>0&&r.height>0})[0]||null;
 return JSON.stringify({chip:R(c),face:R(f),on:c?c.classList.contains('on'):null,panel:R(dl),
  chrome:[R(document.querySelector('#bl')),R(document.querySelector('#nav')),R(document.querySelector('#br')),R(document.querySelector('#hudl')),R(document.querySelector('#hudr')),R(document.querySelector('#top'))]})})()
 """
@@ -29,7 +31,7 @@ def ck(name, ok, got=''):
     print(('PASS ' if ok else 'FAIL ') + name + ('' if ok else '  got: ' + str(got)))
     if not ok: fails.append(name)
 total = 0
-for (W, H) in [(1280, 720), (1600, 720)]:
+for (W, H) in ([] if a.screens else [(1280, 720), (1600, 720)]):
     k = W / 1280.0
     b = B(W, H, 1)
     try:
@@ -72,6 +74,8 @@ for (W, H) in [(1280, 720), (1600, 720)]:
     finally:
         b.close()
 
+if not a.screens:
+  pass
 # the chrome as it is at 390x844 on the shipped base 04abc9d6, recorded so the gate runs anywhere
 BASE_CHROME = [[6, 733, 130, 105], [43, 674, 305, 52], [276, 779, 103, 59], [6, 86, 34, 34], [350, 232, 34, 393], [0, 0, 390, 60]]
 BASE_PANEL = [72, 30, 247, 640]
