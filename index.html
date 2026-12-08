@@ -1775,7 +1775,7 @@ function paintMap(){if(window.__lk!==undefined&&window.__lk!==V.k){clearTimeout(
   m.addEventListener('pointerup',gup,true);m.addEventListener('pointercancel',gup,true);m.addEventListener('pointerleave',gup,true);
   m.addEventListener('wheel',e=>{gStart();gHold()},true);
   m.addEventListener('pointerup',up);m.addEventListener('pointercancel',up);m.addEventListener('pointerleave',up);
-  m.addEventListener('click',e=>{if(drag){drag=false;return}const rt=e.target.closest('[data-rt]');if(rt){routeInfo(+rt.dataset.rt);return}const t=e.target.closest('[data-i]');if(t)onCountry(t.dataset.i)});
+  m.addEventListener('click',e=>{if(window.__ptap&&performance.now()-window.__ptap<500){window.__ptap=0;return}if(drag){drag=false;return}const rt=e.target.closest('[data-rt]');if(rt){routeInfo(+rt.dataset.rt);return}const t=e.target.closest('[data-i]');if(t)onCountry(t.dataset.i)});
   m.addEventListener('wheel',e=>{e.preventDefault();const p=pt(e);zoomAt(p[0],p[1],e.deltaY<0?1.15:1/1.15)},{passive:false});
 })();
 function zoomAt(px,py,f){const nk=Math.max(.13,Math.min(3.2,V.k*f));f=nk/V.k;V.x=px-(px-V.x)*f;V.y=py-(py-V.y)*f;V.k=nk;clampV();drawMap()}
@@ -7518,7 +7518,7 @@ setInterval(function(){try{const s=document.querySelector('#flagw svg');if(s&&s.
 /* fix50: on the country-select map a tap on a flag marker picks that country (tiny islands like Japan have almost no area to hit) */
 (function(){try{let d0=null;const m=document.getElementById('map');if(!m)return;
 m.addEventListener('pointerdown',function(e){d0=[e.clientX,e.clientY]},true);
-m.addEventListener('pointerup',function(e){try{if(!S||!S.pick||!d0||Math.hypot(e.clientX-d0[0],e.clientY-d0[1])>6)return;const g=document.elementsFromPoint(e.clientX,e.clientY).map(x=>x.closest&&x.closest('g[data-i]')).find(x=>x);if(!g)return;const i=g.getAttribute('data-i');if(CD[i]&&S.sel!==i){e.stopPropagation();selectStart(i)}}catch(x){}},true)}catch(e){window.ERRFT50=''+e}})();
+m.addEventListener('pointerup',function(e){try{if(!S||!S.pick||!d0||Math.hypot(e.clientX-d0[0],e.clientY-d0[1])>6)return;const g=document.elementsFromPoint(e.clientX,e.clientY).map(x=>x.closest&&x.closest('[data-i]')).find(x=>x);if(!g)return;const i=g.getAttribute('data-i');if(CD[i]){e.stopPropagation();window.__ptap=performance.now();selectStart(i)}}catch(x){}},true)}catch(e){window.ERRFT50=''+e}})();
 /* fix50: war screen shows the real full cost and why Attack is blocked, arrows add a step, honest labels */
 (function(){try{
 /* One currency, because one is what this screen charges. The iron, food and oil this used to return were the
