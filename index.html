@@ -1425,6 +1425,7 @@ function clampV(){const w=7200*V.k;V.x=Math.min(100,Math.max(MW-w-100,V.x));cons
 */
 const SEA_MIN_PX=12;      /* smaller than this at the current zoom: not drawn, not shrunk */
 const SEA_MAX_PX=44;      /* the reference's names are large, not enormous */
+const SEA_EDGE=6;         /* how far inside the frame a name has to sit, for its stroke and shadow */
 const SEA_NOM=38;         /* nominal size at zoom 1, as before */
 const SEA_TRACK=0.22;     /* letter-spacing as a share of the font size, as before */
 const SEA_ADV=0.66+SEA_TRACK;
@@ -1501,7 +1502,7 @@ function seaFit(){
              between two coarse samples and a name over an island is a name over land */
           if(!exact(cx,cy,deg,bw*1.10,bh*1.16)){
             if(!best||f>best.f*1.03||(f>best.f*0.97&&Math.abs(deg)<Math.abs(best.ang)))
-              best={f:f,ang:deg,cx:cx,cy:cy,lines:lines};
+              best={f:f,ang:deg,cx:cx,cy:cy,lines:lines,bw:bw,bh:bh};
             return}}
         f*=0.88}
     });
@@ -1516,29 +1517,59 @@ function seaFit(){
 function seaPaint(k,SB,SP,MEDB){
   const fit=seaFit(),nom=Math.min(Math.max(SEA_NOM*k,SEA_MIN_PX),SEA_MAX_PX);
   let NAVB=null;try{const _nv=document.querySelector('#nav');if(_nv){const _mr=document.getElementById('map').getBoundingClientRect(),_r=_nv.getBoundingClientRect();if(_r.height>0)NAVB=[_r.left-_mr.left,_r.top-_mr.top,_r.right-_mr.left,_r.bottom-_mr.top]}}catch(e){}
+  /* Where the name goes at this zoom. Every frame we hold shows a whole name, so the whole block has to
+     land on the frame: a thirteen-letter name cut in half by the edge reads as a bug, not as a word
+     running off the map. To get there it may slide along its own run, and it may shrink below the size
+     its sea would otherwise allow, down to the legibility floor. Below the floor it is not drawn, which
+     is the same rule as a name that cannot fit its sea. Both moves stay inside the box the fit
+     certified, so the water under a smaller or shifted name is water the fit proved: the block is only
+     ever a sub-rectangle of the box it certified. */
+  const place=function(c){
+    if(!c||!c.bw)return null;
+    const A=c.ang*Math.PI/180,ca=Math.cos(A),sa=Math.sin(A),aca=Math.abs(ca),asa=Math.abs(sa);
+    const n=c.lines.length;
+    const bx=V.x+c.cx*k,by=V.y+c.cy*k,certW=c.bw*1.10*k;
+    const tryF=function(f){
+      const w=Math.max.apply(null,c.lines.map(t=>seaTextW(t,f))),h=n*1.12*f;
+      const bw=w*aca+h*asa,bh=w*asa+h*aca;
+      const room=Math.max(0,(certW-w)/2);
+      let lo=-room,hi=room;
+      const lim=function(ax,loR,hiR){
+        if(Math.abs(ax)<1e-6)return loR<=1e-9&&hiR>=-1e-9;
+        const a1=loR/ax,a2=hiR/ax,mn=Math.min(a1,a2),mx=Math.max(a1,a2);
+        lo=Math.max(lo,mn);hi=Math.min(hi,mx);return true};
+      /* the frame edge keeps a margin: the glyph stroke and the drop shadow reach a few pixels past
+         the box we measure, and a name that only just fits would still lose its outline */
+      if(!lim(ca,bw/2-(bx-SEA_EDGE),(MW-SEA_EDGE)-bx-bw/2))return null;
+      if(!lim(sa,bh/2-(by-SEA_EDGE),(MH-SEA_EDGE)-by-bh/2))return null;
+      if(lo>hi+0.001)return null;
+      return {fs:f,d:(lo+hi)/2,w:w,h:h,bw:bw,bh:bh};
+    };
+    const fs0=Math.min(nom,c.f*k);
+    if(fs0<SEA_MIN_PX)return null;
+    let best=tryF(fs0);
+    if(!best){
+      best=tryF(SEA_MIN_PX);
+      if(!best)return null;
+      let a=SEA_MIN_PX,b=fs0;
+      for(let i=0;i<16;i++){const m=(a+b)/2,pl=tryF(m);if(pl){a=m;best=pl}else b=m}
+    }
+    return {fs:best.fs,c:c,cx:bx+best.d*ca,cy:by+best.d*sa,bw:best.bw,bh:best.bh};
+  };
   const cand=[];
   fit.forEach(q=>{
     let best=null;
-    [q.one,q.two].forEach(c=>{
-      if(!c)return;
-      const fs=Math.min(nom,c.f*k);
-      if(fs<SEA_MIN_PX)return;
-      if(!best||fs>best.fs+0.5)best={fs:fs,c:c}});
-    if(best)cand.push({n:q.n,fs:best.fs,c:best.c});
+    [q.one,q.two].forEach(c=>{const pl=place(c);if(pl&&(!best||pl.fs>best.fs+0.5))best=pl});
+    if(best)cand.push({n:q.n,p:best});
   });
-  cand.sort((a,b)=>b.fs-a.fs);
+  cand.sort((a,b)=>b.p.fs-a.p.fs);
   let o='';
   cand.forEach(q=>{
-    const c=q.c,fs=q.fs,tk=fs*SEA_TRACK,n=c.lines.length;
-    const chars=Math.max.apply(null,c.lines.map(t=>t.length));
-    const cx=V.x+c.cx*k,cy=V.y+c.cy*k;
-    const w=Math.max.apply(null,c.lines.map(t=>seaTextW(t,fs))),h=n*1.12*fs;
-    const ca=Math.abs(Math.cos(c.ang*Math.PI/180)),sa=Math.abs(Math.sin(c.ang*Math.PI/180));
-    const bw=w*ca+h*sa,bh=w*sa+h*ca;
-    const b=[cx-bw/2,cy-bh/2,cx+bw/2,cy+bh/2];
-    /* a name may run off the edge of the frame the way the reference's do (OCEAN in Ahmed's strip),
-       but a name with nothing of itself on screen is not drawn */
-    if(b[2]<0||b[0]>MW||b[3]<0||b[1]>MH)return;
+    const p=q.p,c=p.c,fs=p.fs,tk=fs*SEA_TRACK,n=c.lines.length;
+    const cx=p.cx,cy=p.cy;
+    const b=[cx-p.bw/2,cy-p.bh/2,cx+p.bw/2,cy+p.bh/2];
+    /* the block is on the frame by construction; this guard only covers rounding */
+    if(b[0]<SEA_EDGE-0.5||b[1]<SEA_EDGE-0.5||b[2]>MW-SEA_EDGE+0.5||b[3]>MH-SEA_EDGE+0.5)return;
     if(NAVB&&b[0]<NAVB[2]&&b[2]>NAVB[0]&&b[1]<NAVB[3]&&b[3]>NAVB[1])return;
     if(MEDB&&b[0]<MEDB[2]&&b[2]>MEDB[0]&&b[1]<MEDB[3]&&b[3]>MEDB[1])return;
     for(let i=0;i<SP.length;i++){const q2=SP[i];
