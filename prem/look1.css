@@ -278,8 +278,8 @@ html body .dlg>.bn .m3fl:not(#z):after{content:""!important;position:absolute!im
 html body .dlg>.bn .m3fl.m3l:not(#z):after{left:0!important;transform:rotate(-13deg) skewY(-4deg)!important}
 html body .dlg>.bn .m3fl.m3r:not(#z):after{right:0!important;left:auto!important;transform:rotate(13deg) skewY(4deg)!important}
 /* close X: centre just outside the panel's right edge, above the band, clear of the cloth and of the HUD */
-html body .dlg>.xb:not(#z){top:-20px!important;right:-30px!important}
-html body .dlg>.bkb:not(#z){top:-20px!important;right:38px!important}
+html body .dlg>.xb:not(#z){top:-18px!important;right:-30px!important}
+html body .dlg>.bkb:not(#z){top:-18px!important;right:38px!important}
 /* close control, one rule for both dialogs: max(5.8% of the panel's width, 40px).
    5.8% of ref21's 779-wide panel is 46; 5.8% of our 534 panel is 31 and of our 247 panel is 14,
    so the 40px floor wins at both our widths and the control stays tappable. */
@@ -411,7 +411,7 @@ html body .dlg.sheet:has(.acard) .abadge:not(#z):not(#z){display:none!important}
    ("html body .dlg.sheet:not(#z)>.bn:not(#z)") carries two ids' worth of specificity and wins a tie.
    The cream strips above and below the teal are drawn as box-shadow spread rather than borders so the
    teal keeps the frame's full 35px and the box does not grow. */
-html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z){
+html body .dlg.sheet>.bn:not(#z):not(#z){
   display:flex!important;flex:0 0 auto!important;
   width:44.84vw!important;height:35px!important;min-height:0!important;box-sizing:border-box!important;
   top:-3.44vw!important;left:calc(50% - 1.05vw)!important;
@@ -419,17 +419,17 @@ html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z){
   background:linear-gradient(90deg,#31565a 0%,#4b807c 13%,#7cb0ab 40%,#86bab4 50%,#7cb0ab 60%,#4b807c 87%,#31565a 100%)!important;
   box-shadow:0 -6px 0 0 #f2e6c6,0 6px 0 0 #f2e6c6,0 -7px 0 0 #b98f3a,0 7px 0 0 #6b5a33!important;
 }
-html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z) span:not(#z):not(#z){
+html body .dlg.sheet>.bn:not(#z):not(#z) span:not(#z):not(#z){
   margin:0 auto!important;font-size:clamp(13px,1.62vw,21px)!important;font-weight:700!important;
   text-shadow:0 1px 2px rgba(0,0,0,.55)!important;letter-spacing:.2px!important;
 }
-html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z)::before,
-html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z)::after{
+html body .dlg.sheet>.bn:not(#z):not(#z)::before,
+html body .dlg.sheet>.bn:not(#z):not(#z)::after{
   content:'';position:absolute;top:0;bottom:0;width:22px;pointer-events:none;
   background:linear-gradient(90deg,rgba(0,0,0,.34),rgba(0,0,0,0));
 }
-html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z)::before{left:0;clip-path:polygon(0 0,100% 0,42% 100%,0 100%)}
-html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z)::after{right:0;transform:scaleX(-1);clip-path:polygon(0 0,100% 0,42% 100%,0 100%)}
+html body .dlg.sheet>.bn:not(#z):not(#z)::before{left:0;clip-path:polygon(0 0,100% 0,42% 100%,0 100%)}
+html body .dlg.sheet>.bn:not(#z):not(#z)::after{right:0;transform:scaleX(-1);clip-path:polygon(0 0,100% 0,42% 100%,0 100%)}
 
 /* pk158: the tile row gap and the label size, taken off ref15's own numbers rather than scaled by eye. The parity
    lane measured the two tile rows at 39px apart on the reference and 28px on ours - row 1 ends at y242 and row 2
@@ -465,7 +465,7 @@ html body .dlg.sheet:has(.acard):not(#z):not(#z){
   margin-top:calc(-2.8844vw - 3.8281vw)!important;
   padding-top:3.8281vw!important;
 }
-html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z){top:0.47vw!important}
+html body .dlg.sheet>.bn:not(#z):not(#z){top:0.47vw!important}
 /* pk161's box above is scoped by :has(.acard), which the peace, hostile and gift grids satisfy as well. The renderer now
    stamps the page on the sheet (.pg0 to .pg4), and every page except the war page takes its height from content with the
    banner back in flow. The banner was position:absolute and only a padding-top held the stat row clear of it, so at 800
@@ -543,9 +543,9 @@ html body .dlg.sheet.pg1:not(#z)>.sbody:not(#z):not(#z){
    right padding reserved for the Dossier button at both, which is the 5px the centred title was short of clearing
    it at 800. */
 @media (max-width:1000px){
-  html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z){padding-right:118px!important;padding-left:30px!important}
+  html body .dlg.sheet>.bn:not(#z):not(#z){padding-right:118px!important;padding-left:30px!important}
 }
-html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z) span:not(#z):not(#z){white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important}
+html body .dlg.sheet>.bn:not(#z):not(#z) span:not(#z):not(#z){white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important}
 
 /* The banner never reserved room for the Dossier button that map3/dossier3.js:117 injects at right:52, so the widest
    country titles ran straight through it: measured on f88614a7 at 1280x720 with Malaysia open, the span was
@@ -592,7 +592,7 @@ html body .dlg.sheet:has(.bn .d3btn)>.bn:not(#z):not(#z)>span:not(#z):not(#z):no
 
   /* the plaque is centred by a translateX(-50%) on top of its left, so a left edge alone still lands it half its
      width off the panel (measured -143 at 390); the transform goes with the new width. */
-  html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z){top:-2px!important;width:calc(100% - 20px)!important;left:10px!important;transform:none!important}
+  html body .dlg.sheet>.bn:not(#z):not(#z){top:-2px!important;width:calc(100% - 20px)!important;left:10px!important;transform:none!important}
 
   /* the Dossier button sits at right:44 in this band (kit60.css:179), not 52, so the symmetric reserve is
      44 + 20 + 3.13x13 + 10 = 114.7 instead of the wide rule's 147 */
@@ -687,11 +687,11 @@ html body .dlg.sheet .stats>span:nth-child(3)::before{margin-top:6.953px!importa
     margin-left:41.984px!important;
     padding-top:49px!important;
   }
-  html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z){top:6px!important}
+  html body .dlg.sheet>.bn:not(#z):not(#z){top:6px!important}
   html body .dlg.sheet .stats{font-size:19.84px!important}
   html body .dlg.sheet:has(.acard):not(#z):not(#z) .stats{gap:17.92px!important;column-gap:17.92px!important}
-  html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z){width:573.95px!important;top:6px!important;left:calc(50% - 13.44px)!important}
-  html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z) span:not(#z):not(#z){font-size:20.736px!important}
+  html body .dlg.sheet>.bn:not(#z):not(#z){width:573.95px!important;top:6px!important;left:calc(50% - 13.44px)!important}
+  html body .dlg.sheet>.bn:not(#z):not(#z) span:not(#z):not(#z){font-size:20.736px!important}
   /* Country popup (own34): the gaps and the row's margin and padding are live viewport units at the design width, so
      they are restated here. Its max-height uses the design height rather than the viewport's, so a popup cannot grow
      past the design box on a tall window. */
@@ -1045,3 +1045,51 @@ html body .ov>.dlg.sheet:not(#z)>.xb:not(#z):not(#z){top:-29px!important;right:-
    ref22, every one in the set - show the five pentagons and nothing above them; the round row appears only on the map
    frames (ref36 and the other 2027 saves), so the rule is "no round row while a sheet is open", not "no round row". */
 html body:has(.dlg.sheet) #med125{display:none!important}
+
+/* ---- MA 3 sheet chrome batch (2026-12-09): one box on all five pages, and the frame's page tabs ----
+   The plaque rules above were scoped to :has(.acard), which pages 3 and 4 (Government, relations log) do not
+   satisfy - they draw rows, not tiles - so on those two the geo148 banner (top: -3.9vw) won and the title bar
+   sat above the panel's top edge, clipped: measured at 1280x576, .bn at [345,8,561,40] on pages 3 and 4
+   against [361,64,574,35] on pages 0-2. The plaque is a property of the sheet, not of its tiles, so those
+   selectors now read >.bn and every page gets the same bar.
+
+   The box: ref09, ref21, ref03 and ref12 all draw ONE box, 794x441 at (264,51) on the 1280x576 frame. Ours was
+   443 on pages 0 and 2-4, 427 on the war page (pk161's 33.36vw min-height), and 462 on any page where a card
+   carries a reason line, because the .why row grows its row by 19px. One box now on all five, at the number
+   the box lane measured against ref21 (441 plus the 2px the panel's border adds = 443 at 1280) and capped
+   again by --f34max so a short window still wins. A page whose cards carry a reason line scrolls its body by
+   the 19px instead of growing the box, which is why .sbody keeps its own overflow.
+   Scoped above 1000: the compact band keeps the per-page heights it shipped with and the phone gates hold
+   those. */
+@media (min-width:1001px){
+  html body .dlg.sheet.pg0:not(#z):not(#z),html body .dlg.sheet.pg1:not(#z):not(#z),
+  html body .dlg.sheet.pg2:not(#z):not(#z),html body .dlg.sheet.pg3:not(#z):not(#z),
+  html body .dlg.sheet.pg4:not(#z):not(#z){
+    height:auto!important;
+    min-height:min(441px,var(--f34max,441px))!important;
+    max-height:min(441px,var(--f34max,441px))!important;
+    align-self:flex-start!important;
+    margin-top:var(--f34mt,0px)!important;
+    padding-top:calc(3.8281vw + 10px)!important;
+  }
+}
+
+/* Item 5, re-cut. The frames have ONE page control and it is the bottom bar's own five pentagons, not an
+   in-sheet strip: ref09 and ref03 rows 462-544 put them hanging off the panel's bottom border - dark teal,
+   66 wide, centres 448/549/650/750/851 (pitch 100.5), tops on the border at y492, 55 tall with the V pointing
+   down, the active page's one raised 10px and drawn in the parchment's gold with its peak up, carrying the
+   five icons (bank, helmet, gift, book, smile). Ours were 46x48 hexes at pitch 61, sitting 20px below the
+   panel. Same five buttons, same five pages, restyled to the frame: the in-sheet strip this batch first built
+   is gone. */
+html body #nav .hex.pent:not(#z):not(#z){
+  width:66px!important;height:55px!important;position:relative!important;top:-18px!important;
+  clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%)!important;
+  background:linear-gradient(#24443d,#122a26)!important;color:#cfc7ae!important;
+  margin:0 9.75px!important;transform:none!important;
+}
+html body #nav .hex.pent.on:not(#z):not(#z){
+  width:66px!important;height:55px!important;position:relative!important;top:-18px!important;
+  clip-path:polygon(50% 0,100% 26%,100% 100%,0 100%,0 26%)!important;
+  background:linear-gradient(#f6e6b0,#cdb06a)!important;color:#4a3a1a!important;
+  margin:0 9.75px!important;transform:translateY(-10px)!important;
+}

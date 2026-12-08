@@ -126,7 +126,7 @@ svg.ic{width:1em;height:1em;display:inline-block;vertical-align:middle;flex:none
 .acard .th svg{width:100%;height:100%;display:block}
 .acard .cap{margin-top:4px;line-height:1.05;height:52px;display:flex;align-items:flex-start;justify-content:center}
 .acard.dead .th:after{content:"";position:absolute;inset:0;background:linear-gradient(45deg,#0000 46%,#d02a2a 46% 54%,#0000 54%),linear-gradient(-45deg,#0000 46%,#d02a2a 46% 54%,#0000 54%);opacity:.9}
-.acard .th .xmk{position:absolute;left:50%;top:50%;width:40%;height:77%;transform:translate(-50%,-50%);pointer-events:none;z-index:2;filter:drop-shadow(0 1px 1px #3a000080)}
+.acard .th .xmk{position:absolute;left:50%;top:50%;width:68%;height:82%;transform:translate(-50%,-50%);pointer-events:none;z-index:2;filter:drop-shadow(0 1px 1px #3a000080)}
 .acard .th .xmk:before,.acard .th .xmk:after{content:"";position:absolute;left:50%;top:50%;width:26%;height:104%;background:#b64641;border-radius:3px;opacity:1;transform:translate(-50%,-50%) rotate(45deg)}
 .acard .th .xmk:after{transform:translate(-50%,-50%) rotate(-45deg)}
 .acard .th .xmk:not(#z):before,.acard .th .xmk:not(#z):after{background:#b64641!important}
@@ -799,7 +799,10 @@ barrel:'<path d="M2 13h20l6 2v2l-6 2H2z" fill="#8a8e96" stroke="#2a2c30" stroke-
 engine:'<rect x="4" y="9" width="24" height="16" rx="3" fill="#8a4a3a" stroke="#2a1a14" stroke-width="2"/><circle cx="13" cy="17" r="5" fill="#c8c8cc" stroke="#2a1a14" stroke-width="2"/><rect x="21" y="5" width="4" height="5" fill="#5a5e66"/><rect x="7" y="5" width="4" height="5" fill="#5a5e66"/>',
 bolt:'<path d="M19 1L5 18h9l-3 13L27 12h-9z" fill="#f4c43a" stroke="#6a4a10" stroke-width="2"/>',
 bolts:'<path d="M14 2L4 17h7l-3 13 12-16h-7z" fill="#f4d45a" stroke="#6a4a10" stroke-width="1.6"/><path d="M24 4L16 15h6l-2 10 9-12h-6z" fill="#f4d45a" stroke="#6a4a10" stroke-width="1.6"/>',
-arm:'<path d="M5 24c-3-6 0-13 7-15 3-1 5-3 7-3 4 0 8 3 7 8-1 4-5 5-8 5l-3 5z" fill="#f08a3a" stroke="#6a2a0a" stroke-width="2"/><path d="M15 10c3 0 5 2 5 5" fill="none" stroke="#ffd0a0" stroke-width="2"/>',
+/* MA 3 chrome batch, item 4: the stats row's second figure wears a flexed bicep in the frames (ref09, the
+   glyph before "1.2M"), not the orange rounded blob we shipped. Same slot, same 26px box: fist at the top,
+   forearm down, bicep bulging left, elbow bottom-right. */
+arm:'<path d="M11 2c-2 0-3 1-3 3v6c0 2-1 3-3 4-2 1-3 3-2 5 1 4 5 6 9 6 6 0 10-4 10-10 0-4-2-7-5-9l-3-2V5c0-2-1-3-3-3z" fill="#dfa07a" stroke="#5a3320" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 6v5" stroke="#5a3320" stroke-width="1.1" stroke-linecap="round"/><path d="M12 13c2-1 4 1 4 3" fill="none" stroke="#f7cdb0" stroke-width="1.4" stroke-linecap="round"/>',
 head:'<circle cx="16" cy="11" r="7" fill="#d9a77a" stroke="#4a2a14" stroke-width="2"/><path d="M3 30c1-8 6-11 13-11s12 3 13 11z" fill="#8a6a54" stroke="#4a2a14" stroke-width="2"/>',
 clock:'<circle cx="16" cy="16" r="13" fill="#f4ecd8" stroke="#6a5a3a" stroke-width="2.5"/><path d="M16 8v9l6 3" fill="none" stroke="#6a2a1a" stroke-width="2.5"/>',
 up:'<path d="M16 4l11 12h-7v12h-8V16H5z" fill="#fff" stroke="#145a50" stroke-width="2"/>',
@@ -1266,7 +1269,13 @@ function relFace(v){const w=relBand(v)[1];return v>=60?['smile',w]:v>=25?['angry
    from here and cannot drift apart. ref09 shows "neutrality (47)" and ref21 "friendship (73)", lowercase word, score in
    parentheses: friendship from 60 and neutrality from 42 are the two bands the frames prove. Bands below 42 are unshown by
    any frame; they keep our own ladder's words, lowercased, and are logged as unproven in DECISIONS 88 and 234. */
-function moodWord(v){v=Math.round(v);const K='#46351b';if(v>=60)return['face34f','friendship',K];if(v>=42)return['face34a','neutrality',K];return['face34a',relBand(v)[1].toLowerCase(),K]}
+/* MA 3 chrome batch, item 3: the frames recolour the WORD with the relation band and leave the score dark.
+   ref09 at neutrality (47) prints "neutrality" in amber #af812b on the amber face; ref21 at friendship (73)
+   prints "friendship" in olive #857f42 on the green face; "(47)" and "(73)" are the same dark brown #574730
+   in both. Ours printed all three in #46351b at every band. The face disc already followed the band (face34a
+   against the frame's gold, face34f against its lime), so only the word moves. Bands below 42 are drawn by no
+   frame and keep the dark brown they shipped with, logged as unproven. */
+function moodWord(v){v=Math.round(v);const K='#46351b';if(v>=60)return['face34f','friendship','#857f42'];if(v>=42)return['face34a','neutrality','#af812b'];return['face34a',relBand(v)[1].toLowerCase(),K]}
 /* ================= ECONOMY ================= */
 S.baseLoad=0;S.baseLoad=elecGen()-19-BLD.filter(b=>b.cat!=='p').reduce((a,b)=>a+b.start*b.use,0);
 function foodSurplus(){return Math.round(perDay().food)}
@@ -2033,7 +2042,7 @@ function renderSheet(){
 
   const c=CD[SH.iso],r=Math.round(S.rel[SH.iso]),f=relFace(r),mw=moodWord(r),fg=fl(SH.iso);let b='';
   b+='<div class="bn">'+flag(SH.iso,22,15)+'<span>'+c.name+' · '+c.cap+'</span></div>';
-  b+='<div class="stats">'+chip('coin',fmt(c.coins))+chip('arm',fmt(c.army))+chip('head',fmt(c.pop))+'<span class="rl" style="color:'+mw[2]+'!important">'+ic(mw[0],18)+'<b style="color:'+mw[2]+'!important">'+mw[1]+'</b> <span style="color:'+mw[2]+'!important">('+r+')</span></span></div>';
+  b+='<div class="stats">'+chip('coin',fmt(c.coins))+chip('arm',fmt(c.army))+chip('head',fmt(c.pop))+'<span class="rl">'+ic(mw[0],18)+'<b style="color:'+mw[2]+'!important">'+mw[1]+'</b> <span style="color:#46351b!important">('+r+')</span></span></div>';
   b+='<div class="sbody">';
   if(SH.pg<=2){b+='<div class="agrid">';ACTS.filter(a=>a.pg===SH.pg).forEach(a=>{
     /* A treaty you already hold shows the way back in the same slot, as the reference does: Embassy becomes
