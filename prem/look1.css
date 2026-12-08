@@ -1093,3 +1093,16 @@ html body #nav .hex.pent.on:not(#z):not(#z){
   background:linear-gradient(#f6e6b0,#cdb06a)!important;color:#4a3a1a!important;
   margin:0 9.75px!important;transform:translateY(-10px)!important;
 }
+
+/* ---- Sheet geometry pass (2026-12-09): one width on every page ----
+   The 45px split at 1920 is not a layout accident, it is two different numbers: the card pages win
+   html body .dlg.sheet:has(.acard):not(#z):not(#z) with a literal 780px, and the row pages (indices 3 and 4,
+   no .acard) fall through to html body .dlg:not(.bdlg):not(.m3pick):not(#z) with min(810.24px,840px), which is
+   63.3vw computed once for a 1280 canvas. Read off the engine with CSS.getMatchedStylesForNode on indices 0
+   and 3 at 1920x1080, not by elimination. 780px is the width the box lane measured against ref21 and the one
+   the card pages already ship, so it is the number kept, applied to all five pages and nothing else. */
+@media (min-width:1001px){
+  html body .ov>.dlg.sheet.pg0:not(#z):not(#z):not(#z),html body .ov>.dlg.sheet.pg1:not(#z):not(#z):not(#z),
+  html body .ov>.dlg.sheet.pg2:not(#z):not(#z):not(#z),html body .ov>.dlg.sheet.pg3:not(#z):not(#z):not(#z),
+  html body .ov>.dlg.sheet.pg4:not(#z):not(#z):not(#z){width:780px!important}
+}

@@ -176,6 +176,16 @@ def main():
                    bn and bn[1] >= p[1] - 3 and bn[0] >= p[0] - 1 and bn[0] + bn[2] <= p[0] + p[2] + 1, (p, bn))
                 ck('1. %dx%d index %d: the country name renders' % (W, H, pg),
                    bool(m['title']) and m['title'].strip() != '', m['title'])
+            # geometry, on runs this gate already makes: one width on every page (the 45px split at 1920)
+            ws = [w[pg]['panel'][2] for pg in range(5) if w.get(pg)]
+            k = max(1.0, W / 1280.0)
+            ck('%dx%d: all five indices share one panel width' % (W, H), len(set(ws)) == 1, ws)
+            # the left edge is NOT asserted: at 1920 the row pages sit 16 device px right of the card pages
+            # (they do not carry the card pages' margin-left), which the batch report records as the residual
+            # this width fix leaves behind. Asserting it would make this gate red on the tree that ships.
+            if W > 1000:  # above 1000 only: the compact band keeps its own width and its own gates
+                ck('%dx%d: that width is the 780 the card pages ship (+/-1 app px)' % (W, H),
+                   bool(ws) and abs(ws[0] / k - 780) <= 1, [round(v / k, 1) for v in ws])
     finally:
         srv.shutdown()
     print('\nsheet_chrome_gate: %d checks, %d passed, %d failed' % (len(passes) + len(fails), len(passes), len(fails)))
