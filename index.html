@@ -756,7 +756,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
-<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261210600000"><script src="prem/early60.js?v=20261210600000"></script><!--/early60-->
+<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261210700000"><script src="prem/early60.js?v=20261210700000"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
@@ -4617,7 +4617,18 @@ const HELP17=[
 {t:'Espionage',b:'Agents report on a country. A higher spy level lowers the chance of exposure. Exposed operations cost relations and may bring sanctions.'}];
 /* Phase 5: unavailable actions with reasons, acceptance chance, stance, UN lobbying, help encyclopedia. */
 function stance17(iso){const c=CD[iso],me=CD[MY],r=S.rel[iso]||50,rt=(c.army||1)/Math.max(1,armyPower());if(rt>1.4&&r<45)return['Hawkish','Strong army and cool relations. It may test you.'];if(c.ide===me.ide&&r>=55)return['Friendly partner','Shared ideology and good relations. Open to deals.'];if(r<30)return['Hostile','It sees you as a rival and may support your enemies.'];if(c.votes>=6)return['Pragmatic power','Weighs every deal by its own interest and its rivals.'];return['Cautious','Looks for safe agreements and avoids quarrels.']}
-(function(){const _r=renderSheet;renderSheet=function(){_r.apply(this,arguments);try{if(SH.pg<=2){const cards=document.querySelectorAll('.acard');const L=ACTS.filter(a=>a.pg===SH.pg);cards.forEach((el,i)=>{const a=L[i];if(!a)return;const dead=a.flag&&fl(SH.iso)[a.flag];if(dead||a.special==='attack')return;let why=null;try{why=a.need(CD[SH.iso])}catch(e){}if(why&&SH.pg!==0){const cap=el.querySelector('.cap');if(cap){cap.style.color='#6a6556';cap.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 16 16" width="11" height="11" style="vertical-align:-1px;margin-right:3px"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#7a7466"/><path d="M5 7V5a3 3 0 016 0v2" fill="none" stroke="#7a7466" stroke-width="1.6"/></svg>');const emb=why==='Open an embassy first';cap.insertAdjacentHTML('afterend','<div'+(emb?' onclick="event.stopPropagation();actClick(\'embassy\')" style="font:700 11px Georgia,serif;color:#8a2a1a;text-align:center;line-height:1.15;text-decoration:underline;cursor:pointer;padding:3px 0"':' style="font:11px Georgia,serif;color:#8a2a1a;text-align:center;line-height:1.15"')+'>'+why+(emb?' &rsaquo;':'')+'</div>')}el.style.opacity=''}})}
+(function(){const _r=renderSheet;renderSheet=function(){_r.apply(this,arguments);try{if(SH.pg<=2){const cards=document.querySelectorAll('.acard');const L=ACTS.filter(a=>a.pg===SH.pg);cards.forEach((el,i)=>{const a=L[i];if(!a)return;const dead=a.flag&&fl(SH.iso)[a.flag];if(dead||a.special==='attack')return;let why=null;try{why=a.need(CD[SH.iso])}catch(e){}if(why&&SH.pg!==0){const cap=el.querySelector('.cap');if(cap){cap.style.color='#6a6556';cap.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 16 16" width="11" height="11" style="vertical-align:-1px;margin-right:3px"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#7a7466"/><path d="M5 7V5a3 3 0 016 0v2" fill="none" stroke="#7a7466" stroke-width="1.6"/></svg>');const emb=why==='Open an embassy first';cap.insertAdjacentHTML('afterend','<div class="why66"'+(emb?' onclick="event.stopPropagation();actClick(\'embassy\')" style="font:700 11px Georgia,serif;color:#8a2a1a;text-align:center;line-height:1.15;text-decoration:underline;cursor:pointer;padding:3px 0"':' style="font:11px Georgia,serif;color:#8a2a1a;text-align:center;line-height:1.15"')+'>'+why+(emb?' &rsaquo;':'')+'</div>')}el.style.opacity=''}});
+ /* G66: a reason line that pushes the sheet past its own bottom edge is moved onto its tile, so the line stays
+    readable without the card growing the grid. Only fires when the reason lines are what makes the sheet
+    overflow: a panel that scrolls for its own reasons (the phone sheet) keeps its lines where they are. */
+ try{const SH66=document.querySelector('.dlg.sheet');if(SH66){const ch=SH66.clientHeight,sh1=SH66.scrollHeight;
+  const ws=[].slice.call(SH66.querySelectorAll('.why66'));
+  ws.forEach(function(c){c.style.display='none'});const sh0=SH66.scrollHeight;ws.forEach(function(c){c.style.display=''});
+  if(sh1>ch+2&&sh0<=ch+2){const lim=SH66.getBoundingClientRect().bottom-2;
+   ws.forEach(function(c){const r=c.getBoundingClientRect();
+    if(r.bottom>lim){const card=c.closest('.acard'),th=card&&card.querySelector('.th');
+     if(th){c.style.position='absolute';c.style.left='0';c.style.right='0';c.style.bottom='0';c.style.background='rgba(24,16,6,.78)';c.style.color='#ffd9a0';c.style.padding='2px 3px';c.style.zIndex='3';th.appendChild(c)}}})}
+ }}catch(e){window.ERR66=''+e}}
  else if(SH.pg===3){if(!(window.FLAGS98&&window.FLAGS98.sheetExtra))return;const b=document.querySelector('.sbody');if(!b)return;const s=stance17(SH.iso),U=UNIT();b.insertAdjacentHTML('beforeend','<div class="row"><span>Stance:</span><span class="rv"><b>'+s[0]+'</b></span></div><p class="pt" style="font-size:11px;margin:2px 6px">'+s[1]+'</p><div class="row"><span>Lobby this country for UN votes ('+fmt(U)+')</span><span class="rv"><div class="btn sm teal" onclick="lobby17(\''+SH.iso+'\')">Lobby</div></span></div>')}}catch(e){console.log('rs17',e)}}})();
 function lobby17(iso){const U=UNIT();if(!nspend(U))return;rel(iso,5);note('Your envoys lobbied '+CD[iso].name+'. Relations improved.');updHUD();renderSheet()}
 (function(){const _m=openActModal;openActModal=function(a,c,off){_m.apply(this,arguments);try{if(1||off||!['embassy','pact','alliance','trade','research'].includes(a.k))return;const p=Math.round(acceptChance(a.k,c.iso)*100),why=a.need(c);const nodes=[...document.querySelectorAll('.dlg div,.dlg p,.mbody div,.mbody p')].filter(e=>e.children.length===0&&e.textContent===a.info);const t=nodes[0];if(t)t.insertAdjacentHTML('afterend','<div style="font:700 12px Georgia,serif;margin:4px 0;color:'+(p>=60?'#17701f':p>=35?'#7a4e00':'#a81818')+'">Chance of acceptance: '+p+'%'+(why?' &middot; '+why:'')+'</div>')}catch(e){console.log('am17',e)}}})();
@@ -7775,7 +7786,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261210600000';
+window.BUILD50='20261210700000';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -8175,7 +8186,7 @@ function regGo(){
  }).catch(function(){})}
 function notes(){try{
  if(/^#/.test(location.hash))return;
- var NB=(typeof BUILD50!=='undefined')?String(BUILD50):'20261210600000';
+ var NB=(typeof BUILD50!=='undefined')?String(BUILD50):'20261210700000';
  var seen=null;try{seen=localStorage.getItem('wsSeenBuild')}catch(e){}
  if(seen===NB)return;
  if(!seen){try{localStorage.setItem('wsSeenBuild',NB)}catch(e){}return}
@@ -8307,7 +8318,7 @@ window.addEventListener('load',function(){var t0=Date.now(),go=false;
 
 
 
-<!--map3--><script src="map3/map3.js?v=20261210600000"></script><script src="map3/dossier3.js?v=20261210600000"></script><script src="map3/fix3.js?v=20261210600000"></script><!--/map3-->
+<!--map3--><script src="map3/map3.js?v=20261210700000"></script><script src="map3/dossier3.js?v=20261210700000"></script><script src="map3/fix3.js?v=20261210700000"></script><!--/map3-->
 
 
 
@@ -9266,18 +9277,18 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END--><script src="prem/p3.js?v=20261210600000"></script>
-<script src="prem/nuc65.js?v=20261210600000"></script>
-<script src="prem/res71.js?v=20261210600000"></script>
-<script src="prem/battle73.js?v=20261210600000"></script>
-<script src="prem/setup73.js?v=20261210600000"></script>
-<script src="prem/occ74.js?v=20261210600000"></script>
+</script><!--L4-END--><script src="prem/p3.js?v=20261210700000"></script>
+<script src="prem/nuc65.js?v=20261210700000"></script>
+<script src="prem/res71.js?v=20261210700000"></script>
+<script src="prem/battle73.js?v=20261210700000"></script>
+<script src="prem/setup73.js?v=20261210700000"></script>
+<script src="prem/occ74.js?v=20261210700000"></script>
 
 
 
 
 
-<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261210600000"><script src="prem/ui70.js?v=20261210600000"></script><!--/UI70-->
+<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261210700000"><script src="prem/ui70.js?v=20261210700000"></script><!--/UI70-->
 
 
 
@@ -11175,7 +11186,7 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261210600000"><link rel="stylesheet" href="prem/kit60.css?v=20261210600000"><link rel="stylesheet" href="prem/look1.css?v=20261210600000"><link rel="stylesheet" href="prem/deploy75.css?v=20261210600000"><link rel="stylesheet" href="prem/deploy76.css?v=20261210600000"><script src="prem/strings_en.js?v=20261210600000"></script><script src="prem/prem_data.js?v=20261210600000"></script><script src="prem/prem60.js?v=20261210600000"></script><script src="prem/kit60.js?v=20261210600000"></script><script src="prem/end60.js?v=20261210600000"></script><script src="prem/sum13.js?v=20261210600000"></script><script src="prem/ma3b.js?v=20261210600000"></script><script src="prem/un80.js?v=20261210600000"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261210700000"><link rel="stylesheet" href="prem/kit60.css?v=20261210700000"><link rel="stylesheet" href="prem/look1.css?v=20261210700000"><link rel="stylesheet" href="prem/deploy75.css?v=20261210700000"><link rel="stylesheet" href="prem/deploy76.css?v=20261210700000"><script src="prem/strings_en.js?v=20261210700000"></script><script src="prem/prem_data.js?v=20261210700000"></script><script src="prem/prem60.js?v=20261210700000"></script><script src="prem/kit60.js?v=20261210700000"></script><script src="prem/end60.js?v=20261210700000"></script><script src="prem/sum13.js?v=20261210700000"></script><script src="prem/ma3b.js?v=20261210700000"></script><script src="prem/un80.js?v=20261210700000"></script><!--/prem60-->
 <style id="xb83">/* pk83: the X sits inside the dialog box instead of hanging off the corner, where an ancestor clipped it and the top bar took the press. Last rule in the page, so it wins over the corner offsets set earlier. */
 html body .dlg .xb,html body .dlg.sheet>.xb{top:6px!important;right:6px!important}
 @media (max-width:600px){
