@@ -316,8 +316,10 @@ def main():
             check('the cost text is white at %dx%d' % (w, h), (g4.get('txtLum') or 0) > 0.85, g4.get('color'))
             check('the cost text is bold at %dx%d' % (w, h),
                   str(g4.get('weight') or '').isdigit() and int(g4['weight']) >= 700, g4.get('weight'))
-            # ref01's coin measures 22px across in a 1280-wide frame; the phone keeps it at 18 so the strip fits
-            want_coin = 22 if w >= 700 else 18
+            # ref40's coin INK is 28x26 device in its 1600 frame (22.4x20.8 at 1280) and this icon's path fills 76%
+            # of its box, so a 22px box drew a 16.7px coin. The box is 29 to draw the frame's coin; the phone keeps
+            # it at 24 so the strip still fits.
+            want_coin = 29 if w >= 700 else 24
             check('the coin is %dpx at %dx%d' % (want_coin, w, h),
                   bool(g4.get('svg')) and abs(g4['svg']['w'] - want_coin) <= 1 and abs(g4['svg']['h'] - want_coin) <= 1,
                   g4.get('svg'))

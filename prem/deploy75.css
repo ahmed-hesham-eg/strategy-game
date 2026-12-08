@@ -17,31 +17,49 @@
    line). ref01 has no numbers in the band at all, but it is the empty state - no frame in the set shows a committed
    deployment - so the lines stay where they are until one does (DECISIONS 236, GAPS G48). They are why the bar sits
    high in the panel instead of centred, and why the (i) is at the panel's top-right rather than directly over the
-   bar's end: the frame has room for one of those, and this screen has to hold all three. */
+   bar's end: the frame has room for one of those, and this screen has to hold all three.
+
+   THE COMMITTED STATE ARRIVED (ref40, Ahmed's own frame, 8 Dec 08:11) AND IT HAS NO TEXT EITHER. Read at full size,
+   1600x720 with the game's canvas at x52..1599 (1548x720, so 1.25x this frame's scale): band y16..116 (100 tall);
+   the three plates x8..348, x426..766, x782..1540 - 340, 340 and 758 wide, and each one the band's FULL height, with
+   no inset above or below; the gold VS glyph x359..414, y52..84 (56x33) between the plates; the bar x990..1331
+   (341 wide, 45.0% of its panel), y59..71 (13 tall), interior dark with ONE gold marker at x1159..1163, i.e. 50.1% -
+   no green fill in either state; the (i) 33 wide above the bar's right end; the names at a 21px cap height; the cost
+   pill x16..766 (750 wide), y644..698 (54 tall) with a 28x26 coin, an 18x21 droplet and figures the size of the
+   "Cost:" label; Cancel x911..1099 and Attack x1244..1411, both 74-75 tall and both teal.
+   The two text lines are therefore ours in both states, not a consequence of the empty one. Whether they go or move
+   behind the (i) is the parent's call and is open in the todo; until it is made they stay, which is why the bar is
+   still high in the panel and the panel still carries type the frame does not have. The measurements above are what
+   this file was corrected against: the panels' vertical inset (was 4px), the VS at 26px (its cap height was read off
+   ref01 as a font size; the glyph is 45x23 at 1280, not 28x17.5), the names at 20px, and a 22px coin whose ink
+   measured 16.7px because the icon's path fills 76% of its box. */
 
 /* ---------- the band ---------- */
 /* height:auto with an 81px floor, not a fixed 81: the band holds two text lines the frame does not have, and at
    800 wide the third panel wraps them and needs 5px more than 81. A fixed height pushed the losses line onto the
    signer line under it (tests/deploy_cost.py, 800x600). At 1280 the content is 77 and the floor gives the 81. */
-html body .atk .ahd{display:grid;grid-template-columns:22.6% 58px 22.1% 1fr;align-items:stretch;gap:0;
-  padding:4px 8px;height:auto;min-height:81px;box-sizing:border-box}
+html body .atk .ahd{display:grid;grid-template-columns:22.6% 65px 22.1% 1fr;align-items:stretch;gap:0;
+  padding:0 6px;height:auto;min-height:81px;box-sizing:border-box}
 html body .atk .ahd .side{display:flex;align-items:center;gap:10px;height:auto;min-width:0;padding:0 18px;
   background:linear-gradient(rgba(18,24,29,.74),rgba(10,14,17,.74));
   border:1px solid rgba(214,232,236,.26);border-radius:9px;
   box-shadow:0 2px 7px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.13);
-  color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:20px;font-weight:400;
+  color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:22px;font-weight:400;
   letter-spacing:.1px;text-shadow:0 1px 2px rgba(0,0,0,.7)}
 html body .atk .ahd .side svg.fl{flex:none}
 html body .atk .ahd .side span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-html body .atk .ahd .vs{color:#e2a53c;font-style:italic;font-weight:700;font-size:26px;line-height:1;
-  text-align:center;text-shadow:0 2px 3px rgba(0,0,0,.85),0 0 1px #5a3a08}
+html body .atk .ahd .vs{color:#e2a53c;font-style:italic;font-weight:700;font-size:39px;line-height:1;
+  text-align:center;text-shadow:0 2px 3px rgba(0,0,0,.85),0 0 1px #5a3a08;
+  -webkit-text-stroke:1.5px rgba(44,24,2,.9);paint-order:stroke fill}
 html body .atk .ahd .odds{position:relative;margin-left:5px;height:auto;min-width:0;
   display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;padding:4px 10px 3px;
   background:linear-gradient(rgba(18,24,29,.74),rgba(10,14,17,.74));
   border:1px solid rgba(214,232,236,.26);border-radius:9px;
   box-shadow:0 2px 7px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.13);
   text-align:center;font-size:11px;box-sizing:border-box}
-html body .atk .ahd .obarw{position:static;width:43.7%;max-width:300px;margin:24px 0 4px;flex:none}
+/* the bar's top sits 34px below the band's top in both frames (ref01: 47-13; ref40: 59-16 = 43 device, /1.25).
+   29 + the panel's 4px padding-top + 1px border is that 34, and it is measured by the gate at every width. */
+html body .atk .ahd .obarw{position:static;width:43.7%;max-width:300px;margin:29px 0 4px;flex:none}
 html body .atk .ahd .obar{position:relative;height:11px;border-radius:6px;overflow:hidden;
   background:linear-gradient(#0d272c,#143b40);border:1px solid rgba(158,214,220,.55);
   box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
@@ -71,7 +89,9 @@ html body .atk .ahd #p3fc{color:#dbe6e8;font-size:10px;line-height:1.1;margin-to
 html body .atk .afoot .cost{height:43px!important;min-height:0!important;min-width:47%!important;padding:0 12px!important;gap:12px!important;border-radius:8px;
   background:#524755;border:1px solid #3a3240;box-sizing:border-box;flex:0 0 auto!important;
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:700;font-size:22px!important;color:#fff}
-html body .atk .afoot .cost svg.ic{width:22px!important;height:22px!important}
+/* 29, not 22: the frame's coin INK is 28x26 device (22.4x20.8 at 1280), and this icon's path fills 76% of its
+   box, so a 22px box drew a 16.7px coin. The gate used to assert the box, which is how it passed at 22. */
+html body .atk .afoot .cost svg.ic{width:29px!important;height:29px!important}
 html body .atk .afoot .cost span{gap:8px}
 
 /* ---------- middle widths: the band grows instead of clipping ----------
@@ -92,8 +112,11 @@ html body .atk .afoot .cost span{gap:8px}
   html body .atk .ahd .odds{grid-column:1/-1;margin-left:0;padding:4px 8px 4px}
   html body .atk .ahd .obarw{width:70%;max-width:none;margin:10px 0 4px}
   html body .atk .ahd .side{min-height:34px}
+  /* the VS column here is 42px and the frame's 39px glyph is 53 wide, so the phone keeps the size it shipped
+     with: the frame is a 1280/1600 layout and has no phone of its own to be matched */
+  html body .atk .ahd .vs{font-size:26px}
   html body .atk .ahd .side svg.fl{width:30px!important;height:18px!important}
   html body .atk .ahd .ati{width:22px;height:22px;top:2px;right:4px;font-size:13px}
   html body .atk .afoot .cost{height:auto!important;min-height:34px!important;min-width:0!important;font-size:16px!important;flex:1 1 100%!important}
-  html body .atk .afoot .cost svg.ic{width:18px!important;height:18px!important}
+  html body .atk .afoot .cost svg.ic{width:24px!important;height:24px!important}
 }

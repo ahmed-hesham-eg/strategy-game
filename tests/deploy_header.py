@@ -53,6 +53,7 @@ M = r"""(function(){
  var sides=[].slice.call(atk.querySelectorAll('.ahd .side'));
  var odds=atk.querySelector('.ahd .odds');
  var vs=atk.querySelector('.ahd .vs');
+ var vsr=null;try{var rg=document.createRange();rg.selectNodeContents(vs);vsr=R(rg)}catch(e){}
  var bar=atk.querySelector('.obar'), mark=atk.querySelector('.obar u');
  var ati=document.getElementById('ati73');
  var od=document.getElementById('atodds'), fc=document.getElementById('p3fc');
@@ -71,7 +72,7 @@ M = r"""(function(){
  var pw=(typeof atPower==='function')?atPower():0;
  return JSON.stringify({vw:innerWidth,vh:innerHeight,
   band:R(ahd),sides:sides.map(function(e){return {r:R(e),s:S(e)}}),
-  odds:{r:R(odds),s:S(odds)},vs:{r:R(vs),s:S(vs)},
+  odds:{r:R(odds),s:S(odds)},vs:{r:R(vs),s:S(vs),g:vsr},
   bar:R(bar),mark:R(mark),ati:{r:R(ati),s:S(ati)},od:R(od),fc:R(fc),
   cost:{r:R(cost),s:S(cost)},foot:R(foot),
   c1:c1?c1.textContent.trim():null,c2:c2?c2.textContent.trim():null,
@@ -132,7 +133,10 @@ def main():
         # --- the band: three panels, the frame's treatment ---------------------------------------------------
         check('the band keeps its 81px (ref01 draws 79, +/-4)', 77 <= (band.get('h') or 0) <= 85, band.get('h'))
         check('two name panels and the bar panel', len(sides) == 2 and bool(odds), len(sides))
-        inner = (band.get('h') or 0) - 8
+        # both frames draw the plates as the band's own height, with nothing above or below them: ref01's panel 1
+        # runs y13..92 in a band of y13..92, and ref40's plates run y16..116 in a band of y16..116. This used to
+        # subtract 8 for a 4px inset the build carried and neither frame has.
+        inner = (band.get('h') or 0)
         check('every panel is the band\'s height, not a chip inside it',
               all(abs((s['r']['h']) - inner) <= 2 for s in sides) and abs((odds.get('h') or 0) - inner) <= 2,
               [s['r']['h'] for s in sides] + [odds.get('h')])
@@ -171,13 +175,17 @@ def main():
               {'vs': vs, 'p1r': p1.get('r2'), 'p2l': p2.get('l')})
         vsst = (d.get('vs') or {}).get('s') or {}
         vscol = py_rgb(vsst.get('col') or '') or [0, 0, 0]
-        check('the VS is the frame\'s gold italic, 26px',
-              vscol[0] > 180 and vscol[1] > 120 and vscol[2] < 110 and vsst.get('fs2') == 'italic' and (vsst.get('fs') or 0) >= 22,
+        check('the VS is the frame\'s gold italic, 39px (its cap height at 1280 is 23-26, and this face is 0.72)',
+              vscol[0] > 180 and vscol[1] > 120 and vscol[2] < 110 and vsst.get('fs2') == 'italic' and (vsst.get('fs') or 0) >= 36,
               vsst)
+        # the glyph itself, not the grid column it sits in: the frame's VS is 45 wide at 1280 (ref01) / 44.8 (ref40).
+        # The old check read the font size only, so a 26px VS drew a 28x17.5 glyph and passed.
+        vsg = (d.get('vs') or {}).get('g') or {}
+        check('the VS glyph is the frame\'s 45 wide at 1280 (+/-5)', 40 <= (vsg.get('w') or 0) <= 50, vsg)
         namest = (sides[0].get('s') or {}) if sides else {}
         nm = py_rgb(namest.get('col') or '') or [0, 0, 0]
-        check('the country names are white at the frame\'s 20px',
-              min(nm) >= 235 and (namest.get('fs') or 0) >= 18, {'col': namest.get('col'), 'fs': namest.get('fs')})
+        check('the country names are white at the frame\'s 22px (a 16.8px cap height at 1280)',
+              min(nm) >= 235 and (namest.get('fs') or 0) >= 21, {'col': namest.get('col'), 'fs': namest.get('fs')})
 
         # --- the bar ----------------------------------------------------------------------------------------
         bar = d.get('bar') or {}
@@ -261,7 +269,7 @@ def main():
         d7 = json.loads(b.ev(M) or '{}')
         b7, o7 = d7.get('band') or {}, (d7.get('odds') or {}).get('r') or {}
         check('at 1280x720 the band is still 81 and the panels still fill it',
-              (b7.get('h') or 0) == 81 and abs((o7.get('h') or 0) - 73) <= 2, {'band': b7.get('h'), 'odds': o7.get('h')})
+              (b7.get('h') or 0) == 81 and abs((o7.get('h') or 0) - 81) <= 2, {'band': b7.get('h'), 'odds': o7.get('h')})
         c7 = (d7.get('cost') or {}).get('r') or {}
         check('at 1280x720 the strip is still 43 tall with two figures',
               41 <= (c7.get('h') or 0) <= 45 and bool(d7.get('c2')), {'h': c7.get('h'), 'c2': d7.get('c2')})
