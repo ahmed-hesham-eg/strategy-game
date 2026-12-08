@@ -57,8 +57,9 @@ opens a dialog whose text names its requirement (an embassy; an ally), concludes
 treaty state unchanged; no tile redirects, only toasts, or does nothing. It goes red the day a treaty is wired to a
 tile with no embassy, or a gated tile stops explaining itself. The marker read (D1, D4) also looks for the
 .xmk element, where the X is actually drawn; D4's negative control is a tree with that element not drawn.
-D3 reads the dialog's innerText (what is rendered), never textContent, so a requirement that only lives in a hidden
-node does not count.
+D3 reads the rendered "Not available yet:" line itself (innerText, visible, after the label), never the whole
+dialog, so a requirement word in the description or in a hidden node does not count. The page gives that line no
+class of its own; the label is the anchor.
 
 Usage: python3 tests/parity_diplomacy_tiles.py [--root DIR] [--w 1280] [--h 800] [--iso SAU]
 """
@@ -158,11 +159,15 @@ try:
         b.ev("window.__opened=[];window.__toasts=[];window.__locked=[]")
         b.ev("(function(){var e=[...document.querySelectorAll('.acard')][%d];if(e)e.click();return 1})()" % t['i'])
         time.sleep(.6)
-        # the text the player sees: innerText of the topmost dialog, which leaves out display:none nodes, and only if
-        # that dialog is itself rendered (has a box); textContent would also read hidden templates and title attributes
-        dtext = (b.ev("(function(){var d=[...document.querySelectorAll('.dlg')].pop();"
-                      "if(!d)return '';var r=d.getBoundingClientRect();"
-                      "return (r.width>0&&r.height>0&&getComputedStyle(d).visibility!=='hidden')?d.innerText:''})()") or '')
+        # the requirement line, as the player sees it: the leaf element of the topmost dialog whose rendered text
+        # starts "Not available yet:" (openActLocked gives that line no class, so the fixed label is the anchor).
+        # innerText leaves out display:none nodes, the element must have a box, and only the text after the label is
+        # read, so a requirement word in the description, the title or a hidden node cannot satisfy the check.
+        dtext = (b.ev("(function(){var d=[...document.querySelectorAll('.dlg')].pop();if(!d)return '';"
+                      "var L=[...d.querySelectorAll('div,p,span')].filter(function(e){"
+                      "var r=e.getBoundingClientRect();return r.width>0&&r.height>0&&!e.children.length"
+                      "&&/^\\s*Not available yet:/i.test(e.innerText)});"
+                      "return L.length?L[0].innerText.replace(/^\\s*Not available yet:/i,''):''})()") or '')
         fl_after = b.ev("JSON.stringify(S.fl['%s']||{})" % a.iso)
         got = json.loads(b.ev("JSON.stringify(window.__opened)") or '[]')
         said = json.loads(b.ev("JSON.stringify(window.__toasts)") or '[]')
