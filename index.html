@@ -11588,6 +11588,74 @@ new MutationObserver(all).observe(document.body,{childList:true,subtree:true});
 @media (max-width:480px){#vip26{display:none!important}}
 </style>
 <script>
+/* The Laws tab takes ref29's two-column card grid. Measured on ref29 (1600x720, design = (x-52)/1.2094):
+   the same 913 x 434 panel the cabinet sits in, two 416 columns with a 32 gutter, cards 116 tall with a 24 row
+   gap, three rows visible and the panel scrolling. A card carries a framed icon and the law's effect lines in
+   green for a gain and red for a cost, and nothing else: the frame has no name, no cost and no state on the
+   face. Ours are seven laws, so the grid is four rows and scrolls, and the name, the level and the rest of the
+   effects live behind a tap. Below 700px the old list is untouched. */
+(function(){try{
+ if(window.__lawgrid)return;window.__lawgrid=1;
+ var st=document.createElement('style');st.id='lawgrid1';
+ st.textContent='@media (min-width:700px){'+
+ 'html body .dlg.lawdlg{height:434px!important;max-height:434px!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;padding:0!important}'+'html body .dlg.lawdlg>.sbody{flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;padding:6px 0 10px 10px!important}'+
+ 'html body .dlg.lawdlg .lawgrid{display:grid!important;grid-template-columns:repeat(2,416px)!important;gap:24px 32px!important;justify-content:start!important;align-content:start!important}'+
+ 'html body .dlg.lawdlg .lawcard{width:416px!important;height:116px!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;gap:16px!important;padding:0 14px 0 16px!important;position:relative!important;cursor:pointer!important;border-radius:8px!important;border:1px solid #dcc79e!important;background:#f4e1be!important;box-shadow:0 1px 3px #0002,inset 0 1px 0 #fff8!important}'+
+ 'html body .dlg.lawdlg .lawcard:hover{filter:brightness(1.03)}'+
+ 'html body .dlg.lawdlg .lawcard.lock{opacity:.55!important}'+
+ 'html body .dlg.lawdlg .lawic{width:72px!important;height:72px!important;flex:none!important;border-radius:8px!important;border:2px solid #8a6a3c!important;background:linear-gradient(#c9a468,#a9834a)!important;box-shadow:inset 0 0 0 2px #e6cf9d,0 1px 2px #0003!important;display:flex!important;align-items:center!important;justify-content:center!important}'+
+ 'html body .dlg.lawdlg .lawic svg{width:44px!important;height:44px!important;fill:#4a3520!important;opacity:.85}'+
+ 'html body .dlg.lawdlg .lawtxt{flex:1 1 auto!important;min-width:0!important;font-size:15px!important;line-height:20px!important;white-space:nowrap!important;overflow:hidden!important}'+
+ 'html body .dlg.lawdlg .lawtxt b{font-weight:400!important}'+
+ 'html body .dlg.lawdlg .lawtxt .g{color:#2f7a34!important}'+
+ 'html body .dlg.lawdlg .lawtxt .r{color:#a8241f!important}'+
+ 'html body .dlg.lawdlg .lawdet{position:absolute!important;inset:0!important;z-index:5!important;background:#efe0bf!important;display:flex!important;flex-direction:column!important;padding:10px 14px!important;overflow-y:auto!important}'+
+ 'html body .dlg.lawdlg .lawdet .lhead{display:flex!important;align-items:center!important;gap:10px!important;padding-bottom:6px!important;border-bottom:1px solid #dcc79e!important}'+
+ 'html body .dlg.lawdlg .lawdet .lname{font-weight:700!important;font-size:19px!important;flex:1 1 auto!important}'+
+ 'html body .dlg.lawdlg .lawdet .lrow{font-size:14px!important;line-height:19px!important;padding:2px 0!important}'+
+ '}';
+ document.head.appendChild(st);
+ var SVG='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3h13l5 5v21H7z" fill="#4a3520" opacity=".85"/><path d="M20 3v6h5z" fill="#4a3520"/><path d="M10 12h12v2H10zm0 4h12v2H10zm0 4h9v2h-9z" fill="#e6cf9d"/></svg>';
+ var F={appr:['approval',1],mil:['military',1],biz:['business',1],wrk:['workers',1],rel:['religious leaders',1],coin:['treasury',100],pop:['population',1000],coup:['coup risk',100],media:['media freedom',.1]};
+ function lines(l){var out=[];Object.keys(F).forEach(function(k){var v=l[k];if(v===undefined||v===0)return;var m=F[k][1],val=v*m;
+   out.push({k:k,txt:(val>0?'+':'')+(Math.abs(val)>=10?Math.round(val):+val.toFixed(1))+' '+F[k][0],pos:val>0,score:Math.abs(val)})});
+   out.sort(function(a,b){return b.score-a.score});return out}
+ function card(l,g,L){var ls=lines(l),lock=L<l.lvl,top=ls.slice(0,2);
+   return '<div class="lawcard'+(lock?' lock':'')+'" data-k="'+l.k+'" onclick="lawDetail(\''+l.k+'\')">'+
+     '<div class="lawic">'+SVG+'</div><div class="lawtxt">'+
+     top.map(function(e){return '<div class="'+(e.pos?'g':'r')+'"><b>'+e.txt+'</b></div>'}).join('')+
+     '</div></div>'}
+ window.lawGrid=function(){try{
+   if(innerWidth<700)return;
+   var g=g16();if(g.tab!==2)return;
+   var d=document.querySelector('#f2 .dlg.mdl')||document.querySelector('.dlg.cabdlg');if(!d)return;
+   d.classList.add('lawdlg');
+   d.style.setProperty('width','913px','important');d.style.setProperty('max-width','none','important');d.style.setProperty('flex','0 0 auto','important');
+   d.style.setProperty('height','434px','important');d.style.setProperty('max-height','434px','important');
+   var sb=d.querySelector('.sbody');if(!sb)return;
+   var L=lvl16();
+   sb.innerHTML='<div class="lawgrid">'+LAWS.map(function(l){return card(l,g,L)}).join('')+'</div>'+
+     '<p class="pt" style="font-size:11px;margin:8px 6px 0">Leader level rises with experience from missions and time in office. Higher levels unlock laws. One law change per '+CFG14.lawSwitchDays+' days. Tap a law for its name and its full effects.</p>';
+ }catch(e){console.error('lawgrid',e)}};
+ window.lawDetail=function(k){try{
+   var d=document.querySelector('#f2 .dlg.lawdlg')||document.querySelector('.dlg.lawdlg');if(!d)return;
+   var g=g16(),l=LAWS.find(function(x){return x.k===k});if(!l)return;
+   var L=lvl16(),on=!!g.laws[l.k],lock=L<l.lvl,ls=lines(l);
+   var box=document.createElement('div');box.className='lawdet';
+   box.innerHTML='<div class="lhead"><span class="btn sm teal" style="cursor:pointer" onclick="lawBack()">Back</span><span class="lname">'+l.n+'</span></div>'+
+     '<div class="lrow" style="opacity:.85">'+l.d+'</div>'+
+     '<div class="lrow">Requires leader level '+l.lvl+(lock?' (locked)':'')+'</div>'+
+     ls.map(function(e){return '<div class="lrow '+(e.pos?'g':'r')+'"><b>'+e.txt+'</b></div>'}).join('')+
+     '<div style="padding-top:10px"><span class="btn '+(on?'red':'green')+'" style="cursor:pointer" onclick="law16(\''+l.k+'\')">'+(on?'Repeal':lock?'Locked':'Pass')+'</span></div>';
+   d.appendChild(box);
+ }catch(e){console.error('lawdet',e)}};
+ window.lawBack=function(){var b=document.querySelector('.lawdet');if(b)b.remove()};
+ var _oc=window.openCabinet16;
+ if(_oc&&!_oc._law){var w=function(){var r=_oc.apply(this,arguments);try{lawGrid()}catch(e){console.error('lawwrap',e)}return r};w._law=1;window.openCabinet16=w}
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')lawBack()});
+}catch(e){console.error('lawgrid1',e)}})();
+</script>
+<script>
 /* The cabinet takes ref27's grid. Measured on ref27 (1600x720, design = (x-52)/1.2094):
    panel 913 x 434, two columns of 426 with a 25 gutter, card 122 tall (bar 41 + illustration 81),
    row gap 14, portrait plate 74 across with a 62 portrait inside it, and the panel scrolls.
