@@ -2296,26 +2296,26 @@ The same frame settles the tax rows: ref38 names them Value-Added Tax, Corporate
 - **Measured.** Node to first visible frame, five single runs each, same ruler: 283/400/283/267/283 with median 283 before, 233/300/233/233/334 with median 233 after. The insertion long task went from 168/206/195 (median 195) to 166/202/155/159/230 (median 166).
 - **What holds it.** `tests/alert_pill_gate.py`, 10 checks at 390x844 and 1280x720: absent with no save, shows in game with a real deficit, hides on the picking screen, hides under a dialog, and comes back when the dialog closes. The last two are the reordered path, so a wrong guard would have gone red there.
 
-## 255. The rest of the sheet's insertion task is the browser's layout, not our JavaScript (2026-12-08)
+## 258. The rest of the sheet's insertion task is the browser's layout, not our JavaScript (2026-12-08)
 
 - **The question.** After 252 and 253, a country press on 20261208400000 at 390x844 with 4x CPU throttle still puts the first visible frame 233ms after the node exists, and an earlier run showed about 93ms inside renderSheet's own wrapper after the markup was inserted. That block was unattributed and is the largest one left.
 - **What the per-statement marks say.** Instrumented on the current tree: renderSheet is entered, the markup string is built in 2ms, `fshow` takes 6ms including `dlg` and `setNav`, the query for the sheet node and the timer registrations cost 0, and the function body ends 10ms after entry. The deferred fit then runs after the paint and costs 52ms.
 - **So the 93ms was not JavaScript.** The wrapper's span and the last mark inside the function disagree by about 64ms on the same call, and the mark is the later of the two: the wrapper's clock spans the browser's style and layout flush for the inserted markup, which happens as the task unwinds, not inside our code. Nothing in renderSheet can be split further; there is nothing left in it.
 - **What that leaves.** The 233ms is the browser laying out and painting the sheet's markup, plus the fit that now runs after the paint. A smaller sheet is the lever, not a smaller function, and any change there is a markup change.
 
-## 256. The fit's second re-read stays, because at 390 the panel does not move when it is told to (2026-12-08)
+## 259. The fit's second re-read stays, because at 390 the panel does not move when it is told to (2026-12-08)
 
 - **The candidate.** `fitSheet34` reads the panel's rect after writing `--f34mt` only to recompute `top` for `--f34max = max(120, limit-top)`. If the panel always lands at `want`, that value could be derived as `limit-want` and one forced layout dropped.
 - **Measured, read-only, on 20261208400000.** At 800x720 and 1280x720 the panel lands exactly at `want` and the derived cap equals the re-read cap to the pixel (590px both). At 390x844 it does not: `want` is 82, the fit writes `--f34mt: 16px`, and the panel's top stays at 66. The re-read then produces `--f34max: 594px` where the derived value would be 578px - a 16px difference in the box's cap on the phone.
 - **So it is dropped.** The re-read is load-bearing exactly where the phone lives, and the derived value would be wrong there. Three forced layouts stay in the fit until someone establishes why the margin has no effect at 390.
 
-## 257. The alert pill's style read is skipped once the start screen is gone (2026-12-08)
+## 260. The alert pill's style read is skipped once the start screen is gone (2026-12-08)
 
 - **What it cost.** Even after 253, `alertUpd11()` still read `getComputedStyle(#start).display` whenever no dialog was open, and that read forces a style recalculation of the whole document. A CPU profile of three zoom notches on the phone (2118-2167ms wall, 200us sampling) put 45-47ms of self time in `alertUpd11` during a gesture where no alert had changed.
 - **The change.** `beginGame` hides the start screen by setting its inline `display` to none, so the inline value answers the question for every frame after the game starts; the computed read now only happens while the start screen is still in play. Same test, same order, one line.
 - **Measured.** Same ruler, same three-notch zoom: `alertUpd11` 47ms before, and it no longer appears in the profile's top list at all in two runs after (under 3ms each). `tests/alert_pill_gate.py` stays 10/10 at 390x844 and 1280x720.
 
-## 258. What the zoom and the day tick actually cost: the browser's raster, with one JS item each (2026-12-08)
+## 261. What the zoom and the day tick actually cost: the browser's raster, with one JS item each (2026-12-08)
 
 - **The zoom's block is not ours.** Three measurements at 390x844 on 4x. (1) `paintMap` at the k=0.5 crossing costs 72-97ms, and the sixteen tile elements already exist before the first zoom, so the switch is not building them. (2) Zooming three notches while staying BELOW k=0.5 - landbake layer only, no tile flip at all - still produces blocks of 415 and 383ms, and crossing the switch afterwards costs 275, 124, 119ms. (3) A CPU profile of three notches over 2118ms attributes 1230ms to (program) - rendering, raster, style and layout - 627ms to idle, and about 200ms to all JavaScript: querySelectorAll 62-74ms, getBoundingClientRect 33-56ms, alertUpd11 45-47ms, garbage collector 22ms, paintMap 6ms.
 - **So the lever is what we ask the compositor to raster**, the land image's resolution and how many large layers are mounted. That is a rendering strategy decision, not a bug fix, and it would visibly change how the map looks at low zoom. Parked for a decision, not dropped, and nothing in the draw path was touched.
