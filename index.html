@@ -11587,6 +11587,98 @@ new MutationObserver(all).observe(document.body,{childList:true,subtree:true});
    "Experienced" mission gate on the same number. */
 @media (max-width:480px){#vip26{display:none!important}}
 </style>
+<script>
+/* The cabinet takes ref27's grid. Measured on ref27 (1600x720, design = (x-52)/1.2094):
+   panel 913 x 434, two columns of 426 with a 25 gutter, card 122 tall (bar 41 + illustration 81),
+   row gap 14, portrait plate 74 across with a 62 portrait inside it, and the panel scrolls.
+   The card carries the office name, an illustration band and the plate, nothing else: skill, loyalty,
+   stance, temperament and Replace are behind a tap. ref27 shows only empty seats (a suited figure with a
+   question mark over the face), so the filled seat is our decision: the minister's own portrait in the
+   same plate. Below 700 design px the previous rendering is untouched, because the frames are desktop only. */
+(function(){try{
+var ST=document.createElement('style');ST.id='cabgrid1';
+ST.textContent=[
+'@media (min-width:700px){',
+'html body .dlg.cabdlg{width:913px!important;height:min(434px,calc(100% - 16px))!important;max-height:min(434px,calc(100% - 16px))!important;min-height:0!important;padding:0!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}',
+'html body .dlg.cabdlg>.bn{flex:0 0 30px!important;height:30px!important;line-height:30px!important;font-size:15px!important;padding:0 34px 0 10px!important}',
+'html body .dlg.cabdlg>.cabtabs{flex:0 0 34px!important;box-sizing:border-box!important;padding:3px 6px!important}',
+'html body .dlg.cabdlg>.sbody{flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;padding:6px 0 10px 10px!important}',
+'html body .dlg.cabdlg .cabgrid{display:grid!important;grid-template-columns:repeat(2,426px)!important;gap:14px 25px!important;justify-content:start!important;align-content:start!important}',
+'html body .dlg.cabdlg .cabcard{width:426px!important;height:122px!important;position:relative!important;cursor:pointer!important;border-radius:7px!important;overflow:hidden!important;background:#efe0bf!important;box-shadow:0 1px 3px #0002!important}',
+'html body .dlg.cabdlg .cabcard:hover{filter:brightness(1.03)}',
+'html body .dlg.cabdlg .cabbar{height:41px!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;padding:0 11px!important;background:linear-gradient(#4d8f97,#3f767e)!important;color:#fff!important;font-weight:700!important;font-size:26px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;text-shadow:0 1px 1px #0003!important}',
+'html body .dlg.cabdlg .cabart{height:81px!important;position:relative!important;background:linear-gradient(90deg,#dcc49a 0%,#e4d1a9 38%,#eee0bf 62%,#f4e8cd 100%)!important;overflow:hidden!important}',
+'html body .dlg.cabdlg .cabart .cabic{position:absolute!important;left:14px!important;top:6px!important;width:69px!important;height:69px!important;opacity:.5!important;display:block!important}',
+'html body .dlg.cabdlg .cabart .cabic svg{width:69px!important;height:69px!important}',
+'html body .dlg.cabdlg .cabplate{position:absolute!important;right:20px!important;top:3px!important;width:74px!important;height:74px!important;box-sizing:border-box!important;background:#f8f0dc!important;border:1px solid #e2d3ae!important;border-radius:13px!important;box-shadow:0 2px 5px #0003,inset 0 0 0 3px #ffffff88!important;display:flex!important;align-items:center!important;justify-content:center!important}',
+'html body .dlg.cabdlg .cabplate .cabface{width:62px!important;height:62px!important;box-sizing:border-box!important;border:3px solid #d7ae4e!important;border-radius:9px!important;overflow:hidden!important;position:relative!important;background:#cfd8e2!important}',
+'html body .dlg.cabdlg .cabplate .cabface svg{display:block!important;width:100%!important;height:100%!important}',
+'html body .dlg.cabdlg .cabplate .cabq{position:absolute!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;font:700 34px/1 Georgia,"Times New Roman",serif!important;color:#f7f0dd!important;text-shadow:0 1px 3px #0007!important}',
+'html body .dlg.cabdlg .cabdet{position:absolute!important;inset:0!important;z-index:6!important;background:linear-gradient(#d6bf9c,#c9b08a)!important;display:flex!important;flex-direction:column!important}',
+'html body .dlg.cabdlg .cabdet .cdh{flex:0 0 44px!important;display:flex!important;align-items:center!important;gap:8px!important;padding:0 10px!important;background:linear-gradient(#4d8f97,#3f767e)!important;color:#fff!important;font-weight:700!important;font-size:19px!important}',
+'html body .dlg.cabdlg .cabdet .cdh .cdt{flex:1!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}',
+'html body .dlg.cabdlg .cabdet .cdb{flex:1 1 auto!important;overflow:auto!important;padding:12px 14px!important}',
+'html body .dlg.cabdlg .cabdet .cdl{font-size:16px!important;margin-bottom:6px!important}',
+'html body .dlg.cabdlg .cabdet .cds{font-size:12px!important;opacity:.9!important}',
+'html body .dlg.cabdlg .cabdet .cdf{flex:0 0 auto!important;padding:10px 14px 14px!important;display:flex!important;gap:8px!important}',
+'}'
+].join('\n');
+document.body.appendChild(ST);
+var POSTIC={def:'helmet',fin:'coin',for:'globe',int:'shield',hea:'medic',edu:'grad'};
+var PEOPLE={};
+function wide(){return innerWidth/Math.max(1,innerWidth/1280)>=700}
+function emptyBust(){return '<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#cdd6e0"/><circle cx="50" cy="38" r="18" fill="#33302c"/><path d="M16 100c0-20 15-32 34-32s34 12 34 32z" fill="#33302c"/><path d="M43 60h14l-3 18h-8z" fill="#eceae2"/><path d="M50 62l5 8-5 12-5-12z" fill="#8a6a3a"/></svg>'}
+function bar(v,c){return '<div style="height:8px;background:#00000022;border-radius:4px;overflow:hidden"><div style="width:'+Math.round(v)+'%;height:100%;background:'+c+'"></div></div>'}
+function gridify(){
+ var d=document.querySelector('.dlg.mdl');if(!d)return;
+ var g=g16();if(g.tab!==0)return;
+ var sb=d.querySelector('.sbody');if(!sb)return;
+ if(window.innerWidth>=700){d.style.setProperty('width','913px','important');d.style.setProperty('max-width','none','important');d.style.setProperty('flex','0 0 auto','important');}
+ var rows=[].slice.call(sb.querySelectorAll('.rfl'));if(!rows.length)return;
+ PEOPLE={};
+ rows.forEach(function(row){
+  var b=row.querySelector('b');if(!b)return;
+  var nm=b.textContent.trim(),p=CABINET.filter(function(x){return x.n===nm})[0];if(!p)return;
+  var pc=row.querySelector('.p97cab'),svg=pc?pc.querySelector('svg'):null;
+  var mn=pc&&pc.querySelector('b')?pc.querySelector('b').textContent.trim():'';
+  var sp=pc?pc.querySelector('span'):null;
+  var raw=svg?svg.outerHTML:'';raw=raw.replace(/\s(width|height)="[^"]*"/g,'').replace(/\sstyle="[^"]*"/g,'');PEOPLE[p.k]={n:mn,st:sp?sp.textContent.trim():'',col:sp?(sp.style.color||''):'',port:raw};
+ });
+ var note=sb.querySelector('p.pt'),foot=note?note.outerHTML:'';
+ var h='<div class="cabgrid">';
+ CABINET.forEach(function(p){
+  var c=g.cab[p.k],pe=PEOPLE[p.k]||{};
+  h+='<div class="cabcard" data-k="'+p.k+'" onclick="cabDetail(\''+p.k+'\')">'
+   +'<div class="cabbar">'+p.n+'</div>'
+   +'<div class="cabart"><span class="cabic">'+(ic(POSTIC[p.k]||'helmet',69)||'')+'</span>'
+   +'<div class="cabplate"><div class="cabface">'+(c.vac?emptyBust():('<span style="display:block;width:100%;height:100%">'+(pe.port||emptyBust())+'</span>'))+(c.vac?'<span class="cabq">?</span>':'')+'</div></div>'
+   +'</div></div>';
+ });
+ sb.innerHTML=h+'</div>'+foot;
+ d.classList.add('cabdlg');
+ if(d.children[1])d.children[1].classList.add('cabtabs');
+}
+window.cabDetail=function(k){try{
+ var d=document.querySelector('.dlg.cabdlg');if(!d||d.querySelector('.cabdet'))return;
+ var g=g16(),p=CABINET.filter(function(x){return x.k===k})[0];if(!p)return;
+ var c=g.cab[k],pe=PEOPLE[k]||{};
+ var h='<div class="cdh"><span class="cdt">'+p.n+'</span><span class="btn sm teal" style="cursor:pointer;flex:none" onclick="cabBack()">Back</span></div><div class="cdb">';
+ if(c.vac){h+='<div class="cdl"><b style="color:#a81818">Vacant</b> &middot; '+p.eff+'</div>'}
+ else{
+  h+='<div class="cdl"><b>'+(pe.n||'Minister')+'</b>'+(pe.st?' &middot; <span style="color:'+(pe.col||'#6b5324')+';font-weight:700">'+pe.st+'</span>':'')+'</div>';
+  h+='<div class="cds">'+p.eff+' &middot; Skill '+c.skill+'/5, level '+(S.min[k]||0)+'</div>';
+  h+=bar(c.loy,c.loy<CFG14.plotBelow?'#b84030':'#3f8a46')+'<div class="cds" style="margin-top:3px">Loyalty '+Math.round(c.loy)+'%</div>';
+ }
+ h+='<p class="pt" style="font-size:12px;margin:10px 0 0">Ministers advise by their post. Low loyalty leads to plots and resignations. Coup risk now: <b>'+coup16()+'%</b>.</p></div>';
+ h+='<div class="cdf"><span class="btn '+(c.vac?'gold':'red')+'" style="cursor:pointer;flex:1;text-align:center" onclick="fire16(\''+k+'\')">'+(c.vac?'Appoint':'Replace')+' &middot; '+fmt(UNIT()*CFG14.fireCost)+'</span></div>';
+ var det=document.createElement('div');det.className='cabdet';det.innerHTML=h;d.appendChild(det);
+}catch(e){console.error('cabDetail',e)}};
+window.cabBack=function(){try{var e=document.querySelector('.dlg.cabdlg .cabdet');if(e)e.remove()}catch(e){}};
+var _oc=window.openCabinet16;
+if(_oc&&!_oc._grid){var w=function(){var r=_oc.apply(this,arguments);try{if(wide())gridify()}catch(e){console.error('cabgrid',e)}return r};w._grid=1;window.openCabinet16=w}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')cabBack()});
+}catch(e){console.error('cabgrid1',e)}})();
+</script>
 <script>/* pk-armyfan: the Army roster takes ref02's grid and ref11's medallion fan.
    Every number here was read off the two frames (1280x576 files; design = (x-41)/0.968, canvas 1280x595):
      dialog 916 x 451, that is 71.6vw by 75.8vh, and the frame has no title bar: its roster starts at the panel's top edge

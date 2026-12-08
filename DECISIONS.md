@@ -2343,3 +2343,17 @@ The same frame settles the tax rows: ref38 names them Value-Added Tax, Corporate
 - **Flat.** JS heap 12/12/13/13/13/13/13/12/12/12/12MB, DOM elements 2256-2257, resources 60, elements inside `#world` 746 and `#world` paths 720 - every one of them unchanged from the first sample to the last.
 - **The tick does not get more expensive either.** Long tasks per 30s window: 468 (4 tasks) / 139 (2) / 74 / 54 / 82 / 106 / 50 / 0 / 51 / 0 / 59. The first minute totals 607ms over six tasks, the last minute 110ms over two, and the largest single task in the whole soak is 192ms in the first window. Nothing climbs.
 - **So performance is closed for now.** The only cost left that a player would feel is the first zoom into a level (260), and it is the rendering strategy's, parked with the cost written down.
+
+## 265. The cabinet keeps our title bar, our tabs and its centred position, because MA 3 reaches those as three screens and we reach them as one dialog (2026-12-08)
+
+- **The divergence.** ref27's cabinet panel starts at the cards: no header, no tabs. Ours carries a title bar ("Cabinet and laws - Leader level N") and the four tabs Cabinet / Factions / Laws / Society above the grid, and the base dialog centres the panel, so it sits at design top 30 where the frame's panel sits at 83. The grid itself matches the frame: 913 x 434 at design x 184, two 426 columns, a 25 gutter, a 14 row gap, a 122-tall card of a 41 bar and an 81 illustration.
+- **Why the header stays.** In MA 3 the cabinet, the laws and the factions are three separate screens, each reachable on its own. Here they are one dialog behind tabs, so the tab row is the only route to Laws, Factions and Society: cutting it to match the frame would strand three screens with no way in. The title bar carries the leader level, which the Government panel also shows, so it is redundant rather than load-bearing, but it is the dialog's only label and it goes with the tabs.
+- **Why the panel stays centred.** The frame's vertical placement comes from its own layout; ours comes from the base dialog's centring, and moving it would carry the tab row and the close button with it. The panel's geometry, which is what the frame is being matched for, is exact at both desktop widths.
+- **What is recorded, not chased.** MA 3 reaches laws, factions and society as their own screens; we reach them as tabs of one cabinet. That is the real difference behind the missing header, and it is a navigation difference, not a drawing one.
+
+## 266. The illustration band is a plate with a post icon, not the frame's wide fading illustration, because we have no per-office art (2026-12-08)
+
+- **What the frame draws.** Each card's 81px band carries a wide illustration that starts at the card's left edge and fades out across it, one picture per office.
+- **What we draw.** A 69px icon on a plate at the band's left, held at half opacity over the same cream gradient, from the game's existing icon set: the army cap for Defence, the coin for Finance, the hands for Foreign Affairs, the shield for Interior, and so on for Health and Education.
+- **Why.** We have no per-office illustration art, and inventing six would be art the frame does not give us, the same class as the unit cut-outs that have no source. The band's height, gradient and the plate's placement are the frame's; only the picture inside it is ours.
+- **Not to be chased** until per-office art exists.
