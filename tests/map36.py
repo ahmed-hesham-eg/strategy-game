@@ -92,10 +92,10 @@ try:
     # this encodes: names are a zoomed-in layer with ctryGate = 3.6x kfit between the two measured facts.
     # So the gate now asserts the frame: none at the widest zoom the app allows, and a real set at the
     # reference's own camera.
+    if a.shots: b.shot('map36-%s-world' % a.tag)
     ck('F no country name at the widest zoom', len(wv['hit']) == 0, wv['hit'])
     ref = json.loads(b.ev("(function(){try{centerOn('EGY',Math.min(MW/7200,MH/3400)*5.7);paintMap();var t=[].slice.call(document.querySelectorAll('#map text')).map(function(e){return e.textContent.trim()});var cd=Object.keys(CD).map(function(k){return CD[k].name.toUpperCase()});return JSON.stringify({k:Math.round(V.k*1000)/1000,hit:t.filter(function(x){return cd.indexOf(x)>=0})})}catch(e){return JSON.stringify({err:String(e)})}})()"))
     ck('F country names at the reference camera', len(ref.get('hit', [])) >= (1 if a.w < 700 else 3), ref)
-    if a.shots: b.shot('map36-%s-world' % a.tag)
     clk = json.loads(b.ev("(function(){var t=document.body.innerText;var m=t.match(/\\b\\d{1,3}:\\d{2}\\b/g);var vis=[].slice.call(document.querySelectorAll('#hudr>*')).filter(function(e){return getComputedStyle(e).display!=='none'&&e.getBoundingClientRect().width>0});return JSON.stringify({times:m||[],vis:vis.length,gift:!!document.querySelector('#hudr [onclick=\"claimGift()\"]'),news:!!document.querySelector('#hudr [onclick=\"openNews()\"]')})})()"))
     ck('G no countdown pill anywhere', len(clk['times']) == 0, clk['times'])
     ck('G right column keeps gift and newspaper, adds nothing', clk['vis'] >= 2 and clk['gift'] and clk['news'], clk)
