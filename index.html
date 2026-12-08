@@ -11897,7 +11897,10 @@ function fitH(){try{
  var d=document.querySelector('.dlg.armydlg'),ov=d&&d.parentElement;
  var ovh=ov?ov.getBoundingClientRect().height/sc:innerHeight/sc;
  var avail=Math.min(innerHeight/sc,ovh)-12;
- var h=Math.max(340,Math.min(Math.floor(0.758*innerHeight/sc),Math.floor(avail)));
+ /* pk-army4: 340 is the sheet's preferred height, not a licence to exceed the window. The floor used to sit
+    outside the clamp, so in a short landscape window (844x390: overlay 289, avail 277) the floor won and the
+    box came out 340 - centred in a 289 overlay, 25.5px past the top and the bottom. Clamp the floor by avail. */
+ var h=Math.min(Math.floor(avail),Math.max(340,Math.floor(0.758*innerHeight/sc)));
  document.documentElement.style.setProperty('--afh',h+'px');
 }catch(e){}}
 function closeFan(){try{

@@ -2416,3 +2416,7 @@ zoom steps it fires zero times.
   starts at 1340, and the flag runs from about 1495. In design px - design = (x-52)/1.2094 at 1600 - that is
   986, 1019-1047 and 1065. So the button sits after the counters and before the cluster, which is the order the
   gate asserts.
+
+## 273
+- **The Army sheet at a short viewport is capped to its overlay and scrolls inside `.sbody`. Decided, not measured.** No reference frame shows the Army sheet at a short viewport: the frame set is 1280x576 and 1600x720, and neither is short. So what the game does at 844x390 cannot be read off a frame, and the sheet has to choose. The choice is the one the box already made everywhere else: fitH() clamps the height to the overlay it sits in (overlay 289, 12px of margin, 277 available) and .sbody scrolls, rather than the sheet shrinking its cards to fit or clipping the roster. The reason to write it down is that a later reading of the frames cannot settle it either, so a future patch that "corrects" it towards shrink-to-fit would be reversing a decision rather than fixing a bug.
+- **What was wrong before it.** The sheet's preferred height has a 340 floor, and that floor sat outside the clamp, so at 844x390 the floor won over 277 available: the box came out 340 and, centred in a 289 overlay, hung 25.5px past both edges. tests/army_box.py now measures 844x390 as well, because its viewport list started at 800x720 and no short landscape window was ever measured - which is why a defect from 82e02cca survived every gate run since.

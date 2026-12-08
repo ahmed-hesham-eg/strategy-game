@@ -55,7 +55,9 @@ def ck(name, ok, got=''):
     print(('PASS ' if ok else 'FAIL ') + name + ('' if ok else '  got: ' + str(got)))
     if not ok: fails.append(name)
 
-VIEWS = [(800, 720), (1280, 720), (1500, 812), (1600, 720), (1920, 993)]
+# 844x390 is the short landscape phone. It is here because the sheet's height floor (340) used to sit outside the
+# clamp: with the overlay at 289 and 277 available, the floor won and the box hung 25.5px past both edges.
+VIEWS = [(844, 390), (800, 720), (1280, 720), (1500, 812), (1600, 720), (1920, 993)]
 total = 0
 # Liveness on its own load, before anything is measured. playable() starts a game and presses a turn, so
 # it must not run on the page this gate measures - an inline call drifts into a false green. A gate that
