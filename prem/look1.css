@@ -498,7 +498,10 @@ html body .dlg.sheet:has(.acard) .bn:not(#z):not(#z) span:not(#z):not(#z){white-
 html body .dlg.sheet:has(.bn .d3btn)>.bn:not(#z):not(#z){
   --d3res:calc(82px + 3.13*clamp(13px,1.62vw,20.736px));
   padding-left:var(--d3res)!important;padding-right:var(--d3res)!important}
-html body .dlg.sheet:has(.bn .d3btn)>.bn:not(#z):not(#z)>span:not(#z):not(#z){
+/* the title, not every span in the banner: the Dossier button is a <span class="btn teal sm d3btn"> appended to
+   .bn (map3/dossier3.js:117), so a bare >span caught it too and took its display from flex to block, which moved
+   the label 4px up inside its pill at 800x720. war_card_reason asserts d3btn is flex and was right to. */
+html body .dlg.sheet:has(.bn .d3btn)>.bn:not(#z):not(#z)>span:not(#z):not(#z):not(.d3btn){
   display:block!important;min-width:0!important;flex:0 1 auto!important;max-width:100%!important;
   overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
 
@@ -509,7 +512,7 @@ html body .dlg.sheet:has(.bn .d3btn)>.bn:not(#z):not(#z)>span:not(#z):not(#z){
 @media (max-width:1000px){
   html body .dlg.sheet:has(.bn .d3btn)>.bn:not(#z):not(#z){
     padding-left:30px!important;padding-right:var(--d3res)!important;justify-content:flex-start!important}
-  html body .dlg.sheet:has(.bn .d3btn)>.bn:not(#z):not(#z)>span:not(#z):not(#z){
+  html body .dlg.sheet:has(.bn .d3btn)>.bn:not(#z):not(#z)>span:not(#z):not(#z):not(.d3btn){
     margin-left:0!important;margin-right:auto!important}
 }
 
