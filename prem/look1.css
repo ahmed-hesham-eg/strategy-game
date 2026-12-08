@@ -24,6 +24,20 @@ html body #topin#topin>.tbr>.tbc>.cnt{height:27px;padding:0!important;background
 html body #topin#topin>.tbl>.cnt[data-k="coins"]>svg:first-child{transform:none!important}
 html body #topin#topin>.tbr>.tbc>#armv{height:27px;padding:0!important;background:none!important;gap:4px;color:#fff;font-size:13px;font-weight:600;cursor:pointer}
 html body #topin#topin>.tbr>.tbc>#armv svg{width:15px;height:15px}
+/* map36 trend arrow, 2026-12-08. The frames' leading triangle is smaller than the icon beside it in both
+   dimensions: ref36 at 1600 draws ink 14x13 against its icon's 15x18, ref04 at 1280 draws 12x10 against 18x15.
+   Ours measured 29x25 against the same 15x19 icon, because #top .cnt .ic sets every counter icon to
+   clamp(14px,2.2vw,28px) and the triangle is one of them. Narrowing that rule would shrink the coin, gem, star,
+   population and army icons as well, so the fix is scoped to the triangle alone: the one counter svg that has a
+   resource image immediately after it. One size for every width it renders at, 15.5px, because the two frames do
+   not agree on the ratio: ref36's triangle is 0.93 of its icon's width, ref04's is 0.67. 15.5px measures 14x13 ink
+   at 1600, which is ref36's 14x13, and 12x10 at 1280 against ref04's 12x10.
+   Written for every width, not from 900px up: nothing hides this triangle between 421 and 899. The only rule that
+   hides it is index.html's phone block, @media (max-width:420px), which sets #top .cnt svg:has(+img.a9) to
+   display:none. In the window above that it was rendering at the general clamp - measured 14px at 600, 17.6px at
+   800, 19.8px at 899 - so a min-width:900px guard would have left the inflated triangle showing across the whole
+   of it. A phone cannot be affected: the element is display:none there whatever its width says. */
+html body #top .cnt>svg.ic:has(+img.a9){width:15.5px!important;height:15.5px!important;font-size:15.5px!important}
 /* map36: on a phone the bar wraps and the two pages are different widths, so with the containers flattened
    (display:contents above) the exchange button falls to row 2 on the materials page and stays on row 1 for
    the narrower currencies page - the button a player just pressed would move under the finger. A zero-height

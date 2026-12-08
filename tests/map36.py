@@ -106,6 +106,20 @@ try:
     ck('C the button switches the counter page', sw.get('before') != 'cur' and sw.get('after') == 'cur' and sw.get('panel') == 0 and not sw.get('toast'), sw)
     kb = evj("""(function(){try{var x=document.getElementById('xchg');x.focus();var before=barPage();x.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));var after=barPage();var f=document.activeElement&&document.activeElement.id;if(after!==before)x.click();return JSON.stringify({before:before,after:after,focus:f})}catch(e){return 'ERR '+e}})()""")
     ck('C the switch answers the keyboard', kb.get('before') != kb.get('after') and kb.get('focus') == 'xchg', kb)
+    # map36 C, trend arrow 2026-12-08: the leading triangle is smaller than the icon beside it in both
+    # dimensions in the frames (ref36 at 1600: 14x13 against 15x18; ref04 at 1280: 12x10 against 18x15), and it
+    # was 29x25 against 15x19 here because every counter icon took clamp(14px,2.2vw,28px). The rule is written for
+    # every width the triangle renders at, because only index.html's max-width:420px block hides it: run this at
+    # 800 or 899 and the ratio check alone would pass an inflated triangle, so the size is pinned as well. Hidden
+    # below 421px reads as 0x0 and passes.
+    tri = evj("""(function(){try{var c=document.querySelector('#topin .tbl>.cnt');if(!c)return JSON.stringify({err:'no chip'});
+      function R(e){if(!e)return null;var b=e.getBoundingClientRect();return [Math.round(b.width*10)/10,Math.round(b.height*10)/10]}
+      var t=c.querySelector('svg.ic'),i=c.querySelector('img.a9');
+      return JSON.stringify({chip:c.getAttribute('data-k'),tri:R(t),icon:R(i),triFs:t?getComputedStyle(t).fontSize:null,triCss:t?parseFloat(getComputedStyle(t).width):null,disp:t?getComputedStyle(t).display:null})}catch(e){return 'ERR '+e}})()""")
+    ck('C the trend triangle is smaller than its icon', tri.get('tri') and tri.get('icon') and tri['tri'][0] < tri['icon'][0] and tri['tri'][1] <= tri['icon'][1] + 0.5, tri)
+    # the computed width is the CSS px value, so it is the same at 1600 (root scale 1.25) as at 1280; the bounding
+    # rect is device px and would read 19.4 there. Pre-fix this reads 28 at 1600 and 1280, 17.6 at 800, 19.8 at 899.
+    ck('C the trend triangle is 15.5px at every width it renders', tri.get('triCss') is not None and tri['triCss'] <= 16.5, tri)
     # the button a player just pressed must not move under the finger: both pages put it and the two right-hand
     # figures in the same place, at every width the gate runs
     pages = evj("""(function(){function R(e){if(!e)return null;var r=e.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top),Math.round(r.width)]}
