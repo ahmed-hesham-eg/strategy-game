@@ -1928,11 +1928,12 @@ function updHUD(){
   const L=[cnt(ic('gem',20),fmt(S.gems)),cnt(tri('iron')+ic('iron',20),fmt(S.res.iron),'','openRes(0,0,\'iron\')'),cnt(tri('wood')+ic('wood',20),fmt(S.res.wood),'','openRes(0,0,\'wood\')')].join(sep);
   const P=cnt(ic('head',20),fmt(S.pop),'<small>'+sgn(S.popDelta)+'</small>','popRules()');
   const C=cnt(ic('coin',20),fmt(S.coins),'<small>'+sgn(perDay().coins)+'</small>');
-  /* map36 C: the gold exchange button is the LAST chip in the row, after every counter. It used to sit
-     between the goods chips and the population/coins cluster, so the cluster's population chip was the
-     last thing in the row and the gate read it there. Order only: the same five counters, the same one
-     handler on the button, the same classes. */
-  $('#topin').innerHTML='<div class="tbl">'+L+'</div><div class="tbr">'+P+'<div class="tbc">'+C+'</div></div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
+  /* map36 C: the exchange button is the last of the COUNTER chips and stands immediately before the
+     two-row right cluster - goods chips, then the button, then population in the row with coins on the
+     strip under it, then the flag. Read off ref36 (1600x720) and ref04 (1280x576), both of which show
+     that order; an earlier pass moved the button to the end of the whole row, which put it on the wrong
+     side of the population chip, and that was wrong. */
+  $('#topin').innerHTML='<div class="tbl">'+L+'</div><div id="xchg" onclick="openTrade()" title="Trade" aria-label="Trade"><svg class="ic" viewBox="0 0 32 32" style="font-size:26px"><path d="M4 11h20l-5-5M28 21H8l5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="tbr">'+P+'<div class="tbc">'+C+'</div></div>';
   try{const av=document.getElementById('armv');if(av)av.innerHTML=ic('arm',13)+'<span>'+fmt(armyPower())+'</span>'}catch(e){}
   try{const vp=document.getElementById('vip26');if(vp){const xp=S.xp||0,lv=(typeof lvl16==='function')?lvl16():1,maxlv=(window.CFG14&&CFG14.maxLevel)||10,per=(window.CFG14&&CFG14.xpPerLevel)||15;vp.querySelector('.vl').textContent='LV '+lv;vp.querySelector('.vb i').style.width=(lv>=maxlv?100:Math.round((xp%per)/per*100))+'%'}}catch(e){}
   $('#date').textContent=dstr();
@@ -11196,19 +11197,8 @@ html body .dlg.bdlg,html body .dlg.armydlg,html body .dlg.res,html body .dlg.mil
   var mw=document.getElementById('mapw'),aw=document.getElementById('avatarw'),v=document.getElementById('vip26'),rk=document.querySelector('#hudl .fb[onclick="openRocket()"]');
   if(!mw)return;var h=mw.getBoundingClientRect().height;if(!h)return;
   if(v&&aw){var r=aw.getBoundingClientRect();v.style.left=Math.round(r.width+21)+'px'}
-  /* map36 C/I: with the exchange button last in the row, the row must end before the flag button, which
-     sits over the bar's right end. Measured off the live flag rect, not guessed, and recomputed on resize
-     the same way the plate above is. Without it the button lands under the flag (1520 against 1484 at
-     1600x720) and the gate's own containment check fails. */
-  var fb=document.getElementById('flagbtn'),tp=document.getElementById('topin');
-  if(fb&&tp){var fr2=fb.getBoundingClientRect(),tr2=tp.getBoundingClientRect();
-    if(fr2.left>0&&tr2.right>0)tp.style.paddingRight=Math.max(0,Math.round(tr2.right-fr2.left)+6)+'px'}
  }
  window.place138=place;window.addEventListener('resize',place);
- /* the row's inset has to be re-measured after every HUD render too: place() runs on the load ladder,
-    before the start screen is gone and before the flag has a box, so on a fresh start it measured a
-    hidden flag and left the inset unset. Wrapping updHUD is the only hook that runs after the render. */
- (function(){var _u=window.updHUD;window.updHUD=function(){var r=_u.apply(this,arguments);try{place()}catch(e){}return r}})();
  [0,200,600,1500,3000].forEach(function(t){setTimeout(function(){mk();place()},t)});
  if(document.readyState!=='loading')mk();else document.addEventListener('DOMContentLoaded',mk);
 })();
@@ -11514,5 +11504,13 @@ new MutationObserver(all).observe(document.body,{childList:true,subtree:true});
   #vip26 .dot{width:6px!important;height:6px!important}
   #vip26 .vb{width:46px!important;height:4px!important}
 }
+/* map36 B: below 481 the compact plate lands on the gems counter. Measured at 390x844: the plate spans
+   70..116 and the gems chip starts at 81, so the green dot sits inside the "150" (the crop in the batch
+   report shows it). The gate's own rule is that the plate is hidden at phone width, so it is hidden there
+   and only there - the 481..900 band keeps platefix's compact plate, because at 800 the portrait ends at
+   x59 and the gems counter starts at x127, which is room enough. The level is still readable on a phone:
+   Government prints "Leader level N" at the top of the panel (index.html:4465), and the laws and the
+   "Experienced" mission gate on the same number. */
+@media (max-width:480px){#vip26{display:none!important}}
 </style>
 </body></html>

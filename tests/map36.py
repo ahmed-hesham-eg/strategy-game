@@ -33,6 +33,10 @@ fails = []
 def ck(name, cond, detail=''):
     if not cond: fails.append(name + (' :: ' + str(detail) if detail else ''))
     print(('PASS ' if cond else 'FAIL ') + name + ((' :: ' + str(detail)) if detail else ''))
+def cam(kexpr):
+    """Country names drawn with the camera at kexpr x kfit, centred on Africa: the frame's own camera."""
+    return json.loads(b.ev("(function(){try{centerOn('EGY',%s);paintMap();var t=[].slice.call(document.querySelectorAll('#map text')).map(function(e){return e.textContent.trim()});var cd=Object.keys(CD).map(function(k){return CD[k].name.toUpperCase()});return JSON.stringify({k:Math.round(V.k*1000)/1000,hit:t.filter(function(x){return cd.indexOf(x)>=0})})}catch(e){return JSON.stringify({err:String(e)})}})()" % kexpr))
+
 try:
     b.go('http://127.0.0.1:%d/index.html' % (a.port + 700), 5.0); time.sleep(2.0)
     boot = b.ev("""(function(){try{S.name='T';S.pick=false;beginGame('USA');closeModal();S.hoff=1;S.speed=0;var s=document.getElementById('start');if(s)s.style.display='none';try{P3TUT.skip()}catch(e){};tickDay();S.xp=47;updHUD();return JSON.stringify({ok:1})}catch(e){return 'ERR '+e}})()""")
@@ -43,7 +47,11 @@ try:
       return JSON.stringify({avatar:aw?aw.innerHTML:'',bust:(function(){var e=document.querySelector('#avatarw .avc');return e?e.innerHTML:''})(),want:want,vip:R('vip26'),vl:(document.querySelector('#vip26 .vl')||{}).textContent||'',bar:((document.querySelector('#vip26 .vb i')||{}).style||{}).width||'',xchg:R('xchg'),armv:R('armv'),rocket:rk?{d:getComputedStyle(rk).display,t:rk.getBoundingClientRect().top,w:rk.getBoundingClientRect().width}:null,
         mapT:mw.top,mapH:mw.height,mapR:mw.right,flag:R('flagbtn'),lvl:(typeof lvl16==='function')?lvl16():-1,xp:S.xp,army:fmt(armyPower()),
         topinLast:(function(){var e=document.querySelector('#topin>*:last-child');return e?e.id||e.className:''})(),
-        xchgRight:(document.getElementById('xchg')||{getBoundingClientRect:function(){return{right:0}}}).getBoundingClientRect().right})})()"""))
+        xchgRight:(document.getElementById('xchg')||{getBoundingClientRect:function(){return{right:0}}}).getBoundingClientRect().right,
+        order:(function(){return [].slice.call(document.getElementById('topin').children).map(function(e){return e.id||e.className})})(),
+        goodR:(function(){var c=document.querySelectorAll('#topin .tbl>.cnt');return c.length?c[c.length-1].getBoundingClientRect().right:0})(),
+        goodT:(function(){var c=document.querySelectorAll('#topin .tbl>.cnt');return c.length?c[c.length-1].getBoundingClientRect().top:0})(),
+        popL:(function(){var e=document.querySelector('#topin .tbr>.cnt');return e?e.getBoundingClientRect().left:0})()})})()"""))
     import re as _re
     V = r'(?:rect|path|circle|ellipse|line|polyline|polygon)'
     norm = lambda x: _re.sub(r'(<'+V+r'\b[^>]*?)></'+V+r'>', r'\1/>', x or '')
@@ -54,7 +62,11 @@ try:
     # bust" means. Measured: the bust is byte-identical to LEAD26.face({h,g:'m'},64) after normalisation.
     ck('A avatar is the leader bust', norm(st['bust']) == norm(st['want']) and len(st['bust']) > 200, (st['bust'] or '')[:80])
     ck('A not the emblem disc', 'M50 24l6 14' not in st['avatar'])
-    wide = a.w >= 901
+    # map36 B: the plate is hidden at phone width and compact above it. 481 is where the compact plate stops
+    # colliding with the gems counter (measured: 390 -> plate 70..116 against gems at 81; 800 -> portrait
+    # ends 59, gems starts 127), not the old 901, which also hid it in an 800-wide window where platefix
+    # deliberately keeps it.
+    wide = a.w >= 481
     if wide:
         ck('B plate visible', st['vip'] and st['vip']['d'] != 'none', st['vip'])
         ck('B level from lvl16', st['vl'] == 'LV %d' % st['lvl'], st['vl'])
@@ -65,7 +77,18 @@ try:
     else:
         ck('B plate hidden on a phone', st['vip'] is None or st['vip']['d'] == 'none', st['vip'])
     ck('C exchange shown', st['xchg'] and st['xchg']['d'] != 'none', st['xchg'])
-    ck('C exchange is the last counter chip', st['topinLast'] == 'xchg', st['topinLast'])
+    # map36 C, corrected 2026-12-08 against ref36 and ref04. "The last counter chip" means the last of the
+    # COUNTER chips - the goods counters - and the button stands immediately before the two-row right
+    # cluster (population in the row, coins on the strip under it), with the cluster between it and the
+    # flag. Both frames show that order; "last child of the row" was a misreading of the same sentence and
+    # it is not what either frame draws.
+    ck('C exchange is the last counter chip', st['order'] == ['tbl', 'xchg', 'tbr'], st['order'])
+    # the bar wraps to two rows on a phone (the goods chips on the first, the button and the cluster on the
+    # second), so the geometry is only comparable when the button shares a row with the last goods chip.
+    same_row = abs(st['goodT'] - st['xchg']['t']) < 10
+    ck('C exchange follows the goods chips', (not same_row) or st['goodR'] <= st['xchg']['l'] + 1,
+       [st['goodR'], st['xchg']['l'], 'same row' if same_row else 'button starts a new row'])
+    ck('C cluster sits between the button and the flag', st['xchg']['l'] + st['xchg']['w'] <= st['popL'] + 1 and st['popL'] < st['flag']['l'], [st['xchg']['l'] + st['xchg']['w'], st['popL'], st['flag']['l']])
     tr = b.ev("(function(){try{document.getElementById('xchg').click();var m=document.querySelector('.mdl');var t=m?m.innerText.replace(/\\n+/g,' ').slice(0,40):'none';closeModal();return t}catch(e){return 'ERR '+e}})()")
     ck('C exchange opens Trade', 'Trade' in str(tr), tr)
     ck('D army pill shown', st['armv'] and st['armv']['d'] != 'none', st['armv'])
@@ -94,7 +117,11 @@ try:
     # reference's own camera.
     if a.shots: b.shot('map36-%s-world' % a.tag)
     ck('F no country name at the widest zoom', len(wv['hit']) == 0, wv['hit'])
-    ref = json.loads(b.ev("(function(){try{centerOn('EGY',Math.min(MW/7200,MH/3400)*5.7);paintMap();var t=[].slice.call(document.querySelectorAll('#map text')).map(function(e){return e.textContent.trim()});var cd=Object.keys(CD).map(function(k){return CD[k].name.toUpperCase()});return JSON.stringify({k:Math.round(V.k*1000)/1000,hit:t.filter(function(x){return cd.indexOf(x)>=0})})}catch(e){return JSON.stringify({err:String(e)})}})()"))
+    # and at the frame's own camera: ref36 is 1600x720 at k 0.66, which is 3.28x kfit for that viewport,
+    # and it carries no country name anywhere in the frame. This is the measured number, not the app floor.
+    r36 = cam('Math.min(MW/7200,MH/3400)*3.28')
+    ck('F no country name at ref36 camera', len(r36.get('hit', [])) == 0, r36)
+    ref = cam('Math.min(MW/7200,MH/3400)*5.7')
     ck('F country names at the reference camera', len(ref.get('hit', [])) >= (1 if a.w < 700 else 3), ref)
     clk = json.loads(b.ev("(function(){var t=document.body.innerText;var m=t.match(/\\b\\d{1,3}:\\d{2}\\b/g);var vis=[].slice.call(document.querySelectorAll('#hudr>*')).filter(function(e){return getComputedStyle(e).display!=='none'&&e.getBoundingClientRect().width>0});return JSON.stringify({times:m||[],vis:vis.length,gift:!!document.querySelector('#hudr [onclick=\"claimGift()\"]'),news:!!document.querySelector('#hudr [onclick=\"openNews()\"]')})})()"))
     ck('G no countdown pill anywhere', len(clk['times']) == 0, clk['times'])
