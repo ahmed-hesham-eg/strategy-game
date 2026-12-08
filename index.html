@@ -11447,6 +11447,7 @@ html body .dlg.res.m3pick .rcard .pbar i{display:block!important;height:100%!imp
 html body .dlg.res.m3pick .rcard.gray{background:#e2e2e2!important}
 html body .dlg.res.m3pick .rcard.gray .pbar{display:none!important}
 </style>
+
 <style id="look163">
 /* pk163: the population card's body type, measured off ref25's ink and not set by eye, plus self-hosted Roboto.
    Roboto ships in assets/fonts so the letterforms never depend on what the machine has installed: this render
@@ -11538,6 +11539,28 @@ html body .dlg.m3pop>.xb:not(#z):not(#zz){right:-9px!important}
    so it is hidden rather than deleted - add class pickx to the dialog to bring it back. */
 html body .dlg.res.m3pick>.xb:not(#z):not(#zz){display:none!important}
 html body .dlg.res.m3pick.pickx>.xb:not(#z):not(#zz){display:flex!important}
+</style>
+<style id="pkfitA">
+/* The branch picker is pinned to ref04's own rect - left 301, top 59, 720x404, measured at 1280x576 and
+   recorded in DECISIONS 192/195 - and that pin is the parity, so it stays exactly as it is at every viewport
+   where the rect still fits. It fits at 1280x576, 1600x720 and 1024x600: all three were measured before and
+   after this rule and none of them moved a pixel.
+   Below that it cannot fit. The left edge alone needs 1021px, and the width was already half-responsive - the
+   phone rule at 11136 caps every .res dialog at 100vw-60px - while the left stayed at 301, so at 390x844 only
+   89px of the picker was on screen and none of the four cards were reachable. Under the breakpoint the picker
+   is centred in the viewport instead of pinned, capped on both axes, and its card row wraps; the cards keep
+   their reference shape (159x349), because a squeezed card is the same error as a squeezed column. At phone
+   width two columns fit and the body scrolls vertically; at 844x390 the four cards fit across and the row is
+   just taller than the viewport, so the body scrolls and the row stays visibly cut at the edge rather than
+   ending flush. The selectors carry :not(#z):not(#zz) because the rules above them do - the frame is allowed
+   to overflow so the close disc is not clipped, and that overflow has to become a scroll again below the
+   breakpoint. 1020px and 519px are the last sizes the pinned rect still fits in (1021 and 492 are where it
+   stops), so no viewport that works today can be touched by this rule. */
+@media (max-width:1020px),(max-height:519px){
+ html body .dlg.res.m3pick:not(#z):not(#zz){position:fixed!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;width:min(720px,calc(100vw - 16px))!important;max-width:calc(100vw - 16px)!important;height:auto!important;max-height:calc(100vh - 16px)!important;overflow:auto!important}
+ html body .dlg.res.m3pick:not(#z):not(#zz) .sbody{max-height:none!important;height:auto!important;overflow:visible!important}
+ html body .dlg.res.m3pick:not(#z):not(#zz) .rgrid{flex-wrap:wrap!important;justify-content:center!important;padding:14px 6px 10px!important}
+}
 </style>
 <script>
 /* Every control says what it opens, in the bottom bar's own voice: short, the player's words. The controls
