@@ -126,9 +126,10 @@ svg.ic{width:1em;height:1em;display:inline-block;vertical-align:middle;flex:none
 .acard .th svg{width:100%;height:100%;display:block}
 .acard .cap{margin-top:4px;line-height:1.05;height:52px;display:flex;align-items:flex-start;justify-content:center}
 .acard.dead .th:after{content:"";position:absolute;inset:0;background:linear-gradient(45deg,#0000 46%,#d02a2a 46% 54%,#0000 54%),linear-gradient(-45deg,#0000 46%,#d02a2a 46% 54%,#0000 54%);opacity:.9}
-.acard .th .xmk{position:absolute;left:50%;top:50%;width:36%;height:82%;transform:translate(-50%,-50%);pointer-events:none;z-index:2;filter:drop-shadow(0 1px 1px #3a000080)}
-.acard .th .xmk:before,.acard .th .xmk:after{content:"";position:absolute;left:50%;top:50%;width:26%;height:104%;background:linear-gradient(90deg,#ce4a41,#bc3e35 55%,#ce4a41);border-radius:3px;opacity:.92;transform:translate(-50%,-50%) rotate(45deg)}
+.acard .th .xmk{position:absolute;left:50%;top:50%;width:40%;height:77%;transform:translate(-50%,-50%);pointer-events:none;z-index:2;filter:drop-shadow(0 1px 1px #3a000080)}
+.acard .th .xmk:before,.acard .th .xmk:after{content:"";position:absolute;left:50%;top:50%;width:26%;height:104%;background:#b64641;border-radius:3px;opacity:1;transform:translate(-50%,-50%) rotate(45deg)}
 .acard .th .xmk:after{transform:translate(-50%,-50%) rotate(-45deg)}
+.acard .th .xmk:not(#z):before,.acard .th .xmk:not(#z):after{background:#b64641!important}
 .acard.dis{opacity:.45}
 .tip{position:absolute;width:30px;height:30px;border-radius:50%;background:radial-gradient(#3f8a72,#1e5442);border:2px solid #c9a24a;color:#fff;font-style:italic;font-weight:bold;font-size:20px;text-align:center;line-height:24px;z-index:3;cursor:pointer}
 .scroll{position:absolute;overflow-y:auto;overflow-x:hidden;touch-action:pan-y}
@@ -1758,7 +1759,7 @@ const SHEET_HOME=0;
    in peace and the war set (ref15 Libya) once a war is running with that country, and there is no page switch to
    press. The page is still reachable by tab, but the sheet lands on the set the state calls for. */
 function sheetHome(iso){try{return W().r.some(function(r){return r.kind==='war'&&(r.a===iso||r.b===iso)})?1:0}catch(e){return 0}}
-function onCountry(i){if(S.pick){selectStart(i);return}if(i===MY){toast('Your country: '+CD[MY].name+', '+CD[MY].cap);return}S.sel=i;if(S.cap[i]){toast(CD[i].name+' is a captured territory');return}openSheet(i,sheetHome(i))}
+function onCountry(i){if(S.pick){selectStart(i);return}if(i===MY){S.sel=i;openSheet(i,sheetHome(i));return}S.sel=i;if(S.cap[i]){toast(CD[i].name+' is a captured territory');return}openSheet(i,sheetHome(i))}
 /* ================= COUNTRY SHEET ================= */
 let SH={iso:'EGY',pg:0};
 function openEmbassy(){if(S.sel&&!S.cap[S.sel])openSheet(S.sel,sheetHome(S.sel));else pickCountry('Choose a country',i=>openSheet(i,sheetHome(i)))}
@@ -5963,15 +5964,20 @@ function dep34(){
    used to sit above it is gone; both map chips were our invention and MA 3 has neither. */
    b.innerHTML=(on?'<div style="background:rgba(243,230,191,.96);border:1px solid #b8912f;border-radius:8px;padding:4px 8px;max-width:190px;font-size:11px">'+(L.length?L.map(function(r){return'<div style="display:flex;gap:5px;align-items:center;margin:1px 0">'+ic(r,16)+(RNAME[r]||r)+'</div>'}).join(''):'No deposits. Buy what you lack.')+'</div>':'')}catch(e){}}
 window.dep34=dep34;
-const _uh=updHUD;updHUD=function(){_uh.apply(this,arguments);try{const f=document.getElementById('flagbtn');if(f&&f.getAttribute('onclick')!=='openCountry34()')f.setAttribute('onclick','openCountry34()');dep34()}catch(e){}};
+const _uh=updHUD;updHUD=function(){_uh.apply(this,arguments);try{const f=document.getElementById('flagbtn');if(f&&f.getAttribute('onclick')!=='openSheet(MY,sheetHome(MY))')f.setAttribute('onclick','openSheet(MY,sheetHome(MY))');dep34()}catch(e){}};
 if(location.hash==='#st34'){setTimeout(function(){
- var out={err:[],areaEGY:0,areaRUS:0,areaVAT:0,tabs:0,rename:0,envLow:0,crimeHit:0,cultureCost:0,dep:0,flag:0};
+ var out={err:[],areaEGY:0,areaRUS:0,areaVAT:0,tabs:0,rename:0,envLow:0,crimeHit:0,cultureCost:0,dep:0,flag:0,flagLand:0};
  window.addEventListener('error',function(e){out.err.push(String(e.message))});
  try{
   S.name='T';S.pick=false;beginGame('EGY');closeModal();S.hoff=1;S.coins=5e6;
   out.areaEGY=area34('EGY');out.areaRUS=area34('RUS');out.areaVAT=area34(Object.values(CD).sort(function(a,b){return a.pop-b.pop})[0].iso);
   ['id','vic','eco','cul','env','law'].forEach(function(k){openCountry34(k);if(document.querySelectorAll('.mdl .btn').length>3&&document.body.innerText.indexOf('Culture and sports')>=0)out.tabs++});
-  document.getElementById('flagbtn').click();out.flag=document.querySelector('.ow34stats')?1:0;
+  try{closeModal()}catch(e){}
+  document.getElementById('flagbtn').click();var _sf=document.querySelector('.dlg.sheet');
+  out.flag=(_sf&&/pg0/.test(_sf.className)&&_sf.querySelectorAll('.acard').length===8&&!/Dossier/.test(_sf.textContent||''))?1:0;
+  closeModal();
+  var _lp=document.querySelector('#map [data-i="'+MY+'"]');
+  if(_lp){_lp.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));var _sf2=document.querySelector('.dlg.sheet');out.flagLand=(_sf2&&/pg0/.test(_sf2.className)&&_sf2.querySelectorAll('.acard').length===8&&!/Dossier/.test(_sf2.textContent||''))?1:0;closeModal();}
   out.rename='removed';closeModal();
   var p0=S.pop;S.env31=20;S.appr=70;var a0=S.appr;for(var i=0;i<20;i++)tickDay();out.envLow=(S.appr<a0)?1:0;out.envMultLow=POP32.mult();
   S.crm34=95;S.env31=80;S.appr=70;S.taxr=20;a0=S.appr;tickDay();out.crimeHit=S.appr<a0+0.0?1:0;
