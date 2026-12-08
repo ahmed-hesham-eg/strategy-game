@@ -1,42 +1,97 @@
-import json, subprocess, time, base64, urllib.request, websocket, os, sys
+import json, subprocess, time, base64, urllib.request, websocket, os, sys, shutil, atexit, socket
 
 MAX_ATTEMPTS = 2
+PROF_ROOT = os.environ.get('CDP_PROF_ROOT', '/tmp/cdpgate')
+
+# Every browser this process started and has not torn down yet. A gate that dies - by crash, by signal, by an
+# exception - must not leave a Chrome holding a port and a profile behind, because the next gate's Chrome then
+# fights it for the port and the failure surfaces as a dropped WebSocket inside a gate that did nothing wrong.
+_LIVE = []
+
+
+def _kill_all():
+    for b in list(_LIVE):
+        try:
+            b.close()
+        except Exception:
+            pass
+
+
+atexit.register(_kill_all)
+
 
 def _crash(why):
     """A gate whose harness died must never look green.
 
-    The headless Chrome behind a gate sometimes drops its WebSocket between the first and second browser in
-    one process. That is the harness dying, not a verdict on the app: report it, re-run the gate from the top
-    on a fresh port, and after MAX_ATTEMPTS say CRASH and exit non-zero. A crash is never a pass and must not
-    be counted as one in a suite total.
+    A gate opens one browser per viewport. Chrome is launched with --remote-debugging-port=0 and the port it
+    actually bound is read back from its own DevToolsActivePort file, so two browsers in one process can never
+    land on the same port; each browser also gets its own profile directory, which is deleted on close.
+
+    When the harness still dies - the connection drops mid-run - that is the harness dying, not a verdict on
+    the app: report it, re-run the gate from the top, and after MAX_ATTEMPTS say CRASH and exit non-zero. A
+    crash is never a pass and must not be counted as one in a suite total.
     """
+    _kill_all()
     n = int(os.environ.get('GATE_ATTEMPT', '0'))
     if n < MAX_ATTEMPTS:
         os.environ['GATE_ATTEMPT'] = str(n + 1)
-        os.environ['PORT'] = str(9300 + (n + 1) * 37)
-        print('CRASH (%s) - re-running this gate from the top on port %s, attempt %d of %d'
-              % (why, os.environ['PORT'], n + 1, MAX_ATTEMPTS), flush=True)
+        print('CRASH (%s) - re-running this gate from the top, attempt %d of %d'
+              % (why, n + 1, MAX_ATTEMPTS), flush=True)
         os.execv(sys.executable, [sys.executable] + sys.argv)
     print('CRASH: the harness died and this gate did not finish (%s). Not a pass. '
           'Attempts made: %d.' % (why, n + 1), flush=True)
     os._exit(3)
 
+
 class B:
     def __init__(s, w=844, h=390, dpr=1):
-        s.p=subprocess.Popen(['google-chrome','--headless=new','--no-sandbox','--disable-gpu','--hide-scrollbars','--remote-debugging-port=%d'%int(os.environ.get('PORT','9333')),'--remote-debugging-address=127.0.0.1','--allow-file-access-from-files','--user-data-dir=/tmp/cdpprof%d_%d'%(os.getpid(),int(time.time()*1000)),'about:blank'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-        for i in range(50):
+        os.makedirs(PROF_ROOT, exist_ok=True)
+        s.prof = os.path.join(PROF_ROOT, 'prof%d_%d' % (os.getpid(), int(time.time() * 1e6) % 10 ** 9))
+        s.closed = False
+        s.p = subprocess.Popen(
+            ['google-chrome', '--headless=new', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage',
+             '--hide-scrollbars', '--no-first-run', '--no-default-browser-check', '--disable-breakpad',
+             '--remote-debugging-port=0', '--remote-debugging-address=127.0.0.1',
+             '--allow-file-access-from-files', '--user-data-dir=%s' % s.prof, 'about:blank'],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        _LIVE.append(s)
+        s.port = s._wait_port()
+        s.ws = None
+        for i in range(60):
             try:
-                tabs=json.load(urllib.request.urlopen('http://127.0.0.1:%d/json'%int(os.environ.get('PORT','9333'))+'')); break
-            except Exception: time.sleep(.3)
-        t=[x for x in tabs if x['type']=='page'][0]
-        try:
-            s.ws=websocket.create_connection(t['webSocketDebuggerUrl'],max_size=None)
-        except Exception as e:
-            _crash('connect: %s' % e)
-        s.i=0; s.logs=[]; s.console=[]
+                tabs = json.load(urllib.request.urlopen('http://127.0.0.1:%d/json' % s.port, timeout=2))
+                t = [x for x in tabs if x['type'] == 'page']
+                if t:
+                    s.ws = websocket.create_connection(t[0]['webSocketDebuggerUrl'], max_size=None, timeout=60)
+                    break
+            except Exception as e:
+                err = e
+            time.sleep(.25)
+        if s.ws is None:
+            _crash('connect: no page target on port %s (%s)' % (s.port, locals().get('err')))
+        s.i = 0; s.logs = []; s.console = []
         s.cmd('Page.enable'); s.cmd('Runtime.enable')
-        s.view(w,h,dpr)
+        s.view(w, h, dpr)
+
+    def _wait_port(s):
+        """The port Chrome actually bound, from the file it writes itself: never a shared constant."""
+        f = os.path.join(s.prof, 'DevToolsActivePort')
+        for i in range(200):
+            if s.p.poll() is not None:
+                _crash('chrome exited with %s before it opened a debugging port' % s.p.returncode)
+            try:
+                with open(f) as fh:
+                    port = int(fh.read().split('\n')[0])
+                if port:
+                    return port
+            except Exception:
+                pass
+            time.sleep(.1)
+        _crash('chrome never wrote DevToolsActivePort in %s' % s.prof)
+
     def cmd(s,m,**p):
+        if s.ws is None:
+            _crash('cmd on a browser that is not connected')
         s.i+=1; s.ws.send(json.dumps({'id':s.i,'method':m,'params':p}))
         while True:
             try:
@@ -59,9 +114,35 @@ class B:
         r=s.cmd('Page.captureScreenshot',format='png')
         open('/downloads/pg/shots/%s.png'%name,'wb').write(base64.b64decode(r['data'])); return name
     def close(s):
+        """Close the page, kill the browser, wait for it, then delete its profile.
+
+        Waiting is the point: a terminated-but-still-running Chrome keeps the port and the profile lock, and
+        the next browser in the same gate then attaches to a process that is being torn down underneath it.
+        """
+        if s.closed:
+            return
+        s.closed = True
         try: s.ws.close()
         except Exception: pass
-        s.p.terminate()
+        s.ws = None
+        try:
+            s.p.terminate()
+            s.p.wait(timeout=10)
+        except Exception:
+            try:
+                s.p.kill()
+                s.p.wait(timeout=10)
+            except Exception:
+                pass
+        # Chrome's network service writes its state files as the browser exits, so a single rmtree can lose a
+        # race with a writer that has not finished. Retry until the directory is actually gone.
+        for _ in range(30):
+            shutil.rmtree(s.prof, ignore_errors=True)
+            if not os.path.exists(s.prof):
+                break
+            time.sleep(0.1)
+        if s in _LIVE:
+            _LIVE.remove(s)
 
 def playable(br):
     """Liveness assertion for every gate: the page plays a turn.
