@@ -219,7 +219,10 @@ def main():
                    'cards=%d stray=%s zeroRect=%s' % (len(s2['cards']), json.dumps(s2['stray'])[:160], json.dumps(s2['zero'])[:160]))
                 if pg == 0:
                     n2 = s2['named']
-                    ok('%s embassy tag stays hidden on the embassy card' % W, n2.get('p3embtag') == 'none',
+                    # 'absent' is the stronger form of hidden: the embassy tile's START HERE badge is no
+                    # longer created at all (ref09 draws that tile plain), so there is nothing to hide.
+                    ok('%s embassy tag stays hidden on the embassy card' % W,
+                       n2.get('p3embtag') in ('none', 'absent'),
                        'p3embtag=%s' % n2.get('p3embtag'))
         finally:
             b.close()
