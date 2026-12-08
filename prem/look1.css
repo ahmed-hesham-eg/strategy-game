@@ -458,6 +458,30 @@ html body .dlg.sheet.pg3:not(#z)>.sbody:not(#z):not(#z),html body .dlg.sheet.pg4
 html body .dlg.sheet.pg1:not(#z)>.sbody:not(#z):not(#z){
   padding-bottom:8px!important;
 }
+/* The sheet's box is content-sized in the native desktop range and its content is 366 tall on a country
+   with nothing signed - 77 short of the reference. That 77 is not a tile problem: ref21's tiles measure 78
+   and 79 tall (y 165..242 and 300..378 of the 1280x576 frame) against our 77, and its row pitch is 135
+   against our 135, so the tiles already match. What differs is what sits under them. ref21 ends its last
+   caption at 400 and its parchment at 485, leaving 85px empty; ref09, whose captions do not wrap, ends at
+   380 and leaves 105. The leftover moving by 20px while the panel does not move is the proof that the
+   reference's panel is a fixed height and not content-sized: the tiles lay out from the top and the rest
+   stays empty. So the box takes the reference floor the 1281 block below already carries, and the body
+   fills it, because the box is a block and not a column flex: a floor on the box alone leaves the 77px
+   inside the box but outside the body, and the body is what the box gate measures at 348. The body's
+   number is the box's less the 95px of chrome above it (padding-top 59 plus the 36px banner block at
+   1280x720), capped by the measured room above the page strip exactly as the box is, so a short window
+   still wins. Scoped to the native desktop range: below 1001 the compact layout keeps the height it
+   shipped with, and at 1281 and up the scaled root's own floor governs. */
+@media (min-width:1001px) and (max-width:1280px){
+  html body .dlg.sheet.pg0:not(#z):not(#z),html body .dlg.sheet.pg2:not(#z):not(#z),
+  html body .dlg.sheet.pg3:not(#z):not(#z),html body .dlg.sheet.pg4:not(#z):not(#z){
+    min-height:min(441px,var(--f34max,441px))!important;
+  }
+  html body .dlg.sheet.pg0:not(#z)>.sbody:not(#z):not(#z),html body .dlg.sheet.pg2:not(#z)>.sbody:not(#z):not(#z),
+  html body .dlg.sheet.pg3:not(#z)>.sbody:not(#z):not(#z),html body .dlg.sheet.pg4:not(#z)>.sbody:not(#z):not(#z){
+    min-height:min(348px,calc(var(--f34max,441px) - 95px))!important;
+  }
+}
 /* The sheet at phone width, measured on f88614a7 at 390x844 before this block. The tile grid was still four columns
    of 82.5px, so "Non-Aggression Pact" took three lines and the reason chip under it broke to two, the chevron
    ("&rsaquo;", the only mark in that string that cannot sit with a word) alone on the second - the stray glyph in
