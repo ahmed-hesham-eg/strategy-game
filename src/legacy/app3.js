@@ -27,7 +27,11 @@ function atkDays(iso){return Math.max(2,Math.min(12,Math.round(dist(iso)/110)))}
 function openAttack(iso){AT={iso,u:{}};renderAttack()}
 function atSet(id,v,fromInput){v=Math.max(0,Math.min(S.units[id],Math.floor(+v||0)));AT.u[id]=v;const s=$('#as_'+id);if(s)s.value=v;const n=$('#an_'+id);if(n&&!fromInput)n.value=v;atUpd()}
 function atPower(){let p=0;UNITS.forEach(u=>p+=(AT.u[u.id]||0)*u.pw);return p}
-function atCost(){const p=atPower();return{coins:Math.ceil(p*.01),oil:Math.ceil(p*.002)}}
+/* DECISIONS 244: the oil rate is the frame's own - 4,044 oil on 450,553 gold in ref40 is 0.8975% - and it
+   is taken from the same power number as the gold so the two charges cannot drift apart. The gold rule itself
+   is untouched; the 8.6x gap between the frame's gold figure and ours is a question about unit power values and
+   is logged as known and unexplained, not closed here. */
+function atCost(){const p=atPower();return{coins:Math.ceil(p*.01),oil:Math.ceil(p*.01*.008975)}}
 function atGo(){const p=atPower();if(!p){toast('Send at least one unit');return}const cs=atCost();if(!canPay({coins:cs.coins,oil:cs.oil})){toast('Not enough coins or oil for this attack');return}
   const f=fl(AT.iso);if(f.alliance||f.pact){if(!confirmBreak()){return}}
   pay({coins:cs.coins,oil:cs.oil});const u={};UNITS.forEach(x=>{u[x.id]=AT.u[x.id]||0;S.units[x.id]-=u[x.id]});const d=atkDays(AT.iso);S.q.push({t:'attack',iso:AT.iso,u,left:d,call:S.callBonus});toast('Army marching on '+CD[AT.iso].name+': arrives in '+d+' days');closeMain();updHUD()}

@@ -84,7 +84,7 @@ P3.forecast=forecast;
 function fcHtml(){try{const f=forecast(AT.iso,AT.u);if(!f)return'';if(f.none)return'';
  const col=f.win>=.7?'#2a8a3a':f.win>=.4?'#b8912f':'#b3261e';
  return'Win chance <b style="color:'+col+'">'+Math.round(f.win*100)+'%</b> &middot; losses '+Math.round(f.lossWin*100)+'% (win) / '+Math.round(f.lossLose*100)+'% (lose) &middot; '+f.days+' d'}catch(e){return''}}
-function putFc(){try{const o=document.querySelector('.atk .odds');if(!o)return;let e=document.getElementById('p3fc');if(!e){e=document.createElement('div');e.id='p3fc';e.style.cssText='font-size:10px;line-height:1.15;white-space:nowrap';o.appendChild(e)}e.innerHTML=fcHtml()}catch(e){}}
+function putFc(){try{const o=document.getElementById('atbandtext')||document.querySelector('.atk .odds');if(!o)return;let e=document.getElementById('p3fc');if(!e){e=document.createElement('div');e.id='p3fc';e.style.cssText='font-size:10px;line-height:1.15;white-space:nowrap';o.appendChild(e)}e.innerHTML=fcHtml()}catch(e){}}
 const _au=atUpd;atUpd=function(){const r=_au.apply(this,arguments);putFc();return r};
 const _ra=renderAttack;renderAttack=function(){const r=_ra.apply(this,arguments);putFc();return r};
 /* war statistics and the report when a war ends */

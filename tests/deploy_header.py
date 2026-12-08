@@ -235,7 +235,10 @@ def main():
 
         pw = d.get('power') or 0
         want_c = math.ceil(pw * 0.01)
-        want_o = math.ceil(pw * 0.002)
+        # DECISIONS 244: the oil rate is the frame's own, 4,044 / 450,553 = 0.8975% of the gold figure, taken from
+        # the same power number so the two charges cannot drift apart. 0.2% was our reconstruction and it was 22x
+        # the frame's rate.
+        want_o = math.ceil(pw * 0.01 * 0.008975)
         def num(s):
             m = re.search(r'[\d.]+[km]?', (s or '').replace(',', ''))
             if not m: return None
@@ -247,7 +250,7 @@ def main():
               got_c is not None and abs(got_c - want_c) <= max(1, want_c * 0.01), {'printed': d.get('c1'), 'want': want_c})
         check('and a second figure beside it, as ref01 does',
               got_o is not None and got_o > 0, {'printed': d.get('c2')})
-        check('the second figure is the oil the engine charges at its reconstructed rate (0.2%)',
+        check('the second figure is the oil the engine charges at the frame\'s 0.8975% rate',
               got_o is not None and abs(got_o - want_o) <= max(1, want_o * 0.02), {'printed': d.get('c2'), 'want': want_o})
         check('the second figure carries ref01\'s amber droplet, not the dark generic oil token',
               (d.get('oilFill') or '').lower() == '#b4651f', d.get('oilFill'))
@@ -304,36 +307,39 @@ def main():
             check('at %s the footer carries no force/defence sentence (ref01: cost plate, Cancel, Attack)' % tag,
                   not re.search(r'(?i)your force|their defence|their defense|attack force', ft)
                   and not dd.get('atf50'), {'foottxt': ft, 'atf50': dd.get('atf50')})
-        # --- the text block clears the bar, measured, at every width the band is drawn at ---------------------
-        # ref01's panel 3 holds the bar and nothing else; the two lines in it are ours (DECISIONS 242). A screenshot
-        # read at 1x said the bar struck the first line out, so this is a number now: the gap from the bar's bottom
-        # edge to the text block's top edge, and the losses line inside the panel's bottom edge.
+        # --- the band carries no type at all, at every width it is drawn at -----------------------------------
+        # ref01's panel 3 holds the bar and nothing else, and ref40 - the committed state - carries no type either
+        # (DECISIONS 236, 244). The force sentence and the losses line were ours in both states, so they are out of
+        # the band and printed behind the (i) instead. This replaces the block that measured the gap between the bar
+        # and our own two lines: there are no lines in the band to measure any more, and a check that still looked
+        # for them would be asserting the invention the ruling took off the screen.
         for w, h in ((1280, 720), (1100, 720), (800, 600), (390, 844)):
             b.view(w, h); time.sleep(.5); b.ev("renderAttack()"); time.sleep(.8)
             dw = json.loads(b.ev(M) or '{}')
             bw_, pw_ = dw.get('band') or {}, (dw.get('odds') or {}).get('r') or {}
             barw, odw, fcw = dw.get('bar') or {}, dw.get('od') or {}, dw.get('fc') or {}
-            if not (barw and odw and fcw and pw_):
+            if not (barw and pw_):
                 check('at %sx%s the band can be measured' % (w, h), False, dw)
                 continue
-            gap_bar_text = odw['t'] - barw['b']
-            gap_lines = fcw['t'] - odw['b']
-            check('at %sx%s the force sentence clears the bar by >=4px' % (w, h), gap_bar_text >= 4,
-                  {'bar_bottom': barw['b'], 'text_top': odw['t'], 'gap': gap_bar_text})
-            check('at %sx%s the losses line clears the force sentence by >=1px' % (w, h), gap_lines >= 1,
-                  {'od_bottom': odw['b'], 'fc_top': fcw['t'], 'gap': gap_lines})
-            check('at %sx%s the losses line is inside the panel' % (w, h), fcw['b'] <= pw_['b'],
-                  {'fc_bottom': fcw['b'], 'panel_bottom': pw_['b']})
+            check('at %sx%s the band draws no force sentence or losses line' % (w, h),
+                  not (odw.get('h') or 0) and not (fcw.get('h') or 0),
+                  {'od_h': odw.get('h'), 'fc_h': fcw.get('h')})
+            check('at %sx%s the bar is drawn inside the panel' % (w, h),
+                  barw['t'] > pw_['t'] and barw['b'] < pw_['b'],
+                  {'bar': [barw['t'], barw['b']], 'panel': [pw_['t'], pw_['b']]})
             if w == 1280:
                 # the frame's own width: its bar sits 34px below the band's top and this is where that is held
                 check('at %sx%s the bar keeps ref01\'s 34px from the band top (+/-4)' % (w, h),
                       abs((barw['t'] - bw_['t']) - 34) <= 4, {'bar_top_in_band': barw['t'] - bw_['t']})
-            else:
-                # narrower than the frame: the band wraps and the bar moves, so the number is only that the bar is
-                # drawn inside the panel and above the sentence
-                check('at %sx%s the bar is drawn inside the panel, above the sentence' % (w, h),
-                      barw['t'] > pw_['t'] and barw['b'] < pw_['b'] and barw['b'] < odw['t'],
-                      {'bar': [barw['t'], barw['b']], 'panel': [pw_['t'], pw_['b']], 'text_top': odw['t']})
+        # and the two lines are behind the (i): the panel prints what the band used to carry
+        b.view(1280, 720); time.sleep(.4); b.ev("renderAttack()"); time.sleep(.6)
+        b.ev("SET73.info()"); time.sleep(.9)
+        panel = b.ev("(function(){var p=document.getElementById('p11band');return p?{t:(p.textContent||'').replace(/\\s+/g,' ').trim()}:null})()")
+        ptxt = (panel or {}).get('t') or ''
+        check('the (i) panel prints the force sentence the band used to carry',
+              ('attack force' in ptxt.lower()) or ('your power' in ptxt.lower()), ptxt[:140])
+        check('the (i) panel prints the losses line the band used to carry', 'losses' in ptxt.lower(), ptxt[:140])
+        b.ev("(function(){try{closeModal()}catch(e){}})()"); time.sleep(.3)
 
         # the screen still plays after all of it
         b.ev("closeMain&&closeMain()"); time.sleep(.4)

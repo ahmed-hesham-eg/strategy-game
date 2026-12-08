@@ -912,6 +912,19 @@ function flagInner(spec){ // 90x60
 const flagCache={};
 function flag(iso,w,h,extra){const C=(typeof CD!=='undefined')&&CD[iso];const spec=C?C.flag:genFlag(iso);const key=iso;
   return '<svg class="fl" viewBox="0 0 90 60" preserveAspectRatio="none" style="width:'+(w||90)+'px;height:'+(h||60)+'px;'+(extra||'')+'">'+flagInner(spec)+'</svg>'}
+/* DECISIONS 244: the band's flags are a cloth on a pole in ref40, not a flat rectangle. This is a second
+   drawing rather than a change to flag(): flag() is used on every country card, sheet and roster in the game,
+   and none of those frames asks for a pole. The cloth is flagInner() clipped to a wavy outline, so the flag's
+   own pattern is untouched - only its edge moves. Ids are numbered because the band draws two of these. */
+let _fpN=0;
+function flagPole(iso,w,h){const C=(typeof CD!=='undefined')&&CD[iso];const spec=C?C.flag:genFlag(iso);
+ const id='fpw'+(++_fpN);
+ return '<svg class="fl fp" viewBox="0 0 100 60" preserveAspectRatio="none" style="width:'+(w||41)+'px;height:'+(h||23)+'px;overflow:visible">'
+  +'<defs><clipPath id="'+id+'"><path d="M7 9q22-5 44 0t43-1v40q-21 5-43 0t-44 1z"/></clipPath></defs>'
+  +'<g clip-path="url(#'+id+')" transform="translate(7,6) scale(0.96,0.74)">'+flagInner(spec)+'</g>'
+  +'<path d="M3.6 7v51" stroke="#b8912f" stroke-width="2.4" stroke-linecap="round"/>'
+  +'<circle cx="3.6" cy="6" r="2.6" fill="#e8c063" stroke="#6b4c14" stroke-width=".7"/>'
+  +'</svg>'}
 function genFlag(iso){let h=0;for(const c of iso)h=(h*31+c.charCodeAt(0))>>>0;const ks=['R','W','B','G','Y','K','O','L'];const a=ks[h%8],b=ks[(h>>3)%8],c=ks[(h>>6)%8];const t=['h','v'][(h>>9)%2];return t+a+(b===a?'W':b)+(c===b?'K':c)}
 
 /* ---------- UNIT ART (viewBox 120x70) ---------- */
@@ -1770,7 +1783,11 @@ function atPower(){let p=0;UNITS.forEach(u=>p+=(AT.u[u.id]||0)*u.pw);return p}
    the power sent, so the figure has a visible cause in-game and is one constant to replace the day a frame settles
    it. The distance term that used to ride on top (p x 0.002 x days/900) is NOT restored: at twelve days it is 1.3%
    of the figure and the frame cannot say whether it exists. Iron and food are not charged. */
-function atCost(){const p=atPower();return{coins:Math.ceil(p*.01),oil:Math.ceil(p*.002)}}
+/* DECISIONS 244: the oil rate is the frame's own - 4,044 oil on 450,553 gold in ref40 is 0.8975% - and it
+   is taken from the same power number as the gold so the two charges cannot drift apart. The gold rule itself
+   is untouched; the 8.6x gap between the frame's gold figure and ours is a question about unit power values and
+   is logged as known and unexplained, not closed here. */
+function atCost(){const p=atPower();return{coins:Math.ceil(p*.01),oil:Math.ceil(p*.01*.008975)}}
 function atGo(){const p=atPower();if(!p){toast('Send at least one unit');return}const cs=atCost();if(!canPay(cs)){toast('Not enough '+(S.coins<cs.coins?'gold':'oil')+' for this attack');return}
   const f=fl(AT.iso);if(f.alliance||f.pact){if(!confirmBreak()){return}}
   pay(cs);const u={};UNITS.forEach(x=>{u[x.id]=AT.u[x.id]||0;S.units[x.id]-=u[x.id]});const d=atkDays(AT.iso);S.q.push({t:'attack',iso:AT.iso,u,left:d,call:S.callBonus});toast('Army marching on '+CD[AT.iso].name+': arrives in '+d+' days');closeMain();updHUD();try{drawMap()}catch(e){}}
@@ -1988,14 +2005,14 @@ function renderAttack(){const c=CD[AT.iso];
   /* ref01 measured: the band is three translucent dark rounded panels - the two flags with their names, the gold VS
      between them, and a third carrying the comparison bar with a circular (i) at the bar's right end. The rects, the
      fill and the bar are the frame's, scaled to the 81px band this screen keeps (DECISIONS 242). */
-  let h='<div class="atk"><div class="ahd"><div class="side">'+flag(MY,44,26)+'<span>United States</span></div><b class="vs">VS</b><div class="side">'+flag(AT.iso,44,26)+'<span>'+c.name+'</span></div><div class="odds"><div class="obarw"><div class="obar"><i id="atbar"></i><u></u></div><div class="ati" id="ati73" title="How this cost is worked out" onclick="if(window.SET73&&SET73.info)SET73.info()">i</div></div><div id="atodds"></div></div></div>'
+  let h='<div class="atk"><div class="ahd"><div class="side">'+flagPole(MY,41,23)+'<span>United States</span></div><b class="vs">VS</b><div class="side">'+flagPole(AT.iso,41,23)+'<span>'+c.name+'</span></div><div class="odds"><div class="obarw"><div class="obar"><i id="atbar"></i><u></u></div><div class="ati" id="ati73" title="How this cost is worked out" onclick="if(window.SET73&&SET73.info)SET73.info()">i</div></div><div id="atbandtext" style="display:none"><div id="atodds"></div></div></div></div>'
    +'<div class="ucols"><div class="ucol">'+L.map(row).join('')+'</div><div class="ucol">'+R.map(row).join('')+'</div></div>'
-   +'<div class="afoot"><div class="cost">Cost: <span id="atc1"></span><span id="atc2"></span></div><div class="btn teal" onclick="openMil()">Cancel</div><div class="btn gold two" id="atgo" onclick="atGo()">Attack<span class="sub">'+ic('clock',14)+atkDays(AT.iso)+' d.</span></div></div></div>';
+   +'<div class="afoot"><div class="cost">Cost: <span id="atc1"></span><span id="atc2"></span></div><div class="btn teal" onclick="openMil()">Cancel</div><div class="btn teal two" id="atgo" onclick="atGo()">Attack<span class="sub"><i class="bdg">'+ic('clock',14)+'</i>'+atkDays(AT.iso)+' d.</span></div></div></div>';
   fshow('attack',h,{full:1});setNav(null);atUpd()}
 function atUpd(){const c=CD[AT.iso],p=atPower()*(1+rbonus('war')+S.callBonus),d=c.army*1.25;const cs=atCost();
   $('#atc1').innerHTML=ic('coin',18)+fc(cs.coins);
   $('#atbar').style.width=Math.round(p/(p+d||1)*100)+'%';$('#atodds').textContent=p?'Your power '+fmt(p)+' vs '+fmt(d):'Pick units to send';
-  $('#atgo').className='btn two gold'}
+  $('#atgo').className='btn two teal'}
 /* ================= INIT ================= */
 measure();buildMap();initUI();setNav(null);updHUD();window.loadLand=function(){try{if(window.__ll)return;window.__ll=1;var up=function(id,src){var i=new Image();i.onload=function(){var e=document.getElementById(id);if(e)e.setAttribute('href',src)};i.src=src};up('landlo','assets/map/landbake.jpg');setTimeout(function(){up('seaov','assets/map/seaov.png')},1500)}catch(e){}};try{if(document.readyState==='complete')setTimeout(window.loadLand,1200);else window.addEventListener('load',function(){setTimeout(window.loadLand,1200)},{once:true})}catch(e){setTimeout(function(){window.loadLand()},1200)}
 /* ================= RESEARCH ================= */
@@ -7274,8 +7291,8 @@ const _au=atUpd;atUpd=function(){_au.apply(this,arguments);try{const n=need50w()
  if(n.p&&n.coins>have.coins)short.push('gold');
  if(n.p&&n.oil>(S.res.oil||0))short.push('oil');
  const c1=$('#atc1'),c2=$('#atc2');
- if(c1)c1.innerHTML='<span style="'+(n.p&&n.coins>have.coins?'color:#ff9a9a;font-weight:700':'')+'">'+ic('coin',18)+fc(n.coins)+'</span>';
- if(c2)c2.innerHTML='<span style="'+(n.p&&n.oil>(S.res.oil||0)?'color:#ff9a9a;font-weight:700':'')+'">'+ic('oil75',18)+fc(n.oil)+'</span>';
+ if(c1)c1.innerHTML='<span style="'+(n.p&&n.coins>have.coins?'color:#f17678;font-weight:700':'')+'">'+ic('coin',18)+fc(n.coins)+'</span>';
+ if(c2)c2.innerHTML='<span style="'+(n.p&&n.oil>(S.res.oil||0)?'color:#f17678;font-weight:700':'')+'">'+ic('oil75',18)+fc(n.oil)+'</span>';
  const od=$('#atodds');if(od)od.textContent=n.p?'Sent force '+fmt(n.p*(1+rbonus('war')+S.callBonus))+' vs their whole army '+fmt(CD[AT.iso].army*1.25):'Pick units to send';
  const go=$('#atgo');if(go){const off=!n.p||short.length;go.style.opacity=off?'.5':'';go.title=!n.p?'Pick at least one unit':short.length?'Short of '+short.join(', '):''}
  }catch(e){}};

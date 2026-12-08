@@ -120,3 +120,67 @@ html body .atk .afoot .cost span{gap:8px}
   html body .atk .afoot .cost{height:auto!important;min-height:34px!important;min-width:0!important;font-size:16px!important;flex:1 1 100%!important}
   html body .atk .afoot .cost svg.ic{width:24px!important;height:24px!important}
 }
+
+/* ---------- DECISIONS 244: ref40's own pixels - the row slider, the footer, the two buttons ----------
+   MEASURED (ref40, 1600x720, read at 1:1 against this sheet's own viewport, canvas x52..1599):
+     row groove   x196..792 (596 wide), y281..293 (13 tall), unfilled interior rgb(32,72,74)
+     groove fill  x201..761, y285..291 (7 tall), rgb(83,222,69): from the groove's left edge to the knob
+     knob         30x18 of gold ink, so its centre runs from left+15 to right-15 and the fill stops where it starts
+     number box   interior rgb(255,242,216), plain: the frame has no green on the box at all
+     footer band  y615..720 (105 tall), flat rgb(63,53,64), no gold rule across its top
+     Cancel       x961..1152 (192 with its rim, 188 inside), 74 tall, teal rgb(61,135,122) in a gold rim
+     Attack       x1293..1464 (172 with its rim, 167 inside), 75 tall, the same teal
+     badge        inside Attack under the word, 79x24: a red disc then "7 d."
+   The green on the number box was ours and it is gone; the box is the frame's cream and the fill is in the groove.
+   The frame's device numbers are divided by 1.25 here, the factor this sheet's own layout is drawn at against a
+   1548x720 canvas (DECISIONS 242): 188x74 becomes 150x59, 167x75 becomes 134x60, 79x24 becomes 63x19, and the
+   105px footer band becomes 84.
+   One ratio drives both: the knob is placed by the input's own value/max, and fill() writes that same ratio as
+   --pf, the length the groove's gradient paints to. The knob's width is declared once, here as --tw, and fill()
+   reads it back rather than keeping a second copy of the same idea. */
+html body .atk .urow input[type=range]{--tw:24px;--pf:0px;-webkit-appearance:none;appearance:none;background:none;
+  height:16px;border:0;padding:0;margin:0}
+html body .atk .urow input[type=range]::-webkit-slider-runnable-track{height:11px;border-radius:6px;
+  border:1px solid #16393b;
+  background:linear-gradient(to right,#53de45 0,#53de45 var(--pf,0px),#20484a var(--pf,0px),#20484a 100%);
+  /* the frame's green band is 7 of its 13px groove with the teal showing above and below it, so the two insets
+     cut the fill down to the band's height and leave the groove's own colour at its edges */
+  box-shadow:inset 0 2px 0 #20484a,inset 0 -2px 0 #20484a}
+html body .atk .urow input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:var(--tw);height:var(--tw);
+  margin-top:-8px;border-radius:50%;border:1px solid #5a3a08;
+  background:radial-gradient(circle at 38% 32%,#fbe8a8,#e0b44a 52%,#8a6a1e 100%);
+  box-shadow:0 1px 2px rgba(0,0,0,.5)}
+/* the band's two text lines are behind the (i) now: #atbandtext holds them off the layout and SET73.info()
+   prints them, so the third panel is centred on the bar the way the frame's is */
+html body .atk .ahd .odds{justify-content:center;gap:0}
+html body .atk .ahd .obarw{margin:0}
+/* the signer line is off this screen. It was 20px of the 101 between the band's top and the roster's first card,
+   and the roster stays at the frame's 101: .ucols takes that 20 back rather than the roster drifting up. */
+html body .atk .p97sign{display:none!important}
+html body .atk .ucols{margin-top:20px}
+/* the footer: flat rgb(63,53,64), no gold rule, the frame's own band height */
+html body .atk .afoot{background:#3f3540;border-top:0;min-height:84px;height:auto;padding:0 14px;gap:14px;box-shadow:none}
+html body .atk .afoot .cost{margin-right:auto}
+/* Cancel 188x74 and Attack 167x75, both teal rgb(61,135,122) in a gold rim; the badge 79x24 inside Attack */
+html body .atk .afoot .btn.teal,html body .atk .afoot #atgo{height:59px!important;min-width:0!important;
+  border:2px solid #c9a24a!important;border-radius:7px;background:#3d877a!important;
+  box-shadow:0 0 0 1px #241a10,0 3px 5px rgba(0,0,0,.45)!important;font-size:21px;
+  text-shadow:0 2px 2px rgba(0,0,0,.55)}
+html body .atk .afoot .btn.teal{width:150px!important;flex:0 0 150px!important}
+html body .atk .afoot #atgo{width:134px!important;flex:0 0 134px!important;height:60px!important;padding-top:3px!important;
+  display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+html body .atk .afoot #atgo .sub{width:63px;height:19px;display:flex;align-items:center;justify-content:center;gap:3px;
+  font-size:12px;font-weight:700;line-height:1}
+html body .atk .afoot #atgo .sub .bdg{width:13px;height:13px;border-radius:50%;background:#b8402f;flex:none;
+  display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+html body .atk .afoot #atgo .sub .bdg svg{width:9px;height:9px}
+/* phone: the frame is a 1280/1600 layout with no phone of its own, so the two buttons keep the room they had */
+@media (max-width:700px){
+  html body .atk .afoot{flex-wrap:wrap;min-height:0;padding:6px 8px;gap:8px}
+  html body .atk .afoot .btn.teal,html body .atk .afoot #atgo{width:auto!important;flex:1 1 0!important;height:56px!important;font-size:18px}
+  html body .atk .ucols{margin-top:0}
+  html body .atk .urow input[type=range]{--tw:22px}
+}
+
+/* the two band lines print in the (i) panel as a full-width row above the columns, not as a fourth grid cell */
+html body #p11grid>#p11band{grid-column:1/-1;white-space:normal;margin:0 0 6px}

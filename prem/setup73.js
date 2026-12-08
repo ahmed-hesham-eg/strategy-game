@@ -101,10 +101,20 @@ function fill(){
   var i=r.querySelector('.numin'),id=i&&i.getAttribute('id').replace(/^an_/,'');
   if(!i||!id)return;
   var have=Math.max(0,S.units[id]||0),v=Math.max(0,Math.min(have,+i.value||0));
-  var pct=have>0?Math.round(v/have*100):0;
-  i.style.background='linear-gradient(to right,#4ccf5a '+pct+'%,#fff0 '+pct+'%)';
-  i.style.backgroundImage='linear-gradient(to right,#4ccf5a '+pct+'%,#fff0 '+pct+'%)';
-  i.style.backgroundColor='#f7eed6';
+  /* DECISIONS 244: ref40's green is a fill inside the groove, running from the groove's left edge to the knob,
+     and its number box is plain cream (255,242,216). The green was ours, on the box; it is gone from the box and
+     painted into the groove instead. One ratio drives both: the knob is placed by the input's own value/max, and
+     --pf is that same ratio turned into the length the groove's gradient paints to, so the paint and the knob
+     cannot disagree. --tw is the knob's width, declared once in prem/deploy75.css and read back here rather than
+     kept as a second copy; (width - tw) is the knob's travel and half of it is where the knob's centre sits. */
+  i.style.background='';i.style.backgroundImage='';i.style.backgroundColor='#fff2d8';
+  var sl=r.querySelector('input[type="range"]');
+  if(sl){
+   var tw=parseFloat(getComputedStyle(sl).getPropertyValue('--tw'))||26;
+   var W=sl.clientWidth||0,len=0;
+   if(v>0&&have>0&&W>tw)len=Math.round(Math.min(1,v/have)*(W-tw)+tw/2);
+   sl.style.setProperty('--pf',len+'px');
+  }
   /* the ceiling is the army you own, so it is printed under the row and the step arrow dims at it; the
      green fill keeps its own meaning - a share of what you hold - and is not used as the ceiling signal */
   var uu=(typeof UBYID!=='undefined'&&UBYID[id])||null,top=v>=have,full=have>0&&v>=have,nb=r.querySelector('.upbtn');
@@ -115,8 +125,6 @@ function fill(){
      the ceiling and nothing is spent reaching it, so it was invention holding 23px of every row. The ceiling still
      works the same way - the count field is capped at what you hold and the step arrow dims at it, below. */
  });
- var rb=document.getElementById('atrush73');
- if(rb)rb.innerHTML=ic('gem',16)+'<b style="font-size:12px">'+window.SET73.price()+'</b>';
 }
 function decorate(){
  var f=document.querySelector('.atk .afoot');if(!f)return;
@@ -126,17 +134,6 @@ function decorate(){
     both read deployIso() - it is simply no longer re-offered here. The two buttons that lived in that strip are
     OURS, not the frame's, and they do something: the gem rush and the cost explanation. They move into the
     footer beside Cancel and Attack rather than leaving with the strip. */
- if(!document.getElementById('atrush73')){
-  var rush=document.createElement('div');
-  rush.className='btn gold';rush.id='atrush73';rush.title='Send the army at once';
-  rush.style.cssText='height:44px;min-width:64px;font-size:12px;display:flex;align-items:center;justify-content:center;gap:4px';
-  rush.onclick=function(){SET73.rush()};
-  /* The (i) moved to the band, where ref01 draws it: renderAttack() now prints it inside the third panel and it
-     calls SET73.info() from there, so this file no longer builds a second one in the footer. Two controls for one
-     explanation is the defect that put the deployment point on this screen twice. */
-  var cancel=[].slice.call(f.querySelectorAll('.btn')).filter(function(x){return /Cancel/.test(x.textContent)})[0];
-  if(cancel&&cancel.parentNode)cancel.parentNode.insertBefore(rush,cancel);else f.appendChild(rush)
- }
  var b=f.querySelector('#atgo');
  /* The Attack button asks before it pays: a real tap on it opens the confirmation. atGo() itself is left
     alone, so every test harness and gate that orders an attack by calling it still gets the plain chain. */
@@ -211,7 +208,13 @@ function info(){
  var parts=UNITS.filter(function(u){return (AT.u[u.id]||0)>0});
  var s=sumOf();
  var h='<div class="bn"><span>Attack cost</span></div><div class="mbody" id="p11body" style="max-height:56vh;overflow:auto"><div id="p11grid">'
-  +'<p class="pt" style="font-size:11px">Two charges, both taken when the army marches: gold at 1% of the units you send times their values, and oil at 0.2% of that same sum. No iron and no food comes off the stock.</p>'
+  +(function(){var a=document.getElementById('atodds'),b=document.getElementById('p3fc'),t=[];
+     if(a&&a.textContent.trim())t.push('<b>'+a.textContent.trim()+'</b>');
+     if(b&&b.innerHTML.trim())t.push(b.innerHTML);
+     /* the band carries no type in either of the frames (DECISIONS 236, 244): the force sentence and the losses
+        line live here, behind the (i), instead of over the comparison bar */
+     return t.length?'<p class="pt" id="p11band" style="font-size:11px">'+t.join(' ')+'</p>':''})()
+  +'<p class="pt" style="font-size:11px">Two charges, both taken when the army marches: gold at 1% of the units you send times their values, and oil at 0.8975% of that same gold figure - the frame\'s own rate, 4,044 oil on 450,553 gold. No iron and no food comes off the stock.</p>'
   +'<div class="p11rows">'
   +(parts.length?parts.map(function(u){return '<div class="row" style="height:22px;font-size:11px;white-space:nowrap"><span>'+u.n+' '+fmt(AT.u[u.id])+' \u00d7 '+u.pw+' = '+fmt(AT.u[u.id]*u.pw)+'</span></div>'}).join('')
      +'<div class="row" style="height:22px;font-size:11px;white-space:nowrap"><b>Sum '+fmt(s)+'</b></div>'
@@ -231,7 +234,7 @@ function info(){
      in force. This paragraph states the base values and says so, because a list typed from u.pw would freeze whatever
      the researching player happened to hold and read wrong in every other save - which is exactly how the typed
      version came to say 2 and 23 while the row above it showed 2.4 and 23.92. */
-  +'<p class="pt" id="p11prices" style="font-size:11px">The values are the ones MA 3 prints on its unit cards - Infantry 2, Cannons 23, APC 53, Helicopters 144, Bombers 257 - raised by unit research, so the rows show the value in force. Tanks is 91 here and the one frame we have reads 100 with a digit hidden, so we claim neither. The formula is ours: the footage does not show how MA 3 computes its cost, and there the cost rose while the troops fell. MA 3 also prints a second figure beside its gold; we cannot identify it, so this build charges gold only.</p>'
+  +'<p class="pt" id="p11prices" style="font-size:11px">The values are the ones MA 3 prints on its unit cards - Infantry 2, Cannons 23, APC 53, Helicopters 144, Bombers 257 - raised by unit research, so the rows show the value in force. Tanks is 91 here and the one frame we have reads 100 with a digit hidden, so we claim neither. The formula is ours: the footage does not show how MA 3 computes its cost, and there the cost rose while the troops fell. The frame\'s second figure carries an amber droplet and is charged here as oil, at the frame\'s own rate of 0.8975% of the gold figure.</p>'
   +'</div></div><div class="mfoot"><div class="btn green" style="height:44px;min-width:90px" onclick="closeModal()">Close</div></div>';
  fmodal(mdl(h,'min(480px,calc(100% - 16px))'));
 }
@@ -246,7 +249,7 @@ function placeAlert11(){try{
  if(!el)return;
  var shown=getComputedStyle(el).display!=='none';
  var od=atk?atk.querySelector('.odds'):null;
- var sub=od?od.lastElementChild:null;
+ var sub=null;if(od){var ch=od.children;for(var k=ch.length-1;k>=0;k--){if(ch[k].getBoundingClientRect().height>0){sub=ch[k];break}}if(!sub)sub=od}
  if(!shown||!od||!sub){
    if(el.getAttribute('data-p11')){el.setAttribute('style',el.getAttribute('data-p11'));el.removeAttribute('data-p11')}
    return}
