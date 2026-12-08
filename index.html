@@ -3949,7 +3949,11 @@ const TIPS10=()=>{const pd=perDay(),I=ident9()||{};return[
  ['head','Population','People of your country: '+fmt(S.pop)+' ('+fc(S.pop)+'). Grows with food, health and approval. Supplies workers and soldiers.'],
  ['coin','Treasury','Money: '+fmt(S.coins)+' ('+fc(S.coins)+'). Income '+(pd.coins>=0?'+':'-')+fmt(Math.abs(Math.round(pd.coins)))+' per day. Taxes, trade and exports add. Buildings, army and aid spend it.']]};
 function decor10(){try{const cs=document.querySelectorAll('#topin .cnt'),T=TIPS10(),ch=S.chg10||{};const keys=['gems','iron','wood','pop','coins'];
- cs.forEach((e,i)=>{if(!T[i])return;e.setAttribute('data-tip',i);e.querySelectorAll('.chg').forEach(x=>x.remove());const v=ch[keys[i]];if(v){const m=document.createElement('em');m.className='chg '+(v>0?'up':'dn');m.textContent=v>0?'\u25B2':'\u25BC';e.appendChild(m)}});
+ /* map36: the top bar carries no trailing change arrow. ref36's population pill ends at "+1.8k" and none of
+    its goods chips carry one, because the leading triangle already carries the trend; ours appended a second
+    arrow after every value. The .chg nodes are still removed here so an old save's markup cannot survive, and
+    the #stat .sc loop below is untouched - no frame settles those. */
+ cs.forEach((e,i)=>{if(!T[i])return;e.setAttribute('data-tip',i);e.querySelectorAll('.chg').forEach(x=>x.remove())});
  const sc=document.querySelectorAll('#stat .sc'),ST=[['bolt','Electricity','Power made / power used. If use is higher, mines and factories slow down and people get angry.','pw'],['head','Workers','Share of jobs that have workers. Falls when population or health spending is too low.',null],['smile','Approval','Approval among the people. Food, power, jobs, taxes and your decisions move it. Below 40% expect protests.','appr']];
  sc.forEach((e,i)=>{if(!ST[i])return;e.setAttribute('data-stip',i);e.querySelectorAll('.chg').forEach(x=>x.remove());const v=ST[i][3]?ch[ST[i][3]]:0;if(v){const m=document.createElement('em');m.className='chg '+(v>0?'up':'dn');m.textContent=v>0?'\u25B2':'\u25BC';e.appendChild(m)}})}catch(e){}}
 const _uh10=updHUD;updHUD=function(){_uh10();decor10();badge10()};
