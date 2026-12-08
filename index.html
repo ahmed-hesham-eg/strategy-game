@@ -11679,6 +11679,41 @@ if(_oc&&!_oc._grid){var w=function(){var r=_oc.apply(this,arguments);try{if(wide
 document.addEventListener('keydown',function(e){if(e.key==='Escape')cabBack()});
 }catch(e){console.error('cabgrid1',e)}})();
 </script>
+<script>
+/* The teal back control on the map chrome. ref02, ref11 and ref29 all show it in the same place: a 58 x 66
+   dark plate at design 1094,139 carrying a 50 circle with a pale left arrow. It is chrome, it floats above an
+   open panel's right border, and it exists only while a panel is open. Pressing it calls backOne(), the same
+   path the dialog's own X uses, so there is one back behaviour and not two. Below 700px it is hidden by an
+   explicit width guard rather than by the phone's markup happening not to match the open test. */
+(function(){try{
+ if(document.getElementById('bkchip'))return;
+ var st=document.createElement('style');st.id='bkchip1';
+ st.textContent='#bkchip{position:absolute;left:1094px;top:139px;width:58px;height:66px;display:none;z-index:9000;border-radius:9px;background:linear-gradient(#413038,#372833);box-shadow:0 2px 5px #0005,inset 0 0 0 1px #4a3742}'+
+ '#bkchip.on{display:block}'+
+ '#bkchip .bkface{position:absolute;left:4px;top:8px;width:50px;height:50px;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 34% 30%,#75A09B 0%,#417C78 42%,#3B8278 100%);box-shadow:0 0 0 2px #8E8574,0 2px 4px #0006,inset 0 1px 0 #ffffff33;display:flex;align-items:center;justify-content:center}'+
+ '#bkchip .bkface:active{filter:brightness(.92)}'+
+ '#bkchip svg{width:30px;height:30px;display:block;fill:#CFEEE9}'+
+ '@media (max-width:699px){#bkchip,#bkchip.on{display:none!important}}';
+ document.head.appendChild(st);
+ var d=document.createElement('div');d.id='bkchip';
+ d.innerHTML='<div class="bkface" role="button" tabindex="0" aria-label="Back" onclick="backOne()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();backOne()}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18 4 6 16l12 12 3.2-3.2L13 16 21.2 7.2z"/></svg></div>';
+ var root=document.getElementById('root')||document.body;root.appendChild(d);
+ window.__bk={n:0,t:0};
+ function isOpen(){try{
+   if(document.querySelector('.ov'))return true;
+   var f1=document.getElementById('f1'),f2=document.getElementById('f2');
+   if(f1&&f1.style.display!=='none'&&f1.innerHTML.trim())return true;
+   if(f2&&f2.style.display!=='none'&&f2.innerHTML.trim())return true;
+   return false}catch(e){return false}}
+ function sync(){var t0=performance.now();d.classList.toggle('on',isOpen());window.__bk.n++;window.__bk.t+=performance.now()-t0}
+ window.bkSync=sync;
+ /* one observer for the overlay being inserted or removed anywhere in the canvas, and the two panel layers'
+    style/innerHTML, rather than an attribute watch across the whole subtree */
+ new MutationObserver(sync).observe(root,{childList:true,subtree:true});
+ ['f1','f2'].forEach(function(id){var el=document.getElementById(id);if(el)new MutationObserver(sync).observe(el,{childList:true,attributes:true,attributeFilter:['style']})});
+ sync();
+}catch(e){console.error('bkchip',e)}})();
+</script>
 <script>/* pk-armyfan: the Army roster takes ref02's grid and ref11's medallion fan.
    Every number here was read off the two frames (1280x576 files; design = (x-41)/0.968, canvas 1280x595):
      dialog 916 x 451, that is 71.6vw by 75.8vh, and the frame has no title bar: its roster starts at the panel's top edge
