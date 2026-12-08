@@ -9,7 +9,6 @@
 .dlg.sheet{overflow-y:auto;overflow-x:hidden}
 .dlg.sheet>.bn{position:sticky!important;top:0;z-index:3;min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;padding-right:calc(var(--ui70-sp)*9);box-sizing:border-box;background:linear-gradient(180deg,#1f5a43,#0f3f2e)}
 .dlg.sheet>.bn .d3btn{position:absolute;right:6px!important;top:50%;bottom:auto;transform:translateY(-50%);margin:0;z-index:4}
-.dlg.sheet>.pg50{position:sticky;top:44px;z-index:2;margin:0!important;padding:2px 0;background:#dcc89b;box-shadow:0 2px 3px #0004}
 .dlg.sheet>.sbody{flex:none;overflow:visible;min-height:0;overscroll-behavior:auto}
 .dlg.sheet>.stats,.dlg.sheet>.p3war{flex-wrap:wrap}
 /* scroll hint: soft fade at the bottom edge when more content below */
@@ -17,21 +16,17 @@
 .ui70-more::after{content:"";position:sticky;display:block;bottom:0;left:0;right:0;height:14px;margin-top:-14px;pointer-events:none;background:linear-gradient(180deg,#0000,#0006)}
 @media (max-height:430px){
   .dlg.sheet>.stats{padding:2px 0}
-  .dlg.sheet>.p3war,.dlg.sheet>.pg50{gap:6px}
+  .dlg.sheet>.p3war{gap:6px}
 }
 /* sheet header compaction: War/More and Trade/Declare share one line; tabs pinned */
 .dlg.sheet{flex-direction:row;flex-wrap:wrap;align-content:flex-start}
 .dlg.sheet>*{flex:0 0 100%;box-sizing:border-box}
 .dlg.sheet>.p3war{flex:0 0 auto;width:auto;margin:0}
-.dlg.sheet>div:has(>.war50){flex:1 1 0;min-width:0;display:flex;gap:6px;margin:0;padding:0 4px}
-.dlg.sheet>div:has(>.war50)>.btn{flex:1 1 0;min-width:0;width:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dlg.sheet>.pg50{flex:0 0 100%}
 .dlg.sheet>.sbody{min-width:0;width:100%;max-width:100%}
 .dlg.sheet>.bn .d3btn{right:52px!important}
 /* close button pinned: same place, never scrolls away */
 .dlg.sheet>.xb{position:sticky!important;top:6px!important;right:auto!important;order:-1;flex:0 0 44px!important;width:44px;height:44px;margin:0 6px -44px auto!important;z-index:6}
 /* compact header v2: only title bar + close stay pinned (44px); stats, actions and tabs scroll away so content gets the height */
-.dlg.sheet>.pg50{position:static!important;margin:0!important;padding:0 0 2px;box-shadow:none;background:none}
 /* Windows whose list had a hard-coded inline height (country picker: 130px at 360px tall). The list takes the remaining window height. */
 .dlg.mdl>.sbody[style*="height"]{height:auto!important;flex:1 1 auto!important;min-height:96px;margin-bottom:0!important;overscroll-behavior:contain}
 .dlg.mdl:has(>.sbody[style*="height"]){overflow:hidden}

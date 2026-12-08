@@ -756,7 +756,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
-<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261209800000"><script src="prem/early60.js?v=20261209800000"></script><!--/early60-->
+<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261209900000"><script src="prem/early60.js?v=20261209900000"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
@@ -7376,8 +7376,6 @@ window.resume50=function(n){S.speed=n;clearInterval(window._tm);if(n)window._tm=
 /* fix50: tapping the red border-crisis chip explains the warning */
 document.addEventListener('click',function(e){const t=e.target&&e.target.closest&&e.target.closest('#ten27');if(!t||!t._x||t._x.k!=='ten')return;e.stopImmediatePropagation();e.preventDefault();try{const y=t._x,c=CD[y.iso];infoModal('Border crisis: '+c.name,'<p class="pt">'+c.name+' has moved troops near your border and is warning you. Relations are '+Math.round(S.rel[y.iso])+'. Raise them to 45 or more within '+y.l+' days (gifts, Improve Relations, a pact or an embassy) and the crisis ends.</p><p class="pt">If the days run out with relations still low, relations fall by 10 and a later crisis can lead to war.</p><div class="btn green" style="margin:6px auto;width:60%;text-align:center" onclick="closeModal();openLeader26(\''+y.iso+'\')">Talk to their leader</div>','doc')}catch(x){}},true);
 /* fix50: Declare war is reachable from the first page of every country sheet, next to the Trade button */
-setInterval(function(){try{if(typeof SH==='undefined'||!SH||!SH.iso||SH.iso===MY||S.cap[SH.iso])return;const t=[...document.querySelectorAll('.btn.gold')].find(x=>/tradeWith50/.test(x.getAttribute('onclick')||''));if(!t||t.parentNode.querySelector('.war50'))return;const p=t.parentNode;p.style.display='flex';p.style.gap='6px';t.style.flex='1';
- p.insertAdjacentHTML('beforeend','<div class="btn war50" style="flex:1;text-align:center;background:linear-gradient(#b02a2a,#7a1414);color:#fff" onclick="actClick(\'attack\')">Declare war on '+CD[SH.iso].name+'</div>')}catch(e){}},400);
 /* fix50: deployment point only offers the player's own capital and captured capitals; no US list, no stray hammer button */
 (function(){try{
 function depList50(){const l=[];try{l.push(CD[MY].cap)}catch(e){}try{Object.keys(S.cap||{}).forEach(i=>{if(S.cap[i]&&CD[i]&&CD[i].cap&&l.indexOf(CD[i].cap)<0)l.push(CD[i].cap)})}catch(e){}return l}
@@ -7463,12 +7461,6 @@ const _ra2=renderAttack;renderAttack=function(){const r=_ra2.apply(this,argument
 (function(){try{const st=document.createElement('style');st.textContent='.sbody>.ugrid{margin-top:10px}';document.head.appendChild(st)}catch(e){}})();
 /* fix50 (tester 8): at war the sheet offers peace, ceasefire has a price and can be refused, hint names real tiles, sheet pages reachable, camera stays on the target */
 (function(){try{
-setInterval(function(){try{if(typeof SH==='undefined'||!SH||!SH.iso||SH.iso===MY||S.pick)return;const t=[...document.querySelectorAll('.btn.gold')].find(x=>/tradeWith50/.test(x.getAttribute('onclick')||''));if(!t)return;const p=t.parentNode;
- if(!p.parentNode.querySelector('.pg50')){const nm=[['Diplomacy',0],['Hostile',1],['Gifts',2]];p.insertAdjacentHTML('afterend','<div class="pg50" style="display:flex;gap:6px;justify-content:center;margin:4px 0">'+nm.map(function(x){return '<span class="btn '+(SH.pg===x[1]?'gold':'green')+'" style="font-size:11px;height:22px;line-height:20px;min-height:0;padding:0 10px" onclick="sheetPage('+x[1]+')">'+x[0]+'</span>'}).join('')+'</div>')}
- const atw=typeof war47of==='function'&&war47of(SH.iso);const w=p.querySelector('.war50');
- if(atw&&!t._tw50){t._tw50=1;t.textContent='Trade is stopped while at war';t.style.opacity='.5';t.style.filter='grayscale(.8)';t.setAttribute('onclick',"toast('Trade is stopped while at war')")}
- if(atw&&w&&!w._pc50){w._pc50=1;w.textContent='Offer peace to '+CD[SH.iso].name;w.setAttribute('onclick',"openPeace47('"+SH.iso+"')");w.style.background='linear-gradient(#2a7a3a,#175024)'}
- if(atw&&!p.parentNode.querySelector('.atw50'))p.insertAdjacentHTML('beforebegin','<div class="atw50" style="text-align:center;margin:2px 0"><span style="background:#8a0c0c;color:#fff;border-radius:10px;padding:1px 10px;font:700 11px system-ui">At war</span></div>')}catch(e){}},400);
 const _pc=peace47;peace47=function(i,k){try{if(k==='cease'){const r=war47of(i),w=w47();if(r){const strong=r.role==='att'?r.front<10:r.occ>=40;const losing=r.role==='att'?r.front<30:r.occ>=20;
  if(strong&&S.day-r.d0<20){const why=CD[i].name+' refused. They are winning and not tired of war yet. Try after '+(function(n){const d=new Date(Date.UTC(2025,10,24+n));return (function(z){return z(d.getUTCMonth()+1)+'-'+z(d.getUTCDate())+'-'+d.getUTCFullYear()})(function(n){return(n<10?'0':'')+n})})(r.d0+20)+' or when the front moves.';try{const pp=document.querySelector('.mdl .pt');if(pp){pp.innerHTML='<b style="color:#a81818">'+why+'</b>'}}catch(e){}toast(why);return}
  if(losing){const fee=Math.round(S.coins*.08);S.coins-=fee;w.rep=Math.max(0,w.rep-5);setTimeout(function(){toast('Ceasefire signed. You paid '+fmt(fee)+' coins and lost 5 reputation.')},300)}}}}catch(e){}const rr=_pc.apply(this,arguments);try{if(k==='cease'&&!war47of(i))setTimeout(function(){toast('Ceasefire signed. The war with '+CD[i].name+' is over.')},400)}catch(e){}try{setTimeout(function(){if(typeof SH!=='undefined'&&SH&&SH.iso===i&&document.querySelector('.sheet'))renderSheet()},80)}catch(e){}return rr};
@@ -7713,7 +7705,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261209800000';
+window.BUILD50='20261209900000';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -8113,7 +8105,7 @@ function regGo(){
  }).catch(function(){})}
 function notes(){try{
  if(/^#/.test(location.hash))return;
- var NB=(typeof BUILD50!=='undefined')?String(BUILD50):'20261209800000';
+ var NB=(typeof BUILD50!=='undefined')?String(BUILD50):'20261209900000';
  var seen=null;try{seen=localStorage.getItem('wsSeenBuild')}catch(e){}
  if(seen===NB)return;
  if(!seen){try{localStorage.setItem('wsSeenBuild',NB)}catch(e){}return}
@@ -8245,7 +8237,7 @@ window.addEventListener('load',function(){var t0=Date.now(),go=false;
 
 
 
-<!--map3--><script src="map3/map3.js?v=20261209800000"></script><script src="map3/dossier3.js?v=20261209800000"></script><script src="map3/fix3.js?v=20261209800000"></script><!--/map3-->
+<!--map3--><script src="map3/map3.js?v=20261209900000"></script><script src="map3/dossier3.js?v=20261209900000"></script><script src="map3/fix3.js?v=20261209900000"></script><!--/map3-->
 
 
 
@@ -9204,18 +9196,18 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END--><script src="prem/p3.js?v=20261209800000"></script>
-<script src="prem/nuc65.js?v=20261209800000"></script>
-<script src="prem/res71.js?v=20261209800000"></script>
-<script src="prem/battle73.js?v=20261209800000"></script>
-<script src="prem/setup73.js?v=20261209800000"></script>
-<script src="prem/occ74.js?v=20261209800000"></script>
+</script><!--L4-END--><script src="prem/p3.js?v=20261209900000"></script>
+<script src="prem/nuc65.js?v=20261209900000"></script>
+<script src="prem/res71.js?v=20261209900000"></script>
+<script src="prem/battle73.js?v=20261209900000"></script>
+<script src="prem/setup73.js?v=20261209900000"></script>
+<script src="prem/occ74.js?v=20261209900000"></script>
 
 
 
 
 
-<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261209800000"><script src="prem/ui70.js?v=20261209800000"></script><!--/UI70-->
+<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261209900000"><script src="prem/ui70.js?v=20261209900000"></script><!--/UI70-->
 
 
 
@@ -10024,7 +10016,7 @@ if(location.hash==='#sc9a'){setTimeout(()=>{const out={err:[]};try{
 </script>
 <script>/* M1 HUD collapse (MA3 parity): 14 controls on the map. Everything else lives in Menu or its own hub. */
 (function(){try{
-var st=document.createElement('style');st.id='m1css';st.textContent='#p3xbtn,#rmbtn,#cmbtn,#tlbtn,#dep34,#hudl .fb:not(:first-child):not([onclick="openRocket()"]),#hudr .fb:not([onclick="claimGift()"]):not([onclick="openNews()"]),#bl .qb:not([onclick="openMenu()"]):not([onclick="openResearch()"]){display:none!important}.mdl:has(.trsel) .tr50{display:none!important}.mdl:has(.trsel) .row.clk{padding-top:2px!important;padding-bottom:2px!important;min-height:0!important;margin:2px 0!important}.mdl:has(.trsel) .qrow{margin:2px 0!important;height:auto!important;min-height:44px;overflow:visible!important}.mdl:has(.trsel) .mrows{height:auto!important;max-height:none!important;overflow:visible!important}.mdl:has(.trsel) .upbtn{height:36px!important}.mdl:has(.trsel) .pwarn{padding:2px 8px!important;margin:2px 0!important;font-size:11px}.mdl:has(.trsel) .trsel{margin-bottom:0}.sbody:has(>.rgrid)::after,.sbody:has(>.ugrid)::after,.sbody:has(.govgrid22)::after{display:none!important}@media (max-width:760px){#bot #nav{left:100px!important;gap:3px!important}#bot #nav .rb22{width:40px!important;height:40px!important}}@media (max-height:400px){.govdlg .govgrid22[style*="repeat(2"] .gart{height:48px!important}.govdlg .govgrid22[style*="repeat(2"] .gcard22 small{display:none}body .rgrid .rimg{height:44px!important}body .rgrid .rimg svg{height:84px!important;margin-top:-20px}body .rgrid .rstrip{height:30px!important}.ui70-more::after{height:8px!important;margin-top:-8px!important;background:linear-gradient(180deg,#0000,#0003)!important}}#rad4{position:fixed;inset:0;z-index:300;background:#0005}#rad4 .rc{position:absolute;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;border:4px solid #d9b24a;background:radial-gradient(#f6ecd0,#cdb27a);box-shadow:0 0 0 3px #4a3410,0 4px 10px #000a;display:flex;align-items:center;justify-content:center;overflow:hidden}#rad4 .rb{position:absolute;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;border:3px solid #d9b24a;background:linear-gradient(#2f8a74,#1c5a4a);box-shadow:0 0 0 2px #14352c,0 3px 6px #000a;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;cursor:pointer;font:700 8px system-ui,sans-serif}#rad4 .rb svg{width:22px;height:22px}#rad4 .rn{position:absolute;transform:translateX(-50%);font:700 12px Georgia,serif;color:#fff;text-shadow:0 1px 3px #000;white-space:nowrap}.dlg.sheet .acard>.why,.dlg.sheet .acard>.p3pendtag,.dlg.sheet .p3war,.dlg.sheet .pg50,.dlg.sheet div:has(>.war50),.dlg.sheet .p3embtag{display:none!important}.dlg.sheet .acard>.cap+div{margin:2px 0 5px!important}.dlg.sheet .sbody{padding-bottom:6px!important}.dlg.sheet .bn{position:relative;padding:0 62px!important;min-height:34px}.dlg.sheet .bn>svg{display:none}.dlg.sheet .bn .m3fl{position:absolute;top:-6px;width:56px;height:38px;filter:drop-shadow(0 2px 2px #0008)}.dlg.sheet .bn .m3fl svg{width:100%;height:100%}.dlg.sheet .bn .m3l{left:-4px}.dlg.sheet .bn .m3r{right:32px}.dlg.sheet .sbody .row{padding-top:2px!important;padding-bottom:2px!important;min-height:0!important;margin:3px 0!important}.dlg.sheet .agrid{gap:6px 8px;padding-top:2px}.dlg.sheet .agrid .th{aspect-ratio:auto!important;height:54px!important}.dlg.sheet .agrid .cap{min-height:20px!important;font-size:11px}.dlg.sheet .stats{justify-content:center}.sbody:has(>.rgrid){padding-bottom:4px!important;margin-bottom:6px!important}.rgrid .rimg{height:60px!important;overflow:hidden}.rgrid .rimg svg{height:84px!important;margin-top:-12px}.sbody:has(>.ugrid){padding-bottom:4px!important;margin-bottom:6px!important}.sbody>.ugrid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px!important;margin-top:4px!important}.sbody>.ugrid .uart>div{width:100%!important;max-width:84px}.sbody>.ugrid .bname{font-size:11px!important}.govdlg .govgrid22[style*="repeat(2"]{grid-template-columns:repeat(4,1fr)!important}.govdlg .govgrid22[style*="repeat(2"] .gart{height:64px!important}.govdlg .govgrid22[style*="repeat(2"] .gcard22 small{font-size:10px}';document.head.appendChild(st);
+var st=document.createElement('style');st.id='m1css';st.textContent='#p3xbtn,#rmbtn,#cmbtn,#tlbtn,#dep34,#hudl .fb:not(:first-child):not([onclick="openRocket()"]),#hudr .fb:not([onclick="claimGift()"]):not([onclick="openNews()"]),#bl .qb:not([onclick="openMenu()"]):not([onclick="openResearch()"]){display:none!important}.mdl:has(.trsel) .tr50{display:none!important}.mdl:has(.trsel) .row.clk{padding-top:2px!important;padding-bottom:2px!important;min-height:0!important;margin:2px 0!important}.mdl:has(.trsel) .qrow{margin:2px 0!important;height:auto!important;min-height:44px;overflow:visible!important}.mdl:has(.trsel) .mrows{height:auto!important;max-height:none!important;overflow:visible!important}.mdl:has(.trsel) .upbtn{height:36px!important}.mdl:has(.trsel) .pwarn{padding:2px 8px!important;margin:2px 0!important;font-size:11px}.mdl:has(.trsel) .trsel{margin-bottom:0}.sbody:has(>.rgrid)::after,.sbody:has(>.ugrid)::after,.sbody:has(.govgrid22)::after{display:none!important}@media (max-width:760px){#bot #nav{left:100px!important;gap:3px!important}#bot #nav .rb22{width:40px!important;height:40px!important}}@media (max-height:400px){.govdlg .govgrid22[style*="repeat(2"] .gart{height:48px!important}.govdlg .govgrid22[style*="repeat(2"] .gcard22 small{display:none}body .rgrid .rimg{height:44px!important}body .rgrid .rimg svg{height:84px!important;margin-top:-20px}body .rgrid .rstrip{height:30px!important}.ui70-more::after{height:8px!important;margin-top:-8px!important;background:linear-gradient(180deg,#0000,#0003)!important}}#rad4{position:fixed;inset:0;z-index:300;background:#0005}#rad4 .rc{position:absolute;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;border:4px solid #d9b24a;background:radial-gradient(#f6ecd0,#cdb27a);box-shadow:0 0 0 3px #4a3410,0 4px 10px #000a;display:flex;align-items:center;justify-content:center;overflow:hidden}#rad4 .rb{position:absolute;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;border:3px solid #d9b24a;background:linear-gradient(#2f8a74,#1c5a4a);box-shadow:0 0 0 2px #14352c,0 3px 6px #000a;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;cursor:pointer;font:700 8px system-ui,sans-serif}#rad4 .rb svg{width:22px;height:22px}#rad4 .rn{position:absolute;transform:translateX(-50%);font:700 12px Georgia,serif;color:#fff;text-shadow:0 1px 3px #000;white-space:nowrap}.dlg.sheet .acard>.why,.dlg.sheet .acard>.p3pendtag,.dlg.sheet .p3war,.dlg.sheet .p3embtag{display:none!important}.dlg.sheet .acard>.cap+div{margin:2px 0 5px!important}.dlg.sheet .sbody{padding-bottom:6px!important}.dlg.sheet .bn{position:relative;padding:0 62px!important;min-height:34px}.dlg.sheet .bn>svg{display:none}.dlg.sheet .bn .m3fl{position:absolute;top:-6px;width:56px;height:38px;filter:drop-shadow(0 2px 2px #0008)}.dlg.sheet .bn .m3fl svg{width:100%;height:100%}.dlg.sheet .bn .m3l{left:-4px}.dlg.sheet .bn .m3r{right:32px}.dlg.sheet .sbody .row{padding-top:2px!important;padding-bottom:2px!important;min-height:0!important;margin:3px 0!important}.dlg.sheet .agrid{gap:6px 8px;padding-top:2px}.dlg.sheet .agrid .th{aspect-ratio:auto!important;height:54px!important}.dlg.sheet .agrid .cap{min-height:20px!important;font-size:11px}.dlg.sheet .stats{justify-content:center}.sbody:has(>.rgrid){padding-bottom:4px!important;margin-bottom:6px!important}.rgrid .rimg{height:60px!important;overflow:hidden}.rgrid .rimg svg{height:84px!important;margin-top:-12px}.sbody:has(>.ugrid){padding-bottom:4px!important;margin-bottom:6px!important}.sbody>.ugrid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px!important;margin-top:4px!important}.sbody>.ugrid .uart>div{width:100%!important;max-width:84px}.sbody>.ugrid .bname{font-size:11px!important}.govdlg .govgrid22[style*="repeat(2"]{grid-template-columns:repeat(4,1fr)!important}.govdlg .govgrid22[style*="repeat(2"] .gart{height:64px!important}.govdlg .govgrid22[style*="repeat(2"] .gcard22 small{font-size:10px}';document.head.appendChild(st);
 /* pkl138b: the layer buttons carried no state, and the HUD buttons that used to (m1css hides them) are gone, so a
    layer that is on looked exactly like one that is off. Each button now says so, in the .sub line every other
    button in the game already uses. */
@@ -11113,7 +11105,7 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261209800000"><link rel="stylesheet" href="prem/kit60.css?v=20261209800000"><link rel="stylesheet" href="prem/look1.css?v=20261209800000"><link rel="stylesheet" href="prem/deploy75.css?v=20261209800000"><script src="prem/strings_en.js?v=20261209800000"></script><script src="prem/prem_data.js?v=20261209800000"></script><script src="prem/prem60.js?v=20261209800000"></script><script src="prem/kit60.js?v=20261209800000"></script><script src="prem/end60.js?v=20261209800000"></script><script src="prem/sum13.js?v=20261209800000"></script><script src="prem/ma3b.js?v=20261209800000"></script><script src="prem/un80.js?v=20261209800000"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261209900000"><link rel="stylesheet" href="prem/kit60.css?v=20261209900000"><link rel="stylesheet" href="prem/look1.css?v=20261209900000"><link rel="stylesheet" href="prem/deploy75.css?v=20261209900000"><script src="prem/strings_en.js?v=20261209900000"></script><script src="prem/prem_data.js?v=20261209900000"></script><script src="prem/prem60.js?v=20261209900000"></script><script src="prem/kit60.js?v=20261209900000"></script><script src="prem/end60.js?v=20261209900000"></script><script src="prem/sum13.js?v=20261209900000"></script><script src="prem/ma3b.js?v=20261209900000"></script><script src="prem/un80.js?v=20261209900000"></script><!--/prem60-->
 <style id="xb83">/* pk83: the X sits inside the dialog box instead of hanging off the corner, where an ancestor clipped it and the top bar took the press. Last rule in the page, so it wins over the corner offsets set earlier. */
 html body .dlg .xb,html body .dlg.sheet>.xb{top:6px!important;right:6px!important}
 @media (max-width:600px){
