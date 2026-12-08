@@ -11588,6 +11588,40 @@ new MutationObserver(all).observe(document.body,{childList:true,subtree:true});
 @media (max-width:480px){#vip26{display:none!important}}
 </style>
 <script>
+/* The research tree's cards take the frames' width. ref06, ref10 and ref17 all show the same tree at
+   1280x576: five columns, cards 204-211 design wide with a 33-35 design gap on a 248 pitch, five rows at a
+   100 pitch, and the dashed connector running through the gap between columns. Ours were 230 wide with a 12
+   gap on a 242 pitch, so the cards nearly touched and the connector had nowhere to show. Only the width and
+   the gap change: height, row pitch, the 25-card shape and the ladder are untouched. Below 700px the phone
+   keeps the 140-wide card and the 12 gap it has now.
+
+   The width is set inline as well as in the sheet, because the app appends its own !important style blocks
+   after this one and a sheet rule of equal weight loses to them; an inline !important cannot be out-ranked. */
+(function(){try{
+ if(window.__treecard)return;window.__treecard=1;
+ var st=document.createElement('style');st.id='treecard1';
+ st.textContent='@media (min-width:700px){'+
+  'html body .btree .bcols{gap:36px!important}'+
+  'html body .btree .bnode{box-sizing:border-box!important;width:211px!important}'+
+  'html body .btree .bcol:not(:last-child) .bnode::after{right:-37px!important;width:34px!important}'+
+ '}';
+ document.head.appendChild(st);
+ function fitTree(){try{
+   if(innerWidth<700)return;
+   var c=document.querySelector('.btree .bcols');if(!c)return;
+   c.style.setProperty('gap','36px','important');
+   c.querySelectorAll('.bnode').forEach(function(n){
+     n.style.setProperty('width','211px','important');
+     n.style.setProperty('box-sizing','border-box','important');
+   });
+ }catch(e){console.error('fitTree',e)}}
+ var _rb=window.renderBranch;
+ if(_rb&&!_rb._card){var w=function(){var r=_rb.apply(this,arguments);try{fitTree()}catch(e){}return r};w._card=1;window.renderBranch=w}
+ if(document.querySelector('.btree'))fitTree();
+ window.fitTree=fitTree;
+}catch(e){console.error('treecard1',e)}})();
+</script>
+<script>
 /* The Laws tab takes ref29's two-column card grid. Measured on ref29 (1600x720, design = (x-52)/1.2094):
    the same 913 x 434 panel the cabinet sits in, two 416 columns with a 32 gutter, cards 116 tall with a 24 row
    gap, three rows visible and the panel scrolling. A card carries a framed icon and the law's effect lines in
