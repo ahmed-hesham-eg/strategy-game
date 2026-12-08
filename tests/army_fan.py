@@ -28,8 +28,8 @@ var d=document.querySelector('.dlg.armydlg');if(!d)return JSON.stringify({err:'n
 var sc=Math.max(1,innerWidth/1280),g=d.querySelector('.ugrid'),c=d.querySelector('.ucard'),pc=c.querySelector('.pcard2');
 var cs=getComputedStyle(g),b=d.getBoundingClientRect(),cb=pc.getBoundingClientRect();
 return JSON.stringify({sc:sc,dlg:[b.width/sc,b.height/sc],bn:!!d.querySelector('.bn'),
- cols:cs.gridTemplateColumns.split(' ').map(function(v){return parseFloat(v)/sc}),
- rowGap:parseFloat(cs.rowGap)/sc,colGap:parseFloat(cs.columnGap)/sc,
+ cols:cs.gridTemplateColumns.split(' ').map(function(v){return parseFloat(v)}),
+ rowGap:parseFloat(cs.rowGap),colGap:parseFloat(cs.columnGap),
  pc:[cb.width/sc,cb.height/sc],ncards:d.querySelectorAll('.ucard').length,
  stat:(function(){var e=document.querySelector('#stat');if(!e)return null;var r=e.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)]})()})})()
 """
@@ -84,10 +84,10 @@ for (W, H) in [(1280, 720), (1600, 720)]:
         sc = d['sc']
         ck(tag + ': the dialog is the frames 920 x 0.758 of the canvas', abs(d['dlg'][0] - 920) <= 6 and abs(d['dlg'][1] - 0.758 * H / sc) <= 8, [round(v, 1) for v in d['dlg']])
         ck(tag + ': the frame has no title bar and neither do we', d['bn'] is False, d['bn'])
-        # auto-fill leaves an empty trailing track at the wider viewport; the three the cards sit in are the
-        # ones the frame pins, and the card size check below holds the card itself.
-        ck(tag + ': three 188px columns, 108 gutter, 30 row gap',
-           len(d['cols']) >= 3 and all(abs(v - 188) <= 2 for v in d['cols'][:3]) and abs(d['colGap'] - 108) <= 2 and abs(d['rowGap'] - 30) <= 2,
+        # computed style is CSS px, which is the design px inside the app's scaled root, so it is not divided
+        # by the scale; auto-fit, not auto-fill, so the frame's three tracks are the only tracks.
+        ck(tag + ': exactly three 188px columns, 108 gutter, 30 row gap',
+           len(d['cols']) == 3 and all(abs(v - 188) <= 2 for v in d['cols']) and abs(d['colGap'] - 108) <= 2 and abs(d['rowGap'] - 30) <= 2,
            [round(v, 1) for v in d['cols']] + [d['colGap'], d['rowGap']])
         ck(tag + ': the card is 188 x 145', abs(d['pc'][0] - 188) <= 2 and abs(d['pc'][1] - 145) <= 2, [round(v, 1) for v in d['pc']])
         stat0 = d['stat']
