@@ -2647,8 +2647,10 @@ function labels6(k){const rects=[];
     leaves the default 1.9% under the line, so a change to the map height would drop every name with no
     error. The gate is the opening zoom plus 35% instead: max(kfit*5.2, kdef*1.35) = 1.108 here, and it closes
     when the player zooms past 1.108. Both terms are computed from the live MW/MH, so the margin holds at any
-    viewport: at 1600x720 the same rule gives 1.384 against a 1.0256 opening zoom, also 35%. Flags and pins
-    stay at every zoom - our own aid, and the way a country is still found on a close view. */
+    viewport: at 1600x720 the same rule gives 1.384 against a 1.0256 opening zoom, also 35%.
+    Flags and pins take the same camera, one layer on one gate (DECISIONS 273): ref36 at 3.28x kfit carries
+    no flag icon, no pin and no name anywhere on the map, and ref04 at 5.7x kfit carries flags, pins and
+    names together. The player's own country is still marked at every zoom by the canvas gold glow. */
  const kfit=Math.min(MW/7200,MH/3400),kdef=Math.max(.22,MW/1560),overview=(kfit>0&&k>=ctryGate());const hit=r=>rects.some(q=>r[0]<q[0]+q[2]&&r[0]+r[2]>q[0]&&r[1]<q[1]+q[3]&&r[1]+r[3]>q[1]);
  const vis=MAP.filter(m=>m.c&&CD[m.id]).map(m=>({m,x:V.x+m.cx*k,y:V.y+m.cy*k})).filter(p=>p.x>-30&&p.x<MW+30&&p.y>-10&&p.y<MH+10);
  vis.sort((p,q)=>(q.m.id===MY)-(p.m.id===MY)||(q.m.id===S.sel)-(p.m.id===S.sel)||q.m.a-p.m.a);
@@ -2671,7 +2673,12 @@ function labels6(k){const rects=[];
  const ok=r=>!(r[0]<2||r[1]<36||r[0]+r[2]>MW-2||r[1]+r[3]>MH-2)&&!hit(r);
  const out=[];const flgs=vis.map(q=>{const fw2=q.m.id===MY?20:13,fh2=Math.round(fw2*.64);const r2=[q.x-fw2/2-1,q.y-fh2/2-1,fw2+2,fh2+2+6];r2.id=q.m.id;return r2});
  vis.forEach((p,vix)=>{const id=p.m.id,mine=id===MY,sel=id===S.sel,m=p.m,nm=(SHORTN[id]||CD[id].name).toUpperCase();const pw=m.w*k,ph=m.h*k;
-  if(!overview){const fw0=mine?20:13,fh0=Math.round(fw0*.64);const r0=[p.x-fw0/2-1,p.y-fh0/2-1,fw0+2,fh0+2];if(ok(r0)){rects.push(r0);out.push({id,cx:p.x,cy:p.y,fw:fw0,fh:fh0,tw:0,name:nm,mine,full:0})}return}
+  /* Below ctryGate the reference map carries no country mark at all: ref36 at 3.28x kfit has no flag icon,
+     no pin and no name, and ref04 at 5.7x kfit has all three. So the flag and pin layer takes the camera
+     gate the names take instead of staying at every zoom. Nothing is lost for orientation: the canvas draws
+     the player's own country in gold at every camera, and every country keeps its click target on the .cp
+     polygon. */
+  if(!overview)return;
   const fw=mine?20:13,fh=Math.round(fw*.64);
   /* pk97: one cap height for every country at a given zoom (25px at k 0.795, 1280 wide) instead of
      fitting each name to its own country. The old model ran 16-40px on the same camera where the

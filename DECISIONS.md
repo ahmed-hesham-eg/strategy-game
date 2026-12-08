@@ -2508,3 +2508,40 @@ a stored variable. Widest camera at 1600x720 and 1280x720: 0 chips painted, 48 r
 names. 3.5x kfit: 0 chips, 0 names. 5.7x kfit (ref04's camera): every on-screen pulse paints its chip, 14
 names. A camera sweep from 0.65x to 9x kfit asserts chip text is painted iff k >= ctryGate(). 390x844 at a
 camera above the gate: still 0 chips, because the width rule stands.
+
+## 273. The flag and pin layer takes the country-name camera gate, because the reference draws no mark at ref36's camera (2026-12-08)
+
+The chip gate (272) raised the same question one layer down: the flag icons were drawn at every camera.
+Measured on the served build, visible `#ov g[data-i]>svg` flags at 1600x720: 132 at the world camera k 0.13,
+67 at ref36's camera k 0.659 (3.28x kfit, 0 country names), 16 at ref04's camera k 1.146 (5.7x kfit, 14
+names). At 1280x720: 140, 78 and 19. The count falls with zoom only because fewer countries are on screen;
+there was no gate.
+
+The frames decide it, read at full size and at 2x on the map corners. ref36 at 3.28x kfit carries no flag
+icon, no pin and no country name anywhere on the map: the crop over northern South America and the Caribbean
+has only building and deposit icons, gold coins and the ticker line. ref04 at 5.7x kfit carries flags plainly
+at country positions (the Libyan flag beside Tunisia, the Niger flag at the lower left) together with large
+country names. So MA 3 does draw map flags and does not draw them at ref36's camera: this is a camera gate we
+did not have, not an invention of ours.
+
+The gate is ctryGate, the function the country names already use, not a second threshold. Both frames are
+satisfied by it without moving the number: 3.28x kfit is below 3.6 and draws nothing, 5.7x kfit is above it
+and draws flags, pins and names together. Below the gate the flag-and-pin branch returns before placing
+anything.
+
+What is lost at the world camera, stated plainly: a player can no longer identify a country by spotting its
+flag on a world view, and the world view is now terrain, borders, ocean names and event rings. What remains is
+the canvas gold glow on the player's own country at every camera, and every country keeps its click target on
+its .cp polygon (240 of them at the world camera, checked), so selection still works. At 13x8px a flag was a
+coloured speck rather than a flag, and the old comment's justification ("the way a country is still found on
+a close view") does not apply below the gate because a close view is above it. The world view also gains:
+with the flag carpet gone the pulse rings are the only marks, which is what the chip gate wanted and what
+ref36 shows.
+
+No frame in the set is a world view, so the world camera itself is judged, not measured: it reads as a map,
+and it now matches the only wide reference we have.
+
+Gate: tests/map_flags_gate.py, 10 checks. World camera at 1600x720 and 1280x720: 0 flags, 0 pins, 240 country
+click targets, the player's own polygon present. ref36 camera at both sizes: 0 flags, 0 names. ref04 camera at
+both sizes: flags, pins and names together. map36.py, map_chips.py (24), map_chips_gate.py (12) and
+pulse_gate.py all pass with this in.
