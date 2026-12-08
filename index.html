@@ -1547,14 +1547,16 @@ function seaFit(){
 function seaPaint(k,SB,SP,MEDB){
   const fit=seaFit(),nom=Math.min(Math.max(SEA_NOM*k,SEA_MIN_PX),SEA_MAX_PX);
   let NAVB=null;try{const _nv=document.querySelector('#nav');if(_nv){const _mr=document.getElementById('map').getBoundingClientRect(),_r=_nv.getBoundingClientRect();if(_r.height>0)NAVB=[_r.left-_mr.left,_r.top-_mr.top,_r.right-_mr.left,_r.bottom-_mr.top]}}catch(e){}
-  /* Chrome a name may not sit under: the nav bar, the medallion row, and the two permanent chips the
-     map carries ("My deposits" and "My routes only"). A name behind a chip is not really drawn - it is
-     half a word - so the block is placed around them, not through them. */
+  /* Chrome a name may not sit under: the nav bar, the medallion row, the deposits list and the
+     speed-button row at the bottom right. A name behind a permanent control is not really drawn - it is
+     half a word - so the block is placed around them, not through them. The list names what is on the
+     screen: the two map chips ("My deposits", "My routes only") were removed from the app, so their
+     rects are gone from here too rather than left as queries for elements that cannot exist. */
   const EXCL=[];try{
     if(NAVB)EXCL.push(NAVB);
     if(MEDB)EXCL.push(MEDB);
     const _mr2=document.getElementById('map').getBoundingClientRect();
-    ['#dep34','#mapw>.rtc3'].forEach(function(sel){
+    ['#dep34','#br'].forEach(function(sel){
       const e=document.querySelector(sel);if(!e)return;const r=e.getBoundingClientRect();
       if(r.width>1&&r.height>1)EXCL.push([r.left-_mr2.left,r.top-_mr2.top,r.right-_mr2.left,r.bottom-_mr2.top])});
   }catch(e){}
