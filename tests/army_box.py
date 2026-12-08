@@ -41,13 +41,14 @@ MEASURE = r"""
  if(sb.scrollHeight>sb.clientHeight+1){for(var k=1;k<=10;k++){sb.scrollTop=Math.round((sb.scrollHeight-sb.clientHeight)*k/10);mark();
    if(Math.abs(bn.getBoundingClientRect().top-bn0)>1)bnMoved++}sb.scrollTop=0}
  var rows=getComputedStyle(d.querySelector('.sbody>.ugrid')).gridTemplateRows.split(' ').map(function(v){return parseFloat(v)});
+ var cols=getComputedStyle(d.querySelector('.sbody>.ugrid')).gridTemplateColumns.split(' ').length;
  var overlap=0;for(var i=3;i<cards.length;i++){var p=cards[i-3].getBoundingClientRect(),c=cards[i].getBoundingClientRect();
    if(c.top<p.bottom-1)overlap++}
  var cardH=cards.length?cards[0].getBoundingClientRect().height:0;
  var sc=Math.max(1,innerWidth/1280);
  return JSON.stringify({w:innerWidth,h:innerHeight,sc:sc,box:[r.left,r.top,r.width,r.height],bottom:r.bottom,
   maxH:parseFloat(cs.maxHeight)||0,bnTop:bn0,bnMoved:bnMoved,tips:tips.length,reachable:Object.keys(seen).length,
-  cards:cards.length,cardH:cardH,row0:rows[0]||0,overlap:overlap,scrollable:sb.scrollHeight>sb.clientHeight+1})})()
+  cols:cols,cards:cards.length,cardH:cardH,row0:rows[0]||0,overlap:overlap,scrollable:sb.scrollHeight>sb.clientHeight+1})})()
 """
 
 fails = []
@@ -57,7 +58,7 @@ def ck(name, ok, got=''):
 
 # 844x390 is the short landscape phone. It is here because the sheet's height floor (340) used to sit outside the
 # clamp: with the overlay at 289 and 277 available, the floor won and the box hung 25.5px past both edges.
-VIEWS = [(844, 390), (800, 720), (1280, 720), (1500, 812), (1600, 720), (1920, 993)]
+VIEWS = [(390, 844), (844, 390), (800, 720), (1280, 720), (1500, 812), (1600, 720), (1920, 993)]
 total = 0
 # Liveness on its own load, before anything is measured. playable() starts a game and presses a turn, so
 # it must not run on the page this gate measures - an inline call drifts into a false green. A gate that
@@ -87,7 +88,8 @@ for (W, H) in VIEWS:
         ck(tag + ': the header does not move while the roster scrolls', d['bnMoved'] == 0, d['bnMoved'])
         ck(tag + ': all %d (i) buttons can be reached' % d['tips'], d['reachable'] == d['tips'] and d['tips'] == 9, [d['reachable'], d['tips']])
         ck(tag + ': the cards are not squeezed into overlapping rows', d['overlap'] == 0 and d['cardH'] >= 120, [d['overlap'], round(d['cardH']), round(d['row0'])])
-        total += 5
+        if d['w'] < 480: ck(tag + ': two columns at phone width', d['cols'] == 2, d['cols'])
+        total += 5 + (1 if d['w'] < 480 else 0)   # the phone line is conditional; count it or the summary undercounts
     finally:
         b.close()
 

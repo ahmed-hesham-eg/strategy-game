@@ -12071,4 +12071,12 @@ window.addEventListener('resize',function(){fitH()});
  w._band=1;window.toast=w;
 }catch(e){console.error('toastband1',e)}})();
 </script>
+<script>
+/* pk-army5: at phone width the sheet is two columns, not three. No frame covers the phone, so this is chosen on the
+   frames' card proportion: the reference card is 170 by 165 (1.03), and three columns at 390 gives 98 by 75 (1.31),
+   a card shape the frames do not describe. Two columns lands near 175 wide and the card comes back to near 1:1. */
+(function(){try{var s=document.createElement('style');s.id='m9army5';
+s.textContent='@media (max-width:480px){html body .dlg.armydlg .sbody>.ugrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body .dlg.armydlg .sbody>.ugrid .ucard{min-height:120px!important}}';
+document.head.appendChild(s)}catch(e){console.log('m9army5',e)}})();
+</script>
 </body></html>
