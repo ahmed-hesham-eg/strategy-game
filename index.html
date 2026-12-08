@@ -1406,9 +1406,153 @@ function buildMap(){
   d+='</g><g id="ov"></g>';svg.innerHTML=d;
   V.k=Math.max(.22,MW/1560);const [mx,my]=mproj(-42,34);V.x=MW/2-mx*V.k;V.y=MH/2-my*V.k;clampV();drawMap()}
 function clampV(){const w=7200*V.k;V.x=Math.min(100,Math.max(MW-w-100,V.x));const top=mproj(0,83)[1]*V.k;V.y=Math.min(-top+60,Math.max(MH-mproj(0,-58)[1]*V.k-4,V.y))}
-/* no letter of a sea name may touch land. A name that cannot be placed on water is not drawn at that zoom;
-   a missing name is not a defect, a name printed across a country is. */
-const SEA_LAND_MAX=0;
+/* ================= SEA NAMES =================
+   The reference draws a sea name as spaced capitals that RUN ALONG the water it names. ref09 (Egypt,
+   nothing signed) puts ARABIAN SEA and MEDITERRANEAN inside their own water; the live MA3 strip Ahmed
+   sent on 2026-12-08 shows CARIBBEAN SEA bent down the length of the Caribbean and OCEAN running off
+   the frame. So the block is turned to the sea's own axis, sized so the whole block sits on water, and
+   left out at a zoom where it cannot fit. It is never printed across a coast, never laid over another
+   name, and never squeezed into a sea that has no room for it.
+
+   The fit is computed ONCE, in world units, because the water does not move with the camera: a name
+   that is on water at one zoom is on water at every zoom. The zoom only decides the size, and a name
+   too small to read at the current zoom is not drawn at all.
+
+   Size: the nominal size is the old 38*k; the fit gives each sea a capacity, and the name is drawn at
+   min(nominal, capacity). Capacity is what keeps BLACK SEA small enough for the Black Sea instead of
+   printing it across Ukraine, and it is why a name grows with the zoom only as far as its own water
+   allows.
+*/
+const SEA_MIN_PX=12;      /* smaller than this at the current zoom: not drawn, not shrunk */
+const SEA_MAX_PX=44;      /* the reference's names are large, not enormous */
+const SEA_NOM=38;         /* nominal size at zoom 1, as before */
+const SEA_TRACK=0.22;     /* letter-spacing as a share of the font size, as before */
+const SEA_ADV=0.66+SEA_TRACK;
+let SEA_FIT=null;
+function landMask3(){
+  if(window.__LM3)return window.__LM3;
+  const S=3,W=Math.ceil(7200/S),H=Math.ceil(3400/S);
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+  g.fillStyle='#000';g.fillRect(0,0,W,H);g.setTransform(1/S,0,0,1/S,0,0);g.fillStyle='#fff';
+  MAP.forEach(m=>{if(!m.d)return;try{g.fill(new Path2D(m.d),'evenodd')}catch(e){}});
+  const d=g.getImageData(0,0,W,H).data,a=new Uint8Array(W*H);
+  for(let i=0,n=W*H;i<n;i++)if(d[i*4]>127)a[i]=1;
+  window.__LM3={a:a,W:W,H:H,S:S};return window.__LM3}
+/* the width of a line of letters as the browser will actually set it: the model has to agree with the
+   renderer or a fit that measured clean leaves a letter over the coast by a few pixels */
+let SEA_CTX=null;
+function seaTextW(txt,fs){
+  if(!SEA_CTX)SEA_CTX=document.createElement('canvas').getContext('2d');
+  SEA_CTX.font=fs+'px system-ui,sans-serif';
+  return SEA_CTX.measureText(txt).width+txt.length*fs*SEA_TRACK}
+function seaFit(){
+  if(SEA_FIT)return SEA_FIT;
+  const M=landMask3();
+  const land=(x,y)=>{const i=Math.round(x/M.S),j=Math.round(y/M.S);return i>=0&&j>=0&&i<M.W&&j<M.H&&M.a[j*M.W+i]===1};
+  /* how far the water runs from the anchor along a direction */
+  const run=(x,y,ux,uy)=>{let a=0;while(a<1600&&!land(x+ux*a,y+uy*a))a+=2;let b=0;while(b<1600&&!land(x-ux*b,y-uy*b))b+=2;return[a,b]};
+  /* the water's width over the stretch the block would actually occupy - not the narrowest point of
+     the whole sea, which would fail the Mediterranean on the Sicilian channel */
+  const perpW=(x,y,ux,uy,half)=>{const nx=-uy,ny=ux;let m=1e9;
+    for(let t=-1;t<=1.001;t+=0.2){const px=x+ux*half*t,py=y+uy*half*t;
+      let u=0;while(u<320&&!land(px+nx*u,py+ny*u))u+=2;
+      let v=0;while(v<320&&!land(px-nx*v,py-ny*v))v+=2;
+      m=Math.min(m,u+v)}
+    return m===1e9?0:m};
+  /* every letter on water: a 21x21 grid over the block, turned with it */
+  const clean=(cx,cy,ang,w,h,step)=>{const ca=Math.cos(ang*Math.PI/180),sa=Math.sin(ang*Math.PI/180);
+    step=step||0.1;
+    for(let i=-1;i<=1.0001;i+=step)for(let j=-1;j<=1.0001;j+=step){
+      const lx=i*w/2,ly=j*h/2;
+      if(land(cx+lx*ca-ly*sa,cy+lx*sa+ly*ca))return 1}
+    return 0};
+  /* the certification: every land texel whose centre falls inside the turned block, not a sample of
+     them. A grid can step over a small island; this cannot. */
+  const exact=(cx,cy,ang,w,h)=>{const ca=Math.cos(ang*Math.PI/180),sa=Math.sin(ang*Math.PI/180);
+    const ex=(Math.abs(ca)*w+Math.abs(sa)*h)/2+2,ey=(Math.abs(sa)*w+Math.abs(ca)*h)/2+2;
+    const i0=Math.floor((cx-ex)/M.S),i1=Math.ceil((cx+ex)/M.S),j0=Math.floor((cy-ey)/M.S),j1=Math.ceil((cy+ey)/M.S);
+    for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){
+      if(i<0||j<0||i>=M.W||j>=M.H)continue;
+      if(!M.a[j*M.W+i])continue;
+      const dx=i*M.S-cx,dy=j*M.S-cy;
+      const lx=dx*ca+dy*sa,ly=-dx*sa+dy*ca;
+      if(Math.abs(lx)<=w/2&&Math.abs(ly)<=h/2)return 1}
+    return 0};
+  const ANGLES=[0,15,-15,30,-30,45,-45,60,-60,75,-75];
+  const fitLines=(p,lines)=>{
+    let best=null;
+    ANGLES.forEach(deg=>{
+      const ang=deg*Math.PI/180,ux=Math.cos(ang),uy=Math.sin(ang);
+      const r=run(p[0],p[1],ux,uy),len=r[0]+r[1];
+      if(len<70)return;
+      const chars=Math.max.apply(null,lines.map(t=>t.length));
+      let f=0.9*len/(chars*SEA_ADV);
+      for(let g=0;g<8&&f>=5;g++){
+        const bw=Math.max.apply(null,lines.map(t=>seaTextW(t,f))),bh=lines.length*1.12*f;
+        /* the block stays near its own anchor: it may slide along the run by at most half its length,
+           so a name cannot drift into the next ocean when the water happens to run a long way */
+        const sh=Math.max(-bw/2,Math.min(bw/2,(r[0]-r[1])/2));
+        const cx=p[0]+ux*sh,cy=p[1]+uy*sh;
+        const wd=perpW(cx,cy,ux,uy,bw/2);
+        const fw=Math.min(f,0.62*wd/(lines.length*1.12));
+        if(fw<f*0.999){f=fw;if(f<5)return;continue}
+        if(!clean(cx,cy,deg,bw*1.09,bh*1.14)){
+          /* a coarse pass finds the size; the dense pass certifies it, because a small island can sit
+             between two coarse samples and a name over an island is a name over land */
+          if(!exact(cx,cy,deg,bw*1.10,bh*1.16)){
+            if(!best||f>best.f*1.03||(f>best.f*0.97&&Math.abs(deg)<Math.abs(best.ang)))
+              best={f:f,ang:deg,cx:cx,cy:cy,lines:lines};
+            return}}
+        f*=0.88}
+    });
+    return best};
+  SEA_FIT=SEA.map(s=>{
+    const p=mproj(s[1],s[2]),name=String(s[0]),words=name.split(' ');
+    return {n:name,one:fitLines(p,[name]),
+      two:words.length>1?fitLines(p,[words[0],words.slice(1).join(' ')]):null}});
+  return SEA_FIT}
+/* the placed names at this zoom. Returns the markup; pushes the boxes into SB/SP so the country labels
+   fit around a sea name and no two sea names touch. */
+function seaPaint(k,SB,SP,MEDB){
+  const fit=seaFit(),nom=Math.min(Math.max(SEA_NOM*k,SEA_MIN_PX),SEA_MAX_PX);
+  let NAVB=null;try{const _nv=document.querySelector('#nav');if(_nv){const _mr=document.getElementById('map').getBoundingClientRect(),_r=_nv.getBoundingClientRect();if(_r.height>0)NAVB=[_r.left-_mr.left,_r.top-_mr.top,_r.right-_mr.left,_r.bottom-_mr.top]}}catch(e){}
+  const cand=[];
+  fit.forEach(q=>{
+    let best=null;
+    [q.one,q.two].forEach(c=>{
+      if(!c)return;
+      const fs=Math.min(nom,c.f*k);
+      if(fs<SEA_MIN_PX)return;
+      if(!best||fs>best.fs+0.5)best={fs:fs,c:c}});
+    if(best)cand.push({n:q.n,fs:best.fs,c:best.c});
+  });
+  cand.sort((a,b)=>b.fs-a.fs);
+  let o='';
+  cand.forEach(q=>{
+    const c=q.c,fs=q.fs,tk=fs*SEA_TRACK,n=c.lines.length;
+    const chars=Math.max.apply(null,c.lines.map(t=>t.length));
+    const cx=V.x+c.cx*k,cy=V.y+c.cy*k;
+    const w=Math.max.apply(null,c.lines.map(t=>seaTextW(t,fs))),h=n*1.12*fs;
+    const ca=Math.abs(Math.cos(c.ang*Math.PI/180)),sa=Math.abs(Math.sin(c.ang*Math.PI/180));
+    const bw=w*ca+h*sa,bh=w*sa+h*ca;
+    const b=[cx-bw/2,cy-bh/2,cx+bw/2,cy+bh/2];
+    /* a name may run off the edge of the frame the way the reference's do (OCEAN in Ahmed's strip),
+       but a name with nothing of itself on screen is not drawn */
+    if(b[2]<0||b[0]>MW||b[3]<0||b[1]>MH)return;
+    if(NAVB&&b[0]<NAVB[2]&&b[2]>NAVB[0]&&b[1]<NAVB[3]&&b[3]>NAVB[1])return;
+    if(MEDB&&b[0]<MEDB[2]&&b[2]>MEDB[0]&&b[1]<MEDB[3]&&b[3]>MEDB[1])return;
+    for(let i=0;i<SP.length;i++){const q2=SP[i];
+      const dx=Math.max(b[0]-q2[2],q2[0]-b[2]),dy=Math.max(b[1]-q2[3],q2[1]-b[3]);
+      if(dx<8&&dy<4)return}
+    SP.push(b);SB.push([b[0],b[1],b[2]-b[0],b[3]-b[1]]);
+    let t='';
+    c.lines.forEach((ln,li)=>{
+      const dy=(li-(n-1)/2)*fs*1.12+fs*0.34;
+      t+='<text x="0" y="'+dy.toFixed(1)+'" font-size="'+fs.toFixed(1)+'" fill="#ffffff" stroke="#0d0904" stroke-opacity=".95" stroke-width="'+Math.max(2.2,fs*.09).toFixed(2)+'" paint-order="stroke" stroke-linejoin="round" fill-opacity=".98" filter="url(#lshadow)" text-anchor="middle" letter-spacing="'+tk.toFixed(1)+'" font-family="system-ui,sans-serif" pointer-events="none">'+ln+'</text>'});
+    o+='<g data-sea="'+q.n+'" transform="translate('+cx.toFixed(1)+' '+cy.toFixed(1)+') rotate('+c.ang+')">'+t+'</g>';
+  });
+  return o}
+
 let drawQ=0;function drawMap(){if(GS){gApply();return}if(drawQ)return;drawQ=requestAnimationFrame(()=>{drawQ=0;paintMap()})}
 /* PERF (gesture layer): a pan or a pinch used to call paintMap() at every intermediate scale, which
    re-rasterises the whole vector map each time. Instead the map <svg> carries a CSS matrix for the
@@ -1446,111 +1590,8 @@ function paintMap(){if(window.__lk!==undefined&&window.__lk!==V.k){clearTimeout(
   const SB=[],SP=[];let MEDB=null;try{const mr=document.getElementById('map').getBoundingClientRect();let l=1e9,t=1e9,r=-1e9,b=-1e9;
  document.querySelectorAll('#med125 > *').forEach(e=>{const q=e.getBoundingClientRect();if(q.height>0&&q.width>0){l=Math.min(l,q.left-mr.left);r=Math.max(r,q.right-mr.left);t=Math.min(t,q.top-mr.top);b=Math.max(b,q.bottom-mr.top)}});
  if(r>l&&b>t)MEDB=[l,t,r,b]}catch(e){}
-if(k<=nameGate())SEA.forEach(s=>{const [x,y]=mproj(s[1],s[2]);const sx=V.x+x*k,sy=V.y+y*k;if(sx<0||sx>MW||sy<0||sy>MH)return;
-const fs=Math.max(12,Math.round(38*k)),tk=fs*.22,capH=fs*.72;const wid=t=>t.length*(fs*.66+tk);
-const words=String(s[0]).split(' ');let lines=[String(s[0])];
-let sNavTop=MH-77,NAVB=null;try{const _nv=document.querySelector('#nav');if(_nv){const _mr=document.getElementById('map').getBoundingClientRect(),_r=_nv.getBoundingClientRect();if(_r.height>0){sNavTop=_r.top-_mr.top;NAVB=[_r.left-_mr.left,_r.top-_mr.top,_r.right-_mr.left,_r.bottom-_mr.top]}}}catch(e){}
-/* the right-hand chrome column (map-layers icon, help, date badge) and the bottom strip are chrome too:
-   a name whose block would run into either is lifted clear of it instead of printing over the controls. */
-const mk=ls=>{const wm=Math.max.apply(null,ls.map(wid));const axx=Math.max(8+wm/2,Math.min(MW-8-wm/2,sx));
- let sy2=0;const sbot=sy+((ls.length-1)/2)*fs*1.12+fs*.38;
- if(axx+wm/2>MW-210&&sbot>MH-236)sy2=sbot-(MH-236);
- if(sbot-sy2>sNavTop)sy2=sbot-sNavTop;
- if(MEDB&&sbot-sy2>MEDB[1]&&axx+wm/2>MEDB[0]&&axx-wm/2<MEDB[2])sy2=sbot-MEDB[1];
- return {ls:ls,wm:wm,ax:axx,sdy:sy2}};
-let cfg=mk(lines),sdx=0,sdyy=0;
- const boxAtC=(c,dx,dy)=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const n=c.ls.length;
-  c.ls.forEach((t,li)=>{const axx=c.ax+dx,ly=sy-c.sdy+dy+(li-(n-1)/2)*fs*1.12;x0=Math.min(x0,axx-c.wm/2);x1=Math.max(x1,axx+c.wm/2);y0=Math.min(y0,ly-fs*.95);y1=Math.max(y1,ly+fs*.25)});
-  return [x0,y0,x1,y1]};
-const boxAt=(dx,dy)=>boxAtC(cfg,dx,dy);
-const seaClear=b=>{if(b[0]<4||b[2]>MW-4||b[1]<0||b[3]>MH)return false;for(let i=0;i<SP.length;i++){const q=SP[i];const dx=Math.max(b[0]-q[2],q[0]-b[2]),dy=Math.max(b[1]-q[3],q[1]-b[3]);if((dx<8&&dy<4)||(dx<0&&dy<0))return false}return true};
-/* below 3.3x kfit there is no reference frame, so the only criterion is legibility: a sea name whose
-   letters are on land cannot be read, and the map is ours to make readable there. Above 3.3x kfit nothing
-   changes - that zone is the frame's, and the frame places its seas deliberately. */
-const lowz=k<Math.min(MW/7200,MH/3400)*3.3;
-if(lowz){
- /* the land test must see every country, not just the ones the app happened to hit-test before the first
-    low-zoom paint: window.P2D is also filled lazily by inside(), so a truthiness guard on it left the sea
-    test reading a 41-of-240 subset. Full set, once, plus a bbox index so a point test is cheap. */
- /* land is sampled from one mask of the whole map rather than by hit-testing country paths: the mask is
-    built once, costs 6 world units a texel (0.3 deg, well under a pixel at the zooms this pass runs at) and
-    turns every land test into an array read. Hit-testing 240 paths per sample cost 2.6s a paint at k 0.201,
-    which is a freeze on a pan. It also removes the 41-of-240 trap: the mask draws every country in MAP,
-    not the ones window.P2D happened to be filled with. */
- const landMask=()=>{if(window.__LM)return window.__LM;const S=6,W=Math.ceil(7200/S),H=Math.ceil(3400/S);
-  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
-  g.fillStyle='#000';g.fillRect(0,0,W,H);g.setTransform(1/S,0,0,1/S,0,0);g.fillStyle='#fff';
-  MAP.forEach(m=>{if(!m.d)return;try{g.fill(new Path2D(m.d),'evenodd')}catch(e){}});
-  const d=g.getImageData(0,0,W,H).data,a=new Uint8Array(W*H);
-  for(let i=0,n=W*H;i<n;i++)if(d[i*4]>127)a[i]=1;
-  window.__LM={a:a,W:W,H:H,S:S};return window.__LM};
- const landAt=(wx,wy)=>{const L=landMask(),i=Math.round(wx/L.S),j=Math.round(wy/L.S);
-  return i>=0&&j>=0&&i<L.W&&j<L.H&&L.a[j*L.W+i]===1};
- const seaLandPct=(b,nx,ny)=>{nx=nx||6;ny=ny||3;let n=0,l=0;for(let i=0;i<=nx;i++)for(let j=0;j<=ny;j++){const px=b[0]+(b[2]-b[0])*i/nx,py=b[1]+(b[3]-b[1])*j/ny;n++;if(landAt((px-V.x)/k,(py-V.y)/k))l++}return 100*l/n};
- const finePct=b=>{const w=b[2]-b[0];return seaLandPct(b,Math.max(16,Math.min(80,Math.round(w/1.6))),7)};
- /* how much open water the anchor itself has: its distance to the nearest coast, measured once per sea.
-    A label may not travel further from its anchor than the smaller of that and a quarter of its own width -
-    the quarter stops it wandering out of its feature, the clearance stops it crossing a coast, and where the
-    water is narrow the clearance is what decides that the name cannot be placed at all at this zoom. */
- if(!window.__SEACL){window.__SEACL={};SEA.forEach(q=>{const p=mproj(q[1],q[2]);let b=1e9;
-  for(let d=0;d<16;d++){const th=d*Math.PI/8,cx=Math.cos(th),cy=Math.sin(th);
-   for(let r=2;r<900;r+=2){if(landAt(p[0]+cx*r,p[1]+cy*r)){if(r<b)b=r;break}}}
-  window.__SEACL[String(q[0])]=b})}
- /* the letters sit on the water they name. Positions are searched nearest-first within that bound; a
-    position that would collide with a name already placed is not a candidate. */
- /* the served placement first - the merge ladder, unchanged - so no name that has a clear slot loses it.
-    Then the letters are nudged onto water: nearest position first, no further from that slot than the smaller
-    of a quarter of the label's own width and the anchor's measured clearance to the nearest coast, and never
-    on top of a name already placed. */
- const ladder=ls=>{const c=mk(ls);let dx=0,dy=0;
-  if(!seaClear(boxAtC(c,0,0))){const OFF=[[0,fs*1.3],[0,-fs*1.3],[0,fs*2.4],[0,-fs*2.4],[fs*2.2,0],[-fs*2.2,0],[fs*2.2,fs*1.3],[-fs*2.2,fs*1.3],[fs*2.2,-fs*1.3],[-fs*2.2,-fs*1.3]];
-   for(let oi=0;oi<OFF.length;oi++){if(seaClear(boxAtC(c,OFF[oi][0],OFF[oi][1]))){dx=OFF[oi][0];dy=OFF[oi][1];break}}}
-  return {dx:dx,dy:dy,c:c}};
- const bandP=(c,dx,dy)=>{const n=c.ls.length,sp=(n-1)/2*fs*1.12;
-  return seaLandPct([c.ax+dx-c.wm/2,sy-c.sdy+dy-sp-capH,c.ax+dx+c.wm/2,sy-c.sdy+dy+sp+fs*.25])};
- const noGo=b=>{if(NAVB&&b[0]<NAVB[2]&&b[2]>NAVB[0]&&b[1]<NAVB[3]&&b[3]>NAVB[1])return true;
-  if(MEDB&&b[0]<MEDB[2]&&b[2]>MEDB[0]&&b[1]<MEDB[3]&&b[3]>MEDB[1])return true;
-  if(b[2]>MW-210&&b[3]>MH-236)return true;return false};
- const improve=L=>{const c=L.c,n=c.ls.length;
-  const sp=(n-1)/2*fs*1.12,cyB=sy-c.sdy,topO=sp+capH,botO=sp+fs*.25;
-  const RX=Math.max(2,Math.round(Math.min(c.wm*.25,(window.__SEACL[String(s[0])]||1e9)*k)));
-  /* a 2px land raster of the label's own neighbourhood, prefix-summed, so every offset inside the
-     bound is scored instead of sampling each candidate at a handful of points. */
-  const bx0=c.ax-c.wm/2-RX-4,bx1=c.ax+c.wm/2+RX+4,by0=cyB-topO-RX-4,by1=cyB+botO+RX+4;
-  const GW=Math.ceil((bx1-bx0)/2)+1,GH=Math.ceil((by1-by0)/2)+1;
-  const ps=new Int32Array((GW+1)*(GH+1));
-  for(let j=0;j<GH;j++){let rs=0;const wy=(by0+j*2-V.y)/k;
-   for(let i=0;i<GW;i++){if(landAt((bx0+i*2-V.x)/k,wy))rs++;ps[(j+1)*(GW+1)+i+1]=ps[j*(GW+1)+i+1]+rs}}
-  const cnt=(x0,y0,x1,y1)=>{const i0=Math.max(0,Math.ceil((x0-bx0)/2)),i1=Math.min(GW-1,Math.floor((x1-bx0)/2)),j0=Math.max(0,Math.ceil((y0-by0)/2)),j1=Math.min(GH-1,Math.floor((y1-by0)/2));
-   if(i1<i0||j1<j0)return 1;
-   const s=ps[(j1+1)*(GW+1)+i1+1]-ps[j0*(GW+1)+i1+1]-ps[(j1+1)*(GW+1)+i0]+ps[j0*(GW+1)+i0];
-   return s/((i1-i0+1)*(j1-j0+1))};
-  const cand=[];
-  for(let ddx=-RX;ddx<=RX;ddx+=2)for(let ddy=-RX;ddy<=RX;ddy+=2){
-   if(ddx*ddx+ddy*ddy>RX*RX)continue;
-   const dx=L.dx+ddx,dy=L.dy+ddy;
-   const x0=c.ax+dx-c.wm/2,x1=c.ax+dx+c.wm/2,y0=cyB+dy-topO,y1=cyB+dy+botO;
-   if(x0<4||x1>MW-4||y0<0||y1>MH)continue;
-   if(noGo([x0,y0,x1,y1]))continue;
-   if(!seaClear([x0-4,y0-fs*.2,x1+4,y1+fs*.35]))continue;
-   cand.push({dx:dx,dy:dy,b:[x0,y0,x1,y1],p:cnt(x0,y0,x1,y1)})}
-  cand.sort((a,b)=>a.p-b.p||(Math.abs(a.dx-L.dx)+Math.abs(a.dy-L.dy))-(Math.abs(b.dx-L.dx)+Math.abs(b.dy-L.dy)));
-  /* the raster finds the candidates; the fine grid decides, so "no letter touches land" is checked at
-     1.6px along the letters rather than at the raster's 2px lattice. */
-  for(let i=0;i<cand.length&&i<12;i++){const f=finePct(cand[i].b);if(f===0)return {dx:cand[i].dx,dy:cand[i].dy,p:0,c:c}}
-  if(!cand.length)return {dx:L.dx,dy:L.dy,p:bandP(c,L.dx,L.dy),c:c};
-  const b0=cand[0];return {dx:b0.dx,dy:b0.dy,p:Math.max(b0.p*100,finePct(b0.b)),c:c}};
- let L=ladder(lines),R=improve(L);
- if(R.p>SEA_LAND_MAX&&words.length===2&&lines.length===1){const L2=ladder(words),R2=improve(L2);if(R2.p<R.p){L=L2;R=R2}}
- if(R.p>SEA_LAND_MAX)return;
- cfg=R.c;lines=cfg.ls;sdx=R.dx;sdyy=R.dy;
-}else{
- /* above the low-zoom band the frame places its seas deliberately: the merge ladder alone, as before. */
- if(!seaClear(boxAt(0,0))){const OFF=[[0,fs*1.3],[0,-fs*1.3],[0,fs*2.4],[0,-fs*2.4],[fs*2.2,0],[-fs*2.2,0],[fs*2.2,fs*1.3],[-fs*2.2,fs*1.3],[fs*2.2,-fs*1.3],[-fs*2.2,-fs*1.3]];for(let oi=0;oi<OFF.length;oi++){const b2=boxAt(OFF[oi][0],OFF[oi][1]);if(seaClear(b2)){sdx=OFF[oi][0];sdyy=OFF[oi][1];break}}}
-}
-const wmax=cfg.wm,ax=cfg.ax,sdy=cfg.sdy,sb=boxAt(sdx,sdyy);
-SP.push(sb);lines.forEach((t,li)=>{const axx=ax+sdx,ly=sy-sdy+sdyy+(li-(lines.length-1)/2)*fs*1.12;SB.push([axx-wmax/2-4,ly-fs*1.16,wmax+8,fs*1.3]);o+='<text x="'+axx+'" y="'+ly+'" font-size="'+fs+'" fill="#ffffff" stroke="#0d0904" stroke-opacity=".95" stroke-width="'+(Math.max(2.2,fs*.09)).toFixed(2)+'" paint-order="stroke" stroke-linejoin="round" fill-opacity=".98" filter="url(#lshadow)" text-anchor="middle" letter-spacing="'+tk.toFixed(1)+'" font-family="system-ui,sans-serif" pointer-events="none">'+t+'</text>'})});
-window.__SB=SB;
+if(k<=nameGate())o+=seaPaint(k,SB,SP,MEDB);
+  window.__SB=SB;
   const LY=labelLayout();
   if(!(CUR&&CUR.o.full))o+=labels6(k);
   o=routesSvg(k)+o;$('#ov').innerHTML=o;routesBind();
