@@ -756,7 +756,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
-<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261209500000"><script src="prem/early60.js?v=20261209500000"></script><!--/early60-->
+<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261209600000"><script src="prem/early60.js?v=20261209600000"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
@@ -1450,7 +1450,7 @@ function buildMap(){
   const G={des:['#e2c488','#c8a062'],tem:['#9ab55e','#6f9440'],trop:['#6aa653','#3f8434'],tun:['#d9dfc8','#aab59a'],ste:['#cdbb7e','#a99a58']};
   for(const k in G)d+='<linearGradient id="g_'+k+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+G[k][0]+'"/><stop offset="1" stop-color="'+G[k][1]+'"/></linearGradient>';
   d+='<radialGradient id="sea" cx=".4" cy=".5" r=".9"><stop offset="0" stop-color="#2a76a8"/><stop offset="1" stop-color="#174a76"/></radialGradient><pattern id="wv" width="40" height="22" patternUnits="userSpaceOnUse"><path d="M0 11q10-8 20 0t20 0" fill="none" stroke="#ffffff22" stroke-width="1.5"/></pattern><pattern id="tx" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1" fill="#00000014"/><circle cx="10" cy="10" r="1.2" fill="#ffffff22"/></pattern></defs>';
-  d+='<rect x="-3000" y="-3000" width="13200" height="12000" fill="#356082"/><defs><filter id="lshadow" x="-25%" y="-60%" width="150%" height="220%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.8" flood-color="#000000" flood-opacity="0.40"/></filter></defs><defs><filter id="lshadow" x="-25%" y="-60%" width="150%" height="220%"><feDropShadow dx="0" dy="1.6" stdDeviation="2.2" flood-color="#000000" flood-opacity="0.72"/></filter></defs><clipPath id="landclip">'+MAP.map(function(m){return '<path d="'+m.d+'"/>'}).join('')+'</clipPath>'+'<g id="world" style="will-change:transform"><rect x="-3000" y="-3000" width="13200" height="12000" fill="#356082"/><image id="seatx" href="assets/map/seatx.jpg" x="0" y="-501.94" width="7200" height="4633.37" preserveAspectRatio="none" style="pointer-events:none"/><image id="seaov" href="assets/map/seaov_lo.webp" x="0" y="-501.94" width="7200" height="4633.37" preserveAspectRatio="none" style="pointer-events:none"/><image id="seaov2" href="" x="0" y="-501.94" width="7200" height="4633.37" preserveAspectRatio="none" style="pointer-events:none" opacity="0"/><g id="shelf">'+MAP.map(function(m){return '<path d="'+m.d+'" fill="none" stroke="#7cc0e2" stroke-opacity=".34" stroke-width="8" stroke-linejoin="round"/>'}).join('')+'</g><g clip-path="url(#landclip)" id="landlay"><image id="landlo" href="assets/map/landlow.jpg" x="0" y="-501.94" width="7200" height="4633.37" preserveAspectRatio="none"/><g id="landhi" style="display:none"></g><image id="landsoft" href="assets/map/landbake.jpg" x="0" y="-501.94" width="7200" height="4633.37" preserveAspectRatio="none" style="display:none" opacity="0"/></g>'+'<g clip-path="url(#landclip)" id="coastedge">'+MAP.map(function(m){return '<path d="'+m.d+'" fill="none" stroke="#dff0fb" stroke-opacity=".55" stroke-width="1.7" stroke-linejoin="round"/>'}).join('')+'</g>';
+  d+='<rect x="-3000" y="-3000" width="13200" height="12000" fill="#356082"/><defs><filter id="lshadow" x="-25%" y="-60%" width="150%" height="220%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.8" flood-color="#000000" flood-opacity="0.40"/></filter></defs><clipPath id="landclip">'+MAP.map(function(m){return '<path d="'+m.d+'"/>'}).join('')+'</clipPath>'+'<g id="world" style="will-change:transform"><rect x="-3000" y="-3000" width="13200" height="12000" fill="#356082"/><image id="seatx" href="assets/map/seatx.jpg" x="0" y="-501.94" width="7200" height="4633.37" preserveAspectRatio="none" style="pointer-events:none"/><image id="seaov" href="assets/map/seaov_lo.webp" x="0" y="-501.94" width="7200" height="4633.37" preserveAspectRatio="none" style="pointer-events:none"/><image id="seaov2" href="" x="0" y="-501.94" width="7200" height="4633.37" preserveAspectRatio="none" style="pointer-events:none" opacity="0"/><g id="shelf">'+MAP.map(function(m){return '<path d="'+m.d+'" fill="none" stroke="#7cc0e2" stroke-opacity=".34" stroke-width="8" stroke-linejoin="round"/>'}).join('')+'</g><g clip-path="url(#landclip)" id="landlay"><image id="landlo" href="assets/map/landlow.jpg" x="0" y="-501.94" width="7200" height="4633.37" preserveAspectRatio="none"/><g id="landhi" style="display:none"></g><image id="landsoft" href="assets/map/landbake.jpg" x="0" y="-501.94" width="7200" height="4633.37" preserveAspectRatio="none" style="display:none" opacity="0"/></g>'+'<g clip-path="url(#landclip)" id="coastedge">'+MAP.map(function(m){return '<path d="'+m.d+'" fill="none" stroke="#dff0fb" stroke-opacity=".55" stroke-width="1.7" stroke-linejoin="round"/>'}).join('')+'</g>';
   MAP.forEach(m=>{d+='<path class="cp" data-i="'+m.id+'" d="'+m.d+'" fill="#000" fill-opacity=".001" stroke="#ffffff" stroke-opacity="1" stroke-width=".75" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'});
   d+='</g><g id="ov"></g>';svg.innerHTML=d;
   V.k=Math.max(.22,MW/1560);const [mx,my]=mproj(-42,34);V.x=MW/2-mx*V.k;V.y=MH/2-my*V.k;clampV();drawMap()}
@@ -1668,7 +1668,7 @@ function seaPaint(k,SB,SP,MEDB){
     let t='';
     c.lines.forEach((ln,li)=>{
       const dy=(li-(n-1)/2)*fs*1.12+fs*0.34;
-      t+='<text x="0" y="'+dy.toFixed(1)+'" font-size="'+fs.toFixed(1)+'" fill="#ffffff" stroke="#0d0904" stroke-opacity=".95" stroke-width="'+Math.max(2.2,fs*.09).toFixed(2)+'" paint-order="stroke" stroke-linejoin="round" fill-opacity=".98" filter="url(#lshadow)" text-anchor="middle" letter-spacing="'+tk.toFixed(1)+'" font-family="system-ui,sans-serif" pointer-events="none">'+ln+'</text>'});
+      t+='<text x="0" y="'+dy.toFixed(1)+'" font-size="'+fs.toFixed(1)+'" fill="#ffffff" stroke-linejoin="round" fill-opacity=".98" text-anchor="middle" letter-spacing="'+tk.toFixed(1)+'" font-family="system-ui,sans-serif" pointer-events="none">'+ln+'</text>'});
     o+='<g data-sea="'+q.n+'" transform="translate('+cx.toFixed(1)+' '+cy.toFixed(1)+') rotate('+c.ang+')">'+t+'</g>';
   });
   return o}
@@ -2730,9 +2730,9 @@ function labels6(k){const rects=[];
    const P0=[bx-ux*h+nx*e,by-uy*h+ny*e],P1=[bx+ux*h+nx*e,by+uy*h+ny*e],C=[bx-nx*e,by-ny*e],pid='lp_'+l.id;
    const tp='<textPath href="#'+pid+'" startOffset="50%" text-anchor="middle">'+l.name.toUpperCase()+'</textPath>';
    o+='<path id="'+pid+'" d="M'+P0[0].toFixed(1)+' '+P0[1].toFixed(1)+'Q'+C[0].toFixed(1)+' '+C[1].toFixed(1)+' '+P1[0].toFixed(1)+' '+P1[1].toFixed(1)+'" fill="none" stroke="none"/>';
-   o+='<text font-size="'+(l.fs*1.08).toFixed(1)+'" fill="#ffffff" fill-opacity=".92" stroke="#120c06" stroke-opacity=".74" stroke-width="'+(Math.max(1.5,l.fs*.05)).toFixed(2)+'" paint-order="stroke" stroke-linejoin="round" filter="url(#lshadow)" font-family="system-ui,sans-serif" font-weight="400" letter-spacing="'+l.sp.toFixed(1)+'" pointer-events="none">'+tp+'</text>'}
+   o+='<text font-size="'+(l.fs*1.08).toFixed(1)+'" fill="#ffffff" fill-opacity=".92" stroke="#1a1208" stroke-opacity=".55" stroke-width="'+(Math.max(1.2,l.fs*.04)).toFixed(2)+'" paint-order="stroke" stroke-linejoin="round" font-family="system-ui,sans-serif" font-weight="400" letter-spacing="'+l.sp.toFixed(1)+'" pointer-events="none">'+tp+'</text>'}
   else if(l.full){const tx=(l.vert?l.cx:l.cx+l.sp/2).toFixed(1),ty=(l.vert?vpy+l.fs*.35:l.cy+l.fs*.35).toFixed(1),rot=(l.vert?'transform="rotate(-90 '+l.cx.toFixed(1)+' '+vpy.toFixed(1)+')" ':(l.angO?'transform="rotate('+l.angO+' '+l.cx.toFixed(1)+' '+l.cy.toFixed(1)+')" ':'')),anc=l.vert?'end':'middle';
-   o+='<text '+rot+'x="'+tx+'" y="'+ty+'" text-anchor="'+anc+'" font-size="'+(l.fs*1.08).toFixed(1)+'" fill="#ffffff" fill-opacity=".92" stroke="#120c06" stroke-opacity=".74" stroke-width="'+(Math.max(1.5,l.fs*.05)).toFixed(2)+'" paint-order="stroke" stroke-linejoin="round" filter="url(#lshadow)" font-family="system-ui,sans-serif" font-weight="400" letter-spacing="'+l.sp.toFixed(1)+'" pointer-events="none">'+l.name.toUpperCase()+'</text>'}
+   o+='<text '+rot+'x="'+tx+'" y="'+ty+'" text-anchor="'+anc+'" font-size="'+(l.fs*1.08).toFixed(1)+'" fill="#ffffff" fill-opacity=".92" stroke="#1a1208" stroke-opacity=".55" stroke-width="'+(Math.max(1.2,l.fs*.04)).toFixed(2)+'" paint-order="stroke" stroke-linejoin="round" font-family="system-ui,sans-serif" font-weight="400" letter-spacing="'+l.sp.toFixed(1)+'" pointer-events="none">'+l.name.toUpperCase()+'</text>'}
   o+='</g>';if(S.cmode&&k>=.46&&l.full)o+=cmIcons({iso:l.id},l.cx,l.cy+l.fs+6)});
  return o}
 /* ================= EXTRAS: budget, central bank, elections, spies, refugees, UN, disasters, black market ================= */
@@ -7713,7 +7713,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261209500000';
+window.BUILD50='20261209600000';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -8113,7 +8113,7 @@ function regGo(){
  }).catch(function(){})}
 function notes(){try{
  if(/^#/.test(location.hash))return;
- var NB=(typeof BUILD50!=='undefined')?String(BUILD50):'20261209500000';
+ var NB=(typeof BUILD50!=='undefined')?String(BUILD50):'20261209600000';
  var seen=null;try{seen=localStorage.getItem('wsSeenBuild')}catch(e){}
  if(seen===NB)return;
  if(!seen){try{localStorage.setItem('wsSeenBuild',NB)}catch(e){}return}
@@ -8245,7 +8245,7 @@ window.addEventListener('load',function(){var t0=Date.now(),go=false;
 
 
 
-<!--map3--><script src="map3/map3.js?v=20261209500000"></script><script src="map3/dossier3.js?v=20261209500000"></script><script src="map3/fix3.js?v=20261209500000"></script><!--/map3-->
+<!--map3--><script src="map3/map3.js?v=20261209600000"></script><script src="map3/dossier3.js?v=20261209600000"></script><script src="map3/fix3.js?v=20261209600000"></script><!--/map3-->
 
 
 
@@ -9204,18 +9204,18 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END--><script src="prem/p3.js?v=20261209500000"></script>
-<script src="prem/nuc65.js?v=20261209500000"></script>
-<script src="prem/res71.js?v=20261209500000"></script>
-<script src="prem/battle73.js?v=20261209500000"></script>
-<script src="prem/setup73.js?v=20261209500000"></script>
-<script src="prem/occ74.js?v=20261209500000"></script>
+</script><!--L4-END--><script src="prem/p3.js?v=20261209600000"></script>
+<script src="prem/nuc65.js?v=20261209600000"></script>
+<script src="prem/res71.js?v=20261209600000"></script>
+<script src="prem/battle73.js?v=20261209600000"></script>
+<script src="prem/setup73.js?v=20261209600000"></script>
+<script src="prem/occ74.js?v=20261209600000"></script>
 
 
 
 
 
-<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261209500000"><script src="prem/ui70.js?v=20261209500000"></script><!--/UI70-->
+<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261209600000"><script src="prem/ui70.js?v=20261209600000"></script><!--/UI70-->
 
 
 
@@ -11113,7 +11113,7 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261209500000"><link rel="stylesheet" href="prem/kit60.css?v=20261209500000"><link rel="stylesheet" href="prem/look1.css?v=20261209500000"><link rel="stylesheet" href="prem/deploy75.css?v=20261209500000"><script src="prem/strings_en.js?v=20261209500000"></script><script src="prem/prem_data.js?v=20261209500000"></script><script src="prem/prem60.js?v=20261209500000"></script><script src="prem/kit60.js?v=20261209500000"></script><script src="prem/end60.js?v=20261209500000"></script><script src="prem/sum13.js?v=20261209500000"></script><script src="prem/ma3b.js?v=20261209500000"></script><script src="prem/un80.js?v=20261209500000"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261209600000"><link rel="stylesheet" href="prem/kit60.css?v=20261209600000"><link rel="stylesheet" href="prem/look1.css?v=20261209600000"><link rel="stylesheet" href="prem/deploy75.css?v=20261209600000"><script src="prem/strings_en.js?v=20261209600000"></script><script src="prem/prem_data.js?v=20261209600000"></script><script src="prem/prem60.js?v=20261209600000"></script><script src="prem/kit60.js?v=20261209600000"></script><script src="prem/end60.js?v=20261209600000"></script><script src="prem/sum13.js?v=20261209600000"></script><script src="prem/ma3b.js?v=20261209600000"></script><script src="prem/un80.js?v=20261209600000"></script><!--/prem60-->
 <style id="xb83">/* pk83: the X sits inside the dialog box instead of hanging off the corner, where an ancestor clipped it and the top bar took the press. Last rule in the page, so it wins over the corner offsets set earlier. */
 html body .dlg .xb,html body .dlg.sheet>.xb{top:6px!important;right:6px!important}
 @media (max-width:600px){
