@@ -2,11 +2,14 @@
 # depList50() is the list the player can gather at: their own capital plus every captured capital. With one point
 # there is nothing to change, so the control is disabled and the reason is visible in the same bar - not a live
 # button that only toasts an excuse. With two or more points the control stays live and cycles the real point.
-# The war room's own pill is a separate control and must keep working exactly as it does.
+# The war room's own control is asserted on the flow the app has now: it opens the chooser, the room closes,
+# picking a point sets it and leaves nothing open.
 # Run: python3 tests/dep71.py
-import sys, time, json
-sys.path.insert(0, '/tmp/w/tests')
-from cdp import B
+import os, sys, time, json
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from cdp import B, on_screen
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GAME = os.path.abspath(os.environ.get('GAME', os.path.join(HERE, 'index.html')))
 
 fails = []
 def ck(name, ok, got=''):
@@ -51,7 +54,7 @@ def press(b, js=PRESS):
     return True
 
 def boot(b, caps=None):
-    b.go('file:///tmp/w/index.html', 6)
+    b.go('file://%s' % GAME, 6)
     b.ev("(function(){P3.testGame('EGY');var s=document.getElementById('start');if(s){s.style.display='none';s.classList.add('gone')}"
          "try{closeModal()}catch(e){}S.hoff=1;S.speed=0;"
          "window.__t=[];var _t=window.toast;window.toast=function(){window.__t.push([].slice.call(arguments).join(' '));return _t.apply(this,arguments)};"
@@ -102,20 +105,84 @@ for (w, h) in [(800, 720), (1280, 576), (390, 844)]:
     ck(tag + ' two points: it says where troops now gather', any('Troops now gather in Tripoli' in t for t in st['toasts']), st['toasts'])
     b.close()
 
-# --- the war room's own pill is untouched: same markup, live handler, cycles the real point
+# --- the war room's deployment control, on the flow the app actually has.
+# Measured on 20261209700000: the war room's Deployment point control (the hammer, aria-label "Deployment point")
+# opens a "Deployment point" dialog and closes the war room; picking a row sets S.dep and closes everything, so the
+# player lands back on the game with the point set. What this protects is that a player can set the deployment point
+# from the war room and get back to the game - not that a bar repaints in place, which is a flow the app no longer has.
+
+DEPICK = r"""
+(function(){var h=document.querySelector('.dlg.wroom .dep .deppick');if(!h)return JSON.stringify({err:'no deployment control'});
+ var q=h.getBoundingClientRect();return JSON.stringify([Math.round(q.x+q.width/2),Math.round(q.y+q.height/2)])})()
+"""
+
+STATE = r"""
+(function(){var d=[].slice.call(document.querySelectorAll('.dlg,.mdl'));
+ var pk=d.filter(function(x){return /Deployment point/.test(x.textContent||'')})[0]||null;
+ return JSON.stringify({dep:(typeof S!=='undefined'?S.dep:null),wroom:!!document.querySelector('.dlg.wroom'),
+  picker:!!pk,nopen:d.length,
+  rows:pk?[].slice.call(pk.querySelectorAll('.deprow')).map(function(x){return [x.getAttribute('data-c'),(x.textContent||'').replace(/\s+/g,' ').trim()]}):[],
+  why:pk?((pk.textContent||'').match(/only gathering point/)||[''])[0]:null,
+  title:pk?((pk.querySelector('.bn span')||{}).textContent||'').trim():null})})()
+"""
+
+ROWPRESS = r"""
+(function(){var r=document.querySelector('.dlg .deprow[data-c="%s"]');if(!r)return JSON.stringify({err:'no row %s'});
+ var q=r.getBoundingClientRect();return JSON.stringify([Math.round(q.x+q.width/2),Math.round(q.y+q.height/2)])})()
+"""
+
 b = B(800, 720, 1); boot(b, {'LBY': 1})
 b.ev("(function(){openWar18();return 1})()"); time.sleep(1.0)
-d = json.loads(b.ev(BAR))
-ck('war room: the dep bar is the war room\'s own', 'wroom' in d.get('cls', ''), d.get('cls'))
-ck('war room: its Change is live', d.get('ch') and d['ch']['onclick'] == 'chDep()', d.get('ch'))
-ck('war room: no disabled styling leaks in', d.get('ch') and d['ch']['aria'] is None, d.get('ch'))
-ck('war room: no reason line is added', not d.get('whyTxt'), d.get('whyTxt'))
-press(b)
-time.sleep(0.6)
-st = json.loads(b.ev("JSON.stringify({dep:S.dep,bar:(document.querySelector('.dlg.wroom .dep span b')||{}).textContent})"))
-ck('war room: its pill moves the deployment point', st['dep'] == 'Tripoli', st['dep'])
-ck('war room: its bar follows', (st['bar'] or '').strip() == 'Tripoli', st['bar'])
-b.shot('dep71_wroom_800x720')
+ctl = b.ev("(function(){var h=document.querySelector('.dlg.wroom .dep .deppick');"
+           "return JSON.stringify({there:!!h,aria:h?h.getAttribute('aria-label'):null})})()")
+ctl = json.loads(ctl or '{}')
+ck('war room: it offers a deployment point control', ctl.get('there') is True and ctl.get('aria') == 'Deployment point', ctl)
+vis = on_screen(b, '.dlg.wroom .dep .deppick', '.dlg.wroom')
+ck('war room: that control is on screen', vis.get('ok') is True, vis)
+
+press(b, DEPICK); time.sleep(1.0)
+st = json.loads(b.ev(STATE) or '{}')
+ck('war room: pressing it opens the Deployment point dialog', st.get('picker') is True and st.get('title') == 'Deployment point', [st.get('picker'), st.get('title')])
+ck('war room: the war room is gone once the dialog is up', st.get('wroom') is False, st.get('wroom'))
+ck('war room: the dialog lists every gathering point', sorted(r[0] for r in st.get('rows', [])) == ['Cairo', 'Tripoli'], st.get('rows'))
+ck('war room: the current point is the one marked Current',
+   any(r[0] == st.get('dep') and 'Current' in r[1] for r in st.get('rows', [])), st.get('rows'))
+rowvis = on_screen(b, '.dlg .deprow[data-c="Tripoli"]', '.dlg .sbody')
+ck('war room: the row for the other point is on screen', rowvis.get('ok') is True, rowvis)
+
+press(b, ROWPRESS % ('Tripoli', 'Tripoli')); time.sleep(1.2)
+st = json.loads(b.ev(STATE) or '{}')
+ck('war room: picking a point sets the deployment point', st.get('dep') == 'Tripoli', st.get('dep'))
+ck('war room: picking a point leaves nothing open', st.get('nopen') == 0, st.get('nopen'))
+b.shot('dep71_wroom_pick_800x720')
+b.close()
+
+# --- opening the chooser and dismissing it without a pick leaves the point where it was
+b = B(800, 720, 1); boot(b, {'LBY': 1})
+b.ev("(function(){openWar18();return 1})()"); time.sleep(1.0)
+before = json.loads(b.ev(STATE) or '{}').get('dep')
+press(b, DEPICK); time.sleep(0.9)
+mid = json.loads(b.ev(STATE) or '{}')
+ck('cancel: opening the chooser does not move the point', mid.get('dep') == before, [before, mid.get('dep')])
+b.ev("(function(){try{closeModal()}catch(e){}return 1})()"); time.sleep(0.9)
+aft = json.loads(b.ev(STATE) or '{}')
+ck('cancel: dismissing without a pick closes the dialog', aft.get('picker') is False, aft.get('picker'))
+ck('cancel: dismissing without a pick leaves the point where it was', aft.get('dep') == before, [before, aft.get('dep')])
+ck('cancel: dismissing without a pick leaves nothing open', aft.get('nopen') == 0, aft.get('nopen'))
+b.close()
+
+# --- with one gathering point the chooser explains itself and cannot move anything
+b = B(800, 720, 1); boot(b)
+b.ev("(function(){openWar18();return 1})()"); time.sleep(1.0)
+press(b, DEPICK); time.sleep(1.0)
+one = json.loads(b.ev(STATE) or '{}')
+ck('one point: the chooser says why there is nothing to choose', bool(one.get('why')), one.get('why'))
+ck('one point: it still shows the one point, marked Current',
+   len(one.get('rows', [])) == 1 and 'Current' in one.get('rows', [['', '']])[0][1], one.get('rows'))
+press(b, ROWPRESS % ('Cairo', 'Cairo')); time.sleep(1.0)
+one2 = json.loads(b.ev(STATE) or '{}')
+ck('one point: picking it changes nothing', one2.get('dep') == 'Cairo', one2.get('dep'))
+ck('one point: and leaves nothing open', one2.get('nopen') == 0, one2.get('nopen'))
 b.close()
 
 print('')
