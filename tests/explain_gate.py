@@ -17,8 +17,9 @@ Asserted, unchanged from the version this replaces:
      fade copy are gone, and the dialog read is the last live visible one, never the first in the DOM.
   B. each of the four chips in the Government panel (.m9chips .m9c) opens a dialog that fits and explains
      how to improve the number.
-  C. each screen carries its own explain controls and they are VISIBLE: Government and the country sheet four
-     .m9chips .m9c each, the Army screen one .tip per .ucard. One selector for all three is what broke this
+  C. each screen carries its own explain controls and they are VISIBLE: Government four .m9chips .m9c, the
+     Army screen one .tip per .ucard. The country sheet is not a row: the reference shows no explain control there
+     (ref03, ref15, ref09, ref21), see the comment in the C loop. One selector for all three is what broke this
      check; hidden nodes (display:none, no box) no longer count.
   D. the clock keeps running during the run, so nothing here is measured in a paused game.
 What changed is only the report: one line per case carrying what was measured (the dialog title, whether
@@ -150,7 +151,13 @@ try:
     for fn, sel, need_js, label in [
             ('openGov', '.dlg:not(.ghost60) .m9chips .m9c', None, 'chips'),
             ('openArmy', '.dlg.armydlg:not(.ghost60) .tip', "document.querySelectorAll('.dlg.armydlg:not(.ghost60) .ucard').length", 'tips, one per unit card'),
-            ('openCountry34', '.dlg:not(.ghost60) .m9chips .m9c', None, 'chips')]:
+            ]:
+        # The country sheet (openCountry34) is deliberately NOT a row here. Its four .m9chips exist in the DOM and
+        # are hidden by index.html (.dlg.mdl:has(.ow34stats) .m9chips, .dlg.sheet > .m9chips: display:none). The
+        # reference agrees: ref03 (Egypt, Cairo, the Resource Deposits / UN votes / Religion / Ideology / Balance of
+        # Forces / Attractions page), ref15 (the military page), ref09 and ref21 (Contracts) all show the header
+        # strip and the page body with no chip row and no explain control on the sheet. The old row passed on hidden
+        # nodes. Do not re-add it unless a reference frame shows an explain control on that sheet.
         settle(b)
         b.ev("try{%s()}catch(e){};1" % fn)
         time.sleep(1.3)
