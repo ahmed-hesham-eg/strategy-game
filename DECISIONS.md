@@ -2485,13 +2485,18 @@ draws 18 country names. The map had already given up on place words at the wide 
 going. The phone has done the same thing at W<900 since the layer was written, with the comment that the
 chip is the redundant half; this extends that judgement to every width instead of one.
 
-Reference frames: none of the 39 shows these chips, and the question cannot be closed from the pixels here
-because the frames are not in this tree - refs/ carries the index only, and no MA3_refs directory exists on
-this filesystem. What the repo's own record says is that ref36 (1600x720) is the only map frame, its camera
-is the widest in the set at 3.28x kfit, it carries no country name at all, and no frame in the 39 is a
-world view (tests/map36.py item F, DECISIONS 2066). So the reference's widest camera is a map with no place
-text on it, and a chip layer that spelled 8 country names there would be a deviation from the frame rather
-than a reading of it.
+Reference frames, read at full size (ref36.jpg and ref04.jpg, Ahmed 2026-12-08; refs/README.md records them at
+1600x720 and 1280x576, and the reader printed 1598x719 for ref36, which that index documents as the reader's
+report rather than the file): no frame in the set shows a pulse, a ring or a chip. ref36 is South America and the Caribbean at the widest
+camera in the set (3.28x kfit) and carries no country name, no flag icon on any country, and one sea name
+cut by the top edge; the only sentence on the screen is the ticker's "The goods arrived at the warehouse:
+20,000". ref04 is the research picker over Egypt and Arabia at about 5.7x kfit, carrying large country names
+and flag icons, and still no chip - but nothing is pulsing in that frame, so its silence proves less than
+ref36's. The widest camera the reference set contains is therefore a map with zero place text on it, and a
+chip layer spelling eight country names there is a deviation from the frame rather than a reading of it.
+The repo's own record agrees: tests/map36.py item F and DECISIONS 2066. Separately for another lane, not
+this patch: ref36 shows no flag icon at that camera either, while the app draws 132, so the flags have the
+same question to answer that the chips just answered.
 
 Fallback if words at world zoom are ever wanted: cap the chips at the 3 newest events, draw a 1px leader
 line from chip to ring, and drop the oldest chip instead of displacing it past 36px. That keeps the words
