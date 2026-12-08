@@ -10,12 +10,16 @@ automation. Two more faults were hidden by the silence: the script was pinned to
 gone) crashed it with a traceback instead of failing the case.
 
 Asserted, unchanged from the version this replaces:
-  A. each of the five top-bar counters (#topin .cnt) opens a dialog that fits the viewport; counters 1 and
-     2 (iron and wood) open the Stock list and must show "Resources", the others must explain how to
-     improve the number.
+  A. each of the five top-bar counters (#topin .cnt) opens a dialog that fits the viewport. Measured on
+     e6e1309: counters 0-2 (concrete, iron, wood) open the Resources panel and must show "Resources"; counter 3
+     (population) must explain how to improve the number; counter 4 opens the Army screen (.dlg.armydlg, not
+     .mdl) with one visible .tip per unit card. Each counter is read after the previous dialog and its ghost60
+     fade copy are gone, and the dialog read is the last live visible one, never the first in the DOM.
   B. each of the four chips in the Government panel (.m9chips .m9c) opens a dialog that fits and explains
      how to improve the number.
-  C. Government, Army and the country sheet each carry at least four of those chips.
+  C. each screen carries its own explain controls and they are VISIBLE: Government and the country sheet four
+     .m9chips .m9c each, the Army screen one .tip per .ucard. One selector for all three is what broke this
+     check; hidden nodes (display:none, no box) no longer count.
   D. the clock keeps running during the run, so nothing here is measured in a paused game.
 What changed is only the report: one line per case carrying what was measured (the dialog title, whether
 it fitted, how many chips), a named reason for every failure, a verdict line, and an exit status. A case
@@ -46,12 +50,14 @@ JS = r"""(function(){
  var r0=c.getBoundingClientRect();
  if(c.offsetParent===null||r0.width<8){out.hidden=true;out.why='the control is not on screen ('+Math.round(r0.width)+'x'+Math.round(r0.height)+')';return out}
  c.click();
- var d=document.querySelector('.dlg.mdl'), t=d?d.innerText:'', q=d?d.getBoundingClientRect():null;
+ /* the dialog the player is looking at: the last live (not a ghost60 fade copy) .dlg that has a box; the Army screen is .dlg.armydlg, not .mdl */
+ var ds=[].filter.call(document.querySelectorAll('.dlg:not(.ghost60)'),function(e){var r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=='hidden'});
+ var d=ds[ds.length-1], t=d?d.innerText:'', q=d?d.getBoundingClientRect():null;
  if(!d){out.why='no dialog opened';return out}
  var hd=d.querySelector('h1,h2,h3,.hd,.ttl,b');
  out.title=((hd&&hd.innerText)||t).replace(/\s+/g,' ').trim().slice(0,42);
  out.fit=!!q&&q.bottom<=innerHeight+1&&q.top>=-1;
- var got=want==='Resources'?/Resources/.test(t):/how to improve/i.test(t);
+ var got=want==='Resources'?/Resources/.test(t):want==='Army'?(d.classList.contains('armydlg')&&d.querySelectorAll('.ucard').length>0&&d.querySelectorAll('.tip').length>=d.querySelectorAll('.ucard').length):/how to improve/i.test(t);
  out.ok=out.fit&&got;
  out.why=!got?('the dialog does not say '+want):(!out.fit?'the dialog does not fit the screen':'');
  return out})()"""
@@ -62,6 +68,22 @@ BOOT = ("(()=>{const st=document.querySelector('#start');if(st){st.classList.add
         "setSpeed(2);return 1})()")
 
 fails, lines = [], []
+
+
+def settle(b):
+    # close the dialog and wait until the fade copies (.ghost60) are gone, so the next read can only see its own dialog
+    b.ev("try{closeModal()}catch(e){};1")
+    for _ in range(30):
+        if b.ev("document.querySelectorAll('.ghost60').length") == 0:
+            return
+        time.sleep(.2)
+
+
+def visible_count(b, sel):
+    # elements matching sel that the player can see: a box, display and visibility on, not inside a hidden ancestor
+    return b.ev("[].filter.call(document.querySelectorAll(%s),function(e){var r=e.getBoundingClientRect();"
+                "return r.width>0&&r.height>0&&e.offsetParent!==null&&getComputedStyle(e).visibility!=='hidden'})"
+                ".length" % json.dumps(sel))
 
 
 def say(ok, msg):
@@ -92,7 +114,9 @@ try:
 
     # A: the five top-bar counters. Iron and wood open the Stock list (DECISIONS 43), the rest explain.
     for i in range(5):
-        want = 'Resources' if i in (1, 2) else 'how to improve'
+        # measured on e6e1309: the bar is two pages; counters 0-2 are concrete, iron and wood (openRes), 3 is the
+        # population panel (popRules), 4 is the Army screen (openArmy)
+        want = ('Resources', 'Resources', 'Resources', 'how to improve', 'Army')[i]
         r = b.ev(JS % {'sel': json.dumps('#topin .cnt'), 'idx': i, 'want': json.dumps(want)})
         r = r if isinstance(r, dict) else {'found': False, 'why': 'the page returned %r' % (r,)}
         say(bool(r.get('ok')), 'A%d top-bar counter %d (%d on the bar) opens a dialog that fits and says %r: '
@@ -102,10 +126,11 @@ try:
             os.makedirs(a.shots, exist_ok=True)
             open(os.path.join(a.shots, 'explain_gate_topin_%d.png' % i), 'wb').write(
                 base64.b64decode(b.cmd('Page.captureScreenshot', format='png')['data']))
-        b.ev("try{closeModal()}catch(e){};1")
+        settle(b)
 
     # B: the four chips inside the Government panel
-    b.ev("try{closeModal();openGov()}catch(e){};1")
+    settle(b)
+    b.ev("try{openGov()}catch(e){};1")
     time.sleep(1.2)
     for i in range(4):
         r = b.ev(JS % {'sel': json.dumps('.m9chips .m9c'), 'idx': i, 'want': json.dumps('how to improve')})
@@ -117,15 +142,23 @@ try:
             os.makedirs(a.shots, exist_ok=True)
             open(os.path.join(a.shots, 'explain_gate_m9_%d.png' % i), 'wb').write(
                 base64.b64decode(b.cmd('Page.captureScreenshot', format='png')['data']))
-        b.ev("try{closeModal()}catch(e){};1")
+        settle(b)
 
-    # C: each of the three panels carries the chips
-    for fn in ['openGov', 'openArmy', 'openCountry34']:
-        b.ev("try{closeModal();%s()}catch(e){};1" % fn)
+    # C: each screen carries its own explain controls, and they are visible. One selector for all three is what
+    # broke this check: the chip row (.m9chips) exists on Government and the country sheet only; the Army screen
+    # has one .tip per unit card and no chip row. Counting hidden nodes is how the old Army pass was vacuous.
+    for fn, sel, need_js, label in [
+            ('openGov', '.dlg:not(.ghost60) .m9chips .m9c', None, 'chips'),
+            ('openArmy', '.dlg.armydlg:not(.ghost60) .tip', "document.querySelectorAll('.dlg.armydlg:not(.ghost60) .ucard').length", 'tips, one per unit card'),
+            ('openCountry34', '.dlg:not(.ghost60) .m9chips .m9c', None, 'chips')]:
+        settle(b)
+        b.ev("try{%s()}catch(e){};1" % fn)
         time.sleep(1.3)
-        n = b.ev("document.querySelectorAll('.dlg .m9chips .m9c').length")
-        say(isinstance(n, int) and n >= 4, 'C %-14s carries %s explain chip(s) (needs 4)' % (fn, n))
-        b.ev("try{closeModal()}catch(e){};1")
+        n = visible_count(b, sel)
+        need = b.ev(need_js) if need_js else 4
+        say(isinstance(n, int) and isinstance(need, int) and need >= 4 and n >= need,
+            'C %-14s shows %s visible explain %s (needs %s)' % (fn, n, label, need))
+        settle(b)
 
     # D: the clock ran during the run
     d1 = b.ev('S.day')
