@@ -11969,4 +11969,98 @@ fitH();
 window.addEventListener('resize',function(){fitH()});
 }catch(e){console.error('armyfan',e)}})();
 </script>
+<script>
+/* The map toast is a full-width band under the status bar, not a centred panel. ref43 and ref44 show it edge
+   to edge with only the letterbox outside it, white centred text, the item icon after the number where the
+   frame has one, no border and no corner radius. Both frames are crops at a scale of their own - the status
+   bar is 34 rows there where ours is 60 design px - so the band's height, its lifetime, how two stack and
+   whether a tap dismisses are decided rather than measured: 44 tall, 4.5s with a 250ms fade, stacking down
+   6px apart with a maximum of three, tap to dismiss. DECISIONS 269 says which of those the frames settle and
+   where the evidence stops.
+   Width, position and height are set inline as well as in the sheet: the app appends its own !important
+   blocks after this one, and a sheet rule of equal weight loses to them silently.
+   The two events the frames show keep their existing wording path: a trade delivery that reaches the
+   warehouse, and an embassy finishing. Everything else keeps the old centred toast. */
+(function(){try{
+ if(window.__toastband)return;window.__toastband=1;
+ var st=document.createElement('style');st.id='toastband1';
+ st.textContent='#toastband{position:absolute;left:0;width:100%;display:flex;flex-direction:column;gap:6px;z-index:210;pointer-events:none}'+
+ '#toastband .tband{height:44px;width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:6px;'+
+ 'background:rgba(20,18,24,.72);color:#fff;font-size:17px;line-height:1;white-space:nowrap;overflow:hidden;'+
+ 'border:0;border-radius:0;pointer-events:auto;cursor:pointer;opacity:0;transition:opacity .25s}'+
+ '#toastband .tband.on{opacity:1}'+
+ '#toastband .tband .tbi{display:inline-flex;width:16px;height:16px;flex:none}'+
+ '#toastband .tband .tbi svg,#toastband .tband .tbi img{width:16px;height:16px;display:block}';
+ document.head.appendChild(st);
+ var box=document.createElement('div');box.id='toastband';
+ (document.getElementById('app')||document.getElementById('root')||document.body).appendChild(box);
+ /* #app is the app's own coordinate space: #root carries a scale transform on wide viewports, so the band
+    belongs inside #app with the rest of the chrome and takes its top from the status bar's layout box, not
+    from a scaled client rect. */
+ function place(){
+   var t=document.getElementById('top');
+   var top=t?((t.offsetTop||0)+t.offsetHeight):0;
+   box.style.setProperty('top',top+'px','important');
+   box.style.setProperty('left','0','important');
+   box.style.setProperty('width','100%','important');
+ }
+ function show(html){
+   place();
+   while(box.children.length>=3)box.removeChild(box.firstChild);
+   var d=document.createElement('div');d.className='tband';d.setAttribute('role','status');
+   d.style.setProperty('height','44px','important');
+   d.style.setProperty('width','100%','important');
+   d.style.setProperty('left','0','important');
+   d.innerHTML=html;
+   d.onclick=function(){kill(d)};
+   box.appendChild(d);
+   requestAnimationFrame(function(){d.classList.add('on')});
+   d._t=setTimeout(function(){kill(d)},4500);
+   place();
+ }
+ function kill(d){
+   try{clearTimeout(d._t);d.classList.remove('on');
+     setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},260)}catch(e){}
+ }
+ window.toastBand=show;window.toastBandPlace=place;
+ window.addEventListener('resize',place);
+ var _toast=window.toast;
+ var w=function(t){
+   try{
+     var s=String(t==null?'':t);
+     /* A delivery reads "<qty> <resource> arrived". The resource name can contain a space - rare earth metals
+        is one - so the quantity is what is left when the matched name is taken off the end, not the first
+        word. And the match is required: a message that merely ends in "arrived" is not a delivery and falls
+        through to the ordinary toast, or "your ship arrived" would read as a delivery of one ship. */
+     var g=s.match(/^(.+?) arrived$/);
+     if(g&&typeof RNAME==='object'){
+       var res=null,k,qty='';
+       for(k in RNAME){
+         var nm=RNAME[k];
+         if(!nm||g[1].length<=nm.length+1)continue;
+         if(g[1].slice(-nm.length)!==nm)continue;
+         if(g[1].charAt(g[1].length-nm.length-1)!==' ')continue;
+         res=k;qty=g[1].slice(0,g[1].length-nm.length-1).trim();break;
+       }
+       if(res&&/^[\d][\d.,]*$/.test(qty)){
+         var ico='';
+         try{ico='<span class="tbi">'+(typeof ic==='function'?ic(res,16):'')+'</span>'}catch(e){}
+         show('The goods arrived at the warehouse: '+qty+ico);
+         return;
+       }
+     }
+     var e=s.match(/^Embassy done: (.+)$/);
+     if(e&&typeof CD==='object'){
+       var iso=null;
+       for(var i in CD){if(CD[i]&&CD[i].name===e[1]){iso=i;break}}
+       if(iso&&fl(iso).embassy){
+         show('Construction on the embassy in '+CD[iso].name+' has been completed');
+         return;
+       }
+     }
+   }catch(err){console.error('tband',err)}
+   return _toast.apply(this,arguments)};
+ w._band=1;window.toast=w;
+}catch(e){console.error('toastband1',e)}})();
+</script>
 </body></html>

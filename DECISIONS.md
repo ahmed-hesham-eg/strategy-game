@@ -2373,3 +2373,31 @@ The same frame settles the tax rows: ref38 names them Value-Added Tax, Corporate
 - **What changed.** The card's width to 211 and the column gap to 36, which puts the pitch at 246. The connector's span follows the gap. Height (75), row pitch (87), the 25-card shape and the day ladder are untouched.
 - **Why inline as well as in the sheet.** The app appends its own `!important` style blocks after this one, and a sheet rule of equal weight loses to them; an inline `!important` cannot be out-ranked. The block sets both, so the width holds whatever order the sheets land in.
 - **The ladder is not a ladder.** ref10 shows level I cards at both 25 and 44 and level II at 87 (Negotiator 25, Good Manners 44, Foreign Policy 87), so the day cost is a property of the card rather than of its level. Our uniform 25/87/174/348/696 per level is therefore a real difference and not a rounding of the same rule, and the earlier note that the frame's ladder was 43/86/172/344/688 does not come from these three frames. Left alone in this bundle; filed as a data item.
+
+## 269. The map toast's height, lifetime, stacking and dismissal are decided, not measured
+
+ref43 and ref44 show the band edge to edge under the status bar, one line of white 17px text centred, the
+item icon after the number where the frame has one, no border and no radius. Both are crops at a scale of
+their own - ref43's status bar is 34 rows where ours is 60 design px - and both stop mid-band, so nothing in
+them settles the band's height, how long it stays, how two stack or whether a tap dismisses it. Those four
+are decided: 44 tall, 4.5s with a 250ms fade, stacking down 6px apart with a maximum of three, tap to
+dismiss. They are placeholders a better frame will replace, not decisions the frames defend.
+
+## 270. A rename that crossed a block boundary masked a second bug, and only the stacked tree showed it
+
+The laws panel lost its 434 height when a rename crossed a block boundary, and the bad rename hid a second
+fault underneath it: a block that inherited its height from a neighbour. Per-bundle gates were green through
+both, because each bundle's own tree carried only one of the two faults. The rule since: every bundle's gate
+runs on the stacked tree with everything else queued, and no block inherits its geometry from a neighbour -
+each states its own.
+
+## 271. A closing dialog is moved out of #root while it fades, so an observer scoped to the canvas misses the close
+
+The back chip stayed lit after a screen closed even once it tested the visible dialog rather than a layer's
+leftover markup. Measured right after the close, one .dlg.mdl is still in the document - 913 x 434, position
+fixed, offsetParent null, parent without an id - and 0.6s later it is gone with no mutation having fired
+since. The closing dialog is moved out of #root to fade, so the removal that finally empties the screen
+happens outside the canvas and a watch on #root never re-ran for it. The watch now covers document.body for
+nodes arriving and leaving, with no attribute filter, because sync reads computed style and a global
+attribute watch turns every class change in the app into a forced recalculation. Over 20 day ticks and 20
+zoom steps it fires zero times.
