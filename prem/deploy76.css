@@ -1,9 +1,18 @@
-/* G61 / DECISION-ATK-BACKDROP: the attack screen's ground is a photograph, not a cream gradient.
-   ref40 and ref41 both show a battlefield photograph behind the whole screen, and it is the reference's
-   own screen art rather than the live map seen through a scrim (no tile edge, coast, label, marker or
-   grid in the exposed ground, and the right half of the band is byte-identical between the two frames).
-   This is NOT that asset and is not parity: it is a substitute - a free-licence photograph from Pexels
-   (photo 19115880), cropped to the tank and its dust, darkened, warmed and softened to sit under the
-   band's plates without fighting them. Logged as a substitute in DECISIONS so nobody later reads it as
-   the reference's own art. */
-html body .atk:not(#z){background:#cdb27a url(../assets/prem/atkbg.webp) center/cover no-repeat!important}
+/* G61 / DECISION-ATK-GROUND: the attack screen's ground is ref40's own ground, recovered from the frame
+   rather than substituted. The frame's band plates are a plain composite - measured alpha 0.50, tint ~0:
+   dividing the plate out takes the luminance step across the plate's top edge from about 80 units down to
+   3-10 - so the ground under them is recoverable, not guessed: ground = px / (1 - 0.50). The frame's own
+   ink (its flags, names, VS, bar and (i)) and the plate's border rows are masked and filled from clean
+   ground. Below the band every sliver is a 1:1 crop of the frame's own exposed ground: its four row gaps,
+   its column gap, its margins, and the empty fifth slot of the right column. Nothing is stretched,
+   repeated or mirrored. The frame's left 52 px is a black bar, a frame artifact rather than ground, so the
+   band's ground is continued across it from x52..103 at 1:1.
+   The asset is the true ground, not a pre-darkened one: it is correct drawn bare (the slivers) and under
+   the plates. What it is not is the reference's master file - behind our plates it is the frame's own
+   photograph at the frame's own scale, with the frame's ink filled in.
+   Correction to DECISION 294: its "clean" row gaps at y179-225, 279-325 and 479-525 were not clean ground.
+   Each carries the frame's own slider row (y178-199: dark track, green fill, thumb) plus card cream
+   (y200-217) plus the real 8 px gap. A rebuilt asset compared against those strips was partly the frame
+   compared with itself, which is why three reconstructions read mean 2.4-2.5 and still smeared at drawn
+   size. The real full-width gap is 8 px. */
+html body .atk:not(#z){background:#cdb27a url(../assets/prem/atkground.webp) center/cover no-repeat!important}

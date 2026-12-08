@@ -1,4 +1,4 @@
-const VERSION="20261210900000";
+const VERSION="20261211000000";
 const CACHE="ws-"+VERSION;
 const V="?v="+VERSION;
 /* core files must all land in the cache or the install fails: no build may activate half-filled */
@@ -11,7 +11,7 @@ const CORE=["index.html","manifest.webmanifest","icon-192.png","icon-512.png",
 /* scripts and stylesheets are requested by the page with ?v=<build>, so a stale copy cannot be served: the URL only exists in this build's cache */
 const STAMPED=CORE.filter(f=>/\.(js|css)$/.test(f)).map(f=>f+V);
 /* pictures are best effort: a missing one must not block the build */
-const OPTIONAL=["assets/relief_bg.jpg","assets/prem/atkbg.webp"];
+const OPTIONAL=["assets/relief_bg.jpg","assets/prem/atkground.webp"];
 for(let i=1;i<=11;i++)OPTIONAL.push("assets/prem/leader"+i+".webp");
 
 function pre(urls){return caches.open(CACHE).then(c=>Promise.all(urls.map(u=>c.add(new Request(u,{cache:"no-cache"})))))}
