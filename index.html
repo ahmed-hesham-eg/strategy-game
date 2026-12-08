@@ -5671,7 +5671,7 @@ function might31(){
   try{
     const F='font-family:Roboto,Arial,system-ui,sans-serif;font-size:14px;line-height:1.5';
     const h='<div class="m3head">'
-     +'<img class="m3sol" src="assets/units/soldier30.webp" alt="">'
+     +'<div class="m3solw"><img class="m3sol" src="assets/units/soldier30.webp" alt=""></div>'
      +'<div class="m3txt" style="'+F+'">Military might shows how strong your state is in military terms. The bigger your army, the higher this indicator goes. Build a bigger army to become undefeatable on the battlefield.</div>'
      +'</div>'
      +'<div class="mfoot">'
@@ -10960,7 +10960,8 @@ html body .dlg.m3info .mpad{overflow:visible!important}
 html body .dlg.m3info .m3p{font-family:Roboto,Arial,system-ui,sans-serif;font-size:14px;line-height:1.55;margin:0 0 14px}
 html body .dlg.m3info .m3pc{text-align:center;font-family:Roboto,Arial,system-ui,sans-serif;font-size:14px;line-height:1.5}
 html body .dlg.m3mil .m3head{position:relative;display:block;min-height:194px;padding:16px 26px 12px 200px}
-html body .dlg.m3mil .m3sol{position:absolute;left:-34px;bottom:-16px;width:158px;height:250px;object-fit:cover;object-position:50% 32%;-webkit-mask-image:radial-gradient(125% 100% at 52% 45%,#000 62%,rgba(0,0,0,.5) 80%,rgba(0,0,0,0) 98%);mask-image:radial-gradient(125% 100% at 52% 45%,#000 62%,rgba(0,0,0,.5) 80%,rgba(0,0,0,0) 98%);filter:drop-shadow(0 4px 10px #0006)}
+html body .dlg.m3mil .m3solw{position:absolute;left:-12px;bottom:-16px;width:211px;height:214px;overflow:hidden;pointer-events:none}
+html body .dlg.m3mil .m3sol{position:absolute;left:-23.5%;top:-78.3%;width:129.4%;height:194.9%;max-width:none;object-fit:fill}
 html body .dlg.m3mil .mfoot{flex-direction:row!important;align-items:center!important;justify-content:flex-end!important;gap:min(170px,12vw)!important;padding:0 55px 22px!important}
 html body .dlg.m3mil .m3go{background:linear-gradient(180deg,#3e7d74,#2f5851)!important;border:1px solid #1e3a35!important;box-shadow:inset 0 1px 0 rgba(150,205,196,.55),0 2px 5px #0005!important;color:#fff!important;font-family:Roboto,Arial,system-ui,sans-serif!important;font-size:16px!important;font-weight:700!important;border-radius:6px!important;height:46px!important;min-width:200px!important;line-height:44px!important;text-align:center!important;text-shadow:0 1px 1px #0006!important}
 html body .dlg.m3mil .m3close{cursor:pointer;font-family:Roboto,Arial,system-ui,sans-serif!important;font-size:16px!important;font-weight:400!important;color:#3d3324!important;text-decoration:none!important;padding:2px 14px!important;text-align:center!important}
@@ -10971,8 +10972,8 @@ html body .dlg.m3pop .m3p{font-family:Roboto,Arial,system-ui,sans-serif;font-siz
 html body .dlg.m3pop .m3p:last-child{margin-bottom:10px}
 html body .dlg.m3pop .m3pill{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 20px 8px;padding:6px 12px;background:linear-gradient(#f8efd6,#ecdfbe);border:1px solid #c9b489;border-radius:8px}
 html body .dlg.m3pop .m3person{width:26px;height:26px;flex:none;display:block}
-@media (max-height:440px){html body .dlg.m3mil .m3head{min-height:0;padding:12px 16px 14px 96px}html body .dlg.m3mil .m3sol{width:96px;height:128px;left:-20px;bottom:-6px}html body .dlg.m3info .m3p,html body .dlg.m3info .m3pc{font-size:12.5px;line-height:1.45;margin:0 0 7px}html body .dlg.m3pop .m3p{font-size:14px;line-height:1.42;margin:0 0 6px}}
-@media (max-width:440px){html body .dlg.m3mil .m3head{min-height:0;padding:12px 14px 10px 92px}html body .dlg.m3mil .mfoot{flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:10px!important;padding:0 14px 16px!important}html body .dlg.m3mil .m3sol{width:88px;height:118px;left:0;bottom:-4px}html body .dlg.m3info .m3p,html body .dlg.m3info .m3pc{font-size:13px;line-height:1.5;margin:0 0 8px}html body .dlg.m3pop .m3p{font-size:14px;line-height:1.45;margin:0 0 7px}}
+@media (max-height:440px){html body .dlg.m3mil .m3head{min-height:0;padding:12px 16px 14px 96px}html body .dlg.m3mil .m3solw{width:96px;height:113px;left:-8px;bottom:-6px}html body .dlg.m3info .m3p,html body .dlg.m3info .m3pc{font-size:12.5px;line-height:1.45;margin:0 0 7px}html body .dlg.m3pop .m3p{font-size:14px;line-height:1.42;margin:0 0 6px}}
+@media (max-width:440px){html body .dlg.m3mil .m3head{min-height:0;padding:12px 14px 10px 92px}html body .dlg.m3mil .mfoot{flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:10px!important;padding:0 14px 16px!important}html body .dlg.m3mil .m3solw{width:88px;height:104px;left:0;bottom:2px}html body .dlg.m3info .m3p,html body .dlg.m3info .m3pc{font-size:13px;line-height:1.5;margin:0 0 8px}html body .dlg.m3pop .m3p{font-size:14px;line-height:1.45;margin:0 0 7px}}
 @media (max-height:380px){html body .dlg.m3pop .m3p{font-size:13px!important;line-height:1.34!important;margin:0 0 5px!important}}
 html body .branch2 .bchip.t0{background:linear-gradient(#efe9db,#cfc7b2)!important;color:#463c28!important;box-shadow:0 1px 2px #0004!important}
 html body .branch2 .bchip.t1{background:linear-gradient(#d3f0ba,#96cd72)!important;color:#22401a!important;box-shadow:0 1px 2px #0004!important}
