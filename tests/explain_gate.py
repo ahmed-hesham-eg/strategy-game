@@ -19,7 +19,7 @@ Asserted, unchanged from the version this replaces:
      how to improve the number.
   C. each screen carries its own explain controls and they are VISIBLE: Government four .m9chips .m9c, the
      Army screen one .tip per .ucard. The country sheet is not a row: the reference shows no explain control there
-     (ref03, ref15, ref09, ref21), see the comment in the C loop. One selector for all three is what broke this
+     (ref03, ref15, ref09, ref21; all 44 frames checked), see the comment in the C loop. One selector for all three is what broke this
      check; hidden nodes (display:none, no box) no longer count.
   D. the clock keeps running during the run, so nothing here is measured in a paused game.
 What changed is only the report: one line per case carrying what was measured (the dialog title, whether
@@ -157,7 +157,11 @@ try:
         # reference agrees: ref03 (Egypt, Cairo, the Resource Deposits / UN votes / Religion / Ideology / Balance of
         # Forces / Attractions page), ref15 (the military page), ref09 and ref21 (Contracts) all show the header
         # strip and the page body with no chip row and no explain control on the sheet. The old row passed on hidden
-        # nodes. Do not re-add it unless a reference frame shows an explain control on that sheet.
+        # nodes. Checked against all 44 frames (MANIFEST.txt, SHA256SUMS verified): ref40-44 are the deployment
+        # screen, a map strip and two toasts, none a country sheet. A still frame cannot show a tap. Tap-to-explain
+        # on the header numbers stays, because a frame can neither show nor contradict it. This gate does not assert
+        # a control the reference does not visibly have. Do not re-add the row unless a frame shows an explain
+        # control on that sheet.
         settle(b)
         b.ev("try{%s()}catch(e){};1" % fn)
         time.sleep(1.3)
