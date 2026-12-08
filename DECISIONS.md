@@ -2546,3 +2546,61 @@ Gate: tests/map_flags_gate.py, 10 checks. World camera at 1600x720 and 1280x720:
 click targets, the player's own polygon present. ref36 camera at both sizes: 0 flags, 0 names. ref04 camera at
 both sizes: flags, pins and names together. map36.py, map_chips.py (24), map_chips_gate.py (12) and
 pulse_gate.py all pass with this in.
+
+## 282. Own country opens the same country sheet; the X is sized by its drawn size
+
+The frames do not show an own-country sheet: in ref15, ref21 and ref22 the HUD flag in the top-right is the USA
+while the sheet behind it is Egypt (ref15 war page, ref22 aid page) or Canada (ref21). Every frame is a foreign
+sheet, so the own-country case is unobserved and takes the default rather than a measurement: your own country
+opens the same country sheet as any other, from the land (onCountry) and from the flag chip (the updHUD rewire),
+through the same openSheet(iso, sheetHome(iso)) path. It carries no Dossier button, which falls out of the
+existing code because the Dossier is added for foreign countries only. After this change the own34 panel has no
+user-facing entry left: openCountry34 stays in the tree, reachable only from its own cf34 / renameCountry34
+re-renders, the explain wrappers and the tests that call it. Orphaned as a screen, not dead code; left in place.
+
+Renaming your country is our invention, not parity, and it is left where it is. No frame shows a country being
+renamed. The only rename control is `#cn34` with `renameCountry34` (index.html:5909), and it lives inside the
+own34 panel, whose last route to a player was the flag chip - the same chip this change sends to the country
+sheet. So renaming is now unreachable, and that is deliberate: an addition the reference does not show comes after
+parity, not before it. The panel and its control stay in the tree, recoverable, and nothing is moved or deleted to
+tidy a screen away. If renaming comes back it needs a home in the country sheet first; until then the honest
+statement is that the game no longer offers it.
+
+The red X marks a tile that cancels something you already hold. ref21 (Canada, holding an embassy, a pact and a
+trade agreement) crosses exactly the three tiles whose labels are undo verbs - Destroy Embassy, Break
+Non-Aggression Pact, Terminate Trade Agreement - and leaves Defensive Alliance, Research Contract, Send Troops,
+Call to Arms and Impose Sanctions plain. It is not "unavailable": Call to Arms on a non-ally is refused and plain,
+as are Attack Country, Insult, Nuclear War and Stage Coup. It is not "hostile": Impose Sanctions and Insult are
+hostile and plain, the discriminating case inside the same frame. The rule rests on three tiles in one frame; no
+frame shows a reversal that is plain or a non-reversal that is marked.
+
+The mark is sized by its drawn size, not by the reference's percentages. ref21's X is 51x50 px on a 138x84 art
+box (37% x 60%); our art is 142x73 and our mark is two crossed bars, so its bbox is square and both percentages
+cannot be met at once. Landed: width 40%, height 77% - container 56.65x56.23, bars 14.73 px, drawn ink 49.3x49.3
+with 14.6 px arms, centred 0.7 px right and 1.0 px up (the formula's extent is 51.8; the 3 px corner radius on
+each bar eats the tips, which is why the ink reads short of it). Widening the container instead (60% x 62%)
+thickens the arms to 22 px and reads as a block; the arms are what the reference's weight lives in, so the bars
+are lengthened rather than the container widened. Height 74% left the ink 0.7 px under the band; 77% puts it
+inside. The 2 points of height between a square mark and a shorter art box are a real limit, not a rounding.
+
+The mark's colour is set in the stylesheet and softened by the tile, and that is accepted. prem/look1.css sets the
+same pseudo-elements' background with `html body ... !important` and is linked after this style block, so a plain
+raise of the selector ties on specificity and loses on source order; the rule is lifted with `:not(#z)`, the
+convention this file already uses against look1.css, and it is a separate rule so the existing rule's
+rotate(45deg) is not lifted with it. The mark then renders rgb(185,84,75) = #b9544b rather than the reference's
+rgb(182,70,65), and the cause is `.acard .th{...opacity:.88}` (index.html:125), which composites the whole tile -
+art, badge and mark together - over the parchment. No child's z-index can escape an ancestor's opacity, so raising
+the mark's z-index does nothing to the pixel: measured identical at z-index 2 and 4. The obvious next move when
+someone notices the colour is to raise a z-index; it will not work, and this sentence is why. Closing the 3/14/10
+gap means emitting the mark as a sibling of `.th` rather than inside it, and then its position has to come from
+`.acard`, which couples it to the tile's 6px margins, its 4px border and the 390 two-column rule - three inputs to
+one mark's position, bought for a difference of 3/14/10 that only exists because the reference's tiles are opaque
+and ours are not. Measured the alternative: moved out of `.th` the mark reads rgb(182,70,65) exactly, and it is
+brighter than every red in the picture it sits on, so it reads as applied to the tile rather than belonging to it.
+
+Label placement is an accepted difference. The reference lets the label grow downward on the panel and pushes the
+row below from 278 to 297 (ref21's two-line labels); ours keeps a fixed label strip inside the tile box, so a long
+label tightens inside the box and the next row never moves. Not built: matching it makes the grid's row height
+content-driven, which touches the page-strip paging, fitSheet's content-against-container measurement and the 390
+two-column rule - three coupled surfaces for a difference that only appears past two lines. The 278-to-297 growth
+is the thing we are deliberately not doing, not something missed.
