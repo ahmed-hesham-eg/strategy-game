@@ -11698,14 +11698,13 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')cabBack()});
  var d=document.createElement('div');d.id='bkchip';
  d.innerHTML='<div class="bkface" role="button" tabindex="0" aria-label="Back" onclick="backOne()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();backOne()}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18 4 6 16l12 12 3.2-3.2L13 16 21.2 7.2z"/></svg></div>';
  var root=document.getElementById('root')||document.body;root.appendChild(d);
- window.__bk={n:0,t:0};
  function isOpen(){try{
    if(document.querySelector('.ov'))return true;
    var f1=document.getElementById('f1'),f2=document.getElementById('f2');
    if(f1&&f1.style.display!=='none'&&f1.innerHTML.trim())return true;
    if(f2&&f2.style.display!=='none'&&f2.innerHTML.trim())return true;
    return false}catch(e){return false}}
- function sync(){var t0=performance.now();d.classList.toggle('on',isOpen());window.__bk.n++;window.__bk.t+=performance.now()-t0}
+ function sync(){d.classList.toggle('on',isOpen())}
  window.bkSync=sync;
  /* one observer for the overlay being inserted or removed anywhere in the canvas, and the two panel layers'
     style/innerHTML, rather than an attribute watch across the whole subtree */
