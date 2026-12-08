@@ -218,3 +218,9 @@ html body #p11grid>#p11band{grid-column:1/-1;white-space:normal;margin:0 0 6px}
 html body .atk .ahd .obar i{display:none!important;width:0!important}
 html body .atk .ahd .obar u{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;
   background:#e8c063;box-shadow:0 0 3px rgba(0,0,0,.7)}
+/* G42: at 390 the number box in a unit row was narrow enough to clip a six-digit count, so the player read
+   "16750" while the order carried 167,501 - the same class as the wrap: the control showed something other
+   than what it held. The box gets room for seven digits on the phone, and keeps its width above 480. */
+@media (max-width:480px){
+  html body .atk .urow .numin{min-width:78px;font-size:15px;padding:0 5px}
+}

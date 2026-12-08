@@ -1875,7 +1875,7 @@ function doTrain(inst){const cost=tuCost(),dd=tuDays(),gm=Math.max(1,Math.ceil(d
 let AT={iso:'CAN',u:{}};
 function atkDays(iso){return Math.max(2,Math.min(12,Math.round(dist(iso)/110)))}
 function openAttack(iso){AT={iso,u:{}};renderAttack()}
-function atSet(id,v,fromInput){const cap=Math.max(0,S.units[id]||0),want=Math.floor(+v||0);v=Math.max(0,Math.min(cap,want));AT.u[id]=v;const s=$('#as_'+id);if(s)s.value=v;const n=$('#an_'+id);if(n&&!fromInput)n.value=v;atUpd();/* the clamp is the units you own, and it says so instead of silently rewriting a typed number */if(fromInput&&want>cap)toast('You have '+fc(cap)+' '+((UBYID[id]&&UBYID[id].n)||id)+': that is the most you can send')}
+function atSet(id,v,fromInput){const cap=Math.max(0,S.units[id]||0),want=Math.floor(+v||0);v=Math.max(0,Math.min(cap,want));AT.u[id]=v;const s=$('#as_'+id);if(s)s.value=v;const n=$('#an_'+id);/* the box shows what the model holds, always: a typed number above the army was clamped in AT.u and left in the box, so the player read 999,999 while the order carried 167,501 */if(n&&(!fromInput||want>cap))n.value=v;atUpd();/* the clamp is the units you own, and it says so instead of silently rewriting a typed number */if(fromInput&&want>cap)toast('You have '+fc(cap)+' '+((UBYID[id]&&UBYID[id].n)||id)+': that is the most you can send')}
 function atPower(){let p=0;UNITS.forEach(u=>p+=(AT.u[u.id]||0)*u.pw);return p}
 /* The deployment charges GOLD and OIL, and takes the men. ref01's cost strip carries two figures side by side, a
    gold coin and an amber teardrop, and ref18's labelled Resources panel names that teardrop Oil (both frames read at
