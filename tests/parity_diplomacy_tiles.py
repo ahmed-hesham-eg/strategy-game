@@ -59,7 +59,8 @@ tile with no embassy, or a gated tile stops explaining itself. The marker read (
 .xmk element, where the X is actually drawn; D4's negative control is a tree with that element not drawn.
 D3 reads the rendered "Not available yet:" line itself (innerText, visible, after the label), never the whole
 dialog, so a requirement word in the description or in a hidden node does not count. The page gives that line no
-class of its own; the label is the anchor.
+class of its own; the label is the anchor. Rewording that label moves this check (D3 goes red until the
+anchor here is updated), by design.
 
 Usage: python3 tests/parity_diplomacy_tiles.py [--root DIR] [--w 1280] [--h 800] [--iso SAU]
 """
