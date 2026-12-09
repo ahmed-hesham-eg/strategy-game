@@ -33,6 +33,8 @@ BOOT = ("(function(){window.__e=[];window.addEventListener('error',function(e){w
 
 OPEN = "(function(){closeModal();openNation('bud');return 1})()"
 
+ZERO = "(function(){S.taxes=0;openNation('bud');return 1})()"
+
 SET = {
     'own':      "(function(){return 1})()",
     'high-appr':"(function(){S.appr=80;return 1})()",
@@ -47,6 +49,7 @@ READ = r"""(function(){
  var vis=TAXES10.map(function(x){var e=document.getElementById('ti12_'+x.k);return e?num(e.textContent):null});
  var hid=TAXES10.map(function(x){var e=document.getElementById('tp12_'+x.k);var b=e?e.querySelectorAll('b'):[];return b[1]?num(b[1].textContent):null});
  return JSON.stringify({iso:MY,tot:tot,vis:vis,hid:hid,eng:Math.round(S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1)),
+  raw:TAXES10.map(function(x){return Math.round(S.taxes*(S.appr>70?1.05:1)*x.w*sync12()[x.k]/20)}),
   taxes:S.taxes,taxr:S.taxr,appr:S.appr,rates:sync12(),err:window.__e||[]})})()"""
 
 DRAG = r"""(function(){var el=document.getElementById('ts12_vat');if(!el)return '{}';
@@ -87,10 +90,17 @@ try:
             ck(tag + ': the four printed rows add up to the printed total',
                vis is not None and tot is not None and sum(v for v in vis if v is not None) == tot,
                '%s vs total %s (rates %s, taxes %s, appr %s)' % (vis, tot, d.get('rates'), d.get('taxes'), d.get('appr')))
+            ck(tag + ': no printed tax share is negative', vis is not None and all(v >= 0 for v in vis if v is not None), vis)
+            if iso == 'YEM' and state == 'own':
+                yemen = {'before': d.get('raw'), 'total': tot, 'after': vis}
             ck(tag + ': the printed total is still the engine figure', tot == d.get('eng'),
                '%s vs %s' % (tot, d.get('eng')))
             ck(tag + ': the row figures and the hidden preview agree', vis == hid, '%s vs %s' % (vis, hid))
             ck(tag + ': no console errors', not d.get('err'), d.get('err'))
+        b.ev(ZERO); time.sleep(0.3)
+        d = json.loads(b.ev(READ) or '{}')
+        ck(iso + '/zero income: total remains zero', d.get('tot') == 0 and d.get('eng') == 0, d)
+        ck(iso + '/zero income: four shares are zero and non-negative', d.get('vis') == [0, 0, 0, 0] and d.get('hid') == [0, 0, 0, 0], d)
         d = json.loads(b.ev(DRAG) or '{}')
         time.sleep(0.3)
         ck(iso + '/drag: the rows still add up to the total after the bar moves a rate',
@@ -99,5 +109,8 @@ try:
 finally:
     b.close()
 
+if 'yemen' in globals():
+    print('Yemen printed tax lines: before=%s total=%s after=%s' % (yemen['before'], yemen['total'], yemen['after']))
+print('Country spread: %d countries' % len(ISOS))
 print('\ntax_lines_sum: %d checks, %d passed, %d failed' % (CNT[0], CNT[0] - len(fails), len(fails)))
 sys.exit(1 if fails else 0)
