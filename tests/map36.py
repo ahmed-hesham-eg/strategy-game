@@ -7,9 +7,13 @@ pk138. Six items the sheet read off ref36 (1600x720). Five are built, one is not
   C  the gold exchange button, after the counters
   D  the army-power figure at the right end of the top bar, under the flag
   E  the rocket tile in the left column, at the ref's height (0.66 of the map)
-  F  country names are a zoomed-in layer: none at the wide camera (ref36, 3.28x kfit, k 0.659 at 1600x720),
-     names from the regional camera up (~4.7-5x kfit, k 1.146 here), flags at every zoom. The gate had this
-     inverted until DECISIONS 2066; the app never needed a change - see DECISIONS 272
+  F  country names are a zoomed-in layer and nothing else: absent at the widest zoom the app allows (measured
+     at k 0.13: 0 names) and at ref36's camera (3.28x kfit, k 0.659 at 1600x720: 0 names), present above
+     ctryGate = 3.6x kfit (index.html:1131) - 23 names at 4.0x kfit and 14 at ref04's 5.7x (k 1.146 here).
+     Flag markers follow the same gate, not a different one: 0 #map g[data-i] below ctryGate and 36 at 4.0x
+     kfit, which is what ref36 shows (no flag icon at 3.28x kfit) and index.html:2727 says outright. The gate
+     had this inverted until DECISIONS 2066; the app never needed a change - see DECISIONS 272. Read it as
+     written: this item does NOT claim names come back at a world zoom.
   G  the percentage tag with its countdown is NOT built (GAPS G18, Ahmed 2026-12-07) - asserted absent
   H  the old save still loads
   I  nothing new overflows the top bar or leaves the map at any of the three sizes
@@ -93,7 +97,7 @@ try:
     # its only job). A phone-only layout spacer (#brk36, display:none above 899px, height 0) sits between the
     # counters and the switch so the button keeps one place on both pages; it carries nothing, so the order
     # assertion reads the items that do.
-    ck('C exchange is the last counter chip', [x for x in st['order'] if x != 'brk36'] == ['tbl', 'xchg', 'tbr'], st['order'])
+    ck('C exchange sits after the counter row, before the right cluster', [x for x in st['order'] if x != 'brk36'] == ['tbl', 'xchg', 'tbr'], st['order'])
     # the bar wraps to two rows on a phone (the goods chips on the first, the button and the cluster on the
     # second), so the geometry is only comparable when the button shares a row with the last goods chip.
     same_row = abs(st['goodT'] - st['xchg']['t']) < 10
