@@ -10305,10 +10305,12 @@ function lv(){try{return branchLv('space')}catch(e){return 0}}
 function port(){return (S.bcnt&&S.bcnt.spaceport||0)>0}
 var PL={moon:'#cfcfd4',mars:'#c8582a',venus:'#e8c88a'};
 function pdot(k){return '<i style="background:radial-gradient(circle at 35% 35%,#fff9,'+(PL[k]||'#9a9a9a')+' 45%,#0007)"></i>'}
-/* pk162: the victory panel is ref13's own layout. Three tall card columns (icon, label, caption, fraction in a
+/* pk162: the victory panel is ref13's layout. Three tall card columns (icon, label, caption, fraction in a
    box), the Space Victory tiles in the reference's two-column grid, the ranking strip and Close under a scroll
-   area that stops at the strip. The icons and the two planet medallions are the reference's own pixels, cropped
-   at native size into assets/panel/vic13_*.png; every label and every number stays live text. */
+   area that stops at the strip. The three column icons and the two planet medallions are placeholder art in
+   assets/panel/vic13_*.png, held at their drawn size so the layout can be measured against the frame; every
+   label and every number stays live text. They are scheduled to be redrawn as original art and are recorded as
+   such in GAPS.md under G61. */
 window.CFG161=window.CFG161||{vicCloseX:0};
 window.openVictory=function(){try{var vs=vicState(),tot=vs.tot,s=sp(),W=window.WIN||{mil:180,rel:181,ide:181};
  var ICON={helmet:'vic13_mil',book:'vic13_rel',embassy:'vic13_ide'},PLAN={venus:'vic13_venus',mars:'vic13_mars'},PAD={venus:25,mars:10,moon:20};
