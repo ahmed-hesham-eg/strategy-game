@@ -1,4 +1,4 @@
-/*bld*/window.__B=(window.__B||[]);window.__B.push('sum13.js@20261211400000');/*bld*/
+/*bld*/window.__B=(window.__B||[]);window.__B.push('sum13.js@20261211500000');/*bld*/
 /* sum13: any total on the State affairs Budget tab equals the sum of the numbers printed under it.
    Tax lines: the four rows print whole numbers, so rounding each one on its own made them add up to one more than
    the printed "Tax collected per day" on some countries (Yemen: 27+27+42+11 = 107 against +106). The four printed
