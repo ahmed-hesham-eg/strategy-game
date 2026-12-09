@@ -15,4 +15,4 @@
    (y200-217) plus the real 8 px gap. A rebuilt asset compared against those strips was partly the frame
    compared with itself, which is why three reconstructions read mean 2.4-2.5 and still smeared at drawn
    size. The real full-width gap is 8 px. */
-html body .atk:not(#z){background:#cdb27a url(../assets/prem/atkground.webp) center/cover no-repeat!important}
+html body .atk:not(#z){background:#cdb27a url(../assets/prem/atkground76.webp) center/cover no-repeat!important}
