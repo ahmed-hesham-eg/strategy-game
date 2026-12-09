@@ -127,3 +127,11 @@ The red "No deposit" tag and dimmed card for buildings whose resource the countr
 - **Why it is not shipped:** it is an own addition, and own additions wait until the replica is reached. The panel itself needs no work; the change is one menu entry and one callback.
 - **Serves:** the floor decision above - if a floor is ever wanted, this is the prerequisite.
 - **Cost:** one menu entry, one callback, no new UI.
+
+## A per-day resource panel
+
+- **What it is:** a panel listing each resource's per-day total the way the Budget lists coins - wood 291.2, iron, oil, food - read from `perDay()`, so a player can see where a stockpile's growth comes from instead of adding up buildings.
+- **Why it is wanted:** the Algeria report asked why wood went 955 to 4,449 in 12 days against a Sawmill card that says 40. The answer is 7 sawmills, and DECISION 307 puts a display-only "Per building: 40 wood" row on the build card so that card no longer reads as the total, but there is still no single place that says what the whole country produces a day.
+- **Why it is not shipped:** it is an own addition, and own additions wait until the replica is reached. DECISION 307 explicitly scoped it out.
+- **Serves:** the wood half of the Algeria report.
+- **Cost:** one panel, one read of `perDay()`, no simulation change.
