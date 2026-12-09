@@ -16,7 +16,7 @@ function incomeTip22(){try{
   const tx=S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1),up=upkeep18(),X=ex(),ip=X.debt*.0004*(1+X.rate/10),tot=perDay().coins,oth=tot-tx+up+ip;
   const L=(n,v,h)=>'<div class="r"><span>'+n+(h?'<small>'+h+'</small>':'')+'</span><b style="color:'+(v>=0?'#2e7d32':'#b3261e')+'">'+(v>=0?'+':'-')+fmt(Math.abs(Math.round(v)))+'</b></div>';
   t=document.createElement('div');t.id='inc50';
-  t.innerHTML='<h4>Money per day</h4><div class="s">Income</div>'+L('Taxes',tx,'rate '+(S.taxr||20)+'% on your economy')+(oth>0?L('Other items (balancing figure)',oth):'')+'<div class="s">Expenses</div>'+L('Army upkeep',-up,'soldiers and equipment')+L('Loan interest',-ip,'on your debt')+(oth<0?L('Other items (balancing figure)',oth):'')+'<hr>'+L('Net per day',tot)+'<p>Treasury: '+fmt(S.coins)+'. Raise taxes in State affairs, or trade and build to earn more.</p>';
+  t.innerHTML='<h4>Money per day</h4><div class="s">Income</div>'+L('Taxes',tx,'rate '+(S.taxr||20)+'% on your economy')+bud74(oth).map(function(a){return L(a[0],a[1])}).join('')+'<div class="s">Expenses</div>'+L('Army upkeep',-up,'soldiers and equipment')+L('Loan interest',-ip,'on your debt')+''+'<hr>'+L('Net per day',tot)+'<p>Treasury: '+fmt(S.coins)+'. Raise taxes in State affairs, or trade and build to earn more.</p>';
   document.body.appendChild(t);setTimeout(()=>document.addEventListener('pointerdown',function f(e){if(!t.contains(e.target)){t.remove();document.removeEventListener('pointerdown',f)}}),50)}catch(e){}}
 (function(){const st=document.createElement('style');st.textContent='#inc50{position:fixed;top:38px;right:70px;z-index:99990;width:min(270px,92vw);max-height:80vh;overflow:auto;background:#fff8e0;color:#2a2418;border:2px solid #b8912f;border-radius:10px;padding:8px 12px;font:13px/1.35 Georgia,serif;box-shadow:0 6px 18px #000a}#inc50 h4{margin:0 0 4px;font-size:15px}#inc50 .s{font-weight:bold;color:#7a5a1a;margin-top:6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}#inc50 .r{display:flex;justify-content:space-between;gap:12px}#inc50 small{display:block;color:#6a5a40;font-size:10px}#inc50 p{margin:6px 0 0;font-size:11px;color:#5a4a30}#inc50 hr{margin:5px 0;border:0;border-top:1px solid #b8912f}';document.head.appendChild(st)})();
 /* 5. visible scroll hint on every scrolling panel + visible scrollbar */
@@ -450,12 +450,22 @@ if(location.hash==='#speech77')setTimeout(function(){const out={err:[]};try{
 }catch(e){console.log('SPEECH77 '+JSON.stringify({err:[String(e&&e.message)]}))}},1500);
 
 /* fix74: budget rows. The old residual row residual is split into buildings and the remainder, and the one-time peace payment gets its own row. */
+window.bldCoins74=function(){let B=0;try{const m=1+rbonus('eco')+.04*(S.min?S.min.eco:0),e=prodF();BLD.filter(b=>b.out&&b.out.coins).forEach(b=>{B+=(S.bcnt[b.id]||0)*b.out.coins*m*e});B=Math.round(B);if(!isFinite(B))B=0}catch(x){B=0}return B};
 window.bud74=function(oth){
- const rows=[];let B=0;try{const m=1+rbonus('eco')+.04*(S.min?S.min.eco:0),e=prodF();BLD.filter(b=>b.out&&b.out.coins).forEach(b=>{B+=(S.bcnt[b.id]||0)*b.out.coins*m*e});B=Math.round(B)}catch(x){B=0}
+ const rows=[];let B=0;try{B=window.bldCoins74()}catch(x){B=0}
  const M=oth-B;
  const dv=n=>{const s=fmt(n),q=/^(-?[\d.]+)([kMB]?)$/.exec(s);return q?Math.round(parseFloat(q[1])*({'':1,k:1e3,M:1e6,B:1e9})[q[2]]):NaN};
- const ok=B!==0&&dv(B)+dv(M)===dv(oth);
- if(ok){rows.push(['Buildings and mines',B]);rows.push(['Laws, cabinet and sanctions',M])}else rows.push(['Other items (balancing figure)',oth]);
+ /* fix57 (DECISIONS 303): both named rows are always drawn and "balancing figure" never reaches the screen.
+    They must still add up on screen, so the larger part keeps its own rounded value and the other part is the
+    displayed total minus that value, so the two sum to the total by construction, for every country rather than
+    for the ones that happen to round kindly. The grid follows the total's own display, so a compacted figure
+    like 1.2k still reconciles in the units the player reads. */
+ const T=Math.round(oth);
+ const g=Math.abs(T)>=1e9?1e8:Math.abs(T)>=1e6?1e5:Math.abs(T)>=1e3?100:1;
+ let rB=Math.round((Math.abs(M)>Math.abs(B)?T-Math.round(M):B)/g)*g;
+ for(let k=0;k<8&&dv(rB)+dv(T-rB)!==dv(T);k++)rB+=(dv(rB)+dv(T-rB)>dv(T))?-g:g;
+ rows.push(['Buildings and mines',rB]);
+ rows.push(['Laws, cabinet and sanctions',T-rB]);
  return rows};
 window.peacePay74=function(){try{const L=S.lastWarEnd;if(L&&L.coins>0&&S.day-L.d<=30&&CD[L.iso])return{t:'One time, not per day: peace payment from '+CD[L.iso].name+', day '+L.d,v:L.coins}}catch(x){}return null};
 window.peaceRow74=function(p,cls){const d=document.createElement('div');d.className=cls;d.dataset.b50='1';d.style.cssText='opacity:.9;border-top:1px dashed #b8912f;margin-top:4px;padding-top:4px;font-style:italic';d.innerHTML='<span style="padding-left:12px;font-size:12px">'+p.t+'</span><span class="rv" style="font-size:12px;color:#2e7d32">+'+Math.round(p.v).toLocaleString('en-US')+'</span>';return d};

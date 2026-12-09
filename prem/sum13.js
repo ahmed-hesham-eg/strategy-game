@@ -35,5 +35,16 @@ if(typeof openNation==='function'){const _o=openNation;openNation=function(tab){
  const gr=p&&p.tax+p.oth>0?((l.tax+l.oth)/(p.tax+p.oth)-1)*100:0;
  const tx=Math.round(l.tax/30),mn=Math.round(l.min/30),it=Math.round(l.int/30),nt=Math.round(l.net/30),ot=nt+mn+it-tx;
  const rw=(a,b,c)=>'<div style="display:flex;justify-content:space-between;font-size:12px;padding:2px 0;border-bottom:1px solid rgba(120,90,30,.25)"><span>'+a+'</span><b style="color:'+(c||'#2a2418')+'">'+b+'</b></div>';
- return chart12()+'<div style="margin-top:6px">'+rw('Last month: taxes',fmt(tx*30),'#17701f')+rw('Other items (balancing figure)',(ot>0?'+':'')+fmt(ot*30),ot<0?'#a81818':'#17701f')+rw('Ministries',fmt(-mn*30),'#a81818')+rw('Debt interest',fmt(-it*30),'#a81818')+rw('Net',(nt>=0?'+':'')+fmt(nt*30),nt>=0?'#17701f':'#a81818')+rw('Income growth, month on month',(gr>=0?'+':'')+gr.toFixed(1)+'%',gr>=0?'#17701f':'#a81818')+'</div>'}}
+ const rows=[];let shown=0;
+ const cf=v=>Math.round(v).toLocaleString('en-US');
+ const put=(a,v,c)=>{const n=Math.round(v);rows.push(rw(a,(n>0?'+':'')+cf(n),c));shown+=n};
+ put('Last month: taxes',tx*30,'#17701f');
+ const otM=Math.round(ot*30);
+ if(typeof l.bld==='number'&&isFinite(l.bld)){const b=Math.round(l.bld),r=otM-b;
+  put('Buildings and mines',b,b<0?'#a81818':'#17701f');
+  put('Laws, cabinet and sanctions',r,r<0?'#a81818':'#17701f')}
+ else put('Other items',otM,otM<0?'#a81818':'#17701f');
+ put('Ministries',-mn*30,'#a81818');
+ put('Debt interest',-it*30,'#a81818');
+ return chart12()+'<div style="margin-top:6px">'+rows.join('')+rw('Net',(shown>=0?'+':'')+cf(shown),shown>=0?'#17701f':'#a81818')+rw('Income growth, month on month',(gr>=0?'+':'')+gr.toFixed(1)+'%',gr>=0?'#17701f':'#a81818')+'</div>'}}
 })();
