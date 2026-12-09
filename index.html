@@ -4648,20 +4648,31 @@ function upkeep18(){const raw=armyPower()*CFG15.upkeep,cap=Math.max(20,(S.taxes|
    culture and sports funding, base upkeep, the welfare law - and the national-character skim takes 2% of the
    day's gain after the tick. The coin chip and the Budget net row both read dayNet(), so they cannot disagree,
    and the Budget column lists every part so it sums to the same figure. */
-window.dayLedger=function(){const o={pd:0,culture:0,bases:0,welfare:0,skim:0,other:0,net:0};try{
+window.dayLedger=function(){const o={pd:0,culture:0,bases:0,welfare:0,skim:0,other:0,fin:0,laws:0,tolls:0,char:0,net:0};try{
  o.pd=perDay().coins;
  try{if(typeof ensure==='function')ensure();o.culture=(S.cf34.cul+S.cf34.spo)*Math.round(UNIT()/30)}catch(e){}
  try{o.bases=Object.keys(bases()).length*UNIT()*.02}catch(e){}
  try{o.welfare=lawOn('welfare')?UNIT()*.04:0}catch(e){}
- try{const C=cab();if(C.fin&&o.pd>0)o.other+=o.pd*(.006*C.fin.skill-(C.fin.bad?.012:0))}catch(e){}
- try{if(lawOn('freetrade')&&o.pd>0)o.other+=o.pd*.012;if(lawOn('flattax')&&o.pd>0)o.other+=o.pd*.01}catch(e){}
- try{SEA7.forEach(function(x){if(x[2]===MY){const s=sea(x[0]);if(s.toll>0)o.other+=UNIT()*.015*s.toll}})}catch(e){}
+ try{const C=cab();if(C.fin&&o.pd>0){o.fin=o.pd*(.006*C.fin.skill-(C.fin.bad?.012:0));o.other+=o.fin}}catch(e){}
+ try{if(lawOn('freetrade')&&o.pd>0)o.laws+=o.pd*.012;if(lawOn('flattax')&&o.pd>0)o.laws+=o.pd*.01;o.other+=o.laws}catch(e){}
+ try{SEA7.forEach(function(x){if(x[2]===MY){const s=sea(x[0]);if(s.toll>0)o.tolls+=UNIT()*.015*s.toll}});o.other+=o.tolls}catch(e){}
  const pre=o.pd-o.culture-o.bases-o.welfare+o.other;
- try{const d=dom43(nc43());if(d&&nc43()[d[0]]>=45&&(d[0]==='sci'||d[0]==='agr'))o.skim=Math.max(0,pre)*.02}catch(e){}
- o.net=pre-o.skim;
+ try{const d=dom43(nc43());if(d&&nc43()[d[0]]>=45&&(d[0]==='sci'||d[0]==='agr'))o.skim=Math.max(0,pre)*.02;
+  if(d&&nc43()[d[0]]>=45&&(d[0]==='ind'||d[0]==='trd'))o.char=Math.max(0,pre-o.skim)*.03}catch(e){}
+ o.net=pre-o.skim+o.char;
  }catch(e){o.net=perDay().coins}
  return o};
 window.dayNet=function(){return dayLedger().net};
+/* fix75 (DECISIONS 307): the modifiers the tick applies are named rows, drawn from the same ledger the net
+   comes from, so the column still sums to the net by construction. */
+window.modRows75=function(){try{const L=dayLedger(),r=[];
+ if(L.char)r.push(['National character ('+(function(){try{const d=dom43(nc43());return d?d[1]:'bonus'}catch(e){return 'bonus'}})()+')',L.char]);
+ if(L.fin)r.push(['Finance minister',L.fin]);
+ if(L.laws)r.push(['Laws: free trade and flat tax',L.laws]);
+ if(L.tolls)r.push(['Sea tolls',L.tolls]);
+ if(L.skim)r.push(['National character (skim)',-L.skim]);
+ return r}catch(e){return []}};
+
 /* S63: the Budget net row's value fell off the row at phone width. .sbody .row was a fixed 30px box with
    flex-wrap:wrap, so a label long enough to wrap ("Net income per day (after all costs)") pushed its value onto
    a second flex line that the 30px height clipped - the one number the panel exists to show rendered as an
@@ -4824,7 +4835,7 @@ if(location.hash==='#pins22')setTimeout(()=>{try{S.name='T';S.pick=false;beginGa
 if(typeof CD!=='undefined'&&typeof flagInner==='function'){for(const k in ov)if(CD[k])CD[k].flag='@'+ov[k]}
 try{MAP.forEach(m=>{if(!CD[m.id])return;const cv=window.__pc||(window.__pc=document.createElement('canvas').getContext('2d'));const P=new Path2D(m.d);if(!cv.isPointInPath(P,m.cx,m.cy,'evenodd')){const q=m.d.match(/M(-?[\d.]+)[ ,](-?[\d.]+)/);if(q){m.cx=+q[1];m.cy=+q[2]}}})}catch(e){}})();
 if(location.hash==='#eco22')setTimeout(()=>{try{const out=[];['EGY','USA','KEN','DEU','BRA'].forEach(k=>{S.name='T';S.pick=false;beginGame(k);closeModal();const m0=infoModal;infoModal=function(){};const pd=perDay();const X=ex();const a0=S.appr;const c0=S.coins;const d0=[S.taxes,upkeep18(),X.debt,X.rate];for(let i=0;i<60;i++)tickDay();out.push({k,pd:Math.round(pd.coins),taxes:d0[0],upk:Math.round(d0[1]),debt:d0[2],rate:d0[3],appr0:Math.round(a0),appr60:Math.round(S.appr),coins0:Math.round(c0),coins60:Math.round(S.coins)})});const pre=document.createElement('pre');pre.textContent='ECO22 '+JSON.stringify(out);document.body.appendChild(pre)}catch(e){document.body.innerHTML='<pre>ECO22ERR '+e+'</pre>'}},1500);
-function incomeTip22(){try{const t=S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1),up=upkeep18(),X=ex(),ip=X.debt*.0004*(1+X.rate/10),tot=(window.dayNet?dayNet():perDay().coins),oth=tot-t+up+ip;const L=(n,v)=>'<div style="display:flex;justify-content:space-between;gap:12px"><span>'+n+'</span><b style="color:'+(v>=0?'#2e7d32':'#b3261e')+'">'+(v>=0?'+':'-')+fmt(Math.abs(Math.round(v)))+'</b></div>';infoModal('Money per day',L('Taxes',t)+L('Army upkeep',-up)+L('Loan interest',-ip)+bud74(oth).map(function(a){return L(a[0],a[1])}).join('')+'<hr>'+L('Net per day',tot),'eco')}catch(e){}}
+function incomeTip22(){try{const t=S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1),up=upkeep18(),X=ex(),ip=X.debt*.0004*(1+X.rate/10),tot=(window.dayNet?dayNet():perDay().coins),oth=tot-t+up+ip;const L=(n,v)=>'<div style="display:flex;justify-content:space-between;gap:12px"><span>'+n+'</span><b style="color:'+(v>=0?'#2e7d32':'#b3261e')+'">'+(v>=0?'+':'-')+fmt(Math.abs(Math.round(v)))+'</b></div>';infoModal('Money per day',L('Taxes',t)+L('Army upkeep',-up)+L('Loan interest',-ip)+bud74(oth).map(function(a){return L(a[0],a[1])}).join('')+(window.modRows75?modRows75().map(function(a){return L(a[0],a[1])}).join(''):'')+'<hr>'+L('Net per day',tot),'eco')}catch(e){}}
 (function(){const _u=updHUD;updHUD=function(){_u.apply(this,arguments);try{const c=document.querySelector('#topin .cnt[data-k="coins"]');if(c){c.setAttribute('onclick','incomeTip22()');c.title='Tap: where money comes from and goes'}}catch(e){}}})();
 /* item 1.10: stocks from real production and consumption (data_stock.js) */
 window.K22={wood:5846,concrete:1852,oil:.897,iron:5954,rare:59.2,rubber:1384,uranium:5,water:6.17e7,salt:142349,food:172.4,armor:4000,barrel:8000,engine:500};
@@ -7154,10 +7165,10 @@ if(location.hash==='#play1y')setTimeout(async()=>{const out={err:[]},o={};window
 /* income and expense tooltip (popover under the money counter) */
 function incomeTip22(){try{
   let t=document.getElementById('inc50');if(t){t.remove();return}
-  const tx=S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1),up=upkeep18(),X=ex(),ip=X.debt*.0004*(1+X.rate/10),tot=perDay().coins,oth=tot-tx+up+ip;
+  const tx=S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1),up=upkeep18(),X=ex(),ip=X.debt*.0004*(1+X.rate/10),tot=(window.dayNet?dayNet():perDay().coins),oth=tot-tx+up+ip;
   const L=(n,v,h)=>'<div class="r"><span>'+n+(h?'<small>'+h+'</small>':'')+'</span><b style="color:'+(v>=0?'#2e7d32':'#b3261e')+'">'+(v>=0?'+':'-')+fmt(Math.abs(Math.round(v)))+'</b></div>';
   t=document.createElement('div');t.id='inc50';
-  t.innerHTML='<h4>Money per day</h4><div class="s">Income</div>'+L('Taxes',tx,'rate '+(S.taxr||20)+'% on your economy')+bud74(oth).map(function(a){return L(a[0],a[1])}).join('')+'<div class="s">Expenses</div>'+L('Army upkeep',-up,'soldiers and equipment')+L('Loan interest',-ip,'on your debt')+''+'<hr>'+L('Net per day',tot)+'<p>Treasury: '+fmt(S.coins)+'. Raise taxes in State affairs, or trade and build to earn more.</p>';
+  t.innerHTML='<h4>Money per day</h4><div class="s">Income</div>'+L('Taxes',tx,'rate '+(S.taxr||20)+'% on your economy')+bud74(oth).map(function(a){return L(a[0],a[1])}).join('')+(window.modRows75?modRows75().map(function(a){return L(a[0],a[1])}).join(''):'')+'<div class="s">Expenses</div>'+L('Army upkeep',-up,'soldiers and equipment')+L('Loan interest',-ip,'on your debt')+''+'<hr>'+L('Net per day',tot)+'<p>Treasury: '+fmt(S.coins)+'. Raise taxes in State affairs, or trade and build to earn more.</p>';
   document.body.appendChild(t);setTimeout(()=>document.addEventListener('pointerdown',function f(e){if(!t.contains(e.target)){t.remove();document.removeEventListener('pointerdown',f)}}),50)}catch(e){}}
 (function(){const st=document.createElement('style');st.textContent='#inc50{position:fixed;top:38px;right:70px;z-index:99990;width:min(270px,92vw);max-height:80vh;overflow:auto;background:#fff8e0;color:#2a2418;border:2px solid #b8912f;border-radius:10px;padding:8px 12px;font:13px/1.35 Georgia,serif;box-shadow:0 6px 18px #000a}#inc50 h4{margin:0 0 4px;font-size:15px}#inc50 .s{font-weight:bold;color:#7a5a1a;margin-top:6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}#inc50 .r{display:flex;justify-content:space-between;gap:12px}#inc50 small{display:block;color:#6a5a40;font-size:10px}#inc50 p{margin:6px 0 0;font-size:11px;color:#5a4a30}#inc50 hr{margin:5px 0;border:0;border-top:1px solid #b8912f}';document.head.appendChild(st)})();
 /* 5. visible scroll hint on every scrolling panel + visible scrollbar */
@@ -7677,11 +7688,14 @@ window.peaceRow74=function(p,cls){const d=document.createElement('div');d.classN
  function bud50(){try{if(S.ntab&&S.ntab!=='bud')return;const rows=[].slice.call(document.querySelectorAll('.sbody .row'));const f=re=>rows.find(r=>r.firstChild&&re.test(r.firstChild.textContent||''));
   const rt=f(/^Tax collected per day/),rn=f(/^Net income per day/);if(!rt||!rn)return;
   const X=ex(),LG=(window.dayLedger?dayLedger():{net:perDay().coins,culture:0,bases:0,welfare:0,skim:0,other:0}),net=Math.round(LG.net),cul=Math.round(LG.culture||0),bas=Math.round(LG.bases||0),wel=Math.round(LG.welfare||0),skm=Math.round(LG.skim||0),oin=Math.round(LG.other||0),tax=Math.round(S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1)),mc=Math.round(S.mu*Object.values(S.min).reduce((a,b)=>a+b,0)),ip=Math.round(X.debt*.0004*(1+X.rate/10)),up=Math.round(typeof upkeep18==='function'?upkeep18():0),cor=Math.round(corCoins()),oth=net+mc+up+ip+cul+bas+wel+skm-tax-cor-oin;
+  /* fix75: the modifiers are named rows of their own, so they come out of the residual first, or the
+     column would count them twice and stop summing to the net. */
+  const mods75=(window.modRows75?modRows75():[]);const msum75=mods75.reduce(function(a,x){return a+(x[1]||0)},0);const oth2=oth-msum75;
   const sp=(r,t,c)=>{const v=r.querySelector('.rv');if(v){v.textContent=t;if(c)v.style.color=c}};
   sp(rt,'+'+fmt(tax));sp(rn,(net>=0?'+':'')+fmt(net),net<0?'#c0392b':'#2e7d32');rn.classList.add('s63net');
   rows.forEach(r=>{if(r.dataset.b50)r.remove()});
   const mk=(l,v)=>{const d=document.createElement('div');d.className='row';d.dataset.b50='1';d.style.opacity='.9';d.innerHTML='<span style="padding-left:12px;font-size:12px">'+l+'</span><span class="rv" style="font-size:12px;color:'+(v<0?'#a81818':'#2e7d32')+'">'+(v>0?'+':'')+fmt(v)+'</span>';return d};
-  let at=rn;const ex50=[['Corruption ('+p410().cor+'%)',cor],['Ministries',-mc],['Army upkeep',-up],['Debt interest',-ip],['Culture and sports',-cul]];if(bas)ex50.push(['Bases',-bas]);if(wel)ex50.push(['Welfare law',-wel]);if(skm)ex50.push(['National character',-skm]);if(oin)ex50.push(['Other income',oin]);bud74(oth).concat(ex50).forEach(a=>{const d=mk(a[0],a[1]);at.after(d);at=d});const pp=peacePay74();if(pp){const d=peaceRow74(pp,'row');at.after(d)}
+  let at=rn;const ex50=[['Corruption ('+p410().cor+'%)',cor],['Ministries',-mc],['Army upkeep',-up],['Debt interest',-ip],['Culture and sports',-cul]];if(bas)ex50.push(['Bases',-bas]);if(wel)ex50.push(['Welfare law',-wel]);if(skm)ex50.push(['National character',-skm]);if(oin)ex50.push(['Other income',oin]);bud74(oth2).concat(ex50).concat(mods75).forEach(a=>{const d=mk(a[0],a[1]);at.after(d);at=d});const pp=peacePay74();if(pp){const d=peaceRow74(pp,'row');at.after(d)}
  }catch(e){window.ERRBUD50=''+e}}
  const _on=openNation;openNation=function(){const r=_on.apply(this,arguments);bud50();return r};
  const _tp=taxPrev12;taxPrev12=function(){const r=_tp.apply(this,arguments);bud50();return r};
