@@ -31,7 +31,13 @@ try{var st=document.createElement('style');st.id='s73css';st.textContent=[
     here - what is matched is the GEOMETRY, so the roster starts where the frame's does. 81 here plus the 20px
     signer line under it puts the first card top at 101, which is exactly the frame's first card top, and the
     frame's own fifth card then clips against the footer plate by about 6px - parity, not a regression. */
- 'html body .atk .ahd{height:81px!important;min-height:81px!important;align-items:center}',
+ /* fix79 (G70, DECISIONS 312): the frame's own pixels put the plates at y13..92 with 9px of bare background under
+    them and the roster's first card at 101, and ref01 carries no signed line in that strip (rows 93..100 are a
+    light tan band with no glyphs at 6x). So the band takes the frame's 92 - 13 of sky plus the plates' 79 - and
+    the signer line comes out of the flow into that sky, which leaves the 9px gap and keeps the first card at 101.
+    243's 101 target still holds; its 81 + 20px signer arithmetic is what this replaces. */
+ 'html body .atk .ahd{height:92px!important;min-height:92px!important;align-items:center;padding-top:13px!important;margin-bottom:9px!important}',
+ 'html body .atk .p97sign{position:absolute!important;top:0!important;left:0!important;right:0!important;height:13px!important;border-bottom:0!important;padding:0 8px!important;font-size:10px!important;line-height:13px!important;opacity:.85}',
  /* 81px is the frame's geometry at a desktop width, where the odds line and its losses sub-line fit in two rows. On a
     phone they wrap to four and the box overflowed onto the signer line below it, so the attack-force line, the losses
     line and "Signed:" printed over each other. Under 700 the box grows to its content instead: the header is taller on
