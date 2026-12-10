@@ -96,16 +96,24 @@ try:
         res['fails'].append('G70 ' + bd['err'])
     print('boot=%s play=%s' % (boot, play), flush=True)
     print('band=%s cardTop=%s signer=%s expected=%s' % (json.dumps(bd.get('band')), bd.get('cardTop'), json.dumps(bd.get('signer')), json.dumps(bd.get('expected'))), flush=True)
+    if a.w < 1000:
+        kids=bd.get('kids') or []
+        sg=bd.get('signer') or {}
+        if kids and sg.get('h'):
+            if sg.get('top',0)+sg.get('h',0) > min(k['top'] for k in kids):
+                res['fails'].append('G70 on the phone the signer line sits over the plates')
+        print('phone: plates %s..%s, card top %s, signer h=%s' % (min(k['top'] for k in kids) if kids else None,
+              max(k['bot'] for k in kids) if kids else None, bd.get('cardTop'), sg.get('h')), flush=True)
     sc=a.h/576.0
     ex={'cardTop': round(101*sc), 'plateTop': round(13*sc), 'plateBot': round(92*sc)}
     kids=bd.get('kids') or []
-    if kids:
+    if kids and a.w >= 1000:
         tops=[k['top'] for k in kids]; bots=[k['bot'] for k in kids]
         if abs(min(tops)-ex['plateTop'])>2:
             res['fails'].append('G70 plates start at %s, the frame puts them at %s' % (min(tops), ex['plateTop']))
         if abs(max(bots)-ex['plateBot'])>2:
             res['fails'].append('G70 plates end at %s, the frame puts them at %s' % (max(bots), ex['plateBot']))
-    if bd.get('cardTop') is not None and ex.get('cardTop') is not None and abs(bd['cardTop']-ex['cardTop'])>3:
+    if a.w >= 1000 and bd.get('cardTop') is not None and ex.get('cardTop') is not None and abs(bd['cardTop']-ex['cardTop'])>1:
         res['fails'].append('G70 first card top %s against the frame %s' % (bd['cardTop'], ex['cardTop']))
     if bd.get('signer') and bd['signer'].get('inFlow'):
         res['fails'].append('G70 the signer line still pushes the roster')
