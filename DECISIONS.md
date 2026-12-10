@@ -2857,3 +2857,17 @@ Two things are stated plainly here so nobody later reads this as a parity claim.
 The same round binds the Budget's rows to the explain layer (G74). Every row the Budget inserts now carries its own key and a tap opens the same (i) card the top bar uses: Corruption, Ministries, Army upkeep, Debt interest, Culture and sports, Bases, Welfare law, National character, Other income, the tax row and the net row. Each card reads its figure out of the one row set (`moneyRows76()`), so an explanation cannot quote a number the Budget does not show.
 
 Gate: `tests/ui_bindings_gate.py`, extended with G78 (the population card states both conditions, the old sentence absent) and G74 (at least eight Budget rows carry an explain key, and tapping Corruption opens a card that names it and carries "How to improve"). Both read the rendered DOM and the visible dialog only. Red on 20261211700000 (old sentence on the card, zero bound rows, no explanation), green on 20261211800000.
+
+## 312. The deployment band is the frame's 92px with the signer line out of the flow, and 243's 101 target still holds (2026-12-10)
+
+G70 measured the frame at 1600x720 as a band with its plates at y16..116, 16px of sky above them and 9px of bare ground below, where ours filled a shorter band flush to the top of the screen with a warm tint. DECISION 243 had pinned that band to 81px with `!important` in `prem/setup73.js` and called the pin load-bearing: 81 plus the 20px signer line is what put the roster's first card at the frame's 101.
+
+The frame's own pixels settle what lives in the 9px strip. In ref01 rows 93..100 are a light tan band across the full width with nothing written in it - mean luminance 117 at both the card column and the panel column, against 60-70 for the plates above and 226 for the cream roster card below, whose top is row 101, and no glyphs at 6x. So the reference has no signer line there, and our 20px line is the thing that is not in it.
+
+What the build now does, at the frame's three positions: the band takes the frame's 92 (13px of sky plus the plates' 79, so the plates sit at 13..92 at 1280x576 and 16..115 at 1600x720), a 9px margin sits under it, and the signer line is absolute in the sky strip at 10px type. The roster's own `padding:2px 8px` and 20px `margin-top` were the remaining drift: zeroed with the margin, the first card lands on 101 at 1280x576 and 126 at 1600x720, which are the frame's own numbers at both sizes. The signer line keeps its job - it carries the general's loyalty and stance, which is how a player sees a refusal coming - but it no longer pushes the roster.
+
+243's 101 target holds and is now reached from the frame's 92 rather than from 81 plus a 20px line. What 243 called load-bearing was its arithmetic, not its target.
+
+Phone 390x844 on the same route: band 93 (auto height with the 81 floor plus the sky), plates 13..89 with the odds panel stacked under the flags as the phone rule intends, first card 102, signer line measuring 0 height with nothing over the plates. The gate asserts clearance on the phone rather than geometry, because ref01 is a desktop capture and has no phone numbers to hold us to.
+
+Gate: `tests/deploy_band_gate.py`, walking the player's route - Army, Attack Country, a country from the list, Declare war anyway - and reading the rendered rects. Red on 20261211800000 (plates 0..81, signer line in the flow), green on 20261211900000 at 1280x576, 1600x720 and 390x844.
