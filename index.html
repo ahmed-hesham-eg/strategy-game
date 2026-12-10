@@ -756,7 +756,7 @@ input{user-select:text;-webkit-user-select:text}
 
 
 
-<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261211700000"><script src="prem/early60.js?v=20261211700000"></script><!--/early60-->
+<!--early60--><link rel="stylesheet" href="prem/early60.css?v=20261211800000"><script src="prem/early60.js?v=20261211800000"></script><!--/early60-->
 </head><body><div id="root"><div id="app">
 <div id="top"><div id="topin"></div></div>
 <div id="mapw"><svg id="map" viewBox="0 0 844 316" preserveAspectRatio="none"></svg><div id="hudl"></div><div id="hudr"></div><div id="f1" class="flr"></div><div id="wtick"><span></span></div></div>
@@ -1840,7 +1840,7 @@ function pickTrade(){pickCountry('Trade partner',i=>{TR.iso=i;renderTrade()},c=>
 function doTrade(inst){const p=trPrice(),dd=trDays(),gm=Math.max(2,Math.round(p/250));if(S.coins<p){toast('Not enough coins');return}if(inst&&S.gems<gm){toast('Not enough gems');return}S.coins-=p;
   S.q.push({t:'trade',res:TR.res,qty:TR.q,left:dd,iso:TR.iso});toast('Contract signed: delivery in '+dd+' days');closeModal();updHUD();refreshOpen()}
 /* ================= INFO MODAL ================= */
-function popRules(){infoModal('Population','<p class="pt">If the population declines by more than ten times, the game ends with a revolt.</p><p class="pt">To increase the birth rate: keep taxes low, keep a food surplus, and raise funding for healthcare, law enforcement and environmental safety.</p><p class="pt">Annexing territory is the fastest way to grow your population.</p><p class="pt">Now: '+fc(S.pop)+' people, '+(S.popDelta>=0?'+':'')+fc(S.popDelta)+' a day. '+(foodSurplus()>=0?'Food surplus: ':'Food deficit: ')+fc(Math.abs(foodSurplus()))+' a day.</p>','man',['Resources','openRes(0)'])}
+function popRules(){infoModal('Population','<p class="pt">Loss: If the population falls below a tenth of what it was when you took office, or if it falls on 90 days in a row once it is under half that figure, a revolt will occur and the game will end.</p><p class="pt">To increase the birth rate: keep taxes low, keep a food surplus, and raise funding for healthcare, law enforcement and environmental safety.</p><p class="pt">Annexing territory is the fastest way to grow your population.</p><p class="pt">Now: '+fc(S.pop)+' people, '+(S.popDelta>=0?'+':'')+fc(S.popDelta)+' a day. '+(foodSurplus()>=0?'Food surplus: ':'Food deficit: ')+fc(Math.abs(foodSurplus()))+' a day.</p>','man',['Resources','openRes(0)'])}
 window.reliefTiles=function(){};
 if(location.hash==='#tiles22')setTimeout(()=>{try{S.name='T';S.pick=false;beginGame('EGY');closeModal();centerOn('EGY',2.4);setTimeout(()=>{const a=[...document.querySelectorAll('#rtiles image')];const pre=document.createElement('pre');pre.textContent='TILES22 '+JSON.stringify({dpr:window.devicePixelRatio,n:a.length,ok:a.filter(i=>i.style.opacity==='1').length,ids:a.map(i=>i.id),err:window.RTERR,t0:window.RT0,g:!!document.getElementById('rtiles'),w:!!document.getElementById('world'),k:V.k,x:V.x,y:V.y,mw:MW});document.body.appendChild(pre)},3000)}catch(e){document.body.innerHTML='<pre>TILES22ERR '+e+'</pre>'}},1500);
 if(location.hash==='#start22')setTimeout(()=>{try{const o={};['USA','EGY','KEN','CHN'].forEach(k=>{S.name='T';S.pick=false;beginGame(k);closeModal();o[k]=Object.assign({},S.res)});const pre=document.createElement('pre');pre.textContent='START22 '+JSON.stringify(o);document.body.appendChild(pre)}catch(e){document.body.innerHTML='<pre>START22ERR '+e+'</pre>'}},1500);
@@ -5922,7 +5922,11 @@ function popRules(){
         enforces - mood under 10% for 30 days and 90 days of decline under half the start are the conditions a
         player can actually lose to, and the card no longer names them. Surface parity wins here by decision
         (DECISIONS 196); the engine is untouched. */
-     +'<div class="m3p">Loss: If the population declines by more than 10 times, a revolt will occur and the game will end.</div>'
+     /* fix78 (G78, DECISIONS 311): the reference's own sentence named a rule this engine never enforces
+        ("declines by more than 10 times"). Parity covers how a screen looks and what it shows, not a
+        sentence that states the wrong rule, and this is the rule that ends the game. The card now states
+        both conditions the engine actually uses. */
+     +'<div class="m3p">Loss: If the population falls below a tenth of what it was when you took office, or if it falls on 90 days in a row once it is under half that figure, a revolt will occur and the game will end.</div>'
      +'<div class="m3p">How to increase birth rate:<br>1. Implement low taxes.<br>2. Ensure a food surplus (production must exceed consumption).<br>3. Support higher funding for these ministries: healthcare, law enforcement, and environmental safety.</div>'
      +'<div class="m3p">Note: Annexing other territories is the fastest way to significantly increase population.</div>'
      
@@ -7736,8 +7740,29 @@ window.peaceRow74=function(p,cls){const d=document.createElement('div');d.classN
   const mods75=(window.modRows75?modRows75():[]);const msum75=mods75.reduce(function(a,x){return a+(x[1]||0)},0);const oth2=oth-msum75;
   const sp=(r,t,c)=>{const v=r.querySelector('.rv');if(v){v.textContent=t;if(c)v.style.color=c}};
   sp(rt,'+'+fmt(tax));sp(rn,(net>=0?'+':'')+fmt(net),net<0?'#c0392b':'#2e7d32');rn.classList.add('s63net');
+  rn.dataset.x='net';rn.style.cursor='pointer';rn.onclick=function(ev){try{ev.stopPropagation()}catch(e){}try{explain('net')}catch(e){}};
+  if(rt){rt.dataset.x='tax';rt.style.cursor='pointer';rt.onclick=function(ev){try{ev.stopPropagation()}catch(e){}try{explain('tax')}catch(e){}}}
   rows.forEach(r=>{if(r.dataset.b50)r.remove()});
-  const mk=(l,v)=>{const d=document.createElement('div');d.className='row';d.dataset.b50='1';d.style.opacity='.9';d.innerHTML='<span style="padding-left:12px;font-size:12px">'+l+'</span><span class="rv" style="font-size:12px;color:'+(v<0?'#a81818':'#2e7d32')+'">'+(v>0?'+':'')+fmt(v)+'</span>';return d};
+  /* fix78 (G74): every Budget row carries its own explain key, so "?" mode, the long press and a tap resolve
+     on Corruption, Ministries and the rest exactly the way they do on the top bar. The registry entries live in
+     the M7 explain layer below. */
+  const xk78=function(l){l=''+l;
+   if(/^Tax collected/.test(l))return 'tax';
+   if(/^Buildings and mines/.test(l))return 'build';
+   if(/^Laws/.test(l))return 'laws';
+   if(/^Corruption/.test(l))return 'cor';
+   if(/^Ministries/.test(l))return 'min';
+   if(/^Army upkeep/.test(l))return 'upk';
+   if(/^Debt interest|^Loan interest/.test(l))return 'debt';
+   if(/^Culture/.test(l))return 'cult';
+   if(/^Bases/.test(l))return 'base';
+   if(/^Welfare/.test(l))return 'welf';
+   if(/^National character/.test(l))return 'char';
+   if(/^Other income/.test(l))return 'oth';
+   return null};
+  const bind78=function(d,k){if(!k)return d;d.dataset.x=k;d.style.cursor='pointer';
+   d.onclick=function(ev){try{ev.stopPropagation()}catch(e){}try{explain(k)}catch(e){}};return d};
+  const mk=(l,v)=>{const d=document.createElement('div');d.className='row';d.dataset.b50='1';d.style.opacity='.9';d.innerHTML='<span style="padding-left:12px;font-size:12px">'+l+'</span><span class="rv" style="font-size:12px;color:'+(v<0?'#a81818':'#2e7d32')+'">'+(v>0?'+':'')+fmt(v)+'</span>';return bind78(d,xk78(l))};
   let at=rn;const _mr76=(window.moneyRows76?moneyRows76().rows:[]).slice(1);if(_mr76.length){_mr76.forEach(a=>{const d=mk(a[0],a[1]);at.after(d);at=d})}else{const ex50=[['Corruption ('+p410().cor+'%)',cor],['Ministries',-mc],['Army upkeep',-up],['Debt interest',-ip],['Culture and sports',-cul]];if(bas)ex50.push(['Bases',-bas]);if(wel)ex50.push(['Welfare law',-wel]);if(skm)ex50.push(['National character',-skm]);if(oin)ex50.push(['Other income',oin]);bud74(oth2).concat(ex50).concat(mods75).forEach(a=>{const d=mk(a[0],a[1]);at.after(d);at=d})}const pp=peacePay74();if(pp){const d=peaceRow74(pp,'row');at.after(d)}
  }catch(e){window.ERRBUD50=''+e}}
  const _on=openNation;openNation=function(){const r=_on.apply(this,arguments);bud50();return r};
@@ -7857,7 +7882,7 @@ const _oa=openActModal;openActModal=function(a,c,off){const r=_oa.apply(this,arg
 
 (function(){try{const st=document.createElement('style');st.textContent='html.ar .dlg .pt,html.ar .dlg .itext,html.ar .dlg .bn span,html.ar .dlg [style*=Georgia] div,html.ar .dlg [style*=Georgia] b,html.ar .dlg p,html.ar .dlg small,html.ar .dlg .sub,html.ar .dlg .rfl>span:first-child,html.ar #toast,html.ar #newsbar span,html.ar #wtick span{unicode-bidi:plaintext}';document.head.appendChild(st)}catch(e){}})();
 /* build number: shown on the start screen and in the Menu; set by tests/bump.sh from the service worker version */
-window.BUILD50='20261211700000';
+window.BUILD50='20261211800000';
 (function(){
  const st=()=>{const s=document.querySelector('#start .stc');if(s&&!document.getElementById('bld50')){const d=document.createElement('div');d.id='bld50';d.style.cssText='margin-top:6px;font:11px system-ui;opacity:.7;text-align:center';d.textContent='Build '+BUILD50;s.appendChild(d)}};
  st();setTimeout(st,500);setTimeout(st,2000);
@@ -8257,7 +8282,7 @@ function regGo(){
  }).catch(function(){})}
 function notes(){try{
  if(/^#/.test(location.hash))return;
- var NB=(typeof BUILD50!=='undefined')?String(BUILD50):'20261211700000';
+ var NB=(typeof BUILD50!=='undefined')?String(BUILD50):'20261211800000';
  var seen=null;try{seen=localStorage.getItem('wsSeenBuild')}catch(e){}
  if(seen===NB)return;
  if(!seen){try{localStorage.setItem('wsSeenBuild',NB)}catch(e){}return}
@@ -8280,7 +8305,8 @@ function notes(){try{
  d.innerHTML='<span style="display:block;line-height:1.35"><b>New in this build</b><br>'
   +'Money per day adds up now: the card lists every line separately, the tax note above the sliders reads the same net as the Budget, and the coin figure at the top shows that same number.<br>'
   +'Tapping the army figure opens the Army screen. It used to repeat its own hint.<br>'
-  +'The exact rule that ends the game on population is now in the population explain card: a revolt if the population falls below a tenth of where you started, or if it falls on 90 days in a row once it is under half.<br>'
+  +'The population card and its explain card now state the rule that actually ends the game: a revolt if the population falls below a tenth of what it was when you took office, or if it falls on 90 days in a row once it is under half.<br>'
+  +'Every row in the Budget explains itself now: tap Corruption, Ministries, Army upkeep or the net line and you get what it is and how to improve it.<br>'
   +'GAPS: 26 open.<br>'
   +'Next: what a won war gives you, loot or the land.</span>';
  var x=document.createElement('button');x.textContent='Got it';x.style.cssText='display:block;font:bold 13px Georgia,serif;padding:6px 14px;border-radius:7px;border:1px solid #6a4a10;background:#f2c24a;color:#2a1a00;min-height:32px;margin-top:8px';x.onclick=function(e){if(e)e.stopPropagation();d.remove()};d.appendChild(x);
@@ -8392,7 +8418,7 @@ window.addEventListener('load',function(){var t0=Date.now(),go=false;
 
 
 
-<!--map3--><script src="map3/map3.js?v=20261211700000"></script><script src="map3/dossier3.js?v=20261211700000"></script><script src="map3/fix3.js?v=20261211700000"></script><!--/map3-->
+<!--map3--><script src="map3/map3.js?v=20261211800000"></script><script src="map3/dossier3.js?v=20261211800000"></script><script src="map3/fix3.js?v=20261211800000"></script><!--/map3-->
 
 
 
@@ -9351,18 +9377,18 @@ if(location.hash==='#l4t')setTimeout(function(){
 },1500);
 })();
 
-</script><!--L4-END--><script src="prem/p3.js?v=20261211700000"></script>
-<script src="prem/nuc65.js?v=20261211700000"></script>
-<script src="prem/res71.js?v=20261211700000"></script>
-<script src="prem/battle73.js?v=20261211700000"></script>
-<script src="prem/setup73.js?v=20261211700000"></script>
-<script src="prem/occ74.js?v=20261211700000"></script>
+</script><!--L4-END--><script src="prem/p3.js?v=20261211800000"></script>
+<script src="prem/nuc65.js?v=20261211800000"></script>
+<script src="prem/res71.js?v=20261211800000"></script>
+<script src="prem/battle73.js?v=20261211800000"></script>
+<script src="prem/setup73.js?v=20261211800000"></script>
+<script src="prem/occ74.js?v=20261211800000"></script>
 
 
 
 
 
-<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261211700000"><script src="prem/ui70.js?v=20261211700000"></script><!--/UI70-->
+<!--UI70--><link rel="stylesheet" href="prem/ui70.css?v=20261211800000"><script src="prem/ui70.js?v=20261211800000"></script><!--/UI70-->
 
 
 
@@ -10279,9 +10305,25 @@ var st=document.createElement('style');st.id='m7css';
 st.textContent='body .xp{display:flex;gap:10px;padding:8px 12px 4px;align-items:flex-start}body .xp .char{width:62px;height:94px;flex:none}body .xp .xt{flex:1;min-width:0;font-size:12px;line-height:1.3;color:#2b2418}body .xp .xv{font-size:28px;line-height:1.1;font-weight:bold;color:#2b2418;margin-bottom:2px}body .xp .xv small{font-size:12px;margin-left:6px}body .xp h4{margin:6px 0 2px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#7a5a1c}body .xp ol{margin:0;padding-left:18px}body .xp li{margin:1px 0}body .xp p{margin:0}body .xgo{display:flex;gap:8px;justify-content:center;padding:6px 12px 10px}@media (max-height:400px){body .xp .char{width:44px;height:66px}body .xp .xt{font-size:11px;line-height:1.2}body .xp .xv{font-size:21px}body .xp h4{margin:3px 0 1px}body .xgo{padding:3px 12px 6px}}';
 document.head.appendChild(st);
 function sg(v){return (v>=0?'+':'')+fmt(Math.round(v))}
+/* fix78 (G74): the Budget's rows read their own value out of the one row set, so an explain card can never
+   quote a figure the Budget does not show. */
+var R78=function(pre){try{var r=(window.moneyRows76?moneyRows76().rows:[]).filter(function(a){return new RegExp(pre).test(a[0])})[0];return r?Math.round(r[1]):0}catch(e){return 0}};
 var X={
 coins:function(){var pd=perDay().coins;return{t:'Coins',ic:'coin',v:fc(S.coins),d:sg(pd)+' per day',what:'Coins pay for buildings, army upkeep, trade and research. The number next to it is your income minus costs each day.',how:['Keep taxes fair and approval above 55%.','Build mines, factories and trade deals that earn coins.','Sell extra resources in Trade.'],bad:'At zero coins you cannot build or pay your army, and approval falls.',go:[['Open Treasury','openTreasury()'],['Open Trade','openTrade()']]}},
 pop:function(){return{t:'Population',ic:'head',v:fmt(S.pop),d:sgn(S.popDelta)+' per day',what:'People work your jobs, pay taxes and fill your army.',how:['Keep a food surplus (build farms or buy food).','Keep taxes low and approval high.','Raise health and housing funding in Government.'],bad:'The game ends with a revolt if the population falls below a tenth of what it was when you took office, or if it falls on 90 days in a row once it is under half the starting figure.',go:[['Open Government','openGov()']]}},
+tax:function(){var v=R78('^Tax collected');return{t:'Tax collected per day',ic:'coin',v:sg(v),d:'per day',what:'What the tax rate collects in a day at your current rate and approval.',how:['Raise the tax rate, but watch approval.'],bad:'A rate high enough to hurt approval collects less in the end, because unhappy people pay less.',go:[['Open the Budget','openNation(\'bud\')']]}},
+build:function(){var v=R78('^Buildings and mines');return{t:'Buildings and mines',ic:'coin',v:sg(v),d:'per day',what:'What your buildings and mines add to the day, after their own costs.',how:['Build mines and production buildings.'],bad:'Idle buildings still cost their upkeep.',go:[['Open Construction','openBuild()']]}},
+laws:function(){var v=R78('^Laws');return{t:'Laws, cabinet and sanctions',ic:'coin',v:sg(v),d:'per day',what:'What your laws, cabinet and any sanctions add to or take from the day.',how:['Repeal a law that costs more than it brings.'],bad:'Sanctions from other states take their share every day they stand.',go:[['Open Laws','openGov()']]}},
+cor:function(){var v=R78('^Corruption');return{t:'Corruption',ic:'coin',v:sg(v),d:'per day',what:'Officials take a share of the money before it reaches the treasury. The share is the corruption level set by your anti-corruption office.',how:['Fund the anti-corruption office in Government.','Replace a minister who is stealing.'],bad:'A corrupt minister can take more than the level shown, and every coin taken is a coin the treasury never sees.',go:[['Open Government','openGov()']]}},
+min:function(){var v=R78('^Ministries');return{t:'Ministries',ic:'coin',v:sg(v),d:'per day',what:'Every ministry you have opened costs its own money every day, whether or not you use it.',how:['Close a ministry you do not need in Government.'],bad:'Ministries you never use keep drawing their daily cost.',go:[['Open Government','openGov()']]}},
+upk:function(){var v=R78('^Army upkeep');return{t:'Army upkeep',ic:'coin',v:sg(v),d:'per day',what:'Every unit you own costs coins every day it exists.',how:['Disband units you do not need in the Army screen.'],bad:'An army bigger than your income drags the treasury down every day.',go:[['Open the Army','openArmy()']]}},
+debt:function(){var v=R78('^Debt interest|^Loan interest');return{t:'Debt interest',ic:'coin',v:sg(v),d:'per day',what:'Interest on money you have borrowed. It is charged every day until the loan is repaid.',how:['Pay the loan back in the Treasury.'],bad:'Interest keeps drawing coins for as long as the loan stands.',go:[['Open the Treasury','openTreasury()']]}},
+cult:function(){var v=R78('^Culture');return{t:'Culture and sports',ic:'coin',v:sg(v),d:'per day',what:'What you spend on culture and sports funding.',how:['Lower the funding in Government if you need the coins.'],bad:'Nothing breaks when it is low; you only lose the approval it buys.',go:[['Open Government','openGov()']]}},
+base:function(){var v=R78('^Bases');return{t:'Bases',ic:'coin',v:sg(v),d:'per day',what:'Every foreign base you hold costs coins every day.',how:['Give up a base you no longer need.'],bad:'Bases you never use still draw their daily cost.',go:[['Open Diplomacy','openEmbassy()']]}},
+welf:function(){var v=R78('^Welfare');return{t:'Welfare law',ic:'coin',v:sg(v),d:'per day',what:'The daily cost of the welfare law while it is in force.',how:['Repeal the law in Laws if you need the coins.'],bad:'The cost runs every day the law stands.',go:[['Open Laws','openGov()']]}},
+char:function(){var v=R78('^National character');return{t:'National character',ic:'coin',v:sg(v),d:'per day',what:'Your national character adds to or takes from the day\'s money, on top of everything else.',how:['Change the character in Government.'],bad:'A skimming character takes its share every day.',go:[['Open Government','openGov()']]}},
+oth:function(){var v=R78('^Other income');return{t:'Other income',ic:'coin',v:sg(v),d:'per day',what:'Everything else that pays in during the day: sea tolls, trade and the smaller lines the rows above do not name.',how:['Trade and sea tolls raise it.'],bad:'Nothing is lost when it is low.',go:[['Open Trade','openTrade()']]}},
+net:function(){var v=0;try{v=Math.round(dayNet())}catch(e){}return{t:'Net income per day',ic:'coin',v:sg(v),d:'every row added up',what:'Every row above added up. This is the number the treasury moves by at the end of a day.',how:['Fix the largest expense row first.'],bad:'A negative net drains the treasury, and an empty treasury costs you approval.',go:[['Open the Budget','openNation(\'bud\')']]}},
 gems:function(){return{t:'Gems',ic:'gem',v:fc(S.gems),d:'',what:'Gems are the premium currency. It makes research, building and diplomacy finish Instantly.',how:['Collect the daily gift.','Finish missions and reach victory goals.'],bad:'Nothing is lost when gems are low. You only wait for timers.',go:[['Open Research','openResearch()']]}},
 iron:function(){return{t:'Iron',ic:'iron',v:fmt(S.res.iron),d:'',what:'Iron is used for buildings and for army units.',how:['Build and upgrade iron mines.','Buy iron in Trade.','Research Economy techs that raise output.'],bad:'With no iron you cannot build or train units that need it.',go:[['Open Build','BC=\'m\';openBuild()'],['Open Trade','openTrade()']]}},
 wood:function(){return{t:'Wood',ic:'wood',v:fmt(S.res.wood),d:'',what:'Wood is used for buildings and early units.',how:['Build and upgrade sawmills.','Buy wood in Trade.'],bad:'With no wood many buildings stay locked.',go:[['Open Build','BC=\'m\';openBuild()'],['Open Trade','openTrade()']]}},
@@ -11268,7 +11310,7 @@ html body .branch2 .b31info{width:22px!important;height:22px!important;font-size
 
 
 
-<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261211700000"><link rel="stylesheet" href="prem/kit60.css?v=20261211700000"><link rel="stylesheet" href="prem/look1.css?v=20261211700000"><link rel="stylesheet" href="prem/deploy75.css?v=20261211700000"><link rel="stylesheet" href="prem/deploy76.css?v=20261211700000"><script src="prem/strings_en.js?v=20261211700000"></script><script src="prem/prem_data.js?v=20261211700000"></script><script src="prem/prem60.js?v=20261211700000"></script><script src="prem/kit60.js?v=20261211700000"></script><script src="prem/end60.js?v=20261211700000"></script><script src="prem/sum13.js?v=20261211700000"></script><script src="prem/ma3b.js?v=20261211700000"></script><script src="prem/un80.js?v=20261211700000"></script><!--/prem60-->
+<!--prem60--><link rel="stylesheet" href="prem/prem60.css?v=20261211800000"><link rel="stylesheet" href="prem/kit60.css?v=20261211800000"><link rel="stylesheet" href="prem/look1.css?v=20261211800000"><link rel="stylesheet" href="prem/deploy75.css?v=20261211800000"><link rel="stylesheet" href="prem/deploy76.css?v=20261211800000"><script src="prem/strings_en.js?v=20261211800000"></script><script src="prem/prem_data.js?v=20261211800000"></script><script src="prem/prem60.js?v=20261211800000"></script><script src="prem/kit60.js?v=20261211800000"></script><script src="prem/end60.js?v=20261211800000"></script><script src="prem/sum13.js?v=20261211800000"></script><script src="prem/ma3b.js?v=20261211800000"></script><script src="prem/un80.js?v=20261211800000"></script><!--/prem60-->
 <style id="xb83">/* pk83: the X sits inside the dialog box instead of hanging off the corner, where an ancestor clipped it and the top bar took the press. Last rule in the page, so it wins over the corner offsets set earlier. */
 html body .dlg .xb,html body .dlg.sheet>.xb{top:6px!important;right:6px!important}
 @media (max-width:600px){

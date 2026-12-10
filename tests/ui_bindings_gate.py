@@ -56,6 +56,38 @@ out.text=t.slice(0,400);
 try{closeModal()}catch(e){}
 return out;})())"""
 
+CARD78 = r"""JSON.stringify((function(){var out={};
+try{closeModal()}catch(e){}
+try{popRules()}catch(e){out.err=''+e}
+var vs=[].slice.call(document.querySelectorAll('.dlg')).filter(function(x){return x.offsetParent!==null});
+var d=vs.length?vs[vs.length-1]:document.body;
+var t=(d.textContent||'').replace(/\s+/g,' ');
+out.tenth=/a tenth of what it was when you took office/i.test(t);
+out.streak=/90 days in a row/i.test(t);
+out.old=/more than 10 times|more than ten times/i.test(t);
+out.text=t.slice(0,240);
+try{closeModal()}catch(e){}
+return out;})())"""
+
+BUD74 = r"""JSON.stringify((function(){var out={};
+try{closeModal()}catch(e){}
+try{openNation('bud')}catch(e){out.err=''+e;return out}
+var rows=[].slice.call(document.querySelectorAll('.sbody .row'));
+out.bound=rows.filter(function(r){return r.dataset&&r.dataset.x}).map(function(r){return r.dataset.x});
+out.rows=rows.length;
+var cor=rows.filter(function(r){return r.dataset&&r.dataset.x==='cor'})[0]
+     || rows.filter(function(r){return /^Corruption/.test((r.firstChild&&r.firstChild.textContent)||'')})[0];
+out.found=!!cor;
+if(cor){try{cor.click()}catch(e){out.clickErr=''+e}
+  var vs=[].slice.call(document.querySelectorAll('.dlg')).filter(function(x){return x.offsetParent!==null});
+  out.vis=vs.length;
+  var hit=vs.filter(function(x){return /How to improve/i.test(x.textContent||'')&&/Corruption/i.test(x.textContent||'')})[0];
+  out.dlgText=hit?(''+(hit.textContent||'').replace(/\s+/g,' ').slice(0,200)):((vs.length?(''+(vs[vs.length-1].textContent||'').replace(/\s+/g,' ').slice(0,200)):'nodlg'));
+  out.explained=!!hit;
+  out.toast=/No details yet/i.test(document.body.innerText);}
+try{closeModal()}catch(e){}
+return out;})())"""
+
 NOTES = r"""JSON.stringify((function(){var out={};
 out.build=String(BUILD50);
 out.marker=(function(){try{return localStorage.getItem('wsSeenBuild')}catch(e){return 'x'}})();
@@ -112,6 +144,28 @@ try:
             out['fails'].append('G75 the army counter did not open the army screen')
         if ar.get('sameHint'):
             out['fails'].append('G75 the army counter still only re-shows the hint')
+    # G78
+    cd = json.loads(b.ev(CARD78))
+    out['card78'] = cd
+    if cd.get('err'):
+        out['fails'].append('G78 ' + cd['err'])
+    else:
+        if not (cd.get('tenth') and cd.get('streak')):
+            out['fails'].append('G78 the population card does not state both conditions the engine uses')
+        if cd.get('old'):
+            out['fails'].append('G78 the population card still says "declines by more than 10 times"')
+    # G74
+    bd = json.loads(b.ev(BUD74))
+    out['bud74'] = bd
+    if bd.get('err'):
+        out['fails'].append('G74 ' + bd['err'])
+    else:
+        if len(bd.get('bound') or []) < 8:
+            out['fails'].append('G74 only %d Budget rows carry an explain key' % len(bd.get('bound') or []))
+        if not bd.get('found'):
+            out['fails'].append('G74 no Corruption row in the Budget')
+        elif not bd.get('explained'):
+            out['fails'].append('G74 tapping the Corruption row did not explain it (dlg=%r)' % bd.get('dlgText'))
     # G76
     rl = json.loads(b.ev(RULE))
     out['rule'] = rl
@@ -123,6 +177,8 @@ try:
     print('G75 direct=%r' % (ar.get('direct'),), flush=True)
     print('G75 army: opened=%s sameHint=%s before=%s after=%s dlg=%s' % (ar.get('opened'), ar.get('sameHint'), ar.get('before'), ar.get('after'), ar.get('dlg')), flush=True)
     print('G75 pill=%r dlgText=%r' % (ar.get('pill'), ar.get('dlgText')), flush=True)
+    print('G78 card: tenth=%s streak=%s old=%s text=%r' % (cd.get('tenth'), cd.get('streak'), cd.get('old'), (cd.get('text') or '')[:110]), flush=True)
+    print('G74 budget: rows=%s bound=%s explained=%s dlg=%r' % (bd.get('rows'), bd.get('bound'), bd.get('explained'), (bd.get('dlgText') or '')[:90]), flush=True)
     print('G76 rule: tenth=%s streak=%s old=%s' % (rl.get('hasTenth'), rl.get('hasStreak'), rl.get('old')), flush=True)
     print('G77 notes: bar=%s pre=%s day=%s marker=%s build=%s text=%r'
           % (nt.get('bar'), nt.get('pre'), nt.get('day'), nt.get('marker'), nt.get('build'), nt.get('barText')), flush=True)
