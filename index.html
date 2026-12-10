@@ -4872,8 +4872,7 @@ if(location.hash==='#pins22')setTimeout(()=>{try{S.name='T';S.pick=false;beginGa
 if(typeof CD!=='undefined'&&typeof flagInner==='function'){for(const k in ov)if(CD[k])CD[k].flag='@'+ov[k]}
 try{MAP.forEach(m=>{if(!CD[m.id])return;const cv=window.__pc||(window.__pc=document.createElement('canvas').getContext('2d'));const P=new Path2D(m.d);if(!cv.isPointInPath(P,m.cx,m.cy,'evenodd')){const q=m.d.match(/M(-?[\d.]+)[ ,](-?[\d.]+)/);if(q){m.cx=+q[1];m.cy=+q[2]}}})}catch(e){}})();
 if(location.hash==='#eco22')setTimeout(()=>{try{const out=[];['EGY','USA','KEN','DEU','BRA'].forEach(k=>{S.name='T';S.pick=false;beginGame(k);closeModal();const m0=infoModal;infoModal=function(){};const pd=perDay();const X=ex();const a0=S.appr;const c0=S.coins;const d0=[S.taxes,upkeep18(),X.debt,X.rate];for(let i=0;i<60;i++)tickDay();out.push({k,pd:Math.round(pd.coins),taxes:d0[0],upk:Math.round(d0[1]),debt:d0[2],rate:d0[3],appr0:Math.round(a0),appr60:Math.round(S.appr),coins0:Math.round(c0),coins60:Math.round(S.coins)})});const pre=document.createElement('pre');pre.textContent='ECO22 '+JSON.stringify(out);document.body.appendChild(pre)}catch(e){document.body.innerHTML='<pre>ECO22ERR '+e+'</pre>'}},1500);
-/* fix76 (DECISIONS 309): the card is the Budget's row set, read from the ledger, not a second breakdown. */
-function incomeTip22(){try{const M=moneyRows76();const L=(n,v)=>'<div style="display:flex;justify-content:space-between;gap:12px"><span>'+n+'</span><b style="color:'+(v>=0?'#2e7d32':'#b3261e')+'">'+(v>=0?'+':'-')+fmt(Math.abs(Math.round(v)))+'</b></div>';infoModal('Money per day',M.rows.map(function(a){return L(a[0],a[1])}).join('')+'<hr>'+L('Net per day',M.net),'eco')}catch(e){}}
+/* fix76: the live money card is the popover under the money counter, defined further down; one definition only. */
 (function(){const _u=updHUD;updHUD=function(){_u.apply(this,arguments);try{const c=document.querySelector('#topin .cnt[data-k="coins"]');if(c){c.setAttribute('onclick','incomeTip22()');c.title='Tap: where money comes from and goes'}}catch(e){}}})();
 /* item 1.10: stocks from real production and consumption (data_stock.js) */
 window.K22={wood:5846,concrete:1852,oil:.897,iron:5954,rare:59.2,rubber:1384,uranium:5,water:6.17e7,salt:142349,food:172.4,armor:4000,barrel:8000,engine:500};
@@ -7203,10 +7202,16 @@ if(location.hash==='#play1y')setTimeout(async()=>{const out={err:[]},o={};window
 /* income and expense tooltip (popover under the money counter) */
 function incomeTip22(){try{
   let t=document.getElementById('inc50');if(t){t.remove();return}
-  const tx=S.taxes*(S.taxr||20)/20*(S.appr>70?1.05:1),up=upkeep18(),X=ex(),ip=X.debt*.0004*(1+X.rate/10),tot=(window.dayNet?dayNet():perDay().coins),oth=tot-tx+up+ip;
+  /* fix76 (DECISIONS 309): the card is the Budget's row set from the ledger, not a second breakdown. It used to
+     rebuild its own lump (net minus taxes plus upkeep plus interest) and then append the named modifier rows on
+     top, so those rows counted twice and the card overshot its own net by exactly the National character line
+     (Kenya, tester session 71). Every row below is one row of moneyRows76(), placed under Income or Expenses by
+     its own sign, so the visible rows sum to the Net per day printed at the foot for every country. */
+  const M=moneyRows76();
   const L=(n,v,h)=>'<div class="r"><span>'+n+(h?'<small>'+h+'</small>':'')+'</span><b style="color:'+(v>=0?'#2e7d32':'#b3261e')+'">'+(v>=0?'+':'-')+fmt(Math.abs(Math.round(v)))+'</b></div>';
   t=document.createElement('div');t.id='inc50';
-  t.innerHTML='<h4>Money per day</h4><div class="s">Income</div>'+L('Taxes',tx,'rate '+(S.taxr||20)+'% on your economy')+bud74(oth).map(function(a){return L(a[0],a[1])}).join('')+(window.modRows75?modRows75().map(function(a){return L(a[0],a[1])}).join(''):'')+'<div class="s">Expenses</div>'+L('Army upkeep',-up,'soldiers and equipment')+L('Loan interest',-ip,'on your debt')+''+'<hr>'+L('Net per day',tot)+'<p>Treasury: '+fmt(S.coins)+'. Raise taxes in State affairs, or trade and build to earn more.</p>';
+  const _inc=M.rows.filter(function(a){return a[1]>=0}),_exp=M.rows.filter(function(a){return a[1]<0});
+  t.innerHTML='<h4>Money per day</h4><div class="s">Income</div>'+_inc.map(function(a){return L(a[0],a[1])}).join('')+'<div class="s">Expenses</div>'+_exp.map(function(a){return L(a[0],a[1])}).join('')+'<hr>'+L('Net per day',M.net)+'<p>Treasury: '+fmt(S.coins)+'. Raise taxes in State affairs, or trade and build to earn more.</p>';
   document.body.appendChild(t);setTimeout(()=>document.addEventListener('pointerdown',function f(e){if(!t.contains(e.target)){t.remove();document.removeEventListener('pointerdown',f)}}),50)}catch(e){}}
 (function(){const st=document.createElement('style');st.textContent='#inc50{position:fixed;top:38px;right:70px;z-index:99990;width:min(270px,92vw);max-height:80vh;overflow:auto;background:#fff8e0;color:#2a2418;border:2px solid #b8912f;border-radius:10px;padding:8px 12px;font:13px/1.35 Georgia,serif;box-shadow:0 6px 18px #000a}#inc50 h4{margin:0 0 4px;font-size:15px}#inc50 .s{font-weight:bold;color:#7a5a1a;margin-top:6px;font-size:12px;text-transform:uppercase;letter-spacing:.5px}#inc50 .r{display:flex;justify-content:space-between;gap:12px}#inc50 small{display:block;color:#6a5a40;font-size:10px}#inc50 p{margin:6px 0 0;font-size:11px;color:#5a4a30}#inc50 hr{margin:5px 0;border:0;border-top:1px solid #b8912f}';document.head.appendChild(st)})();
 /* 5. visible scroll hint on every scrolling panel + visible scrollbar */

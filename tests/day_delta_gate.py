@@ -86,12 +86,15 @@ var note=document.getElementById('tpt12');
 var tx=note?note.textContent.replace(/\s+/g,' '):'';
 var m=/Net income per day\s*([+-]?[\d.,]+[kMB]?)/.exec(tx);
 out.noteNet=m?dv(m[1]):null;out.noteText=tx.slice(0,120);
-var chip=document.querySelector('#topin .cnt[data-k="coins"] small')||document.querySelector('#topin .cnt small');
+try{if(typeof barPage==='function'&&barPage()!=='cur')barFlip();else updHUD()}catch(e){}
+var chip=document.querySelector('.cnt[data-k="coins"] small');
 out.hudNet=chip?dv(chip.textContent):null;out.hudText=chip?chip.textContent.trim():'';
 out.hudWhich=chip?(chip.parentNode.getAttribute('data-k')||chip.parentNode.className):'none';
+if(!chip){try{updHUD();var c2=document.querySelector('.cnt[data-k="coins"] small');if(c2){chip=c2;out.hudNet=dv(c2.textContent);out.hudText=c2.textContent.trim();out.hudWhich='after-updHUD'}}catch(e){out.hudErr=''+e}}
 try{incomeTip22()}catch(e){out.cardErr=''+e}
-var dlg=document.querySelector('.dlg');
-var crows=dlg?[].slice.call(dlg.querySelectorAll('div[style*="justify-content:space-between"]')).map(function(r){return (''+r.textContent).replace(/\s+/g,' ').trim()}):[];
+var box=document.getElementById('inc50');
+if(!box){try{incomeTip22();box=document.getElementById('inc50')}catch(e){out.cardErr2=''+e}}
+var crows=box?[].slice.call(box.querySelectorAll('.r')).map(function(r){return (''+r.textContent).replace(/\s+/g,' ').trim()}):[];
 var csum=0,cnet=null;
 crows.forEach(function(t){if(/^Net per day/.test(t)){cnet=dv(t);return}var v=dv(t);if(!isNaN(v))csum+=v});
 out.cardNet=cnet;out.cardSum=csum;out.cardRows=crows.slice(0,18);
