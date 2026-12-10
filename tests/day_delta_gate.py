@@ -18,6 +18,9 @@ Checks:
   D  the money card and the coin-counter popover show the same net as the Budget
   E  with every modifier forced on at once (finance minister, both laws, a sea toll), each row is named,
      the column still sums to the net, and the next three days still move the treasury by the shown net
+  F  every surface that states a net income per day - the Budget row, the money card, the tax-slider note and
+     the coin chip - shows the same number, and the money card's visible rows sum to its own net. This is the
+     class fix for DECISIONS 309: no display string computes a money figure, they all read the ledger.
 
 Usage: python3 tests/day_delta_gate.py [--root DIR] [--w 1280 --h 720] [--out FILE] [--countries DZA,CHE,NOR,EGY]
 """
@@ -31,7 +34,7 @@ ap.add_argument('--port', type=int, default=9691)
 ap.add_argument('--w', type=int, default=1280)
 ap.add_argument('--h', type=int, default=720)
 ap.add_argument('--days', type=int, default=12)
-ap.add_argument('--countries', default='DZA,CHE,NOR,EGY')
+ap.add_argument('--countries', default='DZA,CHE,NOR,EGY,KEN,BFA')
 ap.add_argument('--out', default='')
 a = ap.parse_args()
 
@@ -71,6 +74,30 @@ FORCE = r"""JSON.stringify((function(){var w={};
  S.laws.act=S.laws.act.filter(function(x){return x!=='freetrade'&&x!=='flattax'}).concat(['freetrade','flattax']);
  var strait=null;try{SEA7.forEach(function(x){if(x[2]===MY){strait=x[0];sea(x[0]).toll=2}})}catch(e){w.seaErr=''+e}
  w.strait=strait;w.owns=(!!strait);return w;})())"""
+# F: every surface that states a net income per day, read off the panel the player sees
+SURF = r"""JSON.stringify((function(){var out={};
+try{closeModal()}catch(e){}
+try{openNation('bud')}catch(e){return {err:''+e}}
+function dv(t){t=(''+t).replace(/,/g,'');var q=/([+-]?[\d.]+)([kMB]?)\s*$/.exec(t.replace(/\s+/g,''));if(!q)return NaN;return Math.round(parseFloat(q[1])*({'':1,k:1e3,M:1e6,B:1e9}[q[2]]))}
+var rows=[].slice.call(document.querySelectorAll('.sbody .row')).map(function(r){return (''+r.textContent).replace(/\s+/g,' ').trim()});
+function val(l){var r=rows.filter(function(t){return t.indexOf(l)===0})[0];return r===undefined?null:dv(r)}
+out.budgetNet=val('Net income per day');
+var note=document.getElementById('tpt12');
+var tx=note?note.textContent.replace(/\s+/g,' '):'';
+var m=/Net income per day\s*([+-]?[\d.,]+[kMB]?)/.exec(tx);
+out.noteNet=m?dv(m[1]):null;out.noteText=tx.slice(0,120);
+var chip=document.querySelector('#topin .cnt[data-k="coins"] small')||document.querySelector('#topin .cnt small');
+out.hudNet=chip?dv(chip.textContent):null;out.hudText=chip?chip.textContent.trim():'';
+out.hudWhich=chip?(chip.parentNode.getAttribute('data-k')||chip.parentNode.className):'none';
+try{incomeTip22()}catch(e){out.cardErr=''+e}
+var dlg=document.querySelector('.dlg');
+var crows=dlg?[].slice.call(dlg.querySelectorAll('div[style*="justify-content:space-between"]')).map(function(r){return (''+r.textContent).replace(/\s+/g,' ').trim()}):[];
+var csum=0,cnet=null;
+crows.forEach(function(t){if(/^Net per day/.test(t)){cnet=dv(t);return}var v=dv(t);if(!isNaN(v))csum+=v});
+out.cardNet=cnet;out.cardSum=csum;out.cardRows=crows.slice(0,18);
+try{closeModal()}catch(e){}
+return out;})())"""
+
 HOOK = r"""(function(){window.__dd=[];var _t=window.tickDay;window.tickDay=function(){var c0=S.coins;var r=_t.apply(this,arguments);
 window.__dd.push(Math.round((S.coins-c0)*100)/100);return r};return 1})()"""
 
@@ -143,6 +170,20 @@ try:
         if card.get('net') is None:
             dbad.append({'card': 'no net row', 'which': card.get('which')})
         rec['D_bad'] = dbad
+        # F: every net-per-day surface agrees, and the card's rows sum to its own net
+        sf = json.loads(b.ev(SURF))
+        rec['F'] = sf
+        fbad = []
+        bn = sf.get('budgetNet')
+        for nm in ('noteNet', 'hudNet', 'cardNet'):
+            v = sf.get(nm)
+            if v is None:
+                fbad.append({'missing': nm, 'text': sf.get('noteText') if nm == 'noteNet' else sf.get('hudText')})
+            elif bn is not None and abs(v - bn) > max(2, abs(bn) * .02):
+                fbad.append({'surface': nm, 'shows': v, 'budget': bn})
+        if sf.get('cardNet') is not None and abs((sf.get('cardSum') or 0) - sf['cardNet']) > max(2, abs(sf['cardNet']) * .02):
+            fbad.append({'card_rows_sum': sf.get('cardSum'), 'card_net': sf['cardNet']})
+        rec['F_bad'] = fbad
         # E: every modifier forced on at once
         rec['force'] = json.loads(b.ev(FORCE))
         dE = json.loads(b.ev(BUD))
@@ -175,13 +216,16 @@ try:
         rec['E'] = {'mods': dE.get('mods'), 'net': dE.get('net'), 'sum': dE.get('sum'),
                     'applied': e_applied, 'shown': [d.get('net') for d in e_days], 'want': want}
         for k, lbl in [('A_bad', 'A applied-vs-shown'), ('B_bad', 'B column-vs-net'), ('C_bad', 'C modifier rows'),
-                       ('D_bad', 'D cards-vs-budget'), ('E_bad', 'E forced modifiers')]:
+                       ('D_bad', 'D cards-vs-budget'), ('E_bad', 'E forced modifiers'), ('F_bad', 'F net surfaces')]:
             if rec[k]:
                 out['fails'].append('%s %s' % (iso, lbl))
         print('%-4s play=%s day0 net %s -> %s | applied %s | mods %s | E want %s got %s'
               % (iso, rec['play'], d0.get('net'), rec['days'][-1].get('net'),
                  [round(x, 1) for x in applied[:4]],
                  [m[0] for m in (d0.get('mods') or [])], want, got), flush=True)
+        print('     F: budget %s note %s hud %s card %s cardRows %s | bad %s'
+              % (sf.get('budgetNet'), sf.get('noteNet'), sf.get('hudNet'), sf.get('cardNet'), sf.get('cardSum'),
+                 json.dumps(fbad)[:300]), flush=True)
         print('     E: net %s sum %s applied %s shown %s | bad %s'
               % (dE.get('net'), dE.get('sum'), e_applied, [d.get('net') for d in e_days],
                  json.dumps(ebad)[:400]), flush=True)
