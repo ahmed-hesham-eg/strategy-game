@@ -27,11 +27,29 @@ if(!e)return 'no';e.click();var v=document.getElementById('nm');if(v)v.value='';
 PLAY = r"""(function(iso){try{enterPick();selectStart(iso);var b=document.querySelector('.pkgo');if(!b)return 'noPlay';b.click();return 'ok'}catch(e){return ''+e}})('EGY')"""
 MIL = r"""(function(){try{closeModal()}catch(e){}try{openMil();return 'ok'}catch(e){return 'ERR '+e}})()"""
 PICK = r"""(function(){try{milGo(0);return 'ok'}catch(e){return 'ERR '+e}})()"""
-TAP = r"""(function(){var ps=document.querySelectorAll('[data-i]');if(!ps.length)return 'nopath';
-try{ps[0].dispatchEvent(new PointerEvent('pointerup',{bubbles:true}))}catch(e){}
-ps[0].dispatchEvent(new MouseEvent('click',{bubbles:true}));
-var atk=!!document.querySelector('.atk'),band=!!document.querySelector('.atk .ahd');
-return 'ok paths='+ps.length+' atk='+atk+' band='+band+' dlg='+!!document.querySelector('.dlg')+' txt='+(document.body.innerText||'').replace(/\s+/g,' ').slice(0,90)})()"""
+TAP = r"""(function(){var vis=function(x){return x.offsetParent!==null};
+var ds=[].slice.call(document.querySelectorAll('.dlg')).filter(vis);if(!ds.length)return 'nodlg';
+var d=ds[ds.length-1];
+var rows=[].slice.call(d.querySelectorAll('.row,.qrow,.clk')).filter(vis);
+if(!rows.length)return 'norows';
+for(var i=0;i<rows.length&&i<8;i++){
+ rows[i].click();
+ var bs=[].slice.call(document.querySelectorAll('.btn')).filter(vis);
+ var war=bs.filter(function(x){return /Declare war anyway/i.test(x.textContent||'')})[0];
+ if(war)return 'ready at row '+i+': '+(rows[i].textContent||'').replace(/\s+/g,' ').slice(0,20);
+ try{closeModal()}catch(e){}
+}
+return 'no war path in '+rows.length+' rows'})()"""
+WAR = r"""(function(){var vis=function(x){return x.offsetParent!==null};
+var ds=[].slice.call(document.querySelectorAll('.dlg')).filter(vis);
+var txt=ds.length?(ds[ds.length-1].textContent||'').replace(/\s+/g,' ').slice(0,120):'nodlg';
+var bs=[].slice.call(document.querySelectorAll('.btn')).filter(vis);
+var names=bs.map(function(x){return (x.textContent||'').trim().slice(0,16)});
+var b=bs.filter(function(x){return /Declare war anyway/i.test(x.textContent||'')})[0];
+if(b){b.click();return 'clicked war|'+txt}
+var a=bs.filter(function(x){return /^Attack|Ask to Attack/i.test((x.textContent||'').trim())})[0];
+if(a){a.click();return 'clicked '+((a.textContent||'').trim().slice(0,20))+'|'+txt}
+return 'nobtn|'+txt+'|vis='+names.join(',')})()"""
 BAND = r"""JSON.stringify((function(){var out={};
 try{closeModal()}catch(e){}
 var band=document.querySelector('.atk .ahd');
@@ -43,6 +61,13 @@ var kids=[].slice.call(band.children).map(function(k){var q=k.getBoundingClientR
   bg:getComputedStyle(k).backgroundImage.slice(0,120)}});
 out.kids=kids;
 out.bandBg=getComputedStyle(band).backgroundImage.slice(0,140);
+var c=document.querySelector('.atk .urow')||document.querySelector('.atk .ucols');
+out.cardTop=c?Math.round(c.getBoundingClientRect().top):null;
+out.chain=[].slice.call(document.querySelector('.atk').children).map(function(k){var q=k.getBoundingClientRect();
+ var cs=getComputedStyle(k);return k.className+' top='+Math.round(q.top)+' h='+Math.round(q.height)+' pt='+cs.paddingTop+' mt='+cs.marginTop+' mb='+cs.marginBottom});
+var sg=document.querySelector('.atk .p97sign');
+out.signer=sg?{top:Math.round(sg.getBoundingClientRect().top),h:Math.round(sg.getBoundingClientRect().height),inFlow:getComputedStyle(sg).position!=='absolute'}:null;
+
 out.viewport={w:innerWidth,h:innerHeight};
 return out;})())"""
 
@@ -63,14 +88,29 @@ try:
     res['mil'] = b.ev(MIL); time.sleep(0.8)
     res['pick'] = b.ev(PICK); time.sleep(1.0)
     res['tap'] = b.ev(TAP); time.sleep(1.2)
-    print('route: mil=%r pick=%r tap=%r' % (res.get('mil'), res.get('pick'), res.get('tap')), flush=True)
+    res['war'] = b.ev(WAR); time.sleep(1.2)
+    print('route: mil=%r pick=%r tap=%r war=%r' % (res.get('mil'), res.get('pick'), res.get('tap'), res.get('war')), flush=True)
     bd = json.loads(b.ev(BAND))
     res['band'] = bd
     if bd.get('err'):
         res['fails'].append('G70 ' + bd['err'])
     print('boot=%s play=%s' % (boot, play), flush=True)
-    print('band=%s' % json.dumps(bd.get('band')), flush=True)
+    print('band=%s cardTop=%s signer=%s expected=%s' % (json.dumps(bd.get('band')), bd.get('cardTop'), json.dumps(bd.get('signer')), json.dumps(bd.get('expected'))), flush=True)
+    sc=a.h/576.0
+    ex={'cardTop': round(101*sc), 'plateTop': round(13*sc), 'plateBot': round(92*sc)}
+    kids=bd.get('kids') or []
+    if kids:
+        tops=[k['top'] for k in kids]; bots=[k['bot'] for k in kids]
+        if abs(min(tops)-ex['plateTop'])>2:
+            res['fails'].append('G70 plates start at %s, the frame puts them at %s' % (min(tops), ex['plateTop']))
+        if abs(max(bots)-ex['plateBot'])>2:
+            res['fails'].append('G70 plates end at %s, the frame puts them at %s' % (max(bots), ex['plateBot']))
+    if bd.get('cardTop') is not None and ex.get('cardTop') is not None and abs(bd['cardTop']-ex['cardTop'])>3:
+        res['fails'].append('G70 first card top %s against the frame %s' % (bd['cardTop'], ex['cardTop']))
+    if bd.get('signer') and bd['signer'].get('inFlow'):
+        res['fails'].append('G70 the signer line still pushes the roster')
     print('bandBg=%r' % (bd.get('bandBg'),), flush=True)
+    for ch in (bd.get('chain') or []): print('chain', ch, flush=True)
     for k in (bd.get('kids') or []):
         print('plate %-12s y=%s h=%s bottom=%s bg=%r' % (k.get('cls'), k.get('y'), k.get('h'), k.get('bot'), k.get('bg')), flush=True)
 finally:

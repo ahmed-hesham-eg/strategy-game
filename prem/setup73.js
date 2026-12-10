@@ -37,6 +37,7 @@ try{var st=document.createElement('style');st.id='s73css';st.textContent=[
     the signer line comes out of the flow into that sky, which leaves the 9px gap and keeps the first card at 101.
     243's 101 target still holds; its 81 + 20px signer arithmetic is what this replaces. */
  'html body .atk .ahd{height:92px!important;min-height:92px!important;align-items:center;padding-top:13px!important;margin-bottom:9px!important}',
+ 'html body .atk .ucols{margin-top:0!important}',
  'html body .atk .p97sign{position:absolute!important;top:0!important;left:0!important;right:0!important;height:13px!important;border-bottom:0!important;padding:0 8px!important;font-size:10px!important;line-height:13px!important;opacity:.85}',
  /* 81px is the frame's geometry at a desktop width, where the odds line and its losses sub-line fit in two rows. On a
     phone they wrap to four and the box overflowed onto the signer line below it, so the attack-force line, the losses
